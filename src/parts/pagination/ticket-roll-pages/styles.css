@@ -6,3 +6,9 @@
 .sop-foundation.sop-ticket-roll-pages:focus-visible,.sop-foundation.sop-ticket-roll-pages :is(button,input,a):focus-visible{outline:2px solid var(--sop-focus,#b8dacb);outline-offset:4px}
 
 .sop-foundation.sop-ticket-roll-pages[data-sop-paused] *,.sop-foundation.sop-ticket-roll-pages[data-paused=true] *,.sop-foundation.sop-ticket-roll-pages[data-wb-paused=true] *{animation-play-state:paused!important;transition:none!important}
+
+/* Design review: readable page keys and a material-specific committed state. */
+.sop-foundation.sop-ticket-roll-pages.sop-ticket-roll-pages .ff-pages :is(button,a){position:relative;font-size:13px;min-height:44px;min-width:34px;padding:8px;border-left:1px dashed #aa859566}
+.sop-foundation.sop-ticket-roll-pages.sop-ticket-roll-pages .ff-pages{border-block-color:#b0879a66;padding-block:10px}
+.sop-foundation.sop-ticket-roll-pages.sop-ticket-roll-pages .ff-pages [aria-current=page]{background:#deb1c2;color:#342331;border-top:3px solid #f5dce6;box-shadow:inset 0 -4px #a27086}
+.sop-foundation.sop-ticket-roll-pages.sop-ticket-roll-pages .ff-pages [aria-current=page]::after{content:"";position:absolute;right:0;top:calc(50% - 5px);width:5px;height:10px;border-radius:6px 0 0 6px;background:#332332;pointer-events:none}

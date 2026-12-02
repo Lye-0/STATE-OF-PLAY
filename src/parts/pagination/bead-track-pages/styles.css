@@ -6,3 +6,9 @@
 .sop-foundation.sop-bead-track-pages:focus-visible,.sop-foundation.sop-bead-track-pages :is(button,input,a):focus-visible{outline:2px solid var(--sop-focus,#b8dacb);outline-offset:4px}
 
 .sop-foundation.sop-bead-track-pages[data-sop-paused] *,.sop-foundation.sop-bead-track-pages[data-paused=true] *,.sop-foundation.sop-bead-track-pages[data-wb-paused=true] *{animation-play-state:paused!important;transition:none!important}
+
+/* Design review: readable page keys and a material-specific committed state. */
+.sop-foundation.sop-bead-track-pages.sop-bead-track-pages .ff-pages{gap:5px;padding-block:14px}
+.sop-foundation.sop-bead-track-pages.sop-bead-track-pages .ff-pages :is(button,a){font-size:13px;min-width:36px;min-height:40px;padding:6px;color:#e0f0e9}
+.sop-foundation.sop-bead-track-pages.sop-bead-track-pages .ff-pages [aria-current=page]{position:relative;background:#bad8c8;color:#173c3e;border:3px solid #d8eee0;box-shadow:0 3px #13353d;font-weight:700}
+.sop-foundation.sop-bead-track-pages.sop-bead-track-pages .ff-pages [aria-current=page]::after{content:"";position:absolute;bottom:-8px;left:calc(50% - 1px);width:2px;height:7px;background:#b5d6c9;pointer-events:none}

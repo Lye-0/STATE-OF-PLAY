@@ -19,12 +19,30 @@ export function mountPagination(root:HTMLElement,config:FoundationConfig,options
  const c=createCore(root,config,options,(v,o)=>pageState(v,o.totalPages).page);
  if(!root.querySelector('[data-sq-list]'))root.innerHTML=renderPagination(c.options);
  const nav=q(root,'[data-pages]'),list=q(root,'[data-sq-list]'),viewport=q(root,'[data-sq-viewport]'),prev=q(root,'[data-sq-prev]'),next=q(root,'[data-sq-next]');
- const entries=new Map<string,HTMLElement>(),motion=pageMotion(root,list,viewport);let lastPage:number|undefined;
+ // StrictMode (and destroy/init on the same host) retains the DOM island.
+ // Adopt its keyed controls instead of appending a second set of page numbers.
+ const entries=new Map<string,HTMLElement>();let existingGap=0;
+ for(const container of [prev,list,next])for(const node of [...container.children] as HTMLElement[]){
+  const gap=node.classList.contains('sq-ellipsis')?`e${existingGap++}`:undefined;
+  const key=node.dataset.sqKey??gap;
+  if(!key||!node.matches('button,a,.sq-ellipsis'))continue;
+  if(entries.has(key)){node.remove();continue;}
+  node.dataset.sqKey=key;entries.set(key,node);
+ }
+ const motion=pageMotion(root,list,viewport);let lastPage:number|undefined;
+ const activatingAnchors=new Set<HTMLElement>();
+ const anchorReleases=new Map<HTMLElement,ReturnType<typeof setTimeout>>();
  function control(key:string,page:number,label:string,text:string,blocked:boolean):HTMLElement {
   const o=c.options,tag=o.hrefForPage?'A':'BUTTON';let node=entries.get(key);
+  const destination=tag==='A'&&!blocked?o.hrefForPage!(page):null;
+  // Native activation reads the original anchor's URL after this callback. A
+  // synchronous value update may give a reused step key a different destination.
+  if(node&&tag==='A'&&activatingAnchors.has(node)&&node.getAttribute('href')!==destination){
+   const replacement=node.cloneNode(true) as HTMLElement;node.replaceWith(replacement);node=replacement;entries.set(key,node);
+  }
   if(node?.tagName!==tag){node?.remove();node=document.createElement(tag.toLowerCase());entries.set(key,node);node.className='sq-page-key';node.dataset.sqKey=key;node.innerHTML='<span class="sq-key-copy"></span>';}
   node.dataset.page=String(page);node.dataset.sqRole=key==='prev'||key==='next'?'step':'page';node.setAttribute('aria-label',label);node.toggleAttribute('data-blocked',blocked);
-  if(tag==='A'){const a=node as HTMLAnchorElement;if(blocked){a.removeAttribute('href');a.tabIndex=-1;a.setAttribute('aria-disabled','true');}else{a.setAttribute('href',o.hrefForPage!(page));a.removeAttribute('aria-disabled');a.removeAttribute('tabindex');}}
+  if(tag==='A'){const a=node as HTMLAnchorElement;if(blocked){a.removeAttribute('href');a.tabIndex=-1;a.setAttribute('aria-disabled','true');}else{a.setAttribute('href',destination!);a.removeAttribute('aria-disabled');a.removeAttribute('tabindex');}}
   else{(node as HTMLButtonElement).type='button';(node as HTMLButtonElement).disabled=blocked;}
   const copy=q(node,'.sq-key-copy');if(copy.textContent!==text)copy.textContent=text;
   if(key===`p${c.data}`)node.setAttribute('aria-current','page');else node.removeAttribute('aria-current');
@@ -39,7 +57,7 @@ export function mountPagination(root:HTMLElement,config:FoundationConfig,options
   const keep=new Set(['prev','next']),nodes:HTMLElement[]=[];let ellipsis=0;
   for(const item of pageItems(page,total)){
    const key=item==='…'?`e${ellipsis++}`:`p${item}`;keep.add(key);
-   if(item==='…'){let el=entries.get(key);if(!el){el=document.createElement('span');el.className='ff-ellipsis sq-ellipsis';el.textContent='…';el.setAttribute('aria-hidden','true');entries.set(key,el);}nodes.push(el);}
+   if(item==='…'){let el=entries.get(key);if(!el){el=document.createElement('span');el.className='ff-ellipsis sq-ellipsis';el.dataset.sqKey=key;el.textContent='…';el.setAttribute('aria-hidden','true');entries.set(key,el);}nodes.push(el);}
    else nodes.push(control(key,item,`ページ ${item}`,String(item).padStart(2,'0'),blocked));
   }
   for(const [key,node]of entries)if(!keep.has(key)){node.remove();entries.delete(key);}
@@ -49,7 +67,8 @@ export function mountPagination(root:HTMLElement,config:FoundationConfig,options
   q(root,'[data-sq-page]').textContent=String(page).padStart(2,'0');q(root,'[data-sq-total]').textContent=`/ ${total} ページ`;
   root.style.setProperty('--sq-progress',String(total===1?1:(page-1)/(total-1)));
   root.dataset.direction=lastPage!==undefined&&page<lastPage?'back':'forward';motion.pause(!!c.options.paused);
-  motion.measure(reason==='initial'||reason==='options',reason==='value'&&!!focusKey);
+  // A committed page must be visible on initial mount and external value updates too.
+  motion.measure(reason==='initial'||reason==='options',true);
   if(focusKey){const target=entries.get(focusKey);if(target?.matches('button:not(:disabled),a[href]')){if(document.activeElement!==target)target.focus({preventScroll:true});}else entries.get(`p${page}`)?.focus({preventScroll:true});}
   lastPage=page;
  };
@@ -58,11 +77,17 @@ export function mountPagination(root:HTMLElement,config:FoundationConfig,options
   if(node.hasAttribute('data-blocked')||c.options.disabled||c.options.readOnly){e.preventDefault();return;}
   if(node.tagName==='A'){
    if(e.metaKey||e.ctrlKey||e.altKey||e.shiftKey||e.button!==0)return;
-   if(!e.defaultPrevented)c.options.onDataChange?.(Number(node.dataset.page));
+   activatingAnchors.add(node);clearTimeout(anchorReleases.get(node));
+   try{if(!e.defaultPrevented)c.options.onDataChange?.(Number(node.dataset.page));}
+   finally{
+    // React can commit in a microtask before the native navigation. Protect
+    // the clicked destination through this event task, including that commit.
+    if(!c.dead)anchorReleases.set(node,setTimeout(()=>{activatingAnchors.delete(node);anchorReleases.delete(node);},0));
+   }
    return; // no preventDefault: destination and browser/router own navigation
   }
   if(Number(node.dataset.page)!==c.data)c.send(Number(node.dataset.page));else motion.pulse();
  });
  c.on(nav,'pointerover',e=>{const node=(e.target as Element).closest<HTMLElement>('[data-page]');if(node&&!node.hasAttribute('data-blocked')&&!(e as PointerEvent).relatedTarget)motion.pulse();});
- c.cleanup(()=>motion.destroy());c.sync('initial');return c;
+ c.cleanup(()=>{for(const timer of anchorReleases.values())clearTimeout(timer);anchorReleases.clear();activatingAnchors.clear();motion.destroy();});c.sync('initial');return c;
 }

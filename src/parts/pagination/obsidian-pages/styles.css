@@ -5,3 +5,13 @@
   --sq-bg: #16212b; --sq-ink: #e0e7ed; --sq-muted: #a4b4c1;
   --sq-a: #c8d5da; --sq-b: #8fabb8; --sq-line: color-mix(in srgb,#c8d5da,transparent 66%);
 }
+
+/* Design review: readable page keys and a material-specific committed state. */
+.sop-foundation.sop-obsidian-pages.sop-obsidian-pages .sq-pages .sq-page-key{font-size:13px}
+.sop-foundation.sop-obsidian-pages.sop-obsidian-pages .sq-pager{border-radius:2px 18px 2px 2px;border-inline-end:5px solid #596c7b}
+.sop-foundation.sop-obsidian-pages.sop-obsidian-pages .sq-page-folio{font-size:28px}
+.sop-foundation.sop-obsidian-pages.sop-obsidian-pages .sq-pages .sq-page-key[aria-current=page]::after{height:4px;clip-path:polygon(0 0,100% 0,70% 100%,0 100%)}
+.sop-foundation.sop-obsidian-pages.sop-obsidian-pages .sq-progress-rail{transform:none}
+.sop-foundation.sop-obsidian-pages.sop-obsidian-pages .sq-key-copy{font-weight:600}
+
+.sop-foundation.sop-obsidian-pages.sop-obsidian-pages .sq-pages [data-sq-role=step]{font-size:22px}
