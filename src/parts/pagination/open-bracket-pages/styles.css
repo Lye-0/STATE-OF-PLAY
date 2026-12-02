@@ -1,5 +1,5 @@
 @import "../../../shared/foundation/base.css";
-/* 高さを48pxずらした二つの開いた支持括弧が、一枚の実索引紙の上下を互い違いに受けるページ送り。34px幅/12px厚の曲げ材の両端が、26px内側にある読む紙へ各8px重なる。左上と右下が別の高さで受け、閉じた外枠を作らない。紙とnative番号は固定し、RTLでは曲げ材全体を一度だけ鏡映して内向きの受けを保つ。 */
+/* 前後の送り操作そのものが保持具となり、中央の番号レールを挟むページ送り。 */
 
 .sop-foundation.sop-open-bracket-pages.sop-open-bracket-pages{--paper:#f7f1e6;--ink:#554b3e;--muted:#796c59;--accent:#805e3b;--edge:#d5c4a6;--ff-base:var(--paper);--ff-panel:var(--paper);--ff-ink:var(--ink);--ff-muted:var(--muted);--ff-accent:var(--accent);--ff-accent2:var(--accent);--ff-line:var(--edge);color:var(--ink);color-scheme:light;max-width:min(100%,380px);width:100%;min-width:0;background:var(--paper);padding:18px;container-type:inline-size;overflow-wrap:anywhere}
 .sop-foundation.sop-open-bracket-pages.sop-open-bracket-pages,.sop-foundation.sop-open-bracket-pages.sop-open-bracket-pages *,.sop-foundation.sop-open-bracket-pages.sop-open-bracket-pages *::before,.sop-foundation.sop-open-bracket-pages.sop-open-bracket-pages *::after{box-sizing:border-box}
@@ -46,3 +46,33 @@
 .sop-foundation.sop-open-bracket-pages.sop-open-bracket-pages:dir(rtl) .ff-page-window::before{transform:scaleX(-1)}
 .sop-foundation.sop-open-bracket-pages.sop-open-bracket-pages:dir(rtl) .ff-page-window::after{transform:none}
 @container(max-width:300px){.sop-foundation.sop-open-bracket-pages.sop-open-bracket-pages .ff-pages[data-layout=anchored]>.ff-page-window{padding-inline:26px}}
+
+/* Compact pagination: retain material identity without a full-height index. */
+.sop-foundation.sop-open-bracket-pages.sop-open-bracket-pages .ff-pages[data-layout=anchored]>.ff-page-window{display:flex;align-items:center;gap:3px;padding:8px 14px;min-height:0;overflow-x:auto;overflow-y:hidden;background:transparent}
+.sop-foundation.sop-open-bracket-pages.sop-open-bracket-pages .ff-page-window::before{inset:0 auto 0 0;width:10px;border-width:3px;border-radius:8px 0 0 8px}
+.sop-foundation.sop-open-bracket-pages.sop-open-bracket-pages .ff-page-window::after{inset:0 0 0 auto;width:10px;border-width:3px;border-radius:8px 0 0 8px}
+.sop-foundation.sop-open-bracket-pages.sop-open-bracket-pages .ff-page-window :is(button,a){flex:1 0 30px;width:auto;height:44px;font-size:13px}
+.sop-foundation.sop-open-bracket-pages.sop-open-bracket-pages .ff-ellipsis{flex:0 0 14px;height:44px}
+
+/* Independent material structure after design review. */
+.sop-foundation.sop-open-bracket-pages.sop-open-bracket-pages .ff-page-window::before,.sop-foundation.sop-open-bracket-pages.sop-open-bracket-pages .ff-page-window::after{display:none}
+.sop-foundation.sop-open-bracket-pages.sop-open-bracket-pages .ff-pages[data-layout=anchored]>.ff-page-window{padding-inline:0;gap:5px}
+.sop-foundation.sop-open-bracket-pages.sop-open-bracket-pages .ff-page-window :is(button,a){border-bottom:0;position:relative}
+.sop-foundation.sop-open-bracket-pages.sop-open-bracket-pages .ff-page-window [aria-current=page]{background:#e4f0f3;border:0;font-weight:700}
+.sop-foundation.sop-open-bracket-pages.sop-open-bracket-pages .ff-page-window [aria-current=page]::before,.sop-foundation.sop-open-bracket-pages.sop-open-bracket-pages .ff-page-window [aria-current=page]::after{display:block;position:absolute;content:"";top:0;bottom:0;width:9px;border:3px solid #4c8296;z-index:0;pointer-events:none;background:none;transform:none}
+.sop-foundation.sop-open-bracket-pages.sop-open-bracket-pages .ff-page-window [aria-current=page]::before{left:0;border-right:0;border-radius:10px 0 0 10px}
+.sop-foundation.sop-open-bracket-pages.sop-open-bracket-pages .ff-page-window [aria-current=page]::after{right:0;border-left:0;border-radius:0 10px 10px 0}
+.sop-foundation.sop-open-bracket-pages.sop-open-bracket-pages .ff-pages[data-layout=anchored]>:is(button,a){border-inline:0;border-bottom:2px solid #90b5c4}
+
+/* The two actual stepping controls hold the page rail like an open clamp. */
+.sop-foundation.sop-open-bracket-pages.sop-open-bracket-pages .ff-pages[data-layout=anchored]{grid-template-columns:40px minmax(0,1fr) 40px;gap:0;align-items:center;padding:12px 0}
+.sop-foundation.sop-open-bracket-pages.sop-open-bracket-pages .ff-pages[data-layout=anchored]>.ff-page-window{grid-column:2;grid-row:1;display:flex;flex-wrap:wrap;gap:4px;padding:8px 0;background:linear-gradient(#c9dfe6,#c9dfe6) center/100% 3px no-repeat}
+.sop-foundation.sop-open-bracket-pages.sop-open-bracket-pages .ff-page-window :is(button,a){flex:1 0 30px;background:#f0f8f9;height:40px}
+.sop-foundation.sop-open-bracket-pages.sop-open-bracket-pages .ff-page-window [aria-current=page]{background:#407588;color:#fff;box-shadow:0 4px 0 #244f60;transform:translateY(-3px)}
+.sop-foundation.sop-open-bracket-pages.sop-open-bracket-pages .ff-page-window [aria-current=page]::before,.sop-foundation.sop-open-bracket-pages.sop-open-bracket-pages .ff-page-window [aria-current=page]::after{display:none}
+.sop-foundation.sop-open-bracket-pages.sop-open-bracket-pages .ff-pages[data-layout=anchored]>:is(button,a){grid-row:1;height:88px;width:40px;background:linear-gradient(90deg,#a6c7d4,#e1eef2);border:0;border-block:8px solid #89aebf;font-size:24px;box-shadow:inset 0 -3px #fff6}
+.sop-foundation.sop-open-bracket-pages.sop-open-bracket-pages .ff-pages[data-layout=anchored]>:first-child{grid-column:1;border-inline-start:8px solid #648e9f;border-radius:18px 0 0 18px}
+.sop-foundation.sop-open-bracket-pages.sop-open-bracket-pages .ff-pages[data-layout=anchored]>:last-child{grid-column:3;border-inline-end:8px solid #648e9f;border-radius:0 18px 18px 0}
+/* A continuous rail remains continuous when four-digit labels need more room. */
+.sop-foundation.sop-open-bracket-pages.sop-open-bracket-pages .ff-pages[data-layout=anchored]>.ff-page-window{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden}
+.sop-foundation.sop-open-bracket-pages.sop-open-bracket-pages .ff-page-window :is(button,a){flex:1 0 38px}

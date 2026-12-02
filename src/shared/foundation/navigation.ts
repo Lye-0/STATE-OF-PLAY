@@ -20,7 +20,7 @@ export function mountPagination(root:HTMLElement,config:FoundationConfig,options
   const items=pageItems(page,total).map(item=>item==='…'?'<span class="ff-ellipsis" aria-hidden="true">…</span>':control(item,`ページ ${item}`,String(item).padStart(2,'0'))).join('');
   nav.dataset.layout=o.paginationLayout??'inline';
   nav.innerHTML=control(Math.max(1,page-1),'前のページ','‹',page===1)+(o.paginationLayout==='anchored'?`<div class="ff-page-window">${items}</div>`:items)+control(Math.min(total,page+1),'次のページ','›',page===total);
-  if(focused&&o.paginationLayout==='anchored'){
+  if(focused&&(o.paginationLayout==='anchored'||!config.id.startsWith('lgc-pagination-'))){
    const target=[...nav.querySelectorAll<HTMLElement>('[aria-label]')].find(e=>e.getAttribute('aria-label')===focused&&!e.matches(':disabled,[aria-disabled=true]'))??nav.querySelector<HTMLElement>('[aria-current=page]');
    target?.focus({preventScroll:true});
   }

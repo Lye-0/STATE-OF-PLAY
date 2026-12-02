@@ -66,3 +66,10 @@
 /* Header tracks include the full navigation buttons. */
 .sop-foundation.sop-desk-blotter-calendar.sop-desk-blotter-calendar .ff-calendar-header{display:grid;grid-template-columns:40px minmax(0,1fr) 40px;height:auto}
 .sop-foundation.sop-desk-blotter-calendar.sop-desk-blotter-calendar .ff-calendar-header strong{min-width:0;text-align:center}
+
+/* Keep the blotter's two rollers, but give the date grid the visual priority. */
+.sop-foundation.sop-desk-blotter-calendar.sop-desk-blotter-calendar .ff-floating.ff-calendar{padding:27px 16px 25px}
+.sop-foundation.sop-desk-blotter-calendar.sop-desk-blotter-calendar .ff-calendar::before{top:8px;height:10px}
+.sop-foundation.sop-desk-blotter-calendar.sop-desk-blotter-calendar .ff-calendar::after{bottom:8px;height:10px}
+.sop-foundation.sop-desk-blotter-calendar.sop-desk-blotter-calendar .ff-calendar-header{padding-bottom:8px;margin-bottom:8px}
+.sop-foundation.sop-desk-blotter-calendar.sop-desk-blotter-calendar .ff-calendar-grid button{font-size:14px;font-weight:600}
