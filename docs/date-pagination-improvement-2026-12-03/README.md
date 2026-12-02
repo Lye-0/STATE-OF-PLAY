@@ -10,6 +10,6 @@
 
 ## 継続中
 
-後続8種類は機能検査後、デザインを独立再検査中。index-month-calendar / perpetual-desk-calendar / stitched-index-pagesは差戻し。日時選択10種類の別バッチは作者実装段階、未承認。対象別状態はprogress.json。
+第2バッチ8種類は差戻しを反映して最終独立合格。batch-02.html、reviews/batch-02.md、64通りの配布ソース照合を記録。第3バッチ10種類も70ケースと独立デザインレビューに合格し、80通りの配布ソースとbatch-03.htmlを確認済み。以降のバッチは継続中。対象別状態はprogress.json。
 
 全体の本番ビルド、最終配布検証、全件結果HTMLは継続中。Actions結果はpush後に追跡しない。未承認の変更を第1バッチのコミットに混ぜない。
