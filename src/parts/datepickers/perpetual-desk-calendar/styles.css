@@ -1,5 +1,5 @@
 @import "../../../shared/foundation/base.css";
-/* 二つの開いた三角支持脚で、実際の月の紙面を卓上へ立てる日付選択。月の枠と下の色帯を廃止し、102pxの左右の二脚と82pxの空いた下方を作る。支持脚は暦の読む面へ20px重なり、三角の内部は背景へ抜ける。日付と操作は支えから離れた上の面に固定する。 */
+/* 二本の留め輪が月見出しを支え、紙の週面と選択日で読む位置を示す卓上暦。 */
 
 .sop-foundation.sop-perpetual-desk-calendar.sop-perpetual-desk-calendar{--paper:#fbf1dc;--ink:#775d3f;--muted:#8d7759;--accent:#b08c59;--edge:#d4bd96;--ff-base:var(--paper);--ff-panel:var(--paper);--ff-ink:var(--ink);--ff-muted:var(--muted);--ff-accent:var(--accent);--ff-accent2:var(--accent);--ff-line:var(--edge);--ff-radius:0;color:var(--ink);color-scheme:light;max-width:min(100%,380px);width:100%;min-width:0;padding:18px;background:var(--paper);overflow-wrap:anywhere;container-type:inline-size}
 .sop-foundation.sop-perpetual-desk-calendar.sop-perpetual-desk-calendar,.sop-foundation.sop-perpetual-desk-calendar.sop-perpetual-desk-calendar *,.sop-foundation.sop-perpetual-desk-calendar.sop-perpetual-desk-calendar *::before,.sop-foundation.sop-perpetual-desk-calendar.sop-perpetual-desk-calendar *::after{box-sizing:border-box}
@@ -66,3 +66,27 @@
 /* Header tracks include the full navigation buttons. */
 .sop-foundation.sop-perpetual-desk-calendar.sop-perpetual-desk-calendar .ff-calendar-header{display:grid;grid-template-columns:40px minmax(0,1fr) 40px;height:auto}
 .sop-foundation.sop-perpetual-desk-calendar.sop-perpetual-desk-calendar .ff-calendar-header strong{min-width:0;text-align:center}
+
+/* Design review: connect the material structure to the actual selection. */
+.sop-foundation.sop-perpetual-desk-calendar.sop-perpetual-desk-calendar .ff-floating.ff-calendar{padding:28px 16px 22px;background:linear-gradient(#b69a6e 0 12px,#fff7e7 12px calc(100% - 10px),#c8ae84 calc(100% - 10px));border-bottom:7px solid #8b7049}
+.sop-foundation.sop-perpetual-desk-calendar.sop-perpetual-desk-calendar .ff-calendar-header{position:relative;border-bottom:2px solid #d8c39e;padding:0 0 12px}
+.sop-foundation.sop-perpetual-desk-calendar.sop-perpetual-desk-calendar .ff-calendar-header::before,.sop-foundation.sop-perpetual-desk-calendar.sop-perpetual-desk-calendar .ff-calendar-header::after{content:"";display:block;position:absolute;top:-22px;width:9px;height:20px;border:2px solid #84673e;border-radius:7px;background:#e3cfac;pointer-events:none}
+.sop-foundation.sop-perpetual-desk-calendar.sop-perpetual-desk-calendar .ff-calendar-header::before{left:25%}
+.sop-foundation.sop-perpetual-desk-calendar.sop-perpetual-desk-calendar .ff-calendar-header::after{right:25%}
+.sop-foundation.sop-perpetual-desk-calendar.sop-perpetual-desk-calendar .ff-calendar-header strong{font-size:19px;background:#fff9ed;padding:6px 10px;box-shadow:0 3px #ddc9a7}
+.sop-foundation.sop-perpetual-desk-calendar.sop-perpetual-desk-calendar .ff-calendar-grid button{font-size:14px;font-weight:600}
+.sop-foundation.sop-perpetual-desk-calendar.sop-perpetual-desk-calendar .ff-calendar-grid [role=row]{border-bottom:1px solid #e8d9be}
+.sop-foundation.sop-perpetual-desk-calendar.sop-perpetual-desk-calendar .ff-calendar-grid button[data-selected=true]{background:#8d6b3c;color:#fff;border-bottom:4px solid #654923}
+
+/* A shallow back and foot support the real paper; month controls are its turning grips. */
+.sop-foundation.sop-perpetual-desk-calendar.sop-perpetual-desk-calendar .ff-floating.ff-calendar{padding:24px 16px 28px;background:linear-gradient(100deg,#c8b18c,#a98a5c);border:0;border-bottom:8px solid #806442;border-radius:5px 5px 2px 2px;isolation:isolate}
+.sop-foundation.sop-perpetual-desk-calendar.sop-perpetual-desk-calendar .ff-calendar::before{display:block;position:absolute;inset:auto 8px 0;height:18px;background:#8a6b44;clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 100%,0 100%);z-index:-1}
+.sop-foundation.sop-perpetual-desk-calendar.sop-perpetual-desk-calendar .ff-calendar::after{display:none}
+.sop-foundation.sop-perpetual-desk-calendar.sop-perpetual-desk-calendar .ff-calendar-header{position:relative;padding:12px 0 10px;margin:0;background:#fff9ec;border:0;box-shadow:0 -5px #ead8b9,0 -8px #d6bd96;gap:0;grid-template-columns:40px minmax(0,1fr) 40px}
+.sop-foundation.sop-perpetual-desk-calendar.sop-perpetual-desk-calendar .ff-calendar-header::before,.sop-foundation.sop-perpetual-desk-calendar.sop-perpetual-desk-calendar .ff-calendar-header::after{display:none}
+.sop-foundation.sop-perpetual-desk-calendar.sop-perpetual-desk-calendar .ff-calendar-header strong{background:none;box-shadow:none;padding:0;font-size:20px}
+.sop-foundation.sop-perpetual-desk-calendar.sop-perpetual-desk-calendar .ff-calendar-header button{height:44px;background:#e6d3b2;border:0;border-bottom:5px solid #b79a6b;border-radius:0;color:#59452c}
+.sop-foundation.sop-perpetual-desk-calendar.sop-perpetual-desk-calendar .ff-weekdays{margin:0;padding-block:8px;background:#fff9ec}
+.sop-foundation.sop-perpetual-desk-calendar.sop-perpetual-desk-calendar .ff-calendar-grid{padding:0 4px 8px;background:#fff9ec;border-bottom:5px solid #ddc49c;box-shadow:0 3px #f3e4c9,0 6px #c5a77a}
+.sop-foundation.sop-perpetual-desk-calendar.sop-perpetual-desk-calendar .ff-calendar footer{margin-top:14px;border-top:0}
+.sop-foundation.sop-perpetual-desk-calendar.sop-perpetual-desk-calendar .ff-calendar::before{width:auto}

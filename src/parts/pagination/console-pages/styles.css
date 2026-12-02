@@ -1,5 +1,5 @@
 @import "../../../shared/foundation/base.css";
-/* 成形された操作卓へ、実表示ページごとのキーと前後の二本のレバーを取り付けるページ送り。青い番号面と濃い矩形矢印を廃止し、18pxの切った肩と12/10/16pxの筐体小口、三面の実番号キー、64pxの実前後レバーと中空の軸受へ作り直す。数字と矢印は静止し、現在キーの実色だけが変わる。 */
+/* 小型操作卓の番号キーを、左右の実際に押せる送りレバーが支えるページ送り。 */
 
 .sop-foundation.sop-console-pages.sop-console-pages{--paper:#f7f1e6;--ink:#554b3e;--muted:#796c59;--accent:#805e3b;--edge:#d5c4a6;--ff-base:var(--paper);--ff-panel:var(--paper);--ff-ink:var(--ink);--ff-muted:var(--muted);--ff-accent:var(--accent);--ff-accent2:var(--accent);--ff-line:var(--edge);color:var(--ink);color-scheme:light;max-width:min(100%,380px);width:100%;min-width:0;background:var(--paper);padding:18px;container-type:inline-size;overflow-wrap:anywhere}
 .sop-foundation.sop-console-pages.sop-console-pages,.sop-foundation.sop-console-pages.sop-console-pages *,.sop-foundation.sop-console-pages.sop-console-pages *::before,.sop-foundation.sop-console-pages.sop-console-pages *::after{box-sizing:border-box}
@@ -42,3 +42,11 @@
 .sop-foundation.sop-console-pages.sop-console-pages .ff-page-window :is(button,a){border-inline-width:2px}
 @container(max-width:340px){.sop-foundation.sop-console-pages.sop-console-pages .ff-pages[data-layout=anchored]>.ff-page-window{grid-template-columns:repeat(4,minmax(0,1fr));min-height:100px}}
 @container(max-width:240px){.sop-foundation.sop-console-pages.sop-console-pages .ff-pages[data-layout=anchored]>.ff-page-window{grid-template-columns:repeat(3,minmax(0,1fr));min-height:152px}}
+
+/* Design review: connect the material structure to the actual selection. */
+.sop-foundation.sop-console-pages.sop-console-pages .ff-pages[data-layout=anchored]{grid-template-columns:40px minmax(0,1fr) 40px;align-items:center;gap:8px;padding:14px 8px}
+.sop-foundation.sop-console-pages.sop-console-pages .ff-pages[data-layout=anchored]>.ff-page-window{display:flex;grid-column:2;grid-row:1;overflow:auto;min-height:0;gap:3px;padding:4px 0}
+.sop-foundation.sop-console-pages.sop-console-pages .ff-page-window :is(button,a){flex:1 0 38px;width:auto;height:44px;border-top-width:3px;border-bottom-width:5px;font-size:13px}
+.sop-foundation.sop-console-pages.sop-console-pages .ff-ellipsis{flex:0 0 14px;height:44px}
+.sop-foundation.sop-console-pages.sop-console-pages .ff-pages[data-layout=anchored]>:is(button,a){grid-row:1;height:64px}
+.sop-foundation.sop-console-pages.sop-console-pages .ff-pages::before{border-width:6px 5px 8px;clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 12px,100% 100%,0 100%,0 12px)}
