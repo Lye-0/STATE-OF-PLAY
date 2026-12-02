@@ -53,3 +53,10 @@
 .sop-foundation.sop-stitched-planner.sop-stitched-planner:dir(rtl) .ff-calendar-grid [role=row]::before,.sop-foundation.sop-stitched-planner.sop-stitched-planner:dir(rtl) .ff-calendar-grid [role=row]::after{transform:scaleX(-1)}
 
 @media(forced-colors:active){.sop-foundation.sop-stitched-planner.sop-stitched-planner .ff-calendar-grid::before,.sop-foundation.sop-stitched-planner.sop-stitched-planner .ff-calendar-grid::after,.sop-foundation.sop-stitched-planner.sop-stitched-planner .ff-calendar-grid [role=row]::before,.sop-foundation.sop-stitched-planner.sop-stitched-planner .ff-calendar-grid [role=row]::after{display:none!important}.sop-foundation.sop-stitched-planner.sop-stitched-planner .ff-calendar-grid [role=row]{background:Canvas!important}.sop-foundation.sop-stitched-planner.sop-stitched-planner .ff-calendar-grid button{border-color:ButtonText!important;clip-path:none!important}}
+
+/* Keep binding, orbit, fold and recess cues around the actual readable calendar. */
+.sop-foundation.sop-stitched-planner.sop-stitched-planner .ff-calendar-grid [role=row]{padding-block:2px;margin-block:2px;background:#fff5fa;box-shadow:0 1px #d9bdce}
+.sop-foundation.sop-stitched-planner.sop-stitched-planner .ff-calendar-grid [role=row]::before{opacity:.5}
+.sop-foundation.sop-stitched-planner.sop-stitched-planner .ff-calendar-grid button{font-size:14px;font-weight:600}
+.sop-foundation.sop-stitched-planner.sop-stitched-planner .ff-calendar-grid button[data-selected=true]{background:#8e5f7b;color:#fff;border:0;border-bottom:3px solid #5f3b51}
+.sop-foundation.sop-stitched-planner.sop-stitched-planner .ff-calendar-header strong{font-size:19px;border-bottom-width:2px;padding-block:5px}
