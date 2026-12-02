@@ -10,3 +10,14 @@
 
 /* Visual review: composition and state separation. */
 .sop-foundation.sop-split-level-pages .ff-pages{border:0;background:transparent;border-top:1px solid var(--ff-line);border-bottom:1px solid var(--ff-line);padding:15px 0 22px;gap:6px}.sop-foundation.sop-split-level-pages .ff-pages a,.sop-foundation.sop-split-level-pages .ff-pages button{border:0;border-bottom:4px solid var(--ff-line);border-radius:0;min-height:45px;background:transparent}.sop-foundation.sop-split-level-pages .ff-pages [data-page]:nth-child(2n){transform:translateY(10px)}.sop-foundation.sop-split-level-pages .ff-pages [aria-current]{background:#b5c99a;color:#20301d;border-top:3px solid var(--ff-line);border-bottom-width:9px;transform:translateY(-5px)}
+
+/* Per-part density and material state; real labels and targets remain stable. */
+.sop-foundation.sop-split-level-pages.sop-split-level-pages .ff-pages{padding:13px 5px 8px;border-bottom-width:4px}
+.sop-foundation.sop-split-level-pages.sop-split-level-pages .ff-pages :is(button,a){font-size:13px;min-width:34px;min-height:42px;transform:none;position:relative;isolation:isolate}
+.sop-foundation.sop-split-level-pages.sop-split-level-pages .ff-pages [aria-current=page]{position:relative;isolation:isolate;transform:none;background:none;box-shadow:none;color:#263b22;font-weight:700}
+.sop-foundation.sop-split-level-pages.sop-split-level-pages .ff-pages [aria-current=page]::before{content:"";position:absolute;inset:-5px 0 5px;background:#c1d0a7;border-bottom:7px solid #718258;z-index:-1;pointer-events:none}
+.sop-foundation.sop-split-level-pages.sop-split-level-pages .ff-page-info{margin-top:6px}
+.sop-foundation.sop-split-level-pages.sop-split-level-pages .ff-page-info strong{font-size:22px}
+
+.sop-foundation.sop-split-level-pages.sop-split-level-pages .ff-pages [data-page]:nth-child(2n):not([aria-current=page])::before{content:"";position:absolute;inset:7px 0 -7px;background:#4a6140;border-bottom:4px solid #859b75;z-index:-1;pointer-events:none}
+.sop-foundation.sop-split-level-pages.sop-split-level-pages .ff-pages [data-page]{transform:none}

@@ -10,3 +10,9 @@
 
 /* Visual review: composition and state separation. */
 .sop-foundation.sop-cog-register-pages .ff-pages{border:0;background:transparent;border-top:6px double var(--ff-line);border-bottom:6px double var(--ff-line);padding-block:11px;gap:0}.sop-foundation.sop-cog-register-pages .ff-pages a,.sop-foundation.sop-cog-register-pages .ff-pages button{border-right:5px solid var(--ff-base);border-left:1px solid var(--ff-line);border-top:0;border-bottom:0;border-radius:0;min-height:51px;box-shadow:inset 0 9px #ae986c,inset 0 12px #332b21;background:#51482e;font:13px Consolas}.sop-foundation.sop-cog-register-pages .ff-pages [aria-current]{box-shadow:inset 0 9px #e3cca0,inset 0 12px #332b21;background:#a99167;color:#222819}.sop-foundation.sop-cog-register-pages .ff-page-info{font-family:Consolas}
+
+/* Per-part density and material state; real labels and targets remain stable. */
+.sop-foundation.sop-cog-register-pages.sop-cog-register-pages .ff-pages{border-top:4px solid #9d8a69;padding-block:10px;gap:4px}
+.sop-foundation.sop-cog-register-pages.sop-cog-register-pages .ff-pages :is(button,a){font-size:13px;min-width:34px;padding:12px 7px 7px;min-height:46px}
+.sop-foundation.sop-cog-register-pages.sop-cog-register-pages .ff-pages [aria-current=page]{position:relative;transform:none;background:linear-gradient(#ded0ad 0 7px,#b9a27b 7px);color:#302d23;box-shadow:inset 0 5px #725a39}
+.sop-foundation.sop-cog-register-pages.sop-cog-register-pages .ff-pages [aria-current=page]::after{content:"";position:absolute;left:calc(50% - 4px);top:-6px;width:8px;height:10px;background:#d6c29b;border-inline:2px solid #7f6845;pointer-events:none}

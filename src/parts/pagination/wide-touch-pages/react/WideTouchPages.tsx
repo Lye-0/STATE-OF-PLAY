@@ -11,7 +11,8 @@ const config: FoundationConfig = {
   "label": "コレクションをめくる",
   "description": "",
   "defaultValue": 4,
-  "totalPages": 12
+  "totalPages": 12,
+  "paginationLayout": "anchored"
 };
 export type WideTouchPagesProps = FoundationProps;
 /** Wide Touch Pages: Bタイプ。元の外観と、ネイティブ操作を保つ独立したDOM領域。 */

@@ -55,3 +55,13 @@
 .sop-foundation.sop-shuttle-key-pages.sop-shuttle-key-pages .ff-pages[data-layout=anchored]>:is(button,a){border:0;border-inline:2px solid #99b6c2;background:#d9e7e8;border-radius:2px;height:44px}
 
 }
+
+/* Per-part density and material state; real labels and targets remain stable. */
+.sop-foundation.sop-shuttle-key-pages.sop-shuttle-key-pages .ff-pages[data-layout=anchored]{grid-template-columns:36px minmax(0,1fr) 36px;align-items:center;gap:5px}
+.sop-foundation.sop-shuttle-key-pages.sop-shuttle-key-pages .ff-pages[data-layout=anchored]>.ff-page-window{grid-column:2;grid-row:1;padding-block:6px 8px}
+.sop-foundation.sop-shuttle-key-pages.sop-shuttle-key-pages .ff-pages[data-layout=anchored]>:is(button,a){grid-row:1;width:36px;height:44px}
+.sop-foundation.sop-shuttle-key-pages.sop-shuttle-key-pages .ff-pages[data-layout=anchored]>:first-child{grid-column:1}
+.sop-foundation.sop-shuttle-key-pages.sop-shuttle-key-pages .ff-pages[data-layout=anchored]>:last-child{grid-column:3}
+.sop-foundation.sop-shuttle-key-pages.sop-shuttle-key-pages .ff-page-window :is(button,a){font-size:13px}
+.sop-foundation.sop-shuttle-key-pages.sop-shuttle-key-pages .ff-page-info{margin-top:6px}
+.sop-foundation.sop-shuttle-key-pages.sop-shuttle-key-pages .ff-page-info strong{font-size:18px}
