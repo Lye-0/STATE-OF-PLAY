@@ -42,6 +42,11 @@
 .sop-choice-list>.sop-choice-item:disabled,.sop-choice-list>.sop-choice-item[aria-disabled=true],.sop-choice-list>.sop-choice-item[data-disabled=true]{opacity:.4;cursor:not-allowed}
 .sop-choice[data-disabled=true]>.sop-choice-list{opacity:.65}
 .sop-segments>.sop-choice-list{flex-wrap:wrap}
+/* Segments wrap their choices instead of scrolling like tabs. Keep vertical
+   folds, pins and focus rings visible; clip horizontal decorative overshoot
+   without making either axis a scroll container (clip + visible, not auto).
+   Specificity also keeps lazily loaded copies of the base rule from restoring auto. */
+.sop-choice.sop-segments[data-orientation=horizontal]>.sop-choice-list{overflow-x:clip;overflow-y:visible}
 .sop-segments>.sop-choice-list>.sop-choice-item{flex:1 0 auto;min-width:min(100%,90px);max-width:100%}
 .sop-choice-list>.sop-choice-item>input[type=radio]{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:inherit;z-index:3}
 .sop-choice[data-orientation=vertical]>.sop-choice-list{flex-direction:column;overflow:visible}
