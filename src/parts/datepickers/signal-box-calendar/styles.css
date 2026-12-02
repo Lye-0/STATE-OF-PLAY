@@ -9,3 +9,22 @@
 
 /* Open-state review: category-specific anatomy. */
 .sop-foundation.sop-signal-box-calendar .ff-date-fields{padding:17px 12px;border:0;border-top:5px solid #a387b1;border-bottom:5px solid #a387b1;background:repeating-linear-gradient(90deg,#372944 0 29px,#9d7eae22 30px 31px)}.sop-foundation.sop-signal-box-calendar .ff-date-fields input{font:19px Consolas;letter-spacing:-1px}.sop-foundation.sop-signal-box-calendar .ff-calendar{background:#32233f;border:0;border-top:12px solid #836291;border-bottom:12px solid #836291;border-radius:0;padding:18px}.sop-foundation.sop-signal-box-calendar .ff-calendar-header strong{font:17px Consolas;letter-spacing:1px;border:1px solid #9c7dad;padding:10px 12px;background:#251c33}.sop-foundation.sop-signal-box-calendar .ff-calendar-grid button{height:35px;font:12px Consolas;border:1px solid #836a9544;border-radius:2px;background:#493252;box-shadow:inset 0 1px #b38dc133}.sop-foundation.sop-signal-box-calendar .ff-calendar-grid button[data-selected=true]{background:#c3a8d2;color:#322244;border:2px solid #e0c5e7;box-shadow:0 0 0 2px #251933}.sop-foundation.sop-signal-box-calendar .ff-time-picker{padding:15px 0 0;border-top:5px double #9672a6;margin-top:16px}.sop-foundation.sop-signal-box-calendar .ff-time-heading strong{font:30px Consolas;letter-spacing:2px}.sop-foundation.sop-signal-box-calendar .ff-time-column{border-radius:0;border:2px solid #876492;background:#241833;box-shadow:inset 0 3px #0f0c19}.sop-foundation.sop-signal-box-calendar .ff-time-column button{font:14px Consolas;border:1px solid #93739e33;border-radius:1px;margin:5px 0;background:#65487122}
+
+/* Per-part design review: preserve the material, prioritize the reading and selection. */
+.sop-foundation.sop-signal-box-calendar.sop-signal-box-calendar .ff-calendar-grid button{font-size:14px;border-color:transparent;background:transparent;box-shadow:none}
+.sop-foundation.sop-signal-box-calendar.sop-signal-box-calendar .ff-calendar-grid button[data-selected=true]{background:#c3a8d2;color:#322244;border:2px solid #e0c5e7;box-shadow:0 2px #20172b}
+.sop-foundation.sop-signal-box-calendar.sop-signal-box-calendar .ff-calendar{border-block-width:6px}
+.sop-foundation.sop-signal-box-calendar.sop-signal-box-calendar .ff-time-picker{border-top:2px solid #9672a6;margin-top:12px;padding-top:10px}
+.sop-foundation.sop-signal-box-calendar.sop-signal-box-calendar .ff-time-column button{border-color:transparent;margin-block:2px}
+.sop-foundation.sop-signal-box-calendar.sop-signal-box-calendar .ff-calendar-header strong{padding:8px;font-size:17px}
+.sop-foundation.sop-signal-box-calendar.sop-signal-box-calendar .ff-calendar-header button{width:40px;height:40px}
+
+/* Two operating bays replace forty-two competing little boxes. */
+.sop-foundation.sop-signal-box-calendar.sop-signal-box-calendar .ff-calendar [data-calendar-date]{padding:10px 8px;background:#2b1f38;border:1px solid #775b88;border-inline-start:6px solid #8e70a2;border-radius:2px}
+.sop-foundation.sop-signal-box-calendar.sop-signal-box-calendar .ff-calendar-header{gap:6px;padding-bottom:8px;margin-bottom:0}
+.sop-foundation.sop-signal-box-calendar.sop-signal-box-calendar .ff-calendar-header strong{border:0;background:none;padding:4px 0}
+.sop-foundation.sop-signal-box-calendar.sop-signal-box-calendar .ff-time-picker{padding:12px 8px 8px;margin-top:12px;background:#21182d;border:1px solid #664d77;border-inline-start:6px solid #6a557c}
+.sop-foundation.sop-signal-box-calendar.sop-signal-box-calendar .ff-time-column button[aria-selected=true]{position:relative;background:#bba6ce;color:#24182f;border:0;border-inline-start:5px solid #e2d5ec;box-shadow:inset 0 -3px #7b5e93}
+.sop-foundation.sop-signal-box-calendar.sop-signal-box-calendar .ff-calendar-grid button[data-selected=true]{position:relative;border-inline-start:4px solid #ede1f4;box-shadow:inset 0 -3px #765388}
+.sop-foundation.sop-signal-box-calendar.sop-signal-box-calendar .ff-calendar-grid button[data-selected=true]::after{content:"";position:absolute;top:3px;right:3px;width:4px;height:4px;border-radius:50%;background:#30203d;pointer-events:none}
+@media(forced-colors:active){.sop-foundation.sop-signal-box-calendar.sop-signal-box-calendar .ff-calendar [data-calendar-date],.sop-foundation.sop-signal-box-calendar.sop-signal-box-calendar .ff-time-picker{background:Canvas;color:CanvasText;border-color:ButtonText}.sop-foundation.sop-signal-box-calendar.sop-signal-box-calendar .ff-calendar-grid button[data-selected=true]::after{display:none}}

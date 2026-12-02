@@ -62,3 +62,10 @@
 .sop-foundation.sop-stone-grid-calendar.sop-stone-grid-calendar .ff-calendar-grid::after{width:calc((100% - 24px) * 2 / 7 + 14px)}
 .sop-foundation.sop-stone-grid-calendar.sop-stone-grid-calendar .ff-weekdays{background:linear-gradient(90deg,#d2dcba 0 calc((100% - 24px) * 5 / 7 + 8px),#b2c19a calc((100% - 24px) * 5 / 7 + 8px))}
 .sop-foundation.sop-stone-grid-calendar.sop-stone-grid-calendar:dir(rtl) .ff-weekdays{background:linear-gradient(270deg,#d2dcba 0 calc((100% - 24px) * 5 / 7 + 8px),#b2c19a calc((100% - 24px) * 5 / 7 + 8px))}
+
+/* Per-part design review: preserve the material, prioritize the reading and selection. */
+.sop-foundation.sop-stone-grid-calendar.sop-stone-grid-calendar .ff-calendar-grid::before,.sop-foundation.sop-stone-grid-calendar.sop-stone-grid-calendar .ff-calendar-grid::after{opacity:.5}
+.sop-foundation.sop-stone-grid-calendar.sop-stone-grid-calendar .ff-calendar-grid button{font-size:14px;font-weight:600}
+.sop-foundation.sop-stone-grid-calendar.sop-stone-grid-calendar .ff-calendar-grid button[data-selected=true]{background:#536a3f;color:#fff;box-shadow:0 3px #314423}
+.sop-foundation.sop-stone-grid-calendar.sop-stone-grid-calendar .ff-calendar-header strong{font-size:19px}
+.sop-foundation.sop-stone-grid-calendar.sop-stone-grid-calendar .ff-date-fields{border-bottom-width:4px}
