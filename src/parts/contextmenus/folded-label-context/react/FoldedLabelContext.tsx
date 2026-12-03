@@ -3,7 +3,7 @@ import React from 'react';
 import {ContextView,type ContextProps} from '../../../../shared/workbench/context-view';
 import '../styles.css';
 export type { ContextProps as FoldedLabelContextProps };
-/** 実行名と実shortcutを一つの静かな札面へ読むメニュー。紙の折り角や金色の縁を外し、補足の位置と余白で情報をまとめる。 */
+/** 実操作名を保持する小口から読取面がひらく。親の名を端へ残し、子候補も同じ折りへ続くラベル・フォリオ。 */
 export default function FoldedLabelContext(props:ContextProps) {
  return <ContextView hierarchyPreview {...props} skin="folded-label-context" />;
 }

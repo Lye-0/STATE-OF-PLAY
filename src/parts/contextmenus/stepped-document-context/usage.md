@@ -1,6 +1,6 @@
-# Document Dock
+# Cascading Type
 
-実対象と操作を静かなドックへ揃えるメニュー。重なった紙や端の装飾をなくし、実shortcutを上段の小さな照合点として読む。
+実操作名と符号の読み段が、選択位置へ向かって連続する。本文を載せる面を最小限にした可動ドキュメント。
 
 ## 組み込み
 本体フォルダーを既存のコンポーネント置き場へ配置してください。Reactは`SteppedDocumentContext`、通常サイトは`init(root, options)`を使用します。CSSとinternalの必要ファイルを一緒に配置してください。デモ文言やデータは変更できます。examplesとpreviewは実行時に不要です。
