@@ -1,6 +1,6 @@
-# Hinge Menu
+# State Rack
 
-薄い背表紙が起点になり、操作の一覧が一枚の扉として開く。
+実actionの銀色キーとcheckboxの保持スロットを分け、対象の状態と実行する操作を一つの小さなラックで照合するメニュー。
 
 ## 組み込み
 本体フォルダーを既存のコンポーネント置き場へ配置してください。Reactは`HingeContext`、通常サイトは`init(root, options)`を使用します。CSSとinternalの必要ファイルを一緒に配置してください。デモ文言やデータは変更できます。examplesとpreviewは実行時に不要です。

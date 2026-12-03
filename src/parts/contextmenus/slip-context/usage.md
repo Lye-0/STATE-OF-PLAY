@@ -1,6 +1,6 @@
-# Glass Slip
+# Contrast Tabs
 
-厚みのあるガラスが滑り込み、項目間の透明な選択面が移る。
+実actionと状態群を黒と橙の操作タブへ組み、文字・実shortcut・checkedの印が一つの強い小さな面で読めるメニュー。
 
 ## 組み込み
 本体フォルダーを既存のコンポーネント置き場へ配置してください。Reactは`SlipContext`、通常サイトは`init(root, options)`を使用します。CSSとinternalの必要ファイルを一緒に配置してください。デモ文言やデータは変更できます。examplesとpreviewは実行時に不要です。

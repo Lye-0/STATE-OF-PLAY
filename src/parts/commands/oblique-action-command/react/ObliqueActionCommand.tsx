@@ -3,7 +3,7 @@ import React from 'react';
 import {CommandView,type CommandProps} from '../../../../shared/workbench/command-view';
 import '../styles.css';
 export type { CommandProps as ObliqueActionCommandProps };
-/** 候補の左端を斜めの小面で示し、文字の行は水平に保つ。 */
+/** 実際の候補を斜めに切り出した紫とレモン色の舞台へ載せ、選択に合わせて背面の角度が反転するコマンド。 */
 export default function ObliqueActionCommand(props:CommandProps) {
  return <CommandView {...props} skin="oblique-action-command" />;
 }
