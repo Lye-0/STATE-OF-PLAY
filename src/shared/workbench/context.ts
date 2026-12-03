@@ -53,6 +53,8 @@ export function createContextMenu(root:HTMLElement,provided:ContextOptions={}):W
   }
  }
  function position(){positionPanel(panel,point,true);}
+ const panelObserver=typeof ResizeObserver!=='undefined'&&getComputedStyle(root).getPropertyValue('--wb-scene').trim()==='1'?new ResizeObserver(()=>{if(isOpen&&!life.dead)position();}):undefined;
+ panelObserver?.observe(panel);life.cleanup(()=>panelObserver?.disconnect());
  function render(focusID?:string){
   const active=document.activeElement,ownedFocus=active instanceof HTMLElement&&menu.contains(active)?active.closest<HTMLButtonElement>('[data-menu-action]')?.dataset.menuAction:undefined;
   // Decorative layouts use actual action positions, excluding separators.
@@ -65,6 +67,12 @@ export function createContextMenu(root:HTMLElement,provided:ContextOptions={}):W
   menu.style.setProperty('--wb-item-count',String(actions.length));
   menu.dataset.wbItemCount=String(actions.length);menu.dataset.wbCjk=String(actions.every(item=>/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u.test(item.label)));
   menu.dataset.wbCompact=String(actions.length<=8&&(options.targetLabel?.length??0)<=16&&actions.every(item=>item.label.length<=9&&(item.description?.length??0)<=6&&(item.shortcut?.length??0)<=6&&!(item.description&&(item.shortcut||item.children?.length))));
+  // Expressive small collections may let faces extend past a transparent shell.
+  // Dense/long collections instead need one readable scrolling surface.
+  const denseScene=getComputedStyle(root).getPropertyValue('--wb-scene').trim()==='1'&&menu.dataset.wbCompact==='false';
+  panel.style.overflow=denseScene?'auto':'';
+  panel.style.backgroundColor=denseScene?'var(--paper,var(--wb-bg))':'';
+  for(const title of panel.querySelectorAll<HTMLElement>('.wb-context-subject,.wb-context-heading'))title.style.color=denseScene?'var(--ink,var(--wb-ink))':'';
   const beforeScene=scene.capture(trail.length);
   const restoreMotion=preserveItemMotion(menu);
   let group:string|undefined,opened=false,flatIndex=0,actionIndex=0,groupIndex=0;menu.innerHTML=shown.map(item=>{
