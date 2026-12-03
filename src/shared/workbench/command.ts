@@ -34,10 +34,15 @@ export function createCommand(root:HTMLElement,provided:CommandOptions={}):Workb
  function paint(resetSelection=false){
   const previousId=resetSelection?undefined:visible[active]?.id;
   visible=matchItems(trail.at(-1)?.children??items,query);
+  // Presentation geometry follows the current filtered data; it never invents entries.
+  list.style.setProperty('--wb-item-count',String(visible.length));
+  list.style.setProperty('--wb-group-count',String(visible.reduce((count,item,i)=>count+(i===0||visible[i-1].group!==item.group?1:0),0)));
+  list.dataset.wbItemCount=String(visible.length);
+  list.dataset.wbCompact=String(visible.every(item=>item.label.length<=10&&(item.description?.length??0)<=14&&(item.shortcut?.length??0)<=5&&(item.group?.length??0)<=16));
   let html='',group:string|undefined,groupIndex=0;
   visible.forEach((item,i)=>{
-   if(i===0||item.group!==group){if(i>0)html+='</div>';group=item.group;const heading=`${uid}-group-${groupIndex++}`;html+=`<div class="wb-command-batch" ${group?`role="group" aria-labelledby="${heading}"`:''}>${group?`<div class="wb-command-group" id="${heading}" role="presentation">${h(group)}</div>`:''}`;}
-   html+=`<div class="wb-command-option" role="option" id="${uid}-option-${i}" data-command="${h(item.id)}" aria-selected="false" ${item.disabled?'aria-disabled="true"':''}><span class="wb-command-icon">${icon(item.icon??'file')}</span><span class="wb-command-copy"><strong>${h(item.label)}</strong>${item.description?`<small>${h(item.description)}</small>`:''}</span>${item.children?.length?`<span class="wb-command-next">${icon('chevron')}</span>`:item.shortcut?`<kbd>${h(item.shortcut)}</kbd>`:''}</div>`;
+   if(i===0||item.group!==group){if(i>0)html+='</div>';group=item.group;let end=i+1;while(end<visible.length&&visible[end].group===item.group)end++;const heading=`${uid}-group-${groupIndex++}`;html+=`<div class="wb-command-batch" style="--wb-group-index:${groupIndex-1};--wb-group-size:${end-i}" ${group?`role="group" aria-labelledby="${heading}"`:''}>${group?`<div class="wb-command-group" id="${heading}" role="presentation">${h(group)}</div>`:''}`;}
+   html+=`<div class="wb-command-option" role="option" id="${uid}-option-${i}" data-command="${h(item.id)}" style="--wb-item-index:${i}" aria-selected="false" ${item.disabled?'aria-disabled="true"':''}><span class="wb-command-icon">${icon(item.icon??'file')}</span><span class="wb-command-copy"><strong>${h(item.label)}</strong>${item.description?`<small>${h(item.description)}</small>`:''}</span>${item.children?.length?`<span class="wb-command-next">${icon('chevron')}</span>`:item.shortcut?`<kbd>${h(item.shortcut)}</kbd>`:''}</div>`;
   });list.innerHTML=html+(visible.length?'</div>':'');
   active=previousId===undefined?0:visible.findIndex(item=>item.id===previousId);if(active<0)active=0;
   host.querySelector<HTMLElement>('.wb-launch-copy strong')!.textContent=options.label??'コマンドパレット';dialog.querySelector<HTMLElement>('.wb-command-top .wb-eyebrow')!.textContent=options.label??'コマンドパレット';trigger.querySelector('span')!.textContent=options.triggerLabel??'コマンドを探す';

@@ -38,11 +38,15 @@ export function createContextMenu(root:HTMLElement,provided:ContextOptions={}):W
  function position(){positionPanel(panel,point,true);}
  function render(focusID?:string){
   const active=document.activeElement,ownedFocus=active instanceof HTMLElement&&menu.contains(active)?active.closest<HTMLButtonElement>('[data-menu-action]')?.dataset.menuAction:undefined;
-  let group:string|undefined,opened=false,flatIndex=0;menu.innerHTML=current().map(item=>{
+  // Decorative layouts use actual action positions, excluding separators.
+  menu.style.setProperty('--wb-item-count',String(current().filter(item=>item.kind!=='separator').length));
+  menu.dataset.wbItemCount=String(current().filter(item=>item.kind!=='separator').length);
+  menu.dataset.wbCompact=String((options.targetLabel?.length??0)<=16&&current().every(item=>item.label.length<=9&&(item.description?.length??0)<=6&&(item.shortcut?.length??0)<=6&&!(item.description&&(item.shortcut||item.children?.length))));
+  let group:string|undefined,opened=false,flatIndex=0,actionIndex=0;menu.innerHTML=current().map(item=>{
    if(item.kind==='separator'){flatIndex++;const closing=opened?'</div>':'';opened=false;group=undefined;return closing+'<div class="wb-context-separator" role="separator"></div>';}
    const name=item.group??'',changed=!opened||name!==group;const head=changed?`${opened?'</div>':''}<div class="wb-context-batch" ${name?`role="group" aria-label="${h(name)}"`:''}>${name?`<div class="wb-menu-group" role="presentation">${h(name)}</div>`:''}`:'';opened=true;group=name;if(changed&&name)flatIndex++;flatIndex++;
    const check=item.kind==='checkbox'||item.kind==='radio',role=check?`menuitem${item.kind}`:'menuitem';
-   return `${head}<button type="button" role="${role}" data-menu-action="${h(item.id)}" data-menu-flat-index="${flatIndex}" tabindex="-1" ${check?`aria-checked="${!!(options.checked??checked)[item.id]}"`:''} ${item.disabled?'aria-disabled="true"':''} ${item.children?.length?'aria-haspopup="menu" aria-expanded="false"':''} ${item.danger?'data-danger="true"':''}><span class="wb-menu-glyph">${check?((options.checked??checked)[item.id]?icon('check'):'<i></i>'):icon(item.icon)}</span><span class="wb-menu-copy"><strong>${h(item.label)}</strong>${item.description?`<small>${h(item.description)}</small>`:''}</span>${item.children?.length?`<span class="wb-menu-chevron">${icon('chevron')}</span>`:item.shortcut?`<kbd>${h(item.shortcut)}</kbd>`:''}</button>`;
+   return `${head}<button type="button" role="${role}" data-menu-action="${h(item.id)}" data-menu-flat-index="${flatIndex}" style="--wb-item-index:${actionIndex++}" tabindex="-1" ${check?`aria-checked="${!!(options.checked??checked)[item.id]}"`:''} ${item.disabled?'aria-disabled="true"':''} ${item.children?.length?'aria-haspopup="menu" aria-expanded="false"':''} ${item.danger?'data-danger="true"':''}><span class="wb-menu-glyph">${check?((options.checked??checked)[item.id]?icon('check'):'<i></i>'):icon(item.icon)}</span><span class="wb-menu-copy"><strong>${h(item.label)}</strong>${item.description?`<small>${h(item.description)}</small>`:''}</span>${item.children?.length?`<span class="wb-menu-chevron">${icon('chevron')}</span>`:item.shortcut?`<kbd>${h(item.shortcut)}</kbd>`:''}</button>`;
   }).join('')+(opened?'</div>':'');
   host.querySelector<HTMLElement>('.wb-context-subject')!.textContent=trail.at(-1)?.label??options.targetLabel??'選択したアイテム';
   root.dataset.wbContextDepth=String(trail.length);

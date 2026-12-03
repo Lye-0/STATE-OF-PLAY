@@ -1,14 +1,104 @@
 @import "../../../shared/workbench/base.css";
-/* Arc Command: 深いアーチの内側から候補が現れる、建築的なコマンド空間。 */
-.sop-wb.sop-arc-command {--wb-bg:#172128;--wb-surface:#26353e;--wb-ink:#e9eee8;--wb-muted:#aab9bb;--wb-accent:#c0d8c9;--wb-line:#718c8c66;}
-.sop-wb.sop-arc-command .wb-command-launcher {border-radius:110px 110px 16px 16px;background:linear-gradient(180deg,#303840,#141b24);padding-top:40px;text-align:center;border-color:#a5b1ba44;}
-.sop-wb.sop-arc-command .wb-command-symbol {margin-inline:auto;border-radius:50%;background:#869ba41c;}
-.sop-wb.sop-arc-command .wb-command-launch {border-radius:30px;}
-.sop-wb.sop-arc-command .wb-command-dialog {border-radius:50px 50px 15px 15px;background:linear-gradient(160deg,#263039,#0e1924);padding-top:10px;}
-.sop-wb.sop-arc-command .wb-command-dialog[open] {animation:wb-curtain-open .42s cubic-bezier(.16,1,.3,1);}
-.sop-wb.sop-arc-command .wb-command-top {padding-inline:28px;}
-.sop-wb.sop-arc-command .wb-command-group {text-align:center;letter-spacing:.23em;}
-.sop-wb.sop-arc-command .wb-command-option {border-radius:25px;}
-.sop-wb.sop-arc-command .wb-command-option[aria-selected=true] {border-color:#b6c5c26b;}
-.sop-wb.sop-arc-command .wb-art-command {background:radial-gradient(ellipse at 50% 0,#a6bfb922,transparent 60%);}
-@media(prefers-reduced-motion:reduce){.sop-wb.sop-arc-command *,.sop-wb.sop-arc-command *::before,.sop-wb.sop-arc-command *::after{animation:none!important;transition:none!important;}}
+/* 凹んだ実検索口と湾曲した実操作片を銅色の保持面へ収め、選択した候補の曲面だけが青黒いくぼみへ切り替わるコマンドパレット。 */
+.sop-wb.sop-arc-command.sop-arc-command{--paper:#b26c4f;--ink:#271e2d;--muted:#2b171f;--accent:#253f53;--edge:#865342;--wb-bg:var(--paper);--wb-surface:var(--paper);--wb-ink:var(--ink);--wb-muted:var(--muted);--wb-accent:var(--accent);--wb-line:var(--edge);--wb-soft:color-mix(in srgb,var(--accent) 13%,var(--paper));--wb-radius:6px;max-width:520px;width:100%;min-width:0;container-type:inline-size;isolation:isolate;color:var(--ink);color-scheme:light;overflow-wrap:anywhere}
+.sop-wb.sop-arc-command.sop-arc-command *,.sop-wb.sop-arc-command.sop-arc-command *::before,.sop-wb.sop-arc-command.sop-arc-command *::after{box-sizing:border-box}
+.sop-wb.sop-arc-command.sop-arc-command .wb-art,.sop-wb.sop-arc-command.sop-arc-command .wb-command-symbol i{display:none}
+.sop-wb.sop-arc-command.sop-arc-command .wb-command-launcher{position:relative;isolation:isolate;display:grid;grid-template-columns:34px minmax(0,1fr);align-items:start;gap:12px;min-height:0;min-width:0;padding:18px;background:var(--paper);border:1px solid var(--edge);border-radius:6px;box-shadow:none;overflow:visible}
+.sop-wb.sop-arc-command.sop-arc-command .wb-command-launcher::before,.sop-wb.sop-arc-command.sop-arc-command .wb-command-launcher::after,.sop-wb.sop-arc-command.sop-arc-command .wb-command-frame::before,.sop-wb.sop-arc-command.sop-arc-command .wb-command-frame::after{content:"";display:none;position:absolute;pointer-events:none;z-index:-1}
+.sop-wb.sop-arc-command.sop-arc-command .wb-command-symbol{position:relative;display:grid;place-items:center;grid-column:1;grid-row:1;inset:auto;align-self:center;width:34px;height:34px;margin:0;border:0;border-radius:0;background:none;color:var(--accent);box-shadow:none;transform:none}
+.sop-wb.sop-arc-command.sop-arc-command .wb-command-symbol svg{width:25px;height:25px}
+.sop-wb.sop-arc-command.sop-arc-command .wb-launch-copy{grid-column:2;grid-row:1;min-width:0;padding:0;background:none;border:0}
+.sop-wb.sop-arc-command.sop-arc-command .wb-eyebrow{font:10px/1.6 ui-monospace,monospace;letter-spacing:.1em;color:var(--muted);overflow-wrap:anywhere}
+.sop-wb.sop-arc-command.sop-arc-command .wb-launch-copy strong{display:block;font:500 21px/1.4 Arial,"Yu Gothic",sans-serif;margin:4px 0 0;color:var(--ink);overflow-wrap:anywhere}
+.sop-wb.sop-arc-command.sop-arc-command .wb-launch-copy p{font:12px/1.7 Arial,"Yu Gothic",sans-serif;color:var(--muted);margin:5px 0 0}
+.sop-wb.sop-arc-command.sop-arc-command .wb-command-launch{grid-column:1/-1;position:relative;isolation:isolate;display:flex;align-items:center;gap:12px;width:100%;min-width:0;min-height:52px;padding:10px 12px;margin:3px 0 0;border:1px solid var(--edge);border-radius:3px;background:var(--wb-soft);color:var(--ink);transform:none!important;box-shadow:none;transition:background .18s}
+.sop-wb.sop-arc-command.sop-arc-command .wb-command-launch>span{flex:1;min-width:0;font:14px/1.6 Arial,"Yu Gothic",sans-serif;overflow-wrap:anywhere}
+.sop-wb.sop-arc-command.sop-arc-command .wb-command-launch>svg{width:18px;height:18px;color:var(--accent);flex:none}
+.sop-wb.sop-arc-command.sop-arc-command .wb-command-launch>kbd{flex:none;font:10px/1.6 ui-monospace,monospace;padding:3px 6px;color:var(--muted);border:1px solid var(--edge);border-radius:2px;background:none;box-shadow:none}
+.sop-wb.sop-arc-command.sop-arc-command .wb-command-dialog{position:fixed;width:min(540px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 28px);min-width:0;margin:auto;padding:0;border:1px solid var(--edge);border-radius:6px;background:var(--paper);color:var(--ink);box-shadow:0 24px 100px #0007;overflow:auto;scrollbar-width:thin;scrollbar-color:var(--accent) var(--paper);overscroll-behavior:contain;transform:none;animation:none!important}
+.sop-wb.sop-arc-command.sop-arc-command .wb-command-dialog::backdrop{background:#0b0c13b8;backdrop-filter:blur(5px)}
+.sop-wb.sop-arc-command.sop-arc-command .wb-command-frame{position:relative;isolation:isolate;display:block;min-width:0;margin:0;padding:0;background:var(--paper);border:0;border-radius:inherit;box-shadow:none;overflow:visible}
+.sop-wb.sop-arc-command.sop-arc-command .wb-command-top{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0;min-height:52px;padding:4px 16px;border:0;background:none;transform:none}
+.sop-wb.sop-arc-command.sop-arc-command .wb-command-top .wb-eyebrow{min-width:0;font:12px/1.6 Arial,"Yu Gothic",sans-serif;letter-spacing:.02em;color:var(--muted)}
+.sop-wb.sop-arc-command.sop-arc-command .wb-command-close{display:grid;place-items:center;flex:none;width:44px;min-width:44px;height:44px;flex-basis:44px;padding:12px;border:0;border-radius:3px;background:none;color:var(--muted);transform:none!important;transition:background .16s}
+.sop-wb.sop-arc-command.sop-arc-command .wb-command-close svg{width:17px;height:17px;transform:none}
+.sop-wb.sop-arc-command.sop-arc-command .wb-command-entry{position:relative;isolation:isolate;display:flex;align-items:center;gap:10px;min-width:0;min-height:58px;margin:0 16px 9px;padding:6px 10px;border:1px solid var(--edge);border-radius:3px;background:var(--wb-soft);transform:none;box-shadow:none}
+.sop-wb.sop-arc-command.sop-arc-command .wb-command-entry>svg{flex:none;width:19px;height:19px;color:var(--accent)}
+.sop-wb.sop-arc-command.sop-arc-command .wb-command-input{display:block;flex:1;width:100%;min-width:0;min-height:44px;margin:0;padding:8px 0;border:0;border-radius:0;background:none;outline:none;color:var(--ink);font:16px/1.5 Arial,"Yu Gothic",sans-serif;box-shadow:none;transform:none;animation:none}
+.sop-wb.sop-arc-command.sop-arc-command .wb-command-input::placeholder{color:var(--muted);opacity:1}
+.sop-wb.sop-arc-command.sop-arc-command .wb-command-input::-webkit-search-cancel-button{appearance:none;display:none}
+.sop-wb.sop-arc-command.sop-arc-command .wb-command-entry>kbd{flex:none;max-width:44px;min-width:0;font:10px/1.6 ui-monospace,monospace;color:var(--muted);padding:2px 4px;border:1px solid var(--edge);border-radius:2px;background:none;box-shadow:none}
+.sop-wb.sop-arc-command.sop-arc-command .wb-command-entry:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.sop-wb.sop-arc-command.sop-arc-command .wb-command-input:focus-visible{outline:none;box-shadow:none}
+.sop-wb.sop-arc-command.sop-arc-command .wb-command-path{position:relative;display:flex;align-items:center;flex-wrap:wrap;gap:6px;min-width:0;margin:0;padding:0 16px 8px;color:var(--muted);font:12px/1.6 Arial,"Yu Gothic",sans-serif;background:none}
+.sop-wb.sop-arc-command.sop-arc-command .wb-command-path button{display:flex;gap:5px;align-items:center;min-width:0;min-height:36px;max-width:100%;margin:0;padding:5px 8px;border:1px solid var(--edge);border-radius:2px;background:none;color:var(--ink);font:12px/1.6 Arial,"Yu Gothic",sans-serif;white-space:normal;overflow-wrap:anywhere;transform:none!important}
+.sop-wb.sop-arc-command.sop-arc-command .wb-command-list{position:relative;display:block;min-width:0;min-height:0;max-height:min(470px,calc(100dvh - 214px));margin:0;padding:0 12px 12px;background:none;border:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--accent) var(--wb-soft);scrollbar-gutter:stable;transform:none}
+.sop-wb.sop-arc-command.sop-arc-command .wb-command-list::-webkit-scrollbar{width:7px;height:7px}
+.sop-wb.sop-arc-command.sop-arc-command .wb-command-list::-webkit-scrollbar-thumb{background:var(--accent);border-radius:7px;border:2px solid var(--paper)}
+.sop-wb.sop-arc-command.sop-arc-command .wb-command-list::-webkit-scrollbar-track{background:var(--wb-soft)}
+.sop-wb.sop-arc-command.sop-arc-command .wb-command-batch{position:relative;isolation:isolate;display:block;min-width:0;margin:0;padding:0;border:0;background:none;box-shadow:none}
+.sop-wb.sop-arc-command.sop-arc-command .wb-command-batch::before,.sop-wb.sop-arc-command.sop-arc-command .wb-command-batch::after{content:"";position:absolute;display:none;pointer-events:none;z-index:-1}
+.sop-wb.sop-arc-command.sop-arc-command .wb-command-group{position:relative;min-width:0;min-height:0;margin:0;padding:9px 11px 5px;border:0;background:none;box-shadow:none;color:var(--muted);font:10px/1.6 ui-monospace,monospace;letter-spacing:.1em;writing-mode:horizontal-tb;overflow-wrap:anywhere}
+.sop-wb.sop-arc-command.sop-arc-command .wb-command-option{position:relative;isolation:isolate;display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;min-width:0;min-height:58px;margin:0;padding:10px 11px;border:1px solid transparent;border-radius:3px;background:none;color:var(--ink);box-shadow:none;transform:none!important;transition:border-color .16s;cursor:pointer}
+.sop-wb.sop-arc-command.sop-arc-command .wb-command-option::before,.sop-wb.sop-arc-command.sop-arc-command .wb-command-option::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;border-radius:inherit;transform:none;opacity:0;background:var(--wb-soft);transition:opacity .15s,clip-path .24s}
+.sop-wb.sop-arc-command.sop-arc-command .wb-command-option[aria-selected=true]{border-color:var(--edge);background:none;color:var(--ink);box-shadow:none}
+.sop-wb.sop-arc-command.sop-arc-command .wb-command-option[aria-selected=true]::before{opacity:1;transform:none}
+.sop-wb.sop-arc-command.sop-arc-command .wb-command-option[aria-disabled=true]{opacity:.45;cursor:default}
+.sop-wb.sop-arc-command.sop-arc-command .wb-command-icon{grid-column:1;grid-row:1;display:grid;place-items:center;align-self:center;width:28px;height:28px;min-width:0;margin:0;padding:0;border:0;border-radius:0;background:none;color:var(--muted);box-shadow:none;transform:none;transition:color .15s}
+.sop-wb.sop-arc-command.sop-arc-command .wb-command-icon svg{width:19px;height:19px}
+.sop-wb.sop-arc-command.sop-arc-command .wb-command-option[aria-selected=true] .wb-command-icon{color:var(--accent);border-color:var(--accent)}
+.sop-wb.sop-arc-command.sop-arc-command .wb-command-copy{grid-column:2;grid-row:1;min-width:0;max-width:100%;padding:0;background:none;transform:none;animation:none}
+.sop-wb.sop-arc-command.sop-arc-command .wb-command-copy strong{display:block;min-width:0;max-width:100%;font:500 14px/1.6 Arial,"Yu Gothic",sans-serif;color:var(--ink);white-space:normal;overflow-wrap:anywhere;transform:none;animation:none}
+.sop-wb.sop-arc-command.sop-arc-command .wb-command-copy small{display:block;min-width:0;max-width:100%;margin:2px 0 0;font:12px/1.6 Arial,"Yu Gothic",sans-serif;color:var(--muted);white-space:normal;overflow-wrap:anywhere;transform:none;animation:none}
+.sop-wb.sop-arc-command.sop-arc-command .wb-command-option>kbd{grid-column:3;grid-row:1;display:block;min-width:0;max-width:9ch;padding:3px 5px;border:1px solid var(--edge);border-radius:3px;background:none;color:var(--muted);font:10px/1.6 ui-monospace,monospace;white-space:normal;overflow-wrap:anywhere;box-shadow:none;transform:none}
+.sop-wb.sop-arc-command.sop-arc-command .wb-command-next{grid-column:3;grid-row:1;display:grid;place-items:center;width:20px;height:24px;min-width:0;color:var(--muted);transform:none}
+.sop-wb.sop-arc-command.sop-arc-command .wb-command-next svg{width:15px;height:15px}
+.sop-wb.sop-arc-command.sop-arc-command .wb-command-status{position:relative;min-width:0;margin:0;padding:0 16px;color:var(--ink);font:13px/1.7 Arial,"Yu Gothic",sans-serif;overflow-wrap:anywhere;background:none}
+.sop-wb.sop-arc-command.sop-arc-command .wb-command-status:not(:empty){padding-block:10px;border-block:1px solid var(--edge)}
+.sop-wb.sop-arc-command.sop-arc-command .wb-command-status:empty{display:none}
+.sop-wb.sop-arc-command.sop-arc-command .wb-command-foot{position:relative;display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px;min-width:0;min-height:44px;margin:0;padding:9px 16px;border:0;border-top:1px solid var(--edge);background:none;color:var(--muted);font:11px/1.6 Arial,"Yu Gothic",sans-serif;transform:none}
+.sop-wb.sop-arc-command.sop-arc-command .wb-command-foot span{display:flex;align-items:center;gap:5px;min-width:0;white-space:normal}
+.sop-wb.sop-arc-command.sop-arc-command .wb-command-foot kbd{font:10px/1.4 ui-monospace,monospace;padding:2px 4px;border:1px solid var(--edge);border-radius:2px;box-shadow:none;background:none}
+.sop-wb.sop-arc-command.sop-arc-command .wb-command-foot output{min-width:0;max-width:100%;margin-inline-start:auto;font:10px/1.6 ui-monospace,monospace;letter-spacing:.04em;overflow-wrap:anywhere}
+.sop-wb.sop-arc-command.sop-arc-command :is(button,[tabindex]):focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.sop-wb.sop-arc-command.sop-arc-command :is(button,input):disabled{opacity:.5;cursor:default}
+.sop-wb.sop-arc-command.sop-arc-command .wb-command-launcher{background:linear-gradient(115deg,#e6a876,#bd7855);border:1px solid #8c5543;border-radius:32px 5px 32px 5px;box-shadow:inset 1px 1px #ffd59a,inset -1px -3px #8c4f3b}
+.sop-wb.sop-arc-command.sop-arc-command .wb-command-launch{background:#263f50;color:#ffe5bd;border:3px solid #9c624a;border-bottom-color:#f0bd83;border-radius:26px;box-shadow:inset 0 3px 5px #0c263777}
+.sop-wb.sop-arc-command.sop-arc-command .wb-command-launch>svg,.sop-wb.sop-arc-command.sop-arc-command .wb-command-launch>kbd{color:#ffe5bd;border-color:#849c9d}
+.sop-wb.sop-arc-command.sop-arc-command .wb-command-dialog{background:#bd7855;border:1px solid #8c5543;border-radius:32px 5px 32px 5px}
+.sop-wb.sop-arc-command.sop-arc-command .wb-command-frame{background:linear-gradient(115deg,#e0a071,#ac654b);padding:4px;box-shadow:inset 1px 1px #ffd6a5,inset -1px -2px #8c4f3b}
+.sop-wb.sop-arc-command.sop-arc-command .wb-command-entry{background:#21384b;border:4px solid #92533e;border-bottom-color:#edb981;border-radius:28px;padding-inline:13px;box-shadow:inset 0 3px 5px #0c263777}
+.sop-wb.sop-arc-command.sop-arc-command .wb-command-input{color:#fff1cc}
+.sop-wb.sop-arc-command.sop-arc-command .wb-command-input::placeholder,.sop-wb.sop-arc-command.sop-arc-command .wb-command-entry>svg,.sop-wb.sop-arc-command.sop-arc-command .wb-command-entry>kbd{color:#d9dfcf;border-color:#8da8ab}
+.sop-wb.sop-arc-command.sop-arc-command .wb-command-group{color:#522d31;font-size:11px;padding-inline-start:19px}
+.sop-wb.sop-arc-command.sop-arc-command .wb-command-option{grid-template-columns:30px minmax(0,1fr) auto;gap:13px;padding:11px 17px 11px 12px;min-height:64px;margin-bottom:5px;border:1px solid #9a5b45;border-top:2px solid #f9c28b;border-bottom:4px solid #814734;border-radius:28px 5px 28px 5px;background:linear-gradient(115deg,#d79468,#c17b55);box-shadow:0 2px 2px #66353633}
+.sop-wb.sop-arc-command.sop-arc-command .wb-command-option::before{background:linear-gradient(115deg,#38566a,#20394e);border-radius:inherit;box-shadow:inset 0 2px 4px #0d253880}
+.sop-wb.sop-arc-command.sop-arc-command .wb-command-option[aria-selected=true]{border-top-color:#22384c;border-bottom-color:#c38e6a}
+.sop-wb.sop-arc-command.sop-arc-command .wb-command-option[aria-selected=true] .wb-command-copy strong{color:#fff1d3}
+.sop-wb.sop-arc-command.sop-arc-command .wb-command-option[aria-selected=true] .wb-command-copy small{color:#d2e0dc}
+.sop-wb.sop-arc-command.sop-arc-command .wb-command-icon{width:30px;height:30px;background:#a96046;border:1px solid #f3b884;border-bottom:3px solid #814734;border-radius:50%;color:#3b2a32}
+.sop-wb.sop-arc-command.sop-arc-command .wb-command-option[aria-selected=true] .wb-command-icon{background:#233c51;border-color:#769396;border-bottom-color:#0c293e;color:#fbd1a1}
+.sop-wb.sop-arc-command.sop-arc-command .wb-command-option>kbd{background:#e2b88b;color:#4c3038;border:1px solid #ab7355;border-bottom:3px solid #8e513f;border-radius:6px}
+.sop-wb.sop-arc-command.sop-arc-command .wb-command-option[aria-selected=true] .wb-command-next{color:#f5d7b6}
+
+.sop-wb.sop-arc-command.sop-arc-command *,.sop-wb.sop-arc-command.sop-arc-command *::before,.sop-wb.sop-arc-command.sop-arc-command *::after{animation-play-state:var(--wb-play,running)!important}
+@media(prefers-reduced-motion:reduce){.sop-wb.sop-arc-command.sop-arc-command *,.sop-wb.sop-arc-command.sop-arc-command *::before,.sop-wb.sop-arc-command.sop-arc-command *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(forced-colors:active){.sop-wb.sop-arc-command.sop-arc-command .wb-command-dialog :is(svg,kbd){color:CanvasText!important;background:Canvas!important;border-color:ButtonText!important}.sop-wb.sop-arc-command.sop-arc-command{--paper:Canvas!important;--ink:CanvasText!important;--muted:CanvasText!important;--accent:Highlight!important;--edge:ButtonText!important;--wb-soft:Canvas!important}.sop-wb.sop-arc-command.sop-arc-command .wb-command-frame::before,.sop-wb.sop-arc-command.sop-arc-command .wb-command-frame::after,.sop-wb.sop-arc-command.sop-arc-command .wb-command-launcher::before,.sop-wb.sop-arc-command.sop-arc-command .wb-command-launcher::after,.sop-wb.sop-arc-command.sop-arc-command .wb-command-option::before,.sop-wb.sop-arc-command.sop-arc-command .wb-command-option::after,.sop-wb.sop-arc-command.sop-arc-command .wb-command-batch::before,.sop-wb.sop-arc-command.sop-arc-command .wb-command-batch::after{display:none!important}.sop-wb.sop-arc-command.sop-arc-command .wb-command-dialog,.sop-wb.sop-arc-command.sop-arc-command .wb-command-frame,.sop-wb.sop-arc-command.sop-arc-command .wb-command-launcher,.sop-wb.sop-arc-command.sop-arc-command .wb-launch-copy,.sop-wb.sop-arc-command.sop-arc-command .wb-launch-copy strong,.sop-wb.sop-arc-command.sop-arc-command .wb-launch-copy p,.sop-wb.sop-arc-command.sop-arc-command .wb-command-symbol,.sop-wb.sop-arc-command.sop-arc-command .wb-command-top,.sop-wb.sop-arc-command.sop-arc-command .wb-eyebrow,.sop-wb.sop-arc-command.sop-arc-command .wb-command-close,.sop-wb.sop-arc-command.sop-arc-command .wb-command-launch,.sop-wb.sop-arc-command.sop-arc-command .wb-command-entry,.sop-wb.sop-arc-command.sop-arc-command .wb-command-input,.sop-wb.sop-arc-command.sop-arc-command .wb-command-path,.sop-wb.sop-arc-command.sop-arc-command .wb-command-path button,.sop-wb.sop-arc-command.sop-arc-command .wb-command-batch,.sop-wb.sop-arc-command.sop-arc-command .wb-command-group,.sop-wb.sop-arc-command.sop-arc-command .wb-command-option,.sop-wb.sop-arc-command.sop-arc-command .wb-command-copy,.sop-wb.sop-arc-command.sop-arc-command .wb-command-copy strong,.sop-wb.sop-arc-command.sop-arc-command .wb-command-copy small,.sop-wb.sop-arc-command.sop-arc-command .wb-command-icon,.sop-wb.sop-arc-command.sop-arc-command .wb-command-option>kbd,.sop-wb.sop-arc-command.sop-arc-command .wb-command-next,.sop-wb.sop-arc-command.sop-arc-command .wb-command-status,.sop-wb.sop-arc-command.sop-arc-command .wb-command-foot,.sop-wb.sop-arc-command.sop-arc-command .wb-command-foot span,.sop-wb.sop-arc-command.sop-arc-command .wb-command-foot output{color:CanvasText!important;background:Canvas!important;border-color:ButtonText!important;box-shadow:none!important}.sop-wb.sop-arc-command.sop-arc-command .wb-command-input::placeholder{color:CanvasText!important;opacity:1}.sop-wb.sop-arc-command.sop-arc-command .wb-command-option[aria-selected=true]{outline:2px solid Highlight;outline-offset:-2px}.sop-wb.sop-arc-command.sop-arc-command :is(button,[tabindex]):focus-visible,.sop-wb.sop-arc-command.sop-arc-command .wb-command-entry:focus-within{outline-color:Highlight!important}}
+
+/* The primary carrier is the real control construction, not a coloured outer frame. */
+.sop-wb.sop-arc-command.sop-arc-command .wb-command-frame{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.sop-wb.sop-arc-command.sop-arc-command .wb-command-top{grid-column:1;grid-row:1}
+.sop-wb.sop-arc-command.sop-arc-command .wb-command-path{grid-column:1;grid-row:2}
+.sop-wb.sop-arc-command.sop-arc-command .wb-command-list{grid-column:1;grid-row:3;max-height:min(430px,calc(100dvh - 225px));padding-top:0}
+.sop-wb.sop-arc-command.sop-arc-command .wb-command-status{grid-column:1;grid-row:4}
+.sop-wb.sop-arc-command.sop-arc-command .wb-command-entry{grid-column:1;grid-row:5;margin:9px 16px 8px;min-height:65px;border-radius:4px;border-width:4px;border-top-color:#7e493b;border-bottom-color:#f6cb91;box-shadow:inset 0 3px 6px #0c263799}
+.sop-wb.sop-arc-command.sop-arc-command .wb-command-foot{grid-column:1;grid-row:6}
+.sop-wb.sop-arc-command.sop-arc-command .wb-command-option{border-radius:3px 20px 3px 20px;grid-template-columns:30px minmax(0,1fr) auto}
+.sop-wb.sop-arc-command.sop-arc-command .wb-command-option::before{border-radius:inherit}
+.sop-wb.sop-arc-command.sop-arc-command .wb-command-icon{border-radius:3px 9px 3px 9px}
+.sop-wb.sop-arc-command.sop-arc-command .wb-command-group{color:#2b171f}
+
+/* The real query is a bottom dock: shrinking results must not move its caret. */
+.sop-wb.sop-arc-command.sop-arc-command .wb-command-dialog{inset-block-start:auto!important;inset-block-end:var(--wb-command-anchor)!important}
+/* This design keeps its real query dock below results, including when shared anchoring is present. */
+.sop-wb.sop-arc-command.sop-arc-command .wb-command-dialog.wb-command-dialog{inset-block-start:auto!important;inset-block-end:var(--wb-command-anchor)!important}

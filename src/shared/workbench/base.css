@@ -312,3 +312,20 @@
 .sop-wb .wb-table-page-index button{min-width:44px;min-height:44px}
 .sop-wb[data-wb-scroll-control=true][data-wb-pin-first=false] td[data-first-column]{position:static;inset-inline-start:auto}
 .sop-wb[data-wb-scroll-control=true][data-wb-pin-first=false] th[data-first-column]{inset-inline-start:auto}
+
+/* Navigation follows inherited writing direction; artwork and user content keep their orientation. */
+.sop-wb[data-wb-kind=commands]:not([class*="sop-lgc-"]):dir(rtl) .wb-command-next svg{transform:scaleX(-1)}
+.sop-wb[data-wb-kind=commands]:not([class*="sop-lgc-"]):dir(rtl) .wb-command-path svg{transform:none}
+.sop-wb[data-wb-kind=contextmenus]:not([class*="sop-lgc-"]):dir(rtl) .wb-menu-chevron svg{transform:scaleX(-1)}
+.sop-wb[data-wb-kind=contextmenus]:not([class*="sop-lgc-"]):dir(rtl) [data-menu-back] svg{transform:none}
+
+/* Keep the search caret at a fixed viewport origin as the result list changes. */
+.sop-wb[data-wb-kind=commands]:not([class*="sop-lgc-"]) .wb-command-dialog{--wb-command-anchor:max(14px,calc(50dvh - 320px));inset-block-start:var(--wb-command-anchor)!important;inset-block-end:auto!important;margin-block:0!important;max-height:min(680px,calc(100dvh - var(--wb-command-anchor) - 14px))!important}
+
+/* Foreground and reading-surface polarity change together; material edges may still move. */
+.sop-wb[data-wb-kind=commands]:not([class*="sop-lgc-"]) .wb-command-option,
+.sop-wb[data-wb-kind=contextmenus]:not([class*="sop-lgc-"]) .wb-context-items button[role]{transition-property:transform,box-shadow,border-color,background-position!important}
+.sop-wb[data-wb-kind=commands]:not([class*="sop-lgc-"]) .wb-command-option::before,
+.sop-wb[data-wb-kind=contextmenus]:not([class*="sop-lgc-"]) .wb-context-items button[role]::before{transition-property:transform,box-shadow,background-position!important}
+.sop-wb[data-wb-kind=commands]:not([class*="sop-lgc-"]) .wb-command-option :is(strong,small,kbd,svg,.wb-command-icon,.wb-command-next),
+.sop-wb[data-wb-kind=contextmenus]:not([class*="sop-lgc-"]) .wb-context-items button[role] :is(strong,small,kbd,svg,.wb-menu-icon,.wb-menu-chevron){transition-property:transform,box-shadow,border-color,background-position!important}
