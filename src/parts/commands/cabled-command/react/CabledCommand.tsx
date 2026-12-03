@@ -3,7 +3,7 @@ import React from 'react';
 import {CommandView,type CommandProps} from '../../../../shared/workbench/command-view';
 import '../styles.css';
 export type { CommandProps as CabledCommandProps };
-/** 実際の子階層を持つ操作だけを内側の読取面へ分岐させるコマンド。線や色の配線図を作らず、実行列と実階層の奥行きで読む。 */
+/** 親の接点から子候補へ読取面が伸びる。祖先へ戻る操作も同じ縦の接続へ収まる、小さなケーブル図。 */
 export default function CabledCommand(props:CommandProps) {
  return <CommandView hierarchyPreview {...props} skin="cabled-command" />;
 }

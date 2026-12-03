@@ -3,7 +3,7 @@ import React from 'react';
 import {CommandView,type CommandProps} from '../../../../shared/workbench/command-view';
 import '../styles.css';
 export type { CommandProps as OpenFrameCommandProps };
-/** ショートカットを縦の軸に置き、実際の操作名を右側で追う細いトレース。 */
+/** 実ショートカットと操作名を二つの読み軸で照合する。選択位置が細い軸を辿り、対応する本文の字間が整う。 */
 export default function OpenFrameCommand(props:CommandProps) {
  return <CommandView {...props} skin="open-frame-command" />;
 }

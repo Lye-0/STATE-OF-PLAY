@@ -3,7 +3,7 @@ import React from 'react';
 import {CommandView,type CommandProps} from '../../../../shared/workbench/command-view';
 import '../styles.css';
 export type { CommandProps as RailBankCommandProps };
-/** 実分類ごとの読取帯を縦の小見出しへ留めるコマンド。候補の下を静かな光のレールが移り、現在の操作を伝える。 */
+/** 実候補のレールが選択位置へ向かって開く。支持面の角度と読む幅が連動する、薄い金属のバンク。 */
 export default function RailBankCommand(props:CommandProps) {
  return <CommandView {...props} skin="rail-bank-command" />;
 }
