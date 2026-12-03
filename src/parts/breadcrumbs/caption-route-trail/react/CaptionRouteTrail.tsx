@@ -39,7 +39,7 @@ const config: FoundationConfig = {
   ]
 };
 export type CaptionRouteTrailProps = FoundationProps;
-/** 祖先の細いキャプションから、同じ行のセリフ体の現在地へ視線を送るパンくず。 */
+/** 祖先の小さなキャプションを、現在地を記す脚注紙へ添えたパンくず。 */
 export default forwardRef<HTMLDivElement, CaptionRouteTrailProps>(function CaptionRouteTrail(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBreadcrumbs} mountContent={mountBreadcrumbs}/>;
 });

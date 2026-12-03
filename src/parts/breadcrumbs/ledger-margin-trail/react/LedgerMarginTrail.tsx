@@ -39,7 +39,7 @@ const config: FoundationConfig = {
   ]
 };
 export type LedgerMarginTrailProps = FoundationProps;
-/** 帳簿の細い余白線を起点に、祖先と活版の現在地を一行でつなぐパンくず。 */
+/** 帳簿の余白線へ祖先と現在地の活字を結ぶ、コンパクトな二段組のパンくず。 */
 export default forwardRef<HTMLDivElement, LedgerMarginTrailProps>(function LedgerMarginTrail(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBreadcrumbs} mountContent={mountBreadcrumbs}/>;
 });

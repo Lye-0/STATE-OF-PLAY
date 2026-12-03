@@ -39,7 +39,7 @@ const config: FoundationConfig = {
   ]
 };
 export type LetterpressTrailProps = FoundationProps;
-/** 余白の中に活版の経路を刻み、太さと短い下線で現在地を示すパンくず。 */
+/** 細い組版台へ活字の小片を連ね、現在地の字面を少し立ち上げたパンくず。 */
 export default forwardRef<HTMLDivElement, LetterpressTrailProps>(function LetterpressTrail(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBreadcrumbs} mountContent={mountBreadcrumbs}/>;
 });

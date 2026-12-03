@@ -39,7 +39,7 @@ const config: FoundationConfig = {
   ]
 };
 export type FoldedIndexTrailProps = FoundationProps;
-/** 一続きの薄い索引紙に経路を並べ、現在地の端だけを小さく折り返すパンくず。 */
+/** 薄い索引紙を蛇腹につなぎ、祖先から現在地までを一枚の帯としてたどるパンくず。 */
 export default forwardRef<HTMLDivElement, FoldedIndexTrailProps>(function FoldedIndexTrail(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBreadcrumbs} mountContent={mountBreadcrumbs}/>;
 });

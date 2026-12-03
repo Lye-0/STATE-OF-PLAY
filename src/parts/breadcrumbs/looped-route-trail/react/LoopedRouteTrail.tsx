@@ -39,7 +39,7 @@ const config: FoundationConfig = {
   ]
 };
 export type LoopedRouteTrailProps = FoundationProps;
-/** 階層の手前の小さな輪を細い糸でつなぎ、現在地だけを結び留めるパンくず。 */
+/** 階層を保持する輪が隣の輪へ連なり、最後の環で現在地を示すパンくず。 */
 export default forwardRef<HTMLDivElement, LoopedRouteTrailProps>(function LoopedRouteTrail(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBreadcrumbs} mountContent={mountBreadcrumbs}/>;
 });
