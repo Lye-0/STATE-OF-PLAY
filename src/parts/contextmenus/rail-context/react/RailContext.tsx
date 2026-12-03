@@ -3,7 +3,7 @@ import React from 'react';
 import {ContextView,type ContextProps} from '../../../../shared/workbench/context-view';
 import '../styles.css';
 export type { ContextProps as RailContextProps };
-/** 実操作を静かな楕円の周囲へ置くメニュー。中央の実対象名を囲み、柔らかな選択と周回する微光で操作の空間を作る。 */
+/** 中心のノブを回して実候補を選ぶ。キーボードの選択も同じ回転に結びつくロータリー。 */
 export default function RailContext(props:ContextProps) {
  return <ContextView {...props} skin="rail-context" />;
 }
