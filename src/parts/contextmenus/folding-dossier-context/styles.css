@@ -1,7 +1,7 @@
 @import "../../../shared/workbench/base.css";
 /* 操作ごとの交互折片を全廃し、現在の実メニューだけを載せる一枚の前紙を、大きい非対称の64px折面へ16px入れる。実親へ戻る場合だけ、幅80pxのnative戻るを開いた横差し受けへ置く。祖先数で折面を増やさず、header・現在の実親・実操作の二領域の接合を読む。分類とdisabled本文は不透明な紙を保つ。 */
 
-.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context{--paper:#fff6e9;--ink:#563f30;--muted:#785f4a;--accent:#a2754b;--edge:#cab394;--wb-bg:var(--paper);--wb-surface:var(--paper);--wb-ink:var(--ink);--wb-muted:var(--muted);--wb-accent:var(--accent);--wb-line:var(--edge);--wb-radius:0;container-type:inline-size;color:var(--ink);color-scheme:light;max-width:min(100%,480px);min-width:0;overflow-wrap:anywhere}
+.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context{--paper:#eef6fa;--ink:#304856;--muted:#4a6778;--accent:#4b83a2;--edge:#94b7ca;--wb-bg:var(--paper);--wb-surface:var(--paper);--wb-ink:var(--ink);--wb-muted:var(--muted);--wb-accent:var(--accent);--wb-line:var(--edge);--wb-radius:0;container-type:inline-size;color:var(--ink);color-scheme:light;max-width:min(100%,480px);min-width:0;overflow-wrap:anywhere}
 .sop-wb.sop-folding-dossier-context.sop-folding-dossier-context,.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context *,.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context *::before,.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context *::after{box-sizing:border-box}
 .sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-art,.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-object i{display:none}
 .sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-target{display:grid;grid-template-columns:24px minmax(0,1fr) 22px;gap:16px;padding:14px 12px;min-height:90px;background:var(--paper);border:0;border-radius:0;overflow:visible;isolation:isolate}
@@ -12,7 +12,7 @@
 .sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-eyebrow{font:12px/1.7 Consolas,monospace;letter-spacing:0;color:var(--muted);overflow-wrap:anywhere}
 .sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-open{width:22px;height:22px;min-width:22px;min-height:22px;border:1px solid var(--edge);border-radius:0;background:var(--paper);color:var(--ink);padding:12px;align-self:start;transform:none;transition:none}
 .sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-open svg{width:20px;height:20px}
-.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-panel{width:360px;padding:0;border:0;border-radius:0;background:var(--paper);color:var(--ink);box-shadow:0 20px 24px #17202c33;animation:none!important;transform:none;overflow:auto;isolation:isolate}
+.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-panel{width:360px;padding:0;border:0;border-radius:0;background:var(--paper);color:var(--ink);box-shadow:0 20px 24px #17242c33;animation:none!important;transform:none;overflow:auto;isolation:isolate}
 .sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-heading{padding:12px 20px;gap:12px;font:600 20px/1.5 Georgia,'Yu Gothic',serif;color:var(--ink);letter-spacing:0;border:0;border-bottom:1px solid var(--edge);margin:0;align-items:flex-start;min-height:38px}
 .sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-heading>span{flex:1;min-width:0;overflow-wrap:anywhere}
 .sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-heading>small{font:12px/1.7 Consolas,monospace;opacity:1;color:var(--muted);margin:12px 0 0;flex:none}
@@ -23,7 +23,7 @@
 .sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-items button{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:12px;min-height:38px;width:100%;padding:18px 0;background:none;color:var(--ink);border:0;border-bottom:1px solid var(--edge);border-radius:0;transition:none;transform:none;overflow-wrap:anywhere}
 .sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-items button::before{display:none}
 .sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-items button:hover,.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-items button:focus{background:color-mix(in srgb,var(--accent) 12%,var(--paper));border:0;border-bottom:1px solid var(--accent)}
-.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-items button:focus-visible{outline:2px solid #2878c7;outline-offset:-3px}
+.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-items button:focus-visible{outline:2px solid #3c88b3;outline-offset:-3px}
 .sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-menu-glyph{width:14px;height:16px;grid-column:1;grid-row:1/3;align-self:start;color:var(--accent);background:none}
 .sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-menu-glyph svg{width:22px;height:22px}
 .sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-menu-glyph i{width:18px;height:18px;border:1px solid var(--edge);border-radius:0}
@@ -35,34 +35,34 @@
 .sop-wb.sop-folding-dossier-context.sop-folding-dossier-context:dir(rtl) .wb-menu-chevron svg{transform:rotate(180deg)}
 .sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-menu-group{font:13px/1.7 Arial,'Yu Gothic',sans-serif;color:var(--muted);padding:20px 0 8px;overflow-wrap:anywhere}
 .sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-separator{height:1px;background:var(--edge);margin:12px 0}
-.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-items [data-danger=true]{color:#9b372b}
+.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-items [data-danger=true]{color:#317194}
 .sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-status{font:14px/1.8 Arial,'Yu Gothic',sans-serif;color:var(--ink);padding:0 20px;margin:0;overflow-wrap:anywhere}
 .sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-status:not(:empty){padding:20px;min-height:32px}
 .sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-result{font:14px/1.8 Arial,'Yu Gothic',sans-serif;color:var(--muted);margin-top:16px;overflow-wrap:anywhere}
 .sop-wb.sop-folding-dossier-context.sop-folding-dossier-context [hidden]{display:none!important}
-.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context :is(button,[tabindex]):focus-visible{outline:2px solid #2878c7;outline-offset:3px}
+.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context :is(button,[tabindex]):focus-visible{outline:2px solid #3c88b3;outline-offset:3px}
 @container(max-width:300px){.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-target{grid-template-columns:16px minmax(0,1fr);gap:12px;padding:12px 16px}.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-object{width:16px;height:24px}.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-target-copy strong{font-size:22px}.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-open{grid-column:2;grid-row:2;justify-self:end}}
 @media(max-width:400px){.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-heading{padding:20px 16px;font-size:18px;gap:8px}.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-items{padding:12px 16px 12px}.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-items button{grid-template-columns:12px minmax(0,1fr);gap:10px 12px}.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-menu-glyph{width:12px;height:14px}.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-menu-copy{grid-row:1}.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-items kbd,.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-menu-chevron{grid-column:2;grid-row:2;max-width:none;justify-self:start}.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-status{padding-inline:16px}}
 @media(prefers-reduced-motion:reduce){.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context,.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context *,.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context *::before,.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
-.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context{--paper:#fff3f9;--ink:#603e54;--muted:#76506a;--accent:#ad809e;--edge:#d3b1c9;background:none}
-.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-target{padding:14px 12px 34px;background:#e2c7da;border:0;position:relative}
-.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-target::after{content:'';position:absolute;bottom:0;inset-inline:0;height:24px;background:#ba95af;clip-path:polygon(0 0,100% 0,calc(100% - 36px) 100%,22px 100%);border-top:12px solid #d3b1c9;pointer-events:none}
-.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-target-copy{padding:20px 16px;background:#fff3f9}
-.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-object{background:#ba95af;border-block:8px solid #99768e}
-.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-open{background:#fff3f9;border:0}
+.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context{--paper:#f6fafc;--ink:#3e5460;--muted:#506876;--accent:#809dad;--edge:#b1c7d3;background:none}
+.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-target{padding:14px 12px 34px;background:#c7d8e2;border:0;position:relative}
+.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-target::after{content:'';position:absolute;bottom:0;inset-inline:0;height:24px;background:#95adba;clip-path:polygon(0 0,100% 0,calc(100% - 36px) 100%,22px 100%);border-top:12px solid #b1c7d3;pointer-events:none}
+.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-target-copy{padding:20px 16px;background:#f6fafc}
+.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-object{background:#95adba;border-block:8px solid #768c99}
+.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-open{background:#f6fafc;border:0}
 .sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-panel{padding:0 18px 0 0;padding-inline:0 18px;background:none;box-shadow:none}
-.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-heading{position:relative;padding:14px 20px;background:#e2c7da;border:0;border-top:12px solid #f3e0ed;isolation:isolate}
-.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-heading::after{content:'';position:absolute;top:100%;inset-inline:0;height:32px;background:#ba95af;clip-path:polygon(0 0,100% 0,calc(100% - 36px) 100%,22px 100%);border-top:12px solid #d3b1c9;pointer-events:none;z-index:-1}
+.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-heading{position:relative;padding:14px 20px;background:#c7d8e2;border:0;border-top:12px solid #e0ecf3;isolation:isolate}
+.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-heading::after{content:'';position:absolute;top:100%;inset-inline:0;height:32px;background:#95adba;clip-path:polygon(0 0,100% 0,calc(100% - 36px) 100%,22px 100%);border-top:12px solid #b1c7d3;pointer-events:none;z-index:-1}
 .sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-heading:has([data-menu-back]:not([hidden])){display:grid;grid-template-columns:40px minmax(0,1fr) 16px;gap:12px}
-.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-heading [data-menu-back]{width:40px;min-height:32px;background:#f3e0ed;border:0;border-inline-start:8px solid #ad809e;position:relative}
-.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-heading:has([data-menu-back]:not([hidden]))::before{content:'';position:absolute;inset-inline-start:8px;top:14px;width:56px;height:32px;background:#99768e;clip-path:polygon(0 0,100% 16px,100% 100%,0 100%);z-index:-1;pointer-events:none}
-.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-items{margin:24px 0 0 22px;margin-inline:22px 0;padding:14px 20px;background:#fff3f9;border-bottom:10px solid #d3b1c9}
-.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-items button{background:none;border-bottom:1px solid #d3b1c9}
-.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-items button:focus,.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-items button:hover{background:#f1dfeb;border-bottom-color:#ad809e}
-.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-items [aria-disabled=true]{opacity:1;color:#76506a}
-.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-menu-group{background:#fff3f9}
-.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-status{margin-inline-start:22px;background:#fff3f9;padding-inline:20px}
+.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-heading [data-menu-back]{width:40px;min-height:32px;background:#e0ecf3;border:0;border-inline-start:8px solid #809dad;position:relative}
+.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-heading:has([data-menu-back]:not([hidden]))::before{content:'';position:absolute;inset-inline-start:8px;top:14px;width:56px;height:32px;background:#768c99;clip-path:polygon(0 0,100% 16px,100% 100%,0 100%);z-index:-1;pointer-events:none}
+.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-items{margin:24px 0 0 22px;margin-inline:22px 0;padding:14px 20px;background:#f6fafc;border-bottom:10px solid #b1c7d3}
+.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-items button{background:none;border-bottom:1px solid #b1c7d3}
+.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-items button:focus,.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-items button:hover{background:#dfebf1;border-bottom-color:#809dad}
+.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-items [aria-disabled=true]{opacity:1;color:#506876}
+.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-menu-group{background:#f6fafc}
+.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-status{margin-inline-start:22px;background:#f6fafc;padding-inline:20px}
 .sop-wb.sop-folding-dossier-context.sop-folding-dossier-context:dir(rtl) .wb-context-heading::after,.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context:dir(rtl) .wb-context-target::after,.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context:dir(rtl) .wb-context-heading::before{transform:scaleX(-1);transform-origin:center}
 @container(max-width:300px){.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-target{padding-inline:16px;padding-bottom:34px}.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-target-copy{padding-inline:12px}}
 @media(max-width:400px){.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-panel{padding-inline-end:12px}.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-heading{padding-inline:16px}.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-heading:has([data-menu-back]:not([hidden])){grid-template-columns:32px minmax(0,1fr) 12px;gap:8px}.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-heading [data-menu-back]{width:32px}.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-items,.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-status{margin-inline-start:14px;padding-inline:12px}.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-heading::after{clip-path:polygon(0 0,100% 0,calc(100% - 24px) 100%,14px 100%)}}
@@ -74,7 +74,7 @@
 
 @media(forced-colors:active){.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-subject,.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-batch{background:Canvas!important;color:CanvasText!important;border-color:ButtonText!important}.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-batch::before,.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-batch::after{display:none!important}}
 
-.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-heading:has([data-menu-back]:not([hidden]))>span{background:#e2c7da;position:relative;z-index:1;min-width:0}
+.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-heading:has([data-menu-back]:not([hidden]))>span{background:#c7d8e2;position:relative;z-index:1;min-width:0}
 @media(forced-colors:active){.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-heading:has([data-menu-back]:not([hidden]))>span{background:Canvas!important;color:CanvasText!important}}
 
 /* Keep the material proportion subordinate to a frequently used menu. */
@@ -107,3 +107,23 @@
 
 /* Hover and keyboard focus must not change the measured menu row. */
 .sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-items button[data-menu-action]:is(:hover,:focus){padding-block:8px;min-height:44px}
+
+/* Compact actual subject and action replace the oversized decorative model. */
+.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-target{position:relative;isolation:isolate;display:grid;grid-template-columns:26px minmax(0,1fr) 44px;align-items:center;gap:12px;min-height:0;padding:15px 17px;overflow:visible;border-radius:3px;background:#e0e8f5;border:0;box-shadow:inset 0 -5px #a0b7d7}
+.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-target::before,.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-target::after,.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-object::before,.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-object::after{display:none}
+.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-object{position:relative;inset:auto;grid-column:1;grid-row:1;align-self:center;width:26px;height:30px;margin:0;border:0;background:none;box-shadow:none;color:var(--ink);transform:none!important}
+.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-object svg{width:22px;height:22px}
+.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-target-copy{grid-column:2;grid-row:1;min-width:0;padding:0;border:0;background:none}
+.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-target-copy strong{font:600 17px/1.5 Arial,"Yu Gothic",sans-serif;margin:3px 0 0;color:var(--ink)}
+.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-target-copy small{font:12px/1.7 Arial,"Yu Gothic",sans-serif;margin:3px 0 0;color:var(--muted)}
+.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-target .wb-eyebrow{font:9px/1.6 ui-monospace,monospace;color:var(--muted)}
+.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-open{position:relative;inset:auto;grid-column:3;grid-row:1;align-self:center;width:44px;height:44px;min-width:44px;min-height:44px;padding:12px;transform:none!important;background:#284877;color:#f6f4dc;border:0;border-radius:3px;box-shadow:3px 3px 0 #a0b7d7}
+.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-open svg{width:20px;height:20px}
+.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-result{font:11px/1.7 Arial,sans-serif;margin:8px 0 0;color:var(--muted)}
+@media(forced-colors:active){.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-target,.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-open{background:Canvas!important;color:CanvasText!important;border:1px solid ButtonText!important;box-shadow:none!important}}
+
+/* Match real small text and shortcut ink to this material in every selection state. */
+.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-items button[role][data-danger=true] :is(strong,.wb-menu-glyph){color:#8c2d3d}
+@media(forced-colors:active){.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context :is(strong,small,kbd,.wb-menu-glyph,.wb-command-group){color:CanvasText!important}}
+
+.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-target-copy{margin:0;width:auto;max-width:100%}
