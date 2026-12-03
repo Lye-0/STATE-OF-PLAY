@@ -1,6 +1,6 @@
 @import "../../../shared/workbench/base.css";
-/* 実際の操作片を小さなクロムの稜面で構成し、選択した読字面だけを朱色へ切り替えるメニュー。 */
-.sop-wb.sop-facet-context.sop-facet-context{--paper:#d6d9d7;--ink:#293533;--muted:#495753;--accent:#a72e1e;--edge:#8a9b96;--danger:#a3273d;--wb-bg:var(--paper);--wb-surface:var(--paper);--wb-ink:var(--ink);--wb-muted:var(--muted);--wb-accent:var(--accent);--wb-line:var(--edge);--wb-soft:color-mix(in srgb,var(--accent) 12%,var(--paper));--wb-radius:4px;width:100%;max-width:520px;min-width:0;color:var(--ink);color-scheme:light;container-type:inline-size;isolation:isolate;overflow-wrap:anywhere}
+/* 連続した銀灰色の面へ、ポインターに遅れて柔らかな反射が流れるメニュー。硬い稜や赤い選択をなくし、静かな金属の光と鮮明な文字で読む。 */
+.sop-wb.sop-facet-context.sop-facet-context{--paper:#e8edef;--ink:#2e424b;--muted:#526b76;--accent:#587a8b;--edge:#aebfc7;--danger:#a3273d;--wb-bg:var(--paper);--wb-surface:var(--paper);--wb-ink:var(--ink);--wb-muted:var(--muted);--wb-accent:var(--accent);--wb-line:var(--edge);--wb-soft:color-mix(in srgb,var(--accent) 12%,var(--paper));--wb-radius:4px;width:100%;max-width:520px;min-width:0;color:var(--ink);color-scheme:light;container-type:inline-size;isolation:isolate;overflow-wrap:anywhere}
 .sop-wb.sop-facet-context.sop-facet-context *,.sop-wb.sop-facet-context.sop-facet-context *::before,.sop-wb.sop-facet-context.sop-facet-context *::after{box-sizing:border-box}
 .sop-wb.sop-facet-context.sop-facet-context .wb-art,.sop-wb.sop-facet-context.sop-facet-context .wb-context-object i{display:none}
 .sop-wb.sop-facet-context.sop-facet-context .wb-context-target{position:relative;isolation:isolate;display:grid;grid-template-columns:28px minmax(0,1fr) 44px;align-items:center;gap:13px;min-width:0;min-height:94px;padding:14px;border:1px solid var(--edge);border-radius:4px;background:var(--paper);overflow:visible;box-shadow:none;transform:none}
@@ -51,16 +51,29 @@
 .sop-wb.sop-facet-context.sop-facet-context :is(button,[tabindex]):focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .sop-wb.sop-facet-context.sop-facet-context .wb-context-items button[role]:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 .sop-wb.sop-facet-context.sop-facet-context button:disabled{opacity:.5;cursor:default}
-.sop-wb.sop-facet-context.sop-facet-context .wb-context-target{background:linear-gradient(115deg,#f5f3e8,#bfcac6);border:1px solid #9aaba2;border-radius:2px}
-.sop-wb.sop-facet-context.sop-facet-context .wb-context-open{background:#a72e1e;color:#fff4df;border:0;border-radius:2px;box-shadow:2px 3px 0 #6f3027}
-.sop-wb.sop-facet-context.sop-facet-context .wb-context-panel{background:linear-gradient(115deg,#f4f2e7,#bbc8c3);border:1px solid #9aaba2;border-radius:2px;padding:10px}
-.sop-wb.sop-facet-context.sop-facet-context .wb-context-items button[role]{min-height:53px;margin-block:4px;border:0;border-radius:1px;padding:10px 14px;perspective:500px}
-.sop-wb.sop-facet-context.sop-facet-context .wb-context-items button[role]::before{opacity:1;background:linear-gradient(110deg,#fffdf1,#c8d5ce);clip-path:polygon(7px 0,calc(100% - 7px) 0,100% 7px,100% calc(100% - 7px),calc(100% - 7px) 100%,7px 100%,0 calc(100% - 7px),0 7px);box-shadow:inset 0 -4px #92a99c;transform:rotateX(11deg);transition:transform .25s}
-.sop-wb.sop-facet-context.sop-facet-context .wb-context-items button[role]:is(:hover,:focus)::before{background:linear-gradient(110deg,#b4432b,#8f2a20);transform:rotateX(0)}
-.sop-wb.sop-facet-context.sop-facet-context .wb-context-items button[role]:is(:hover,:focus) :is(strong,small,kbd,.wb-menu-glyph,.wb-menu-chevron){color:#fff2db}
-.sop-wb.sop-facet-context.sop-facet-context .wb-context-items kbd{border:0;box-shadow:none;background:#aebfb5;color:#273f34;border-radius:1px}
-.sop-wb.sop-facet-context.sop-facet-context .wb-context-items button[role]:is(:hover,:focus) kbd{background:#6c231e}
-.sop-wb.sop-facet-context.sop-facet-context .wb-context-items [aria-checked=true] .wb-menu-glyph{background:#294e3c;color:#fff3dc}
+.sop-wb.sop-facet-context.sop-facet-context .wb-context-target{min-height:93px;border:1px solid color-mix(in srgb,var(--ink) 15%,transparent);border-radius:12px;background:linear-gradient(130deg,color-mix(in srgb,var(--accent) 6%,var(--paper)),var(--paper));padding:15px}
+.sop-wb.sop-facet-context.sop-facet-context .wb-context-open{border-radius:50%;border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);background:color-mix(in srgb,var(--accent) 10%,var(--paper));transition:scale .18s}
+.sop-wb.sop-facet-context.sop-facet-context .wb-context-open:active{scale:.95}
+.sop-wb.sop-facet-context.sop-facet-context .wb-context-panel{width:300px;padding:8px;border-radius:13px;border:1px solid color-mix(in srgb,var(--ink) 19%,transparent);background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 5%,var(--paper)),var(--paper));box-shadow:0 24px 70px #03080c66,inset 0 1px color-mix(in srgb,var(--ink) 7%,transparent)}
+.sop-wb.sop-facet-context.sop-facet-context .wb-context-subject{font-size:10px;padding:7px 10px 0}
+.sop-wb.sop-facet-context.sop-facet-context .wb-context-heading{font-size:11px;padding:5px 9px 8px;border-color:color-mix(in srgb,var(--ink) 13%,transparent)}
+.sop-wb.sop-facet-context.sop-facet-context .wb-context-items button[role]{min-height:45px;padding:10px 11px;border:0;border-radius:8px;transition:scale .16s cubic-bezier(.23,1,.32,1),box-shadow .2s}
+.sop-wb.sop-facet-context.sop-facet-context .wb-context-items button[role][role]{transition-property:scale,box-shadow!important}
+.sop-wb.sop-facet-context.sop-facet-context .wb-context-items button[role]::before{border-radius:inherit;background:linear-gradient(120deg,color-mix(in srgb,var(--accent) 16%,var(--paper)),color-mix(in srgb,var(--accent) 8%,var(--paper)));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 21%,transparent)}
+.sop-wb.sop-facet-context.sop-facet-context .wb-context-items button[role][role]::before{transition-property:opacity,box-shadow!important;transition-duration:.2s}
+.sop-wb.sop-facet-context.sop-facet-context .wb-menu-copy strong{font-size:13px;font-weight:500}
+.sop-wb.sop-facet-context.sop-facet-context .wb-menu-copy small{font-size:11px;line-height:1.65}
+.sop-wb.sop-facet-context.sop-facet-context .wb-context-items kbd{border:0;font-size:10px;padding:0;color:var(--muted)}
+.sop-wb.sop-facet-context.sop-facet-context .wb-context-items [aria-checked=true] .wb-menu-glyph{background:color-mix(in srgb,var(--accent) 26%,var(--paper));color:var(--ink);border-radius:5px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 18%,transparent)}
+.sop-wb.sop-facet-context.sop-facet-context .wb-context-separator{margin:5px 9px;background:color-mix(in srgb,var(--ink) 12%,transparent)}
+.sop-wb.sop-facet-context.sop-facet-context .wb-menu-group{padding:8px 10px 3px;font-size:9px;letter-spacing:.1em}
+.sop-wb.sop-facet-context.sop-facet-context{--wb-pointer-light:1}
+.sop-wb.sop-facet-context.sop-facet-context .wb-context-panel{width:310px;padding:11px;border-radius:8px;border-color:#a2b3bc;background:radial-gradient(ellipse at var(--wb-pointer-x) var(--wb-pointer-y),#ffffff99,#ffffff00 64%),linear-gradient(120deg,#e8edef,#dbe4e7);transition:--wb-pointer-x .32s cubic-bezier(.23,1,.32,1),--wb-pointer-y .32s cubic-bezier(.23,1,.32,1)}
+.sop-wb.sop-facet-context.sop-facet-context .wb-context-items button[role]{min-height:49px;border-radius:5px;border-bottom:1px solid #5d7a851c}
+.sop-wb.sop-facet-context.sop-facet-context .wb-context-items button[role]::before{background:linear-gradient(110deg,#ffffff44,#7699ad12);box-shadow:inset 0 1px #ffffff77}
+.sop-wb.sop-facet-context.sop-facet-context .wb-menu-copy strong{font-size:14px}
+
+.sop-wb.sop-facet-context.sop-facet-context .wb-context-items button[role]:active{scale:.977}
 
 .sop-wb.sop-facet-context.sop-facet-context *,.sop-wb.sop-facet-context.sop-facet-context *::before,.sop-wb.sop-facet-context.sop-facet-context *::after{animation-play-state:var(--wb-play,running)!important}
 @media(prefers-reduced-motion:reduce){.sop-wb.sop-facet-context.sop-facet-context *,.sop-wb.sop-facet-context.sop-facet-context *::before,.sop-wb.sop-facet-context.sop-facet-context *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

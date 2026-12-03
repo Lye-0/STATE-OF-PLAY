@@ -1,6 +1,6 @@
 @import "../../../shared/workbench/base.css";
-/* 折り紙の大型対象をやめ、実際の操作面を紫と白の段違いタブとして重ねるメニュー。 */
-.sop-wb.sop-fold-context.sop-fold-context{--paper:#292542;--ink:#f5f0ff;--muted:#d5c5e4;--accent:#ecb869;--edge:#6c5c89;--danger:#ffbdb1;--wb-bg:var(--paper);--wb-surface:var(--paper);--wb-ink:var(--ink);--wb-muted:var(--muted);--wb-accent:var(--accent);--wb-line:var(--edge);--wb-soft:color-mix(in srgb,var(--accent) 12%,var(--paper));--wb-radius:4px;width:100%;max-width:520px;min-width:0;color:var(--ink);color-scheme:dark;container-type:inline-size;isolation:isolate;overflow-wrap:anywhere}
+/* 落ち着いた紫灰の実操作へ、滑らかな読取面が移るメニュー。金色の支柱や斜めの工作面を外し、流れる選択と広い字面で読む。 */
+.sop-wb.sop-fold-context.sop-fold-context{--paper:#22212b;--ink:#f0eef3;--muted:#bfbbc9;--accent:#c6c0d4;--edge:#514d60;--danger:#ffbdb1;--wb-bg:var(--paper);--wb-surface:var(--paper);--wb-ink:var(--ink);--wb-muted:var(--muted);--wb-accent:var(--accent);--wb-line:var(--edge);--wb-soft:color-mix(in srgb,var(--accent) 12%,var(--paper));--wb-radius:4px;width:100%;max-width:520px;min-width:0;color:var(--ink);color-scheme:dark;container-type:inline-size;isolation:isolate;overflow-wrap:anywhere}
 .sop-wb.sop-fold-context.sop-fold-context *,.sop-wb.sop-fold-context.sop-fold-context *::before,.sop-wb.sop-fold-context.sop-fold-context *::after{box-sizing:border-box}
 .sop-wb.sop-fold-context.sop-fold-context .wb-art,.sop-wb.sop-fold-context.sop-fold-context .wb-context-object i{display:none}
 .sop-wb.sop-fold-context.sop-fold-context .wb-context-target{position:relative;isolation:isolate;display:grid;grid-template-columns:28px minmax(0,1fr) 44px;align-items:center;gap:13px;min-width:0;min-height:94px;padding:14px;border:1px solid var(--edge);border-radius:4px;background:var(--paper);overflow:visible;box-shadow:none;transform:none}
@@ -51,39 +51,32 @@
 .sop-wb.sop-fold-context.sop-fold-context :is(button,[tabindex]):focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .sop-wb.sop-fold-context.sop-fold-context .wb-context-items button[role]:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 .sop-wb.sop-fold-context.sop-fold-context button:disabled{opacity:.5;cursor:default}
-.sop-wb.sop-fold-context.sop-fold-context .wb-context-target{background:#292542;border:1px solid #8f77b0;border-radius:0;box-shadow:4px 4px 0 #80629b}
-.sop-wb.sop-fold-context.sop-fold-context .wb-context-open{background:#ecb869;color:#352d48;border:0;border-radius:0}
-.sop-wb.sop-fold-context.sop-fold-context .wb-context-panel{background:#292542;border:1px solid #8f77b0;border-radius:0;padding:12px}
-.sop-wb.sop-fold-context.sop-fold-context .wb-context-items button[role]{min-height:57px;padding:11px 15px;margin-block:6px;border:0;border-radius:0}
-.sop-wb.sop-fold-context.sop-fold-context .wb-context-items button[role]::before{opacity:1;background:#e8e1ee;clip-path:polygon(0 0,calc(100% - 13px) 0,100% 13px,100% 100%,0 100%);box-shadow:inset 0 -5px #aa96bd;transform:perspective(500px) rotateX(9deg);transition:transform .25s}
-.sop-wb.sop-fold-context.sop-fold-context .wb-menu-copy strong,.sop-wb.sop-fold-context.sop-fold-context .wb-menu-copy small,.sop-wb.sop-fold-context.sop-fold-context .wb-menu-glyph,.sop-wb.sop-fold-context.sop-fold-context .wb-menu-chevron{color:#3b294f}
-.sop-wb.sop-fold-context.sop-fold-context .wb-context-items kbd{background:#51366e;border:0;color:#fff0de;border-radius:0}
-.sop-wb.sop-fold-context.sop-fold-context .wb-context-items button[role]:is(:hover,:focus)::before{background:#f1c577;transform:none;box-shadow:inset 0 -5px #b98945}
-.sop-wb.sop-fold-context.sop-fold-context .wb-context-items [aria-checked=true] .wb-menu-glyph{background:#51366e;color:#fff1cf}
-.sop-wb.sop-fold-context.sop-fold-context .wb-context-items [data-danger=true] .wb-menu-copy strong,.sop-wb.sop-fold-context.sop-fold-context .wb-context-items [data-danger=true] .wb-menu-glyph{color:#8c2346}
+.sop-wb.sop-fold-context.sop-fold-context .wb-context-target{min-height:93px;border:1px solid color-mix(in srgb,var(--ink) 15%,transparent);border-radius:12px;background:linear-gradient(130deg,color-mix(in srgb,var(--accent) 6%,var(--paper)),var(--paper));padding:15px}
+.sop-wb.sop-fold-context.sop-fold-context .wb-context-open{border-radius:50%;border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);background:color-mix(in srgb,var(--accent) 10%,var(--paper));transition:scale .18s}
+.sop-wb.sop-fold-context.sop-fold-context .wb-context-open:active{scale:.95}
+.sop-wb.sop-fold-context.sop-fold-context .wb-context-panel{width:300px;padding:8px;border-radius:13px;border:1px solid color-mix(in srgb,var(--ink) 19%,transparent);background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 5%,var(--paper)),var(--paper));box-shadow:0 24px 70px #03080c66,inset 0 1px color-mix(in srgb,var(--ink) 7%,transparent)}
+.sop-wb.sop-fold-context.sop-fold-context .wb-context-subject{font-size:10px;padding:7px 10px 0}
+.sop-wb.sop-fold-context.sop-fold-context .wb-context-heading{font-size:11px;padding:5px 9px 8px;border-color:color-mix(in srgb,var(--ink) 13%,transparent)}
+.sop-wb.sop-fold-context.sop-fold-context .wb-context-items button[role]{min-height:45px;padding:10px 11px;border:0;border-radius:8px;transition:scale .16s cubic-bezier(.23,1,.32,1),box-shadow .2s}
+.sop-wb.sop-fold-context.sop-fold-context .wb-context-items button[role][role]{transition-property:scale,box-shadow!important}
+.sop-wb.sop-fold-context.sop-fold-context .wb-context-items button[role]::before{border-radius:inherit;background:linear-gradient(120deg,color-mix(in srgb,var(--accent) 16%,var(--paper)),color-mix(in srgb,var(--accent) 8%,var(--paper)));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 21%,transparent)}
+.sop-wb.sop-fold-context.sop-fold-context .wb-context-items button[role][role]::before{transition-property:opacity,box-shadow!important;transition-duration:.2s}
+.sop-wb.sop-fold-context.sop-fold-context .wb-menu-copy strong{font-size:13px;font-weight:500}
+.sop-wb.sop-fold-context.sop-fold-context .wb-menu-copy small{font-size:11px;line-height:1.65}
+.sop-wb.sop-fold-context.sop-fold-context .wb-context-items kbd{border:0;font-size:10px;padding:0;color:var(--muted)}
+.sop-wb.sop-fold-context.sop-fold-context .wb-context-items [aria-checked=true] .wb-menu-glyph{background:color-mix(in srgb,var(--accent) 26%,var(--paper));color:var(--ink);border-radius:5px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 18%,transparent)}
+.sop-wb.sop-fold-context.sop-fold-context .wb-context-separator{margin:5px 9px;background:color-mix(in srgb,var(--ink) 12%,transparent)}
+.sop-wb.sop-fold-context.sop-fold-context .wb-menu-group{padding:8px 10px 3px;font-size:9px;letter-spacing:.1em}
+.sop-wb.sop-fold-context.sop-fold-context{--wb-track-selection:1}
+.sop-wb.sop-fold-context.sop-fold-context .wb-context-panel{padding:10px;width:315px}
+.sop-wb.sop-fold-context.sop-fold-context .wb-context-items{isolation:isolate}
+.sop-wb.sop-fold-context.sop-fold-context .wb-context-items button[role]{position:relative;z-index:1;min-height:51px;padding:12px 11px;border-radius:7px}
+.sop-wb.sop-fold-context.sop-fold-context .wb-context-items button[role]::before{background:none;box-shadow:none}
+.sop-wb.sop-fold-context.sop-fold-context .wb-context-items::after{content:"";position:absolute;left:var(--wb-selection-x,0px);top:var(--wb-selection-y,0px);width:var(--wb-selection-width,0px);height:var(--wb-selection-height,0px);border-radius:8px;background:linear-gradient(100deg,#baaacd24,#baaacd0c);border:1px solid #b9a8cc2f;opacity:var(--wb-selection-visible,0);pointer-events:none;z-index:0;transition:top .25s cubic-bezier(.23,1,.32,1),left .25s,width .25s,height .25s}
+.sop-wb.sop-fold-context.sop-fold-context .wb-menu-copy strong{font-size:14px}
+
+.sop-wb.sop-fold-context.sop-fold-context .wb-context-items button[role]:active{scale:.977}
 
 .sop-wb.sop-fold-context.sop-fold-context *,.sop-wb.sop-fold-context.sop-fold-context *::before,.sop-wb.sop-fold-context.sop-fold-context *::after{animation-play-state:var(--wb-play,running)!important}
 @media(prefers-reduced-motion:reduce){.sop-wb.sop-fold-context.sop-fold-context *,.sop-wb.sop-fold-context.sop-fold-context *::before,.sop-wb.sop-fold-context.sop-fold-context *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media(forced-colors:active){.sop-wb.sop-fold-context.sop-fold-context{--paper:Canvas!important;--ink:CanvasText!important;--muted:CanvasText!important;--accent:Highlight!important;--edge:ButtonText!important;--danger:CanvasText!important;--wb-soft:Canvas!important}.sop-wb.sop-fold-context.sop-fold-context .wb-context-target::before,.sop-wb.sop-fold-context.sop-fold-context .wb-context-target::after,.sop-wb.sop-fold-context.sop-fold-context .wb-context-panel::before,.sop-wb.sop-fold-context.sop-fold-context .wb-context-panel::after,.sop-wb.sop-fold-context.sop-fold-context .wb-context-batch::before,.sop-wb.sop-fold-context.sop-fold-context .wb-context-batch::after,.sop-wb.sop-fold-context.sop-fold-context .wb-context-items::before,.sop-wb.sop-fold-context.sop-fold-context .wb-context-items::after,.sop-wb.sop-fold-context.sop-fold-context .wb-context-items button[role]::before,.sop-wb.sop-fold-context.sop-fold-context .wb-context-items button[role]::after{display:none!important}.sop-wb.sop-fold-context.sop-fold-context .wb-context-target,.sop-wb.sop-fold-context.sop-fold-context .wb-context-target-copy,.sop-wb.sop-fold-context.sop-fold-context .wb-context-target-copy strong,.sop-wb.sop-fold-context.sop-fold-context .wb-context-target-copy small,.sop-wb.sop-fold-context.sop-fold-context .wb-eyebrow,.sop-wb.sop-fold-context.sop-fold-context .wb-context-object,.sop-wb.sop-fold-context.sop-fold-context .wb-context-open,.sop-wb.sop-fold-context.sop-fold-context .wb-context-panel,.sop-wb.sop-fold-context.sop-fold-context .wb-context-subject,.sop-wb.sop-fold-context.sop-fold-context .wb-context-heading,.sop-wb.sop-fold-context.sop-fold-context .wb-context-heading span,.sop-wb.sop-fold-context.sop-fold-context .wb-context-heading small,.sop-wb.sop-fold-context.sop-fold-context [data-menu-back],.sop-wb.sop-fold-context.sop-fold-context .wb-context-items,.sop-wb.sop-fold-context.sop-fold-context .wb-context-batch,.sop-wb.sop-fold-context.sop-fold-context .wb-menu-group,.sop-wb.sop-fold-context.sop-fold-context .wb-context-items button[role],.sop-wb.sop-fold-context.sop-fold-context .wb-menu-copy,.sop-wb.sop-fold-context.sop-fold-context .wb-menu-copy strong,.sop-wb.sop-fold-context.sop-fold-context .wb-menu-copy small,.sop-wb.sop-fold-context.sop-fold-context .wb-menu-glyph,.sop-wb.sop-fold-context.sop-fold-context .wb-menu-chevron,.sop-wb.sop-fold-context.sop-fold-context .wb-context-items kbd,.sop-wb.sop-fold-context.sop-fold-context .wb-context-status,.sop-wb.sop-fold-context.sop-fold-context .wb-context-result,.sop-wb.sop-fold-context.sop-fold-context svg{background:Canvas!important;color:CanvasText!important;border-color:ButtonText!important;box-shadow:none!important}.sop-wb.sop-fold-context.sop-fold-context .wb-context-items button[role]:focus-visible,.sop-wb.sop-fold-context.sop-fold-context :is(button,[tabindex]):focus-visible{outline-color:Highlight!important}.sop-wb.sop-fold-context.sop-fold-context .wb-context-items [aria-checked=true] .wb-menu-glyph{outline:1px solid Highlight;outline-offset:1px}}
-
-/* Actual semantic control planes form the primary geometry. */
-.sop-wb.sop-fold-context.sop-fold-context .wb-context-panel{width:330px;padding:12px}
-.sop-wb.sop-fold-context.sop-fold-context .wb-context-items button[role]{grid-template-columns:42px minmax(0,1fr) auto;gap:0 9px;min-height:67px;padding:8px 0;margin:5px 0;border:0;background:none;box-shadow:none;perspective:600px}
-.sop-wb.sop-fold-context.sop-fold-context .wb-context-items button[role]::before{display:none}
-.sop-wb.sop-fold-context.sop-fold-context .wb-menu-glyph{position:relative;isolation:isolate;grid-column:1;align-self:stretch;width:42px;height:auto;min-height:42px;background:none;color:#382a49;border:0;border-radius:0;box-shadow:none}
-.sop-wb.sop-fold-context.sop-fold-context .wb-menu-glyph::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(135deg,#ffdda3,#d4a25c);box-shadow:inset -5px 0 #a47948;transform:perspective(150px) rotateY(-15deg);transition:transform .24s;pointer-events:none}
-.sop-wb.sop-fold-context.sop-fold-context .wb-menu-copy{position:relative;isolation:isolate;align-self:stretch;display:flex;flex-direction:column;justify-content:center;padding:10px 9px;min-height:44px}
-.sop-wb.sop-fold-context.sop-fold-context .wb-menu-copy::before{content:"";position:absolute;inset:0;z-index:-1;background:#e8e1ee;box-shadow:inset 0 -4px #a994ba;transform:perspective(250px) rotateY(9deg);transform-origin:left center;transition:transform .24s;pointer-events:none}
-.sop-wb.sop-fold-context.sop-fold-context .wb-menu-copy strong{font:600 15px/1.6 Arial,"Yu Gothic",sans-serif;color:#3b294f}
-.sop-wb.sop-fold-context.sop-fold-context .wb-menu-copy small{color:#513f61}
-.sop-wb.sop-fold-context.sop-fold-context .wb-context-items button[role]:is(:hover,:focus) .wb-menu-copy::before{background:#b8a6ce;transform:perspective(250px) rotateY(0deg)}
-.sop-wb.sop-fold-context.sop-fold-context .wb-context-items button[role]:is(:hover,:focus) .wb-menu-glyph::before{transform:perspective(150px) rotateY(0deg)}
-.sop-wb.sop-fold-context.sop-fold-context .wb-context-items kbd,.sop-wb.sop-fold-context.sop-fold-context .wb-menu-chevron{grid-column:3;background:#48315d;color:#fff0dd;border:0;border-radius:0}
-.sop-wb.sop-fold-context.sop-fold-context .wb-context-items [aria-checked=true] .wb-menu-glyph{background:none;color:#382a49}
-.sop-wb.sop-fold-context.sop-fold-context .wb-context-items [aria-checked=true] .wb-menu-glyph::before{background:#d0efb3;box-shadow:inset -5px 0 #85a56a}
-.sop-wb.sop-fold-context.sop-fold-context .wb-context-items [data-danger=true] .wb-menu-copy strong{color:#7c203a}
-@media(forced-colors:active){.sop-wb.sop-fold-context.sop-fold-context .wb-menu-copy::before,.sop-wb.sop-fold-context.sop-fold-context .wb-menu-glyph::before{display:none!important}}
-/* Match real small text and shortcut ink to this material in every selection state. */
-.sop-wb.sop-fold-context.sop-fold-context .wb-menu-copy small{color:#44324e}
-.sop-wb.sop-fold-context.sop-fold-context .wb-context-items [data-danger=true] .wb-menu-copy strong{color:#701b31}
-@media(forced-colors:active){.sop-wb.sop-fold-context.sop-fold-context :is(strong,small,kbd,.wb-menu-glyph,.wb-command-group){color:CanvasText!important}}
