@@ -6,3 +6,12 @@
 .sop-wb.sop-angled-index-search:focus-visible,.sop-wb.sop-angled-index-search :is(button,input,a):focus-visible{outline:2px solid var(--sop-focus,#b8dacb);outline-offset:4px}
 
 .sop-wb.sop-angled-index-search[data-sop-paused] *,.sop-wb.sop-angled-index-search[data-paused=true] *,.sop-wb.sop-angled-index-search[data-wb-paused=true] *{animation-play-state:paused!important;transition:none!important}
+
+/* Review adjustment: preserve the design and improve the reading surface. */
+.sop-wb.sop-angled-index-search.sop-angled-index-search.sop-angled-index-search .wb-search-input:focus-visible,.sop-wb.sop-angled-index-search.sop-angled-index-search.sop-angled-index-search .wb-search-input:focus{outline:0;box-shadow:none}
+.sop-wb.sop-angled-index-search.sop-angled-index-search.sop-angled-index-search .wb-search-field:focus-within{outline:2px solid var(--wb-accent);outline-offset:3px}
+.sop-wb.sop-angled-index-search.sop-angled-index-search.sop-angled-index-search .wb-search-input{font-size:16px;min-width:0}
+.sop-wb.sop-angled-index-search.sop-angled-index-search.sop-angled-index-search .wb-search-clear,.sop-wb.sop-angled-index-search.sop-angled-index-search.sop-angled-index-search .wb-search-submit{transform:none!important}
+.sop-wb.sop-angled-index-search.sop-angled-index-search.sop-angled-index-search .wb-label,.sop-wb.sop-angled-index-search.sop-angled-index-search.sop-angled-index-search .wb-search-input::placeholder{color:#d6ccb6;opacity:1}
+@media(forced-colors:active){.sop-wb.sop-angled-index-search.sop-angled-index-search.sop-angled-index-search .wb-search-field:focus-within{outline-color:Highlight}}
+@media(forced-colors:active){.sop-wb.sop-angled-index-search.sop-angled-index-search.sop-angled-index-search .wb-search-input::placeholder{color:CanvasText!important;opacity:1}}

@@ -6,3 +6,13 @@
 .sop-wb.sop-switch-register-search:focus-visible,.sop-wb.sop-switch-register-search :is(button,input,a):focus-visible{outline:2px solid var(--sop-focus,#b8dacb);outline-offset:4px}
 
 .sop-wb.sop-switch-register-search[data-sop-paused] *,.sop-wb.sop-switch-register-search[data-paused=true] *,.sop-wb.sop-switch-register-search[data-wb-paused=true] *{animation-play-state:paused!important;transition:none!important}
+
+/* Review adjustment: preserve the design and improve the reading surface. */
+.sop-wb.sop-switch-register-search.sop-switch-register-search.sop-switch-register-search .wb-search-input:focus-visible,.sop-wb.sop-switch-register-search.sop-switch-register-search.sop-switch-register-search .wb-search-input:focus{outline:0;box-shadow:none}
+.sop-wb.sop-switch-register-search.sop-switch-register-search.sop-switch-register-search .wb-search-field:focus-within{outline:2px solid var(--wb-accent);outline-offset:3px}
+.sop-wb.sop-switch-register-search.sop-switch-register-search.sop-switch-register-search .wb-search-input{font-size:16px;min-width:0}
+.sop-wb.sop-switch-register-search.sop-switch-register-search.sop-switch-register-search .wb-search-clear,.sop-wb.sop-switch-register-search.sop-switch-register-search.sop-switch-register-search .wb-search-submit{transform:none!important}
+.sop-wb.sop-switch-register-search.sop-switch-register-search.sop-switch-register-search .wb-search-filters{display:flex;flex-wrap:wrap;gap:5px}
+.sop-wb.sop-switch-register-search.sop-switch-register-search.sop-switch-register-search .wb-search-filters button{flex:0 1 auto;min-width:0;padding:8px 10px;min-height:40px;font-size:12px;white-space:nowrap}
+@media(forced-colors:active){.sop-wb.sop-switch-register-search.sop-switch-register-search.sop-switch-register-search .wb-search-field:focus-within{outline-color:Highlight}}
+@media(forced-colors:active){.sop-wb.sop-switch-register-search.sop-switch-register-search.sop-switch-register-search .wb-search-input::placeholder{color:CanvasText!important;opacity:1}}

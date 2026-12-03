@@ -6,3 +6,13 @@
 .sop-wb.sop-filter-shelf-search:focus-visible,.sop-wb.sop-filter-shelf-search :is(button,input,a):focus-visible{outline:2px solid var(--sop-focus,#b8dacb);outline-offset:4px}
 
 .sop-wb.sop-filter-shelf-search[data-sop-paused] *,.sop-wb.sop-filter-shelf-search[data-paused=true] *,.sop-wb.sop-filter-shelf-search[data-wb-paused=true] *{animation-play-state:paused!important;transition:none!important}
+
+/* Review adjustment: preserve the design and improve the reading surface. */
+.sop-wb.sop-filter-shelf-search.sop-filter-shelf-search.sop-filter-shelf-search .wb-search-input:focus-visible,.sop-wb.sop-filter-shelf-search.sop-filter-shelf-search.sop-filter-shelf-search .wb-search-input:focus{outline:0;box-shadow:none}
+.sop-wb.sop-filter-shelf-search.sop-filter-shelf-search.sop-filter-shelf-search .wb-search-field:focus-within{outline:2px solid var(--wb-accent);outline-offset:3px}
+.sop-wb.sop-filter-shelf-search.sop-filter-shelf-search.sop-filter-shelf-search .wb-search-input{font-size:16px;min-width:0}
+.sop-wb.sop-filter-shelf-search.sop-filter-shelf-search.sop-filter-shelf-search .wb-search-clear,.sop-wb.sop-filter-shelf-search.sop-filter-shelf-search.sop-filter-shelf-search .wb-search-submit{transform:none!important}
+.sop-wb.sop-filter-shelf-search.sop-filter-shelf-search.sop-filter-shelf-search .wb-search-field{box-shadow:none;border-bottom-width:1px}
+.sop-wb.sop-filter-shelf-search.sop-filter-shelf-search.sop-filter-shelf-search .wb-search-results{border-top-width:1px}
+@media(forced-colors:active){.sop-wb.sop-filter-shelf-search.sop-filter-shelf-search.sop-filter-shelf-search .wb-search-field:focus-within{outline-color:Highlight}}
+@media(forced-colors:active){.sop-wb.sop-filter-shelf-search.sop-filter-shelf-search.sop-filter-shelf-search .wb-search-input::placeholder{color:CanvasText!important;opacity:1}}
