@@ -27,3 +27,5 @@
 .sop-sig .sg-color-palette button[aria-pressed=true]{outline:1px solid var(--sg-ink);outline-offset:3px;transform:translateY(-2px)}
 .sop-sig .sg-color-palette button:hover{transform:translateY(-4px)}
 .sop-sig .sg-color-palette button span{position:absolute;inset:3px;border-radius:inherit;border-top:1px solid #fffa;pointer-events:none}
+/* Keep native selection targets fixed while their material accents change. */
+.sop-sig[data-sg-kind=colors]:not([class*="sop-lgc-"]) .sg-color-palette button{transform:var(--sg-swatch-rest-transform,none)!important}

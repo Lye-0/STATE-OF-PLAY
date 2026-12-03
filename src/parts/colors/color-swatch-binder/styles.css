@@ -7,3 +7,7 @@
 
 .sop-sig.sop-color-swatch-binder[data-sop-paused] *,.sop-sig.sop-color-swatch-binder[data-paused=true] *,.sop-sig.sop-color-swatch-binder[data-wb-paused=true] *{animation-play-state:paused!important;transition:none!important}
 .sop-sig.sop-color-swatch-binder *{animation-play-state:var(--sg-play,running)!important}
+
+/* Keep the authored resting angle constant through hover and selection. */
+.sop-sig.sop-color-swatch-binder .sg-color-palette button{--sg-swatch-rest-transform:rotate(-4deg)}
+.sop-sig.sop-color-swatch-binder .sg-color-palette button:nth-child(even){--sg-swatch-rest-transform:rotate(4deg)}

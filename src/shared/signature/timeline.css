@@ -21,3 +21,5 @@
 .sop-sig .sg-event-link{font-size:10px;display:inline-flex;gap:20px;align-items:center;text-decoration:none;color:var(--sg-ink);border-bottom:1px solid var(--sg-line);padding:3px 0}
 .sop-sig .sg-event details[open] .sg-event-body{animation:sg-once-event .38s both}
 @keyframes sg-once-event{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
+/* Records are readable immediately; motion belongs to the surrounding material. */
+.sop-sig[data-sg-kind=timelines]:not([class*="sop-lgc-"]) .sg-event details[open] .sg-event-body{animation:none!important;transform:none!important;opacity:1}
