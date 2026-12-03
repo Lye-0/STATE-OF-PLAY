@@ -766,3 +766,11 @@ Improvementで全96点を点検。43点を全面再設計、33点を調整、20�
 [全96点の比較HTML](command-context-2026-12-03/report.html)・[変更と検証](command-context-2026-12-03/completion.md)・[最終独立レビュー](command-context-2026-12-03/final-review.md)を参照。各HTMLは画像内包、2MB未満で、JavaScriptなしでも閲覧できる。
 
 Chromium/WebKitの全件操作、一覧/詳細、4形式の配布とReact Strict Mode、HTMLの単独閲覧、型検査とbuildを確認。WebKitはLinux版で、Safari実機では未確認。全体verifyとActions追跡は行っていない。
+
+## コマンドパレット・右クリックメニューの再修正
+
+最新は[再修正の比較HTML](command-context-refinement-2026-12-03/report.html)・[動きの記録](command-context-refinement-2026-12-03/motion.html)・[変更と検証](command-context-refinement-2026-12-03/completion.md)。上のcommand-context-2026-12-03は再修正前の履歴。
+
+全96点を再点検し、A74点を再設計・調整、B22点の作者意匠を維持。Liquid Glass4点は対象外。Aのskillsは配色を中心に参照し、構図と動きへ一律の制約を課さない。色替えだけの反復を差し戻し、実候補・分類・階層・状態の読み方から構成を分けた。
+
+両engineの全件機能、通常motionの非重複、pause/縮小motion、実サイトの一覧/詳細、4形式の配布とReact、静的HTML、型検査とbuildを確認。動画は実操作の代表8点で、全74点の動画審査ではない。最終source SHAと個別理由は[独立レビュー](command-context-refinement-2026-12-03/final-review.md)、数値と範囲は[verification.json](command-context-refinement-2026-12-03/verification.json)。Safari実機、全体verify、push後のActionsは未確認として区別する。

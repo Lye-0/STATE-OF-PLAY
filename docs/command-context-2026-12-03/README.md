@@ -1,5 +1,7 @@
 # コマンドパレット・右クリックメニュー
 
+> この記録は再修正前のものです。最新の[比較HTML](../command-context-refinement-2026-12-03/report.html)・[再修正記録](../command-context-refinement-2026-12-03/README.md)を参照してください。
+
 [全96点の比較HTML](report.html) / [変更と検証](completion.md) / [進捗と個別対応](progress.json) / [最終独立レビュー](final-review.md)
 
 - [修正01](batch-01.html)・[02](batch-02.html)・[03](batch-03.html)・[04](batch-04.html)
