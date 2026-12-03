@@ -13,7 +13,9 @@
 
 ## 比較資料
 
-[画像を埋め込んだ単体HTML](index.html) は固定番号・ID検索・10件ずつのページ送りで全144点を比較できる。外部画像・フォント・スクリプト・開発サーバーに依存しない。通常表示の前後に加え、折りたたみ欄でスケルトンの完成状態、タイムラインの開閉状態を確認できる。viewportは440/320px、通常の内側表示幅は400/296px。独立レビューでは別fixtureの内側360/280pxも使用した。画像はChromiumのreduced-motionで撮影している。
+[修正版の単体HTML](report.html) は全144点の通常幅の修正前後を約1.8MBへまとめた。固定番号・ID検索・10件ずつのページ送りを備え、本文と画像をHTMLに直接含む。JavaScriptが無効な場合も、10点ずつの見出しを開いて閲覧できる。外部画像・フォント・開発サーバーに依存しない。既存の `index.html` も同じ修正版を保持する。
+
+狭幅・読み込み完了・開閉状態の詳細は、[カラーピッカー](colors-details.html)、[スケルトン](skeletons-details.html)、[タイムライン前半](timelines-details-1.html)、[後半](timelines-details-2.html) に保存した。各ファイルも単体で閲覧でき、2MB未満。通常比較はviewport440px（内側400px）、詳細版にはviewport320px（内側296px）も含む。独立レビューでは内側360/280pxも検査している。画像はChromiumのreduced-motionで撮影したものをWebP quality70へ再圧縮した。パーツの正本は変更していない。
 
 約10点ずつの [バッチ一覧](batches.json)、[進捗・コミット](progress.json)、[各点の変更内容](change-notes.json)、[初回レビュー](initial-review.md)、[最終レビュー](reviews/final-review.md) を同じディレクトリへ保存した。
 
@@ -27,7 +29,7 @@
 
 ## 検証
 
-最終結果は [verification.json](verification.json)、[配布検証](export-results.json)、[ギャラリー検証](gallery-results.json)、[HTML読み返し](report-check.json) に保存する。
+最終結果は [verification.json](verification.json)、[配布検証](export-results.json)、[ギャラリー検証](gallery-results.json)、[初回HTML読み返し](report-check.json) と [開き直しの検証（Chromium）](report-open-check-chromium.json)／[WebKit](report-open-check-webkit.json) に保存する。
 
 - 全144点の独立ソースをChromium/WebKit、viewport440/320pxで操作。色のHEX・不正値/Escape・実軸・SV・色票・制御値・readOnly/disabled、スケルトンのrows2/8・実slot/入力保持・focus復帰・paused、履歴のEnter/Space/click・制御展開・長日時/長文・RTLを確認。
 - 通常motion、forced-colors、reduced-motionを両engineで確認。共有の操作安定化は全48色・全48履歴・対象外6点を独立レビューでも確認。Promenadeの実Tab/ShiftTabは通常/.75/1.25、LTR/RTL、狭幅とdestroyを追加確認。
