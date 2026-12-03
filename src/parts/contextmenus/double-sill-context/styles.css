@@ -11,3 +11,25 @@
 
 /* Visual review: composition and state separation. */
 .sop-wb.sop-double-sill-context .wb-context-target{min-height:90px;border:0;border-top:1px solid var(--wb-line);border-bottom:7px double var(--wb-line);background:transparent}.sop-wb.sop-double-sill-context .wb-context-panel{border-top:8px double var(--wb-line);border-bottom:8px double var(--wb-line);border-radius:0;padding:12px 8px}.sop-wb.sop-double-sill-context .wb-context-items button{border-top:1px solid var(--wb-line);border-bottom:5px double var(--wb-line);border-radius:0;margin:8px 0;min-height:42px}.sop-wb.sop-double-sill-context .wb-menu-glyph{border:0}
+
+/* Preserve this design’s reading structure; tighten density, states and real hit geometry. */
+.sop-wb.sop-double-sill-context.sop-double-sill-context .wb-context-panel{animation:none!important;transform:none}
+.sop-wb.sop-double-sill-context.sop-double-sill-context .wb-context-items button[role]{min-width:0;min-height:44px;transform:none!important}
+.sop-wb.sop-double-sill-context.sop-double-sill-context .wb-menu-copy{min-width:0}
+.sop-wb.sop-double-sill-context.sop-double-sill-context .wb-menu-copy small{font-size:11px;line-height:1.6}
+.sop-wb.sop-double-sill-context.sop-double-sill-context .wb-context-items kbd{max-width:8ch;white-space:normal;overflow-wrap:anywhere;flex:none}
+.sop-wb.sop-double-sill-context.sop-double-sill-context .wb-context-panel{border-width:1px}
+.sop-wb.sop-double-sill-context.sop-double-sill-context .wb-context-items button[role]{border:0;border-bottom:2px solid #718a9a;box-shadow:0 3px #193041;margin-block:5px}
+.sop-wb.sop-double-sill-context.sop-double-sill-context .wb-context-items button[role]:is(:focus,:hover){background:#48667a;box-shadow:0 3px #193041,inset 3px 0 #bddbd9}
+@media(forced-colors:active){.sop-wb.sop-double-sill-context.sop-double-sill-context{--wb-bg:Canvas!important;--wb-ink:CanvasText!important;--wb-muted:CanvasText!important;--wb-accent:Highlight!important;--wb-line:ButtonText!important}.sop-wb.sop-double-sill-context.sop-double-sill-context .wb-command-option,.sop-wb.sop-double-sill-context.sop-double-sill-context .wb-command-copy strong,.sop-wb.sop-double-sill-context.sop-double-sill-context .wb-command-copy small,.sop-wb.sop-double-sill-context.sop-double-sill-context .wb-command-icon,.sop-wb.sop-double-sill-context.sop-double-sill-context .wb-command-option kbd,.sop-wb.sop-double-sill-context.sop-double-sill-context .wb-menu-copy strong,.sop-wb.sop-double-sill-context.sop-double-sill-context .wb-menu-copy small,.sop-wb.sop-double-sill-context.sop-double-sill-context .wb-menu-glyph,.sop-wb.sop-double-sill-context.sop-double-sill-context .wb-context-items button[role],.sop-wb.sop-double-sill-context.sop-double-sill-context .wb-context-items kbd{background:Canvas!important;color:CanvasText!important;box-shadow:none!important;border-color:ButtonText!important}.sop-wb.sop-double-sill-context.sop-double-sill-context .wb-command-option::before,.sop-wb.sop-double-sill-context.sop-double-sill-context .wb-context-items button[role]::before{display:none!important}}
+
+/* Match real small text and shortcut ink to this material in every selection state. */
+.sop-wb.sop-double-sill-context.sop-double-sill-context .wb-context-items kbd{color:#f4f2df}
+.sop-wb.sop-double-sill-context.sop-double-sill-context .wb-context-items button[role]:is(:hover,:focus) .wb-menu-copy strong{color:#fff8eb}
+.sop-wb.sop-double-sill-context.sop-double-sill-context .wb-context-items [data-danger=true] :is(strong,.wb-menu-glyph){color:#ffd5c9}
+.sop-wb.sop-double-sill-context.sop-double-sill-context .wb-context-items button[role][data-danger=true]:is(:hover,:focus){background:color-mix(in srgb,var(--wb-bg) 82%,#000)}
+.sop-wb.sop-double-sill-context.sop-double-sill-context .wb-context-items button[role][data-danger=true]:is(:hover,:focus)::before{background:color-mix(in srgb,var(--wb-bg) 82%,#000)}
+.sop-wb.sop-double-sill-context.sop-double-sill-context .wb-context-items button[role][data-danger=true]:is(:hover,:focus) :is(strong,.wb-menu-glyph){color:#ffd5c9}
+.sop-wb.sop-double-sill-context.sop-double-sill-context .wb-context-items button[role][data-danger=true] .wb-menu-glyph{background:none}
+@media(forced-colors:active){.sop-wb.sop-double-sill-context.sop-double-sill-context :is(strong,small,kbd,.wb-menu-glyph,.wb-command-group){color:CanvasText!important}}
+.sop-wb.sop-double-sill-context.sop-double-sill-context .wb-context-items kbd{color:#fff9ed}

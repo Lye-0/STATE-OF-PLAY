@@ -11,3 +11,27 @@
 
 /* Visual review: composition and state separation. */
 .sop-wb.sop-thin-step-context .wb-context-target{min-height:95px;background:transparent;border:0;border-left:5px solid var(--wb-line);padding:13px 17px}.sop-wb.sop-thin-step-context .wb-context-panel{padding:13px;border:0;border-right:8px solid var(--wb-line)}.sop-wb.sop-thin-step-context .wb-context-items button{margin:8px 0;border:0;border-bottom:2px solid var(--wb-line);border-radius:0;padding:13px 7px;background:transparent}.sop-wb.sop-thin-step-context .wb-context-items button:nth-child(2){margin-left:7px;width:calc(100% - 7px)}.sop-wb.sop-thin-step-context .wb-context-items button:nth-child(3){margin-left:14px;width:calc(100% - 14px)}.sop-wb.sop-thin-step-context .wb-menu-glyph{border:0;border-bottom:2px solid var(--wb-line);width:24px;height:25px}
+
+/* Preserve this design’s reading structure; tighten density, states and real hit geometry. */
+.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-panel{animation:none!important;transform:none}
+.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-items button[role]{min-width:0;min-height:44px;transform:none!important}
+.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-menu-copy{min-width:0}
+.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-menu-copy small{font-size:11px;line-height:1.6}
+.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-items kbd{max-width:8ch;white-space:normal;overflow-wrap:anywhere;flex:none}
+.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-items button[role][data-menu-flat-index]{margin-inline:0;width:100%;transform:none!important}
+.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-items button[role][data-menu-flat-index="2"]{box-shadow:inset 0 -3px #74899f}
+.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-items button[role][data-menu-flat-index="3"]{box-shadow:inset 0 -5px #74899f}
+.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-items button[role]:is(:focus,:hover){background:#405871}
+@media(forced-colors:active){.sop-wb.sop-thin-step-context.sop-thin-step-context{--wb-bg:Canvas!important;--wb-ink:CanvasText!important;--wb-muted:CanvasText!important;--wb-accent:Highlight!important;--wb-line:ButtonText!important}.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-command-option,.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-command-copy strong,.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-command-copy small,.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-command-icon,.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-command-option kbd,.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-menu-copy strong,.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-menu-copy small,.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-menu-glyph,.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-items button[role],.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-items kbd{background:Canvas!important;color:CanvasText!important;box-shadow:none!important;border-color:ButtonText!important}.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-command-option::before,.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-items button[role]::before{display:none!important}}
+.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-items button[role][data-menu-flat-index="2"]{box-shadow:inset 0 -3px #8fa86b}
+.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-items button[role][data-menu-flat-index="3"]{box-shadow:inset 0 -5px #8fa86b}
+.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-items button[role]:is(:focus,:hover){background:#4b7035}
+
+/* Match real small text and shortcut ink to this material in every selection state. */
+.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-items button[role]:is(:hover,:focus){background:#395727}
+.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-items kbd,.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-items button[role]:is(:hover,:focus) .wb-menu-copy strong{color:#fff9e8}
+.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-items button[role][data-danger=true]:is(:hover,:focus){background:color-mix(in srgb,var(--wb-bg) 82%,#000)}
+.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-items button[role][data-danger=true]:is(:hover,:focus)::before{background:color-mix(in srgb,var(--wb-bg) 82%,#000)}
+.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-items button[role][data-danger=true]:is(:hover,:focus) :is(strong,.wb-menu-glyph){color:#ffd5c9}
+.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-items button[role][data-danger=true] .wb-menu-glyph{background:none}
+@media(forced-colors:active){.sop-wb.sop-thin-step-context.sop-thin-step-context :is(strong,small,kbd,.wb-menu-glyph,.wb-command-group){color:CanvasText!important}}

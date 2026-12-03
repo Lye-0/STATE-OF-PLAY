@@ -39,9 +39,10 @@ export function createContextMenu(root:HTMLElement,provided:ContextOptions={}):W
  function render(focusID?:string){
   const active=document.activeElement,ownedFocus=active instanceof HTMLElement&&menu.contains(active)?active.closest<HTMLButtonElement>('[data-menu-action]')?.dataset.menuAction:undefined;
   // Decorative layouts use actual action positions, excluding separators.
-  menu.style.setProperty('--wb-item-count',String(current().filter(item=>item.kind!=='separator').length));
-  menu.dataset.wbItemCount=String(current().filter(item=>item.kind!=='separator').length);
-  menu.dataset.wbCompact=String((options.targetLabel?.length??0)<=16&&current().every(item=>item.label.length<=9&&(item.description?.length??0)<=6&&(item.shortcut?.length??0)<=6&&!(item.description&&(item.shortcut||item.children?.length))));
+  const actions=current().filter(item=>item.kind!=='separator');
+  menu.style.setProperty('--wb-item-count',String(actions.length));
+  menu.dataset.wbItemCount=String(actions.length);
+  menu.dataset.wbCompact=String((options.targetLabel?.length??0)<=16&&actions.every(item=>item.label.length<=9&&(item.description?.length??0)<=6&&(item.shortcut?.length??0)<=6&&!(item.description&&(item.shortcut||item.children?.length))));
   let group:string|undefined,opened=false,flatIndex=0,actionIndex=0;menu.innerHTML=current().map(item=>{
    if(item.kind==='separator'){flatIndex++;const closing=opened?'</div>':'';opened=false;group=undefined;return closing+'<div class="wb-context-separator" role="separator"></div>';}
    const name=item.group??'',changed=!opened||name!==group;const head=changed?`${opened?'</div>':''}<div class="wb-context-batch" ${name?`role="group" aria-label="${h(name)}"`:''}>${name?`<div class="wb-menu-group" role="presentation">${h(name)}</div>`:''}`:'';opened=true;group=name;if(changed&&name)flatIndex++;flatIndex++;

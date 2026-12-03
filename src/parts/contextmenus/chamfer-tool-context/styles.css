@@ -11,3 +11,23 @@
 
 /* Visual review: composition and state separation. */
 .sop-wb.sop-chamfer-tool-context .wb-context-target{min-height:100px;border:0;border-right:6px solid var(--wb-line);background:transparent}.sop-wb.sop-chamfer-tool-context .wb-context-panel{border:4px solid var(--wb-line);padding:10px 8px;border-radius:3px}.sop-wb.sop-chamfer-tool-context .wb-context-items button{min-height:52px;border:1px solid var(--wb-line);border-radius:3px;margin-bottom:7px;box-shadow:inset 0 2px #d8e0e422,0 3px #091b28;gap:14px}.sop-wb.sop-chamfer-tool-context .wb-menu-glyph{border:0;border-radius:2px;background:#64819733;width:31px;height:31px}
+
+/* Preserve this design’s reading structure; tighten density, states and real hit geometry. */
+.sop-wb.sop-chamfer-tool-context.sop-chamfer-tool-context .wb-context-panel{animation:none!important;transform:none}
+.sop-wb.sop-chamfer-tool-context.sop-chamfer-tool-context .wb-context-items button[role]{min-width:0;min-height:44px;transform:none!important}
+.sop-wb.sop-chamfer-tool-context.sop-chamfer-tool-context .wb-menu-copy{min-width:0}
+.sop-wb.sop-chamfer-tool-context.sop-chamfer-tool-context .wb-menu-copy small{font-size:11px;line-height:1.6}
+.sop-wb.sop-chamfer-tool-context.sop-chamfer-tool-context .wb-context-items kbd{max-width:8ch;white-space:normal;overflow-wrap:anywhere;flex:none}
+.sop-wb.sop-chamfer-tool-context.sop-chamfer-tool-context .wb-context-panel{border-width:1px}
+.sop-wb.sop-chamfer-tool-context.sop-chamfer-tool-context .wb-context-items button[role]{border-width:1px;border-color:#607e90;padding-block:10px;min-height:46px;box-shadow:inset 0 -3px #213d50}
+.sop-wb.sop-chamfer-tool-context.sop-chamfer-tool-context .wb-context-items button[role]:is(:focus,:hover){background:#41677c;border-color:#a4c4cf}
+@media(forced-colors:active){.sop-wb.sop-chamfer-tool-context.sop-chamfer-tool-context{--wb-bg:Canvas!important;--wb-ink:CanvasText!important;--wb-muted:CanvasText!important;--wb-accent:Highlight!important;--wb-line:ButtonText!important}.sop-wb.sop-chamfer-tool-context.sop-chamfer-tool-context .wb-command-option,.sop-wb.sop-chamfer-tool-context.sop-chamfer-tool-context .wb-command-copy strong,.sop-wb.sop-chamfer-tool-context.sop-chamfer-tool-context .wb-command-copy small,.sop-wb.sop-chamfer-tool-context.sop-chamfer-tool-context .wb-command-icon,.sop-wb.sop-chamfer-tool-context.sop-chamfer-tool-context .wb-command-option kbd,.sop-wb.sop-chamfer-tool-context.sop-chamfer-tool-context .wb-menu-copy strong,.sop-wb.sop-chamfer-tool-context.sop-chamfer-tool-context .wb-menu-copy small,.sop-wb.sop-chamfer-tool-context.sop-chamfer-tool-context .wb-menu-glyph,.sop-wb.sop-chamfer-tool-context.sop-chamfer-tool-context .wb-context-items button[role],.sop-wb.sop-chamfer-tool-context.sop-chamfer-tool-context .wb-context-items kbd{background:Canvas!important;color:CanvasText!important;box-shadow:none!important;border-color:ButtonText!important}.sop-wb.sop-chamfer-tool-context.sop-chamfer-tool-context .wb-command-option::before,.sop-wb.sop-chamfer-tool-context.sop-chamfer-tool-context .wb-context-items button[role]::before{display:none!important}}
+
+/* Match real small text and shortcut ink to this material in every selection state. */
+.sop-wb.sop-chamfer-tool-context.sop-chamfer-tool-context .wb-context-items kbd,.sop-wb.sop-chamfer-tool-context.sop-chamfer-tool-context .wb-context-items button[role]:is(:hover,:focus) .wb-menu-copy strong{color:#fff8eb}
+.sop-wb.sop-chamfer-tool-context.sop-chamfer-tool-context .wb-context-items [data-danger=true] :is(strong,.wb-menu-glyph){color:#ffd5c9}
+.sop-wb.sop-chamfer-tool-context.sop-chamfer-tool-context .wb-context-items button[role][data-danger=true]:is(:hover,:focus){background:color-mix(in srgb,var(--wb-bg) 82%,#000)}
+.sop-wb.sop-chamfer-tool-context.sop-chamfer-tool-context .wb-context-items button[role][data-danger=true]:is(:hover,:focus)::before{background:color-mix(in srgb,var(--wb-bg) 82%,#000)}
+.sop-wb.sop-chamfer-tool-context.sop-chamfer-tool-context .wb-context-items button[role][data-danger=true]:is(:hover,:focus) :is(strong,.wb-menu-glyph){color:#ffd5c9}
+.sop-wb.sop-chamfer-tool-context.sop-chamfer-tool-context .wb-context-items button[role][data-danger=true] .wb-menu-glyph{background:none}
+@media(forced-colors:active){.sop-wb.sop-chamfer-tool-context.sop-chamfer-tool-context :is(strong,small,kbd,.wb-menu-glyph,.wb-command-group){color:CanvasText!important}}

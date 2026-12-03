@@ -328,4 +328,16 @@
 .sop-wb[data-wb-kind=commands]:not([class*="sop-lgc-"]) .wb-command-option::before,
 .sop-wb[data-wb-kind=contextmenus]:not([class*="sop-lgc-"]) .wb-context-items button[role]::before{transition-property:transform,box-shadow,background-position!important}
 .sop-wb[data-wb-kind=commands]:not([class*="sop-lgc-"]) .wb-command-option :is(strong,small,kbd,svg,.wb-command-icon,.wb-command-next),
-.sop-wb[data-wb-kind=contextmenus]:not([class*="sop-lgc-"]) .wb-context-items button[role] :is(strong,small,kbd,svg,.wb-menu-icon,.wb-menu-chevron){transition-property:transform,box-shadow,border-color,background-position!important}
+.sop-wb[data-wb-kind=contextmenus]:not([class*="sop-lgc-"]) .wb-context-items button[role] :is(strong,small,kbd,svg,.wb-menu-glyph,.wb-menu-chevron){transition-property:transform,box-shadow,border-color,background-position!important}
+/* Explicit pause also ends material transitions; values and native actions stay immediate. */
+.sop-wb[data-wb-kind=commands][data-wb-paused=true]:not([class*="sop-lgc-"]) *,
+.sop-wb[data-wb-kind=contextmenus][data-wb-paused=true]:not([class*="sop-lgc-"]) *,
+.sop-wb[data-wb-kind=commands][data-wb-paused=true]:not([class*="sop-lgc-"]) *::before,
+.sop-wb[data-wb-kind=contextmenus][data-wb-paused=true]:not([class*="sop-lgc-"]) *::before,
+.sop-wb[data-wb-kind=commands][data-wb-paused=true]:not([class*="sop-lgc-"]) *::after,
+.sop-wb[data-wb-kind=contextmenus][data-wb-paused=true]:not([class*="sop-lgc-"]) *::after{transition:none!important}
+/* Frequent menus reveal immediately; material planes carry motion without moving the native layer. */
+.sop-wb[data-wb-kind=commands]:not([class*="sop-lgc-"]) .wb-command-dialog,
+.sop-wb[data-wb-kind=contextmenus]:not([class*="sop-lgc-"]) .wb-context-panel{animation:none!important;transform:none!important}
+.sop-wb[data-wb-kind=commands]:not([class*="sop-lgc-"]) .wb-command-input::placeholder{opacity:1}
+.sop-wb[data-wb-kind=contextmenus]:not([class*="sop-lgc-"]) .wb-context-heading small{opacity:1;font-size:10px}
