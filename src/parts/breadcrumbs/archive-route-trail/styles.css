@@ -1,12 +1,12 @@
 @import "../../../shared/foundation/base.css";
-/* 一枚の収蔵票の上部へ祖先の経路を記し、罫を一つ越えて実現在地の大きな見出しへ降りるパンくず。元の別段の現在地を保持し、短い飾り線を廃して、6pxの紙束小口と9pxの貼り背、連続した祖先の斜線と一枚の紙面へ整える。省略階層の実メニューも同じ票の左背を持ち、長い見出しは全文を折り返す。 */
+/* 薄い書庫の棚に沿って祖先をたどり、現在地だけを小さな索引タブにするパンくず。 */
 
-.sop-foundation.sop-archive-route-trail.sop-archive-route-trail{--paper:#fbf1df;--ink:#735b3c;--muted:#8c7558;--accent:#916e3d;--edge:#d6bd94;--ff-base:var(--paper);--ff-panel:var(--paper);--ff-ink:var(--ink);--ff-muted:var(--muted);--ff-accent:var(--accent);--ff-accent2:var(--accent);--ff-line:var(--edge);color:var(--ink);color-scheme:light;width:100%;min-width:0;max-width:min(100%,380px);padding:18px;background:var(--paper);overflow-wrap:anywhere;container-type:inline-size}
+.sop-foundation.sop-archive-route-trail.sop-archive-route-trail{--paper:#fbf1df;--ink:#735b3c;--muted:#8c7558;--accent:#916e3d;--edge:#d6bd94;--ff-base:var(--paper);--ff-panel:var(--paper);--ff-ink:var(--ink);--ff-muted:var(--muted);--ff-accent:var(--accent);--ff-accent2:var(--accent);--ff-line:var(--edge);color:var(--ink);color-scheme:light;width:100%;min-width:0;max-width:min(100%,380px);padding:16px;background:var(--paper);overflow-wrap:anywhere;container-type:inline-size}
 .sop-foundation.sop-archive-route-trail.sop-archive-route-trail,.sop-foundation.sop-archive-route-trail.sop-archive-route-trail *,.sop-foundation.sop-archive-route-trail.sop-archive-route-trail *::before,.sop-foundation.sop-archive-route-trail.sop-archive-route-trail *::after{box-sizing:border-box}
 .sop-foundation.sop-archive-route-trail.sop-archive-route-trail .ff-eyebrow{display:none}
 .sop-foundation.sop-archive-route-trail.sop-archive-route-trail .ff-heading{font:600 13px/1.6 Arial,"Yu Gothic",sans-serif;min-width:0}
 .sop-foundation.sop-archive-route-trail.sop-archive-route-trail .ff-description{font:12px/1.8 Arial,"Yu Gothic",sans-serif;color:var(--muted)}
-.sop-foundation.sop-archive-route-trail.sop-archive-route-trail .ff-breadcrumb{position:relative;isolation:isolate;border:0;border-radius:0;background:none;padding:18px 0 0;min-width:0}
+.sop-foundation.sop-archive-route-trail.sop-archive-route-trail .ff-breadcrumb{position:relative;isolation:isolate;border:0;border-radius:0;background:none;padding:2px 0 0;min-width:0}
 .sop-foundation.sop-archive-route-trail.sop-archive-route-trail .ff-breadcrumb ol{position:relative;isolation:isolate;display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0;padding:0;list-style:none;min-width:0}
 .sop-foundation.sop-archive-route-trail.sop-archive-route-trail .ff-breadcrumb li{position:relative;isolation:isolate;display:flex;align-items:center;gap:6px;min-width:0;max-width:100%;font:13px/1.7 Arial,"Yu Gothic",sans-serif;padding:0;background:none;border:0}
 .sop-foundation.sop-archive-route-trail.sop-archive-route-trail .ff-breadcrumb li::before,.sop-foundation.sop-archive-route-trail.sop-archive-route-trail .ff-breadcrumb li::after,.sop-foundation.sop-archive-route-trail.sop-archive-route-trail .ff-breadcrumb ol::before,.sop-foundation.sop-archive-route-trail.sop-archive-route-trail .ff-breadcrumb ol::after{content:"";position:absolute;display:none;pointer-events:none;z-index:-1}
@@ -23,10 +23,25 @@
 .sop-foundation.sop-archive-route-trail.sop-archive-route-trail [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){.sop-foundation.sop-archive-route-trail.sop-archive-route-trail,.sop-foundation.sop-archive-route-trail.sop-archive-route-trail *,.sop-foundation.sop-archive-route-trail.sop-archive-route-trail *::before,.sop-foundation.sop-archive-route-trail.sop-archive-route-trail *::after{animation:none!important;transition:none!important}}
 @media(forced-colors:active){.sop-foundation.sop-archive-route-trail.sop-archive-route-trail{--paper:Canvas;--ink:CanvasText;--muted:CanvasText;--accent:Highlight;--edge:ButtonText;--ff-base:Canvas;--ff-panel:Canvas;--ff-ink:CanvasText;--ff-muted:CanvasText;color:CanvasText!important;background:Canvas!important}.sop-foundation.sop-archive-route-trail.sop-archive-route-trail .ff-breadcrumb :is(a,button,[aria-current=page]),.sop-foundation.sop-archive-route-trail.sop-archive-route-trail .ff-crumb-menu,.sop-foundation.sop-archive-route-trail.sop-archive-route-trail .ff-crumb-menu a{color:CanvasText!important;background:Canvas!important;border-color:ButtonText!important;box-shadow:none!important;clip-path:none!important}.sop-foundation.sop-archive-route-trail.sop-archive-route-trail .ff-breadcrumb [aria-current=page]{color:HighlightText!important;background:Highlight!important;forced-color-adjust:none}.sop-foundation.sop-archive-route-trail.sop-archive-route-trail .ff-breadcrumb li::before,.sop-foundation.sop-archive-route-trail.sop-archive-route-trail .ff-breadcrumb li::after,.sop-foundation.sop-archive-route-trail.sop-archive-route-trail .ff-breadcrumb ol::before,.sop-foundation.sop-archive-route-trail.sop-archive-route-trail .ff-breadcrumb ol::after{display:none!important}}
+.sop-foundation.sop-archive-route-trail.sop-archive-route-trail{--paper:#fbf1df;--ink:#735b3c;--muted:#8c7558;--accent:#916e3d;--edge:#d6bd94;--ff-base:var(--paper);--ff-panel:var(--paper);--ff-ink:var(--ink);--ff-muted:var(--muted);--ff-accent:var(--accent);--ff-accent2:var(--accent);--ff-line:var(--edge);color:var(--ink);color-scheme:light;width:100%;min-width:0;max-width:min(100%,380px);padding:18px;background:var(--paper);overflow-wrap:anywhere;container-type:inline-size;max-width:100%;}
+.sop-foundation.sop-archive-route-trail.sop-archive-route-trail .ff-breadcrumb ol{gap:2px 8px;align-items:center;}
+.sop-foundation.sop-archive-route-trail.sop-archive-route-trail .ff-breadcrumb li{max-width:100%;flex:0 1 auto;}
+.sop-foundation.sop-archive-route-trail.sop-archive-route-trail .ff-breadcrumb li:not(:last-child)::after{content:"/";display:block;position:static;z-index:auto;color:var(--muted);font:11px Arial;opacity:.55;}
+.sop-foundation.sop-archive-route-trail.sop-archive-route-trail .ff-breadcrumb :is(a,[aria-current=page]){gap:6px;min-height:40px;}
+.sop-foundation.sop-archive-route-trail.sop-archive-route-trail .ff-crumb-more{min-height:40px;min-width:40px;}
+.sop-foundation.sop-archive-route-trail.sop-archive-route-trail .ff-breadcrumb ol{padding-block:0 5px;border-bottom:2px solid var(--edge);gap:2px 4px}
+.sop-foundation.sop-archive-route-trail.sop-archive-route-trail .ff-breadcrumb li{padding-inline:5px}
+.sop-foundation.sop-archive-route-trail.sop-archive-route-trail .ff-breadcrumb li:last-child{background:#fff9e8;border-radius:5px 5px 0 0;box-shadow:0 3px 0 var(--accent);padding-inline:12px}
+.sop-foundation.sop-archive-route-trail.sop-archive-route-trail .ff-breadcrumb [aria-current=page]{font-family:Georgia,serif;font-size:15px}
+.sop-foundation.sop-archive-route-trail.sop-archive-route-trail .ff-crumb-more{border:0;background:transparent;border-bottom:1px dashed var(--edge)}
 
-.sop-foundation.sop-archive-route-trail.sop-archive-route-trail .ff-breadcrumb ol{gap:6px 12px;padding:18px 20px 24px;background:#fff8e8;border-top:6px solid #d3b785;border-inline-start:9px solid #b99b69}
-.sop-foundation.sop-archive-route-trail.sop-archive-route-trail .ff-breadcrumb li:not(:last-child)::after{display:block;position:static;content:"/";color:#baa17a;font:12px/1 Arial,sans-serif}
-.sop-foundation.sop-archive-route-trail.sop-archive-route-trail .ff-breadcrumb li:last-child{flex-basis:100%;padding-block:18px 0;margin-top:8px;border-top:1px solid #d3b785}
-.sop-foundation.sop-archive-route-trail.sop-archive-route-trail .ff-breadcrumb [aria-current=page]{font:500 30px/1.5 Georgia,"Yu Mincho",serif;color:#735b3c}
-.sop-foundation.sop-archive-route-trail.sop-archive-route-trail .ff-crumb-more{background:none;border:0;border-bottom:1px solid #baa17a}
-.sop-foundation.sop-archive-route-trail.sop-archive-route-trail .ff-crumb-menu{background:#fff8e8;border:0;border-top:6px solid #d3b785;border-inline-start:9px solid #b99b69}
+/* Material connection */
+.sop-foundation.sop-archive-route-trail.sop-archive-route-trail .ff-breadcrumb ol{gap:0;align-items:flex-end;padding-block:0 4px;border-bottom:1px solid #c6af85}
+.sop-foundation.sop-archive-route-trail.sop-archive-route-trail .ff-breadcrumb li{padding-inline:8px;border:1px solid #dbc9a5;border-bottom:0;border-radius:7px 7px 0 0;background:#f4e8cb;box-shadow:inset 0 2px 0 #fff7}
+.sop-foundation.sop-archive-route-trail.sop-archive-route-trail .ff-breadcrumb li:not(:first-child){margin-inline-start:-1px}
+.sop-foundation.sop-archive-route-trail.sop-archive-route-trail .ff-breadcrumb li:nth-child(2){padding-block-start:3px}
+.sop-foundation.sop-archive-route-trail.sop-archive-route-trail .ff-breadcrumb li:nth-child(3){padding-block-start:6px}
+.sop-foundation.sop-archive-route-trail.sop-archive-route-trail .ff-breadcrumb li:last-child{padding-block-start:9px;background:#fff8e8;box-shadow:0 3px 0 #b89460}
+.sop-foundation.sop-archive-route-trail.sop-archive-route-trail .ff-breadcrumb li::after{display:none!important}
+
+.sop-foundation.sop-archive-route-trail.sop-archive-route-trail .ff-crumb-more{min-width:40px;min-height:40px;}

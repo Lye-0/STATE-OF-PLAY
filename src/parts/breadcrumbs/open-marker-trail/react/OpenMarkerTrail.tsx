@@ -39,7 +39,7 @@ const config: FoundationConfig = {
   ]
 };
 export type OpenMarkerTrailProps = FoundationProps;
-/** 実経路の始端と現在地そのものを、反対向きに開いた大きな折返しの読むマーカーへ組むパンくず。外側へ浮く二つの台形を廃し、祖先のリンクが72pxの始端の平らな折面を、現在名が94pxの反対向きの終端を占める構造にする。中間の実階層だけが幅4pxの連続した導線に沿う。斜めの端は文字から24px以上離し、短い経路や一階層でも全文と当たりを保持する。 */
+/** 祖先の細い経路の先を開いた角括弧で受け、現在地を軽く囲むパンくず。 */
 export default forwardRef<HTMLDivElement, OpenMarkerTrailProps>(function OpenMarkerTrail(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBreadcrumbs} mountContent={mountBreadcrumbs}/>;
 });

@@ -1,12 +1,12 @@
 @import "../../../shared/foundation/base.css";
-/* 縫い線を辿って現在位置へ入る経路表示。親リンクの細い面から、綴じ目のある到達面へ接続する。 */
+/* 細い縫い目を沿わせたラベルの連なりに、現在地の小さな縫い留めを置くパンくず。 */
 
-.sop-foundation.sop-stitched-route-trail.sop-stitched-route-trail{--paper:#fbf1df;--ink:#735b3c;--muted:#8c7558;--accent:#916e3d;--edge:#d6bd94;--ff-base:var(--paper);--ff-panel:var(--paper);--ff-ink:var(--ink);--ff-muted:var(--muted);--ff-accent:var(--accent);--ff-accent2:var(--accent);--ff-line:var(--edge);color:var(--ink);color-scheme:light;width:100%;min-width:0;max-width:min(100%,380px);padding:18px;background:var(--paper);overflow-wrap:anywhere;container-type:inline-size}
+.sop-foundation.sop-stitched-route-trail.sop-stitched-route-trail{--paper:#fbf1df;--ink:#735b3c;--muted:#8c7558;--accent:#916e3d;--edge:#d6bd94;--ff-base:var(--paper);--ff-panel:var(--paper);--ff-ink:var(--ink);--ff-muted:var(--muted);--ff-accent:var(--accent);--ff-accent2:var(--accent);--ff-line:var(--edge);color:var(--ink);color-scheme:light;width:100%;min-width:0;max-width:min(100%,380px);padding:16px;background:var(--paper);overflow-wrap:anywhere;container-type:inline-size}
 .sop-foundation.sop-stitched-route-trail.sop-stitched-route-trail,.sop-foundation.sop-stitched-route-trail.sop-stitched-route-trail *,.sop-foundation.sop-stitched-route-trail.sop-stitched-route-trail *::before,.sop-foundation.sop-stitched-route-trail.sop-stitched-route-trail *::after{box-sizing:border-box}
 .sop-foundation.sop-stitched-route-trail.sop-stitched-route-trail .ff-eyebrow{display:none}
 .sop-foundation.sop-stitched-route-trail.sop-stitched-route-trail .ff-heading{font:600 13px/1.6 Arial,"Yu Gothic",sans-serif;min-width:0}
 .sop-foundation.sop-stitched-route-trail.sop-stitched-route-trail .ff-description{font:12px/1.8 Arial,"Yu Gothic",sans-serif;color:var(--muted)}
-.sop-foundation.sop-stitched-route-trail.sop-stitched-route-trail .ff-breadcrumb{position:relative;isolation:isolate;border:0;border-radius:0;background:none;padding:18px 0 0;min-width:0}
+.sop-foundation.sop-stitched-route-trail.sop-stitched-route-trail .ff-breadcrumb{position:relative;isolation:isolate;border:0;border-radius:0;background:none;padding:2px 0 0;min-width:0}
 .sop-foundation.sop-stitched-route-trail.sop-stitched-route-trail .ff-breadcrumb ol{position:relative;isolation:isolate;display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0;padding:0;list-style:none;min-width:0}
 .sop-foundation.sop-stitched-route-trail.sop-stitched-route-trail .ff-breadcrumb li{position:relative;isolation:isolate;display:flex;align-items:center;gap:6px;min-width:0;max-width:100%;font:13px/1.7 Arial,"Yu Gothic",sans-serif;padding:0;background:none;border:0}
 .sop-foundation.sop-stitched-route-trail.sop-stitched-route-trail .ff-breadcrumb li::before,.sop-foundation.sop-stitched-route-trail.sop-stitched-route-trail .ff-breadcrumb li::after,.sop-foundation.sop-stitched-route-trail.sop-stitched-route-trail .ff-breadcrumb ol::before,.sop-foundation.sop-stitched-route-trail.sop-stitched-route-trail .ff-breadcrumb ol::after{content:"";position:absolute;display:none;pointer-events:none;z-index:-1}
@@ -23,32 +23,26 @@
 .sop-foundation.sop-stitched-route-trail.sop-stitched-route-trail [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){.sop-foundation.sop-stitched-route-trail.sop-stitched-route-trail,.sop-foundation.sop-stitched-route-trail.sop-stitched-route-trail *,.sop-foundation.sop-stitched-route-trail.sop-stitched-route-trail *::before,.sop-foundation.sop-stitched-route-trail.sop-stitched-route-trail *::after{animation:none!important;transition:none!important}}
 @media(forced-colors:active){.sop-foundation.sop-stitched-route-trail.sop-stitched-route-trail{--paper:Canvas;--ink:CanvasText;--muted:CanvasText;--accent:Highlight;--edge:ButtonText;--ff-base:Canvas;--ff-panel:Canvas;--ff-ink:CanvasText;--ff-muted:CanvasText;color:CanvasText!important;background:Canvas!important}.sop-foundation.sop-stitched-route-trail.sop-stitched-route-trail .ff-breadcrumb :is(a,button,[aria-current=page]),.sop-foundation.sop-stitched-route-trail.sop-stitched-route-trail .ff-crumb-menu,.sop-foundation.sop-stitched-route-trail.sop-stitched-route-trail .ff-crumb-menu a{color:CanvasText!important;background:Canvas!important;border-color:ButtonText!important;box-shadow:none!important;clip-path:none!important}.sop-foundation.sop-stitched-route-trail.sop-stitched-route-trail .ff-breadcrumb [aria-current=page]{color:HighlightText!important;background:Highlight!important;forced-color-adjust:none}.sop-foundation.sop-stitched-route-trail.sop-stitched-route-trail .ff-breadcrumb li::before,.sop-foundation.sop-stitched-route-trail.sop-stitched-route-trail .ff-breadcrumb li::after,.sop-foundation.sop-stitched-route-trail.sop-stitched-route-trail .ff-breadcrumb ol::before,.sop-foundation.sop-stitched-route-trail.sop-stitched-route-trail .ff-breadcrumb ol::after{display:none!important}}
+.sop-foundation.sop-stitched-route-trail.sop-stitched-route-trail{--paper:#f5edf1;--ink:#594353;--muted:#705d6b;--accent:#875c77;--edge:#c8adbd;max-width:100%;}
+.sop-foundation.sop-stitched-route-trail.sop-stitched-route-trail .ff-breadcrumb ol{gap:2px 8px;align-items:center;}
+.sop-foundation.sop-stitched-route-trail.sop-stitched-route-trail .ff-breadcrumb li{max-width:100%;flex:0 1 auto;}
+.sop-foundation.sop-stitched-route-trail.sop-stitched-route-trail .ff-breadcrumb li:not(:last-child)::after{content:"/";display:block;position:static;z-index:auto;color:var(--muted);font:11px Arial;opacity:.55;}
+.sop-foundation.sop-stitched-route-trail.sop-stitched-route-trail .ff-breadcrumb :is(a,[aria-current=page]){gap:6px;min-height:40px;}
+.sop-foundation.sop-stitched-route-trail.sop-stitched-route-trail .ff-crumb-more{min-height:40px;min-width:40px;}
+.sop-foundation.sop-stitched-route-trail.sop-stitched-route-trail .ff-breadcrumb ol{padding-block:0 5px;gap:3px 8px}
+.sop-foundation.sop-stitched-route-trail.sop-stitched-route-trail .ff-breadcrumb li{padding-inline:4px;border-bottom:1px dashed #b594aa88}
+.sop-foundation.sop-stitched-route-trail.sop-stitched-route-trail .ff-breadcrumb li::after{display:none!important}
+.sop-foundation.sop-stitched-route-trail.sop-stitched-route-trail .ff-breadcrumb li:last-child{padding-inline:9px;background:#f1e1ec;border-inline-start:2px solid var(--accent)}
+.sop-foundation.sop-stitched-route-trail.sop-stitched-route-trail .ff-crumb-more{border:0;background:none;border-bottom:1px dashed var(--accent)}
 
-.sop-foundation.sop-stitched-route-trail.sop-stitched-route-trail{--paper:#f7edf5;--ink:#73576d;--muted:#937c8d;--accent:#86667c;--edge:#d7bfd0}
-.sop-foundation.sop-stitched-route-trail.sop-stitched-route-trail .ff-breadcrumb ol{display:block;padding-inline-start:32px;background:linear-gradient(90deg,transparent 0 12px,#b68ea8 12px 24px,transparent 24px)}
-.sop-foundation.sop-stitched-route-trail.sop-stitched-route-trail .ff-breadcrumb li{display:flex;min-height:64px;padding:12px 16px 12px 32px;margin-block:0 12px;background:none}
-.sop-foundation.sop-stitched-route-trail.sop-stitched-route-trail .ff-breadcrumb li::before{display:block;inset:0;background:repeating-linear-gradient(0deg,#f7e9f2 0 2px,#f3e0ed 2px 3px);border-block:5px solid #dfbfd4;mask:radial-gradient(ellipse 13px 4px at 8px 50%,transparent 98%,#000 100%)}
-.sop-foundation.sop-stitched-route-trail.sop-stitched-route-trail .ff-breadcrumb li::after{display:block;inset-inline-start:-20px;top:calc(50% - 14px);width:28px;height:28px;background:#b68ea8;border-top:5px solid #d2afc6;border-bottom:5px solid #97728b;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 75%,75% 75%,75% 25%,0 25%);z-index:-2}
-.sop-foundation.sop-stitched-route-trail.sop-stitched-route-trail .ff-breadcrumb [aria-current=page]{font-size:17px;color:#73576d}
-.sop-foundation.sop-stitched-route-trail.sop-stitched-route-trail .ff-crumb-more{background:#f7e9f2;border:0;border-block:3px solid #dfbfd4}
-.sop-foundation.sop-stitched-route-trail.sop-stitched-route-trail .ff-crumb-menu{background:#f7e9f2;border:0;border-inline-start:12px solid #b68ea8;border-block:5px solid #dfbfd4}
-.sop-foundation.sop-stitched-route-trail.sop-stitched-route-trail:dir(rtl) .ff-breadcrumb ol{background:linear-gradient(270deg,transparent 0 12px,#b68ea8 12px 24px,transparent 24px)}
-.sop-foundation.sop-stitched-route-trail.sop-stitched-route-trail:dir(rtl) .ff-breadcrumb li::before,.sop-foundation.sop-stitched-route-trail.sop-stitched-route-trail:dir(rtl) .ff-breadcrumb li::after{transform:scaleX(-1)}
-.sop-foundation.sop-stitched-route-trail.sop-stitched-route-trail .ff-crumb-more:disabled{opacity:.45;cursor:default}
-@media(forced-colors:active){.sop-foundation.sop-stitched-route-trail.sop-stitched-route-trail .ff-breadcrumb ol,.sop-foundation.sop-stitched-route-trail.sop-stitched-route-trail .ff-breadcrumb li{background:Canvas!important;border-color:ButtonText!important;box-shadow:none!important;clip-path:none!important}}
-.sop-foundation.sop-stitched-route-trail.sop-stitched-route-trail:dir(rtl) .ff-breadcrumb li{padding:12px 32px 12px 16px}
+/* Material connection */
+.sop-foundation.sop-stitched-route-trail.sop-stitched-route-trail .ff-breadcrumb ol{gap:3px 8px;padding-block:9px 0;background:repeating-linear-gradient(90deg,#b596ab99 0 3px,transparent 3px 6px) left 3px/100% 1px no-repeat}
+.sop-foundation.sop-stitched-route-trail.sop-stitched-route-trail .ff-breadcrumb li{padding-inline:7px;background:#fcf4f9;border-block:1px solid #e7d5e1;border-bottom:1px dashed #c5aabe}
+.sop-foundation.sop-stitched-route-trail.sop-stitched-route-trail .ff-breadcrumb li::before{display:block;inset-inline-start:calc(50% - 2px);top:-7px;width:4px;height:10px;border:1px solid #b596ab;border-radius:50%;background:var(--paper)}
+.sop-foundation.sop-stitched-route-trail.sop-stitched-route-trail .ff-breadcrumb li::after{display:none!important}
+.sop-foundation.sop-stitched-route-trail.sop-stitched-route-trail .ff-breadcrumb li:last-child{background:#eddbe8;border-inline:0;border-bottom:2px solid #ae8aa3}
+.sop-foundation.sop-stitched-route-trail.sop-stitched-route-trail .ff-crumb-more{border:0;min-width:28px}
 
-@media(forced-colors:none){
-
-.sop-foundation.sop-stitched-route-trail.sop-stitched-route-trail{--paper:#f5edf1;--ink:#594353;--muted:#705d6b;--accent:#875c77;--edge:#c8adbd}
-.sop-foundation.sop-stitched-route-trail.sop-stitched-route-trail .ff-breadcrumb ol{padding:0 0 0 22px;background:none}
-.sop-foundation.sop-stitched-route-trail.sop-stitched-route-trail .ff-breadcrumb li{padding:12px 14px;min-height:52px;margin:0;position:relative}
-.sop-foundation.sop-stitched-route-trail.sop-stitched-route-trail .ff-breadcrumb li::before{inset:0;background:#fcf5f8;border:0;border-bottom:1px solid #dbc7d2;mask:none}
-.sop-foundation.sop-stitched-route-trail.sop-stitched-route-trail .ff-breadcrumb li::after{inset:auto;inset-inline-start:-12px;top:0;width:13px;height:100%;border:0;border-inline-start:2px dashed #a07893;border-bottom:1px dashed #a07893;clip-path:none;background:none;z-index:0}
-.sop-foundation.sop-stitched-route-trail.sop-stitched-route-trail .ff-breadcrumb li:last-child{margin-inline-start:14px;margin-top:12px;padding-block:17px}
-.sop-foundation.sop-stitched-route-trail.sop-stitched-route-trail .ff-breadcrumb li:last-child::after{top:-12px;height:calc(50% + 12px);width:27px;inset-inline-start:-26px}
-.sop-foundation.sop-stitched-route-trail.sop-stitched-route-trail .ff-breadcrumb li:last-child::before{border-inline-start:3px solid #a07893;background:#f3e4ee}
-.sop-foundation.sop-stitched-route-trail.sop-stitched-route-trail .ff-breadcrumb [aria-current=page]{color:#594353;font-size:17px}
-.sop-foundation.sop-stitched-route-trail.sop-stitched-route-trail:dir(rtl) .ff-breadcrumb ol{padding:0 22px 0 0;background:none}.sop-foundation.sop-stitched-route-trail.sop-stitched-route-trail:dir(rtl) .ff-breadcrumb li{padding:12px 14px}.sop-foundation.sop-stitched-route-trail.sop-stitched-route-trail:dir(rtl) .ff-breadcrumb li::after{transform:none}
-
-}
+.sop-foundation.sop-stitched-route-trail.sop-stitched-route-trail .ff-crumb-more{min-width:40px;min-height:40px;}
+.sop-foundation.sop-stitched-route-trail.sop-stitched-route-trail .ff-breadcrumb ol{gap:3px 3px}
+.sop-foundation.sop-stitched-route-trail.sop-stitched-route-trail .ff-breadcrumb li{padding-inline:5px}

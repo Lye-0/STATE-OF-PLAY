@@ -1,12 +1,12 @@
 @import "../../../shared/foundation/base.css";
-/* 実階層を一枚の折る索引紙へ記すパンくず。交互の全面折紙を廃止し、幅36pxの一つの縦折面、斜めに立ち上がる始端、現在地の下の36pxの返す紙端へ再設計する。祖先も省略も現在も同じ平らな読む面へ置き、48pxの内側に全文を確保する。素材の輪郭だけを折り、文字・当たり・順序は動かさない。RTLでは紙全体を一度鏡映する。 */
+/* 一続きの薄い索引紙に経路を並べ、現在地の端だけを小さく折り返すパンくず。 */
 
-.sop-foundation.sop-folded-index-trail.sop-folded-index-trail{--paper:#fbf1df;--ink:#735b3c;--muted:#8c7558;--accent:#916e3d;--edge:#d6bd94;--ff-base:var(--paper);--ff-panel:var(--paper);--ff-ink:var(--ink);--ff-muted:var(--muted);--ff-accent:var(--accent);--ff-accent2:var(--accent);--ff-line:var(--edge);color:var(--ink);color-scheme:light;width:100%;min-width:0;max-width:min(100%,380px);padding:18px;background:var(--paper);overflow-wrap:anywhere;container-type:inline-size}
+.sop-foundation.sop-folded-index-trail.sop-folded-index-trail{--paper:#fbf1df;--ink:#735b3c;--muted:#8c7558;--accent:#916e3d;--edge:#d6bd94;--ff-base:var(--paper);--ff-panel:var(--paper);--ff-ink:var(--ink);--ff-muted:var(--muted);--ff-accent:var(--accent);--ff-accent2:var(--accent);--ff-line:var(--edge);color:var(--ink);color-scheme:light;width:100%;min-width:0;max-width:min(100%,380px);padding:16px;background:var(--paper);overflow-wrap:anywhere;container-type:inline-size}
 .sop-foundation.sop-folded-index-trail.sop-folded-index-trail,.sop-foundation.sop-folded-index-trail.sop-folded-index-trail *,.sop-foundation.sop-folded-index-trail.sop-folded-index-trail *::before,.sop-foundation.sop-folded-index-trail.sop-folded-index-trail *::after{box-sizing:border-box}
 .sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-eyebrow{display:none}
 .sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-heading{font:600 13px/1.6 Arial,"Yu Gothic",sans-serif;min-width:0}
 .sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-description{font:12px/1.8 Arial,"Yu Gothic",sans-serif;color:var(--muted)}
-.sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-breadcrumb{position:relative;isolation:isolate;border:0;border-radius:0;background:none;padding:18px 0 0;min-width:0}
+.sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-breadcrumb{position:relative;isolation:isolate;border:0;border-radius:0;background:none;padding:2px 0 0;min-width:0}
 .sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-breadcrumb ol{position:relative;isolation:isolate;display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0;padding:0;list-style:none;min-width:0}
 .sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-breadcrumb li{position:relative;isolation:isolate;display:flex;align-items:center;gap:6px;min-width:0;max-width:100%;font:13px/1.7 Arial,"Yu Gothic",sans-serif;padding:0;background:none;border:0}
 .sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-breadcrumb li::before,.sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-breadcrumb li::after,.sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-breadcrumb ol::before,.sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-breadcrumb ol::after{content:"";position:absolute;display:none;pointer-events:none;z-index:-1}
@@ -23,21 +23,26 @@
 .sop-foundation.sop-folded-index-trail.sop-folded-index-trail [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){.sop-foundation.sop-folded-index-trail.sop-folded-index-trail,.sop-foundation.sop-folded-index-trail.sop-folded-index-trail *,.sop-foundation.sop-folded-index-trail.sop-folded-index-trail *::before,.sop-foundation.sop-folded-index-trail.sop-folded-index-trail *::after{animation:none!important;transition:none!important}}
 @media(forced-colors:active){.sop-foundation.sop-folded-index-trail.sop-folded-index-trail{--paper:Canvas;--ink:CanvasText;--muted:CanvasText;--accent:Highlight;--edge:ButtonText;--ff-base:Canvas;--ff-panel:Canvas;--ff-ink:CanvasText;--ff-muted:CanvasText;color:CanvasText!important;background:Canvas!important}.sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-breadcrumb :is(a,button,[aria-current=page]),.sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-crumb-menu,.sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-crumb-menu a{color:CanvasText!important;background:Canvas!important;border-color:ButtonText!important;box-shadow:none!important;clip-path:none!important}.sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-breadcrumb [aria-current=page]{color:HighlightText!important;background:Highlight!important;forced-color-adjust:none}.sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-breadcrumb li::before,.sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-breadcrumb li::after,.sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-breadcrumb ol::before,.sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-breadcrumb ol::after{display:none!important}}
+.sop-foundation.sop-folded-index-trail.sop-folded-index-trail{--paper:#f8edf4;--ink:#76546c;--muted:#93758a;--accent:#865b78;--edge:#d6b9cc;max-width:100%;}
+.sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-breadcrumb ol{gap:2px 8px;align-items:center;}
+.sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-breadcrumb li{max-width:100%;flex:0 1 auto;}
+.sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-breadcrumb li:not(:last-child)::after{content:"/";display:block;position:static;z-index:auto;color:var(--muted);font:11px Arial;opacity:.55;}
+.sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-breadcrumb :is(a,[aria-current=page]){gap:6px;min-height:40px;}
+.sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-crumb-more{min-height:40px;min-width:40px;}
+.sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-breadcrumb ol{padding:3px 9px;background:#fcf3fa;border-bottom:1px solid var(--edge);border-inline-start:3px solid var(--edge);gap:2px 6px}
+.sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-breadcrumb li:last-child{padding-inline:8px 13px;background:#f4e3ef}
+.sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-breadcrumb li:last-child::before{display:block;width:8px;height:8px;inset-inline-end:0;bottom:0;background:var(--edge);clip-path:polygon(0 100%,100% 0,100% 100%)}
+.sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-crumb-more{border:0;background:transparent;border-bottom:1px dotted var(--accent)}
 
-.sop-foundation.sop-folded-index-trail.sop-folded-index-trail{--paper:#f8edf4;--ink:#76546c;--muted:#93758a;--accent:#865b78;--edge:#d6b9cc}
-.sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-breadcrumb ol{display:block;padding:22px 18px 46px 48px}
-.sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-breadcrumb ol::before{display:block;inset:0;background:#fceef7;clip-path:polygon(36px 0,100% 0,100% calc(100% - 36px),calc(100% - 36px) 100%,18px 100%,0 calc(100% - 24px),18px 24px)}
-.sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-breadcrumb ol::after{display:block;inset:0 auto 0 0;width:36px;background:linear-gradient(90deg,#bc92ad,#e1bfd5);clip-path:polygon(100% 0,100% 100%,50% 100%,0 calc(100% - 24px),50% 24px)}
-.sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-breadcrumb li{display:flex;min-height:56px;padding:8px 0;border-bottom:1px solid #dec4d5}
-.sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-breadcrumb li:last-child{border:0;margin-top:10px;padding-top:12px}
-.sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-breadcrumb li:last-child::after{display:block;inset-inline-end:-18px;bottom:-46px;width:36px;height:36px;background:#dbb6cc;clip-path:polygon(0 0,100% 0,0 100%)}
-.sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-breadcrumb [aria-current=page]{font-size:21px;color:#76546c}
-.sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-crumb-more{border:0;border-bottom:3px solid #c397b3;background:none}
-.sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-crumb-menu{background:#fceef7;border:0;border-inline-start:12px solid #dbb6cc}
-.sop-foundation.sop-folded-index-trail.sop-folded-index-trail:dir(rtl) .ff-breadcrumb ol{padding:22px 48px 46px 18px}
-.sop-foundation.sop-folded-index-trail.sop-folded-index-trail:dir(rtl) .ff-breadcrumb ol::before{transform:scaleX(-1)}
-.sop-foundation.sop-folded-index-trail.sop-folded-index-trail:dir(rtl) .ff-breadcrumb ol::after{left:auto;right:0;transform:scaleX(-1)}
-.sop-foundation.sop-folded-index-trail.sop-folded-index-trail:dir(rtl) .ff-breadcrumb li:last-child::after{transform:scaleX(-1)}
+/* Material connection */
+.sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-breadcrumb ol{padding:0;background:none;border:0;gap:0;align-items:stretch}
+.sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-breadcrumb li{padding-inline:10px 15px;background:#fcf1f9;border-block:1px solid #e2cadb;box-shadow:0 2px 0 #dfc9d8}
+.sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-breadcrumb li::after{display:none!important}
+.sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-breadcrumb li:not(:last-child)::before{display:block;top:0;bottom:0;inset-inline-end:0;width:6px;background:linear-gradient(90deg,#cfb0c655,#f8e9f355);clip-path:polygon(0 0,100% 6px,100% calc(100% - 6px),0 100%)}
+.sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-breadcrumb li:last-child{padding-inline:12px 18px;background:#efdeeb;border-inline-end:1px solid #d8b9ce}
+.sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-breadcrumb li:last-child::before{width:12px;height:12px;background:#d8b9ce}
+.sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-crumb-more{min-width:30px;border:0}
 
-.sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-crumb-more:disabled{opacity:.45;cursor:default}
-@media(forced-colors:active){.sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-breadcrumb ol,.sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-breadcrumb li{background:Canvas!important;border-color:ButtonText!important;box-shadow:none!important;clip-path:none!important;mask:none!important}}
+.sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-crumb-more{min-width:40px;min-height:40px;}
+.sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-breadcrumb li{padding-inline:5px 7px}
+.sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-breadcrumb li:last-child{padding-inline:7px 11px}
