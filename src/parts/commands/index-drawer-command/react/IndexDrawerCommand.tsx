@@ -3,7 +3,7 @@ import React from 'react';
 import {CommandView,type CommandProps} from '../../../../shared/workbench/command-view';
 import '../styles.css';
 export type { CommandProps as IndexDrawerCommandProps };
-/** 側壁の奥に索引紙を重ね、手前の取手付き前板で受けるコマンドパレット。検索口・紙札・引出しの前面を異なる深さへ分け、文字と操作位置は固定する。 */
+/** 実際の分類ごとにコマンドキーを縦に束ね、三つの操作列を一つの赤いキー盤で照合するコマンドパレット。 */
 export default function IndexDrawerCommand(props:CommandProps) {
  return <CommandView {...props} skin="index-drawer-command" />;
 }

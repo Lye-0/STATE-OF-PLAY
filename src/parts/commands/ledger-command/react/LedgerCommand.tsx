@@ -3,7 +3,7 @@ import React from 'react';
 import {CommandView,type CommandProps} from '../../../../shared/workbench/command-view';
 import '../styles.css';
 export type { CommandProps as LedgerCommandProps };
-/** 名称・説明・キーを台帳の別欄へ記録するコマンドパレット。綴じ面から実連番を追い、狭幅では各記録の欄を順序通りに折りたたむ。 */
+/** 紫の本文と酸味のある黄のキー列を組み、実ショートカットの位置と選択する操作を太い印刷面で照合するコマンドパレット。 */
 export default function LedgerCommand(props:CommandProps) {
  return <CommandView {...props} skin="ledger-command" />;
 }
