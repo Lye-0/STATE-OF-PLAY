@@ -3,7 +3,7 @@ import React from 'react';
 import {ContextView,type ContextProps} from '../../../../shared/workbench/context-view';
 import '../styles.css';
 export type { ContextProps as SwitchContextProps };
-/** 実行と状態を静かな一体面で切り替えるメニュー。実チェック状態を小さなスイッチ形へ置き、選択面が滑らかに移る。 */
+/** チェック状態を橋の保持として扱う操作盤。実状態の切替が操作列の面と接続の張りを変える。 */
 export default function SwitchContext(props:ContextProps) {
  return <ContextView {...props} skin="switch-context" />;
 }
