@@ -89,7 +89,9 @@
     "test:tag-remount": "node --experimental-strip-types tests/tag-remount.browser.ts",
     "test:crumb-tags": "node --experimental-strip-types tests/crumb-tags.browser.ts",
     "test:color-skeleton-timeline": "node --experimental-strip-types tests/color-skeleton-timeline.browser.ts",
-    "test:command-context": "node --experimental-strip-types tests/command-context.browser.ts"
+    "test:command-context": "node --experimental-strip-types tests/command-context.browser.ts && npm run test:command-context:navigation && npm run test:command-context:layout",
+    "test:command-context:navigation": "node --experimental-strip-types tests/command-context-navigation.browser.ts",
+    "test:command-context:layout": "node --experimental-strip-types tests/command-context-layout.browser.ts"
   },
   "devDependencies": {
     "vite": "8.3.5",

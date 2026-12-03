@@ -1,0 +1,67 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+import {chromium,webkit} from 'playwright';
+import {currentParts} from './gallery-counts.ts';
+import {createComponentServer,openComponentFixture} from './component-server.ts';
+
+// Moving A controls may float and rotate. Their actual hit areas must still
+// stay separate, including at opposite phases of neighbouring animations.
+const records=currentParts().filter(r=>['commands','contextmenus'].includes(r.category)&&!r.id.startsWith('lgc-'));
+const engine=process.env.SOP_BROWSER==='webkit'?'webkit':'chromium';
+const fixture=path.join('.test-output','command-context-layout-'+engine);
+fs.mkdirSync(fixture,{recursive:true});
+fs.writeFileSync(fixture+'/index.html','<meta name="viewport" content="width=device-width,initial-scale=1"><style>*{box-sizing:border-box}body{margin:20px;background:#181e20;color:#eee}#host{max-width:400px}</style><div id="host"></div><script type="module" src="./entry.ts"></script>');
+fs.writeFileSync(fixture+'/entry.ts',records.map((r,i)=>`import{init as i${i}}from'/src/parts/${r.category}/${r.id}/vanilla/init.ts';import'/src/parts/${r.category}/${r.id}/styles.css';`).join('\n')+`
+const markup=${JSON.stringify(records.map(r=>fs.readFileSync(`src/parts/${r.category}/${r.id}/markup.html`,'utf8')))},inits=[${records.map((_,i)=>'i'+i)}];
+window.mount=(i,options={})=>{window.api?.destroy();const h=document.querySelector('#host');h.innerHTML=markup[i];window.api=inits[i](h.firstElementChild,options);window.api.open()};`);
+const server=await createComponentServer('command-context-layout-'+engine);
+await server.listen();
+const browser=await(engine==='webkit'?webkit:chromium).launch({headless:true,...(engine==='chromium'&&process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{})});
+const results:object[]=[],errors:string[]=[];
+try{
+  const page=await browser.newPage({viewport:{width:720,height:1000},reducedMotion:'no-preference'});
+  page.on('pageerror',e=>errors.push(e.message));
+  await openComponentFixture(page,server.resolvedUrls!.local[0]+fixture+'/index.html');
+  async function measure(){
+    return page.evaluate(()=>{
+      const boxes=[...document.querySelectorAll<HTMLElement>('[data-command],[data-menu-action]')].map(e=>({id:e.dataset.command??e.dataset.menuAction,rect:e.getBoundingClientRect()}));
+      const overlaps:(string|undefined)[][]=[];
+      for(let i=0;i<boxes.length;i++)for(let j=i+1;j<boxes.length;j++){
+        const a=boxes[i].rect,b=boxes[j].rect;
+        if(Math.min(a.right,b.right)-Math.max(a.left,b.left)>3&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>3)overlaps.push([boxes[i].id,boxes[j].id]);
+      }
+      return{count:boxes.length,overlaps};
+    });
+  }
+  for(const width of [720,320]){
+    await page.setViewportSize({width,height:1000});
+    for(const [i,record]of records.entries()){
+      await page.evaluate(i=>(window as any).mount(i),i);
+      assert.equal(await page.locator('.sop-'+record.id).count(),1);
+      const geometry=await measure();
+      assert.deepEqual(geometry.overlaps,[],`${record.id}: overlapping native targets at ${width}px`);
+      results.push({id:record.id,width,...geometry});
+    }
+  }
+  // Radial compositions must also cope with real candidate counts, rather
+  // than working only with their authored demonstration data.
+  for(const id of ['ceramic-command','rail-context'])for(const width of [720,320])for(const count of [3,4,5,6,7,8]){
+    await page.setViewportSize({width,height:1000});
+    await page.evaluate(({i,count})=>(window as any).mount(i,{items:Array.from({length:count},(_,i)=>({id:'item'+i,label:'項目'+i,shortcut:String(i+1)}))}),{i:records.findIndex(r=>r.id===id),count});
+    assert.deepEqual((await measure()).overlaps,[],`${id}: ${count} candidates at ${width}px`);
+    results.push({id,width,count,customCandidates:true});
+  }
+  await page.setViewportSize({width:720,height:1000});
+  await page.evaluate(i=>{(window as any).mount(i);(window as any).api.setPaused(true)},records.findIndex(r=>r.id==='orbit-context'));
+  for(let step=0;step<20;step++){
+    await page.evaluate(time=>{
+      for(const e of document.querySelectorAll('[data-menu-action]'))for(const a of e.getAnimations())if(a.effect?.getTiming().iterations===Infinity)a.currentTime=time;
+    },step*475);
+    assert.deepEqual((await measure()).overlaps,[],'floating neighbour phases '+step);
+    results.push({id:'orbit-context',phase:step*475,noOverlap:true});
+  }
+  assert.deepEqual(errors,[]);
+  fs.writeFileSync(fixture+'/results.json',JSON.stringify({engine,results,errors},null,2));
+  console.log(`PASS ${engine}: ${results.length} moving target geometry conditions`);
+}finally{await browser.close();await server.close()}
