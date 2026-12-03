@@ -1,5 +1,5 @@
 @import "../../../shared/signature/timeline.css";
-/* Chapter Ribbon History — 時刻を細い下線の章札として置き、本文を長い余白へ続ける。 */
+/* 時刻を細い下線の章札として置き、本文を長い余白へ続ける。 */
 .sop-sig.sop-chapter-ribbon-history{--sg-a:#d8c49d;--sg-line:#ad9870;--sg-bg:#423b2b;--sg-muted:#c0ad85}.sop-sig.sop-chapter-ribbon-history .sg-timeline{padding:23px 12px;border-left:3px solid #a38e61}.sop-sig.sop-chapter-ribbon-history .sg-event{grid-template-columns:1fr;gap:9px;padding:7px 10px 24px 12px;margin-bottom:8px;border-bottom:1px dashed #a78f67}.sop-sig.sop-chapter-ribbon-history .sg-event-route{display:none}.sop-sig.sop-chapter-ribbon-history .sg-event-time{font:italic 19px Georgia;width:max-content;padding:4px 15px 5px 0;border-bottom:2px solid #ad9664}.sop-sig.sop-chapter-ribbon-history .sg-event-heading{font:15px Georgia;letter-spacing:.3px}.sop-sig.sop-chapter-ribbon-history .sg-event[data-status=active]{background:#594830;border-left:3px solid #d5ba88;padding-left:9px}
 @media(prefers-reduced-motion:reduce){.sop-sig.sop-chapter-ribbon-history,.sop-sig.sop-chapter-ribbon-history *,.sop-sig.sop-chapter-ribbon-history::before,.sop-sig.sop-chapter-ribbon-history::after{animation:none!important;transition:none!important}}
 @media(forced-colors:active){.sop-sig.sop-chapter-ribbon-history{color:CanvasText;background:Canvas;border:1px solid CanvasText;box-shadow:none}.sop-sig.sop-chapter-ribbon-history :is(button,input,a):focus-visible{outline:2px solid Highlight}}
@@ -7,3 +7,11 @@
 
 .sop-sig.sop-chapter-ribbon-history[data-sop-paused] *,.sop-sig.sop-chapter-ribbon-history[data-paused=true] *,.sop-sig.sop-chapter-ribbon-history[data-wb-paused=true] *{animation-play-state:paused!important;transition:none!important}
 .sop-sig.sop-chapter-ribbon-history *{animation-play-state:var(--sg-play,running)!important}
+
+/* Information density without moving the text or the control. */
+.sop-sig.sop-chapter-ribbon-history.sop-chapter-ribbon-history.sop-chapter-ribbon-history .sg-timeline{padding:16px 8px;border-left-width:2px}
+.sop-sig.sop-chapter-ribbon-history.sop-chapter-ribbon-history.sop-chapter-ribbon-history .sg-event{grid-template-columns:45px minmax(0,1fr);gap:11px;padding:6px 8px 14px;margin-bottom:6px;border-bottom-color:#a78f6755}
+.sop-sig.sop-chapter-ribbon-history.sop-chapter-ribbon-history.sop-chapter-ribbon-history .sg-event-time{font:italic 15px/1.6 Georgia,serif;max-width:100%;width:auto;padding:9px 0 3px;border-bottom:1px solid #ad9664;align-self:start}
+.sop-sig.sop-chapter-ribbon-history.sop-chapter-ribbon-history.sop-chapter-ribbon-history .sg-event[data-status=active]{background:#59483055;border-left-width:2px;padding-left:6px}
+.sop-sig.sop-chapter-ribbon-history.sop-chapter-ribbon-history.sop-chapter-ribbon-history .sg-event summary{min-height:44px}
+.sop-sig.sop-chapter-ribbon-history.sop-chapter-ribbon-history.sop-chapter-ribbon-history .sg-event details[open] .sg-event-body{animation:none;transform:none;opacity:1}
