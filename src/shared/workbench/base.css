@@ -341,3 +341,26 @@
 .sop-wb[data-wb-kind=contextmenus]:not([class*="sop-lgc-"]) .wb-context-panel{animation:none!important;transform:none!important}
 .sop-wb[data-wb-kind=commands]:not([class*="sop-lgc-"]) .wb-command-input::placeholder{opacity:1}
 .sop-wb[data-wb-kind=contextmenus]:not([class*="sop-lgc-"]) .wb-context-heading small{opacity:1;font-size:10px}
+/* Explicit group navigation is opt-in per palette; legacy skins keep their section layout. */
+.sop-wb .wb-command-groups{display:none;min-width:0}
+.sop-wb .wb-command-groups button{font:11px/1.5 var(--wb-font);color:var(--wb-muted);background:none;border:1px solid transparent;border-radius:6px;min-height:36px;padding:8px 10px;overflow-wrap:anywhere;cursor:pointer}
+.sop-wb .wb-command-groups button[aria-pressed=true]{color:var(--wb-ink);border-color:var(--wb-line);background:color-mix(in srgb,var(--wb-accent) 12%,transparent)}
+.sop-wb .wb-command-ancestors,.sop-wb .wb-context-ancestors,.sop-wb .wb-context-search{display:none;min-width:0}
+.sop-wb .wb-command-ancestors button,.sop-wb .wb-context-ancestors button{min-width:0;min-height:44px;max-width:100%;padding:9px;font:12px/1.5 var(--wb-font);color:var(--wb-ink);border:1px solid var(--wb-line);border-radius:6px;background:none;white-space:normal;overflow-wrap:anywhere;cursor:pointer}
+.sop-wb .wb-command-ancestors span,.sop-wb .wb-context-ancestors span{display:block;padding:9px;font:12px/1.6 var(--wb-font);color:var(--wb-muted);overflow-wrap:anywhere}
+.sop-wb .wb-command-child-preview{display:none}
+@media(forced-colors:active){
+.sop-wb :is(.wb-command-groups,.wb-command-ancestors,.wb-context-ancestors,.wb-context-search) :is(button,input,span,kbd,svg),.sop-wb .wb-command-child-preview,.sop-wb .wb-command-child-preview>span{color:CanvasText!important;background:Canvas!important;border-color:ButtonText!important;box-shadow:none!important}
+.sop-wb .wb-context-search{background:Canvas!important;border-color:ButtonText!important;box-shadow:none!important}
+.sop-wb .wb-context-search input::placeholder{color:CanvasText!important;opacity:1}
+.sop-wb[data-wb-kind=commands]:not([class*="sop-lgc-"]) .wb-command-list::after{display:none!important}
+}
+@property --wb-pointer-x{syntax:"<percentage>";inherits:true;initial-value:50%}
+@property --wb-pointer-y{syntax:"<percentage>";inherits:true;initial-value:30%}
+/* Functional optional controls remain usable in any skin; bespoke skins refine the composition. */
+.sop-wb .wb-command-groups:not([hidden]){display:flex;gap:6px;flex-wrap:wrap;margin:0 16px 10px}
+.sop-wb .wb-command-ancestors:not([hidden]),.sop-wb .wb-context-ancestors:not([hidden]){display:flex;gap:6px;flex-wrap:wrap;padding:8px 10px}
+.sop-wb .wb-context-search:not([hidden]){display:flex;align-items:center;gap:8px;min-height:48px;padding:6px 9px;margin:5px;border:1px solid var(--wb-line);border-radius:7px;background:var(--wb-surface)}
+.sop-wb .wb-context-search input{flex:1;min-width:0;width:100%;font:16px/1.5 var(--wb-font);border:0;background:none;color:var(--wb-ink);min-height:36px}
+.sop-wb .wb-context-search>svg{width:17px;height:17px;flex:none}
+.sop-wb .wb-context-search kbd{font:10px/1.5 ui-monospace,monospace;color:var(--wb-muted);padding:3px}
