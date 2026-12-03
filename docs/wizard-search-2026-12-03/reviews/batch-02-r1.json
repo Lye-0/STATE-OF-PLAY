@@ -1,0 +1,299 @@
+{
+  "batch": "B02 R1",
+  "decision": "3件受理、7件差戻し",
+  "snapshot": ".test-output/ws-review/batch02-source",
+  "records": [
+    {
+      "id": "clipped-page-wizard",
+      "name": "Column Journey",
+      "design": "差戻し",
+      "reason": "実数カウンタ＋水平目次＋下線フォームがB01 Dial Registerと近い。円を直数字へ置換した程度では別Aの骨格が弱く、現在番号と実フォームの関係から別構成へ。",
+      "cssSha256": "6eba74a6e111271f3ad3ae5aa601dc083f3139fa606b5ad6359d53659537ae2c",
+      "sourceSha256": {
+        "src/parts/wizards/clipped-page-wizard/meta.json": "4bf4563543f162ae2091af462ac0adff1da2cb052f9d82b04187f09314d8b589",
+        "src/parts/wizards/clipped-page-wizard/styles.css": "6eba74a6e111271f3ad3ae5aa601dc083f3139fa606b5ad6359d53659537ae2c",
+        "src/parts/wizards/clipped-page-wizard/markup.html": "251a58028c7e1eae1d9303ebb4c2861a832bd16268d74f7f597ad47b175dc7fb",
+        "src/parts/wizards/clipped-page-wizard/prompt.md": "dd021281ca20fbed2c3767a4186def4f1ab348033a61bc218b084047df4b0d26",
+        "src/parts/wizards/clipped-page-wizard/usage.md": "1bf98043f34b480917211e77f3c73e2267ca407623cdfba361b55f022869cae7",
+        "src/parts/wizards/clipped-page-wizard/vanilla/init.ts": "de7651e3998cc0eb7698f232eccd0fecb378bbf2967a0ac883ecf42c88a65a05",
+        "src/parts/wizards/clipped-page-wizard/vanilla/index.html": "dd4b3134e77ae91d5898e7655935aceffeb786cd7e7c9977e5d1fabeb2f0a025",
+        "src/parts/wizards/clipped-page-wizard/vanilla/main.ts": "c798a239f0715e630916fceec90efa623a30e2366bd3cad80a8edf7d323ef3b9",
+        "src/parts/wizards/clipped-page-wizard/react/Example.tsx": "08ee91b42afe1d65fb3623f8390d79121a00b1ffdf69652152a9301958df4ad3",
+        "src/parts/wizards/clipped-page-wizard/react/ClippedPageWizard.tsx": "28883887edec011f62e249e50f4186bd6667544e21263bdf51ffb70a3114d208"
+      },
+      "function": "tested flows pass",
+      "defaultHeights": {
+        "320": 389,
+        "400": 389
+      }
+    },
+    {
+      "id": "blueprint-stage-wizard",
+      "name": "Circuit Flow",
+      "design": "差戻し",
+      "reason": "連結した3小矩形と暗いフォームは既存blueprint-workflow/fabrication-workflowへ近い。実工程に固有の別骨格が必要。加えてRTLでは現在の外側小輪郭が物理leftに残り、実01から離れて浮く。",
+      "cssSha256": "d8415a802b1525075e4f470f0b158d382080f2c22795bf6aefcb8173c157473d",
+      "sourceSha256": {
+        "src/parts/wizards/blueprint-stage-wizard/meta.json": "4e35749711f25b22189b012ad71a9343c2d54413d76e0460949c159ea13e8797",
+        "src/parts/wizards/blueprint-stage-wizard/styles.css": "d8415a802b1525075e4f470f0b158d382080f2c22795bf6aefcb8173c157473d",
+        "src/parts/wizards/blueprint-stage-wizard/markup.html": "30d0c4c9f9947f95362b8cc8989d3d1d8c4744a96d55b8c875cddb66cd592159",
+        "src/parts/wizards/blueprint-stage-wizard/prompt.md": "10fe214ee71ff3b7615cbd08e68edd85291bca890a5c74b4447d4f98ffa44312",
+        "src/parts/wizards/blueprint-stage-wizard/usage.md": "9d54dfcce457854d4c3bd9c0f75e62c4ae5225574b2c5abd266256dfc905af12",
+        "src/parts/wizards/blueprint-stage-wizard/vanilla/init.ts": "de7651e3998cc0eb7698f232eccd0fecb378bbf2967a0ac883ecf42c88a65a05",
+        "src/parts/wizards/blueprint-stage-wizard/vanilla/index.html": "ef5931c9f7be4f8ed60bf78b3817583376d53d33f19e1dcf2a887ffa6be55d54",
+        "src/parts/wizards/blueprint-stage-wizard/vanilla/main.ts": "c798a239f0715e630916fceec90efa623a30e2366bd3cad80a8edf7d323ef3b9",
+        "src/parts/wizards/blueprint-stage-wizard/react/BlueprintStageWizard.tsx": "5f59b9c6c2706253ac161f364cdc7032548c91b778e2bf866ff69707a9846f94",
+        "src/parts/wizards/blueprint-stage-wizard/react/Example.tsx": "4813b90f82db891b1126bcb8397a741db1dce589e4427e5d2229a506190f1720"
+      },
+      "function": "tested flows pass",
+      "defaultHeights": {
+        "320": 383,
+        "400": 383
+      }
+    },
+    {
+      "id": "ribbon-stage-wizard",
+      "name": "Studio Split",
+      "design": "受理",
+      "reason": "通常幅では章見出し/説明と実入力が並列、狭幅では自然に縦へ続く。入力そのものの編集配置に独自性があり、旧大リボン支持物とは別構成。",
+      "cssSha256": "ed8b6160b49e62b58415725c9736e23675432181c558106b1fdeb5b72cdd6957",
+      "sourceSha256": {
+        "src/parts/wizards/ribbon-stage-wizard/meta.json": "c463b0b3559a3610cae1eac278a713ed2c1ff7b925e73bdbed4a66b888567136",
+        "src/parts/wizards/ribbon-stage-wizard/styles.css": "ed8b6160b49e62b58415725c9736e23675432181c558106b1fdeb5b72cdd6957",
+        "src/parts/wizards/ribbon-stage-wizard/markup.html": "92af984766d4b5ebca98e45f227d98d4bc99bf75f7979dd74067edc1cbf311d3",
+        "src/parts/wizards/ribbon-stage-wizard/prompt.md": "0a6d2d4ff5a9dc7a6ed8d9b14e799560a369de449ae0b743f6ba57cef4e5e64a",
+        "src/parts/wizards/ribbon-stage-wizard/usage.md": "35e444afa07a4b1d0d7fc5e4ba81b7c9738a390d6498ba39737c1142989d60a9",
+        "src/parts/wizards/ribbon-stage-wizard/vanilla/init.ts": "de7651e3998cc0eb7698f232eccd0fecb378bbf2967a0ac883ecf42c88a65a05",
+        "src/parts/wizards/ribbon-stage-wizard/vanilla/index.html": "617104ca06347d3f71466f35c882f944eadf709165f5df6baed8460822f0cf3b",
+        "src/parts/wizards/ribbon-stage-wizard/vanilla/main.ts": "c798a239f0715e630916fceec90efa623a30e2366bd3cad80a8edf7d323ef3b9",
+        "src/parts/wizards/ribbon-stage-wizard/react/Example.tsx": "14a1550a3ebad2899be1e6f64ee21de755089028cadde0114b778f1918b33b51",
+        "src/parts/wizards/ribbon-stage-wizard/react/RibbonStageWizard.tsx": "82f8c907db37d0c390b201fc895fe917d39b66558815c741a9d9f8fb69b2f88d"
+      },
+      "function": "tested flows pass",
+      "defaultHeights": {
+        "320": 383,
+        "400": 383
+      }
+    },
+    {
+      "id": "ceramic-stage-wizard",
+      "name": "Prompt Sequence",
+      "design": "差戻し",
+      "reason": "暗紫の標準三分割進捗と下線フォーム、外端の色線であり、色と短い罫以外のA固有構成が弱い。実工程と実入力の関係から再設計。",
+      "cssSha256": "47a481b7d4a0ba3d186f8d293cc591284985f3c08d0fefe79ba8100b794704ec",
+      "sourceSha256": {
+        "src/parts/wizards/ceramic-stage-wizard/meta.json": "c45a28b43f1dc69dd6f83f813b709dcefd8f58058f97ebefdc7dc7ca6512c736",
+        "src/parts/wizards/ceramic-stage-wizard/styles.css": "47a481b7d4a0ba3d186f8d293cc591284985f3c08d0fefe79ba8100b794704ec",
+        "src/parts/wizards/ceramic-stage-wizard/markup.html": "1df5e81730cbc74653849c1ec03f9d681ed8131185d8e72ebd8f33743b9d29cd",
+        "src/parts/wizards/ceramic-stage-wizard/prompt.md": "e747511cd14632bfa4249cc9c974e3e420d1a218ec03b31f600dc2270e54f786",
+        "src/parts/wizards/ceramic-stage-wizard/usage.md": "d1e6756fd86bf56e6d5710890f768a30d9908ce4ef69a5de4fc4c30a1ea7717a",
+        "src/parts/wizards/ceramic-stage-wizard/vanilla/init.ts": "de7651e3998cc0eb7698f232eccd0fecb378bbf2967a0ac883ecf42c88a65a05",
+        "src/parts/wizards/ceramic-stage-wizard/vanilla/index.html": "fdddd001162d3f9dc6f0af2aa80d4f60fddd30d1320fe9bf7fb75b264e905ca2",
+        "src/parts/wizards/ceramic-stage-wizard/vanilla/main.ts": "c798a239f0715e630916fceec90efa623a30e2366bd3cad80a8edf7d323ef3b9",
+        "src/parts/wizards/ceramic-stage-wizard/react/CeramicStageWizard.tsx": "bd57e05016b7a20221a9519c44c9260fc906813f3a28f5e204cb449bb654a786",
+        "src/parts/wizards/ceramic-stage-wizard/react/Example.tsx": "8f25e4b546f3a690b9fb1684d4b89cb17baa7fc7c095dd543ef9bdfc17784ba6"
+      },
+      "function": "tested flows pass",
+      "defaultHeights": {
+        "320": 378,
+        "400": 378
+      }
+    },
+    {
+      "id": "letterpress-stage-wizard",
+      "name": "Cutout Sequence",
+      "design": "差戻し",
+      "reason": "淡色の標準進捗＋白い本文カードは実用Bに近い。小さな現在駒と色替え以上の構成が必要。RTLでは現在駒の背後面も実駒から離れる。",
+      "cssSha256": "403c4963fa3acaa5f48e5b4c904699fa463c3e69b911830fd36317ed0dbbfc9e",
+      "sourceSha256": {
+        "src/parts/wizards/letterpress-stage-wizard/meta.json": "143643f828d1e58ca98e96df2d518aca3ba1563c081be49f626b905b00da5814",
+        "src/parts/wizards/letterpress-stage-wizard/styles.css": "403c4963fa3acaa5f48e5b4c904699fa463c3e69b911830fd36317ed0dbbfc9e",
+        "src/parts/wizards/letterpress-stage-wizard/markup.html": "049c77fd18d0038b635cc7a303445d70e3e7d5c2a923c0d19e5d8381ec93e19a",
+        "src/parts/wizards/letterpress-stage-wizard/prompt.md": "4e83d3b71195c9d1b53a16cdf767cd440848b44c1c6bfd4144d4bfaf612b2ae7",
+        "src/parts/wizards/letterpress-stage-wizard/usage.md": "f2650f6525b43cbe8f83b233266733dd8176155429427321515d446a82d7260f",
+        "src/parts/wizards/letterpress-stage-wizard/vanilla/init.ts": "de7651e3998cc0eb7698f232eccd0fecb378bbf2967a0ac883ecf42c88a65a05",
+        "src/parts/wizards/letterpress-stage-wizard/vanilla/index.html": "c3db9568e141251bf6be13d23695f5f619b4b1a1ebe505746eeccaf6abe29e5c",
+        "src/parts/wizards/letterpress-stage-wizard/vanilla/main.ts": "c798a239f0715e630916fceec90efa623a30e2366bd3cad80a8edf7d323ef3b9",
+        "src/parts/wizards/letterpress-stage-wizard/react/Example.tsx": "d0578e62a278fa4d5014cec5822e4acb7516522c4f8a7449be1f0496f3992d05",
+        "src/parts/wizards/letterpress-stage-wizard/react/LetterpressStageWizard.tsx": "8c73f2ab3b53adf10eaacc73b96d26e36b794d05b2042539bbb4aa834e407ee7"
+      },
+      "function": "tested flows pass",
+      "defaultHeights": {
+        "320": 377,
+        "400": 377
+      }
+    },
+    {
+      "id": "card-catalog-search",
+      "name": "Index Console",
+      "design": "受理",
+      "reason": "実候補metaを左の細い索引へ置き、右の候補名/説明と同じ行で照合する。巨大引出しを廃し検索情報そのものの構成で区別できる。",
+      "cssSha256": "7f5ff6740b32e82b5011850badb69e74261508a4719b558341f7fa2badde9121",
+      "sourceSha256": {
+        "src/parts/searchbars/card-catalog-search/meta.json": "9dca1fe1739359cb6c81eb173e625926ef217714c6fb8882080a90d2d854afb6",
+        "src/parts/searchbars/card-catalog-search/styles.css": "7f5ff6740b32e82b5011850badb69e74261508a4719b558341f7fa2badde9121",
+        "src/parts/searchbars/card-catalog-search/markup.html": "c5537e3312f802b3a4aeda26709fdc3bc64e17e2f5255fb46ab05ca717030596",
+        "src/parts/searchbars/card-catalog-search/prompt.md": "5c10e33a7f7d7dc33df6017930222728cf722372b7ee18bb63b060887694680e",
+        "src/parts/searchbars/card-catalog-search/usage.md": "ebe72a6d8abadc625142f29ccaab29b4233949f60ec69f91a34d46c1c70ca910",
+        "src/parts/searchbars/card-catalog-search/vanilla/init.ts": "f2df633aae4ba87f3cb2a1958bb8b9af4775f3fe7398bd00caea4aef202793fe",
+        "src/parts/searchbars/card-catalog-search/vanilla/index.html": "45ee7d66249b3a3f1314c0e68ea377573bcc5b64ffbf8a52826af26306cc6877",
+        "src/parts/searchbars/card-catalog-search/vanilla/main.ts": "49ca56b7fd4a4169cf5c5cd9db18c95342628a9a3ab521d480a2464e2d4801bb",
+        "src/parts/searchbars/card-catalog-search/react/CardCatalogSearch.tsx": "9d45b42abc297adcb4254dfe1ea4a465d5d01ea884af8acb4a1df3220f0ea5a2",
+        "src/parts/searchbars/card-catalog-search/react/Example.tsx": "9e72ed6324b54ed259b2e370ec0416d5719fadb04c89f842f80a2caf520d327e"
+      },
+      "function": "tested flows pass",
+      "defaultHeights": {
+        "320": 164.7,
+        "400": 164.7
+      }
+    },
+    {
+      "id": "radar-window-search",
+      "name": "Scope Matrix Search",
+      "design": "受理",
+      "reason": "実フィルタを左へ保持し、右の候補を絞り込む関係が明快。大きい計器を廃した後も検索操作と候補の非対称で独立したA。",
+      "cssSha256": "b95568facc75cd3129cf9be00a7c7d393cd3846d463baa8e8f9653768ae4d602",
+      "sourceSha256": {
+        "src/parts/searchbars/radar-window-search/meta.json": "358baa253940d9c0b070166324210cec2dac1d2869a9a5b4a94e4fd9a870dbf5",
+        "src/parts/searchbars/radar-window-search/styles.css": "b95568facc75cd3129cf9be00a7c7d393cd3846d463baa8e8f9653768ae4d602",
+        "src/parts/searchbars/radar-window-search/markup.html": "86cca2d5c4ee921437f58043df411b724e75466889041b38f882c027d407dd28",
+        "src/parts/searchbars/radar-window-search/prompt.md": "dd63a2eba133e69aa4bb5c7ee0ddef8440a36b178c411494d52918e2e0cc0456",
+        "src/parts/searchbars/radar-window-search/usage.md": "1219db7ae146b3329f408361a0b2c83bd47ed152abec26fc863470258f213dbb",
+        "src/parts/searchbars/radar-window-search/vanilla/init.ts": "f2df633aae4ba87f3cb2a1958bb8b9af4775f3fe7398bd00caea4aef202793fe",
+        "src/parts/searchbars/radar-window-search/vanilla/index.html": "8f8d27d786414bf504c6cd076c61fb0a784d7b7d6caac630d4a97f8c7a7ac2e0",
+        "src/parts/searchbars/radar-window-search/vanilla/main.ts": "49ca56b7fd4a4169cf5c5cd9db18c95342628a9a3ab521d480a2464e2d4801bb",
+        "src/parts/searchbars/radar-window-search/react/RadarWindowSearch.tsx": "9f832a0c5f62bfe02a1e8aff183757cc141d035c7ee6567ef6f41f5988040e8e",
+        "src/parts/searchbars/radar-window-search/react/Example.tsx": "f1337ec380c33b31bac3b9272323a5f6b1e5ca20b0431b5bbf1b3d63166c5308"
+      },
+      "function": "tested flows pass",
+      "defaultHeights": {
+        "320": 309.0,
+        "400": 309.0
+      }
+    },
+    {
+      "id": "folded-query-search",
+      "name": "Inline Query",
+      "design": "差戻し",
+      "reason": "暗い一般的な候補行と右meta枠という構成で、閉時も普通の下線入力に留まる。metaの箱を小飾りにせず、入力条件と実候補の固有の関係へ設計を深める。",
+      "cssSha256": "2cee54607e89fc039948bce8a636e5198ea7ffbdafcf0ad99f2460490897aeb2",
+      "sourceSha256": {
+        "src/parts/searchbars/folded-query-search/meta.json": "39f31726c89e3b162c4d1177b48ae521ce22480732a3f30414b14620ae32041f",
+        "src/parts/searchbars/folded-query-search/styles.css": "2cee54607e89fc039948bce8a636e5198ea7ffbdafcf0ad99f2460490897aeb2",
+        "src/parts/searchbars/folded-query-search/markup.html": "104c853cc52239724c4797f3fdd6eb27e769de861e583d759a12480f38d6d442",
+        "src/parts/searchbars/folded-query-search/prompt.md": "6c7f87a4355103ab04d999d7eb2e9c3e32aed22ec990a7f0205fba9519d9794d",
+        "src/parts/searchbars/folded-query-search/usage.md": "7398877114fed0d0a5a799f75752c9a6c96fc7e59ef23ce0a81e87109ac2e5bc",
+        "src/parts/searchbars/folded-query-search/vanilla/init.ts": "f2df633aae4ba87f3cb2a1958bb8b9af4775f3fe7398bd00caea4aef202793fe",
+        "src/parts/searchbars/folded-query-search/vanilla/index.html": "a6a7d9a9f5e3704663378bf92b5781e148ad55e6fcbdd84ea1a0717bfcd85398",
+        "src/parts/searchbars/folded-query-search/vanilla/main.ts": "49ca56b7fd4a4169cf5c5cd9db18c95342628a9a3ab521d480a2464e2d4801bb",
+        "src/parts/searchbars/folded-query-search/react/Example.tsx": "35bfc978c63a7f7153ac40a9c515621f01ca7f1019b7c867e05324fce3cccc4f",
+        "src/parts/searchbars/folded-query-search/react/FoldedQuerySearch.tsx": "97e456ee20374ef1bdb9ef9d7a6b00629a33325c78f3e164211fca61d4a2de42"
+      },
+      "function": "tested flows pass",
+      "defaultHeights": {
+        "320": 175.8,
+        "400": 175.8
+      }
+    },
+    {
+      "id": "stone-desk-search",
+      "name": "Channel Search",
+      "design": "差戻し",
+      "reason": "青い標準検索＋白い通常候補カードは既存Soft Resource Bに近い。台紙撤去・旧石色の廃止は達成したが、色を除いた構成が実用Bへ収束。",
+      "cssSha256": "160a1564ad06176c271794d2fa9a992576d8d8eec9d90342ffc3bcc96f67847e",
+      "sourceSha256": {
+        "src/parts/searchbars/stone-desk-search/meta.json": "5eb2c391ce9acd83f5909901e66792e24175f9990a72743552330202a6d11c80",
+        "src/parts/searchbars/stone-desk-search/styles.css": "160a1564ad06176c271794d2fa9a992576d8d8eec9d90342ffc3bcc96f67847e",
+        "src/parts/searchbars/stone-desk-search/markup.html": "0fe3014a79cf0ebf98ac28d0b8f6c8558a5d6df46a948d25c77d1635fec54a3d",
+        "src/parts/searchbars/stone-desk-search/prompt.md": "7f883d4fcd622fede87341d75e46854f5ba4ce8e0bf3804eafefbcb39b691c65",
+        "src/parts/searchbars/stone-desk-search/usage.md": "f364957c5663ede777fd20534a0984f422de2a217f9235a04678a8b667b3fcae",
+        "src/parts/searchbars/stone-desk-search/vanilla/init.ts": "f2df633aae4ba87f3cb2a1958bb8b9af4775f3fe7398bd00caea4aef202793fe",
+        "src/parts/searchbars/stone-desk-search/vanilla/index.html": "094c3d92fd5f5291f9f043e750ada046e2b343efbaa0c00fb393040424393501",
+        "src/parts/searchbars/stone-desk-search/vanilla/main.ts": "49ca56b7fd4a4169cf5c5cd9db18c95342628a9a3ab521d480a2464e2d4801bb",
+        "src/parts/searchbars/stone-desk-search/react/Example.tsx": "903f261c3557c02271b8e20ee9ca2dd683566b934ace47b19e8584df934133c4",
+        "src/parts/searchbars/stone-desk-search/react/StoneDeskSearch.tsx": "a34c76fb3c6c009f031dbc157ff0a3022816fedbe64affab357dbc16e7dad3ff"
+      },
+      "function": "tested flows pass",
+      "defaultHeights": {
+        "320": 175.4,
+        "400": 175.4
+      }
+    },
+    {
+      "id": "letterpress-query-search",
+      "name": "Reading Room Search",
+      "design": "差戻し",
+      "reason": "斜体見出し・下線入力・細い候補罫が既存Margin/Typesetterへ近い。活字を変えるだけでなく実検索/候補の別の骨格が必要。",
+      "cssSha256": "3d81e518bd3b02230527006bf45473a79a4b14bfea057f8ef8531e4071d9a4c6",
+      "sourceSha256": {
+        "src/parts/searchbars/letterpress-query-search/meta.json": "b75d58cc2318c90f079f532e366768a6971147e7758c76fe185e5a1578beb1b7",
+        "src/parts/searchbars/letterpress-query-search/styles.css": "3d81e518bd3b02230527006bf45473a79a4b14bfea057f8ef8531e4071d9a4c6",
+        "src/parts/searchbars/letterpress-query-search/markup.html": "7e326dddbd14e69f75b3cc7db44382c57dd8876058aed0756b73eb4fe2612a77",
+        "src/parts/searchbars/letterpress-query-search/prompt.md": "83ca358afd6d2bbd6427bcc0341d3be22d2ebe3e5e29df38f4fbc036512471e8",
+        "src/parts/searchbars/letterpress-query-search/usage.md": "8537e768de18e5fb15cd6dbe38748c8a66f6e03de412005ac6f55d692cf0c2b0",
+        "src/parts/searchbars/letterpress-query-search/vanilla/init.ts": "f2df633aae4ba87f3cb2a1958bb8b9af4775f3fe7398bd00caea4aef202793fe",
+        "src/parts/searchbars/letterpress-query-search/vanilla/index.html": "eaa7061c9759dc7f75eb0c1587c03ae4d998338a5770d54f2953dfca03542026",
+        "src/parts/searchbars/letterpress-query-search/vanilla/main.ts": "49ca56b7fd4a4169cf5c5cd9db18c95342628a9a3ab521d480a2464e2d4801bb",
+        "src/parts/searchbars/letterpress-query-search/react/Example.tsx": "cb384c845537a9bbcc2167ff8b3f73523d8d2f2cb0c9979e9b644b991e681e14",
+        "src/parts/searchbars/letterpress-query-search/react/LetterpressQuerySearch.tsx": "5bbb2042b8415633ba26858e4b432ebe9fd9fc058ce45ce24dff44b14ba5fc6a"
+      },
+      "function": "tested flows pass",
+      "defaultHeights": {
+        "320": 185.5,
+        "400": 185.5
+      }
+    }
+  ],
+  "verification": {
+    "engines": [
+      "Native Chromium",
+      "Playwright WebKit 27.2（Linux）"
+    ],
+    "functionalConditions": 160,
+    "matrix": "10 parts ×2 actual widths360/280 ×LTR/RTL ×scale1/.75 ×2 engines",
+    "pageErrors": 0,
+    "executionFailures": 0,
+    "horizontalOverflows": 0,
+    "escapedCheckedBoxes": 0,
+    "wizardChecks": [
+      "required/email native validation",
+      "Enter next and focus follows input",
+      "four long-titled stages",
+      "completion callback once",
+      "complete disables next",
+      "reset",
+      "long beforeNext error and focus recovery"
+    ],
+    "searchChecks": [
+      "disabled candidate skipped by ArrowDown",
+      "Enter result callback once/close",
+      "query submit",
+      "filter result count",
+      "clear restores input focus",
+      "explicit error",
+      "Escape closes"
+    ],
+    "visualChecks": [
+      "default both widths",
+      "next/review/error or expanded/query/error",
+      "long labels/RTL narrow",
+      "forced-colors/reduced-motion both engines"
+    ],
+    "limitations": [
+      "React controlled/remount not included",
+      "async races/exports not included",
+      "not physical Safari",
+      "not every animation frame inspected"
+    ]
+  },
+  "evidence": [
+    ".test-output/ws-review/batch02-records.json",
+    ".test-output/ws-review/batch02-state-records.json",
+    ".test-output/ws-review/batch02-check-chromium.json",
+    ".test-output/ws-review/batch02-check-webkit.json",
+    ".test-output/ws-review/batch02-states-0.jpg",
+    ".test-output/ws-review/batch02-states-1.jpg",
+    ".test-output/ws-review/batch02-search-chromium.json",
+    ".test-output/ws-review/batch02-search-webkit.json"
+  ]
+}

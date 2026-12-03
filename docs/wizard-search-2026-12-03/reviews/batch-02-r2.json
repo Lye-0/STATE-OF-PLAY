@@ -1,0 +1,79 @@
+{
+  "batch": "B02 R2",
+  "decision": "構成10件受理可能、局所色/標準code修正後に最終確認",
+  "records": [
+    {
+      "id": "clipped-page-wizard",
+      "design": "受理可能",
+      "reason": "実際の値と下の項目captionを一枚の索引カードへ組み、フォームそのものに材料と読み順の差が出る。小カウンタだけだったR1から改善。",
+      "cssSha256": "04d0930efcf6a28cb0b0f80f3d3c0c27cee61cb31f8cd719d9a8dcf14831627c"
+    },
+    {
+      "id": "blueprint-stage-wizard",
+      "design": "受理可能",
+      "reason": "柔らかい成形面が実label/input/次送りへ連続し、浅い押し縁と色の階調が役割を持つ。R1の小矩形だけの違いから改善。局所対比は後続補正。",
+      "cssSha256": "dc5492f0599528fd187f86668be86c2a5ffd0741eff50ac3c0f317b0bfa547f5"
+    },
+    {
+      "id": "ribbon-stage-wizard",
+      "design": "受理可能",
+      "reason": "通常幅で章見出し/説明と実入力が並列になり、狭幅は自然に縦へ続く編集構成。",
+      "cssSha256": "ed8b6160b49e62b58415725c9736e23675432181c558106b1fdeb5b72cdd6957"
+    },
+    {
+      "id": "ceramic-stage-wizard",
+      "design": "受理可能",
+      "reason": "短い工程キーと実入力のLCD読取り窓へ材料差を集中し、金属の押し面と実値が一体で働く。forced placeholderの局所色だけ残件。",
+      "cssSha256": "37cab238bd1ca3b5f1751ed4a655bcdc1462fdec9e232f5b15d129adf04999f3"
+    },
+    {
+      "id": "letterpress-stage-wizard",
+      "design": "受理可能",
+      "reason": "実記入紙の浅い重なりと下の送り印で一体の書類操作を作り、小ノードと色替えだけのR1から改善。",
+      "cssSha256": "f4e811e7f7d226be6056c2c7ae12ca06fe15ccdc210e34c121dd56ec46b03aed"
+    },
+    {
+      "id": "card-catalog-search",
+      "design": "受理可能",
+      "reason": "meta索引と実候補copyを隣接させ、巨大引出しを使わず検索情報の照合で差を作る。",
+      "cssSha256": "7f5ff6740b32e82b5011850badb69e74261508a4719b558341f7fa2badde9121"
+    },
+    {
+      "id": "radar-window-search",
+      "design": "受理可能",
+      "reason": "左の実フィルタと右の候補列の関係が明快で、小さい非対称構成が用途に対応。",
+      "cssSha256": "b95568facc75cd3129cf9be00a7c7d393cd3846d463baa8e8f9653768ae4d602"
+    },
+    {
+      "id": "folded-query-search",
+      "design": "受理可能",
+      "reason": "入力と実候補copyの軸、実metaを保持するgutterが連続して機能し、暗い通常リストだけのR1から改善。標準code割れは後続補正。",
+      "cssSha256": "c783d8c159b8bc47c27fad7df4c23459e20a7fd145744f2c6739f61a86e8b800"
+    },
+    {
+      "id": "stone-desk-search",
+      "design": "受理可能",
+      "reason": "実対象キーと同じ結果盤へ候補・照合code・操作を置き、独立白カードBから用途に即した盤面へ改善。",
+      "cssSha256": "37886fec7b81c9c7194bd9afd7ec3cb44652e735f44598f56536836b5aa8a6f9"
+    },
+    {
+      "id": "letterpress-query-search",
+      "design": "受理可能",
+      "reason": "実資料を紙片として2列で比較し、狭幅は1列へ切替。入力窓と資料見出し・metaの紙面が一貫し、既存Margin/Typesetterとは材料/配置とも区別。",
+      "cssSha256": "eae5f3214d050a75b5a8181cdddbb8555622159f8f524d54d00ba3c3568fabe0"
+    }
+  ],
+  "snapshot": ".test-output/ws-review/batch02r2-source",
+  "verification": "two engines, 160 functional conditions, zero failures/pageerrors/horizontal overflow; same matrix and limits as B02 R1",
+  "remaining": [
+    "Softbound muted/gradient next contrast",
+    "Folded default SETUP/DRAFT code wraps",
+    "Keyframe forced placeholder color in WebKit"
+  ],
+  "evidence": [
+    ".test-output/ws-review/batch02r2-check-chromium.json",
+    ".test-output/ws-review/batch02r2-check-webkit.json",
+    ".test-output/ws-review/batch02r2-search-chromium.json",
+    ".test-output/ws-review/batch02r2-search-webkit.json"
+  ]
+}
