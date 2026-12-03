@@ -1,5 +1,5 @@
 @import "../../../shared/workbench/base.css";
-/* 一体の暗い端末面に実検索と候補を読む。プロンプトの微かな呼吸と、選択した行に沿う静かな応答を持つコマンド。 */
+/* 入力・補完候補・実行の痕跡がつながる一枚の端末。実際に選んだ操作だけが起点へ残る。 */
 .sop-wb.sop-terminal-command.sop-terminal-command{--paper:#14231f;--ink:#e5ece3;--muted:#a9bba9;--accent:#b5c8a8;--edge:#415d4c;--wb-bg:var(--paper);--wb-surface:var(--paper);--wb-ink:var(--ink);--wb-muted:var(--muted);--wb-accent:var(--accent);--wb-line:var(--edge);--wb-soft:color-mix(in srgb,var(--accent) 13%,var(--paper));--wb-radius:6px;max-width:520px;width:100%;min-width:0;container-type:inline-size;isolation:isolate;color:var(--ink);color-scheme:dark;overflow-wrap:anywhere}
 .sop-wb.sop-terminal-command.sop-terminal-command *,.sop-wb.sop-terminal-command.sop-terminal-command *::before,.sop-wb.sop-terminal-command.sop-terminal-command *::after{box-sizing:border-box}
 .sop-wb.sop-terminal-command.sop-terminal-command .wb-art,.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-symbol i{display:none}
@@ -11,7 +11,7 @@
 .sop-wb.sop-terminal-command.sop-terminal-command .wb-eyebrow{font:10px/1.6 ui-monospace,monospace;letter-spacing:.1em;color:var(--muted);overflow-wrap:anywhere}
 .sop-wb.sop-terminal-command.sop-terminal-command .wb-launch-copy strong{display:block;font:500 21px/1.4 Arial,"Yu Gothic",sans-serif;margin:4px 0 0;color:var(--ink);overflow-wrap:anywhere}
 .sop-wb.sop-terminal-command.sop-terminal-command .wb-launch-copy p{font:12px/1.7 Arial,"Yu Gothic",sans-serif;color:var(--muted);margin:5px 0 0}
-.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-launch{grid-column:1/-1;position:relative;isolation:isolate;display:flex;align-items:center;gap:12px;width:100%;min-width:0;min-height:52px;padding:10px 12px;margin:3px 0 0;border:1px solid var(--edge);border-radius:3px;background:var(--wb-soft);color:var(--ink);transform:none!important;box-shadow:none;transition:background .18s}
+.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-launch{grid-column:1/-1;position:relative;isolation:isolate;display:flex;align-items:center;gap:12px;width:100%;min-width:0;min-height:52px;padding:10px 12px;margin:3px 0 0;border:1px solid var(--edge);border-radius:3px;background:var(--wb-soft);color:var(--ink);transform:none;box-shadow:none;transition:background .18s}
 .sop-wb.sop-terminal-command.sop-terminal-command .wb-command-launch>span{flex:1;min-width:0;font:14px/1.6 Arial,"Yu Gothic",sans-serif;overflow-wrap:anywhere}
 .sop-wb.sop-terminal-command.sop-terminal-command .wb-command-launch>svg{width:18px;height:18px;color:var(--accent);flex:none}
 .sop-wb.sop-terminal-command.sop-terminal-command .wb-command-launch>kbd{flex:none;font:10px/1.6 ui-monospace,monospace;padding:3px 6px;color:var(--muted);border:1px solid var(--edge);border-radius:2px;background:none;box-shadow:none}
@@ -20,7 +20,7 @@
 .sop-wb.sop-terminal-command.sop-terminal-command .wb-command-frame{position:relative;isolation:isolate;display:block;min-width:0;margin:0;padding:0;background:var(--paper);border:0;border-radius:inherit;box-shadow:none;overflow:visible}
 .sop-wb.sop-terminal-command.sop-terminal-command .wb-command-top{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0;min-height:52px;padding:4px 16px;border:0;background:none;transform:none}
 .sop-wb.sop-terminal-command.sop-terminal-command .wb-command-top .wb-eyebrow{min-width:0;font:12px/1.6 Arial,"Yu Gothic",sans-serif;letter-spacing:.02em;color:var(--muted)}
-.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-close{display:grid;place-items:center;flex:none;width:44px;min-width:44px;height:44px;flex-basis:44px;padding:12px;border:0;border-radius:3px;background:none;color:var(--muted);transform:none!important;transition:background .16s}
+.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-close{display:grid;place-items:center;flex:none;width:44px;min-width:44px;height:44px;flex-basis:44px;padding:12px;border:0;border-radius:3px;background:none;color:var(--muted);transform:none;transition:background .16s}
 .sop-wb.sop-terminal-command.sop-terminal-command .wb-command-close svg{width:17px;height:17px;transform:none}
 .sop-wb.sop-terminal-command.sop-terminal-command .wb-command-entry{position:relative;isolation:isolate;display:flex;align-items:center;gap:10px;min-width:0;min-height:58px;margin:0 16px 9px;padding:6px 10px;border:1px solid var(--edge);border-radius:3px;background:var(--wb-soft);transform:none;box-shadow:none}
 .sop-wb.sop-terminal-command.sop-terminal-command .wb-command-entry>svg{flex:none;width:19px;height:19px;color:var(--accent)}
@@ -31,7 +31,7 @@
 .sop-wb.sop-terminal-command.sop-terminal-command .wb-command-entry:focus-within{outline:2px solid var(--accent);outline-offset:2px}
 .sop-wb.sop-terminal-command.sop-terminal-command .wb-command-input:focus-visible{outline:none;box-shadow:none}
 .sop-wb.sop-terminal-command.sop-terminal-command .wb-command-path{position:relative;display:flex;align-items:center;flex-wrap:wrap;gap:6px;min-width:0;margin:0;padding:0 16px 8px;color:var(--muted);font:12px/1.6 Arial,"Yu Gothic",sans-serif;background:none}
-.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-path button{display:flex;gap:5px;align-items:center;min-width:0;min-height:36px;max-width:100%;margin:0;padding:5px 8px;border:1px solid var(--edge);border-radius:2px;background:none;color:var(--ink);font:12px/1.6 Arial,"Yu Gothic",sans-serif;white-space:normal;overflow-wrap:anywhere;transform:none!important}
+.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-path button{display:flex;gap:5px;align-items:center;min-width:0;min-height:36px;max-width:100%;margin:0;padding:5px 8px;border:1px solid var(--edge);border-radius:2px;background:none;color:var(--ink);font:12px/1.6 Arial,"Yu Gothic",sans-serif;white-space:normal;overflow-wrap:anywhere;transform:none}
 .sop-wb.sop-terminal-command.sop-terminal-command .wb-command-list{position:relative;display:block;min-width:0;min-height:0;max-height:min(470px,calc(100dvh - 214px));margin:0;padding:0 12px 12px;background:none;border:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--accent) var(--wb-soft);scrollbar-gutter:stable;transform:none}
 .sop-wb.sop-terminal-command.sop-terminal-command .wb-command-list::-webkit-scrollbar{width:7px;height:7px}
 .sop-wb.sop-terminal-command.sop-terminal-command .wb-command-list::-webkit-scrollbar-thumb{background:var(--accent);border-radius:7px;border:2px solid var(--paper)}
@@ -39,7 +39,7 @@
 .sop-wb.sop-terminal-command.sop-terminal-command .wb-command-batch{position:relative;isolation:isolate;display:block;min-width:0;margin:0;padding:0;border:0;background:none;box-shadow:none}
 .sop-wb.sop-terminal-command.sop-terminal-command .wb-command-batch::before,.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-batch::after{content:"";position:absolute;display:none;pointer-events:none;z-index:-1}
 .sop-wb.sop-terminal-command.sop-terminal-command .wb-command-group{position:relative;min-width:0;min-height:0;margin:0;padding:9px 11px 5px;border:0;background:none;box-shadow:none;color:var(--muted);font:10px/1.6 ui-monospace,monospace;letter-spacing:.1em;writing-mode:horizontal-tb;overflow-wrap:anywhere}
-.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-option{position:relative;isolation:isolate;display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;min-width:0;min-height:58px;margin:0;padding:10px 11px;border:1px solid transparent;border-radius:3px;background:none;color:var(--ink);box-shadow:none;transform:none!important;transition:border-color .16s;cursor:pointer}
+.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-option{position:relative;isolation:isolate;display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;min-width:0;min-height:58px;margin:0;padding:10px 11px;border:1px solid transparent;border-radius:3px;background:none;color:var(--ink);box-shadow:none;transform:none;transition:border-color .16s;cursor:pointer}
 .sop-wb.sop-terminal-command.sop-terminal-command .wb-command-option::before,.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-option::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;border-radius:inherit;transform:none;opacity:0;background:var(--wb-soft);transition:opacity .15s,clip-path .24s}
 .sop-wb.sop-terminal-command.sop-terminal-command .wb-command-option[aria-selected=true]{border-color:var(--edge);background:none;color:var(--ink);box-shadow:none}
 .sop-wb.sop-terminal-command.sop-terminal-command .wb-command-option[aria-selected=true]::before{opacity:1;transform:none}
@@ -62,53 +62,74 @@
 .sop-wb.sop-terminal-command.sop-terminal-command .wb-command-foot output{min-width:0;max-width:100%;margin-inline-start:auto;font:10px/1.6 ui-monospace,monospace;letter-spacing:.04em;overflow-wrap:anywhere}
 .sop-wb.sop-terminal-command.sop-terminal-command :is(button,[tabindex]):focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .sop-wb.sop-terminal-command.sop-terminal-command :is(button,input):disabled{opacity:.5;cursor:default}
-.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-dialog{border-radius:17px;border-color:color-mix(in srgb,var(--ink) 18%,transparent);background:var(--paper);box-shadow:0 30px 90px #02070966,inset 0 1px color-mix(in srgb,var(--ink) 8%,transparent)}
-.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-frame{background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 5%,var(--paper)),var(--paper) 72%)}
-.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-launcher{border-radius:14px;padding:17px;background:linear-gradient(140deg,color-mix(in srgb,var(--accent) 7%,var(--paper)),var(--paper));border-color:color-mix(in srgb,var(--ink) 16%,transparent)}
-.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-symbol{color:var(--muted)}
-.sop-wb.sop-terminal-command.sop-terminal-command .wb-launch-copy strong{font-size:20px;font-weight:500;letter-spacing:-.025em}
-.sop-wb.sop-terminal-command.sop-terminal-command .wb-eyebrow{font-size:9px;letter-spacing:.1em}
-.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-launch{border-radius:9px;background:color-mix(in srgb,var(--accent) 8%,var(--paper));border-color:color-mix(in srgb,var(--ink) 17%,transparent);transition:box-shadow .22s,scale .18s}
-.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-launch:active{scale:.985}
-.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-top{padding:7px 18px;min-height:53px}
-.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-top .wb-eyebrow{font-size:11px}
-.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-close{border-radius:50%;opacity:.85}
-.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-entry{margin:0 18px 12px;padding:5px 10px;min-height:53px;border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);border-radius:9px;background:color-mix(in srgb,#000 9%,var(--paper))}
-.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-entry:focus-within{outline:1px solid color-mix(in srgb,var(--accent) 60%,transparent);outline-offset:2px}
-.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-list{padding:0 12px 14px;max-height:min(420px,calc(100dvh - 225px))}
-.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-group{font-size:9px;letter-spacing:.1em;padding:11px 10px 6px;opacity:.95}
-.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-option{border-radius:10px;padding:11px 12px;min-height:65px;gap:12px;transition:scale .18s cubic-bezier(.23,1,.32,1),box-shadow .25s}
-.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-option.wb-command-option{transition-property:scale,box-shadow!important}
-.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-option::before{background:linear-gradient(120deg,color-mix(in srgb,var(--accent) 15%,var(--paper)),color-mix(in srgb,var(--accent) 8%,var(--paper)));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 24%,transparent);border-radius:inherit}
-.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-option.wb-command-option::before{transition-property:opacity,box-shadow!important;transition-duration:.2s}
-.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-option[aria-selected=true]{border-color:transparent}
-.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-copy strong{font-size:14px;line-height:1.6;font-weight:500;letter-spacing:.005em}
-.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-copy small{font-size:11.5px;line-height:1.65;margin-top:3px}
-.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-icon{color:var(--muted)}
-.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-option[aria-selected=true] .wb-command-icon{color:var(--ink)}
-.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-option>kbd{font-size:10px;border-color:color-mix(in srgb,var(--ink) 16%,transparent);border-radius:4px;color:var(--muted);padding:3px 5px;background:transparent}
-.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-foot{padding:10px 18px;border-top:1px solid color-mix(in srgb,var(--ink) 12%,transparent);font-size:10px}
-.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-foot kbd{border-color:color-mix(in srgb,var(--ink) 16%,transparent)}
-.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-foot output{font-size:9px;letter-spacing:.06em}
-.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-dialog,.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-launcher{border-radius:5px;border-color:#395347;background:#0d2019}
-.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-frame{background:radial-gradient(ellipse at 0 0,#173a2929,transparent 75%),#0d2019}
-.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-entry{margin:0 18px 11px;border:0;border-bottom:1px solid #66827430;border-radius:0;background:transparent;padding-block:12px}
+.sop-wb.sop-terminal-command.sop-terminal-command{--wb-scene:1;--wb-reflow:1;--wb-arrival-ms:380;transition:--wb-mx .28s cubic-bezier(.2,.8,.2,1),--wb-my .28s cubic-bezier(.2,.8,.2,1)}
+.sop-wb.sop-terminal-command.sop-terminal-command .wb-letter{transition:translate .3s cubic-bezier(.2,.8,.2,1),rotate .3s cubic-bezier(.2,.8,.2,1)}
+.sop-wb.sop-terminal-command.sop-terminal-command .wb-scene-map{color:var(--accent)}
+.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-launcher{min-height:138px;padding:18px 20px;grid-template-columns:54px minmax(0,1fr);gap:12px;border-radius:18px;border:1px solid color-mix(in srgb,var(--ink) 15%,transparent);background:radial-gradient(ellipse at calc(50% + var(--wb-mx)*30%) 0,color-mix(in srgb,var(--accent) 11%,transparent),transparent 75%),var(--paper);box-shadow:inset 0 1px #ffffff12,0 12px 32px #0002}
+.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-symbol{width:52px;height:52px;border:1px solid color-mix(in srgb,var(--ink) 14%,transparent);border-radius:50%;background:linear-gradient(135deg,#ffffff0f,#00000009);box-shadow:inset 0 1px #ffffff19,0 6px 14px #0002}
+.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-symbol svg{width:25px;height:25px}
+.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-symbol i{display:block;position:absolute;inset:-6px;border:1px solid transparent;border-top-color:color-mix(in srgb,var(--accent) 28%,transparent);border-radius:50%;rotate:calc(var(--wb-mx)*20deg);transition:rotate .5s}
+.sop-wb.sop-terminal-command.sop-terminal-command .wb-launch-copy strong{font-size:20px;font-weight:400;letter-spacing:-.03em}
+.sop-wb.sop-terminal-command.sop-terminal-command .wb-launch-copy p{font-size:11px}
+.sop-wb.sop-terminal-command.sop-terminal-command .wb-eyebrow{font-size:8px;letter-spacing:.14em}
+.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-launch{min-height:44px;border-radius:7px;background:linear-gradient(140deg,#ffffff0c,#00000009);border-color:color-mix(in srgb,var(--ink) 17%,transparent);box-shadow:inset 0 1px #ffffff16,0 3px 0 #0002;transition:translate .18s,box-shadow .2s}
+.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-launch:active{translate:0 2px;box-shadow:inset 0 1px 8px #0003}
+.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-dialog{border-radius:18px;border:1px solid color-mix(in srgb,var(--ink) 15%,transparent);background:var(--paper);box-shadow:0 35px 100px #0008,inset 0 1px #ffffff12}
+.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-dialog::backdrop{background:#06090dd4;backdrop-filter:blur(8px)}
+.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-frame{background:radial-gradient(ellipse at calc(50% + var(--wb-mx)*35%) 0,#ffffff0a,transparent 70%),var(--paper)}
+.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-top{min-height:44px;padding:5px 18px}
+.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-top .wb-eyebrow{font-size:10px}
+.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-close{border-radius:50%}
+.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-entry{min-height:50px;margin:0 18px 10px;border-radius:8px;border:1px solid color-mix(in srgb,var(--ink) 19%,transparent);background:color-mix(in srgb,#000 12%,var(--paper));box-shadow:inset 0 2px 8px #00000019}
+.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-entry:focus-within{outline:none;border-color:color-mix(in srgb,var(--accent) 60%,var(--paper));box-shadow:inset 0 2px 8px #0002,0 0 0 3px color-mix(in srgb,var(--accent) 5%,transparent)}
+.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-list{padding:8px 18px 18px;max-height:min(440px,calc(100dvh - 230px));scrollbar-gutter:auto}
+.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-group{font-size:8px;padding:12px 9px 6px;letter-spacing:.12em}
+.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-option{--wb-arrive-y:22px;min-height:64px;padding:12px 10px;border-radius:10px;border:1px solid transparent;transition:transform .3s cubic-bezier(.2,.8,.2,1),translate .3s cubic-bezier(.2,.8,.2,1),rotate .3s,scale .2s,box-shadow .3s;transform:none}
+.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-option.wb-command-option{transition-property:transform,translate,rotate,scale,box-shadow,left,top!important}
+.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-option::before{border-radius:inherit;background:linear-gradient(140deg,#ffffff13,#ffffff04);box-shadow:inset 0 1px #ffffff16}
+.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-option.wb-command-option::before{transition-property:opacity,transform,box-shadow!important;transition-duration:.28s}
+.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-option[aria-selected=true]{border-color:color-mix(in srgb,var(--accent) 22%,transparent)}
+.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-option:active{scale:.975;transition-duration:.1s}
+.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-copy strong{font-size:14px;line-height:1.6;font-weight:400;text-wrap:balance}
+.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-copy small{font-size:11px;line-height:1.7;text-wrap:pretty}
+.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-option>kbd{font-size:9px;border:1px solid color-mix(in srgb,var(--ink) 19%,transparent);padding:3px 5px;border-radius:4px}
+.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-foot{min-height:34px;padding:9px 18px;font-size:9px;border-top:1px solid color-mix(in srgb,var(--ink) 10%,transparent)}
+.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-foot kbd{font-size:8px;border-color:color-mix(in srgb,var(--ink) 15%,transparent)}
+.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-foot output{font-size:8px}
+.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-path button{border-radius:6px;border-color:color-mix(in srgb,var(--ink) 20%,transparent)}
+.sop-wb.sop-terminal-command.sop-terminal-command{--wb-type:1;--wb-arrival-ms:260}
+.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-launcher{display:block;min-height:120px;border-radius:3px;background:#10201a;border-color:#a8bc9d38;padding:17px 20px}
+.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-symbol{display:none}
+.sop-wb.sop-terminal-command.sop-terminal-command .wb-launch-copy strong{font:400 18px/1.5 ui-monospace,monospace}
+.sop-wb.sop-terminal-command.sop-terminal-command .wb-launch-copy p{display:none}
+.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-launch{border:0;border-radius:0;background:none;box-shadow:none;border-top:1px solid #c4d6b926;padding:11px 0 0}
+.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-launch>svg{display:none}
+.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-launch:before{content:">";color:#bdcfae;font:20px ui-monospace,monospace;margin-right:5px}
+.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-dialog{border-radius:3px;border-color:#a9c09d47;background:#0e1b17;box-shadow:0 22px 70px #0009}
+.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-frame{background:radial-gradient(ellipse at 50% 0,#9db98b0a,transparent 70%),#10211b}
+.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-top{min-height:38px;padding:5px 21px;border-bottom:1px solid #adbf9c1e}
+.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-entry{background:none;border:0;border-radius:0;margin:0;padding:10px 22px;min-height:67px;box-shadow:none}
+.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-entry:focus-within{border:0;box-shadow:none}
 .sop-wb.sop-terminal-command.sop-terminal-command .wb-command-entry>svg{display:none}
-.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-entry::before{content:">";display:block;flex:none;font:18px ui-monospace,monospace;color:#abc6a2;animation:cc2-terminal-breathe 4s ease-in-out infinite}
-.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-input,.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-copy strong{font-family:ui-monospace,"Yu Gothic",monospace}
-.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-option{border-radius:2px;border-inline-start:2px solid transparent}
-.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-option[aria-selected=true]{border-inline-start-color:#9ab990}
-.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-option::before{background:linear-gradient(90deg,#24412f99,#132b1f00);box-shadow:none}
-.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-icon{border:0;background:none}
-.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-foot{border-color:#69877833}
-@keyframes cc2-terminal-breathe{0%,100%{opacity:.68}50%{opacity:1}}
-.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-option:active{scale:.982}.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-path button{border-color:color-mix(in srgb,var(--ink) 18%,transparent);border-radius:6px} @media(hover:hover) and (pointer:fine){.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-launch:hover{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 30%,transparent)}}
-
+.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-entry:before{content:">";color:#baceab;font:24px ui-monospace,monospace;animation:c3-prompt-breathe 3s ease-in-out infinite}
+.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-input{font:16px/1.5 ui-monospace,"Yu Gothic",monospace}
+.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-list{padding:0 20px 12px;border-top:1px solid #9cb58c21}
+.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-group{padding:14px 8px 5px;font-size:8px}
+.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-option{--wb-arrive-x:-20px;--wb-arrive-y:0px;border-radius:0;border:0;border-inline-start:2px solid transparent;min-height:58px;padding:9px 8px;gap:12px;opacity:calc(1 - min(var(--wb-abs-distance),4)*.055)}
+.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-option[aria-selected=true]{border-color:#b4cda5;background:linear-gradient(90deg,#a8be9318,transparent)}
+.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-option::before{display:none}
+.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-copy strong{font:400 14px/1.6 ui-monospace,"Yu Gothic",monospace}
+.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-copy small{font:10px/1.6 ui-monospace,"Yu Gothic",monospace}
+.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-icon{width:20px;height:20px;border:0}
+.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-icon svg{width:15px;height:15px}
+.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-option>kbd{border-color:#9cb58c2b;font-size:9px;border-radius:2px}
+.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-option[aria-selected=true] .wb-letter{translate:calc(var(--wb-letter-index)*.04px) 0}
+.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-foot{border-color:#9cb58c21;padding:9px 22px}
+.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-announcement:not(:empty){position:relative!important;inset:auto!important;width:auto!important;height:auto!important;clip-path:none!important;overflow:visible!important;display:block;margin:8px 0 0;padding:9px 13px;border-inline-start:2px solid #9bb38d;font:11px/1.6 ui-monospace,monospace;color:#c2d0b9;background:#14291d}
+@keyframes c3-prompt-breathe{50%{opacity:.55}}
 .sop-wb.sop-terminal-command.sop-terminal-command *,.sop-wb.sop-terminal-command.sop-terminal-command *::before,.sop-wb.sop-terminal-command.sop-terminal-command *::after{animation-play-state:var(--wb-play,running)!important}
 @media(prefers-reduced-motion:reduce){.sop-wb.sop-terminal-command.sop-terminal-command *,.sop-wb.sop-terminal-command.sop-terminal-command *::before,.sop-wb.sop-terminal-command.sop-terminal-command *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media(forced-colors:active){.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-dialog :is(svg,kbd){color:CanvasText!important;background:Canvas!important;border-color:ButtonText!important}.sop-wb.sop-terminal-command.sop-terminal-command{--paper:Canvas!important;--ink:CanvasText!important;--muted:CanvasText!important;--accent:Highlight!important;--edge:ButtonText!important;--wb-soft:Canvas!important}.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-frame::before,.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-frame::after,.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-launcher::before,.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-launcher::after,.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-option::before,.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-option::after,.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-batch::before,.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-batch::after{display:none!important}.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-dialog,.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-frame,.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-launcher,.sop-wb.sop-terminal-command.sop-terminal-command .wb-launch-copy,.sop-wb.sop-terminal-command.sop-terminal-command .wb-launch-copy strong,.sop-wb.sop-terminal-command.sop-terminal-command .wb-launch-copy p,.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-symbol,.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-top,.sop-wb.sop-terminal-command.sop-terminal-command .wb-eyebrow,.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-close,.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-launch,.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-entry,.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-input,.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-path,.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-path button,.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-batch,.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-group,.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-option,.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-copy,.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-copy strong,.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-copy small,.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-icon,.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-option>kbd,.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-next,.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-status,.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-foot,.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-foot span,.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-foot output{color:CanvasText!important;background:Canvas!important;border-color:ButtonText!important;box-shadow:none!important}.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-input::placeholder{color:CanvasText!important;opacity:1}.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-option[aria-selected=true]{outline:2px solid Highlight;outline-offset:-2px}.sop-wb.sop-terminal-command.sop-terminal-command :is(button,[tabindex]):focus-visible,.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-entry:focus-within{outline-color:Highlight!important}}
-
-.sop-wb.sop-terminal-command.sop-terminal-command .wb-command-entry:focus-within{outline:none;box-shadow:none;border-bottom-color:#7d9a6e88}
 
 .sop-wb.sop-terminal-command.sop-terminal-command .wb-command-list[data-wb-compact=false]{display:block;min-height:0;height:auto;padding:4px 12px 14px;overflow:auto}
 .sop-wb.sop-terminal-command.sop-terminal-command .wb-command-list[data-wb-compact=false] .wb-command-batch{display:block;grid-template-columns:none;margin:0 0 8px;padding:0;min-width:0}
