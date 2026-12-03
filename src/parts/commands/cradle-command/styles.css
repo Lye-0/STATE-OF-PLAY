@@ -11,3 +11,26 @@
 
 /* Visual review: composition and state separation. */
 .sop-wb.sop-cradle-command .wb-command-launcher{min-height:0;border-radius:85px 85px 8px 8px;padding:24px 16px 12px;text-align:center}.sop-wb.sop-cradle-command .wb-command-symbol{margin:0 auto 12px;width:52px;height:52px;border-radius:50%}.sop-wb.sop-cradle-command .wb-launch-copy strong{font:26px Georgia}.sop-wb.sop-cradle-command .wb-command-launch{border-radius:35px 35px 4px 4px;margin-top:14px;min-height:53px}.sop-wb.sop-cradle-command .wb-command-option{border-radius:27px 27px 3px 3px;padding:18px 15px;background:var(--wb-bg);border-bottom:4px solid var(--wb-line);margin-bottom:10px}.sop-wb.sop-cradle-command .wb-command-copy strong{font:16px Georgia}.sop-wb.sop-cradle-command .wb-command-group{text-align:center;border-bottom:1px solid var(--wb-line);margin-bottom:9px}
+
+/* Preserve this design’s reading structure; tighten density, states and real hit geometry. */
+.sop-wb.sop-cradle-command.sop-cradle-command .wb-command-dialog{animation:none!important;transform:none}
+.sop-wb.sop-cradle-command.sop-cradle-command .wb-command-option{min-width:0;transform:none!important}
+.sop-wb.sop-cradle-command.sop-cradle-command .wb-command-copy{min-width:0}
+.sop-wb.sop-cradle-command.sop-cradle-command .wb-command-option kbd{max-width:9ch;white-space:normal;overflow-wrap:anywhere;flex:none}
+.sop-wb.sop-cradle-command.sop-cradle-command .wb-command-copy small{font-size:12px;line-height:1.6}
+.sop-wb.sop-cradle-command.sop-cradle-command .wb-command-input{font-size:16px}
+.sop-wb.sop-cradle-command.sop-cradle-command .wb-command-launcher{min-height:0}
+.sop-wb.sop-cradle-command.sop-cradle-command .wb-command-close{min-width:44px;min-height:44px}
+.sop-wb.sop-cradle-command.sop-cradle-command .wb-command-launcher{border-radius:25px 4px 25px 4px;padding:18px;text-align:start}
+.sop-wb.sop-cradle-command.sop-cradle-command .wb-command-symbol{width:40px;height:40px;margin:0 0 10px;border-radius:6px}
+.sop-wb.sop-cradle-command.sop-cradle-command .wb-command-launch{border-radius:4px 18px 4px 18px;margin-top:10px}
+.sop-wb.sop-cradle-command.sop-cradle-command .wb-command-option{border-radius:4px 4px 20px 20px;border:0;border-bottom:4px solid #66899a;background:#203e50;padding:13px;margin-bottom:8px;box-shadow:inset 0 -7px #102c3b}
+.sop-wb.sop-cradle-command.sop-cradle-command .wb-command-option[aria-selected=true]{background:#3b6271;border-bottom-color:#acc6c6;box-shadow:inset 0 -7px #264954}
+.sop-wb.sop-cradle-command.sop-cradle-command .wb-command-option[aria-selected=true] .wb-command-copy small{color:#e0eee9}
+@media(max-width:400px){.sop-wb.sop-cradle-command.sop-cradle-command .wb-command-option{gap:8px;padding-inline:8px}.sop-wb.sop-cradle-command.sop-cradle-command .wb-command-list{padding-inline:10px}.sop-wb.sop-cradle-command.sop-cradle-command .wb-command-launcher{padding:16px}}
+@media(forced-colors:active){.sop-wb.sop-cradle-command.sop-cradle-command{--wb-bg:Canvas!important;--wb-ink:CanvasText!important;--wb-muted:CanvasText!important;--wb-accent:Highlight!important;--wb-line:ButtonText!important}.sop-wb.sop-cradle-command.sop-cradle-command .wb-command-option,.sop-wb.sop-cradle-command.sop-cradle-command .wb-command-copy strong,.sop-wb.sop-cradle-command.sop-cradle-command .wb-command-copy small,.sop-wb.sop-cradle-command.sop-cradle-command .wb-command-icon,.sop-wb.sop-cradle-command.sop-cradle-command .wb-command-option kbd,.sop-wb.sop-cradle-command.sop-cradle-command .wb-menu-copy strong,.sop-wb.sop-cradle-command.sop-cradle-command .wb-menu-copy small,.sop-wb.sop-cradle-command.sop-cradle-command .wb-menu-glyph,.sop-wb.sop-cradle-command.sop-cradle-command .wb-context-items button[role],.sop-wb.sop-cradle-command.sop-cradle-command .wb-context-items kbd{background:Canvas!important;color:CanvasText!important;box-shadow:none!important;border-color:ButtonText!important}.sop-wb.sop-cradle-command.sop-cradle-command .wb-command-option::before,.sop-wb.sop-cradle-command.sop-cradle-command .wb-context-items button[role]::before{display:none!important}}
+
+/* Match real small text and shortcut ink to this material in every selection state. */
+.sop-wb.sop-cradle-command.sop-cradle-command .wb-command-option[aria-selected=true] :is(small,kbd){color:#fff6e6}
+@media(forced-colors:active){.sop-wb.sop-cradle-command.sop-cradle-command :is(strong,small,kbd,.wb-menu-glyph,.wb-command-group){color:CanvasText!important}}
+.sop-wb.sop-cradle-command.sop-cradle-command .wb-command-option[aria-selected=true] .wb-command-copy small{color:#fff6e6}

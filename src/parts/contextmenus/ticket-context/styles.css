@@ -3,7 +3,7 @@
 .sop-wb.sop-ticket-context {--wb-bg:#e9dfca;--wb-surface:#dfd2b8;--wb-ink:#3c3d31;--wb-muted:#6e7260;--wb-accent:#7b7860;--wb-line:#8e8a6d66;color-scheme:light;}
 .sop-wb.sop-ticket-context .wb-context-target {background:#e9d9c0;border-radius:2px;border:0;box-shadow:0 4px 0 #a18d70,0 18px 25px #0003;}
 .sop-wb.sop-ticket-context .wb-context-object {background:#b3a08233;border-color:#947d5c;border-radius:1px;box-shadow:3px 4px #d7c5a9,4px 5px #9c846466;}
-.sop-wb.sop-ticket-context .wb-context-panel {background:#efe1ca;border-radius:2px;border:1px solid #e0cbaa;box-shadow:0 18px 30px #0004;clip-path:polygon(0 0,100% 0,100% 96%,97% 100%,94% 96%,91% 100%,88% 96%,85% 100%,82% 96%,79% 100%,76% 96%,73% 100%,70% 96%,67% 100%,64% 96%,61% 100%,58% 96%,55% 100%,52% 96%,49% 100%,46% 96%,43% 100%,40% 96%,37% 100%,34% 96%,31% 100%,28% 96%,25% 100%,22% 96%,19% 100%,16% 96%,13% 100%,10% 96%,7% 100%,4% 96%,0 100%);padding-bottom:16px;}
+.sop-wb.sop-ticket-context .wb-context-panel {background:#efe1ca;border-radius:2px;border:1px solid #e0cbaa;box-shadow:0 18px 30px #0004;clip-path:polygon(0 0,100% 0,100% calc(100% - 4px),97% 100%,94% calc(100% - 4px),91% 100%,88% calc(100% - 4px),85% 100%,82% calc(100% - 4px),79% 100%,76% calc(100% - 4px),73% 100%,70% calc(100% - 4px),67% 100%,64% calc(100% - 4px),61% 100%,58% calc(100% - 4px),55% 100%,52% calc(100% - 4px),49% 100%,46% calc(100% - 4px),43% 100%,40% calc(100% - 4px),37% 100%,34% calc(100% - 4px),31% 100%,28% calc(100% - 4px),25% 100%,22% calc(100% - 4px),19% 100%,16% calc(100% - 4px),13% 100%,10% calc(100% - 4px),7% 100%,4% calc(100% - 4px),0 100%);padding-bottom:16px;}
 .sop-wb.sop-ticket-context .wb-context-panel:popover-open {animation:wb-fold-open .38s cubic-bezier(.16,1,.3,1);}
 .sop-wb.sop-ticket-context .wb-context-heading {border-bottom:1px dashed #947c5966;}
 .sop-wb.sop-ticket-context .wb-context-items button {border-radius:0;}
@@ -11,3 +11,19 @@
 .sop-wb.sop-ticket-context .wb-context-items button:focus {border-color:#aa896255;}
 .sop-wb.sop-ticket-context .wb-context-separator {background:none;height:0;border-top:1px dashed #aa8e6955;}
 @media(prefers-reduced-motion:reduce){.sop-wb.sop-ticket-context *,.sop-wb.sop-ticket-context *::before,.sop-wb.sop-ticket-context *::after{animation:none!important;transition:none!important;}}
+
+/* Preserve this design’s reading structure; tighten density, states and real hit geometry. */
+.sop-wb.sop-ticket-context.sop-ticket-context .wb-context-panel{animation:none!important;transform:none}
+.sop-wb.sop-ticket-context.sop-ticket-context .wb-context-items button[role]{min-width:0;min-height:44px;transform:none!important}
+.sop-wb.sop-ticket-context.sop-ticket-context .wb-menu-copy{min-width:0}
+.sop-wb.sop-ticket-context.sop-ticket-context .wb-menu-copy small{font-size:11px;line-height:1.6}
+.sop-wb.sop-ticket-context.sop-ticket-context .wb-context-items kbd{max-width:8ch;white-space:normal;overflow-wrap:anywhere;flex:none}
+.sop-wb.sop-ticket-context.sop-ticket-context .wb-context-items [data-danger=true],.sop-wb.sop-ticket-context.sop-ticket-context .wb-context-items [data-danger=true] .wb-menu-copy strong,.sop-wb.sop-ticket-context.sop-ticket-context .wb-context-items [data-danger=true] .wb-menu-glyph{color:#912d35}
+.sop-wb.sop-ticket-context.sop-ticket-context .wb-context-panel{border-inline-width:1px}
+.sop-wb.sop-ticket-context.sop-ticket-context .wb-context-panel::after{background-size:10px 5px;height:5px}
+@media(forced-colors:active){.sop-wb.sop-ticket-context.sop-ticket-context{--wb-bg:Canvas!important;--wb-ink:CanvasText!important;--wb-muted:CanvasText!important;--wb-accent:Highlight!important;--wb-line:ButtonText!important}.sop-wb.sop-ticket-context.sop-ticket-context .wb-command-option,.sop-wb.sop-ticket-context.sop-ticket-context .wb-command-copy strong,.sop-wb.sop-ticket-context.sop-ticket-context .wb-command-copy small,.sop-wb.sop-ticket-context.sop-ticket-context .wb-command-icon,.sop-wb.sop-ticket-context.sop-ticket-context .wb-command-option kbd,.sop-wb.sop-ticket-context.sop-ticket-context .wb-menu-copy strong,.sop-wb.sop-ticket-context.sop-ticket-context .wb-menu-copy small,.sop-wb.sop-ticket-context.sop-ticket-context .wb-menu-glyph,.sop-wb.sop-ticket-context.sop-ticket-context .wb-context-items button[role],.sop-wb.sop-ticket-context.sop-ticket-context .wb-context-items kbd{background:Canvas!important;color:CanvasText!important;box-shadow:none!important;border-color:ButtonText!important}.sop-wb.sop-ticket-context.sop-ticket-context .wb-command-option::before,.sop-wb.sop-ticket-context.sop-ticket-context .wb-context-items button[role]::before{display:none!important}}
+
+/* Match real small text and shortcut ink to this material in every selection state. */
+.sop-wb.sop-ticket-context.sop-ticket-context .wb-context-items kbd{color:#514f3e}
+@media(forced-colors:active){.sop-wb.sop-ticket-context.sop-ticket-context :is(strong,small,kbd,.wb-menu-glyph,.wb-command-group){color:CanvasText!important}}
+.sop-wb.sop-ticket-context.sop-ticket-context .wb-context-heading{color:#514f3e}

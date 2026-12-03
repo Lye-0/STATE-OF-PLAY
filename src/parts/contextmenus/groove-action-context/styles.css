@@ -11,3 +11,23 @@
 
 /* Visual review: composition and state separation. */
 .sop-wb.sop-groove-action-context .wb-context-target{background:transparent;border:0;border-bottom:4px solid var(--wb-line);min-height:100px}.sop-wb.sop-groove-action-context .wb-context-panel{padding:6px 6px 6px 40px;background:linear-gradient(90deg,#152e3b 0 33px,#305564 33px);border-left:3px solid var(--wb-line)}.sop-wb.sop-groove-action-context .wb-menu-glyph{margin-left:-33px;color:var(--wb-accent)}.sop-wb.sop-groove-action-context .wb-context-items button{border-radius:0;padding:12px 8px;min-height:47px}.sop-wb.sop-groove-action-context .wb-menu-glyph:after{display:none}
+
+/* Preserve this design’s reading structure; tighten density, states and real hit geometry. */
+.sop-wb.sop-groove-action-context.sop-groove-action-context .wb-context-panel{animation:none!important;transform:none}
+.sop-wb.sop-groove-action-context.sop-groove-action-context .wb-context-items button[role]{min-width:0;min-height:44px;transform:none!important}
+.sop-wb.sop-groove-action-context.sop-groove-action-context .wb-menu-copy{min-width:0}
+.sop-wb.sop-groove-action-context.sop-groove-action-context .wb-menu-copy small{font-size:11px;line-height:1.6}
+.sop-wb.sop-groove-action-context.sop-groove-action-context .wb-context-items kbd{max-width:8ch;white-space:normal;overflow-wrap:anywhere;flex:none}
+.sop-wb.sop-groove-action-context.sop-groove-action-context .wb-context-items button[role]{border:0;border-inline-start:3px solid #688fa2;padding-block:10px}
+.sop-wb.sop-groove-action-context.sop-groove-action-context .wb-menu-copy{border:0}
+.sop-wb.sop-groove-action-context.sop-groove-action-context .wb-context-items button[role]:is(:focus,:hover){background:#304b5e;box-shadow:inset 3px 0 #c5dfdf}
+@media(forced-colors:active){.sop-wb.sop-groove-action-context.sop-groove-action-context{--wb-bg:Canvas!important;--wb-ink:CanvasText!important;--wb-muted:CanvasText!important;--wb-accent:Highlight!important;--wb-line:ButtonText!important}.sop-wb.sop-groove-action-context.sop-groove-action-context .wb-command-option,.sop-wb.sop-groove-action-context.sop-groove-action-context .wb-command-copy strong,.sop-wb.sop-groove-action-context.sop-groove-action-context .wb-command-copy small,.sop-wb.sop-groove-action-context.sop-groove-action-context .wb-command-icon,.sop-wb.sop-groove-action-context.sop-groove-action-context .wb-command-option kbd,.sop-wb.sop-groove-action-context.sop-groove-action-context .wb-menu-copy strong,.sop-wb.sop-groove-action-context.sop-groove-action-context .wb-menu-copy small,.sop-wb.sop-groove-action-context.sop-groove-action-context .wb-menu-glyph,.sop-wb.sop-groove-action-context.sop-groove-action-context .wb-context-items button[role],.sop-wb.sop-groove-action-context.sop-groove-action-context .wb-context-items kbd{background:Canvas!important;color:CanvasText!important;box-shadow:none!important;border-color:ButtonText!important}.sop-wb.sop-groove-action-context.sop-groove-action-context .wb-command-option::before,.sop-wb.sop-groove-action-context.sop-groove-action-context .wb-context-items button[role]::before{display:none!important}}
+
+/* Match real small text and shortcut ink to this material in every selection state. */
+.sop-wb.sop-groove-action-context.sop-groove-action-context .wb-context-items kbd{color:#e0eced}
+.sop-wb.sop-groove-action-context.sop-groove-action-context .wb-context-items [data-danger=true] :is(strong,.wb-menu-glyph){color:#ffd2c5}
+.sop-wb.sop-groove-action-context.sop-groove-action-context .wb-context-items button[role][data-danger=true]:is(:hover,:focus){background:color-mix(in srgb,var(--wb-bg) 82%,#000)}
+.sop-wb.sop-groove-action-context.sop-groove-action-context .wb-context-items button[role][data-danger=true]:is(:hover,:focus)::before{background:color-mix(in srgb,var(--wb-bg) 82%,#000)}
+.sop-wb.sop-groove-action-context.sop-groove-action-context .wb-context-items button[role][data-danger=true]:is(:hover,:focus) :is(strong,.wb-menu-glyph){color:#ffd5c9}
+.sop-wb.sop-groove-action-context.sop-groove-action-context .wb-context-items button[role][data-danger=true] .wb-menu-glyph{background:none}
+@media(forced-colors:active){.sop-wb.sop-groove-action-context.sop-groove-action-context :is(strong,small,kbd,.wb-menu-glyph,.wb-command-group){color:CanvasText!important}}

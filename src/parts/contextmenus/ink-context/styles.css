@@ -13,3 +13,19 @@
 .sop-wb.sop-ink-context .wb-context-items button:focus::before {transform:scaleX(1);}
 .sop-wb.sop-ink-context .wb-context-items button:focus {border-color:#9d978b30;}
 @media(prefers-reduced-motion:reduce){.sop-wb.sop-ink-context *,.sop-wb.sop-ink-context *::before,.sop-wb.sop-ink-context *::after{animation:none!important;transition:none!important;}}
+
+/* Preserve this design’s reading structure; tighten density, states and real hit geometry. */
+.sop-wb.sop-ink-context.sop-ink-context .wb-context-panel{animation:none!important;transform:none}
+.sop-wb.sop-ink-context.sop-ink-context .wb-context-items button[role]{min-width:0;min-height:44px;transform:none!important}
+.sop-wb.sop-ink-context.sop-ink-context .wb-menu-copy{min-width:0}
+.sop-wb.sop-ink-context.sop-ink-context .wb-menu-copy small{font-size:11px;line-height:1.6}
+.sop-wb.sop-ink-context.sop-ink-context .wb-context-items kbd{max-width:8ch;white-space:normal;overflow-wrap:anywhere;flex:none}
+.sop-wb.sop-ink-context.sop-ink-context .wb-context-items [data-danger=true],.sop-wb.sop-ink-context.sop-ink-context .wb-context-items [data-danger=true] .wb-menu-copy strong,.sop-wb.sop-ink-context.sop-ink-context .wb-context-items [data-danger=true] .wb-menu-glyph{color:#912d35}
+.sop-wb.sop-ink-context.sop-ink-context .wb-menu-copy small{color:#58594b}
+.sop-wb.sop-ink-context.sop-ink-context .wb-context-items button[role]{padding-block:11px;min-height:46px}
+@media(forced-colors:active){.sop-wb.sop-ink-context.sop-ink-context{--wb-bg:Canvas!important;--wb-ink:CanvasText!important;--wb-muted:CanvasText!important;--wb-accent:Highlight!important;--wb-line:ButtonText!important}.sop-wb.sop-ink-context.sop-ink-context .wb-command-option,.sop-wb.sop-ink-context.sop-ink-context .wb-command-copy strong,.sop-wb.sop-ink-context.sop-ink-context .wb-command-copy small,.sop-wb.sop-ink-context.sop-ink-context .wb-command-icon,.sop-wb.sop-ink-context.sop-ink-context .wb-command-option kbd,.sop-wb.sop-ink-context.sop-ink-context .wb-menu-copy strong,.sop-wb.sop-ink-context.sop-ink-context .wb-menu-copy small,.sop-wb.sop-ink-context.sop-ink-context .wb-menu-glyph,.sop-wb.sop-ink-context.sop-ink-context .wb-context-items button[role],.sop-wb.sop-ink-context.sop-ink-context .wb-context-items kbd{background:Canvas!important;color:CanvasText!important;box-shadow:none!important;border-color:ButtonText!important}.sop-wb.sop-ink-context.sop-ink-context .wb-command-option::before,.sop-wb.sop-ink-context.sop-ink-context .wb-context-items button[role]::before{display:none!important}}
+
+/* Match real small text and shortcut ink to this material in every selection state. */
+.sop-wb.sop-ink-context.sop-ink-context .wb-context-items kbd{color:#535444}
+@media(forced-colors:active){.sop-wb.sop-ink-context.sop-ink-context :is(strong,small,kbd,.wb-menu-glyph,.wb-command-group){color:CanvasText!important}}
+.sop-wb.sop-ink-context.sop-ink-context .wb-context-heading{color:#535444}
