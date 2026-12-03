@@ -39,7 +39,7 @@ const config: FoundationConfig = {
   ]
 };
 export type TunnelTrailProps = FoundationProps;
-/** Tunnel Trail: Aタイプ。元の外観と、ネイティブ操作を保つ独立したDOM領域。 */
+/** 小さなアーチの開口を横へつなぎ、暗い終端で現在地を示すパンくず。 */
 export default forwardRef<HTMLDivElement, TunnelTrailProps>(function TunnelTrail(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBreadcrumbs} mountContent={mountBreadcrumbs}/>;
 });

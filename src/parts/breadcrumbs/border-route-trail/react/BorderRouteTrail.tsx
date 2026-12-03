@@ -39,7 +39,7 @@ const config: FoundationConfig = {
   ]
 };
 export type BorderRouteTrailProps = FoundationProps;
-/** Border Route Trail: Aタイプ。元の外観と、ネイティブ操作を保つ独立したDOM領域。 */
+/** 欄外の一本の案内線に沿って、番号を重ねずに経路をたどるパンくず。 */
 export default forwardRef<HTMLDivElement, BorderRouteTrailProps>(function BorderRouteTrail(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBreadcrumbs} mountContent={mountBreadcrumbs}/>;
 });

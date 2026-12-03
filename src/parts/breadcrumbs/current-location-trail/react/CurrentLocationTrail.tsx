@@ -39,7 +39,7 @@ const config: FoundationConfig = {
   ]
 };
 export type CurrentLocationTrailProps = FoundationProps;
-/** Current Location Trail: Bタイプ。元の外観と、ネイティブ操作を保つ独立したDOM領域。 */
+/** 二重の囲いを整理し、同じ経路の末尾を太字と短い標識で示すパンくず。 */
 export default forwardRef<HTMLDivElement, CurrentLocationTrailProps>(function CurrentLocationTrail(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBreadcrumbs} mountContent={mountBreadcrumbs}/>;
 });
