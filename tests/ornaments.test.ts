@@ -69,9 +69,12 @@ test('Hero Asterisk distributes the same decorative mark and timing as the site 
  const part=ornaments.find(item=>item.id==='hero-asterisk')!;
  const site=fs.readFileSync(path.join(ROOT,'index.html'),'utf8');
  const gallery=fs.readFileSync(path.join(ROOT,'src/app/gallery.css'),'utf8');
- assert.match(site,/class="hero-asterisk" aria-hidden="true">✳</);
+ assert.match(site,/class="hero-asterisk" aria-hidden="true"><svg /);
  assert.match(gallery,/\.hero-title:hover \.hero-asterisk\{transform:rotate\(180deg\)\}/);
- assert.match(part.markup,/class="hero-asterisk-mark">✳/);
+ assert.match(part.markup,/class="hero-asterisk-mark"><svg /);
+ const markPath=site.match(/class="hero-asterisk"[^]*?<path d="([^"]+)"/)![1];
+ assert.ok(part.markup.includes(`d="${markPath}"`));
+ assert.ok(fs.readFileSync(path.join(ROOT,'src/parts/ornaments/hero-asterisk/react/HeroAsterisk.tsx'),'utf8').includes(`d="${markPath}"`));
  assert.match(fs.readFileSync(path.join(ROOT,'src/parts/ornaments/hero-asterisk/styles.css'),'utf8'),/transition:transform 1\.4s cubic-bezier\(\.16,1,\.3,1\)/);
  assert.match(fs.readFileSync(path.join(ROOT,'src/parts/ornaments/hero-asterisk/react/HeroAsterisk.tsx'),'utf8'),/hero-asterisk-mark/);
  assert.match(part.prompt,/data-paused/);

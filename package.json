@@ -56,7 +56,7 @@
     "test:wayfinder": "node --experimental-strip-types tests/wayfinder.browser.ts",
     "test:wayfinder:gallery": "node --experimental-strip-types tests/wayfinder-gallery.browser.ts",
     "test:progress-demo": "node --experimental-strip-types tests/progress-demo.browser.ts",
-    "test:category-select": "node --experimental-strip-types tests/category-select.browser.ts",
+    "test:category-select": "node --experimental-strip-types tests/category-select.browser.ts && npm run test:site-responsive",
     "test:signature": "node --experimental-strip-types tests/signature.browser.ts",
     "test:signature:gallery": "node --experimental-strip-types tests/signature-gallery.browser.ts",
     "test:workbench": "node --experimental-strip-types tests/workbench.browser.ts",
@@ -83,7 +83,8 @@
     "test:expansion-50:native": "node --experimental-strip-types tests/expansion-50.native.ts",
     "test:expansion-review": "node --experimental-strip-types tests/expansion-review.browser.ts",
     "test:pagination-strip": "node --experimental-strip-types tests/pagination-strip.browser.ts && node --experimental-strip-types tests/pagination-focus.browser.ts",
-    "test:feedback-geometry": "node --experimental-strip-types tests/feedback-geometry.browser.ts"
+    "test:feedback-geometry": "node --experimental-strip-types tests/feedback-geometry.browser.ts",
+    "test:site-responsive": "node --experimental-strip-types tests/site-responsive.browser.ts"
   },
   "devDependencies": {
     "vite": "8.3.5",

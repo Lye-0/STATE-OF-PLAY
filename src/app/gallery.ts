@@ -194,6 +194,15 @@ function setCategory(id: string) {
     categorySelector?.setOpen(false);
     categorySelector?.setValue(id);
     document.querySelectorAll<HTMLButtonElement>('[data-category]').forEach(b => { const active = b.dataset.category === id; b.setAttribute('aria-selected', String(active)); b.tabIndex = active ? 0 : -1; });
+    // A chooser/history change must reveal the current shortcut without moving the page.
+    const current = categoryList.querySelector<HTMLElement>('[aria-selected=true]');
+    if (current && categoryList.scrollWidth > categoryList.clientWidth) {
+        const frame = categoryList.getBoundingClientRect(), item = current.getBoundingClientRect();
+        const scale = frame.width / (categoryList.offsetWidth || frame.width);
+        const left = frame.left + categoryList.clientLeft * scale, right = left + categoryList.clientWidth * scale;
+        const delta = item.left < left ? item.left - left : item.right > right ? item.right - right : 0;
+        if (Math.abs(delta) > .5) categoryList.scrollBy({left: delta / scale, behavior: 'instant'});
+    }
     return renderGallery();
 }
 function syncDesignFilter() { document.querySelectorAll<HTMLButtonElement>('[data-design-filter]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.designFilter === activeDesign))); }
