@@ -39,7 +39,7 @@ const config: FoundationConfig = {
   ]
 };
 export type BotanicalTrailProps = FoundationProps;
-/** Botanical Trail: Aタイプ。元の外観と、ネイティブ操作を保つ独立したDOM領域。 */
+/** 細い蔓の縦経路を、短い行と小さな葉で軽くたどるパンくず。 */
 export default forwardRef<HTMLDivElement, BotanicalTrailProps>(function BotanicalTrail(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBreadcrumbs} mountContent={mountBreadcrumbs}/>;
 });

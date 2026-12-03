@@ -3,3 +3,14 @@
 @import "../../../shared/foundation/base.css";
 @import "../../../shared/foundation/wayfinding/breadcrumbs.css";
 .sop-foundation.sop-obsidian-trail { --wf-edition: 1; }
+
+/* Route density */
+.sop-foundation.sop-obsidian-trail.sop-obsidian-trail.sop-wayfinder[data-wf-kind=breadcrumbs][data-wf-material=obsidian] >.wf-trail{padding:5px 0 20px}
+.sop-foundation.sop-obsidian-trail.sop-obsidian-trail.sop-wayfinder[data-wf-kind=breadcrumbs][data-wf-material=obsidian] >.wf-trail>ol{display:flex;flex-wrap:wrap;gap:4px 7px;align-items:center}
+.sop-foundation.sop-obsidian-trail.sop-obsidian-trail.sop-wayfinder[data-wf-kind=breadcrumbs][data-wf-material=obsidian] >.wf-trail>ol>li{display:flex;text-align:start;font:13px Arial,sans-serif;padding:1px 5px;gap:0;min-width:0}
+.sop-foundation.sop-obsidian-trail.sop-obsidian-trail.sop-wayfinder[data-wf-kind=breadcrumbs][data-wf-material=obsidian] >.wf-trail>ol>li:before{background:linear-gradient(145deg,#283a44,#0b171e);transform:skewY(-2deg);border-top:1px solid #69808835}
+.sop-foundation.sop-obsidian-trail.sop-obsidian-trail.sop-wayfinder[data-wf-kind=breadcrumbs][data-wf-material=obsidian] >.wf-trail>ol>li>[aria-current]{border-bottom:1px solid #b2c2c5}
+.sop-foundation.sop-obsidian-trail.sop-obsidian-trail.sop-wayfinder[data-wf-kind=breadcrumbs][data-wf-material=obsidian] >.wf-trail>ol>li :is(a,button,[aria-current]){min-height:40px;padding:5px 7px}
+
+.sop-foundation.sop-obsidian-trail.sop-obsidian-trail.sop-wayfinder[data-wf-kind=breadcrumbs][data-wf-material=obsidian] .ff-crumb-more{min-width:40px;min-height:40px}
+.sop-foundation.sop-obsidian-trail.sop-obsidian-trail.sop-wayfinder[data-wf-kind=breadcrumbs][data-wf-material=obsidian] .ff-breadcrumb li{font-size:12px}

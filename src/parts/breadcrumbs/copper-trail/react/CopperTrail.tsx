@@ -39,7 +39,7 @@ const config: FoundationConfig = {
   ]
 };
 export type CopperTrailProps = FoundationProps;
-/** Copper Trail: Aタイプ。元の外観と、ネイティブ操作を保つ独立したDOM領域。 */
+/** 銅の細い導線を短い階層に接続し、反復模様より現在地を優先するパンくず。 */
 export default forwardRef<HTMLDivElement, CopperTrailProps>(function CopperTrail(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBreadcrumbs} mountContent={mountBreadcrumbs}/>;
 });

@@ -39,7 +39,7 @@ const config: FoundationConfig = {
   ]
 };
 export type BranchTrailProps = FoundationProps;
-/** Branch Trail: Aタイプ。元の外観と、ネイティブ操作を保つ独立したDOM領域。 */
+/** 細い幹から分かれる短い横枝で階層を示す、余白を抑えた樹状パンくず。 */
 export default forwardRef<HTMLDivElement, BranchTrailProps>(function BranchTrail(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBreadcrumbs} mountContent={mountBreadcrumbs}/>;
 });

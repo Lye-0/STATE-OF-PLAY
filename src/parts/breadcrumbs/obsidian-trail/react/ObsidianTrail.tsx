@@ -39,7 +39,7 @@ const config: FoundationConfig = {
   ]
 };
 export type ObsidianTrailProps = FoundationProps;
-/** Obsidian Trail: Aタイプ。元の外観と、ネイティブ操作を保つ独立したDOM領域。 */
+/** 細い黒曜石の切断面を経路順につなぎ、終端の明るい切り口で現在地を示すパンくず。 */
 export default forwardRef<HTMLDivElement, ObsidianTrailProps>(function ObsidianTrail(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBreadcrumbs} mountContent={mountBreadcrumbs}/>;
 });

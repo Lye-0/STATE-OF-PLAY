@@ -11,3 +11,18 @@
 .sop-foundation.sop-branch-trail{--ff-base:#fafbfc;--ff-panel:#eef1f6;--ff-ink:#2c3442;--ff-muted:#5b6779;--ff-line:#c6cdd9;--ff-accent:#405f96;--ff-accent2:#405f96;color:#2c3442;color-scheme:light;background:#fafbfc;padding:16px;border-radius:4px;}
 .sop-foundation.sop-branch-trail .ff-breadcrumb{background:#fafbfc;border:0;border-radius:3px;padding:16px} .sop-foundation.sop-branch-trail .ff-breadcrumb ol{border-left:1px solid #9cacc5} .sop-foundation.sop-branch-trail .ff-breadcrumb li:before{border-color:#9cacc5} .sop-foundation.sop-branch-trail .ff-breadcrumb li:last-child{background:#e7edf6;border-right:3px solid #405f96}
 @media(forced-colors:active){.sop-foundation.sop-branch-trail{color:CanvasText;--ff-ink:CanvasText;--ff-muted:CanvasText;--ff-line:CanvasText;--ff-bg:Canvas;--ff-base:Canvas;--ff-panel:Canvas;--ff-surface:Canvas;--ff-accent:Highlight;background:Canvas}.sop-foundation.sop-branch-trail :is(button,input,a):focus-visible{outline:2px solid Highlight}}
+
+/* Route density */
+.sop-foundation.sop-branch-trail.sop-branch-trail .ff-breadcrumb{padding:3px 8px;border:0}
+.sop-foundation.sop-branch-trail.sop-branch-trail .ff-breadcrumb ol{margin:0 0 0 4px;padding-inline-start:16px}
+.sop-foundation.sop-branch-trail.sop-branch-trail .ff-breadcrumb li{padding:0;min-height:32px;gap:6px}
+.sop-foundation.sop-branch-trail.sop-branch-trail .ff-breadcrumb li:before{left:-17px;width:10px}
+.sop-foundation.sop-branch-trail.sop-branch-trail .ff-breadcrumb li:last-child{padding-inline:7px;max-width:max-content}
+.sop-foundation.sop-branch-trail.sop-branch-trail .ff-breadcrumb :is(a,[aria-current=page]){min-height:32px;display:flex;align-items:center}
+.sop-foundation.sop-branch-trail.sop-branch-trail .ff-crumb-more{min-width:32px;min-height:32px}
+
+.sop-foundation.sop-branch-trail.sop-branch-trail .ff-crumb-more{min-width:40px;min-height:40px}
+.sop-foundation.sop-branch-trail.sop-branch-trail .ff-breadcrumb li{font-size:12px}
+.sop-foundation.sop-branch-trail.sop-branch-trail .ff-breadcrumb ol{margin:0;margin-inline-start:4px;padding:0;padding-inline-start:16px;border-left:0;border-inline-start:1px solid #9cacc5}
+.sop-foundation.sop-branch-trail.sop-branch-trail .ff-breadcrumb li::before{left:auto;inset-inline-start:-17px}
+.sop-foundation.sop-branch-trail.sop-branch-trail .ff-breadcrumb li:last-child{border-right:0;border-inline-end:3px solid #405f96}

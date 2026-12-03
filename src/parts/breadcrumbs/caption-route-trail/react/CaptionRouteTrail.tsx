@@ -39,7 +39,7 @@ const config: FoundationConfig = {
   ]
 };
 export type CaptionRouteTrailProps = FoundationProps;
-/** 実経路と現在の展示名を、一つの浮いた展示キャプションの読む板へ組むパンくず。元の斜線の読みやすさを保持し、書体変更だけに頼らず、9pxの板小口と42pxの片側の成形された支え、開いた下の余白を作る。支えは板の裏へ4px入り、現在名は板の平らな読む床から動かさない。 */
+/** 祖先の細いキャプションから、同じ行のセリフ体の現在地へ視線を送るパンくず。 */
 export default forwardRef<HTMLDivElement, CaptionRouteTrailProps>(function CaptionRouteTrail(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBreadcrumbs} mountContent={mountBreadcrumbs}/>;
 });

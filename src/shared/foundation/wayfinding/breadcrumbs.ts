@@ -24,8 +24,9 @@ export function mountBreadcrumbs(root: HTMLElement, config: FoundationConfig, op
     if (!box.width || !box.height) return;
     const entries = Array.from(list.children) as HTMLElement[];
     const vertical = config.variant === 'botanical';
+    const side = getComputedStyle(root).direction === 'rtl' ? -1 : 1;
     const points = entries.map(el => { const r = el.getBoundingClientRect(); return {
-      x: vertical ? r.left - box.left - 10 : r.left - box.left + r.width / 2,
+      x: vertical ? (side < 0 ? r.right - box.left + 10 : r.left - box.left - 10) : r.left - box.left + r.width / 2,
       y: vertical ? r.top - box.top + r.height / 2 : r.bottom - box.top + 11
     }; });
     art.setAttribute('viewBox', `0 0 ${box.width} ${box.height}`);
@@ -34,7 +35,7 @@ export function mountBreadcrumbs(root: HTMLElement, config: FoundationConfig, op
     let d = `M${points[0].x} ${points[0].y}`;
     for (let i = 1; i < points.length; i++) { const a = points[i - 1], b = points[i];
       if (['blueprint','copper','mercury'].includes(config.variant)) d += `H${(a.x + b.x) / 2}V${b.y}H${b.x}`;
-      else if (['aurora','velvet','botanical'].includes(config.variant)) d += vertical ? `C${a.x+15} ${a.y+18},${b.x-15} ${b.y-18},${b.x} ${b.y}` : `C${a.x+18} ${a.y-14},${b.x-18} ${b.y+14},${b.x} ${b.y}`;
+      else if (['aurora','velvet','botanical'].includes(config.variant)) d += vertical ? `C${a.x+15*side} ${a.y+18},${b.x-15*side} ${b.y-18},${b.x} ${b.y}` : `C${a.x+18} ${a.y-14},${b.x-18} ${b.y+14},${b.x} ${b.y}`;
       else d += `L${b.x} ${b.y}`;
     }
     for (const p of art.querySelectorAll('path')) p.setAttribute('d', d);
