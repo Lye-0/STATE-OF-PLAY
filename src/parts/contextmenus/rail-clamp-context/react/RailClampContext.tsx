@@ -3,7 +3,7 @@ import React from 'react';
 import {ContextView,type ContextProps} from '../../../../shared/workbench/context-view';
 import '../styles.css';
 export type { ContextProps as RailClampContextProps };
-/** 主要操作を一体の細い道具帯へ収め、実チェック状態と補助操作を下段へ分ける。 */
+/** 実対象を囲む開いたクランプへ操作を置く。主操作から保持状態へ角を辿り、子候補も同じ接点から続く。 */
 export default function RailClampContext(props:ContextProps) {
  return <ContextView {...props} skin="rail-clamp-context" />;
 }

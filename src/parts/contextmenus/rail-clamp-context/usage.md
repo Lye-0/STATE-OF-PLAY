@@ -1,6 +1,6 @@
-# Toolbelt Menu
+# Clamped Coordinates
 
-主要操作を一体の細い道具帯へ収め、実チェック状態と補助操作を下段へ分ける。
+実対象を囲む開いたクランプへ操作を置く。主操作から保持状態へ角を辿り、子候補も同じ接点から続く。
 
 ## 組み込み
 本体フォルダーを既存のコンポーネント置き場へ配置してください。Reactは`RailClampContext`、通常サイトは`init(root, options)`を使用します。CSSとinternalの必要ファイルを一緒に配置してください。デモ文言やデータは変更できます。examplesとpreviewは実行時に不要です。
