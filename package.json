@@ -89,9 +89,12 @@
     "test:tag-remount": "node --experimental-strip-types tests/tag-remount.browser.ts",
     "test:crumb-tags": "node --experimental-strip-types tests/crumb-tags.browser.ts",
     "test:color-skeleton-timeline": "node --experimental-strip-types tests/color-skeleton-timeline.browser.ts",
-    "test:command-context": "node --experimental-strip-types tests/command-context.browser.ts && npm run test:command-context:navigation && npm run test:command-context:layout",
+    "test:command-context": "node --experimental-strip-types tests/command-context.browser.ts && npm run test:command-context:navigation && npm run test:command-context:layout && npm run test:command-context:scene && npm run test:command-context:preferences && npm run test:command-context:pointer",
     "test:command-context:navigation": "node --experimental-strip-types tests/command-context-navigation.browser.ts",
-    "test:command-context:layout": "node --experimental-strip-types tests/command-context-layout.browser.ts"
+    "test:command-context:layout": "node --experimental-strip-types tests/command-context-layout.browser.ts",
+    "test:command-context:scene": "node --experimental-strip-types tests/command-context-scene.browser.ts",
+    "test:command-context:preferences": "node --experimental-strip-types tests/command-context-preferences.browser.ts",
+    "test:command-context:pointer": "node --experimental-strip-types tests/command-context-pointer.browser.ts"
   },
   "devDependencies": {
     "vite": "8.3.5",

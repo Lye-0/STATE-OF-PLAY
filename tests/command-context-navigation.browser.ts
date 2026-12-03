@@ -14,8 +14,8 @@ const parts = [
   ['commands','shelf-command'], ['commands','index-drawer-command'],
   ['commands','cabled-command'], ['contextmenus','ledger-spur-context'],
   ['contextmenus','inspection-card-context'], ['commands','aperture-command'],
-  ['contextmenus','orbit-context'], ['contextmenus','fold-context'],
-  ['commands','rail-bank-command'],
+  ['contextmenus','orbit-context'], ['contextmenus','facet-context'],
+  ['contextmenus','ribbon-file-context'],
 ];
 fs.writeFileSync(path.join(out,'index.html'), '<meta name="viewport" content="width=device-width,initial-scale=1"><style>*{box-sizing:border-box}body{margin:20px;background:#181e20;color:white}#host{max-width:400px}</style><div id="host"></div><script type="module" src="./entry.ts"></script>');
 fs.writeFileSync(path.join(out,'entry.ts'), parts.map(([cat,id],i) => `import{init as i${i}}from'/src/parts/${cat}/${id}/vanilla/init.ts';import'/src/parts/${cat}/${id}/styles.css';`).join('\n') + `
@@ -136,7 +136,7 @@ try {
 
   await page.setViewportSize({width:720,height:1000});
   await page.emulateMedia({reducedMotion:'no-preference'});
-  for (const index of [5,6]) {
+  for (const index of [5]) {
     await mount(index);
     await page.evaluate(()=>(window as any).api.open());
     // Compare the timeline's phase, not a timestamp-sensitive screenshot.
@@ -174,13 +174,16 @@ try {
     if(pausedPhase!==null)assert.ok(Math.abs(pausedPhase-3750)<1,'paused rerender keeps exact phase');
     cases.push(`loop continuity/pause ${index}`);
   }
+  await mount(8);await page.evaluate(()=>(window as any).api.open());
+  const ribbon=await page.evaluate(async()=>{await new Promise(requestAnimationFrame);const root=document.querySelector('.sop-wb')!;const pick=()=>root.getAnimations().find(a=>a.effect?.getTiming().iterations===Infinity);const before=pick();if(!before)throw Error('Expected the actual ribbon phase');const time=Number(before.currentTime),at=performance.now();(window as any).api.update({label:'Retained ribbon'});return{delta:Number(pick()?.currentTime)-time,elapsed:performance.now()-at}});
+  assert.ok(ribbon.delta>=-1&&ribbon.delta<=ribbon.elapsed+80,'real ribbon phase survives content rerender');await page.evaluate(()=>(window as any).api.setPaused(true));assert.equal(await page.locator('.sop-wb').evaluate(e=>e.getAnimations().find(a=>a.effect?.getTiming().iterations===Infinity)?.playState),'paused');cases.push('root-held ribbon phase and pause');
   await mount(7);
   await page.locator('.wb-context-open').click();
   await page.keyboard.press('ArrowDown');
   const plane=await page.locator('.wb-context-items').evaluate(el=>({height:parseFloat((el as HTMLElement).style.getPropertyValue('--wb-selection-height')),visible:(el as HTMLElement).style.getPropertyValue('--wb-selection-visible')}));
   assert.ok(plane.height>20);assert.equal(plane.visible,'1');
   cases.push('real selection plane');
-  for(const index of [7,8]){
+  for(const index of [7]){
     await page.setViewportSize({width:720,height:1000});
     await mount(index);await page.evaluate(()=>(window as any).api.open());
     await page.setViewportSize({width:260,height:1000});

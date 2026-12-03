@@ -1,3 +1,4 @@
+import {createScene} from './scene.ts';
 import {escape as h,selectionPlane,preserveItemMotion,icon,art,unique,identity,seed,owned,lifecycle,emit,showPanel,hidePanel,positionPanel,type WorkbenchAPI} from './core.ts';
 import {matchItems} from './model.ts';
 export interface ContextAction {
@@ -31,6 +32,8 @@ export function createContextMenu(root:HTMLElement,provided:ContextOptions={}):W
  const state=():ContextState=>({open:isOpen,path:trail.map(t=>t.id),checked:{...checked},busy,lastAction,error,...(options.searchable?{query}:{})});
  const current=()=>trail.at(-1)?.children??items;
  const trackSelection=getComputedStyle(root).getPropertyValue('--wb-track-selection').trim()==='1';
+ const scene=createScene(root,menu,life,index=>{const b=menu.querySelectorAll<HTMLButtonElement>('button[role]')[index];if(b)focusControl(b);});
+ const hoverFocus=getComputedStyle(root).getPropertyValue('--wb-hover-focus').trim()!=='0';
  const pointerLight=getComputedStyle(root).getPropertyValue('--wb-pointer-light').trim()==='1';
  const controls=()=>[...menu.querySelectorAll<HTMLButtonElement>('button[role]'),...ancestors.querySelectorAll<HTMLButtonElement>('button')];
  function focusControl(control:HTMLElement){
@@ -40,7 +43,14 @@ export function createContextMenu(root:HTMLElement,provided:ContextOptions={}):W
   const scale=panel.offsetHeight?viewport.height/panel.offsetHeight:0;if(!scale)return;
   const top=viewport.top+panel.clientTop*scale,bottom=top+panel.clientHeight*scale;
   const delta=bounds.top<top||bounds.height>bottom-top?bounds.top-top:Math.max(0,bounds.bottom-bottom);
-  if(delta)panel.scrollTop+=delta/scale;if(trackSelection)selectionPlane(menu,control);
+  if(delta)panel.scrollTop+=delta/scale;if(trackSelection)selectionPlane(menu,control);scene.select(control);
+  // Reveal keyboard-focused plates inside their own reel, without scrolling
+  // an ancestor and moving the context anchor.
+  if(menu.contains(control)&&menu.scrollWidth>menu.clientWidth+1){
+   const visible=menu.getBoundingClientRect(),item=control.getBoundingClientRect(),ratio=menu.offsetWidth?visible.width/menu.offsetWidth:0;
+   const dx=item.left<visible.left+8||item.right>visible.right-8?(item.left+item.right-visible.left-visible.right)/2:0;
+   if(ratio&&dx)menu.scrollLeft+=dx/ratio;
+  }
  }
  function position(){positionPanel(panel,point,true);}
  function render(focusID?:string){
@@ -54,13 +64,14 @@ export function createContextMenu(root:HTMLElement,provided:ContextOptions={}):W
   const actions=shown.filter(item=>item.kind!=='separator');
   menu.style.setProperty('--wb-item-count',String(actions.length));
   menu.dataset.wbItemCount=String(actions.length);menu.dataset.wbCjk=String(actions.every(item=>/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u.test(item.label)));
-  menu.dataset.wbCompact=String((options.targetLabel?.length??0)<=16&&actions.every(item=>item.label.length<=9&&(item.description?.length??0)<=6&&(item.shortcut?.length??0)<=6&&!(item.description&&(item.shortcut||item.children?.length))));
+  menu.dataset.wbCompact=String(actions.length<=8&&(options.targetLabel?.length??0)<=16&&actions.every(item=>item.label.length<=9&&(item.description?.length??0)<=6&&(item.shortcut?.length??0)<=6&&!(item.description&&(item.shortcut||item.children?.length))));
+  const beforeScene=scene.capture(trail.length);
   const restoreMotion=preserveItemMotion(menu);
-  let group:string|undefined,opened=false,flatIndex=0,actionIndex=0;menu.innerHTML=shown.map(item=>{
+  let group:string|undefined,opened=false,flatIndex=0,actionIndex=0,groupIndex=0;menu.innerHTML=shown.map(item=>{
    if(item.kind==='separator'){flatIndex++;const closing=opened?'</div>':'';opened=false;group=undefined;return closing+'<div class="wb-context-separator" role="separator"></div>';}
-   const name=item.group??'',changed=!opened||name!==group;const head=changed?`${opened?'</div>':''}<div class="wb-context-batch" ${name?`role="group" aria-label="${h(name)}"`:''}>${name?`<div class="wb-menu-group" role="presentation">${h(name)}</div>`:''}`:'';opened=true;group=name;if(changed&&name)flatIndex++;flatIndex++;
+   const name=item.group??'',changed=!opened||name!==group;const head=changed?`${opened?'</div>':''}<div class="wb-context-batch" style="--wb-group-index:${groupIndex++}" ${name?`role="group" aria-label="${h(name)}"`:''}>${name?`<div class="wb-menu-group" role="presentation">${h(name)}</div>`:''}`:'';opened=true;group=name;if(changed&&name)flatIndex++;flatIndex++;
    const check=item.kind==='checkbox'||item.kind==='radio',role=check?`menuitem${item.kind}`:'menuitem';
-   return `${head}<button type="button" role="${role}" data-menu-action="${h(item.id)}" data-menu-flat-index="${flatIndex}" style="--wb-item-index:${actionIndex++}" tabindex="-1" ${check?`aria-checked="${!!(options.checked??checked)[item.id]}"`:''} ${item.disabled?'aria-disabled="true"':''} ${item.children?.length?'aria-haspopup="menu" aria-expanded="false"':''} ${item.danger?'data-danger="true"':''}><span class="wb-menu-glyph">${check?((options.checked??checked)[item.id]?icon('check'):'<i></i>'):icon(item.icon)}</span><span class="wb-menu-copy"><strong>${h(item.label)}</strong>${item.description?`<small>${h(item.description)}</small>`:''}</span>${item.children?.length?`<span class="wb-menu-chevron">${icon('chevron')}</span>`:item.shortcut?`<kbd>${h(item.shortcut)}</kbd>`:''}</button>`;
+   return `${head}<button type="button" role="${role}" data-menu-action="${h(item.id)}" data-wb-index="${actionIndex}"${scene.name(item.label,item.description)} data-menu-flat-index="${flatIndex}" style="--wb-item-index:${actionIndex++}" tabindex="-1" ${check?`aria-checked="${!!(options.checked??checked)[item.id]}"`:''} ${item.disabled?'aria-disabled="true"':''} ${item.children?.length?'aria-haspopup="menu" aria-expanded="false"':''} ${item.danger?'data-danger="true"':''}><span class="wb-menu-glyph">${check?((options.checked??checked)[item.id]?icon('check'):'<i></i>'):icon(item.icon)}</span><span class="wb-menu-copy"><strong>${scene.text(item.label)}</strong>${item.description?`<small>${h(item.description)}</small>`:''}</span>${item.children?.length?`<span class="wb-menu-chevron">${icon('chevron')}</span>`:item.shortcut?`<kbd>${h(item.shortcut)}</kbd>`:''}</button>`;
   }).join('')+(opened?'</div>':'');restoreMotion();
   host.querySelector<HTMLElement>('.wb-context-subject')!.textContent=trail.at(-1)?.label??options.targetLabel??'選択したアイテム';
   root.dataset.wbContextDepth=String(trail.length);
@@ -71,10 +82,10 @@ export function createContextMenu(root:HTMLElement,provided:ContextOptions={}):W
   defaultTarget.querySelector<HTMLElement>('.wb-context-target-copy small')!.textContent=options.targetDescription??'右クリック、Shift F10、または右のボタン';
   host.querySelector<HTMLElement>('.wb-context-status')!.textContent=busy?'処理中…':error||(!shown.length?(query?'一致する操作がありません。':'利用できる操作はありません。'):'');
   menu.setAttribute('aria-busy',String(busy));opener.disabled=!!options.disabled;
-  if(isOpen){position();if(focusID!==undefined||ownedFocus!==undefined){const choices=controls();focusControl(choices.find(b=>b.dataset.menuAction===(focusID??ownedFocus))??choices[0]??menu);}}
+  if(isOpen){position();if(focusID!==undefined||ownedFocus!==undefined){const choices=controls();focusControl(choices.find(b=>b.dataset.menuAction===(focusID??ownedFocus))??choices[0]??menu);}}scene.arrange(beforeScene,trail.length);
  }
- function close(restore=true){if(!isOpen)return;isOpen=false;pending?.abort();token++;busy=false;hidePanel(panel);opener.setAttribute('aria-expanded','false');root.dataset.wbOpen='false';if(restore&&origin?.isConnected)origin.focus({preventScroll:true});options.onOpenChange?.(false);emit(root,state());}
- function openAt(x?:number,y?:number){if(options.disabled||life.dead)return;origin=document.activeElement instanceof HTMLElement?document.activeElement:target;const r=target.getBoundingClientRect();anchor={left:r.left,top:r.top};point={left:x??r.left+12,top:y??r.bottom+6,bottom:y??r.bottom+6,width:r.width};trail=[];query='';error='';isOpen=true;render();showPanel(panel);position();focusControl(controls()[0]??menu);opener.setAttribute('aria-expanded','true');root.dataset.wbOpen='true';options.onOpenChange?.(true);life.pulse('open');emit(root,state());}
+ function close(restore=true){if(!isOpen)return;scene.stop();isOpen=false;pending?.abort();token++;busy=false;hidePanel(panel);opener.setAttribute('aria-expanded','false');root.dataset.wbOpen='false';if(restore&&origin?.isConnected)origin.focus({preventScroll:true});options.onOpenChange?.(false);emit(root,state());}
+ function openAt(x?:number,y?:number){if(options.disabled||life.dead)return;origin=document.activeElement instanceof HTMLElement?document.activeElement:target;const r=target.getBoundingClientRect();anchor={left:r.left,top:r.top};point={left:x??r.left+12,top:y??r.bottom+6,bottom:y??r.bottom+6,width:r.width};trail=[];query='';error='';isOpen=true;render();showPanel(panel);position();focusControl(controls()[0]??menu);opener.setAttribute('aria-expanded','true');root.dataset.wbOpen='true';options.onOpenChange?.(true);life.pulse('open');scene.enter({x:x??point.left,y:y??point.top});emit(root,state());}
  function back(){if(!trail.length||busy)return;const parent=trail.pop()!;query='';render(parent.id);life.pulse('back');}
  async function activate(id:string){const item=current().find(i=>i.id===id);if(!item||item.disabled||options.disabled||busy)return;
   if(item.children?.length){trail.push(item);query='';render();life.pulse('submenu');return;}
@@ -96,7 +107,7 @@ export function createContextMenu(root:HTMLElement,provided:ContextOptions={}):W
  // Touch has an explicit visible button in the default surface. For an external target, callers can use API.open().
  opener.addEventListener('click',()=>{if(isOpen)close();else openAt();},{signal:life.signal});
  menu.addEventListener('click',e=>{const b=(e.target as Element).closest<HTMLElement>('[data-menu-action]');if(b)void activate(b.dataset.menuAction!);},{signal:life.signal});
- menu.addEventListener('pointermove',e=>{if(pointerLight&&!life.reduced&&root.dataset.wbPaused!=='true'){const r=panel.getBoundingClientRect();root.style.setProperty('--wb-pointer-x',`${Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100))}%`);root.style.setProperty('--wb-pointer-y',`${Math.max(0,Math.min(100,(e.clientY-r.top)/r.height*100))}%`);}const b=(e.target as Element).closest<HTMLElement>('[data-menu-action]');if(b&&!busy){b.focus({preventScroll:true});if(trackSelection)selectionPlane(menu,b);}},{signal:life.signal,passive:true});
+ menu.addEventListener('pointermove',e=>{if(pointerLight&&!life.reduced&&root.dataset.wbPaused!=='true'){const r=panel.getBoundingClientRect();root.style.setProperty('--wb-pointer-x',`${Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100))}%`);root.style.setProperty('--wb-pointer-y',`${Math.max(0,Math.min(100,(e.clientY-r.top)/r.height*100))}%`);}const b=(e.target as Element).closest<HTMLElement>('[data-menu-action]');if(b&&hoverFocus&&!busy){b.focus({preventScroll:true});if(trackSelection)selectionPlane(menu,b);scene.select(b);}},{signal:life.signal,passive:true});
  host.querySelector('[data-menu-back]')!.addEventListener('click',back,{signal:life.signal});
  ancestors.addEventListener('click',e=>{const b=(e.target as Element).closest<HTMLElement>('[data-menu-level]');if(!b||busy)return;const level=Number(b.dataset.menuLevel),child=trail[level+1];trail=trail.slice(0,level+1);query='';render(child?.id);},{signal:life.signal});
  searchInput.addEventListener('compositionstart',()=>{composing=true;},{signal:life.signal});

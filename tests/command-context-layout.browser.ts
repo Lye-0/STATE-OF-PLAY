@@ -5,8 +5,8 @@ import {chromium,webkit} from 'playwright';
 import {currentParts} from './gallery-counts.ts';
 import {createComponentServer,openComponentFixture} from './component-server.ts';
 
-// Moving A controls may float and rotate. Their actual hit areas must still
-// stay separate, including at opposite phases of neighbouring animations.
+// A controls may enter from a shared origin. Once that finite opening has
+// settled, resting hit areas and opposite phases of ongoing floats stay separate.
 const records=currentParts().filter(r=>['commands','contextmenus'].includes(r.category)&&!r.id.startsWith('lgc-'));
 const engine=process.env.SOP_BROWSER==='webkit'?'webkit':'chromium';
 const fixture=path.join('.test-output','command-context-layout-'+engine);
@@ -24,14 +24,33 @@ try{
   page.on('pageerror',e=>errors.push(e.message));
   await openComponentFixture(page,server.resolvedUrls!.local[0]+fixture+'/index.html');
   async function measure(){
+    await page.evaluate(async()=>{await Promise.all(document.getAnimations().filter(a=>a.effect?.getTiming().iterations!==Infinity).map(a=>a.finished.catch(()=>{})))});
     return page.evaluate(()=>{
-      const boxes=[...document.querySelectorAll<HTMLElement>('[data-command],[data-menu-action]')].map(e=>({id:e.dataset.command??e.dataset.menuAction,rect:e.getBoundingClientRect()}));
+      const boxes=[...document.querySelectorAll<HTMLElement>('[data-command],[data-menu-action]')].map(e=>{
+        const r=e.getBoundingClientRect();let left=r.left,right=r.right,top=r.top,bottom=r.bottom;
+        // Offscreen reel faces are clipped by their native scrollport and do
+        // not share an active hit area with the visible faces.
+        for(let p=e.parentElement;p;p=p.parentElement){const s=getComputedStyle(p),b=p.getBoundingClientRect();
+          if(s.overflowX!=='visible'){left=Math.max(left,b.left);right=Math.min(right,b.right)}
+          if(s.overflowY!=='visible'){top=Math.max(top,b.top);bottom=Math.min(bottom,b.bottom)}
+        }
+        return{id:e.dataset.command??e.dataset.menuAction,rect:{left,right,top,bottom}};
+      });
       const overlaps:(string|undefined)[][]=[];
       for(let i=0;i<boxes.length;i++)for(let j=i+1;j<boxes.length;j++){
         const a=boxes[i].rect,b=boxes[j].rect;
         if(Math.min(a.right,b.right)-Math.max(a.left,b.left)>3&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>3)overlaps.push([boxes[i].id,boxes[j].id]);
       }
-      return{count:boxes.length,overlaps};
+      const textOverflow:object[]=[];
+      for(const control of document.querySelectorAll<HTMLElement>('[data-command],[data-menu-action]')){
+        const box=control.getBoundingClientRect();
+        for(const child of control.querySelectorAll<HTMLElement>('strong,small,kbd,.wb-command-icon,.wb-menu-glyph,.wb-command-next,.wb-menu-chevron')){
+          const r=child.getBoundingClientRect();if(!r.width||!r.height||getComputedStyle(child).visibility==='hidden')continue;
+          const excess=Math.max(box.left-r.left,r.right-box.right,box.top-r.top,r.bottom-box.bottom);
+          if(excess>3)textOverflow.push({id:control.dataset.command??control.dataset.menuAction,element:child.tagName,excess});
+        }
+      }
+      return{count:boxes.length,overlaps,textOverflow};
     });
   }
   for(const width of [720,320]){
@@ -41,6 +60,7 @@ try{
       assert.equal(await page.locator('.sop-'+record.id).count(),1);
       const geometry=await measure();
       assert.deepEqual(geometry.overlaps,[],`${record.id}: overlapping native targets at ${width}px`);
+      assert.deepEqual(geometry.textOverflow,[],`${record.id}: labels, descriptions and shortcuts fit their real controls at ${width}px`);
       results.push({id:record.id,width,...geometry});
     }
   }

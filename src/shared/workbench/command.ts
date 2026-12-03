@@ -1,3 +1,4 @@
+import {createScene} from './scene.ts';
 import {escape as h,selectionPlane,preserveItemMotion,icon,art,unique,identity,seed,owned,lifecycle,emit,trapModal,lockScroll,type WorkbenchAPI} from './core.ts';
 import {matchItems,type Searchable} from './model.ts';
 export interface CommandItem extends Searchable {icon?:string;shortcut?:string;children?:CommandItem[];}
@@ -27,12 +28,14 @@ export function createCommand(root:HTMLElement,provided:CommandOptions={}):Workb
  const life=lifecycle(root),host=owned(root),uid=identity('wb-command');host.innerHTML=commandMarkup(options,uid);
  const dialog=host.querySelector<HTMLDialogElement>('dialog')!,input=host.querySelector<HTMLInputElement>('.wb-command-input')!,list=host.querySelector<HTMLElement>('.wb-command-list')!,trigger=host.querySelector<HTMLButtonElement>('.wb-command-launch')!;
  const trackSelection=getComputedStyle(root).getPropertyValue('--wb-track-selection').trim()==='1';
+ const hoverFocus=getComputedStyle(root).getPropertyValue('--wb-hover-focus').trim()!=='0';
+ const scene=createScene(root,list,life,index=>move(index));
  let composing=false;trapModal(dialog,life.signal);
  const state=():CommandState=>({open:isOpen,query,path:trail.map(x=>x.id),busy,error,lastCommand,...(options.groupNavigation?{group:selectedGroup}:{})});
  function move(index:number,direction=1){
   active=-1;
   for(let offset=0;offset<visible.length;offset++){const candidate=((index+direction*offset)%visible.length+visible.length)%visible.length;if(!visible[candidate].disabled){active=candidate;break;}}
-  const children=[...list.querySelectorAll<HTMLElement>('[role=option]')];children.forEach((el,i)=>el.setAttribute('aria-selected',String(i===active)));const current=children[active];if(current){input.setAttribute('aria-activedescendant',current.id);current.scrollIntoView({block:'nearest'});}else input.removeAttribute('aria-activedescendant');if(trackSelection)selectionPlane(list,current);
+  const children=[...list.querySelectorAll<HTMLElement>('[role=option]')];children.forEach((el,i)=>el.setAttribute('aria-selected',String(i===active)));const current=children[active];if(current){input.setAttribute('aria-activedescendant',current.id);current.scrollIntoView({block:'nearest'});}else input.removeAttribute('aria-activedescendant');if(trackSelection)selectionPlane(list,current);scene.select(current);
  }
  function paint(resetSelection=false){
   const previousId=resetSelection?undefined:visible[active]?.id;
@@ -47,12 +50,13 @@ export function createCommand(root:HTMLElement,provided:CommandOptions={}):Workb
   list.style.setProperty('--wb-item-count',String(visible.length));
   list.style.setProperty('--wb-group-count',String(visible.reduce((count,item,i)=>count+(i===0||visible[i-1].group!==item.group?1:0),0)));
   list.dataset.wbItemCount=String(visible.length);
-  list.dataset.wbCompact=String(visible.every(item=>item.label.length<=10&&(item.description?.length??0)<=14&&(item.shortcut?.length??0)<=5&&(item.group?.length??0)<=16));
+  list.dataset.wbCompact=String(visible.length<=8&&visible.every(item=>item.label.length<=10&&(item.description?.length??0)<=14&&(item.shortcut?.length??0)<=5&&(item.group?.length??0)<=16));
+  const beforeScene=scene.capture(trail.length);
   const restoreMotion=preserveItemMotion(list);
   let html='',group:string|undefined,groupIndex=0;
   visible.forEach((item,i)=>{
    if(i===0||item.group!==group){if(i>0)html+='</div>';group=item.group;let end=i+1;while(end<visible.length&&visible[end].group===item.group)end++;const heading=`${uid}-group-${groupIndex++}`;html+=`<div class="wb-command-batch" style="--wb-group-index:${groupIndex-1};--wb-group-size:${end-i}" ${group?`role="group" aria-labelledby="${heading}"`:''}>${group?`<div class="wb-command-group" id="${heading}" role="presentation">${h(group)}</div>`:''}`;}
-   html+=`<div class="wb-command-option" role="option" id="${uid}-option-${i}" data-command="${h(item.id)}" style="--wb-item-index:${i}" aria-selected="false" ${item.disabled?'aria-disabled="true"':''}><span class="wb-command-icon">${icon(item.icon??'file')}</span><span class="wb-command-copy"><strong>${h(item.label)}</strong>${item.description?`<small>${h(item.description)}</small>`:''}${options.hierarchyPreview&&item.children?.length?`<span class="wb-command-child-preview">${item.children.slice(0,3).map(child=>`<span>${h(child.label)}</span>`).join('')}</span>`:''}</span>${item.children?.length?`<span class="wb-command-next">${icon('chevron')}</span>`:item.shortcut?`<kbd>${h(item.shortcut)}</kbd>`:''}</div>`;
+   html+=`<div class="wb-command-option" role="option" id="${uid}-option-${i}" data-command="${h(item.id)}" data-wb-index="${i}"${scene.name(item.label,item.description)} style="--wb-item-index:${i}" aria-selected="false" ${item.disabled?'aria-disabled="true"':''}><span class="wb-command-icon">${icon(item.icon??'file')}</span><span class="wb-command-copy"><strong>${scene.text(item.label)}</strong>${item.description?`<small>${h(item.description)}</small>`:''}${options.hierarchyPreview&&item.children?.length?`<span class="wb-command-child-preview">${item.children.slice(0,3).map(child=>`<span>${h(child.label)}</span>`).join('')}</span>`:''}</span>${item.children?.length?`<span class="wb-command-next">${icon('chevron')}</span>`:item.shortcut?`<kbd>${h(item.shortcut)}</kbd>`:''}</div>`;
   });list.innerHTML=html+(visible.length?'</div>':'');restoreMotion();
   active=previousId===undefined?0:visible.findIndex(item=>item.id===previousId);if(active<0)active=0;
   host.querySelector<HTMLElement>('.wb-launch-copy strong')!.textContent=options.label??'コマンドパレット';dialog.querySelector<HTMLElement>('.wb-command-top .wb-eyebrow')!.textContent=options.label??'コマンドパレット';trigger.querySelector('span')!.textContent=options.triggerLabel??'コマンドを探す';
@@ -63,12 +67,12 @@ export function createCommand(root:HTMLElement,provided:CommandOptions={}):Workb
   dialog.querySelector('output')!.textContent=`${visible.length} COMMANDS`;
   dialog.setAttribute('aria-busy',String(busy));root.dataset.wbBusy=String(busy);trigger.disabled=!!options.disabled;
   if(input.value!==query&&!composing)input.value=query;
-  input.readOnly=busy;input.placeholder=options.placeholder??'何をしますか？';move(active);
+  input.readOnly=busy;input.placeholder=options.placeholder??'何をしますか？';move(active);scene.arrange(beforeScene,trail.length);
  }
  function applyOpen(next:boolean){
   if(next===isOpen)return;
-  if(next){if(options.disabled||life.dead)return;returnTo=document.activeElement instanceof HTMLElement?document.activeElement:trigger;isOpen=true;query='';active=0;trail=[];selectedGroup=null;error='';paint(true);dialog.showModal();if(trackSelection)selectionPlane(list,list.querySelector<HTMLElement>('[aria-selected=true]')??undefined);release=lockScroll(document);input.focus();root.dataset.wbOpen='true';life.pulse('open');}
-  else{isOpen=false;token++;execution?.abort();busy=false;if(dialog.open)dialog.close();release?.();release=undefined;root.dataset.wbOpen='false';if(returnTo?.isConnected)returnTo.focus({preventScroll:true});}
+  if(next){if(options.disabled||life.dead)return;returnTo=document.activeElement instanceof HTMLElement?document.activeElement:trigger;isOpen=true;query='';active=0;trail=[];selectedGroup=null;error='';paint(true);dialog.showModal();if(trackSelection)selectionPlane(list,list.querySelector<HTMLElement>('[aria-selected=true]')??undefined);release=lockScroll(document);input.focus();root.dataset.wbOpen='true';life.pulse('open');scene.enter();}
+  else{scene.stop();isOpen=false;token++;execution?.abort();busy=false;if(dialog.open)dialog.close();release?.();release=undefined;root.dataset.wbOpen='false';if(returnTo?.isConnected)returnTo.focus({preventScroll:true});}
   emit(root,state());
  }
  function requestOpen(next:boolean){if(life.dead)return;options.onOpenChange?.(next);if(options.open===undefined)applyOpen(next);}
@@ -84,7 +88,7 @@ export function createCommand(root:HTMLElement,provided:CommandOptions={}):Workb
  host.querySelector('.wb-command-close')!.addEventListener('click',()=>requestOpen(false),{signal:life.signal});
  dialog.addEventListener('cancel',e=>{e.preventDefault();e.stopPropagation();requestOpen(false);},{signal:life.signal});
  dialog.addEventListener('click',e=>{if((e.target as Element).closest('[data-command-root]')&&!busy){trail=[];query='';selectedGroup=null;paint(true);input.focus();return;}const category=(e.target as Element).closest<HTMLElement>('[data-command-group]');if(category&&!busy){const next=category.dataset.commandGroup||null;options.onGroupChange?.(next);if(options.group===undefined)selectedGroup=next;paint(true);input.focus();emit(root,state());return;}if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)requestOpen(false);}if((e.target as Element).closest('[data-command-back]'))back();const level=(e.target as Element).closest<HTMLElement>('[data-command-level]');if(level)navigateLevel(Number(level.dataset.commandLevel));const item=(e.target as Element).closest<HTMLElement>('[data-command]');if(item)void execute(visible.findIndex(x=>x.id===item.dataset.command));},{signal:life.signal});
- list.addEventListener('pointermove',e=>{const item=(e.target as Element).closest<HTMLElement>('[data-command]');if(item&&!busy&&item.getAttribute('aria-disabled')!=='true')move(visible.findIndex(x=>x.id===item.dataset.command));},{signal:life.signal,passive:true});
+ list.addEventListener('pointermove',e=>{const item=(e.target as Element).closest<HTMLElement>('[data-command]');if(item&&hoverFocus&&!busy&&item.getAttribute('aria-disabled')!=='true')move(visible.findIndex(x=>x.id===item.dataset.command));},{signal:life.signal,passive:true});
  window.addEventListener('resize',()=>{if(isOpen&&trackSelection)selectionPlane(list,list.querySelector<HTMLElement>('[aria-selected=true]')??undefined);},{signal:life.signal});
  input.addEventListener('compositionstart',()=>{composing=true;},{signal:life.signal});
  input.addEventListener('compositionend',()=>{composing=false;query=input.value;active=0;paint(true);},{signal:life.signal});

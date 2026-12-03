@@ -364,3 +364,16 @@
 .sop-wb .wb-context-search input{flex:1;min-width:0;width:100%;font:16px/1.5 var(--wb-font);border:0;background:none;color:var(--wb-ink);min-height:36px}
 .sop-wb .wb-context-search>svg{width:17px;height:17px;flex:none}
 .sop-wb .wb-context-search kbd{font:10px/1.5 ui-monospace,monospace;color:var(--wb-muted);padding:3px}
+
+/* Creative presentation is explicit per author; practical and glass skins stay opt-out. */
+.sop-wb{--wb-scene:0}
+@property --wb-mx{syntax:"<number>";inherits:true;initial-value:0}
+@property --wb-my{syntax:"<number>";inherits:true;initial-value:0}
+@property --wb-arrive-x{syntax:"<length>";inherits:false;initial-value:0px}
+@property --wb-arrive-y{syntax:"<length>";inherits:false;initial-value:16px}
+@property --wb-arrive-turn{syntax:"<angle>";inherits:false;initial-value:0deg}
+.sop-wb .wb-scene-map{position:absolute;inset:0;width:100%;pointer-events:none;overflow:visible;z-index:0;fill:none}
+.sop-wb .wb-scene-route{stroke:currentColor;stroke-width:1;opacity:.12}
+.sop-wb .wb-scene-active{stroke:currentColor;stroke-width:1.2;opacity:.5;stroke-dasharray:3 5}
+.sop-wb .wb-letter{display:inline-block;white-space:pre}
+@media(prefers-reduced-motion:reduce),(forced-colors:active){.sop-wb .wb-scene-map{display:none!important}}
