@@ -3,7 +3,7 @@ import React from 'react';
 import {CommandView,type CommandProps} from '../../../../shared/workbench/command-view';
 import '../styles.css';
 export type { CommandProps as ShelfCommandProps };
-/** 実分類を切り替える小さな棚を持つコマンド。実際の候補群を絞り込み、広い読取面と滑らかな選択で検索から実行へつなぐ。 */
+/** 分類棚に沿って実候補がひらく。選んだ棚は手前へ寄り、分類で絞ると同じ位置から操作面が組み替わる。 */
 export default function ShelfCommand(props:CommandProps) {
  return <CommandView groupNavigation="tabs" {...props} skin="shelf-command" />;
 }

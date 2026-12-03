@@ -3,7 +3,7 @@ import React from 'react';
 import {CommandView,type CommandProps} from '../../../../shared/workbench/command-view';
 import '../styles.css';
 export type { CommandProps as ObliqueActionCommandProps };
-/** 実候補を少しずつずらした余白へ置くコマンド。鋭い斜面を使わず、静かな紫灰の操作面と自然な押し戻りで流れを作る。 */
+/** 本文と注の読み軸が、選択した言葉へ向かって静かに整う。薄い斜面と動的な字間で読む編集面。 */
 export default function ObliqueActionCommand(props:CommandProps) {
  return <CommandView {...props} skin="oblique-action-command" />;
 }

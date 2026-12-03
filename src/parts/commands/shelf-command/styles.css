@@ -1,6 +1,6 @@
 @import "../../../shared/workbench/base.css";
-/* 実分類を切り替える小さな棚を持つコマンド。実際の候補群を絞り込み、広い読取面と滑らかな選択で検索から実行へつなぐ。 */
-.sop-wb.sop-shelf-command.sop-shelf-command{--paper:#19242e;--ink:#edf1f3;--muted:#b5c0c9;--accent:#acbecd;--edge:#465461;--wb-bg:var(--paper);--wb-surface:var(--paper);--wb-ink:var(--ink);--wb-muted:var(--muted);--wb-accent:var(--accent);--wb-line:var(--edge);--wb-soft:color-mix(in srgb,var(--accent) 13%,var(--paper));--wb-radius:6px;max-width:520px;width:100%;min-width:0;container-type:inline-size;isolation:isolate;color:var(--ink);color-scheme:dark;overflow-wrap:anywhere}
+/* 分類棚に沿って実候補がひらく。選んだ棚は手前へ寄り、分類で絞ると同じ位置から操作面が組み替わる。 */
+.sop-wb.sop-shelf-command.sop-shelf-command{--paper:#202527;--ink:#eef1ef;--muted:#bac4c2;--accent:#b7c9c4;--edge:#4e5b59;--wb-bg:var(--paper);--wb-surface:var(--paper);--wb-ink:var(--ink);--wb-muted:var(--muted);--wb-accent:var(--accent);--wb-line:var(--edge);--wb-soft:color-mix(in srgb,var(--accent) 13%,var(--paper));--wb-radius:6px;max-width:520px;width:100%;min-width:0;container-type:inline-size;isolation:isolate;color:var(--ink);color-scheme:dark;overflow-wrap:anywhere}
 .sop-wb.sop-shelf-command.sop-shelf-command *,.sop-wb.sop-shelf-command.sop-shelf-command *::before,.sop-wb.sop-shelf-command.sop-shelf-command *::after{box-sizing:border-box}
 .sop-wb.sop-shelf-command.sop-shelf-command .wb-art,.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-symbol i{display:none}
 .sop-wb.sop-shelf-command.sop-shelf-command .wb-command-launcher{position:relative;isolation:isolate;display:grid;grid-template-columns:34px minmax(0,1fr);align-items:start;gap:12px;min-height:0;min-width:0;padding:18px;background:var(--paper);border:1px solid var(--edge);border-radius:6px;box-shadow:none;overflow:visible}
@@ -11,7 +11,7 @@
 .sop-wb.sop-shelf-command.sop-shelf-command .wb-eyebrow{font:10px/1.6 ui-monospace,monospace;letter-spacing:.1em;color:var(--muted);overflow-wrap:anywhere}
 .sop-wb.sop-shelf-command.sop-shelf-command .wb-launch-copy strong{display:block;font:500 21px/1.4 Arial,"Yu Gothic",sans-serif;margin:4px 0 0;color:var(--ink);overflow-wrap:anywhere}
 .sop-wb.sop-shelf-command.sop-shelf-command .wb-launch-copy p{font:12px/1.7 Arial,"Yu Gothic",sans-serif;color:var(--muted);margin:5px 0 0}
-.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-launch{grid-column:1/-1;position:relative;isolation:isolate;display:flex;align-items:center;gap:12px;width:100%;min-width:0;min-height:52px;padding:10px 12px;margin:3px 0 0;border:1px solid var(--edge);border-radius:3px;background:var(--wb-soft);color:var(--ink);transform:none!important;box-shadow:none;transition:background .18s}
+.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-launch{grid-column:1/-1;position:relative;isolation:isolate;display:flex;align-items:center;gap:12px;width:100%;min-width:0;min-height:52px;padding:10px 12px;margin:3px 0 0;border:1px solid var(--edge);border-radius:3px;background:var(--wb-soft);color:var(--ink);transform:none;box-shadow:none;transition:background .18s}
 .sop-wb.sop-shelf-command.sop-shelf-command .wb-command-launch>span{flex:1;min-width:0;font:14px/1.6 Arial,"Yu Gothic",sans-serif;overflow-wrap:anywhere}
 .sop-wb.sop-shelf-command.sop-shelf-command .wb-command-launch>svg{width:18px;height:18px;color:var(--accent);flex:none}
 .sop-wb.sop-shelf-command.sop-shelf-command .wb-command-launch>kbd{flex:none;font:10px/1.6 ui-monospace,monospace;padding:3px 6px;color:var(--muted);border:1px solid var(--edge);border-radius:2px;background:none;box-shadow:none}
@@ -20,7 +20,7 @@
 .sop-wb.sop-shelf-command.sop-shelf-command .wb-command-frame{position:relative;isolation:isolate;display:block;min-width:0;margin:0;padding:0;background:var(--paper);border:0;border-radius:inherit;box-shadow:none;overflow:visible}
 .sop-wb.sop-shelf-command.sop-shelf-command .wb-command-top{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0;min-height:52px;padding:4px 16px;border:0;background:none;transform:none}
 .sop-wb.sop-shelf-command.sop-shelf-command .wb-command-top .wb-eyebrow{min-width:0;font:12px/1.6 Arial,"Yu Gothic",sans-serif;letter-spacing:.02em;color:var(--muted)}
-.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-close{display:grid;place-items:center;flex:none;width:44px;min-width:44px;height:44px;flex-basis:44px;padding:12px;border:0;border-radius:3px;background:none;color:var(--muted);transform:none!important;transition:background .16s}
+.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-close{display:grid;place-items:center;flex:none;width:44px;min-width:44px;height:44px;flex-basis:44px;padding:12px;border:0;border-radius:3px;background:none;color:var(--muted);transform:none;transition:background .16s}
 .sop-wb.sop-shelf-command.sop-shelf-command .wb-command-close svg{width:17px;height:17px;transform:none}
 .sop-wb.sop-shelf-command.sop-shelf-command .wb-command-entry{position:relative;isolation:isolate;display:flex;align-items:center;gap:10px;min-width:0;min-height:58px;margin:0 16px 9px;padding:6px 10px;border:1px solid var(--edge);border-radius:3px;background:var(--wb-soft);transform:none;box-shadow:none}
 .sop-wb.sop-shelf-command.sop-shelf-command .wb-command-entry>svg{flex:none;width:19px;height:19px;color:var(--accent)}
@@ -31,7 +31,7 @@
 .sop-wb.sop-shelf-command.sop-shelf-command .wb-command-entry:focus-within{outline:2px solid var(--accent);outline-offset:2px}
 .sop-wb.sop-shelf-command.sop-shelf-command .wb-command-input:focus-visible{outline:none;box-shadow:none}
 .sop-wb.sop-shelf-command.sop-shelf-command .wb-command-path{position:relative;display:flex;align-items:center;flex-wrap:wrap;gap:6px;min-width:0;margin:0;padding:0 16px 8px;color:var(--muted);font:12px/1.6 Arial,"Yu Gothic",sans-serif;background:none}
-.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-path button{display:flex;gap:5px;align-items:center;min-width:0;min-height:36px;max-width:100%;margin:0;padding:5px 8px;border:1px solid var(--edge);border-radius:2px;background:none;color:var(--ink);font:12px/1.6 Arial,"Yu Gothic",sans-serif;white-space:normal;overflow-wrap:anywhere;transform:none!important}
+.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-path button{display:flex;gap:5px;align-items:center;min-width:0;min-height:36px;max-width:100%;margin:0;padding:5px 8px;border:1px solid var(--edge);border-radius:2px;background:none;color:var(--ink);font:12px/1.6 Arial,"Yu Gothic",sans-serif;white-space:normal;overflow-wrap:anywhere;transform:none}
 .sop-wb.sop-shelf-command.sop-shelf-command .wb-command-list{position:relative;display:block;min-width:0;min-height:0;max-height:min(470px,calc(100dvh - 214px));margin:0;padding:0 12px 12px;background:none;border:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--accent) var(--wb-soft);scrollbar-gutter:stable;transform:none}
 .sop-wb.sop-shelf-command.sop-shelf-command .wb-command-list::-webkit-scrollbar{width:7px;height:7px}
 .sop-wb.sop-shelf-command.sop-shelf-command .wb-command-list::-webkit-scrollbar-thumb{background:var(--accent);border-radius:7px;border:2px solid var(--paper)}
@@ -39,7 +39,7 @@
 .sop-wb.sop-shelf-command.sop-shelf-command .wb-command-batch{position:relative;isolation:isolate;display:block;min-width:0;margin:0;padding:0;border:0;background:none;box-shadow:none}
 .sop-wb.sop-shelf-command.sop-shelf-command .wb-command-batch::before,.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-batch::after{content:"";position:absolute;display:none;pointer-events:none;z-index:-1}
 .sop-wb.sop-shelf-command.sop-shelf-command .wb-command-group{position:relative;min-width:0;min-height:0;margin:0;padding:9px 11px 5px;border:0;background:none;box-shadow:none;color:var(--muted);font:10px/1.6 ui-monospace,monospace;letter-spacing:.1em;writing-mode:horizontal-tb;overflow-wrap:anywhere}
-.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-option{position:relative;isolation:isolate;display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;min-width:0;min-height:58px;margin:0;padding:10px 11px;border:1px solid transparent;border-radius:3px;background:none;color:var(--ink);box-shadow:none;transform:none!important;transition:border-color .16s;cursor:pointer}
+.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-option{position:relative;isolation:isolate;display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;min-width:0;min-height:58px;margin:0;padding:10px 11px;border:1px solid transparent;border-radius:3px;background:none;color:var(--ink);box-shadow:none;transform:none;transition:border-color .16s;cursor:pointer}
 .sop-wb.sop-shelf-command.sop-shelf-command .wb-command-option::before,.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-option::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;border-radius:inherit;transform:none;opacity:0;background:var(--wb-soft);transition:opacity .15s,clip-path .24s}
 .sop-wb.sop-shelf-command.sop-shelf-command .wb-command-option[aria-selected=true]{border-color:var(--edge);background:none;color:var(--ink);box-shadow:none}
 .sop-wb.sop-shelf-command.sop-shelf-command .wb-command-option[aria-selected=true]::before{opacity:1;transform:none}
@@ -62,50 +62,59 @@
 .sop-wb.sop-shelf-command.sop-shelf-command .wb-command-foot output{min-width:0;max-width:100%;margin-inline-start:auto;font:10px/1.6 ui-monospace,monospace;letter-spacing:.04em;overflow-wrap:anywhere}
 .sop-wb.sop-shelf-command.sop-shelf-command :is(button,[tabindex]):focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .sop-wb.sop-shelf-command.sop-shelf-command :is(button,input):disabled{opacity:.5;cursor:default}
-.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-dialog{border-radius:17px;border-color:color-mix(in srgb,var(--ink) 18%,transparent);background:var(--paper);box-shadow:0 30px 90px #02070966,inset 0 1px color-mix(in srgb,var(--ink) 8%,transparent)}
-.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-frame{background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 5%,var(--paper)),var(--paper) 72%)}
-.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-launcher{border-radius:14px;padding:17px;background:linear-gradient(140deg,color-mix(in srgb,var(--accent) 7%,var(--paper)),var(--paper));border-color:color-mix(in srgb,var(--ink) 16%,transparent)}
-.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-symbol{color:var(--muted)}
-.sop-wb.sop-shelf-command.sop-shelf-command .wb-launch-copy strong{font-size:20px;font-weight:500;letter-spacing:-.025em}
-.sop-wb.sop-shelf-command.sop-shelf-command .wb-eyebrow{font-size:9px;letter-spacing:.1em}
-.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-launch{border-radius:9px;background:color-mix(in srgb,var(--accent) 8%,var(--paper));border-color:color-mix(in srgb,var(--ink) 17%,transparent);transition:box-shadow .22s,scale .18s}
-.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-launch:active{scale:.985}
-.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-top{padding:7px 18px;min-height:53px}
-.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-top .wb-eyebrow{font-size:11px}
-.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-close{border-radius:50%;opacity:.85}
-.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-entry{margin:0 18px 12px;padding:5px 10px;min-height:53px;border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);border-radius:9px;background:color-mix(in srgb,#000 9%,var(--paper))}
-.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-entry:focus-within{outline:none;border-color:color-mix(in srgb,var(--accent) 65%,var(--paper));box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 5%,transparent)}
-.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-list{padding:0 12px 14px;max-height:min(420px,calc(100dvh - 225px))}
-.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-group{font-size:9px;letter-spacing:.1em;padding:11px 10px 6px;opacity:.95}
-.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-option{border-radius:10px;padding:11px 12px;min-height:65px;gap:12px;transition:scale .18s cubic-bezier(.23,1,.32,1),box-shadow .25s}
-.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-option.wb-command-option{transition-property:scale,box-shadow!important}
-.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-option::before{background:linear-gradient(120deg,color-mix(in srgb,var(--accent) 15%,var(--paper)),color-mix(in srgb,var(--accent) 8%,var(--paper)));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 24%,transparent);border-radius:inherit}
-.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-option.wb-command-option::before{transition-property:opacity,box-shadow!important;transition-duration:.2s}
-.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-option[aria-selected=true]{border-color:transparent}
-.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-copy strong{font-size:14px;line-height:1.6;font-weight:500;letter-spacing:.005em}
-.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-copy small{font-size:11.5px;line-height:1.65;margin-top:3px}
-.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-icon{color:var(--muted)}
-.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-option[aria-selected=true] .wb-command-icon{color:var(--ink)}
-.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-option>kbd{font-size:10px;border-color:color-mix(in srgb,var(--ink) 16%,transparent);border-radius:4px;color:var(--muted);padding:3px 5px;background:transparent}
-.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-foot{padding:10px 18px;border-top:1px solid color-mix(in srgb,var(--ink) 12%,transparent);font-size:10px}
-.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-foot kbd{border-color:color-mix(in srgb,var(--ink) 16%,transparent)}
-.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-foot output{font-size:9px;letter-spacing:.06em}
-.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-groups{display:flex;flex-wrap:wrap;gap:5px;margin:0 18px 12px;padding-bottom:9px;border-bottom:1px solid #a8c0cd25}
-.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-groups button{min-height:36px;padding:7px 11px;border-radius:7px}
-.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-list{padding-inline:17px}
-.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-group{display:none}
-.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-option{min-height:75px;padding:13px 12px;border-radius:9px}
-.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-copy strong{font-size:16px}
-.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-option::before{background:linear-gradient(110deg,#a8c0cd1c,#a8c0cd08);box-shadow:inset 0 1px #d9e8ee14}
-
-.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-option:active{scale:.982}.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-path button{border-color:color-mix(in srgb,var(--ink) 18%,transparent);border-radius:6px} @media(hover:hover) and (pointer:fine){.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-launch:hover{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 30%,transparent)}}
-
+.sop-wb.sop-shelf-command.sop-shelf-command{--wb-scene:1;--wb-reflow:1;--wb-arrival-ms:380;transition:--wb-mx .28s cubic-bezier(.2,.8,.2,1),--wb-my .28s cubic-bezier(.2,.8,.2,1)}
+.sop-wb.sop-shelf-command.sop-shelf-command .wb-letter{transition:translate .3s cubic-bezier(.2,.8,.2,1),rotate .3s cubic-bezier(.2,.8,.2,1)}
+.sop-wb.sop-shelf-command.sop-shelf-command .wb-scene-map{color:var(--accent)}
+.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-launcher{min-height:138px;padding:18px 20px;grid-template-columns:54px minmax(0,1fr);gap:12px;border-radius:18px;border:1px solid color-mix(in srgb,var(--ink) 15%,transparent);background:radial-gradient(ellipse at calc(50% + var(--wb-mx)*30%) 0,color-mix(in srgb,var(--accent) 11%,transparent),transparent 75%),var(--paper);box-shadow:inset 0 1px #ffffff12,0 12px 32px #0002}
+.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-symbol{width:52px;height:52px;border:1px solid color-mix(in srgb,var(--ink) 14%,transparent);border-radius:50%;background:linear-gradient(135deg,#ffffff0f,#00000009);box-shadow:inset 0 1px #ffffff19,0 6px 14px #0002}
+.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-symbol svg{width:25px;height:25px}
+.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-symbol i{display:block;position:absolute;inset:-6px;border:1px solid transparent;border-top-color:color-mix(in srgb,var(--accent) 28%,transparent);border-radius:50%;rotate:calc(var(--wb-mx)*20deg);transition:rotate .5s}
+.sop-wb.sop-shelf-command.sop-shelf-command .wb-launch-copy strong{font-size:20px;font-weight:400;letter-spacing:-.03em}
+.sop-wb.sop-shelf-command.sop-shelf-command .wb-launch-copy p{font-size:11px}
+.sop-wb.sop-shelf-command.sop-shelf-command .wb-eyebrow{font-size:8px;letter-spacing:.14em}
+.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-launch{min-height:44px;border-radius:7px;background:linear-gradient(140deg,#ffffff0c,#00000009);border-color:color-mix(in srgb,var(--ink) 17%,transparent);box-shadow:inset 0 1px #ffffff16,0 3px 0 #0002;transition:translate .18s,box-shadow .2s}
+.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-launch:active{translate:0 2px;box-shadow:inset 0 1px 8px #0003}
+.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-dialog{border-radius:18px;border:1px solid color-mix(in srgb,var(--ink) 15%,transparent);background:var(--paper);box-shadow:0 35px 100px #0008,inset 0 1px #ffffff12}
+.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-dialog::backdrop{background:#06090dd4;backdrop-filter:blur(8px)}
+.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-frame{background:radial-gradient(ellipse at calc(50% + var(--wb-mx)*35%) 0,#ffffff0a,transparent 70%),var(--paper)}
+.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-top{min-height:44px;padding:5px 18px}
+.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-top .wb-eyebrow{font-size:10px}
+.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-close{border-radius:50%}
+.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-entry{min-height:50px;margin:0 18px 10px;border-radius:8px;border:1px solid color-mix(in srgb,var(--ink) 19%,transparent);background:color-mix(in srgb,#000 12%,var(--paper));box-shadow:inset 0 2px 8px #00000019}
+.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-entry:focus-within{outline:none;border-color:color-mix(in srgb,var(--accent) 60%,var(--paper));box-shadow:inset 0 2px 8px #0002,0 0 0 3px color-mix(in srgb,var(--accent) 5%,transparent)}
+.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-list{padding:8px 18px 18px;max-height:min(440px,calc(100dvh - 230px));scrollbar-gutter:auto}
+.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-group{font-size:8px;padding:12px 9px 6px;letter-spacing:.12em}
+.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-option{--wb-arrive-y:22px;min-height:64px;padding:12px 10px;border-radius:10px;border:1px solid transparent;transition:transform .3s cubic-bezier(.2,.8,.2,1),translate .3s cubic-bezier(.2,.8,.2,1),rotate .3s,scale .2s,box-shadow .3s;transform:none}
+.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-option.wb-command-option{transition-property:transform,translate,rotate,scale,box-shadow,left,top!important}
+.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-option::before{border-radius:inherit;background:linear-gradient(140deg,#ffffff13,#ffffff04);box-shadow:inset 0 1px #ffffff16}
+.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-option.wb-command-option::before{transition-property:opacity,transform,box-shadow!important;transition-duration:.28s}
+.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-option[aria-selected=true]{border-color:color-mix(in srgb,var(--accent) 22%,transparent)}
+.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-option:active{scale:.975;transition-duration:.1s}
+.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-copy strong{font-size:14px;line-height:1.6;font-weight:400;text-wrap:balance}
+.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-copy small{font-size:11px;line-height:1.7;text-wrap:pretty}
+.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-option>kbd{font-size:9px;border:1px solid color-mix(in srgb,var(--ink) 19%,transparent);padding:3px 5px;border-radius:4px}
+.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-foot{min-height:34px;padding:9px 18px;font-size:9px;border-top:1px solid color-mix(in srgb,var(--ink) 10%,transparent)}
+.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-foot kbd{font-size:8px;border-color:color-mix(in srgb,var(--ink) 15%,transparent)}
+.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-foot output{font-size:8px}
+.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-path button{border-radius:6px;border-color:color-mix(in srgb,var(--ink) 20%,transparent)}
+.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-launcher{border-radius:8px;background:linear-gradient(110deg,#3e4850,#26313a);box-shadow:inset 0 -6px #15212b33}
+.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-dialog{width:min(650px,calc(100vw - 24px));border-radius:12px}
+.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-groups{padding:0 18px 8px;gap:7px}
+.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-groups button{border-radius:3px 3px 0 0;border:0;background:#586e7d33;border-bottom:2px solid transparent}
+.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-groups button[aria-pressed=true]{border-bottom-color:#c0ced6;background:#586e7d55}
+.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-list[data-wb-compact=true]{display:flex;flex-direction:column;gap:14px;padding:10px 20px 20px;max-height:430px;perspective:1000px}
+.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-list[data-wb-compact=true] .wb-command-batch{position:relative;display:flex;align-items:stretch;gap:8px;padding:10px 8px 13px;border-radius:4px;background:linear-gradient(100deg,#3c5263,#2b4052);box-shadow:0 5px #142b3e,0 12px 20px #0003;transform:rotateX(7deg);transform-origin:center bottom;transition:transform .45s}
+.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-list[data-wb-compact=true] .wb-command-batch:has([aria-selected=true]){transform:rotateX(0deg) translateX(5px)}
+.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-list[data-wb-compact=true] .wb-command-group{writing-mode:vertical-rl;padding:5px;letter-spacing:.16em;font-size:8px;flex:0 0 22px}
+.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-list[data-wb-compact=true] .wb-command-option{display:flex;flex-direction:column;align-items:start;justify-content:space-between;flex:1 1 0;width:auto;min-height:83px;padding:10px 9px;gap:8px;border-radius:4px;--wb-arrive-x:-25px;--wb-arrive-y:0px}
+.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-list[data-wb-compact=true] .wb-command-icon{display:none}
+.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-list[data-wb-compact=true] .wb-command-copy strong{font-size:13px}
+.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-list[data-wb-compact=true] .wb-command-copy small{font-size:10px}
+.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-list[data-wb-compact=true] .wb-command-option>kbd,.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-list[data-wb-compact=true] .wb-command-next{order:-1;align-self:end;border:0;font-size:8px}
+@media(max-width:450px){.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-list[data-wb-compact=true]{padding-inline:12px}.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-list[data-wb-compact=true] .wb-command-option{padding:9px 6px}.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-list[data-wb-compact=true] .wb-command-copy strong{font-size:12px}}
 .sop-wb.sop-shelf-command.sop-shelf-command *,.sop-wb.sop-shelf-command.sop-shelf-command *::before,.sop-wb.sop-shelf-command.sop-shelf-command *::after{animation-play-state:var(--wb-play,running)!important}
 @media(prefers-reduced-motion:reduce){.sop-wb.sop-shelf-command.sop-shelf-command *,.sop-wb.sop-shelf-command.sop-shelf-command *::before,.sop-wb.sop-shelf-command.sop-shelf-command *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media(forced-colors:active){.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-dialog :is(svg,kbd){color:CanvasText!important;background:Canvas!important;border-color:ButtonText!important}.sop-wb.sop-shelf-command.sop-shelf-command{--paper:Canvas!important;--ink:CanvasText!important;--muted:CanvasText!important;--accent:Highlight!important;--edge:ButtonText!important;--wb-soft:Canvas!important}.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-frame::before,.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-frame::after,.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-launcher::before,.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-launcher::after,.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-option::before,.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-option::after,.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-batch::before,.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-batch::after{display:none!important}.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-dialog,.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-frame,.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-launcher,.sop-wb.sop-shelf-command.sop-shelf-command .wb-launch-copy,.sop-wb.sop-shelf-command.sop-shelf-command .wb-launch-copy strong,.sop-wb.sop-shelf-command.sop-shelf-command .wb-launch-copy p,.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-symbol,.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-top,.sop-wb.sop-shelf-command.sop-shelf-command .wb-eyebrow,.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-close,.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-launch,.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-entry,.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-input,.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-path,.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-path button,.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-batch,.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-group,.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-option,.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-copy,.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-copy strong,.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-copy small,.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-icon,.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-option>kbd,.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-next,.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-status,.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-foot,.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-foot span,.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-foot output{color:CanvasText!important;background:Canvas!important;border-color:ButtonText!important;box-shadow:none!important}.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-input::placeholder{color:CanvasText!important;opacity:1}.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-option[aria-selected=true]{outline:2px solid Highlight;outline-offset:-2px}.sop-wb.sop-shelf-command.sop-shelf-command :is(button,[tabindex]):focus-visible,.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-entry:focus-within{outline-color:Highlight!important}}
-
-.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-groups{flex-wrap:nowrap;overflow:auto;scrollbar-width:thin;scrollbar-color:var(--edge) transparent}
-.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-groups button{flex:none;min-height:44px;max-width:200px}
 
 .sop-wb.sop-shelf-command.sop-shelf-command .wb-command-list[data-wb-compact=false]{display:block;min-height:0;height:auto;padding:4px 12px 14px;overflow:auto}
 .sop-wb.sop-shelf-command.sop-shelf-command .wb-command-list[data-wb-compact=false] .wb-command-batch{display:block;grid-template-columns:none;margin:0 0 8px;padding:0;min-width:0}
@@ -116,3 +125,5 @@
 .sop-wb.sop-shelf-command.sop-shelf-command .wb-command-list[data-wb-compact=false] .wb-command-copy strong{font-size:14px;grid-column:auto;grid-row:auto}
 .sop-wb.sop-shelf-command.sop-shelf-command .wb-command-list[data-wb-compact=false] .wb-command-copy small{font-size:12px;grid-column:auto;grid-row:auto;margin-top:3px}
 .sop-wb.sop-shelf-command.sop-shelf-command .wb-command-list[data-wb-compact=false] .wb-command-option>kbd,.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-list[data-wb-compact=false] .wb-command-next{grid-column:3;grid-row:1;align-self:center;justify-self:end;max-width:9ch}
+
+.sop-wb.sop-shelf-command.sop-shelf-command{--wb-response:hinge}

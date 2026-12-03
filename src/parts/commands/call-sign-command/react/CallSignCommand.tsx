@@ -3,7 +3,7 @@ import React from 'react';
 import {CommandView,type CommandProps} from '../../../../shared/workbench/command-view';
 import '../styles.css';
 export type { CommandProps as CallSignCommandProps };
-/** 実shortcutを先頭の小さな符号列へ揃え、名前と補足を広く読むコマンド。静かな信号盤として、選択の光が本文へ続く。 */
+/** 実ショートカットを読むと、対応するコマンド面が起き上がる符号盤。キーと操作名が一つの面で返答する。 */
 export default function CallSignCommand(props:CommandProps) {
  return <CommandView {...props} skin="call-sign-command" />;
 }
