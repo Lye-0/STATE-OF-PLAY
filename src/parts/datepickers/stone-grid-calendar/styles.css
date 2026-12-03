@@ -69,3 +69,10 @@
 .sop-foundation.sop-stone-grid-calendar.sop-stone-grid-calendar .ff-calendar-grid button[data-selected=true]{background:#536a3f;color:#fff;box-shadow:0 3px #314423}
 .sop-foundation.sop-stone-grid-calendar.sop-stone-grid-calendar .ff-calendar-header strong{font-size:19px}
 .sop-foundation.sop-stone-grid-calendar.sop-stone-grid-calendar .ff-date-fields{border-bottom-width:4px}
+
+/* Keep the two stone groups without a contrasting seam through the dates. */
+.sop-foundation.sop-stone-grid-calendar.sop-stone-grid-calendar .ff-calendar-grid{background:#eef2e3}
+.sop-foundation.sop-stone-grid-calendar.sop-stone-grid-calendar .ff-calendar-grid::before{width:calc((100% - 24px) * 5 / 7 + 8px);border-inline-end:0}
+.sop-foundation.sop-stone-grid-calendar.sop-stone-grid-calendar .ff-calendar-grid::after{width:calc((100% - 24px) * 2 / 7 + 2px);border-inline-start:0;background:#eaf0de}
+.sop-foundation.sop-stone-grid-calendar.sop-stone-grid-calendar .ff-weekdays{background:linear-gradient(90deg,#d2dcba,#ced9b8)}
+.sop-foundation.sop-stone-grid-calendar.sop-stone-grid-calendar:dir(rtl) .ff-weekdays{background:linear-gradient(270deg,#d2dcba,#ced9b8)}
