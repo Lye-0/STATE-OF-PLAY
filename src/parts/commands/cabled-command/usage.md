@@ -1,6 +1,6 @@
-# Forked Actions
+# Branch Desk
 
-実際に子階層を持つ候補だけを分岐した緑の面にし、末端の実行キーを青い面に分けるコマンド。
+実際の子階層を持つ操作だけを内側の読取面へ分岐させるコマンド。線や色の配線図を作らず、実行列と実階層の奥行きで読む。
 
 
 検索の短い導線を左に置き、操作群をその導線から呼び出す。
@@ -23,3 +23,8 @@ native dialogを使う。open時に検索入力へ、Escapeで閉じて開いた
 - `onExecute` ((item, signal) => void | false | Promise): 処理中の重複を抑止。falseなら開いたまま。例外はエラー表示。
 - `hotkey` (boolean): trueでCtrl/Cmd+Kを登録。ギャラリーではfalse。
 - `apiRef` (Ref<WorkbenchAPI>): Reactからopen()/close()を呼べる参照。
+
+
+## この意匠の追加操作
+
+`hierarchyPreview` を既定にし、実際の子候補名と、開いた階層のancestorナビゲーションを表示します。root/ancestorへ戻る操作は実際のpathだけを更新し、表示を待たずに成立します。

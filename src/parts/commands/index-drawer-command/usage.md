@@ -1,6 +1,6 @@
-# Slot Matrix
+# Index Drawers
 
-実際の分類ごとにコマンドキーを縦に束ね、三つの操作列を一つの赤いキー盤で照合するコマンドパレット。
+実分類を左のナビゲーションへ、候補を独立した引き出し列へ置くコマンド。実分類の切替で必要な候補へ移り、静かな操作面で選ぶ。
 
 ## 組み込み
 本体フォルダーを既存のコンポーネント置き場へ配置してください。Reactは`IndexDrawerCommand`、通常サイトは`init(root, options)`を使用します。CSSとinternalの必要ファイルを一緒に配置してください。デモ文言やデータは変更できます。examplesとpreviewは実行時に不要です。
@@ -20,3 +20,8 @@ native dialogを使う。open時に検索入力へ、Escapeで閉じて開いた
 - `onExecute` ((item, signal) => void | false | Promise): 処理中の重複を抑止。falseなら開いたまま。例外はエラー表示。
 - `hotkey` (boolean): trueでCtrl/Cmd+Kを登録。ギャラリーではfalse。
 - `apiRef` (Ref<WorkbenchAPI>): Reactからopen()/close()を呼べる参照。
+
+
+## この意匠の追加操作
+
+`groupNavigation="rail"` を既定にし、実分類ナビゲーションと候補のdrawerを分けます。狭幅ではナビゲーションを横へ戻します。`group` と `onGroupChange` も利用できます。

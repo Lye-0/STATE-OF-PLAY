@@ -3,7 +3,7 @@ import React from 'react';
 import {CommandView,type CommandProps} from '../../../../shared/workbench/command-view';
 import '../styles.css';
 export type { CommandProps as DispatchCommandProps };
-/** 深い青の金属面に実際の検索口と分類を刻み、選択した操作の背面だけに電圧色の境界が走るコマンドパレット。 */
+/** 実分類を左の索引へ、候補を右の連続した読取面へ置くコマンド。強い色面を廃し、二つの読み幅と静かな選択で組む。 */
 export default function DispatchCommand(props:CommandProps) {
  return <CommandView {...props} skin="dispatch-command" />;
 }
