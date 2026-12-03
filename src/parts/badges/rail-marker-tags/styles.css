@@ -1,5 +1,5 @@
 @import "../../../shared/foundation/base.css";
-/* 両端の短いレールで読む札を受けるタグ。元の左右端の材料の違いを保持し、数値の重複した罫を一本へ減らし、選択面を明るい青の同じ床へ揃える。レールの幅6pxと上/下の面を保持し、選択線や文字拡大を重ねない。長いラベルと大きな件数も同じ内側18pxの領域へ折返す。 */
+/* 両側のレールと留め具が、間の薄いマーカー面を保持する小さなタグ。 */
 
 .sop-foundation.sop-rail-marker-tags.sop-rail-marker-tags{--paper:#f4ede5;--ink:#645548;--muted:#8b7e70;--accent:#89674a;--edge:#d2bda7;--ff-base:var(--paper);--ff-panel:var(--paper);--ff-ink:var(--ink);--ff-muted:var(--muted);--ff-accent:var(--accent);--ff-line:var(--edge);color:var(--ink);color-scheme:light;width:100%;min-width:0;max-width:min(100%,400px);padding:18px;background:var(--paper);overflow-wrap:anywhere;container-type:inline-size}
 .sop-foundation.sop-rail-marker-tags.sop-rail-marker-tags,.sop-foundation.sop-rail-marker-tags.sop-rail-marker-tags *,.sop-foundation.sop-rail-marker-tags.sop-rail-marker-tags *::before,.sop-foundation.sop-rail-marker-tags.sop-rail-marker-tags *::after{box-sizing:border-box}
@@ -21,13 +21,29 @@
 .sop-foundation.sop-rail-marker-tags.sop-rail-marker-tags [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){.sop-foundation.sop-rail-marker-tags.sop-rail-marker-tags,.sop-foundation.sop-rail-marker-tags.sop-rail-marker-tags *,.sop-foundation.sop-rail-marker-tags.sop-rail-marker-tags *::before,.sop-foundation.sop-rail-marker-tags.sop-rail-marker-tags *::after{animation:none!important;transition:none!important}}
 @media(forced-colors:active){.sop-foundation.sop-rail-marker-tags.sop-rail-marker-tags{--paper:Canvas;--ink:CanvasText;--muted:CanvasText;--accent:Highlight;--ff-base:Canvas;--ff-panel:Canvas;--ff-ink:CanvasText;--ff-muted:CanvasText;color:CanvasText!important;background:Canvas!important}.sop-foundation.sop-rail-marker-tags.sop-rail-marker-tags .ff-tag{color:CanvasText!important;background:Canvas!important;border:1px solid ButtonText!important;box-shadow:none!important}.sop-foundation.sop-rail-marker-tags.sop-rail-marker-tags .ff-tag[data-selected=true]{color:HighlightText!important;background:Highlight!important;forced-color-adjust:none}.sop-foundation.sop-rail-marker-tags.sop-rail-marker-tags .ff-tag button{color:inherit!important}.sop-foundation.sop-rail-marker-tags.sop-rail-marker-tags .ff-tag::before,.sop-foundation.sop-rail-marker-tags.sop-rail-marker-tags .ff-tag::after,.sop-foundation.sop-rail-marker-tags.sop-rail-marker-tags .ff-tags::before,.sop-foundation.sop-rail-marker-tags.sop-rail-marker-tags .ff-tags::after{display:none!important}.sop-foundation.sop-rail-marker-tags.sop-rail-marker-tags .ff-tag:has(input:focus-visible),.sop-foundation.sop-rail-marker-tags.sop-rail-marker-tags .ff-tag:has(button:focus-visible){outline-color:Highlight}}
+.sop-foundation.sop-rail-marker-tags.sop-rail-marker-tags{--paper:#edf2f5;--ink:#4b6272;--muted:#7d8e9b;--accent:#4c718b;--edge:#bdcbd5;padding:16px;max-width:100%;}
+.sop-foundation.sop-rail-marker-tags.sop-rail-marker-tags .ff-tags{gap:10px 9px;padding:6px 0;align-items:center}
+.sop-foundation.sop-rail-marker-tags.sop-rail-marker-tags .ff-tag{min-height:40px;max-width:100%;padding:2px 9px;gap:6px}
+.sop-foundation.sop-rail-marker-tags.sop-rail-marker-tags .ff-tag label{min-height:36px;flex:0 1 auto;gap:3px}
+.sop-foundation.sop-rail-marker-tags.sop-rail-marker-tags .ff-tag label>span,.sop-foundation.sop-rail-marker-tags.sop-rail-marker-tags .ff-tag>span{gap:5px;font-size:13px}
+.sop-foundation.sop-rail-marker-tags.sop-rail-marker-tags .ff-tag svg{width:13px;height:13px}
+.sop-foundation.sop-rail-marker-tags.sop-rail-marker-tags .ff-tag small{font-size:11px;border-inline-start:1px solid var(--edge);padding-inline-start:6px;max-width:45%}
+.sop-foundation.sop-rail-marker-tags.sop-rail-marker-tags .ff-tag[data-selected=true]{font-weight:600}
+.sop-foundation.sop-rail-marker-tags.sop-rail-marker-tags .ff-tag button{width:32px;height:32px;min-width:32px;min-height:32px}
+.sop-foundation.sop-rail-marker-tags.sop-rail-marker-tags .ff-footnote{margin-top:12px;font-size:11px}
+.sop-foundation.sop-rail-marker-tags.sop-rail-marker-tags .ff-tag{background:#f5fafc;border-inline:2px solid #91aab8;border-block:1px solid #d6e1e7;padding-inline:9px}
+.sop-foundation.sop-rail-marker-tags.sop-rail-marker-tags .ff-tag[data-selected=true]{background:#dce9f0;border-inline-color:var(--accent)}
+.sop-foundation.sop-rail-marker-tags.sop-rail-marker-tags .ff-tag[data-selected=true] label>span{font-weight:600}
 
-.sop-foundation.sop-rail-marker-tags.sop-rail-marker-tags{--paper:#edf2f5;--ink:#4b6272;--muted:#7d8e9b;--accent:#4c718b;--edge:#bdcbd5}
-.sop-foundation.sop-rail-marker-tags.sop-rail-marker-tags .ff-tag{padding:12px 18px;min-height:58px;background:#f7fafc;border-block:2px solid #d5e0e8}
-.sop-foundation.sop-rail-marker-tags.sop-rail-marker-tags .ff-tag::before,.sop-foundation.sop-rail-marker-tags.sop-rail-marker-tags .ff-tag::after{display:block;top:4px;bottom:4px;width:6px;background:#a6bbc9}
-.sop-foundation.sop-rail-marker-tags.sop-rail-marker-tags .ff-tag::before{inset-inline-start:0;border-top:6px solid #dce7ed}
-.sop-foundation.sop-rail-marker-tags.sop-rail-marker-tags .ff-tag::after{inset-inline-end:0;border-bottom:6px solid #7797ad}
-.sop-foundation.sop-rail-marker-tags.sop-rail-marker-tags .ff-tag small{padding-inline-start:8px;border-inline-start:1px solid #b6c9d5}
-.sop-foundation.sop-rail-marker-tags.sop-rail-marker-tags .ff-tag[data-selected=true]{background:#dcebf4;color:#3e6078}
+/* Selected text remains readable */
+.sop-foundation.sop-rail-marker-tags.sop-rail-marker-tags .ff-tag[data-selected=true]{color:var(--ink)}
+.sop-foundation.sop-rail-marker-tags.sop-rail-marker-tags .ff-footnote{color:var(--ink)}
 
-@container(max-width:300px){.sop-foundation.sop-rail-marker-tags.sop-rail-marker-tags .ff-tag{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 12px}.sop-foundation.sop-rail-marker-tags.sop-rail-marker-tags .ff-tag label,.sop-foundation.sop-rail-marker-tags.sop-rail-marker-tags .ff-tag>span{grid-column:1/-1;min-height:36px}.sop-foundation.sop-rail-marker-tags.sop-rail-marker-tags .ff-tag small{grid-column:1;grid-row:2;max-width:100%;padding:0;border-inline-start:0}.sop-foundation.sop-rail-marker-tags.sop-rail-marker-tags .ff-tag button{grid-column:2;grid-row:2}}
+/* Material supports the label */
+.sop-foundation.sop-rail-marker-tags.sop-rail-marker-tags .ff-tag{padding:4px 11px;background:none;border:0;box-shadow:none}
+.sop-foundation.sop-rail-marker-tags.sop-rail-marker-tags .ff-tag::before{display:block;inset:4px 5px;background:#f5fafc;border-block:1px solid #cedee6;box-shadow:0 1px 0 #bdd0db}
+.sop-foundation.sop-rail-marker-tags.sop-rail-marker-tags .ff-tag::after{display:block;inset:0;border-inline:3px solid #9bb5c2;background:linear-gradient(#b6cdd8,#b6cdd8) left top 6px/8px 2px no-repeat,linear-gradient(#b6cdd8,#b6cdd8) right bottom 6px/8px 2px no-repeat}
+.sop-foundation.sop-rail-marker-tags.sop-rail-marker-tags .ff-tag[data-selected=true]{background:none;border:0}
+.sop-foundation.sop-rail-marker-tags.sop-rail-marker-tags .ff-tag[data-selected=true]::before{background:#dce9f0;border-bottom:2px solid #839eac}
+.sop-foundation.sop-rail-marker-tags.sop-rail-marker-tags .ff-tag[data-selected=true]::after{border-inline-color:#7899aa}
+@media(forced-colors:active){.sop-foundation.sop-rail-marker-tags.sop-rail-marker-tags .ff-tag{border:1px solid ButtonText!important}}

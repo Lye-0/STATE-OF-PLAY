@@ -41,7 +41,7 @@ const config: FoundationConfig = {
   ]
 };
 export type InstrumentTagsProps = FoundationProps;
-/** 項目名の脇に、小さな凹んだ数値窓を持つ計器札。件数とラベルを異なる面へ置き、選択状態も面の濃さで示す。 */
+/** ラベルの隣に小さな件数窓を置く、浅い計器面のタグ。 */
 export default forwardRef<HTMLDivElement, InstrumentTagsProps>(function InstrumentTags(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBadges} mountContent={mountBadges}/>;
 });

@@ -41,7 +41,7 @@ const config: FoundationConfig = {
   ]
 };
 export type LoopLabelTagsProps = FoundationProps;
-/** 札の穴へ細い輪を通したタグ。丸いピルをやめ、輪・穴・読み面の位置関係を明確にする。 */
+/** 札の側面の小さな輪をラベルの留め具にした、軽いループタグ。 */
 export default forwardRef<HTMLDivElement, LoopLabelTagsProps>(function LoopLabelTags(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBadges} mountContent={mountBadges}/>;
 });
