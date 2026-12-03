@@ -774,3 +774,7 @@ Chromium/WebKitの全件操作、一覧/詳細、4形式の配布とReact Strict
 全96点を再点検し、A74点を再設計・調整、B22点の作者意匠を維持。Liquid Glass4点は対象外。Aのskillsは配色を中心に参照し、構図と動きへ一律の制約を課さない。色替えだけの反復を差し戻し、実候補・分類・階層・状態の読み方から構成を分けた。
 
 両engineの全件機能、通常motionの非重複、pause/縮小motion、実サイトの一覧/詳細、4形式の配布とReact、静的HTML、型検査とbuildを確認。動画は実操作の代表8点で、全74点の動画審査ではない。最終source SHAと個別理由は[独立レビュー](command-context-refinement-2026-12-03/final-review.md)、数値と範囲は[verification.json](command-context-refinement-2026-12-03/verification.json)。Safari実機、全体verify、push後のActionsは未確認として区別する。
+
+## カテゴリ選択の配置（2026-12-04）
+
+カテゴリ選択は全画面幅で右寄せ。PCではタブの右側、1050px以下では上段の右端とし、タブは次段に配置する。幅は最大270px。DOMとキーボード順は選択欄→タブを維持。[画像付き記録](category-position-2026-12-04/report.html)と[修正・検証内容](category-position-2026-12-04/README.md)を参照。

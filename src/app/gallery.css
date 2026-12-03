@@ -476,8 +476,11 @@
 .workbench-controls>output{display:block;color:#bad9c7;font:9px var(--mono);letter-spacing:.5px;margin-top:14px}
 @media(max-width:600px){.workbench-card .object-stage{padding:24px 16px}.workbench-card.workbench-tables .object-stage{padding-inline:14px}.workbench-card .card-bottom h2{font-size:23px}}
 
-/* The site-only category jump occupies the former search slot. The exported Aurora skin is unchanged. */
-.collection-toolbar .category-jump{display:block;flex:0 0 clamp(225px,24vw,270px);min-width:0;align-self:center;padding:4px 0}
+/* Keep the primary chooser first in keyboard order, at the toolbar's right edge.
+   The exported Aurora skin is unchanged. */
+.collection-toolbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,270px);grid-template-areas:"tabs jump"}
+.collection-toolbar .category-jump{grid-area:jump;display:block;width:100%;min-width:0;align-self:center;justify-self:end;padding:4px 0}
+.collection-toolbar .category-tabs{grid-area:tabs}
 .collection-toolbar .category-jump>.sop-select{width:100%;max-width:none}
 .collection-toolbar .category-jump .sop-select.sop-select-sculpted>.sop-select-trigger{min-height:46px;padding:7px 12px;gap:10px}
 .collection-toolbar .category-jump .sop-select-trigger .sop-select-option-copy b{font:500 12px/1.3 var(--sans)}
@@ -485,8 +488,6 @@
 .collection-toolbar .category-jump .sop-select.sop-select-sculpted.sop-aurora-select{--sel-bg:#1a1f19;--sel-panel:#1b211a;--sel-ink:var(--ink);--sel-muted:#a8b69b;--sel-accent:var(--lime);--sel-line:#d1e6b23a;--sel-hover:#d1e6b218;--sel-plane:radial-gradient(ellipse at var(--sel-light-x) 0,#d1e6b235,transparent 80%),linear-gradient(110deg,#d1e6b214,#9ab48318);--sel-plane-border:#d1e6b23d;--sel-panel-image:radial-gradient(ellipse at 100% 0,#d1e6b21b,transparent 70%)}
 .collection-toolbar .category-jump .sop-select.sop-select-sculpted.sop-aurora-select>.sop-select-trigger::before{background:radial-gradient(ellipse at 20% 0,#d1e6b225,transparent 68%)}
 .collection-toolbar .category-jump .sop-select.sop-select-sculpted.sop-aurora-select .sop-select-popup::after{background:radial-gradient(300px 190px at var(--sel-light-x) var(--sel-light-y),#d1e6b211,transparent 80%)}
-@media(max-width:1050px){.collection-toolbar .category-jump{flex:1 1 240px;padding:4px 0 8px}}
-@media(max-width:600px){.collection-toolbar .category-jump{flex-basis:100%;width:100%;padding:0 0 5px}}
 
 /* Ornaments are displayed as decorative objects, without a surface-content frame. */
 .ornament-card{background:#17191a;border:1px solid #2c302b;border-radius:10px}
@@ -559,8 +560,8 @@
 .block-card:has(:is(.sop-bookcloth-case,.sop-suspension-sheet,.sop-coved-ceramic-panel,.sop-vellum-accordion-case,.sop-basalt-cutout,.sop-archival-channel,.sop-seamless-saddle,.sop-print-registration-board,.sop-canal-bridge-panel,.sop-offset-diecut,.sop-woven-mat-panel,.sop-pivot-corner-case,.sop-contoured-cork-panel,.sop-terminal-foil,.sop-terraced-paper-panel)) .object-stage,.block-preview:has(:is(.sop-bookcloth-case,.sop-suspension-sheet,.sop-coved-ceramic-panel,.sop-vellum-accordion-case,.sop-basalt-cutout,.sop-archival-channel,.sop-seamless-saddle,.sop-print-registration-board,.sop-canal-bridge-panel,.sop-offset-diecut,.sop-woven-mat-panel,.sop-pivot-corner-case,.sop-contoured-cork-panel,.sop-terminal-foil,.sop-terraced-paper-panel)) .preview-stage{height:auto;min-height:300px;padding-block:30px}
 /* Site shell: switch composition before headline and navigation compete for width. */
 @media(max-width:1050px){
- .collection-toolbar{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:12px 0 0}
- .collection-toolbar .category-jump{width:100%;max-width:420px;padding:0}
+ .collection-toolbar{grid-template-columns:minmax(0,1fr);grid-template-areas:"jump" "tabs";gap:8px;padding:12px 0 0}
+ .collection-toolbar .category-jump{width:min(270px,100%);padding:0}
  .collection-toolbar .category-tabs{width:100%;min-width:0;min-height:48px;height:auto;gap:24px;justify-content:flex-start;padding-inline:2px}
 }
 @media(max-width:900px){

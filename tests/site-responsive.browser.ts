@@ -14,15 +14,19 @@ async function geometry(page:Page){
  const result=await page.evaluate(()=>{
   const rect=(selector:string)=>document.querySelector(selector)!.getBoundingClientRect().toJSON();
   const range=document.createRange();range.selectNodeContents(document.querySelector('h1')!);
-  return{width:innerWidth,scrollWidth:document.documentElement.scrollWidth,scrollX,hero:rect('.hero'),title:rect('.hero-title'),aside:rect('.hero-aside'),jump:rect('.category-jump'),tabs:rect('.category-tabs'),filters:rect('.design-filters'),titleRects:[...range.getClientRects()].map(r=>r.toJSON()),textSizeAdjust:getComputedStyle(document.documentElement).getPropertyValue('-webkit-text-size-adjust')||getComputedStyle(document.documentElement).getPropertyValue('text-size-adjust')};
+  return{width:innerWidth,scrollWidth:document.documentElement.scrollWidth,scrollX,hero:rect('.hero'),title:rect('.hero-title'),aside:rect('.hero-aside'),toolbar:rect('.collection-toolbar'),jump:rect('.category-jump'),tabs:rect('.category-tabs'),filters:rect('.design-filters'),titleRects:[...range.getClientRects()].map(r=>r.toJSON()),textSizeAdjust:getComputedStyle(document.documentElement).getPropertyValue('-webkit-text-size-adjust')||getComputedStyle(document.documentElement).getPropertyValue('text-size-adjust')};
  });
  assert.ok(result.scrollWidth<=result.width+1,`${engine} ${result.width}: page horizontal overflow`);
  assert.equal(result.scrollX,0,'page must not be horizontally displaced');
  for(const r of result.titleRects)assert.ok(r.left>=-1&&r.right<=result.width+1,`${engine} ${result.width}: heading glyph outside viewport`);
  if(result.width<=900)assert.ok(result.title.bottom<=result.aside.top+1,'intro must follow the heading');
  else assert.ok(result.title.right<=result.aside.left+1,'heading and intro must not overlap');
- if(result.width<=1050){assert.ok(result.jump.bottom<=result.tabs.top+1,'chooser and tabs need separate rows');assert.ok(result.jump.width<=421,'tablet chooser must stay compact');}
- else assert.ok(result.jump.right<=result.tabs.left+1,'desktop chooser and tabs need separate columns');
+ assert.ok(Math.abs(result.jump.right-result.toolbar.right)<2,'category chooser must align with the right edge at every width');
+ if(result.width<=1050){assert.ok(result.jump.bottom<=result.tabs.top+1,'chooser and tabs need separate rows');assert.ok(result.jump.width<=271,'tablet chooser must stay compact');}
+ else {
+  assert.ok(result.tabs.right<=result.jump.left+1,'desktop category chooser must follow the tabs on the right');
+  assert.ok(Math.abs((result.jump.top+result.jump.bottom)/2-(result.tabs.top+result.tabs.bottom)/2)<2,'desktop chooser and tabs must share a row');
+ }
  assert.ok(result.tabs.left>=-1&&result.tabs.right<=result.width+1,'tab viewport stays inside the page');
  assert.ok(result.filters.left>=-1&&result.filters.right<=result.width+1,'style filters stay inside the page');
  assert.equal(await page.locator('.hero-asterisk svg').count(),1,'mark must not depend on emoji fallback');
@@ -52,9 +56,9 @@ async function detail(page:Page,label:string){
 try{
  const page=await browser.newPage({viewport:{width:1280,height:1000},reducedMotion:'reduce'});observe(page);
  await page.goto(server.resolvedUrls!.local[0],{timeout:120000});await galleryReady(page);
- for(const width of [320,360,390,430,600,601,760,761,768,820,900,1024,1050,1051,1280,1440]){
+ for(const width of [320,360,390,430,600,601,760,761,768,820,900,1024,1050,1051,1100,1280,1440,1920,2048,2560]){
   await page.setViewportSize({width,height:1000});await page.evaluate(()=>scrollTo({top:0,left:0,behavior:'instant'}));await geometry(page);await page.screenshot({path:path.join(output,width+'-top.png')});
-  if([320,768,1024].includes(width))await popup(page);
+  if([320,768,1024,1051,1440,2048].includes(width))await popup(page);
   if([320,390,600,768,1024].includes(width))await detail(page,String(width));
   console.log('PASS',engine,width,'heading, chooser, tabs and reflow');
  }
