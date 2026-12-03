@@ -1,0 +1,544 @@
+{
+  "phase": "Legacy final",
+  "snapshot": ".test-output/ws-review/final-review-source",
+  "decision": "既存調整28件の意匠・操作を受理。共通forced guardは統合レビューへ分離。",
+  "records": [
+    {
+      "id": "folio-wizard",
+      "category": "wizards",
+      "design": "受理",
+      "reason": "章の紙札と罫入り実記入面が一冊の関係を保つ。実キー/文字は固定し、紙の段差だけbackingへ移した。",
+      "sourceSha256": {
+        "src/parts/wizards/folio-wizard/markup.html": "a31b06e59b45db9d0276f5fefb03bb3582d51357641f5b1107caa619ff09b91b",
+        "src/parts/wizards/folio-wizard/meta.json": "b4160a6360f54ee4d926fe09a259d626f3cf438beb73dd4505eddaff99975215",
+        "src/parts/wizards/folio-wizard/prompt.md": "16f35ad8737d5d17f91c17c4c7ca0cac8884cb03d2814665e2e5dc54d66db3f1",
+        "src/parts/wizards/folio-wizard/react/Example.tsx": "cd7053f2cd8f5165753f25b2303af4a0998f15329de166ee0ab90ac018de6303",
+        "src/parts/wizards/folio-wizard/react/FolioWizard.tsx": "da0bb1c41cb0b74ce0445fa7c7873453c9cab1e21cebd06a1be63de9a150557f",
+        "src/parts/wizards/folio-wizard/styles.css": "28a599f56626e89c811679d5afabf28d913166d17f2dfb3ee3255dd65d7743fc",
+        "src/parts/wizards/folio-wizard/usage.md": "27edbfab201dd7357e448671f6131a958827ae1344c763da80a1493f8a77b367",
+        "src/parts/wizards/folio-wizard/vanilla/index.html": "5e710462e677e6f9262dc5d533ee523baf1f03fa94c4b664f1855869a6de94db",
+        "src/parts/wizards/folio-wizard/vanilla/init.ts": "de7651e3998cc0eb7698f232eccd0fecb378bbf2967a0ac883ecf42c88a65a05",
+        "src/parts/wizards/folio-wizard/vanilla/main.ts": "c798a239f0715e630916fceec90efa623a30e2366bd3cad80a8edf7d323ef3b9"
+      }
+    },
+    {
+      "id": "expedition-wizard",
+      "category": "wizards",
+      "design": "受理",
+      "reason": "実進捗円と工程一覧を記入面から整理し、暗い探索記録の材料が読みを妨げない。",
+      "sourceSha256": {
+        "src/parts/wizards/expedition-wizard/markup.html": "0100ddd4fdd463e29bf9f46a03fe0f87e60500432b0d0f59477d559aca269172",
+        "src/parts/wizards/expedition-wizard/meta.json": "20c7815dc7eaf183b7f792d18010f6cbbba2816f7db702f7189a6b9f41958f52",
+        "src/parts/wizards/expedition-wizard/prompt.md": "ce01bc0401a4d6bd5bc536f8373bb845d61d43f9a7a85a8ece39e977d3981fef",
+        "src/parts/wizards/expedition-wizard/react/Example.tsx": "0de00653bd3769ea9e35bcb9ad968815375a47ade52e6e064b22cf160d16f265",
+        "src/parts/wizards/expedition-wizard/react/ExpeditionWizard.tsx": "64cfea0fb9dbd3d2b892c3c0de21d2d354907c6980a2d7c32a84de703b060561",
+        "src/parts/wizards/expedition-wizard/styles.css": "bcad2245866030b1087eb757dcf286b56b27d9d881dc32330058994282d7507b",
+        "src/parts/wizards/expedition-wizard/usage.md": "3ea25a34434ddb838dfc9f5cce74acbb8bc38c30b2a6842e7f1e1615560483d9",
+        "src/parts/wizards/expedition-wizard/vanilla/index.html": "ac45fb39d9f4d87181b8acd36bce649da3ef5e8b691d2ed1cebb229f9c9145bd",
+        "src/parts/wizards/expedition-wizard/vanilla/init.ts": "de7651e3998cc0eb7698f232eccd0fecb378bbf2967a0ac883ecf42c88a65a05",
+        "src/parts/wizards/expedition-wizard/vanilla/main.ts": "c798a239f0715e630916fceec90efa623a30e2366bd3cad80a8edf7d323ef3b9"
+      }
+    },
+    {
+      "id": "editorial-chapters",
+      "category": "wizards",
+      "design": "受理",
+      "reason": "大きい章番号と編集階層は保存。狭幅/4工程以上は全幅の章行に切替え、極細目次を解消。",
+      "sourceSha256": {
+        "src/parts/wizards/editorial-chapters/markup.html": "e8f5a237737a81b9144bd9d398f64c2de57cbf943ae7d6c2fff925c27a13e379",
+        "src/parts/wizards/editorial-chapters/meta.json": "d1489d10ce0c75c3b544011012685fdb2924af9186e9ab1e2efd5b5fa9e198c8",
+        "src/parts/wizards/editorial-chapters/prompt.md": "08d8d675c56b63e25a9573981ca5cf6ae65703ae69e0bc2ff9b6a38293610f59",
+        "src/parts/wizards/editorial-chapters/react/EditorialChapters.tsx": "eb5bdbb30cbbd723529b3d3348478d6f6b4ff5af8a1ec59ee33b20a6390e6657",
+        "src/parts/wizards/editorial-chapters/react/Example.tsx": "b34e3019c7335711dfec2ba1de87dcd46da62eaa3abbb5df0efbba2acb5611c9",
+        "src/parts/wizards/editorial-chapters/styles.css": "a7c0394ef6b6f37ababca50b3f5636ee31d59b9af88df4ffa505406623bb7d48",
+        "src/parts/wizards/editorial-chapters/usage.md": "7d0d24096c176504da9b077059178620b06d4f81adec3c933207439ef6ac4e6c",
+        "src/parts/wizards/editorial-chapters/vanilla/index.html": "f6b02e537d0938d12c81f37eb13ecffe7de28546737b515470130c4efd03a513",
+        "src/parts/wizards/editorial-chapters/vanilla/init.ts": "de7651e3998cc0eb7698f232eccd0fecb378bbf2967a0ac883ecf42c88a65a05",
+        "src/parts/wizards/editorial-chapters/vanilla/main.ts": "c798a239f0715e630916fceec90efa623a30e2366bd3cad80a8edf7d323ef3b9"
+      }
+    },
+    {
+      "id": "ticket-workflow",
+      "category": "wizards",
+      "design": "受理",
+      "reason": "実工程を切符の連続区画へ載せ、記入面と切欠きが小さい一枚の券になる。現在番号色の補正確認済み。",
+      "sourceSha256": {
+        "src/parts/wizards/ticket-workflow/markup.html": "13fefb73ab82253bc69e64995a1a810ccb1e7cf6cb8cff630497f152fbefbfdb",
+        "src/parts/wizards/ticket-workflow/meta.json": "ae6f20edafd473e1cc620236753ee48d27dc3b399f4dfc5ee46607cc6b52d933",
+        "src/parts/wizards/ticket-workflow/prompt.md": "e2e8a3630e5dbdea31c87c672533c40fe93a739ce92f4833f19b0b2efd650a71",
+        "src/parts/wizards/ticket-workflow/react/Example.tsx": "f345b49b021c1cd20d51cb95b54f1bba52d5b9bdf7be7babb2bed7873bf38aef",
+        "src/parts/wizards/ticket-workflow/react/TicketWorkflow.tsx": "8e3ffc65802b171a9f3572511e4f695433e1a266c6129d06989cd84ebd5a4c65",
+        "src/parts/wizards/ticket-workflow/styles.css": "86f65716d45b5c5260bdd45aae64e02d770f5d101f28caae16da8209fe5b02f7",
+        "src/parts/wizards/ticket-workflow/usage.md": "a648fb384d0c6f57e60a7960e9951c0448f63395a853e32a7dcf731a28a6f368",
+        "src/parts/wizards/ticket-workflow/vanilla/index.html": "27a2ed7377a56c5a23f40fb5478cc69fb245e63d2f4b229123aec65fe0013628",
+        "src/parts/wizards/ticket-workflow/vanilla/init.ts": "de7651e3998cc0eb7698f232eccd0fecb378bbf2967a0ac883ecf42c88a65a05",
+        "src/parts/wizards/ticket-workflow/vanilla/main.ts": "c798a239f0715e630916fceec90efa623a30e2366bd3cad80a8edf7d323ef3b9"
+      }
+    },
+    {
+      "id": "paper-wizard",
+      "category": "wizards",
+      "design": "受理",
+      "reason": "淡い紙の工程円と実フォームの距離が適切。Bの静かな実用性として維持。",
+      "sourceSha256": {
+        "src/parts/wizards/paper-wizard/markup.html": "704489bac94ceb5864fb3d4a3b5d9fef69397c54156f8751626b0c386476ff3a",
+        "src/parts/wizards/paper-wizard/meta.json": "ce8ff52c3be17ff57fb89ba696d0f79f4e40ebf121fd43c651c521d8ae3c4c13",
+        "src/parts/wizards/paper-wizard/prompt.md": "55b3ffa69ef9c30a2f4887f675f8a7359599fcc5c05aa3aa068d910e324c8a3b",
+        "src/parts/wizards/paper-wizard/react/Example.tsx": "5d7b6563f0ef36099b0ed5104c94a34f4140860b1b02bdc366e59e5764d4732b",
+        "src/parts/wizards/paper-wizard/react/PaperWizard.tsx": "ede19fd94d0cd8e451be5d34ba4cf990aae665ccc5af22179446a0f2467ffa5f",
+        "src/parts/wizards/paper-wizard/styles.css": "81d0a974955cec4ae755fcf221e7262a2bd40698c29b90db1271e60c0bf7ec5b",
+        "src/parts/wizards/paper-wizard/usage.md": "6d998179e5d19144736c2f939eb3018457324654bf21e39737b7f4f7aade9ebd",
+        "src/parts/wizards/paper-wizard/vanilla/index.html": "302f15430d468693179ca3de3fa019fe39b1102ae203b3a7a411ccd43c91b046",
+        "src/parts/wizards/paper-wizard/vanilla/init.ts": "de7651e3998cc0eb7698f232eccd0fecb378bbf2967a0ac883ecf42c88a65a05",
+        "src/parts/wizards/paper-wizard/vanilla/main.ts": "c798a239f0715e630916fceec90efa623a30e2366bd3cad80a8edf7d323ef3b9"
+      }
+    },
+    {
+      "id": "railhead-workflow",
+      "category": "wizards",
+      "design": "受理",
+      "reason": "短い工程は経路側列の個性を維持。狭幅/4工程以上は章番号と全文を同じ全幅行へ置き、細列による巨大化を解消。",
+      "sourceSha256": {
+        "src/parts/wizards/railhead-workflow/markup.html": "dfceae1a0b7a577d89aaf565e734db6aac3cbb1e52bd1fd8b03d7af40656f838",
+        "src/parts/wizards/railhead-workflow/meta.json": "0f4e2b9821571a0df36e1dae7906b45d809e753c4968d7e0ca7cd785d8609043",
+        "src/parts/wizards/railhead-workflow/prompt.md": "1bff70f45896030b0931efe17c289764e3b0c7f3fc05eb64f7b6134f356ced2a",
+        "src/parts/wizards/railhead-workflow/react/Example.tsx": "7362740c03d8136bf4549fb6b311f6a6644e02b563695f5dc00cb9dbda20357e",
+        "src/parts/wizards/railhead-workflow/react/RailheadWorkflow.tsx": "b34d334145f7d46f4fe01e325f2f2960856a8ce5c83c04533cb0eb8f52842a34",
+        "src/parts/wizards/railhead-workflow/styles.css": "7da4a9b6a627b15149430934b9077a7a4b84004d1615db3e30ae34f07b675273",
+        "src/parts/wizards/railhead-workflow/usage.md": "88d03941063d91f294b3343110d0ada43ef12ef09f9f3467d0faf6f3200f0944",
+        "src/parts/wizards/railhead-workflow/vanilla/index.html": "6c2a43b2d65673aa319b640bf373d9ef12b0ee0658c59ccf6fbcf9c5343f8dc0",
+        "src/parts/wizards/railhead-workflow/vanilla/init.ts": "de7651e3998cc0eb7698f232eccd0fecb378bbf2967a0ac883ecf42c88a65a05",
+        "src/parts/wizards/railhead-workflow/vanilla/main.ts": "c798a239f0715e630916fceec90efa623a30e2366bd3cad80a8edf7d323ef3b9"
+      }
+    },
+    {
+      "id": "caption-stage-workflow",
+      "category": "wizards",
+      "design": "受理",
+      "reason": "工程番号を見出しの前置きに用い、本文と線の間隔が実入力を主役にする。",
+      "sourceSha256": {
+        "src/parts/wizards/caption-stage-workflow/markup.html": "358be807ccac75bf6963e0005740b6e6e683ce3172d31be22afe25092f8137ac",
+        "src/parts/wizards/caption-stage-workflow/meta.json": "b71bb33a38783c141727eff6eb8e372593c8a8c56f14e81ed4c48333fd1248db",
+        "src/parts/wizards/caption-stage-workflow/prompt.md": "bb2bdf9b2644a17b219f89fe4022d754de61c41046b90fe5ba1a3f3dcd901bea",
+        "src/parts/wizards/caption-stage-workflow/react/CaptionStageWorkflow.tsx": "03b8b2b9266c24564d296929fceba496b2849526a674a3482b24dfec63ce6b88",
+        "src/parts/wizards/caption-stage-workflow/react/Example.tsx": "b2c748f09ae0f54035b14c0afb6712171ca423df4387d12d1248ef5b4b95fbcd",
+        "src/parts/wizards/caption-stage-workflow/styles.css": "eda69b10232f54119096b874b17599ad34bad907ab66592e4bae78e0db747342",
+        "src/parts/wizards/caption-stage-workflow/usage.md": "bdae24acf571c719e0fd50e5d96913155e63b391ff83eed7ef634562a4d55611",
+        "src/parts/wizards/caption-stage-workflow/vanilla/index.html": "e03e50c65aae0df36b7452671d642719eaf9264c4376d7500ee4578f138c53d5",
+        "src/parts/wizards/caption-stage-workflow/vanilla/init.ts": "de7651e3998cc0eb7698f232eccd0fecb378bbf2967a0ac883ecf42c88a65a05",
+        "src/parts/wizards/caption-stage-workflow/vanilla/main.ts": "c798a239f0715e630916fceec90efa623a30e2366bd3cad80a8edf7d323ef3b9"
+      }
+    },
+    {
+      "id": "notched-module-workflow",
+      "category": "wizards",
+      "design": "受理",
+      "reason": "工程面と白い入力面の入れ子を保存。外側errorの局所明色が暗い筐体上でも読めることを最終画像で確認。",
+      "sourceSha256": {
+        "src/parts/wizards/notched-module-workflow/markup.html": "4eefd22bfdfcc21e11b80d3d06c8bd0a478be5ea168cdf9024d0e9982652cc0e",
+        "src/parts/wizards/notched-module-workflow/meta.json": "9ba5a5a50f98722850829b2155dadf84cd3e1aeb585d3abd44c914930ddce263",
+        "src/parts/wizards/notched-module-workflow/prompt.md": "2f46e6f562cb714be954843628bbb3cc1f83c77588720c1b9fd09f572a785ef7",
+        "src/parts/wizards/notched-module-workflow/react/Example.tsx": "36f8e142be7ad7cde414d693062173a58494ad43a6436c3daa9c78634dd8b79f",
+        "src/parts/wizards/notched-module-workflow/react/NotchedModuleWorkflow.tsx": "e692a364e2f9033516625b75a7e343647423b20d91488dcacd83746f1a52246e",
+        "src/parts/wizards/notched-module-workflow/styles.css": "217de0ad01bd7451670606e323299197715bef225864d201920447a6706fc857",
+        "src/parts/wizards/notched-module-workflow/usage.md": "446b577a6633d17d66bcfa90041f71ed97dc4eb47a5f1f441ba548343e309c2a",
+        "src/parts/wizards/notched-module-workflow/vanilla/index.html": "1ed38df13ef970235da0d21c86fc1ff91ea44a2002e19f0190bed8204205e50c",
+        "src/parts/wizards/notched-module-workflow/vanilla/init.ts": "de7651e3998cc0eb7698f232eccd0fecb378bbf2967a0ac883ecf42c88a65a05",
+        "src/parts/wizards/notched-module-workflow/vanilla/main.ts": "c798a239f0715e630916fceec90efa623a30e2366bd3cad80a8edf7d323ef3b9"
+      }
+    },
+    {
+      "id": "outline-room-workflow",
+      "category": "wizards",
+      "design": "受理",
+      "reason": "工程の輪郭枠と実入力室を隣接させ、線の支持が小幅でも読み面を横切らない。",
+      "sourceSha256": {
+        "src/parts/wizards/outline-room-workflow/markup.html": "a479672847d01430232464645a71e444fb0e246be1df0b4ad439322a501bdeb4",
+        "src/parts/wizards/outline-room-workflow/meta.json": "bcc6c96d5ed5a49ed0568ab502520d6ef5a3dcee33f7f6586e40c847428a1371",
+        "src/parts/wizards/outline-room-workflow/prompt.md": "11195e3eddd675ee3963b1e7e761fb40b99fcf8aabe00e81131dfdb2f4667585",
+        "src/parts/wizards/outline-room-workflow/react/Example.tsx": "fc93ec78e5787692d5f9ea956c62c91d91c3bbf678265f95f8c4501df3f18d57",
+        "src/parts/wizards/outline-room-workflow/react/OutlineRoomWorkflow.tsx": "e57839ca426c063ea837a1189a2ab928a5fc97dfe82f0941d38a012f7eb73d01",
+        "src/parts/wizards/outline-room-workflow/styles.css": "25f6288c10ea529a25855470f98b75c0b7029fb99a3851a47da35c8d142b8d11",
+        "src/parts/wizards/outline-room-workflow/usage.md": "85b108ef96f8df399e649949d3945db1af50cab1d7d2ab98e3645d4fa6b7c4d2",
+        "src/parts/wizards/outline-room-workflow/vanilla/index.html": "016b6aeff3b5b06110bfdc344e23667b13e9a5ae6d52849689e0eb3e9d3356f2",
+        "src/parts/wizards/outline-room-workflow/vanilla/init.ts": "de7651e3998cc0eb7698f232eccd0fecb378bbf2967a0ac883ecf42c88a65a05",
+        "src/parts/wizards/outline-room-workflow/vanilla/main.ts": "c798a239f0715e630916fceec90efa623a30e2366bd3cad80a8edf7d323ef3b9"
+      }
+    },
+    {
+      "id": "paper-console-workflow",
+      "category": "wizards",
+      "design": "受理",
+      "reason": "紙の縦方向工程と実記入面の素材差は保存。狭幅/4工程以上は横書き全幅行で章名を読み、縦書きの無用な高を除去。",
+      "sourceSha256": {
+        "src/parts/wizards/paper-console-workflow/markup.html": "834730755a90383e08cb2e716da5625786742b4cb688676ea0e71894b1cebc92",
+        "src/parts/wizards/paper-console-workflow/meta.json": "0186b606686ed454f7880cd395d7b7bae10198cdaee95b1a00587c3b4eb808e6",
+        "src/parts/wizards/paper-console-workflow/prompt.md": "edf35870c88026387d0f2458b23ff602626891cdee55590acc194bbc552a5d64",
+        "src/parts/wizards/paper-console-workflow/react/Example.tsx": "53d90a05692defecb931fd28f8df89c98905e165022140e69cc7469507a35419",
+        "src/parts/wizards/paper-console-workflow/react/PaperConsoleWorkflow.tsx": "559125c750aa95c72bc7c181e76a6a5f15b0691c4822dec1aff9669cc78c5eea",
+        "src/parts/wizards/paper-console-workflow/styles.css": "b4d3db0480ab105ccdabcfd4ba0e7cadbb6fa4180958fd45a775485671225a97",
+        "src/parts/wizards/paper-console-workflow/usage.md": "f387119d35432c8a7d7fa46638dac776eca3d8fdcde780424d390c17f0c2a17f",
+        "src/parts/wizards/paper-console-workflow/vanilla/index.html": "b3e3fe3e0f75bd0a3d24ea17c61582d8648a188a0922ebe538f26b650d2751a2",
+        "src/parts/wizards/paper-console-workflow/vanilla/init.ts": "de7651e3998cc0eb7698f232eccd0fecb378bbf2967a0ac883ecf42c88a65a05",
+        "src/parts/wizards/paper-console-workflow/vanilla/main.ts": "c798a239f0715e630916fceec90efa623a30e2366bd3cad80a8edf7d323ef3b9"
+      }
+    },
+    {
+      "id": "swing-board-workflow",
+      "category": "wizards",
+      "design": "受理",
+      "reason": "実工程札と記入紙が一貫。札の傾きはbackingで保存し、実buttonと文字は工程遷移でも固定。",
+      "sourceSha256": {
+        "src/parts/wizards/swing-board-workflow/markup.html": "5dc50a31b15ee6330d111015120250b28eeb46d7030e0f5b95686dbad92c246c",
+        "src/parts/wizards/swing-board-workflow/meta.json": "720f4df3480b7a4cd520101e4bc99366cc19900e0429fce77a985a03de4f9133",
+        "src/parts/wizards/swing-board-workflow/prompt.md": "00fba940457c2e30558ed8178ee9209154a30b6ef17972362679c4ca5252b6f2",
+        "src/parts/wizards/swing-board-workflow/react/Example.tsx": "1e1902f3ad782983f41d92a4ab22f11b00577b69f63acc0ba52b8835948e0d3a",
+        "src/parts/wizards/swing-board-workflow/react/SwingBoardWorkflow.tsx": "4f693a6e02e8a2a765df7ff2016446949eb70eeaa0a13a9ded296fd4a75a6702",
+        "src/parts/wizards/swing-board-workflow/styles.css": "8cac338f93f2cff784d286be8a4d9248a9f253b7f7cb9ee241e8842a50216e9f",
+        "src/parts/wizards/swing-board-workflow/usage.md": "e423dc0993901cf9b60245581b7565d53e347a797db1bac47fb0902647e64348",
+        "src/parts/wizards/swing-board-workflow/vanilla/index.html": "4880da86ae9e08ba0313194b242dc47441019c47e9a64428068ffb19a61e6543",
+        "src/parts/wizards/swing-board-workflow/vanilla/init.ts": "de7651e3998cc0eb7698f232eccd0fecb378bbf2967a0ac883ecf42c88a65a05",
+        "src/parts/wizards/swing-board-workflow/vanilla/main.ts": "c798a239f0715e630916fceec90efa623a30e2366bd3cad80a8edf7d323ef3b9"
+      }
+    },
+    {
+      "id": "swept-chapter-workflow",
+      "category": "wizards",
+      "design": "受理",
+      "reason": "青い記録面と章の斜め罫は保持し、実button/子のskewを除いて文字とhitを安定化。",
+      "sourceSha256": {
+        "src/parts/wizards/swept-chapter-workflow/markup.html": "186c5d1fc67d229598c1fc5ed75fc46c6fa4d7a7c7a6a635541438ab2690a415",
+        "src/parts/wizards/swept-chapter-workflow/meta.json": "4e4838637912e78f917678db4f052241d655697096e486458da225a21afd6cda",
+        "src/parts/wizards/swept-chapter-workflow/prompt.md": "813f33709726e312ce4d75ef1ff312d757470c9080a5d548c96abfbd5cb9a6d9",
+        "src/parts/wizards/swept-chapter-workflow/react/Example.tsx": "9aec189439f1560d88ebff3fda2b8993e3e9630895f038924b1b317a6af7de3a",
+        "src/parts/wizards/swept-chapter-workflow/react/SweptChapterWorkflow.tsx": "c53fc59af09cedab85a06c5165eaaf89cb42959e335c92cc2b5f175ee78d0363",
+        "src/parts/wizards/swept-chapter-workflow/styles.css": "6077e4989acfbbbb1898dfd36e1018b23c90e6b99e33a1ab03146dc11a6d03a8",
+        "src/parts/wizards/swept-chapter-workflow/usage.md": "08ab0ecb5ff480663fa1a41bcd308fb4c93f0387b0082bd2df9d4a3daaea0d99",
+        "src/parts/wizards/swept-chapter-workflow/vanilla/index.html": "4b21b65683d2b1232adecc0205fa1a92f68683c7464f5837b9f02998819e9b79",
+        "src/parts/wizards/swept-chapter-workflow/vanilla/init.ts": "de7651e3998cc0eb7698f232eccd0fecb378bbf2967a0ac883ecf42c88a65a05",
+        "src/parts/wizards/swept-chapter-workflow/vanilla/main.ts": "c798a239f0715e630916fceec90efa623a30e2366bd3cad80a8edf7d323ef3b9"
+      }
+    },
+    {
+      "id": "hinge-rail-workflow",
+      "category": "wizards",
+      "design": "受理",
+      "reason": "蝶番側端と記録面を保存。狭幅/4工程以上は目次を実入力の上へ移し、長い章名も自然な字幅で読める。",
+      "sourceSha256": {
+        "src/parts/wizards/hinge-rail-workflow/markup.html": "872ba15397e40a75160ffc6249cd7baeb46ceaa652d1f797c9da080a196e182b",
+        "src/parts/wizards/hinge-rail-workflow/meta.json": "7ee8185c5397c292e884292807711c5debf967fa1c2658de3ed7e4975d1156c6",
+        "src/parts/wizards/hinge-rail-workflow/prompt.md": "a53d27e50b8a86feaada65887104a871888f539e1574804ec718fc22efd66522",
+        "src/parts/wizards/hinge-rail-workflow/react/Example.tsx": "be7aa58fbb9e93d80ac99109dff2e33ba33d2872a3c769eccf6566ad8cbc3cc5",
+        "src/parts/wizards/hinge-rail-workflow/react/HingeRailWorkflow.tsx": "6c9847f17b1ad29656fc100a3e1156e7907b949fd9c07af100462a452feac8ff",
+        "src/parts/wizards/hinge-rail-workflow/styles.css": "f62a7df95014064e848e618d9054ddc4223c343ac21ef14c7ae5f8386489e1e6",
+        "src/parts/wizards/hinge-rail-workflow/usage.md": "c50c44a0e8493d1b91106cd0ae0e710c8c20ecdd21d342268fa4b9507b073826",
+        "src/parts/wizards/hinge-rail-workflow/vanilla/index.html": "e8a285f67fb89d8bf976531842d0fc1db3e80d0485f1f5ace15d207b6d667230",
+        "src/parts/wizards/hinge-rail-workflow/vanilla/init.ts": "de7651e3998cc0eb7698f232eccd0fecb378bbf2967a0ac883ecf42c88a65a05",
+        "src/parts/wizards/hinge-rail-workflow/vanilla/main.ts": "c798a239f0715e630916fceec90efa623a30e2366bd3cad80a8edf7d323ef3b9"
+      }
+    },
+    {
+      "id": "plain-onboarding-wizard",
+      "category": "wizards",
+      "design": "受理",
+      "reason": "工程円・本文・入力・送りの優先が単純明快。Bとして余分な材料を増やさない。",
+      "sourceSha256": {
+        "src/parts/wizards/plain-onboarding-wizard/markup.html": "0779ca02ec47dcd4861e3342077b228fbbb94826ed34cb494dbd083b8b01669b",
+        "src/parts/wizards/plain-onboarding-wizard/meta.json": "6c94b07ec670dc77f158b25368bf9f54f58295330b0b9bb00340cc582e8bcd5d",
+        "src/parts/wizards/plain-onboarding-wizard/prompt.md": "b33226704f1d3a4f5d7b6c239175fdfacbbe7802f83b9948711083c0419cb48b",
+        "src/parts/wizards/plain-onboarding-wizard/react/Example.tsx": "988a7bb2c524a2d39012a3831ff62c446f6e73cfb97fec10fa38331094508899",
+        "src/parts/wizards/plain-onboarding-wizard/react/PlainOnboardingWizard.tsx": "579ad8ca5e3dddafb2f138ec8692fa4ed8212d0cfee767e77e55e4874b92de65",
+        "src/parts/wizards/plain-onboarding-wizard/styles.css": "f69c04d687e2cd2ea4f0ec3960fabe4a8e509a16b6513bbe529d6b902fe7a279",
+        "src/parts/wizards/plain-onboarding-wizard/usage.md": "007e8ce7c376dfdab7aaf665ad57d66da81f4fa0b53581bf341c844e9ebf6ee5",
+        "src/parts/wizards/plain-onboarding-wizard/vanilla/index.html": "11d8c6730eae3b46a2d13994cba53abfaaadfb7c5bb4801542beaab11b23d3b0",
+        "src/parts/wizards/plain-onboarding-wizard/vanilla/init.ts": "de7651e3998cc0eb7698f232eccd0fecb378bbf2967a0ac883ecf42c88a65a05",
+        "src/parts/wizards/plain-onboarding-wizard/vanilla/main.ts": "c798a239f0715e630916fceec90efa623a30e2366bd3cad80a8edf7d323ef3b9"
+      }
+    },
+    {
+      "id": "compact-setup-wizard",
+      "category": "wizards",
+      "design": "受理",
+      "reason": "低密度の工程と短い記入部を素直に結ぶ実用構成。小幅でも操作の順序が自然。",
+      "sourceSha256": {
+        "src/parts/wizards/compact-setup-wizard/markup.html": "9306e09630efe19aaf7e05d47b37ecbb0bb33cc8c7b50588f09b676231a63c9e",
+        "src/parts/wizards/compact-setup-wizard/meta.json": "1c2e7e89633bf9ba8eb15cefb2f6d5eb0843cf22edd4e27083dad6ccef5237a3",
+        "src/parts/wizards/compact-setup-wizard/prompt.md": "f455a4d886708fe4e972cff1de8562f9be58889efb7cccfe1f190f1559fc2699",
+        "src/parts/wizards/compact-setup-wizard/react/CompactSetupWizard.tsx": "853109dbf48fcef998d55ccd1594e599f487cd908362118f413c2b71e3f8070e",
+        "src/parts/wizards/compact-setup-wizard/react/Example.tsx": "6621ca2f5a40c467744db650801fd34e5644ae2238b1d68308fdaa924664303e",
+        "src/parts/wizards/compact-setup-wizard/styles.css": "db2130f84559001baee4fbf9cc2d0c5afd4d09083c1aecb8179533f50472d24d",
+        "src/parts/wizards/compact-setup-wizard/usage.md": "8dba0e028dbe91f92d0d7a9152cd7752ed8236dae33b648f19a62983d8cf0df5",
+        "src/parts/wizards/compact-setup-wizard/vanilla/index.html": "c407f6a2a643b1bc198b1bfb933a1d0faf7bfc01ef9845de4f706ed15a43334f",
+        "src/parts/wizards/compact-setup-wizard/vanilla/init.ts": "de7651e3998cc0eb7698f232eccd0fecb378bbf2967a0ac883ecf42c88a65a05",
+        "src/parts/wizards/compact-setup-wizard/vanilla/main.ts": "c798a239f0715e630916fceec90efa623a30e2366bd3cad80a8edf7d323ef3b9"
+      }
+    },
+    {
+      "id": "soft-enrollment-wizard",
+      "category": "wizards",
+      "design": "受理",
+      "reason": "柔らかい工程表示と広い送り面が入力を囲み、Bの親しみやすさを保つ。",
+      "sourceSha256": {
+        "src/parts/wizards/soft-enrollment-wizard/markup.html": "c3065486a5a5eb112d7fa005afb873d94f3258e8f305ce6487c4fbed3925a72e",
+        "src/parts/wizards/soft-enrollment-wizard/meta.json": "5f4fe608d17e5d7e477e51949b1ac1dda9423f73a9aad5b41bf7ea7f8bf34867",
+        "src/parts/wizards/soft-enrollment-wizard/prompt.md": "8638cd277e888b1c0b873951b58388a59a7838cb2c31b85fec7541d8626c405a",
+        "src/parts/wizards/soft-enrollment-wizard/react/Example.tsx": "417a24503f50fdb242ef12f850e694dbef53948748213e743c03506bad29d502",
+        "src/parts/wizards/soft-enrollment-wizard/react/SoftEnrollmentWizard.tsx": "61849687e06b51597dfdd405630fca892666e35ea57e53f159391465636470ed",
+        "src/parts/wizards/soft-enrollment-wizard/styles.css": "2d31c46ffa10d38af2940da4706ef7e3b0be4c3005522792b54c808370f3186b",
+        "src/parts/wizards/soft-enrollment-wizard/usage.md": "3244238fc1a5073e4f727f7b9108b2f5b65d65af3f5af99e40a6594d561bc17a",
+        "src/parts/wizards/soft-enrollment-wizard/vanilla/index.html": "918547f0e596798e4590bcaaceab3cc33ab0b9a81ee105c75446b240a0b287dc",
+        "src/parts/wizards/soft-enrollment-wizard/vanilla/init.ts": "de7651e3998cc0eb7698f232eccd0fecb378bbf2967a0ac883ecf42c88a65a05",
+        "src/parts/wizards/soft-enrollment-wizard/vanilla/main.ts": "c798a239f0715e630916fceec90efa623a30e2366bd3cad80a8edf7d323ef3b9"
+      }
+    },
+    {
+      "id": "clear-process-wizard",
+      "category": "wizards",
+      "design": "受理",
+      "reason": "章ごとの浅い線と単純な入力面で現在位置を明確にする。小幅の縦目次も十分な字幅。",
+      "sourceSha256": {
+        "src/parts/wizards/clear-process-wizard/markup.html": "f17bb28f6e92eae8f5dfe9a2d366f9bdf1d86c2f44e76d3e647b302e046210b6",
+        "src/parts/wizards/clear-process-wizard/meta.json": "8f606c68c6a5c46769be0a6f7c2496461ac04ece3eafc3b3db614d96aa88e3d4",
+        "src/parts/wizards/clear-process-wizard/prompt.md": "d867edb92f5540cb10ed16213e58f4029fa7233a1ec5a63822911ec471d4f10d",
+        "src/parts/wizards/clear-process-wizard/react/ClearProcessWizard.tsx": "39ac06bb3132b079f202eeca1e620abb4fd1e7085e29e504050aedd65e37621a",
+        "src/parts/wizards/clear-process-wizard/react/Example.tsx": "f70657d6a37b7b3290866d4270ddbb4584f55ae318f2a00a0ead9ab1f567f6db",
+        "src/parts/wizards/clear-process-wizard/styles.css": "1203476dfbcce57c022580e42355fe479801e83b888bfcd8dc01de9d3eacb5b5",
+        "src/parts/wizards/clear-process-wizard/usage.md": "f744ae0004155592c439cd6569ca1bbcd3e30528b3c226f0117c1f45b59a8132",
+        "src/parts/wizards/clear-process-wizard/vanilla/index.html": "fb649c61b3b051a9bd7295c4769b0df7fbd45cc19edd87c7f45ee2829f921380",
+        "src/parts/wizards/clear-process-wizard/vanilla/init.ts": "de7651e3998cc0eb7698f232eccd0fecb378bbf2967a0ac883ecf42c88a65a05",
+        "src/parts/wizards/clear-process-wizard/vanilla/main.ts": "c798a239f0715e630916fceec90efa623a30e2366bd3cad80a8edf7d323ef3b9"
+      }
+    },
+    {
+      "id": "warm-form-wizard",
+      "category": "wizards",
+      "design": "受理",
+      "reason": "活字風の工程番号と罫だけを使う温かい記入面。本文を横切る強い分断なし。",
+      "sourceSha256": {
+        "src/parts/wizards/warm-form-wizard/markup.html": "f34572e02d2e1ec550622a12a54879a8bab30f52d16d147e37cbe1643fe6e92f",
+        "src/parts/wizards/warm-form-wizard/meta.json": "5d4d1ef4b6694f9476a3114ba982abe2f39a5bf8ae76235750e0b45bdfe6d149",
+        "src/parts/wizards/warm-form-wizard/prompt.md": "28643d618a2f31b3d98423a7152294db534371af4ae8a4a0b34a8c3db667d605",
+        "src/parts/wizards/warm-form-wizard/react/Example.tsx": "3efb166c61ca5416d5fd962d9be79e874b6cf75c53fe77b2a58aa53dc62a4bc4",
+        "src/parts/wizards/warm-form-wizard/react/WarmFormWizard.tsx": "994201941b763ccc4d519b720bfe5fc105bd04b9c33d1f4a4212294300f56456",
+        "src/parts/wizards/warm-form-wizard/styles.css": "e73d84bfe12ab21554c7a8ea64caf70ccb46dd0c93660fe094b3c4eec832df04",
+        "src/parts/wizards/warm-form-wizard/usage.md": "aa6a81331d5610b873d8934762afd497113c64bfc660a46591c2761c1a97963f",
+        "src/parts/wizards/warm-form-wizard/vanilla/index.html": "34ff1f142983e5c28840502d290aa577f833bab95f2f11766d6cdc392ca679da",
+        "src/parts/wizards/warm-form-wizard/vanilla/init.ts": "de7651e3998cc0eb7698f232eccd0fecb378bbf2967a0ac883ecf42c88a65a05",
+        "src/parts/wizards/warm-form-wizard/vanilla/main.ts": "c798a239f0715e630916fceec90efa623a30e2366bd3cad80a8edf7d323ef3b9"
+      }
+    },
+    {
+      "id": "prism-slit-search",
+      "category": "searchbars",
+      "design": "受理",
+      "reason": "細い分光を入力の縁に限定し、結果の読み面は連続した暗色。巨大な支持物を要さない。",
+      "sourceSha256": {
+        "src/parts/searchbars/prism-slit-search/markup.html": "1d7a51424a6b954b22d783f01ae941529b3347d4e9bb6ca229ec6cb88c8f35d9",
+        "src/parts/searchbars/prism-slit-search/meta.json": "2308dddc7770ee97d2e8d2c20a4c8dfe4ce98fb23a6f1aec0b4783a33b59658a",
+        "src/parts/searchbars/prism-slit-search/prompt.md": "7e8650cdcc5bc13bd731647bbeb0ac297adac17ab734e7bac3d5e1f70631e03d",
+        "src/parts/searchbars/prism-slit-search/react/Example.tsx": "ebf64396141056185e1e71680ec58b0e3702090ac4495c5821638474e872c881",
+        "src/parts/searchbars/prism-slit-search/react/PrismSlitSearch.tsx": "4271587b3f2e5d9d4cafd4880a48126721cda2161607ed7296969413f3973657",
+        "src/parts/searchbars/prism-slit-search/styles.css": "4c6f4e3b7c53944d60484fae200f337d85561a590125f9c52432fb736b4da563",
+        "src/parts/searchbars/prism-slit-search/usage.md": "fd496bb785be0515e25a876e9425ad8c4c6a36afeed27a802e0fa30a3c0ee943",
+        "src/parts/searchbars/prism-slit-search/vanilla/index.html": "f1216a7f48750b6fe7b3eb9f52f65ce24c82283edae31a6235ba3ee98aa8c82a",
+        "src/parts/searchbars/prism-slit-search/vanilla/init.ts": "f2df633aae4ba87f3cb2a1958bb8b9af4775f3fe7398bd00caea4aef202793fe",
+        "src/parts/searchbars/prism-slit-search/vanilla/main.ts": "49ca56b7fd4a4169cf5c5cd9db18c95342628a9a3ab521d480a2464e2d4801bb"
+      }
+    },
+    {
+      "id": "finder-lip-search",
+      "category": "searchbars",
+      "design": "受理",
+      "reason": "検索窓の薄い保持縁と候補列の片側案内線が用途に即し、本文の幅を保つ。",
+      "sourceSha256": {
+        "src/parts/searchbars/finder-lip-search/markup.html": "d1b32a5f59574918aeb9623d4baeed9deea2c6a279da35d35091c7bd2427bc0b",
+        "src/parts/searchbars/finder-lip-search/meta.json": "e4b4e9913689c25b265550537387854c667fe4fa3a489e074537e741164bf07f",
+        "src/parts/searchbars/finder-lip-search/prompt.md": "18637aa5d574628003e2a3dae8c252f68ddd406dfa801c218fd7324bd5db5959",
+        "src/parts/searchbars/finder-lip-search/react/Example.tsx": "0287a432c1f6c0aadf7033edb636437b7b9c13ee4df8d73e6b8b63fd912beabf",
+        "src/parts/searchbars/finder-lip-search/react/FinderLipSearch.tsx": "f327b425dfda977b89113488cb771c2a786783339d17d9e6883cbfccf6ab5704",
+        "src/parts/searchbars/finder-lip-search/styles.css": "9284c30e7e9150bb80875961510b82ec8cfb2fb3edfa1713c5939a5cc382e2ec",
+        "src/parts/searchbars/finder-lip-search/usage.md": "eb021d3b8c84412732c032cdc74564952bf965b4c30e4c3d01261dd4094bdefe",
+        "src/parts/searchbars/finder-lip-search/vanilla/index.html": "f20b7ed355c7abb0abeed5ead3beff399f261c096051c4a202c8ef24fc9dbeef",
+        "src/parts/searchbars/finder-lip-search/vanilla/init.ts": "f2df633aae4ba87f3cb2a1958bb8b9af4775f3fe7398bd00caea4aef202793fe",
+        "src/parts/searchbars/finder-lip-search/vanilla/main.ts": "49ca56b7fd4a4169cf5c5cd9db18c95342628a9a3ab521d480a2464e2d4801bb"
+      }
+    },
+    {
+      "id": "query-counterweight",
+      "category": "searchbars",
+      "design": "受理",
+      "reason": "検索アイコンと送りの重みを左右で釣り合わせる温かい計測面。結果を普通に読める。",
+      "sourceSha256": {
+        "src/parts/searchbars/query-counterweight/markup.html": "427359c329d491125a4668a1fbc9ce8c8611dbd679445c33a3e235882912fbae",
+        "src/parts/searchbars/query-counterweight/meta.json": "050c83be055718b29e6b8dd6922da61fe0555e340397ae4fa9e29b02c4ef9de1",
+        "src/parts/searchbars/query-counterweight/prompt.md": "310032d05f7ebbb2357842a315440a6f31bfaac7d654624470c52f730c4b3eba",
+        "src/parts/searchbars/query-counterweight/react/Example.tsx": "40db738d720b06b33b8262f68b223c3045add7363091c22fe37a99bc9a800d35",
+        "src/parts/searchbars/query-counterweight/react/QueryCounterweight.tsx": "eb19db4e8dacf06fd8315f3c917982914fdacba721a5b003c6dc19e0e2a68500",
+        "src/parts/searchbars/query-counterweight/styles.css": "07df47df5b794e4b8930c0851da6ebfa9be26f52b80d1789a590c4c40399664e",
+        "src/parts/searchbars/query-counterweight/usage.md": "e747bc258fa9027f5dce44d31cb4a96b0c7c06d02340697baa33fe6f1662841e",
+        "src/parts/searchbars/query-counterweight/vanilla/index.html": "c49b2ae16e41ea6d492d86e43bbdb3bf8561726cbf5901c6cbdb7848e6f361bf",
+        "src/parts/searchbars/query-counterweight/vanilla/init.ts": "f2df633aae4ba87f3cb2a1958bb8b9af4775f3fe7398bd00caea4aef202793fe",
+        "src/parts/searchbars/query-counterweight/vanilla/main.ts": "49ca56b7fd4a4169cf5c5cd9db18c95342628a9a3ab521d480a2464e2d4801bb"
+      }
+    },
+    {
+      "id": "index-gutter-search",
+      "category": "searchbars",
+      "design": "受理",
+      "reason": "欄外帯と実scopeの小さい区切りが索引の性格を保ち、候補本文には強い中央線を入れない。",
+      "sourceSha256": {
+        "src/parts/searchbars/index-gutter-search/markup.html": "16d8e85d6fbc8ca3042cc7fa30622f39a28e52b4a9b1bedfc962140d3bdc1b0a",
+        "src/parts/searchbars/index-gutter-search/meta.json": "7f6a5cd3c69aac5286fa9489d41c1f3a8341107d12cef2d385df2a6d6da44894",
+        "src/parts/searchbars/index-gutter-search/prompt.md": "c326098b4d97a45bfa24be1e5cdb5514fa1a63f573f0e325a557188e049753a6",
+        "src/parts/searchbars/index-gutter-search/react/Example.tsx": "f0b697a7027dcacd8b8e8f777069f9db27cb7ef05f4a7c19ec397a1f0d4fa1f5",
+        "src/parts/searchbars/index-gutter-search/react/IndexGutterSearch.tsx": "38ad6598edcdad126f485d95aa0b18ee4ae9406f5a6e1e89550f54c5cccd7530",
+        "src/parts/searchbars/index-gutter-search/styles.css": "aeda2814125b06d60f42b635a9ac05a8020ad169867796c10bcfb6b6dd481f63",
+        "src/parts/searchbars/index-gutter-search/usage.md": "09132d012dce3b097770fa649e50a65c8d8415fe80b1b443d4fa33356a0939f1",
+        "src/parts/searchbars/index-gutter-search/vanilla/index.html": "5f45fc1652a211ebafb820ba59a58cbcab030e97068940fce8e7d9f25606d33a",
+        "src/parts/searchbars/index-gutter-search/vanilla/init.ts": "f2df633aae4ba87f3cb2a1958bb8b9af4775f3fe7398bd00caea4aef202793fe",
+        "src/parts/searchbars/index-gutter-search/vanilla/main.ts": "49ca56b7fd4a4169cf5c5cd9db18c95342628a9a3ab521d480a2464e2d4801bb"
+      }
+    },
+    {
+      "id": "ruler-edge-search",
+      "category": "searchbars",
+      "design": "受理",
+      "reason": "実scopeを目盛状の等分面へ載せ、下の結果へ読み順が続く。長文も列内で保持。",
+      "sourceSha256": {
+        "src/parts/searchbars/ruler-edge-search/markup.html": "5c85cb5c1bdea67d46649fcee68cacb5ee7d652a66f0a6870a43b6536b7e3fdf",
+        "src/parts/searchbars/ruler-edge-search/meta.json": "c026231184087b64e9ab79ce666bb9ddadd31e26d5a1faf1921f11442134e89e",
+        "src/parts/searchbars/ruler-edge-search/prompt.md": "b15dce917b3d732fbb50ffac6dedd966eaea51c75f402ff538d5d21704852696",
+        "src/parts/searchbars/ruler-edge-search/react/Example.tsx": "6295e5af1dbadd1aa0c3c83a3ea74770906f801ae0a54349f2adc03ca272f620",
+        "src/parts/searchbars/ruler-edge-search/react/RulerEdgeSearch.tsx": "553cf397a6ba2475fce22256007c8933f4eebe3900708bd7c550a3315a61b4eb",
+        "src/parts/searchbars/ruler-edge-search/styles.css": "0f98034be045f6a0b04a396e239100604f58ef9bd84164d804bf5bb25f06f24c",
+        "src/parts/searchbars/ruler-edge-search/usage.md": "0292454c20350005bbec5ef6eaea3f7a8405e8127143cfc7ebff75acb9309ab9",
+        "src/parts/searchbars/ruler-edge-search/vanilla/index.html": "88bb5a89bf7f54a35e198b1b1c781eb29af6acfbff84654fd0d67ec3a629191e",
+        "src/parts/searchbars/ruler-edge-search/vanilla/init.ts": "f2df633aae4ba87f3cb2a1958bb8b9af4775f3fe7398bd00caea4aef202793fe",
+        "src/parts/searchbars/ruler-edge-search/vanilla/main.ts": "49ca56b7fd4a4169cf5c5cd9db18c95342628a9a3ab521d480a2464e2d4801bb"
+      }
+    },
+    {
+      "id": "bookplate-search",
+      "category": "searchbars",
+      "design": "受理",
+      "reason": "小さい蔵書票状入力と分類札が一枚の薄い紙面に収まり、候補領域を圧迫しない。",
+      "sourceSha256": {
+        "src/parts/searchbars/bookplate-search/markup.html": "a762925b81016ca0324a75eb0d61e9709b8e6dd44a5769fa7e32fd0207f1bd15",
+        "src/parts/searchbars/bookplate-search/meta.json": "8a4c2a635adde820dddc5c40f4fe06088df4b7c98b834b08eb01aa4d5ac97bda",
+        "src/parts/searchbars/bookplate-search/prompt.md": "6b4cc3232e3da47c378672e9007b30145d5ee345d412687ebb305fee964ce498",
+        "src/parts/searchbars/bookplate-search/react/BookplateSearch.tsx": "35c6ef62e40f71eb3b1e97798cb1269fc035dae888a51667386848fb4c0ec2e8",
+        "src/parts/searchbars/bookplate-search/react/Example.tsx": "8184180c8322000d137add172dcbbb78898164bcd2fba83976d5a464a37dd3ab",
+        "src/parts/searchbars/bookplate-search/styles.css": "bdf4cb6eea1f1a7d8bbc196086fbdcb5fc32ffc541532d22fe251ddf2ed383a8",
+        "src/parts/searchbars/bookplate-search/usage.md": "2c453c417c38af2e88c0d63c8884cce8125e055e69f2df50adfca83fbf727be7",
+        "src/parts/searchbars/bookplate-search/vanilla/index.html": "24d7f607b75a3cbc83da28c2586f4af8f22b322e2d261b867f2dec9805c30046",
+        "src/parts/searchbars/bookplate-search/vanilla/init.ts": "f2df633aae4ba87f3cb2a1958bb8b9af4775f3fe7398bd00caea4aef202793fe",
+        "src/parts/searchbars/bookplate-search/vanilla/main.ts": "49ca56b7fd4a4169cf5c5cd9db18c95342628a9a3ab521d480a2464e2d4801bb"
+      }
+    },
+    {
+      "id": "capped-rail-search",
+      "category": "searchbars",
+      "design": "受理",
+      "reason": "検索入力だけを両端の保持縁で支え、結果の背景を分けて過剰な模型を作らない。",
+      "sourceSha256": {
+        "src/parts/searchbars/capped-rail-search/markup.html": "11f4bfa4d5e4da8669a2eda8662e37907e9130bbbeeecb1665e71e26097e79c1",
+        "src/parts/searchbars/capped-rail-search/meta.json": "63a0d41e641fbcb0692e967c0b0813c104428b3a340cae405155e9f0e29c6513",
+        "src/parts/searchbars/capped-rail-search/prompt.md": "a8e61c94cefa8c8ab00d572c1cc2fec887af575bd50c38de54905bf0310cf903",
+        "src/parts/searchbars/capped-rail-search/react/CappedRailSearch.tsx": "9123d8d633f9ddc3162427053efa5e5c2770780b999af32ccb46a9da7d5ff2c0",
+        "src/parts/searchbars/capped-rail-search/react/Example.tsx": "5681ad572eb86d339a2c66fbb5d758670108b35310268db25a790234ada03179",
+        "src/parts/searchbars/capped-rail-search/styles.css": "7150873c9e757590207aa41aa4a97609985336a1c4f898976dbf0b8550164097",
+        "src/parts/searchbars/capped-rail-search/usage.md": "5cfbe913a52538943612fadfa6c9567e00354966fbeca1689f239c02ca6fa6c3",
+        "src/parts/searchbars/capped-rail-search/vanilla/index.html": "2c28bd74721cb52fe336274597288fda7820092935bab5bc5e5335410cbaf4dc",
+        "src/parts/searchbars/capped-rail-search/vanilla/init.ts": "f2df633aae4ba87f3cb2a1958bb8b9af4775f3fe7398bd00caea4aef202793fe",
+        "src/parts/searchbars/capped-rail-search/vanilla/main.ts": "49ca56b7fd4a4169cf5c5cd9db18c95342628a9a3ab521d480a2464e2d4801bb"
+      }
+    },
+    {
+      "id": "filter-shelf-search",
+      "category": "searchbars",
+      "design": "受理",
+      "reason": "実scopeを短い支持棚へ置く構成。結果列の行間を支配せず、機能に材料を結び付ける。",
+      "sourceSha256": {
+        "src/parts/searchbars/filter-shelf-search/markup.html": "a23e953e392dc4f3dd1977675c11fa854e8031f76dcabef539af82729c1cb43c",
+        "src/parts/searchbars/filter-shelf-search/meta.json": "66ee2441ae126a759f634897a4268024efbfe0fae5579ded0d5f4ac4e4a6d67e",
+        "src/parts/searchbars/filter-shelf-search/prompt.md": "ef033ad345b26d423d3f0bcc8290d94cb962d4fccd9dc52150617fe833f79ae9",
+        "src/parts/searchbars/filter-shelf-search/react/Example.tsx": "a699ddabb06550d3e4eede743f7f7bc352fedcba88ede0f1e925513edfc8c1b8",
+        "src/parts/searchbars/filter-shelf-search/react/FilterShelfSearch.tsx": "3216d5b2a2866c6ccdc52a69f13eed8c0215f6e8bbed721faf44cab038899a39",
+        "src/parts/searchbars/filter-shelf-search/styles.css": "ea80776625d3fc506ea68af4cb6e877c0a4ca5f9b617577c3474187d23b68c8e",
+        "src/parts/searchbars/filter-shelf-search/usage.md": "e4f6e141eb89b02c96869787cf549714cf49cc05a4297ce07e4f234c25f06a6d",
+        "src/parts/searchbars/filter-shelf-search/vanilla/index.html": "c85dd4ea992422ca83211daf27589c9490f8256d83cd5374022da3ba51764f24",
+        "src/parts/searchbars/filter-shelf-search/vanilla/init.ts": "f2df633aae4ba87f3cb2a1958bb8b9af4775f3fe7398bd00caea4aef202793fe",
+        "src/parts/searchbars/filter-shelf-search/vanilla/main.ts": "49ca56b7fd4a4169cf5c5cd9db18c95342628a9a3ab521d480a2464e2d4801bb"
+      }
+    },
+    {
+      "id": "angled-index-search",
+      "category": "searchbars",
+      "design": "受理",
+      "reason": "浅い外角と実scopeの索引面が独自性を作り、候補本文の面は静かに保つ。",
+      "sourceSha256": {
+        "src/parts/searchbars/angled-index-search/markup.html": "287a70f8336fdc0de8017c5b1cf7a3091fc4f54783b0bf18d0853b376d8953cd",
+        "src/parts/searchbars/angled-index-search/meta.json": "0fdd92b4a117c6cb2d4707a467857b59a57abe61703c7ec81d393fc331a549f0",
+        "src/parts/searchbars/angled-index-search/prompt.md": "24ece69048a2da0daf5208ad1d299a3b2bc367733d0730e5fa49d8c749c4b18b",
+        "src/parts/searchbars/angled-index-search/react/AngledIndexSearch.tsx": "20491c40aeeb26c9c3abe9e5410a1b84d6fa458b81b8015d2fe4710c4dac2634",
+        "src/parts/searchbars/angled-index-search/react/Example.tsx": "5e351e735a1f3e556ebaac9a94ca5572bad26515c2a73e55369504be1007472b",
+        "src/parts/searchbars/angled-index-search/styles.css": "2985faaca6890236e78fe7d38a9a578d2cdd2b89087ccab58af86c9724eaf6f0",
+        "src/parts/searchbars/angled-index-search/usage.md": "299ac9f7132fd345f76dc6c39269d3afcd808a3f8e7bf94e78e38b4c77673946",
+        "src/parts/searchbars/angled-index-search/vanilla/index.html": "b97b6713e453eed508c7bca6e157efec2679e3bd39f967b28cd38399e253a0a7",
+        "src/parts/searchbars/angled-index-search/vanilla/init.ts": "f2df633aae4ba87f3cb2a1958bb8b9af4775f3fe7398bd00caea4aef202793fe",
+        "src/parts/searchbars/angled-index-search/vanilla/main.ts": "49ca56b7fd4a4169cf5c5cd9db18c95342628a9a3ab521d480a2464e2d4801bb"
+      }
+    },
+    {
+      "id": "switch-register-search",
+      "category": "searchbars",
+      "design": "受理",
+      "reason": "実scopeをレジスターのキー面へ集約し、暗い入力窓から候補へ情報が連続する。",
+      "sourceSha256": {
+        "src/parts/searchbars/switch-register-search/markup.html": "c65a1ce797360c14ef67db404a535cc7e7d2a50b7b535ce9d48ed60ae6a97fe2",
+        "src/parts/searchbars/switch-register-search/meta.json": "c1a8d25cd586cd07d497c65e386a401de2157e46e3a19bb821d79444269df8f8",
+        "src/parts/searchbars/switch-register-search/prompt.md": "076bacd38edf3a2d7f76d5a0b2c4ae79081f6ae0221ed70e29c9c1c9407c8430",
+        "src/parts/searchbars/switch-register-search/react/Example.tsx": "5ba16a575e56f242b49b20385d54ae65d87df26dc8d27c958fe15aefa3ebef0d",
+        "src/parts/searchbars/switch-register-search/react/SwitchRegisterSearch.tsx": "4264b6d0a7c890d979fde0294045b781d6e15bbd3907e1d13d3b192d443cafd7",
+        "src/parts/searchbars/switch-register-search/styles.css": "038ec481af143d5daef6ef89839e14c3b696240a8a4a7b01cc1634cf61aa2c4a",
+        "src/parts/searchbars/switch-register-search/usage.md": "d4bc69a9779dbe973fb94a0e293b0f6800043edca5273b978c555d9ca96ced33",
+        "src/parts/searchbars/switch-register-search/vanilla/index.html": "f291576533bb9ce5133d1aeeb9b051ef0a55e050693222bcaecc0607b2f91281",
+        "src/parts/searchbars/switch-register-search/vanilla/init.ts": "f2df633aae4ba87f3cb2a1958bb8b9af4775f3fe7398bd00caea4aef202793fe",
+        "src/parts/searchbars/switch-register-search/vanilla/main.ts": "49ca56b7fd4a4169cf5c5cd9db18c95342628a9a3ab521d480a2464e2d4801bb"
+      }
+    }
+  ],
+  "functional": {
+    "wizardConditions": 288,
+    "searchConditions": 160,
+    "engines": [
+      "Chromium",
+      "Playwright WebKit 27.2（Linux）"
+    ],
+    "widths": [
+      400,
+      320
+    ],
+    "actualWidths": [
+      360,
+      280
+    ],
+    "directions": [
+      "LTR",
+      "RTL"
+    ],
+    "scales": [
+      1,
+      0.75
+    ],
+    "pageErrors": 0,
+    "executionFailures": 0
+  },
+  "limits": "R1操作448条件と、修正7件112条件・Ticket16条件・Notched8条件を区別。共通forcedは統合レビューの全48+15へ記録。React/配布/実Safariは本記録の範囲外。",
+  "deltaValidation": {
+    "sevenWizardConditions": 112,
+    "notchedErrorConditions": 8,
+    "pageErrors": 0,
+    "executionFailures": 0
+  }
+}
