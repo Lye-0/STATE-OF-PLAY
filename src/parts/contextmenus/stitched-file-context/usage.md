@@ -1,6 +1,6 @@
-# Mulberry Binding
+# Reading Spines
 
-大きな紙模型をなくし、実文書名と操作キーを桑の実色の小さな綴じ口へ揃えるメニュー。
+実操作名を細い縦組の読取面へ組むメニュー。ファイル模型を作らず、実際の文字とshortcutを並べた小さな背表紙として扱う。長文や欧文は横組へ戻る。
 
 ## 組み込み
 本体フォルダーを既存のコンポーネント置き場へ配置してください。Reactは`StitchedFileContext`、通常サイトは`init(root, options)`を使用します。CSSとinternalの必要ファイルを一緒に配置してください。デモ文言やデータは変更できます。examplesとpreviewは実行時に不要です。
@@ -23,3 +23,6 @@
 
 ## 既存要素への接続
 `targetElement` に既存の行・カード等のHTMLElementを渡すと、展示用の対象枠を隠してその要素へ接続します。内部コンテンツは変更しません。対象はキーボードからも到達できるようにし、タッチ用のボタンからはAPIの`open()`を使ってください。`update({targetElement: null})`で標準表示へ戻せます。
+
+
+短いCJKラベルは縦のspineとして並びます。欧文や長文は通常の横組へ戻ります。 `setPaused(true)` と `prefers-reduced-motion` を尊重します。

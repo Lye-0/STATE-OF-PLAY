@@ -1,6 +1,6 @@
-# Index Pocket Context
+# Action Pocket
 
-索引紙を浅いポケットに差し込む操作面。紙の上端と前側の口を分け、中央の切欠きから紙が見える関係を作る。
+主操作と補助操作を異なる大きさの実候補面へ収める、小さなアクションポケット。
 
 ## 組み込み
 本体フォルダーを既存のコンポーネント置き場へ配置してください。Reactは`IndexPocketContext`、通常サイトは`init(root, options)`を使用します。CSSとinternalの必要ファイルを一緒に配置してください。デモ文言やデータは変更できます。examplesとpreviewは実行時に不要です。

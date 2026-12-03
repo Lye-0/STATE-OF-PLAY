@@ -1,6 +1,6 @@
-# Inspection Card Context
+# Inspection Menu
 
-各行の白丸と丸い片端を廃止し、実状態glyphを一つの深い検査溝へ並べる。64pxの溝の片側に16pxの断面、反対側に20pxの開口を置き、実名称・説明・分類は連続した不透明な紙へ読む。checkedの実小面だけが溝を塞ぎ、普通のactionには偽のチェックを作らない。disabledも面を透過させず、native状態と文字色で区別する。
+実glyph・名前・shortcutを同じ照合軸へ揃える明色メニュー。大きな台紙や強い青の塗りをなくし、選択の薄い光と鮮明な字面を保つ。
 
 ## 組み込み
 本体フォルダーを既存のコンポーネント置き場へ配置してください。Reactは`InspectionCardContext`、通常サイトは`init(root, options)`を使用します。CSSとinternalの必要ファイルを一緒に配置してください。デモ文言やデータは変更できます。examplesとpreviewは実行時に不要です。
@@ -23,3 +23,8 @@
 
 ## 既存要素への接続
 `targetElement` に既存の行・カード等のHTMLElementを渡すと、展示用の対象枠を隠してその要素へ接続します。内部コンテンツは変更しません。対象はキーボードからも到達できるようにし、タッチ用のボタンからはAPIの`open()`を使ってください。`update({targetElement: null})`で標準表示へ戻せます。
+
+
+## この意匠の追加操作
+
+`hierarchyPreview` を既定にし、実ancestorと子候補の比較面を開きます。長文は一列で読み、存在しない階層は表示しません。
