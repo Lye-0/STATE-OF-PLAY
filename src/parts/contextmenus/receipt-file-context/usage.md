@@ -1,6 +1,6 @@
-# Action Receipt
+# Feed and Select
 
-実ショートカットを上段、操作名を下段に読む小さな二列のレシート。
+実操作の印字面を選択位置へ送り出す。実行した内容だけが対象の下へ残る、小さな紙送りのメニュー。
 
 ## 組み込み
 本体フォルダーを既存のコンポーネント置き場へ配置してください。Reactは`ReceiptFileContext`、通常サイトは`init(root, options)`を使用します。CSSとinternalの必要ファイルを一緒に配置してください。デモ文言やデータは変更できます。examplesとpreviewは実行時に不要です。
