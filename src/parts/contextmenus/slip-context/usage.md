@@ -1,6 +1,6 @@
-# Contrast Tabs
+# Context Shelf
 
-実actionと状態群を黒と橙の操作タブへ組み、文字・実shortcut・checkedの印が一つの強い小さな面で読めるメニュー。
+実操作を上段の短いツール群へ、実状態を下段の照合列へ組むメニュー。強い橙のタブを外し、静かな青灰の一体面で扱う。
 
 ## 組み込み
 本体フォルダーを既存のコンポーネント置き場へ配置してください。Reactは`SlipContext`、通常サイトは`init(root, options)`を使用します。CSSとinternalの必要ファイルを一緒に配置してください。デモ文言やデータは変更できます。examplesとpreviewは実行時に不要です。

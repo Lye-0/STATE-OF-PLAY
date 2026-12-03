@@ -3,7 +3,7 @@ import React from 'react';
 import {ContextView,type ContextProps} from '../../../../shared/workbench/context-view';
 import '../styles.css';
 export type { ContextProps as OrbitContextProps };
-/** 実際のaction数と順序で操作片を円環へ置き、中央に実対象を示すメニュー。長文・分類付き・多数項目は読める一覧へ、短い画面は小さいキー列へ切り替わる。 */
+/** 静かな紫灰色の操作片が二つの流れへ分かれるメニュー。小さな浮遊と滑らかな押し戻りを持ち、長文は読みやすい連続面へ戻る。 */
 export default function OrbitContext(props:ContextProps) {
  return <ContextView {...props} skin="orbit-context" />;
 }

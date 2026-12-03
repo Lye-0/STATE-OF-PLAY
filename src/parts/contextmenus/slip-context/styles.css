@@ -1,6 +1,6 @@
 @import "../../../shared/workbench/base.css";
-/* 実actionと状態群を黒と橙の操作タブへ組み、文字・実shortcut・checkedの印が一つの強い小さな面で読めるメニュー。 */
-.sop-wb.sop-slip-context.sop-slip-context{--paper:#fff1d8;--ink:#20232e;--muted:#5d514d;--accent:#c34c28;--edge:#c3a78c;--danger:#a3273d;--wb-bg:var(--paper);--wb-surface:var(--paper);--wb-ink:var(--ink);--wb-muted:var(--muted);--wb-accent:var(--accent);--wb-line:var(--edge);--wb-soft:color-mix(in srgb,var(--accent) 12%,var(--paper));--wb-radius:4px;width:100%;max-width:520px;min-width:0;color:var(--ink);color-scheme:light;container-type:inline-size;isolation:isolate;overflow-wrap:anywhere}
+/* 実操作を上段の短いツール群へ、実状態を下段の照合列へ組むメニュー。強い橙のタブを外し、静かな青灰の一体面で扱う。 */
+.sop-wb.sop-slip-context.sop-slip-context{--paper:#19242e;--ink:#edf1f3;--muted:#b5c0c9;--accent:#acbecd;--edge:#465461;--danger:#ffbdb1;--wb-bg:var(--paper);--wb-surface:var(--paper);--wb-ink:var(--ink);--wb-muted:var(--muted);--wb-accent:var(--accent);--wb-line:var(--edge);--wb-soft:color-mix(in srgb,var(--accent) 12%,var(--paper));--wb-radius:4px;width:100%;max-width:520px;min-width:0;color:var(--ink);color-scheme:dark;container-type:inline-size;isolation:isolate;overflow-wrap:anywhere}
 .sop-wb.sop-slip-context.sop-slip-context *,.sop-wb.sop-slip-context.sop-slip-context *::before,.sop-wb.sop-slip-context.sop-slip-context *::after{box-sizing:border-box}
 .sop-wb.sop-slip-context.sop-slip-context .wb-art,.sop-wb.sop-slip-context.sop-slip-context .wb-context-object i{display:none}
 .sop-wb.sop-slip-context.sop-slip-context .wb-context-target{position:relative;isolation:isolate;display:grid;grid-template-columns:28px minmax(0,1fr) 44px;align-items:center;gap:13px;min-width:0;min-height:94px;padding:14px;border:1px solid var(--edge);border-radius:4px;background:var(--paper);overflow:visible;box-shadow:none;transform:none}
@@ -51,30 +51,34 @@
 .sop-wb.sop-slip-context.sop-slip-context :is(button,[tabindex]):focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .sop-wb.sop-slip-context.sop-slip-context .wb-context-items button[role]:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 .sop-wb.sop-slip-context.sop-slip-context button:disabled{opacity:.5;cursor:default}
-.sop-wb.sop-slip-context.sop-slip-context .wb-context-target{background:#fff1d8;border:0;border-inline-start:7px solid #c34c28;border-radius:0;box-shadow:0 3px 0 #b99d83}
-.sop-wb.sop-slip-context.sop-slip-context .wb-context-object{color:#c34c28}
-.sop-wb.sop-slip-context.sop-slip-context .wb-context-open{background:#20232e;color:#fff1d8;border:0;border-bottom:4px solid #bc502d;border-radius:2px}
-.sop-wb.sop-slip-context.sop-slip-context .wb-context-panel{width:360px;border:0;border-inline-start:7px solid #c34c28;border-radius:0;background:#fff1d8;box-shadow:4px 5px 0 #301e293d,0 20px 60px #0006}
-.sop-wb.sop-slip-context.sop-slip-context .wb-context-heading{border-bottom:2px solid #20232e;color:#3c2a2d;font:600 12px/1.7 Arial,"Yu Gothic",sans-serif}
-.sop-wb.sop-slip-context.sop-slip-context .wb-context-subject{color:#6a4a3c}
-.sop-wb.sop-slip-context.sop-slip-context .wb-context-batch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:0;margin:0}
-.sop-wb.sop-slip-context.sop-slip-context .wb-context-batch:has(>button:nth-child(3 of button)){grid-template-columns:repeat(3,minmax(0,1fr))}
-.sop-wb.sop-slip-context.sop-slip-context .wb-menu-group{grid-column:1/-1}
-.sop-wb.sop-slip-context.sop-slip-context .wb-context-items button[role]{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto;gap:5px;min-height:88px;padding:9px 7px;align-items:start;text-align:start;border:0;border-bottom:4px solid #a78771;border-radius:0;background:#ead7b8;box-shadow:inset 0 1px #fffbea}
-.sop-wb.sop-slip-context.sop-slip-context .wb-menu-glyph{grid-column:1;grid-row:1;width:24px;height:23px;color:#a8442c}
-.sop-wb.sop-slip-context.sop-slip-context .wb-menu-copy{grid-column:1;grid-row:2}
-.sop-wb.sop-slip-context.sop-slip-context .wb-menu-copy strong{font:700 14px/1.6 Arial,"Yu Gothic",sans-serif;letter-spacing:-.02em}
-.sop-wb.sop-slip-context.sop-slip-context .wb-context-items kbd,.sop-wb.sop-slip-context.sop-slip-context .wb-menu-chevron{grid-column:1;grid-row:3;justify-self:end;color:#503c34;border:0;border-radius:0;padding:0;font-size:9px}
-.sop-wb.sop-slip-context.sop-slip-context .wb-context-items button[role]::before{inset:0;opacity:0;background:#20232e;box-shadow:inset 0 -4px #c34c28;clip-path:inset(0 100% 0 0)}
-.sop-wb.sop-slip-context.sop-slip-context .wb-context-items button[role]:focus::before,.sop-wb.sop-slip-context.sop-slip-context .wb-context-items button[role]:hover::before{opacity:1;clip-path:inset(0)}
-.sop-wb.sop-slip-context.sop-slip-context .wb-context-items button[role]:is(:focus,:hover) .wb-menu-copy strong{color:#fff3dc}
-.sop-wb.sop-slip-context.sop-slip-context .wb-context-items button[role]:is(:focus,:hover) .wb-menu-copy small{color:#e1cbb8}
-.sop-wb.sop-slip-context.sop-slip-context .wb-context-items button[role]:is(:focus,:hover) kbd,.sop-wb.sop-slip-context.sop-slip-context .wb-context-items button[role]:is(:focus,:hover) .wb-menu-chevron{color:#ffc59a}
-.sop-wb.sop-slip-context.sop-slip-context .wb-context-items [aria-checked=true] .wb-menu-glyph{background:#20232e;color:#fff1d8;border-radius:0;box-shadow:3px 3px 0 #bf522d}
-.sop-wb.sop-slip-context.sop-slip-context .wb-context-items button[role]:is(:focus,:hover) .wb-menu-glyph{color:#ffb879}
-.sop-wb.sop-slip-context.sop-slip-context .wb-context-items [data-danger=true] .wb-menu-copy strong,.sop-wb.sop-slip-context.sop-slip-context .wb-context-items [data-danger=true] .wb-menu-glyph{color:#9b2c36}
-.sop-wb.sop-slip-context.sop-slip-context .wb-context-items [data-danger=true]:is(:focus,:hover) .wb-menu-copy strong,.sop-wb.sop-slip-context.sop-slip-context .wb-context-items [data-danger=true]:is(:focus,:hover) .wb-menu-glyph{color:#ffb9ab}
-.sop-wb.sop-slip-context.sop-slip-context .wb-context-separator{height:2px;margin:7px 0;background:#c3a78c}
+.sop-wb.sop-slip-context.sop-slip-context .wb-context-target{min-height:93px;border:1px solid color-mix(in srgb,var(--ink) 15%,transparent);border-radius:12px;background:linear-gradient(130deg,color-mix(in srgb,var(--accent) 6%,var(--paper)),var(--paper));padding:15px}
+.sop-wb.sop-slip-context.sop-slip-context .wb-context-open{border-radius:50%;border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);background:color-mix(in srgb,var(--accent) 10%,var(--paper));transition:scale .18s}
+.sop-wb.sop-slip-context.sop-slip-context .wb-context-open:active{scale:.95}
+.sop-wb.sop-slip-context.sop-slip-context .wb-context-panel{width:300px;padding:8px;border-radius:13px;border:1px solid color-mix(in srgb,var(--ink) 19%,transparent);background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 5%,var(--paper)),var(--paper));box-shadow:0 24px 70px #03080c66,inset 0 1px color-mix(in srgb,var(--ink) 7%,transparent)}
+.sop-wb.sop-slip-context.sop-slip-context .wb-context-subject{font-size:10px;padding:7px 10px 0}
+.sop-wb.sop-slip-context.sop-slip-context .wb-context-heading{font-size:11px;padding:5px 9px 8px;border-color:color-mix(in srgb,var(--ink) 13%,transparent)}
+.sop-wb.sop-slip-context.sop-slip-context .wb-context-items button[role]{min-height:45px;padding:10px 11px;border:0;border-radius:8px;transition:scale .16s cubic-bezier(.23,1,.32,1),box-shadow .2s}
+.sop-wb.sop-slip-context.sop-slip-context .wb-context-items button[role][role]{transition-property:scale,box-shadow!important}
+.sop-wb.sop-slip-context.sop-slip-context .wb-context-items button[role]::before{border-radius:inherit;background:linear-gradient(120deg,color-mix(in srgb,var(--accent) 16%,var(--paper)),color-mix(in srgb,var(--accent) 8%,var(--paper)));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 21%,transparent)}
+.sop-wb.sop-slip-context.sop-slip-context .wb-context-items button[role][role]::before{transition-property:opacity,box-shadow!important;transition-duration:.2s}
+.sop-wb.sop-slip-context.sop-slip-context .wb-menu-copy strong{font-size:13px;font-weight:500}
+.sop-wb.sop-slip-context.sop-slip-context .wb-menu-copy small{font-size:11px;line-height:1.65}
+.sop-wb.sop-slip-context.sop-slip-context .wb-context-items kbd{border:0;font-size:10px;padding:0;color:var(--muted)}
+.sop-wb.sop-slip-context.sop-slip-context .wb-context-items [aria-checked=true] .wb-menu-glyph{background:color-mix(in srgb,var(--accent) 26%,var(--paper));color:var(--ink);border-radius:5px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 18%,transparent)}
+.sop-wb.sop-slip-context.sop-slip-context .wb-context-separator{margin:5px 9px;background:color-mix(in srgb,var(--ink) 12%,transparent)}
+.sop-wb.sop-slip-context.sop-slip-context .wb-menu-group{padding:8px 10px 3px;font-size:9px;letter-spacing:.1em}
+.sop-wb.sop-slip-context.sop-slip-context .wb-context-panel{width:370px;border-radius:12px}
+.sop-wb.sop-slip-context.sop-slip-context .wb-context-items[data-wb-compact=true] .wb-context-batch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border:1px solid #b0bfcc20;border-radius:9px;overflow:hidden;margin-block:7px}
+.sop-wb.sop-slip-context.sop-slip-context .wb-context-items[data-wb-compact=true] .wb-context-batch:has(>button:nth-child(3 of button)){grid-template-columns:repeat(3,minmax(0,1fr))}
+.sop-wb.sop-slip-context.sop-slip-context .wb-context-items[data-wb-compact=true] button[role]{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto;align-items:start;gap:6px;min-height:83px;padding:11px 9px;border:0;border-inline-end:1px solid #b0bfcc16;border-radius:0}
+.sop-wb.sop-slip-context.sop-slip-context .wb-context-items[data-wb-compact=true] .wb-menu-glyph{grid-column:1;grid-row:1}
+.sop-wb.sop-slip-context.sop-slip-context .wb-context-items[data-wb-compact=true] .wb-menu-copy{grid-column:1;grid-row:2}
+.sop-wb.sop-slip-context.sop-slip-context .wb-context-items[data-wb-compact=true] :is(kbd,.wb-menu-chevron){grid-column:1;grid-row:3;justify-self:end;font-size:9px}
+.sop-wb.sop-slip-context.sop-slip-context .wb-context-items[data-wb-compact=true] .wb-menu-copy strong{font-size:12px}
+.sop-wb.sop-slip-context.sop-slip-context .wb-context-items[data-wb-compact=true] .wb-context-separator{display:none}
+.sop-wb.sop-slip-context.sop-slip-context .wb-context-items[data-wb-compact=true] .wb-menu-group{grid-column:1/-1}
+
+.sop-wb.sop-slip-context.sop-slip-context .wb-context-items button[role]:active{scale:.977}
 
 .sop-wb.sop-slip-context.sop-slip-context *,.sop-wb.sop-slip-context.sop-slip-context *::before,.sop-wb.sop-slip-context.sop-slip-context *::after{animation-play-state:var(--wb-play,running)!important}
 @media(prefers-reduced-motion:reduce){.sop-wb.sop-slip-context.sop-slip-context *,.sop-wb.sop-slip-context.sop-slip-context *::before,.sop-wb.sop-slip-context.sop-slip-context *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

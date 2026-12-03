@@ -3,7 +3,7 @@ import React from 'react';
 import {CommandView,type CommandProps} from '../../../../shared/workbench/command-view';
 import '../styles.css';
 export type { CommandProps as ReceiptCommandProps };
-/** 実キーの列と候補本文を黒い複合面でつなぎ、選択された操作のインク面だけが橙の光を返すコマンドパレット。 */
+/** 実コマンドを静かな明色の読み取り票へ組むコマンド。太い黒いキーを外し、実shortcut・名前・結果を端正な等幅のリズムで照合する。 */
 export default function ReceiptCommand(props:CommandProps) {
  return <CommandView {...props} skin="receipt-command" />;
 }
