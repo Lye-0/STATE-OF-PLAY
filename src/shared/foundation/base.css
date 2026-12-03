@@ -91,3 +91,14 @@
 /* Move notification artwork inside a stationary, scrollable stack. */
 @keyframes sop-ff-notice-reveal{from{opacity:0}to{opacity:1}}
 .sop-foundation .ff-hint-panel .ff-action:active{transform:none;box-shadow:inset 0 1px 3px #0002}
+/* Native tag labels shrink inside their own chip; long values never push the delete control out.
+   Glass collections and Sequence own their layouts separately. */
+.sop-foundation[data-foundation=badges]:not(.lgc-root):not(.sop-sequence) .ff-tag{min-width:0;max-width:100%}
+.sop-foundation[data-foundation=badges]:not(.lgc-root):not(.sop-sequence) .ff-tag :is(label,label>span,.ff-tag>span){min-width:0;overflow-wrap:anywhere}
+.sop-foundation[data-foundation=badges]:not(.lgc-root):not(.sop-sequence) .ff-tag label{flex:0 1 auto}
+.sop-foundation[data-foundation=badges]:not(.lgc-root):not(.sop-sequence) .ff-tag>span{min-width:0;overflow-wrap:anywhere}
+.sop-foundation[data-foundation=badges]:not(.lgc-root):not(.sop-sequence) .ff-tag small{min-width:0;max-width:35%;overflow-wrap:anywhere;flex:0 0 auto}
+.sop-foundation[data-foundation=badges]:not(.lgc-root):not(.sop-sequence) .ff-tag button{flex:none}
+/* The collapsed ancestor control remains usable on touch screens; collection artwork stays local. */
+.sop-foundation.sop-foundation[data-foundation=breadcrumbs]:not(.lgc-root) .ff-crumb-more{min-width:40px;min-height:40px}
+.sop-foundation[data-foundation=breadcrumbs]:not(.lgc-root) .ff-breadcrumb :is(a,[aria-current=page]){min-width:0;max-width:100%;overflow-wrap:anywhere}

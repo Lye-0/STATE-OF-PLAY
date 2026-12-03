@@ -22,6 +22,8 @@ export function mountBadges(root:HTMLElement,config:FoundationConfig,options:Fou
  const c=createCore(root,config,options,(value,o)=>tagValue(value,tagChoices(o.items)));itemsRef=c.options.items;
  if(!root.querySelector('.sq-tags'))root.innerHTML=renderBadges(c.options);
  const body=q(root,'[data-tags]'),status=q(root,'[data-sq-status]'),records=new Map<string,RecordItem>(),echoes=new Set<Animation>();let items:Choice[]=[];
+ // StrictMode and explicit destroy/remount reuse the host, not the old controller's records.
+ body.replaceChildren();
  function create(item:Choice,selectable:boolean):RecordItem {
   const node=document.createElement('span');node.className='ff-tag sq-chip';node.dataset.tagKey=item.value;
   const skin=document.createElement('span');skin.className='sq-skin';skin.setAttribute('aria-hidden','true');node.append(skin);
