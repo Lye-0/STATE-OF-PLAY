@@ -3,7 +3,7 @@ import React from 'react';
 import {ColorView,type ColorProps} from '../../../../shared/signature/color-view';
 import '../styles.css';
 export type { ColorProps as OpticalColorDeskProps };
-/** 色相輪の内側に彩度・明度の色面を収めた光学盤。外周で色相、中央で濃さを選び、同じ一色を下の軸と数値へ同期する。 */
+/** 色相環と隣のSVを細い光路で結び、下の三つの測定軸で値を読むカラーピッカー。 */
 export default function OpticalColorDesk(props: ColorProps) {
   return <ColorView {...props} skin="optical-color-desk" />;
 }
