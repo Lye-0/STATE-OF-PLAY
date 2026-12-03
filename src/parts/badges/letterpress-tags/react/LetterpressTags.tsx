@@ -41,7 +41,7 @@ const config: FoundationConfig = {
   ]
 };
 export type LetterpressTagsProps = FoundationProps;
-/** 活字を押した紙と、下端の厚みを持つタグ。書体・微細な紙肌・押し込みの影を揃え、文字の読みやすさを保つ。 */
+/** セリフ体の活字と薄い紙端で、小さな分類を読みやすく示すタグ。 */
 export default forwardRef<HTMLDivElement, LetterpressTagsProps>(function LetterpressTags(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBadges} mountContent={mountBadges}/>;
 });

@@ -1,5 +1,5 @@
 @import "../../../shared/foundation/base.css";
-/* 実名称を上の読む橋、実件数と削除を下の鋳弓へ置く、一体の鋳造の弓形タグ。厚い角丸チップを廃し、左右16pxの支柱と丸く返る64pxの下の鋳面へ、名称の平らな橋が接する。二つの読む位置の間には30px以上の本当の空隙を開ける。任意の長い名称が上の橋を伸ばし、実件数と削除は下の素材面に固定する。選択で輪郭/文字位置は動かない。 */
+/* 浅い紙の型と文字の圧で情報を示し、選択時は面が静かに沈む型押しタグ。 */
 
 .sop-foundation.sop-embossed-label-tags.sop-embossed-label-tags{--paper:#f4ede5;--ink:#645548;--muted:#8b7e70;--accent:#89674a;--edge:#d2bda7;--ff-base:var(--paper);--ff-panel:var(--paper);--ff-ink:var(--ink);--ff-muted:var(--muted);--ff-accent:var(--accent);--ff-line:var(--edge);color:var(--ink);color-scheme:light;width:100%;min-width:0;max-width:min(100%,400px);padding:18px;background:var(--paper);overflow-wrap:anywhere;container-type:inline-size}
 .sop-foundation.sop-embossed-label-tags.sop-embossed-label-tags,.sop-foundation.sop-embossed-label-tags.sop-embossed-label-tags *,.sop-foundation.sop-embossed-label-tags.sop-embossed-label-tags *::before,.sop-foundation.sop-embossed-label-tags.sop-embossed-label-tags *::after{box-sizing:border-box}
@@ -21,28 +21,33 @@
 .sop-foundation.sop-embossed-label-tags.sop-embossed-label-tags [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){.sop-foundation.sop-embossed-label-tags.sop-embossed-label-tags,.sop-foundation.sop-embossed-label-tags.sop-embossed-label-tags *,.sop-foundation.sop-embossed-label-tags.sop-embossed-label-tags *::before,.sop-foundation.sop-embossed-label-tags.sop-embossed-label-tags *::after{animation:none!important;transition:none!important}}
 @media(forced-colors:active){.sop-foundation.sop-embossed-label-tags.sop-embossed-label-tags{--paper:Canvas;--ink:CanvasText;--muted:CanvasText;--accent:Highlight;--ff-base:Canvas;--ff-panel:Canvas;--ff-ink:CanvasText;--ff-muted:CanvasText;color:CanvasText!important;background:Canvas!important}.sop-foundation.sop-embossed-label-tags.sop-embossed-label-tags .ff-tag{color:CanvasText!important;background:Canvas!important;border:1px solid ButtonText!important;box-shadow:none!important}.sop-foundation.sop-embossed-label-tags.sop-embossed-label-tags .ff-tag[data-selected=true]{color:HighlightText!important;background:Highlight!important;forced-color-adjust:none}.sop-foundation.sop-embossed-label-tags.sop-embossed-label-tags .ff-tag button{color:inherit!important}.sop-foundation.sop-embossed-label-tags.sop-embossed-label-tags .ff-tag::before,.sop-foundation.sop-embossed-label-tags.sop-embossed-label-tags .ff-tag::after,.sop-foundation.sop-embossed-label-tags.sop-embossed-label-tags .ff-tags::before,.sop-foundation.sop-embossed-label-tags.sop-embossed-label-tags .ff-tags::after{display:none!important}.sop-foundation.sop-embossed-label-tags.sop-embossed-label-tags .ff-tag:has(input:focus-visible),.sop-foundation.sop-embossed-label-tags.sop-embossed-label-tags .ff-tag:has(button:focus-visible){outline-color:Highlight}}
+.sop-foundation.sop-embossed-label-tags.sop-embossed-label-tags{--paper:#f4eee5;--ink:#735a43;--muted:#99806a;--accent:#876441;--edge:#d2b597;padding:16px;max-width:100%;}
+.sop-foundation.sop-embossed-label-tags.sop-embossed-label-tags .ff-tags{gap:10px 9px;padding:6px 0;align-items:center}
+.sop-foundation.sop-embossed-label-tags.sop-embossed-label-tags .ff-tag{min-height:40px;max-width:100%;padding:2px 9px;gap:6px}
+.sop-foundation.sop-embossed-label-tags.sop-embossed-label-tags .ff-tag label{min-height:36px;flex:0 1 auto;gap:3px}
+.sop-foundation.sop-embossed-label-tags.sop-embossed-label-tags .ff-tag label>span,.sop-foundation.sop-embossed-label-tags.sop-embossed-label-tags .ff-tag>span{gap:5px;font-size:13px}
+.sop-foundation.sop-embossed-label-tags.sop-embossed-label-tags .ff-tag svg{width:13px;height:13px}
+.sop-foundation.sop-embossed-label-tags.sop-embossed-label-tags .ff-tag small{font-size:11px;border-inline-start:1px solid var(--edge);padding-inline-start:6px;max-width:45%}
+.sop-foundation.sop-embossed-label-tags.sop-embossed-label-tags .ff-tag[data-selected=true]{font-weight:600}
+.sop-foundation.sop-embossed-label-tags.sop-embossed-label-tags .ff-tag button{width:32px;height:32px;min-width:32px;min-height:32px}
+.sop-foundation.sop-embossed-label-tags.sop-embossed-label-tags .ff-footnote{margin-top:12px;font-size:11px}
+.sop-foundation.sop-embossed-label-tags.sop-embossed-label-tags .ff-tag{background:#f5e7d0;border-radius:3px;border:1px solid #dbc6a6;box-shadow:inset 0 1px 0 #fff9,0 1px 1px #876a4120;text-shadow:0 1px 0 #fff7}
+.sop-foundation.sop-embossed-label-tags.sop-embossed-label-tags .ff-tag small{border-inline-start-color:#cfb690;font-weight:600}
+.sop-foundation.sop-embossed-label-tags.sop-embossed-label-tags .ff-tag[data-selected=true]{background:#e8d5b6;box-shadow:inset 0 1px 2px #8c70482a;border-color:#baa07a}
+.sop-foundation.sop-embossed-label-tags.sop-embossed-label-tags .ff-tag[data-selected=true] label>span{font-weight:600}
 
-.sop-foundation.sop-embossed-label-tags.sop-embossed-label-tags{--paper:#f4eee5;--ink:#735a43;--muted:#99806a;--accent:#876441;--edge:#d2b597}
-.sop-foundation.sop-embossed-label-tags.sop-embossed-label-tags .ff-tag{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:36px 12px;padding:0 0 30px;min-height:150px}
-.sop-foundation.sop-embossed-label-tags.sop-embossed-label-tags .ff-tag::before{display:block;inset:16px 0 0;border:16px solid #d3b18b;border-top:0;border-bottom:64px solid #bd9e7c;border-radius:0 0 44% 44%/0 0 40px 40px;background:none}
-.sop-foundation.sop-embossed-label-tags.sop-embossed-label-tags .ff-tag label,.sop-foundation.sop-embossed-label-tags.sop-embossed-label-tags .ff-tag>span{grid-column:1/-1;min-height:60px;padding:16px 22px;background:#f6e7d1;border-top:6px solid #fff6e8;border-bottom:8px solid #d4b696}
-.sop-foundation.sop-embossed-label-tags.sop-embossed-label-tags .ff-tag small{grid-column:1;grid-row:2;margin-inline-start:22px;max-width:100%;font-size:14px}
-.sop-foundation.sop-embossed-label-tags.sop-embossed-label-tags .ff-tag button{grid-column:2;grid-row:2;margin-inline-end:22px}
-.sop-foundation.sop-embossed-label-tags.sop-embossed-label-tags .ff-tag[data-selected=true]::before{border-inline-color:#b58c62;border-bottom-color:#a98560}
-.sop-foundation.sop-embossed-label-tags.sop-embossed-label-tags .ff-tag[data-selected=true] label,.sop-foundation.sop-embossed-label-tags.sop-embossed-label-tags .ff-tag[data-selected=true]>span{background:#e6cdae;border-bottom-color:#bd966d}
+/* Selected text remains readable */
+.sop-foundation.sop-embossed-label-tags.sop-embossed-label-tags .ff-tag[data-selected=true]{color:var(--ink)}
+.sop-foundation.sop-embossed-label-tags.sop-embossed-label-tags .ff-footnote{color:var(--ink)}
 
-/* 件数・削除のない札は空の下段を作らず、同じ鋳材の短い返端へ収める。 */
-.sop-foundation.sop-embossed-label-tags.sop-embossed-label-tags .ff-tag:not(:has(small)):not(:has(button)){display:block;min-height:0;padding:0 0 10px}
-.sop-foundation.sop-embossed-label-tags.sop-embossed-label-tags .ff-tag:not(:has(small)):not(:has(button))::before{inset:16px 0 0;border-inline-width:10px;border-bottom-width:10px;border-radius:0 0 40% 40%/0 0 12px 12px}
-.sop-foundation.sop-embossed-label-tags.sop-embossed-label-tags .ff-tag small{justify-self:center;margin-inline-start:0}
-@media(forced-colors:active){.sop-foundation.sop-embossed-label-tags.sop-embossed-label-tags .ff-tag{gap:12px;min-height:0;padding:10px}.sop-foundation.sop-embossed-label-tags.sop-embossed-label-tags .ff-tag label,.sop-foundation.sop-embossed-label-tags.sop-embossed-label-tags .ff-tag>span{background:Canvas!important;color:CanvasText!important;border-color:ButtonText!important}.sop-foundation.sop-embossed-label-tags.sop-embossed-label-tags .ff-tag[data-selected=true] label,.sop-foundation.sop-embossed-label-tags.sop-embossed-label-tags .ff-tag[data-selected=true]>span{background:Highlight!important;color:HighlightText!important;border-color:Highlight!important}.sop-foundation.sop-embossed-label-tags.sop-embossed-label-tags .ff-tag small{color:inherit!important}.sop-foundation.sop-embossed-label-tags.sop-embossed-label-tags .ff-tag:not(:has(small)):not(:has(button)){padding:10px}}
-
-/* 鋳弓の下段は明るい素材面専用の濃い読む色。 */
-.sop-foundation.sop-embossed-label-tags.sop-embossed-label-tags .ff-tag small,.sop-foundation.sop-embossed-label-tags.sop-embossed-label-tags .ff-tag button{color:#21190f}
-@media(forced-colors:active){.sop-foundation.sop-embossed-label-tags.sop-embossed-label-tags .ff-tag small,.sop-foundation.sop-embossed-label-tags.sop-embossed-label-tags .ff-tag button{color:inherit!important}}
-
-/* 短名称/9桁件数/削除でも鋳弓の外周へ文字を寄せない。 */
-.sop-foundation.sop-embossed-label-tags.sop-embossed-label-tags .ff-tag:has(small,button){padding-inline:20px}
-.sop-foundation.sop-embossed-label-tags.sop-embossed-label-tags .ff-tag:has(small,button) label,.sop-foundation.sop-embossed-label-tags.sop-embossed-label-tags .ff-tag:has(small,button)>span{width:calc(100% + 40px);max-width:none;margin-inline:-20px}
-.sop-foundation.sop-embossed-label-tags.sop-embossed-label-tags .ff-tag:has(small,button) button{margin-inline-end:0}
-@media(forced-colors:active){.sop-foundation.sop-embossed-label-tags.sop-embossed-label-tags .ff-tag:has(small,button){padding-inline:10px}.sop-foundation.sop-embossed-label-tags.sop-embossed-label-tags .ff-tag:has(small,button) label,.sop-foundation.sop-embossed-label-tags.sop-embossed-label-tags .ff-tag:has(small,button)>span{width:100%;max-width:100%;margin-inline:0}}
+/* Material supports the label */
+.sop-foundation.sop-embossed-label-tags.sop-embossed-label-tags{--ink:#62482f}
+.sop-foundation.sop-embossed-label-tags.sop-embossed-label-tags .ff-tag{padding:4px 10px;background:none;border:0;box-shadow:none}
+.sop-foundation.sop-embossed-label-tags.sop-embossed-label-tags .ff-tag::before{display:block;inset:0;border-radius:3px;background:linear-gradient(155deg,#fff1d9,#efddbd);box-shadow:inset 0 1px 1px #fff9,inset 0 -1px 2px #9a754940,0 1px 1px #876a4130}
+.sop-foundation.sop-embossed-label-tags.sop-embossed-label-tags .ff-tag::after{display:block;inset:3px;border:1px solid #d7ba8f66;border-radius:2px;box-shadow:0 1px 0 #fff8}
+.sop-foundation.sop-embossed-label-tags.sop-embossed-label-tags .ff-tag label>span{font-weight:600;text-shadow:0 1px 0 #fff9,0 -1px 0 #8c704830}
+.sop-foundation.sop-embossed-label-tags.sop-embossed-label-tags .ff-tag small{text-shadow:0 1px 0 #fff9,0 -1px 0 #8c704830}
+.sop-foundation.sop-embossed-label-tags.sop-embossed-label-tags .ff-tag[data-selected=true]{background:none;border:0;box-shadow:none}
+.sop-foundation.sop-embossed-label-tags.sop-embossed-label-tags .ff-tag[data-selected=true]::before{background:linear-gradient(#e3ccaa,#efddbd);box-shadow:inset 1px 2px 3px #9a754942,0 1px 0 #fffe}
+.sop-foundation.sop-embossed-label-tags.sop-embossed-label-tags .ff-tag[data-selected=true]::after{border-color:#c6a67b77;box-shadow:inset 0 1px 0 #b3926420,0 1px 0 #fff8}
+@media(forced-colors:active){.sop-foundation.sop-embossed-label-tags.sop-embossed-label-tags .ff-tag{border:1px solid ButtonText!important}}

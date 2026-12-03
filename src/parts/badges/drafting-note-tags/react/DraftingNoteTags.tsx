@@ -41,7 +41,7 @@ const config: FoundationConfig = {
   ]
 };
 export type DraftingNoteTagsProps = FoundationProps;
-/** 細い製図の補助線に揃えた小さな札。大きな十字を除き、紙面の切り欠きと文字の基準位置を示す。 */
+/** 外縁の細い製図線と小さな注記面で、文字を主役にしたタグ。 */
 export default forwardRef<HTMLDivElement, DraftingNoteTagsProps>(function DraftingNoteTags(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBadges} mountContent={mountBadges}/>;
 });

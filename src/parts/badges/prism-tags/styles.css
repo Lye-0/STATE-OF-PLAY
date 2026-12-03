@@ -1,7 +1,13 @@
-/* Prism Tags · SEQUENCE. 多面体の縁が分かれ、文字の背後で色の面が重なり直します。 */
+/* 結晶の切り角と色の動きを残し、文字面を横切る硬い稜線を弱めたタグ。 */
 @import "../../../shared/foundation/base.css";
 @import "../../../shared/foundation/sequence/style.css";
 .sop-foundation.sop-sequence.sop-prism-tags {
   --sq-bg: #212837; --sq-ink: #e9e7f2; --sq-muted: #b5b4c9;
   --sq-a: #c6bce7; --sq-b: #acd9d2; --sq-line: color-mix(in srgb,#c6bce7,transparent 66%);
 }
+
+/* Label priority */
+.sop-foundation.sop-prism-tags.sop-prism-tags.sop-sequence .sq-chip>.sq-skin>svg>path:not(:first-of-type){opacity:.22}
+.sop-foundation.sop-prism-tags.sop-prism-tags.sop-sequence .sq-chip>.sq-skin>svg>path[stroke-width]{opacity:.18}
+/* Keep the moving central reflection below the contrast of the reading plane. */
+.sop-foundation.sop-prism-tags.sop-prism-tags.sop-sequence .sq-chip>.sq-skin>svg>path[opacity]{opacity:.035}

@@ -1,5 +1,5 @@
 @import "../../../shared/foundation/base.css";
-/* 活字を押した紙と、下端の厚みを持つタグ。書体・微細な紙肌・押し込みの影を揃え、文字の読みやすさを保つ。 */
+/* セリフ体の活字と薄い紙端で、小さな分類を読みやすく示すタグ。 */
 
 .sop-foundation.sop-letterpress-tags.sop-letterpress-tags{--paper:#f4ede5;--ink:#645548;--muted:#8b7e70;--accent:#89674a;--edge:#d2bda7;--ff-base:var(--paper);--ff-panel:var(--paper);--ff-ink:var(--ink);--ff-muted:var(--muted);--ff-accent:var(--accent);--ff-line:var(--edge);color:var(--ink);color-scheme:light;width:100%;min-width:0;max-width:min(100%,400px);padding:18px;background:var(--paper);overflow-wrap:anywhere;container-type:inline-size}
 .sop-foundation.sop-letterpress-tags.sop-letterpress-tags,.sop-foundation.sop-letterpress-tags.sop-letterpress-tags *,.sop-foundation.sop-letterpress-tags.sop-letterpress-tags *::before,.sop-foundation.sop-letterpress-tags.sop-letterpress-tags *::after{box-sizing:border-box}
@@ -21,21 +21,21 @@
 .sop-foundation.sop-letterpress-tags.sop-letterpress-tags [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){.sop-foundation.sop-letterpress-tags.sop-letterpress-tags,.sop-foundation.sop-letterpress-tags.sop-letterpress-tags *,.sop-foundation.sop-letterpress-tags.sop-letterpress-tags *::before,.sop-foundation.sop-letterpress-tags.sop-letterpress-tags *::after{animation:none!important;transition:none!important}}
 @media(forced-colors:active){.sop-foundation.sop-letterpress-tags.sop-letterpress-tags{--paper:Canvas;--ink:CanvasText;--muted:CanvasText;--accent:Highlight;--ff-base:Canvas;--ff-panel:Canvas;--ff-ink:CanvasText;--ff-muted:CanvasText;color:CanvasText!important;background:Canvas!important}.sop-foundation.sop-letterpress-tags.sop-letterpress-tags .ff-tag{color:CanvasText!important;background:Canvas!important;border:1px solid ButtonText!important;box-shadow:none!important}.sop-foundation.sop-letterpress-tags.sop-letterpress-tags .ff-tag[data-selected=true]{color:HighlightText!important;background:Highlight!important;forced-color-adjust:none}.sop-foundation.sop-letterpress-tags.sop-letterpress-tags .ff-tag button{color:inherit!important}.sop-foundation.sop-letterpress-tags.sop-letterpress-tags .ff-tag::before,.sop-foundation.sop-letterpress-tags.sop-letterpress-tags .ff-tag::after,.sop-foundation.sop-letterpress-tags.sop-letterpress-tags .ff-tags::before,.sop-foundation.sop-letterpress-tags.sop-letterpress-tags .ff-tags::after{display:none!important}.sop-foundation.sop-letterpress-tags.sop-letterpress-tags .ff-tag:has(input:focus-visible),.sop-foundation.sop-letterpress-tags.sop-letterpress-tags .ff-tag:has(button:focus-visible){outline-color:Highlight}}
+.sop-foundation.sop-letterpress-tags.sop-letterpress-tags{--paper:#f5efdf;--ink:#58442e;--muted:#746149;--accent:#7b5935;--edge:#c8b28b;padding:16px;max-width:100%;}
+.sop-foundation.sop-letterpress-tags.sop-letterpress-tags .ff-tags{gap:10px 9px;padding:6px 0;align-items:center}
+.sop-foundation.sop-letterpress-tags.sop-letterpress-tags .ff-tag{min-height:40px;max-width:100%;padding:2px 9px;gap:6px}
+.sop-foundation.sop-letterpress-tags.sop-letterpress-tags .ff-tag label{min-height:36px;flex:0 1 auto;gap:3px}
+.sop-foundation.sop-letterpress-tags.sop-letterpress-tags .ff-tag label>span,.sop-foundation.sop-letterpress-tags.sop-letterpress-tags .ff-tag>span{gap:5px;font-size:13px}
+.sop-foundation.sop-letterpress-tags.sop-letterpress-tags .ff-tag svg{width:13px;height:13px}
+.sop-foundation.sop-letterpress-tags.sop-letterpress-tags .ff-tag small{font-size:11px;border-inline-start:1px solid var(--edge);padding-inline-start:6px;max-width:45%}
+.sop-foundation.sop-letterpress-tags.sop-letterpress-tags .ff-tag[data-selected=true]{font-weight:600}
+.sop-foundation.sop-letterpress-tags.sop-letterpress-tags .ff-tag button{width:32px;height:32px;min-width:32px;min-height:32px}
+.sop-foundation.sop-letterpress-tags.sop-letterpress-tags .ff-footnote{margin-top:12px;font-size:11px}
+.sop-foundation.sop-letterpress-tags.sop-letterpress-tags .ff-tag{background:#fffbed;border:1px solid #d6c6a7;box-shadow:0 1px 0 #c1aa81;text-shadow:0 1px 0 #fff}
+.sop-foundation.sop-letterpress-tags.sop-letterpress-tags .ff-tag label>span,.sop-foundation.sop-letterpress-tags.sop-letterpress-tags .ff-tag>span{font-family:Georgia,serif;font-weight:600}
+.sop-foundation.sop-letterpress-tags.sop-letterpress-tags .ff-tag[data-selected=true]{background:#eee0c5;border-bottom-color:#987950;box-shadow:0 2px 0 #987950}
+.sop-foundation.sop-letterpress-tags.sop-letterpress-tags .ff-tag[data-selected=true] label>span{font-weight:600}
 
-.sop-foundation.sop-letterpress-tags.sop-letterpress-tags{--paper:#f6eedc;--ink:#725638;--muted:#987e5f;--accent:#8a6038;--edge:#d6bf98}
-.sop-foundation.sop-letterpress-tags.sop-letterpress-tags .ff-tag{padding:12px 14px;min-height:58px;background:#fff9eb;border-top:1px solid #ddc7a0;border-bottom:2px solid #bca174}
-.sop-foundation.sop-letterpress-tags.sop-letterpress-tags .ff-tag label>span,.sop-foundation.sop-letterpress-tags.sop-letterpress-tags .ff-tag>span{font-weight:600}
-.sop-foundation.sop-letterpress-tags.sop-letterpress-tags .ff-tag small{border-inline-start:1px solid #d3b98d;padding-inline-start:9px}
-.sop-foundation.sop-letterpress-tags.sop-letterpress-tags .ff-tag[data-selected=true]{background:#eedcbc;color:#725638;border-bottom-color:#956d3f}
-
-@container(max-width:300px){.sop-foundation.sop-letterpress-tags.sop-letterpress-tags .ff-tag{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 12px}.sop-foundation.sop-letterpress-tags.sop-letterpress-tags .ff-tag label,.sop-foundation.sop-letterpress-tags.sop-letterpress-tags .ff-tag>span{grid-column:1/-1;min-height:36px}.sop-foundation.sop-letterpress-tags.sop-letterpress-tags .ff-tag small{grid-column:1;grid-row:2;max-width:100%;padding:0;border-inline-start:0}.sop-foundation.sop-letterpress-tags.sop-letterpress-tags .ff-tag button{grid-column:2;grid-row:2}}
-
-@media(forced-colors:none){
-
-.sop-foundation.sop-letterpress-tags.sop-letterpress-tags{--paper:#f5efdf;--ink:#58442e;--muted:#746149;--accent:#7b5935;--edge:#c8b28b}
-.sop-foundation.sop-letterpress-tags.sop-letterpress-tags .ff-tag{padding:14px 16px;min-height:68px;border:0;border-inline:2px solid #bca680;border-bottom:5px solid #b59b71;background:radial-gradient(#72593a18 .5px,transparent .8px) 0 0/7px 9px,#fff9e9;box-shadow:inset 0 1px #e5d4b7,inset 0 -1px #fffdf4}
-.sop-foundation.sop-letterpress-tags.sop-letterpress-tags .ff-tag label>span,.sop-foundation.sop-letterpress-tags.sop-letterpress-tags .ff-tag>span{font:600 16px/1.5 Georgia,'Yu Mincho',serif;letter-spacing:.01em;text-shadow:0 1px #fffdf3}
-.sop-foundation.sop-letterpress-tags.sop-letterpress-tags .ff-tag small{font:12px/1.6 ui-monospace,monospace;border-inline-start:1px solid #bba17b;padding-inline-start:9px}
-.sop-foundation.sop-letterpress-tags.sop-letterpress-tags .ff-tag[data-selected=true]{background:#eee1c7;color:#58442e;border-bottom-color:#85633c;box-shadow:inset 0 2px #b9a17b,inset 0 -1px #fff5dc}
-
-}
+/* Selected text remains readable */
+.sop-foundation.sop-letterpress-tags.sop-letterpress-tags .ff-tag[data-selected=true]{color:var(--ink)}
+.sop-foundation.sop-letterpress-tags.sop-letterpress-tags .ff-footnote{color:var(--ink)}

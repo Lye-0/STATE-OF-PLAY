@@ -39,7 +39,7 @@ const config: FoundationConfig = {
   ]
 };
 export type EtchedLevelTrailProps = FoundationProps;
-/** Etched Level Trail: Aタイプ。元の外観と、ネイティブ操作を保つ独立したDOM領域。 */
+/** 浅い彫りの連続面に階層を置き、操作域を保ちながら現在地まで読み進めるパンくず。 */
 export default forwardRef<HTMLDivElement, EtchedLevelTrailProps>(function EtchedLevelTrail(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBreadcrumbs} mountContent={mountBreadcrumbs}/>;
 });

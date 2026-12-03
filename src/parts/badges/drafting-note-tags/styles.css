@@ -1,5 +1,5 @@
 @import "../../../shared/foundation/base.css";
-/* 細い製図の補助線に揃えた小さな札。大きな十字を除き、紙面の切り欠きと文字の基準位置を示す。 */
+/* 外縁の細い製図線と小さな注記面で、文字を主役にしたタグ。 */
 
 .sop-foundation.sop-drafting-note-tags.sop-drafting-note-tags{--paper:#f4ede5;--ink:#645548;--muted:#8b7e70;--accent:#89674a;--edge:#d2bda7;--ff-base:var(--paper);--ff-panel:var(--paper);--ff-ink:var(--ink);--ff-muted:var(--muted);--ff-accent:var(--accent);--ff-line:var(--edge);color:var(--ink);color-scheme:light;width:100%;min-width:0;max-width:min(100%,400px);padding:18px;background:var(--paper);overflow-wrap:anywhere;container-type:inline-size}
 .sop-foundation.sop-drafting-note-tags.sop-drafting-note-tags,.sop-foundation.sop-drafting-note-tags.sop-drafting-note-tags *,.sop-foundation.sop-drafting-note-tags.sop-drafting-note-tags *::before,.sop-foundation.sop-drafting-note-tags.sop-drafting-note-tags *::after{box-sizing:border-box}
@@ -21,24 +21,21 @@
 .sop-foundation.sop-drafting-note-tags.sop-drafting-note-tags [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){.sop-foundation.sop-drafting-note-tags.sop-drafting-note-tags,.sop-foundation.sop-drafting-note-tags.sop-drafting-note-tags *,.sop-foundation.sop-drafting-note-tags.sop-drafting-note-tags *::before,.sop-foundation.sop-drafting-note-tags.sop-drafting-note-tags *::after{animation:none!important;transition:none!important}}
 @media(forced-colors:active){.sop-foundation.sop-drafting-note-tags.sop-drafting-note-tags{--paper:Canvas;--ink:CanvasText;--muted:CanvasText;--accent:Highlight;--ff-base:Canvas;--ff-panel:Canvas;--ff-ink:CanvasText;--ff-muted:CanvasText;color:CanvasText!important;background:Canvas!important}.sop-foundation.sop-drafting-note-tags.sop-drafting-note-tags .ff-tag{color:CanvasText!important;background:Canvas!important;border:1px solid ButtonText!important;box-shadow:none!important}.sop-foundation.sop-drafting-note-tags.sop-drafting-note-tags .ff-tag[data-selected=true]{color:HighlightText!important;background:Highlight!important;forced-color-adjust:none}.sop-foundation.sop-drafting-note-tags.sop-drafting-note-tags .ff-tag button{color:inherit!important}.sop-foundation.sop-drafting-note-tags.sop-drafting-note-tags .ff-tag::before,.sop-foundation.sop-drafting-note-tags.sop-drafting-note-tags .ff-tag::after,.sop-foundation.sop-drafting-note-tags.sop-drafting-note-tags .ff-tags::before,.sop-foundation.sop-drafting-note-tags.sop-drafting-note-tags .ff-tags::after{display:none!important}.sop-foundation.sop-drafting-note-tags.sop-drafting-note-tags .ff-tag:has(input:focus-visible),.sop-foundation.sop-drafting-note-tags.sop-drafting-note-tags .ff-tag:has(button:focus-visible){outline-color:Highlight}}
+.sop-foundation.sop-drafting-note-tags.sop-drafting-note-tags{--paper:#edf3f5;--ink:#4e6b77;--muted:#7c939e;--accent:#51798b;--edge:#b8ced8;padding:16px;max-width:100%;}
+.sop-foundation.sop-drafting-note-tags.sop-drafting-note-tags .ff-tags{gap:10px 9px;padding:6px 0;align-items:center}
+.sop-foundation.sop-drafting-note-tags.sop-drafting-note-tags .ff-tag{min-height:40px;max-width:100%;padding:2px 9px;gap:6px}
+.sop-foundation.sop-drafting-note-tags.sop-drafting-note-tags .ff-tag label{min-height:36px;flex:0 1 auto;gap:3px}
+.sop-foundation.sop-drafting-note-tags.sop-drafting-note-tags .ff-tag label>span,.sop-foundation.sop-drafting-note-tags.sop-drafting-note-tags .ff-tag>span{gap:5px;font-size:13px}
+.sop-foundation.sop-drafting-note-tags.sop-drafting-note-tags .ff-tag svg{width:13px;height:13px}
+.sop-foundation.sop-drafting-note-tags.sop-drafting-note-tags .ff-tag small{font-size:11px;border-inline-start:1px solid var(--edge);padding-inline-start:6px;max-width:45%}
+.sop-foundation.sop-drafting-note-tags.sop-drafting-note-tags .ff-tag[data-selected=true]{font-weight:600}
+.sop-foundation.sop-drafting-note-tags.sop-drafting-note-tags .ff-tag button{width:32px;height:32px;min-width:32px;min-height:32px}
+.sop-foundation.sop-drafting-note-tags.sop-drafting-note-tags .ff-footnote{margin-top:12px;font-size:11px}
+.sop-foundation.sop-drafting-note-tags.sop-drafting-note-tags .ff-tag{background:#f4fafb;border-block:1px solid #aac2cb;padding-inline:9px}
+.sop-foundation.sop-drafting-note-tags.sop-drafting-note-tags .ff-tag::before{display:block;inset-inline-start:3px;top:-3px;bottom:-3px;border-inline-start:1px solid #aac2cb}
+.sop-foundation.sop-drafting-note-tags.sop-drafting-note-tags .ff-tag[data-selected=true]{background:#dfedf1;border-block-color:var(--accent)}
+.sop-foundation.sop-drafting-note-tags.sop-drafting-note-tags .ff-tag[data-selected=true] label>span{font-weight:600}
 
-.sop-foundation.sop-drafting-note-tags.sop-drafting-note-tags{--paper:#edf3f5;--ink:#4e6b77;--muted:#7c939e;--accent:#51798b;--edge:#b8ced8}
-.sop-foundation.sop-drafting-note-tags.sop-drafting-note-tags .ff-tag{padding:44px 16px 40px 56px;min-height:150px}
-.sop-foundation.sop-drafting-note-tags.sop-drafting-note-tags .ff-tag::before{display:block;inset:24px 0 20px 44px;background:#e1eef3;border-top:6px solid #f6fcfd;border-bottom:8px solid #b4cfdc;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}
-.sop-foundation.sop-drafting-note-tags.sop-drafting-note-tags .ff-tag::after{display:block;inset:0 16px 0 0;background:#7ea1b5;border-top:5px solid #c3dbe6;clip-path:polygon(20px 0,36px 0,36px 20px,100% 20px,100% 36px,36px 36px,36px 100%,20px 100%,20px 36px,0 36px,0 20px,20px 20px);z-index:-2}
-.sop-foundation.sop-drafting-note-tags.sop-drafting-note-tags .ff-tag[data-selected=true]::before{background:#cce2ec;border-bottom-color:#8cb2c5}
-.sop-foundation.sop-drafting-note-tags.sop-drafting-note-tags:dir(rtl) .ff-tag{padding:44px 56px 40px 16px}
-.sop-foundation.sop-drafting-note-tags.sop-drafting-note-tags:dir(rtl) .ff-tag::before{inset:24px 44px 20px 0;transform:scaleX(-1)}
-.sop-foundation.sop-drafting-note-tags.sop-drafting-note-tags:dir(rtl) .ff-tag::after{inset:0 0 0 16px;transform:scaleX(-1)}
-
-@container(max-width:300px){.sop-foundation.sop-drafting-note-tags.sop-drafting-note-tags .ff-tag{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 12px}.sop-foundation.sop-drafting-note-tags.sop-drafting-note-tags .ff-tag label,.sop-foundation.sop-drafting-note-tags.sop-drafting-note-tags .ff-tag>span{grid-column:1/-1;min-height:36px}.sop-foundation.sop-drafting-note-tags.sop-drafting-note-tags .ff-tag small{grid-column:1;grid-row:2;max-width:100%;padding:0;border-inline-start:0}.sop-foundation.sop-drafting-note-tags.sop-drafting-note-tags .ff-tag button{grid-column:2;grid-row:2}}
-
-@media(forced-colors:none){
-
-.sop-foundation.sop-drafting-note-tags.sop-drafting-note-tags{--ink:#3b5665;--muted:#57717f;--accent:#47778e}
-.sop-foundation.sop-drafting-note-tags.sop-drafting-note-tags .ff-tag{padding:26px 14px 20px 31px;min-height:86px}
-.sop-foundation.sop-drafting-note-tags.sop-drafting-note-tags .ff-tag::before{inset:12px 0 8px 18px;background:#eef6f5;border-top:2px solid #d6e6e7;border-bottom:3px solid #b3cdd5;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%)}
-.sop-foundation.sop-drafting-note-tags.sop-drafting-note-tags .ff-tag::after{inset:0 10px 0 0;background:linear-gradient(#7b9caa,#7b9caa) 10px 0/1px 100% no-repeat,linear-gradient(#7b9caa,#7b9caa) 0 7px/100% 1px no-repeat;border:0;clip-path:none}
-.sop-foundation.sop-drafting-note-tags.sop-drafting-note-tags:dir(rtl) .ff-tag{padding:26px 31px 20px 14px}.sop-foundation.sop-drafting-note-tags.sop-drafting-note-tags:dir(rtl) .ff-tag::before{inset:12px 18px 8px 0}
-
-}
+/* Selected text remains readable */
+.sop-foundation.sop-drafting-note-tags.sop-drafting-note-tags .ff-tag[data-selected=true]{color:var(--ink)}
+.sop-foundation.sop-drafting-note-tags.sop-drafting-note-tags .ff-footnote{color:var(--ink)}
