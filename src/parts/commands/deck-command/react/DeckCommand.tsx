@@ -3,7 +3,7 @@ import React from 'react';
 import {CommandView,type CommandProps} from '../../../../shared/workbench/command-view';
 import '../styles.css';
 export type { CommandProps as DeckCommandProps };
-/** 実コマンドごとの傾いた背面が選択時に沈み、本当の親階層の戻りキーも別の深さへ組まれるコマンドパレット。文字と実操作位置は固定する。 */
+/** 実分類ごとの薄い面を重ね、選択が滑らかな光量差として現れるコマンド。硬い厚みや傾斜をなくし、静かな奥行きで読む。 */
 export default function DeckCommand(props:CommandProps) {
  return <CommandView {...props} skin="deck-command" />;
 }

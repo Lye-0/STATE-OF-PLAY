@@ -3,7 +3,7 @@ import React from 'react';
 import {CommandView,type CommandProps} from '../../../../shared/workbench/command-view';
 import '../styles.css';
 export type { CommandProps as ObservatoryCommandProps };
-/** 実際の操作名を大きな発光活字として黒い表示窓へ刻み、補足と実ショートカットが琥珀の操作面を支えるコマンドパレット。 */
+/** 深い無彩色の面へ実コマンド名を大きく組む読取盤。記号や飾りの模型を外し、実際の言葉と静かに移る選択面を主役にする。 */
 export default function ObservatoryCommand(props:CommandProps) {
  return <CommandView {...props} skin="observatory-command" />;
 }

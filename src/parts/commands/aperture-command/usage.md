@@ -1,6 +1,6 @@
-# Iris Command
+# Drift Atlas
 
-実際の候補数と順序で操作片を虹彩状に配置し、中央に現在の実分類を示すコマンドパレット。長文や多数項目は一覧へ、狭幅はキーの二列へ切り替わる。
+静かな青灰色の操作片が不規則な余白に浮かぶコマンド。検索と文字は鮮明に、微かな浮遊と押し戻りで操作を伝える。
 
 ## 組み込み
 本体フォルダーを既存のコンポーネント置き場へ配置してください。Reactは`ApertureCommand`、通常サイトは`init(root, options)`を使用します。CSSとinternalの必要ファイルを一緒に配置してください。デモ文言やデータは変更できます。examplesとpreviewは実行時に不要です。
@@ -20,3 +20,6 @@ native dialogを使う。open時に検索入力へ、Escapeで閉じて開いた
 - `onExecute` ((item, signal) => void | false | Promise): 処理中の重複を抑止。falseなら開いたまま。例外はエラー表示。
 - `hotkey` (boolean): trueでCtrl/Cmd+Kを登録。ギャラリーではfalse。
 - `apiRef` (Ref<WorkbenchAPI>): Reactからopen()/close()を呼べる参照。
+
+
+操作片は約9秒周期・上下3pxの範囲で微かに浮遊します。クリック時は小さく応答し、再描画でも各実項目のloop位相を保ちます。 `setPaused(true)` と `prefers-reduced-motion` を尊重します。

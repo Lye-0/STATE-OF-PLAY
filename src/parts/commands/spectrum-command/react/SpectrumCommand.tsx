@@ -3,7 +3,7 @@ import React from 'react';
 import {CommandView,type CommandProps} from '../../../../shared/workbench/command-view';
 import '../styles.css';
 export type { CommandProps as SpectrumCommandProps };
-/** 実際の分類ごとに二列の屈折コマンドキーを組み、実ショートカットと候補本文が同じ光の面に浮かぶコマンドパレット。 */
+/** 実分類を縦の列として並べ、列ごとの密度で候補を読む。 */
 export default function SpectrumCommand(props:CommandProps) {
  return <CommandView {...props} skin="spectrum-command" />;
 }
