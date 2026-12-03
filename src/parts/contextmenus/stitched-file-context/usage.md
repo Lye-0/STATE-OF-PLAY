@@ -1,6 +1,6 @@
-# Stitched File Context
+# Mulberry Binding
 
-縫い合わされた布の背で操作の紙束を受けるメニュー。縫い目の接合部を文字から離し、分類ごとの紙を布面の上へ重ねる。
+大きな紙模型をなくし、実文書名と操作キーを桑の実色の小さな綴じ口へ揃えるメニュー。
 
 ## 組み込み
 本体フォルダーを既存のコンポーネント置き場へ配置してください。Reactは`StitchedFileContext`、通常サイトは`init(root, options)`を使用します。CSSとinternalの必要ファイルを一緒に配置してください。デモ文言やデータは変更できます。examplesとpreviewは実行時に不要です。

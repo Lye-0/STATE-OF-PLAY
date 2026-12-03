@@ -23,3 +23,25 @@
 .sop-wb.sop-docket-command .wb-command-top{writing-mode:horizontal-tb;flex-direction:column;align-items:center;justify-content:flex-start;gap:20px;padding:18px 6px}
 .sop-wb.sop-docket-command .wb-command-top .wb-eyebrow{writing-mode:vertical-rl;order:1}
 .sop-wb.sop-docket-command .wb-command-close{order:0;width:32px;height:32px;flex:0 0 32px;border-radius:2px}
+
+/* Preserve this design’s reading structure; tighten density, states and real hit geometry. */
+.sop-wb.sop-docket-command.sop-docket-command .wb-command-dialog{animation:none!important;transform:none}
+.sop-wb.sop-docket-command.sop-docket-command .wb-command-option{min-width:0;transform:none!important}
+.sop-wb.sop-docket-command.sop-docket-command .wb-command-copy{min-width:0}
+.sop-wb.sop-docket-command.sop-docket-command .wb-command-option kbd{max-width:9ch;white-space:normal;overflow-wrap:anywhere;flex:none}
+.sop-wb.sop-docket-command.sop-docket-command .wb-command-copy small{font-size:12px;line-height:1.6}
+.sop-wb.sop-docket-command.sop-docket-command .wb-command-input{font-size:16px}
+.sop-wb.sop-docket-command.sop-docket-command .wb-command-launcher{min-height:0}
+.sop-wb.sop-docket-command.sop-docket-command .wb-command-close{min-width:44px;min-height:44px}
+.sop-wb.sop-docket-command.sop-docket-command .wb-command-frame{grid-template-columns:38px minmax(0,1fr)}
+.sop-wb.sop-docket-command.sop-docket-command .wb-command-top{padding:10px 4px;border-right:0;border-inline-end:1px solid #bca78c}
+.sop-wb.sop-docket-command.sop-docket-command .wb-command-entry{padding-inline:10px;box-shadow:none;border:0;border-bottom:1px solid #aa8b71}
+.sop-wb.sop-docket-command.sop-docket-command .wb-command-list{padding-inline:9px;border-left:0;border-inline-start:3px solid #ccbba2}
+.sop-wb.sop-docket-command.sop-docket-command .wb-command-option{padding:11px 7px;gap:8px}
+.sop-wb.sop-docket-command.sop-docket-command .wb-command-copy small{color:#69523e}
+@media(max-width:400px){.sop-wb.sop-docket-command.sop-docket-command .wb-command-option{gap:8px;padding-inline:8px}.sop-wb.sop-docket-command.sop-docket-command .wb-command-list{padding-inline:10px}.sop-wb.sop-docket-command.sop-docket-command .wb-command-launcher{padding:16px}}
+@media(forced-colors:active){.sop-wb.sop-docket-command.sop-docket-command{--wb-bg:Canvas!important;--wb-ink:CanvasText!important;--wb-muted:CanvasText!important;--wb-accent:Highlight!important;--wb-line:ButtonText!important}.sop-wb.sop-docket-command.sop-docket-command .wb-command-option,.sop-wb.sop-docket-command.sop-docket-command .wb-command-copy strong,.sop-wb.sop-docket-command.sop-docket-command .wb-command-copy small,.sop-wb.sop-docket-command.sop-docket-command .wb-command-icon,.sop-wb.sop-docket-command.sop-docket-command .wb-command-option kbd,.sop-wb.sop-docket-command.sop-docket-command .wb-menu-copy strong,.sop-wb.sop-docket-command.sop-docket-command .wb-menu-copy small,.sop-wb.sop-docket-command.sop-docket-command .wb-menu-glyph,.sop-wb.sop-docket-command.sop-docket-command .wb-context-items button[role],.sop-wb.sop-docket-command.sop-docket-command .wb-context-items kbd{background:Canvas!important;color:CanvasText!important;box-shadow:none!important;border-color:ButtonText!important}.sop-wb.sop-docket-command.sop-docket-command .wb-command-option::before,.sop-wb.sop-docket-command.sop-docket-command .wb-context-items button[role]::before{display:none!important}}
+
+/* Match real small text and shortcut ink to this material in every selection state. */
+.sop-wb.sop-docket-command.sop-docket-command .wb-command-copy small,.sop-wb.sop-docket-command.sop-docket-command .wb-command-option kbd{color:#59432f}
+@media(forced-colors:active){.sop-wb.sop-docket-command.sop-docket-command :is(strong,small,kbd,.wb-menu-glyph,.wb-command-group){color:CanvasText!important}}
