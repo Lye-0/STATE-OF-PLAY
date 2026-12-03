@@ -778,3 +778,15 @@ Chromium/WebKitの全件操作、一覧/詳細、4形式の配布とReact Strict
 ## カテゴリ選択の配置（2026-12-04）
 
 カテゴリ選択は全画面幅で右寄せ。PCではタブの右側、1050px以下では上段の右端とし、タブは次段に配置する。幅は最大270px。DOMとキーボード順は選択欄→タブを維持。[画像付き記録](category-position-2026-12-04/report.html)と[修正・検証内容](category-position-2026-12-04/README.md)を参照。
+
+## 2026-12-04 Aの構図・操作を再構成
+
+最新は[全96点の比較](command-context-creative-2026-12-04/report.html)・[全A74点の実操作動画](command-context-creative-2026-12-04/motion.html)・[変更内容](command-context-creative-2026-12-04/README.md)・[検証結果](command-context-creative-2026-12-04/verification.json)・[最終独立レビュー](command-context-creative-2026-12-04/final-review.md)。基準6def6d3a、実装の確定先端a300761e。A71点を再構成し、静かなA3点とB22点の作者意匠を維持。Liquid Glass各2点は修正対象外。
+
+色違いをAの核にせず、実候補の配置、長短の鍵、分類面、回転選択、横送り、活字、実親子からの展開へ違いを持たせた。多い操作は読めるスクロール面へ切り替え、重複readoutを退避。変形するAのパネルはResizeObserverで画面内へ収める。B/Liquid Glassではこのobserverを作らず、close/destroyで停止・解放する。旧検査の固定サイズ条件は、今回許容する面の伸縮と矛盾するため、実当たり判定・可読な操作面・viewport内という不変条件へ更新した。
+
+全96点の操作・通常motionの配置・実pointer、全A74点の録画、全context50点の多件数/RTL/forced-colors、実サイトの一覧/詳細192組、4形式の配布・React StrictMode・ZIP、型検査、build、workbench42項目を確認。HTML21ファイルは各2MB未満。比較12ファイルは両engine/JS有効無効、動画74本も両engine/JS有効無効で再生確認し、WebKitのローカルファイルも確認した。
+
+最終1015ソースと採用74録画の実依存SHAを照合。動画の開閉・代表の連続像による審美判断と、全編/FPS検査は区別する。WebKitはLinux版で実機Safariではない。全体verifyとpush後Actionsの追跡は行っていない。
+
+次の指示は、上記完了後に停止せず「ナビゲーション」「テーブル/データグリッド」へ進むこと。全96点（A72/B24、Liquid Glass計4点を除外）の予備監査は docs/navigation-table-2026-12-04/ に保存済み。正式baselineは上記報告のcommit/push先端で確定する。
