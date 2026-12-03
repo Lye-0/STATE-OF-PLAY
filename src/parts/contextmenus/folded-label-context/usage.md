@@ -1,6 +1,6 @@
-# Folded Label Context
+# Label Flow
 
-対象の角を折り返し、操作を印刷面のような余白へ広げる。
+実行名と実shortcutを一つの静かな札面へ読むメニュー。紙の折り角や金色の縁を外し、補足の位置と余白で情報をまとめる。
 
 
 対象の角を折り返し、操作を印刷面のような余白へ広げる。
@@ -26,3 +26,8 @@
 
 ## 既存要素への接続
 `targetElement` に既存の行・カード等のHTMLElementを渡すと、展示用の対象枠を隠してその要素へ接続します。内部コンテンツは変更しません。対象はキーボードからも到達できるようにし、タッチ用のボタンからはAPIの`open()`を使ってください。`update({targetElement: null})`で標準表示へ戻せます。
+
+
+## この意匠の追加操作
+
+`hierarchyPreview` を既定にし、開いている実階層だけをsidebarへ表示します。native ancestor buttonと通常のArrowLeft/Rightによる戻りを使えます。
