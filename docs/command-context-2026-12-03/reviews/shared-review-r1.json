@@ -1,0 +1,19 @@
+{
+  "scope": "shared data hints, RTL arrows, query anchor, foreground/face transition guard",
+  "decision": "source and tested native scope accepted; all96 final integration pending",
+  "snapshot": ".test-output/cc-review/command-guards-r2-source",
+  "filesSHA256": {
+    "src/shared/workbench/command.ts": "731f6cbe591aab6a815d642e98ea999136f67a6561e02cbc0725e5443dbfce6f",
+    "src/shared/workbench/context.ts": "f2a56ce9598e04fd20ee70b2ebbb7202c2ba0ac187e9efc0c4919dae25e3a006",
+    "src/shared/workbench/base.css": "0bf2687c7158dcc04369b6f0c28dca5e04ff1adf6ddec8ef5aad70df239cb7c8"
+  },
+  "evidence": ".test-output/cc-review/command-guards-r2.json",
+  "verification": "48 nonLGC commands x720/320 Chromium=96; query2to1 input x/y unchanged, selected0/40/210ms foreground/icon/kbd and before reading face identical; pageerror0",
+  "runtime": "count/index/group size originate actual filtered actions, separator-excluding context indices; no execution/state lifecycle change in inspected diff",
+  "limitations": [
+    "React/StrictMode and distributions not independently verified here",
+    "LGC selectors explicitly excluded but pixel identity not yet independently rechecked",
+    "WebKit batch-native tests cover redesigned components, not all48 guard conditions",
+    "Motion geometry allowed on backing; no all-frame video claim"
+  ]
+}

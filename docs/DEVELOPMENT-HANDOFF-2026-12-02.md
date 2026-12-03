@@ -756,3 +756,13 @@ docs/interaction-design-repair-2026-10-10/
 このプロジェクトでは、部品数を増やすことや検査項目を通すこと以上に、
 ユーザーが実物を見て、使って、おしゃれで自然だと感じられる品質が重要。
 その判断を、実際の表示・操作・比較結果で支えること。
+
+---
+
+## 16. 2026-12-03 コマンドパレット・右クリックメニュー
+
+Improvementで全96点を点検。43点を全面再設計、33点を調整、20点の個別造形を維持した。Liquid Glass各2点は対象外。
+
+[全96点の比較HTML](command-context-2026-12-03/report.html)・[変更と検証](command-context-2026-12-03/completion.md)・[最終独立レビュー](command-context-2026-12-03/final-review.md)を参照。各HTMLは画像内包、2MB未満で、JavaScriptなしでも閲覧できる。
+
+Chromium/WebKitの全件操作、一覧/詳細、4形式の配布とReact Strict Mode、HTMLの単独閲覧、型検査とbuildを確認。WebKitはLinux版で、Safari実機では未確認。全体verifyとActions追跡は行っていない。
