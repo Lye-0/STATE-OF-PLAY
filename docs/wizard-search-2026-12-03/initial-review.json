@@ -1,0 +1,5428 @@
+{
+  "baseline": "d83cc3f3874ee3681b874f6cdaabebc71a3618c0",
+  "review": "initial independent design review",
+  "status": "baseline findings; no revised parts approved here",
+  "scope": {
+    "included": 96,
+    "wizards": 48,
+    "searchbars": 48,
+    "excluded": "Liquid Glass A/B each category, 4 total"
+  },
+  "counts": {
+    "維持": 38,
+    "調整": 28,
+    "全面再設計": 30
+  },
+  "method": {
+    "engine": "Native Chromium (/usr/bin/chromium)",
+    "viewportWidths": [
+      400,
+      320
+    ],
+    "actualComponentWidths": [
+      360,
+      280
+    ],
+    "motion": "prefers-reduced-motion: reduce",
+    "source": "immutable git archive under .test-output/ws-review/baseline-source",
+    "visualInspection": "All 96 default states at both widths; all 48 search expanded at both widths; all 48 wizard review at both widths; all narrow next/review/explicit-error and search query/error contact sheets. Required/empty states additionally captured.",
+    "operationConditions": 192,
+    "executionFailures": 0,
+    "pageErrors": 0,
+    "pageHorizontalOverflows": 0,
+    "controlBoxesOutsideRoot": 0,
+    "limitations": [
+      "No initial WebKit execution by independent reviewer",
+      "No initial RTL, long custom options, controlled React, async race, remount or export validation",
+      "No normal-motion animation acceptance in this initial reduced-motion capture",
+      "Wizard review reached; actual completion callback not exercised",
+      "Search focus/query/Escape exercised; result selection/Arrow navigation/submit not yet independently tested",
+      "No numerical contrast ratio claim; pale error is a visual finding",
+      "Visible glyph overflow and focus suitability are assessed visually; bounding-box checks do not prove all text readability"
+    ]
+  },
+  "criteria": [
+    "Giant support structures require a different structure, design, palette and material; shrinking the same model is insufficient",
+    "Keep legitimate wizard form height; distinguish it from decorative mass",
+    "A must retain distinct task-specific composition; B is practical quiet beauty",
+    "Strong arbitrary seams across reading surfaces are rejected; continuous gradients are allowed"
+  ],
+  "records": [
+    {
+      "id": "assembly-wizard",
+      "name": "Assembly Line",
+      "category": "wizards",
+      "designType": "A",
+      "judgment": "維持",
+      "reason": "斜めの工程片が完了・現在・未到達を直接示し、次段・確認でもフォームと操作列が近い。支持物を増やさず固有の組立感が成立。",
+      "cssSha256": "185997855b1128b66d914ca4ddb7da61add345465e672bcd8044e7909ad5b604",
+      "defaultHeightByRootWidth": {
+        "280": 374.7,
+        "360": 354.3
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/assembly-wizard-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 374.671875
+            }
+          },
+          "400": {
+            "image": "baseline-images/assembly-wizard-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 354.328125
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "required": "state-images/assembly-wizard-400-required.png",
+            "next": "state-images/assembly-wizard-400-next.png",
+            "review": "state-images/assembly-wizard-400-review.png",
+            "error": "state-images/assembly-wizard-400-error.png"
+          },
+          "320": {
+            "required": "state-images/assembly-wizard-320-required.png",
+            "next": "state-images/assembly-wizard-320-next.png",
+            "review": "state-images/assembly-wizard-320-review.png",
+            "error": "state-images/assembly-wizard-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": true,
+        "searchOpenFilterEscapeEmptyError": false
+      }
+    },
+    {
+      "id": "folio-wizard",
+      "name": "Folio Workflow",
+      "category": "wizards",
+      "designType": "A",
+      "judgment": "調整",
+      "reason": "小さい紙タブと本文の関係は維持。明示エラーの淡いサーモン文字が紙色へ埋もれるため、エラー用の濃色を設ける。",
+      "cssSha256": "f6610a1512b396376847e26d0881b4191f9a04a49d1a8a39809e2f341f16d0e3",
+      "defaultHeightByRootWidth": {
+        "280": 344.7,
+        "360": 324.3
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/folio-wizard-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 344.671875
+            }
+          },
+          "400": {
+            "image": "baseline-images/folio-wizard-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 324.328125
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "required": "state-images/folio-wizard-400-required.png",
+            "next": "state-images/folio-wizard-400-next.png",
+            "review": "state-images/folio-wizard-400-review.png",
+            "error": "state-images/folio-wizard-400-error.png"
+          },
+          "320": {
+            "required": "state-images/folio-wizard-320-required.png",
+            "next": "state-images/folio-wizard-320-next.png",
+            "review": "state-images/folio-wizard-320-review.png",
+            "error": "state-images/folio-wizard-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": true,
+        "searchOpenFilterEscapeEmptyError": false
+      }
+    },
+    {
+      "id": "expedition-wizard",
+      "name": "Expedition",
+      "category": "wizards",
+      "designType": "A",
+      "judgment": "調整",
+      "reason": "円形の現在工程と脇の全手順は判別できるが、重複した進捗表示と本文までの空きが大きい。円の情報量と上下比率を整理。",
+      "cssSha256": "3cc97c64991bbf394c436db834ab8c0dc1029abb605ae4c3187ec6837e0b45bc",
+      "defaultHeightByRootWidth": {
+        "280": 425.9,
+        "360": 405.5
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/expedition-wizard-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 425.875
+            }
+          },
+          "400": {
+            "image": "baseline-images/expedition-wizard-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 405.53125
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "required": "state-images/expedition-wizard-400-required.png",
+            "next": "state-images/expedition-wizard-400-next.png",
+            "review": "state-images/expedition-wizard-400-review.png",
+            "error": "state-images/expedition-wizard-400-error.png"
+          },
+          "320": {
+            "required": "state-images/expedition-wizard-320-required.png",
+            "next": "state-images/expedition-wizard-320-next.png",
+            "review": "state-images/expedition-wizard-320-review.png",
+            "error": "state-images/expedition-wizard-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": true,
+        "searchOpenFilterEscapeEmptyError": false
+      }
+    },
+    {
+      "id": "shutter-wizard",
+      "name": "Shutter Console",
+      "category": "wizards",
+      "designType": "A",
+      "judgment": "維持",
+      "reason": "小さい金属シャッターが実工程に対応し、暗い入力面と短い下部操作がまとまる。確認段も巨大な模型へ変化しない。",
+      "cssSha256": "633d8e6b2626db056506329f7a8e5aec41cbb9a338c2a7d25e9045226e003569",
+      "defaultHeightByRootWidth": {
+        "280": 372.9,
+        "360": 352.5
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/shutter-wizard-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 372.875
+            }
+          },
+          "400": {
+            "image": "baseline-images/shutter-wizard-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 352.53125
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "required": "state-images/shutter-wizard-400-required.png",
+            "next": "state-images/shutter-wizard-400-next.png",
+            "review": "state-images/shutter-wizard-400-review.png",
+            "error": "state-images/shutter-wizard-400-error.png"
+          },
+          "320": {
+            "required": "state-images/shutter-wizard-320-required.png",
+            "next": "state-images/shutter-wizard-320-next.png",
+            "review": "state-images/shutter-wizard-320-review.png",
+            "error": "state-images/shutter-wizard-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": true,
+        "searchOpenFilterEscapeEmptyError": false
+      }
+    },
+    {
+      "id": "prism-journey",
+      "name": "Prism Journey",
+      "category": "wizards",
+      "designType": "A",
+      "judgment": "維持",
+      "reason": "結晶状の実工程と淡い斜光に個性があり、本文を強い継ぎ目が横断しない。次段・確認・エラーとも入力面が読み取り主体。",
+      "cssSha256": "0fb863381f33c8a53d4d6355375899a3c34b7b411da84bb677137c9ad2731418",
+      "defaultHeightByRootWidth": {
+        "280": 385.7,
+        "360": 365.3
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/prism-journey-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 385.671875
+            }
+          },
+          "400": {
+            "image": "baseline-images/prism-journey-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 365.328125
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "required": "state-images/prism-journey-400-required.png",
+            "next": "state-images/prism-journey-400-next.png",
+            "review": "state-images/prism-journey-400-review.png",
+            "error": "state-images/prism-journey-400-error.png"
+          },
+          "320": {
+            "required": "state-images/prism-journey-320-required.png",
+            "next": "state-images/prism-journey-320-next.png",
+            "review": "state-images/prism-journey-320-review.png",
+            "error": "state-images/prism-journey-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": true,
+        "searchOpenFilterEscapeEmptyError": false
+      }
+    },
+    {
+      "id": "blueprint-workflow",
+      "name": "Blueprint Workflow",
+      "category": "wizards",
+      "designType": "A",
+      "judgment": "維持",
+      "reason": "実工程を結ぶ細い図面軸と格子が用途に対応。本文・入力・送りの位置関係が狭幅でも明快。",
+      "cssSha256": "3700f464739b01225f680a2c0bec9676a9cc2388fc54b537d4212a11361bf6ed",
+      "defaultHeightByRootWidth": {
+        "280": 368.9,
+        "360": 348.5
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/blueprint-workflow-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 368.875
+            }
+          },
+          "400": {
+            "image": "baseline-images/blueprint-workflow-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 348.53125
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "required": "state-images/blueprint-workflow-400-required.png",
+            "next": "state-images/blueprint-workflow-400-next.png",
+            "review": "state-images/blueprint-workflow-400-review.png",
+            "error": "state-images/blueprint-workflow-400-error.png"
+          },
+          "320": {
+            "required": "state-images/blueprint-workflow-320-required.png",
+            "next": "state-images/blueprint-workflow-320-next.png",
+            "review": "state-images/blueprint-workflow-320-review.png",
+            "error": "state-images/blueprint-workflow-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": true,
+        "searchOpenFilterEscapeEmptyError": false
+      }
+    },
+    {
+      "id": "ribbon-workflow",
+      "name": "Ribbon Workflow",
+      "category": "wizards",
+      "designType": "A",
+      "judgment": "維持",
+      "reason": "一つの小さな折り帯が実工程を連続させる。折りの陰影は手順境界に留まり、本文は安定した暗面に置かれる。",
+      "cssSha256": "8a83bd40e93787ea9f1aed8dde517ac7d2664aa7d7b30e11d230f6ad4f39d9c8",
+      "defaultHeightByRootWidth": {
+        "280": 378.3,
+        "360": 357.9
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/ribbon-workflow-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 378.265625
+            }
+          },
+          "400": {
+            "image": "baseline-images/ribbon-workflow-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 357.921875
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "required": "state-images/ribbon-workflow-400-required.png",
+            "next": "state-images/ribbon-workflow-400-next.png",
+            "review": "state-images/ribbon-workflow-400-review.png",
+            "error": "state-images/ribbon-workflow-400-error.png"
+          },
+          "320": {
+            "required": "state-images/ribbon-workflow-320-required.png",
+            "next": "state-images/ribbon-workflow-320-next.png",
+            "review": "state-images/ribbon-workflow-320-review.png",
+            "error": "state-images/ribbon-workflow-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": true,
+        "searchOpenFilterEscapeEmptyError": false
+      }
+    },
+    {
+      "id": "editorial-chapters",
+      "name": "Editorial Chapters",
+      "category": "wizards",
+      "designType": "A",
+      "judgment": "調整",
+      "reason": "活字の章番号と本文の編集的な関係は残す。番号・手順・本文間の大きい空きと、明色面で薄すぎるエラー色を調整。",
+      "cssSha256": "7e5bda4bf34f85daabf260f3a6ece0dc0a12528e2b065f888fa54e422fd7de2b",
+      "defaultHeightByRootWidth": {
+        "280": 425.1,
+        "360": 404.7
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/editorial-chapters-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 425.0625
+            }
+          },
+          "400": {
+            "image": "baseline-images/editorial-chapters-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 404.71875
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "required": "state-images/editorial-chapters-400-required.png",
+            "next": "state-images/editorial-chapters-400-next.png",
+            "review": "state-images/editorial-chapters-400-review.png",
+            "error": "state-images/editorial-chapters-400-error.png"
+          },
+          "320": {
+            "required": "state-images/editorial-chapters-320-required.png",
+            "next": "state-images/editorial-chapters-320-next.png",
+            "review": "state-images/editorial-chapters-320-review.png",
+            "error": "state-images/editorial-chapters-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": true,
+        "searchOpenFilterEscapeEmptyError": false
+      }
+    },
+    {
+      "id": "ticket-workflow",
+      "name": "Ticket Workflow",
+      "category": "wizards",
+      "designType": "A",
+      "judgment": "調整",
+      "reason": "短いミシン目の工程券と外端の切欠きは成立。紙面に埋もれる淡いエラー文字を濃くし、形状は保つ。",
+      "cssSha256": "a83f5e46f721c0c2efcc65001e8b8680a04c9d5c7ac4d547f621b9f8f715195b",
+      "defaultHeightByRootWidth": {
+        "280": 394.9,
+        "360": 374.5
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/ticket-workflow-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 394.875
+            }
+          },
+          "400": {
+            "image": "baseline-images/ticket-workflow-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 374.53125
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "required": "state-images/ticket-workflow-400-required.png",
+            "next": "state-images/ticket-workflow-400-next.png",
+            "review": "state-images/ticket-workflow-400-review.png",
+            "error": "state-images/ticket-workflow-400-error.png"
+          },
+          "320": {
+            "required": "state-images/ticket-workflow-320-required.png",
+            "next": "state-images/ticket-workflow-320-next.png",
+            "review": "state-images/ticket-workflow-320-review.png",
+            "error": "state-images/ticket-workflow-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": true,
+        "searchOpenFilterEscapeEmptyError": false
+      }
+    },
+    {
+      "id": "stage-workflow",
+      "name": "Stage Light",
+      "category": "wizards",
+      "designType": "A",
+      "judgment": "維持",
+      "reason": "小さい照明面が現在の実工程を示し、本文と下部操作は別の安定した読み面に置かれる。舞台模型の巨大支持物はない。",
+      "cssSha256": "ffc715168c0863c52331bb1d2e9b0bf67ecc8695e71b146eea9d3a09cb3f7477",
+      "defaultHeightByRootWidth": {
+        "280": 386.9,
+        "360": 366.5
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/stage-workflow-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 386.875
+            }
+          },
+          "400": {
+            "image": "baseline-images/stage-workflow-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 366.53125
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "required": "state-images/stage-workflow-400-required.png",
+            "next": "state-images/stage-workflow-400-next.png",
+            "review": "state-images/stage-workflow-400-review.png",
+            "error": "state-images/stage-workflow-400-error.png"
+          },
+          "320": {
+            "required": "state-images/stage-workflow-320-required.png",
+            "next": "state-images/stage-workflow-320-next.png",
+            "review": "state-images/stage-workflow-320-review.png",
+            "error": "state-images/stage-workflow-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": true,
+        "searchOpenFilterEscapeEmptyError": false
+      }
+    },
+    {
+      "id": "essential-wizard",
+      "name": "Essential Steps",
+      "category": "wizards",
+      "designType": "B",
+      "judgment": "維持",
+      "reason": "工程丸・本文・送りが簡潔に並び、次段・確認・エラーでも読み順が保たれる。Bの基本用途として妥当。",
+      "cssSha256": "35771ea9cbf833e09e8ce3a6cb21d616f8748a9da669adc3db258067cc4ada80",
+      "defaultHeightByRootWidth": {
+        "280": 346.5,
+        "360": 346.5
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/essential-wizard-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 346.53125
+            }
+          },
+          "400": {
+            "image": "baseline-images/essential-wizard-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 346.53125
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "required": "state-images/essential-wizard-400-required.png",
+            "next": "state-images/essential-wizard-400-next.png",
+            "review": "state-images/essential-wizard-400-review.png",
+            "error": "state-images/essential-wizard-400-error.png"
+          },
+          "320": {
+            "required": "state-images/essential-wizard-320-required.png",
+            "next": "state-images/essential-wizard-320-next.png",
+            "review": "state-images/essential-wizard-320-review.png",
+            "error": "state-images/essential-wizard-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": true,
+        "searchOpenFilterEscapeEmptyError": false
+      }
+    },
+    {
+      "id": "pill-wizard",
+      "name": "Pill Steps",
+      "category": "wizards",
+      "designType": "B",
+      "judgment": "維持",
+      "reason": "ラベルを含む短いピルで工程をまとめ、フォーム高を必要な内容へ使っている。狭幅でも三工程を一列で読める。",
+      "cssSha256": "d01526255a6b1ea40e52935b2c39dd59558b21a41be8d1ff67f7a04869c60bc5",
+      "defaultHeightByRootWidth": {
+        "280": 341.9,
+        "360": 321.5
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/pill-wizard-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 341.875
+            }
+          },
+          "400": {
+            "image": "baseline-images/pill-wizard-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 321.53125
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "required": "state-images/pill-wizard-400-required.png",
+            "next": "state-images/pill-wizard-400-next.png",
+            "review": "state-images/pill-wizard-400-review.png",
+            "error": "state-images/pill-wizard-400-error.png"
+          },
+          "320": {
+            "required": "state-images/pill-wizard-320-required.png",
+            "next": "state-images/pill-wizard-320-next.png",
+            "review": "state-images/pill-wizard-320-review.png",
+            "error": "state-images/pill-wizard-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": true,
+        "searchOpenFilterEscapeEmptyError": false
+      }
+    },
+    {
+      "id": "compact-wizard",
+      "name": "Compact Steps",
+      "category": "wizards",
+      "designType": "B",
+      "judgment": "維持",
+      "reason": "小さい進捗列と入力面が近く、次段・確認・エラーの全てで不要な支持面が少ない。小型Bの用途が明確。",
+      "cssSha256": "9fdec3985a90282bd3ddb413433d0acfdeee5961954bbccefb40bc6101ef7d28",
+      "defaultHeightByRootWidth": {
+        "280": 306.7,
+        "360": 306.7
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/compact-wizard-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 306.71875
+            }
+          },
+          "400": {
+            "image": "baseline-images/compact-wizard-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 306.71875
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "required": "state-images/compact-wizard-400-required.png",
+            "next": "state-images/compact-wizard-400-next.png",
+            "review": "state-images/compact-wizard-400-review.png",
+            "error": "state-images/compact-wizard-400-error.png"
+          },
+          "320": {
+            "required": "state-images/compact-wizard-320-required.png",
+            "next": "state-images/compact-wizard-320-next.png",
+            "review": "state-images/compact-wizard-320-review.png",
+            "error": "state-images/compact-wizard-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": true,
+        "searchOpenFilterEscapeEmptyError": false
+      }
+    },
+    {
+      "id": "vertical-wizard",
+      "name": "Vertical Steps",
+      "category": "wizards",
+      "designType": "B",
+      "judgment": "維持",
+      "reason": "縦工程のため高さは増すが、余剰の物体や台座ではなく手順一覧の占有。入力・確認・エラーは自然な順で読める。",
+      "cssSha256": "30503f15619208c30a277869a0c67e7fda045eb085237c5e6c9a57780b56331a",
+      "defaultHeightByRootWidth": {
+        "280": 395.9,
+        "360": 375.5
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/vertical-wizard-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 395.875
+            }
+          },
+          "400": {
+            "image": "baseline-images/vertical-wizard-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 375.53125
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "required": "state-images/vertical-wizard-400-required.png",
+            "next": "state-images/vertical-wizard-400-next.png",
+            "review": "state-images/vertical-wizard-400-review.png",
+            "error": "state-images/vertical-wizard-400-error.png"
+          },
+          "320": {
+            "required": "state-images/vertical-wizard-320-required.png",
+            "next": "state-images/vertical-wizard-320-next.png",
+            "review": "state-images/vertical-wizard-320-review.png",
+            "error": "state-images/vertical-wizard-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": true,
+        "searchOpenFilterEscapeEmptyError": false
+      }
+    },
+    {
+      "id": "progress-wizard",
+      "name": "Progress Steps",
+      "category": "wizards",
+      "designType": "B",
+      "judgment": "維持",
+      "reason": "薄い進捗線と工程名だけで状態を示す。入力面が主役で、確認段でも静かなBとして成立。",
+      "cssSha256": "762a01ff137b54e094ddef9b8f20cd834f7e24ab30957e0920cb26c0fdb7d479",
+      "defaultHeightByRootWidth": {
+        "280": 346.9,
+        "360": 326.5
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/progress-wizard-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 346.875
+            }
+          },
+          "400": {
+            "image": "baseline-images/progress-wizard-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 326.53125
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "required": "state-images/progress-wizard-400-required.png",
+            "next": "state-images/progress-wizard-400-next.png",
+            "review": "state-images/progress-wizard-400-review.png",
+            "error": "state-images/progress-wizard-400-error.png"
+          },
+          "320": {
+            "required": "state-images/progress-wizard-320-required.png",
+            "next": "state-images/progress-wizard-320-next.png",
+            "review": "state-images/progress-wizard-320-review.png",
+            "error": "state-images/progress-wizard-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": true,
+        "searchOpenFilterEscapeEmptyError": false
+      }
+    },
+    {
+      "id": "paper-wizard",
+      "name": "Paper Steps",
+      "category": "wizards",
+      "designType": "B",
+      "judgment": "調整",
+      "reason": "簡潔な明色Bの構成は維持。エラー文字だけが明色面に沈むため、本文と同様に確実に読める色へ調整。",
+      "cssSha256": "b26862ae08e1d5dfdcb8006494220b5a0458bba21396556bcce69bfa77b8b51c",
+      "defaultHeightByRootWidth": {
+        "280": 372.9,
+        "360": 352.5
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/paper-wizard-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 372.875
+            }
+          },
+          "400": {
+            "image": "baseline-images/paper-wizard-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 352.53125
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "required": "state-images/paper-wizard-400-required.png",
+            "next": "state-images/paper-wizard-400-next.png",
+            "review": "state-images/paper-wizard-400-review.png",
+            "error": "state-images/paper-wizard-400-error.png"
+          },
+          "320": {
+            "required": "state-images/paper-wizard-320-required.png",
+            "next": "state-images/paper-wizard-320-next.png",
+            "review": "state-images/paper-wizard-320-review.png",
+            "error": "state-images/paper-wizard-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": true,
+        "searchOpenFilterEscapeEmptyError": false
+      }
+    },
+    {
+      "id": "parallax-search",
+      "name": "Parallax Search",
+      "category": "searchbars",
+      "designType": "A",
+      "judgment": "維持",
+      "reason": "レンズ状の検索起点と一つの読み面に候補が続く。展開・絞込・エラーでも大きい別支持物を追加せず、個性と検索用途が結び付く。",
+      "cssSha256": "7412c232bb2bbffa59441c3fb0bf251d3860c46402193ba5905472d7af14aade",
+      "defaultHeightByRootWidth": {
+        "280": 195.5,
+        "360": 195.5
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/parallax-search-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 195.546875
+            }
+          },
+          "400": {
+            "image": "baseline-images/parallax-search-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 195.546875
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "open": "state-images/parallax-search-400-open.png",
+            "query": "state-images/parallax-search-400-query.png",
+            "empty": "state-images/parallax-search-400-empty.png",
+            "error": "state-images/parallax-search-400-error.png"
+          },
+          "320": {
+            "open": "state-images/parallax-search-320-open.png",
+            "query": "state-images/parallax-search-320-query.png",
+            "empty": "state-images/parallax-search-320-empty.png",
+            "error": "state-images/parallax-search-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": false,
+        "searchOpenFilterEscapeEmptyError": true
+      }
+    },
+    {
+      "id": "ribbon-query",
+      "name": "Ribbon Query",
+      "category": "searchbars",
+      "designType": "A",
+      "judgment": "維持",
+      "reason": "小さい折り端と紙の読取り面が入力から候補へ連続する。絞込1件・エラーでも過剰な台座を持たない。",
+      "cssSha256": "3bd720d1ec4feea175a339d5f8b31e68b7d89c89119291b24adb8d09c528ae05",
+      "defaultHeightByRootWidth": {
+        "280": 175.5,
+        "360": 175.5
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/ribbon-query-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 175.546875
+            }
+          },
+          "400": {
+            "image": "baseline-images/ribbon-query-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 175.546875
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "open": "state-images/ribbon-query-400-open.png",
+            "query": "state-images/ribbon-query-400-query.png",
+            "empty": "state-images/ribbon-query-400-empty.png",
+            "error": "state-images/ribbon-query-400-error.png"
+          },
+          "320": {
+            "open": "state-images/ribbon-query-320-open.png",
+            "query": "state-images/ribbon-query-320-query.png",
+            "empty": "state-images/ribbon-query-320-empty.png",
+            "error": "state-images/ribbon-query-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": false,
+        "searchOpenFilterEscapeEmptyError": true
+      }
+    },
+    {
+      "id": "radar-query",
+      "name": "Radar Query",
+      "category": "searchbars",
+      "designType": "A",
+      "judgment": "維持",
+      "reason": "入力端の走査意匠と細い候補区切りが検索を示す。候補は短い読み列で、空洞や巨大な支持板がない。",
+      "cssSha256": "83afb393d782357f5ee0dae8a79c0f6721b6f18fd204c4dc1fcd7d7e4dd072c1",
+      "defaultHeightByRootWidth": {
+        "280": 183.5,
+        "360": 183.5
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/radar-query-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 183.546875
+            }
+          },
+          "400": {
+            "image": "baseline-images/radar-query-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 183.546875
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "open": "state-images/radar-query-400-open.png",
+            "query": "state-images/radar-query-400-query.png",
+            "empty": "state-images/radar-query-400-empty.png",
+            "error": "state-images/radar-query-400-error.png"
+          },
+          "320": {
+            "open": "state-images/radar-query-320-open.png",
+            "query": "state-images/radar-query-320-query.png",
+            "empty": "state-images/radar-query-320-empty.png",
+            "error": "state-images/radar-query-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": false,
+        "searchOpenFilterEscapeEmptyError": true
+      }
+    },
+    {
+      "id": "typesetter-search",
+      "name": "Typesetter Search",
+      "category": "searchbars",
+      "designType": "A",
+      "judgment": "維持",
+      "reason": "活字の入力と候補見出しが同じ編集面を作る。大きめの字は実情報に使われ、無内容の支持物ではない。",
+      "cssSha256": "2ac76245c5836f82d3eef763b6589d13c1f746daa61ec6b7bc59a4ff5276c46c",
+      "defaultHeightByRootWidth": {
+        "280": 204.5,
+        "360": 204.5
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/typesetter-search-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 204.5
+            }
+          },
+          "400": {
+            "image": "baseline-images/typesetter-search-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 204.5
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "open": "state-images/typesetter-search-400-open.png",
+            "query": "state-images/typesetter-search-400-query.png",
+            "empty": "state-images/typesetter-search-400-empty.png",
+            "error": "state-images/typesetter-search-400-error.png"
+          },
+          "320": {
+            "open": "state-images/typesetter-search-320-open.png",
+            "query": "state-images/typesetter-search-320-query.png",
+            "empty": "state-images/typesetter-search-320-empty.png",
+            "error": "state-images/typesetter-search-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": false,
+        "searchOpenFilterEscapeEmptyError": true
+      }
+    },
+    {
+      "id": "prism-slit-search",
+      "name": "Prism Slit",
+      "category": "searchbars",
+      "designType": "A",
+      "judgment": "調整",
+      "reason": "入力の結晶的な切欠きは残す。入力下の強い反射線がフィルタラベル近くを横断し、読取りより光の境界が目立つため位置と強度を整理。",
+      "cssSha256": "b07299b1798fad7b4802960a13534faad4d19d69d4b3b6dbc5b6057912bfc0c7",
+      "defaultHeightByRootWidth": {
+        "280": 177.5,
+        "360": 177.5
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/prism-slit-search-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 177.546875
+            }
+          },
+          "400": {
+            "image": "baseline-images/prism-slit-search-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 177.546875
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "open": "state-images/prism-slit-search-400-open.png",
+            "query": "state-images/prism-slit-search-400-query.png",
+            "empty": "state-images/prism-slit-search-400-empty.png",
+            "error": "state-images/prism-slit-search-400-error.png"
+          },
+          "320": {
+            "open": "state-images/prism-slit-search-320-open.png",
+            "query": "state-images/prism-slit-search-320-query.png",
+            "empty": "state-images/prism-slit-search-320-empty.png",
+            "error": "state-images/prism-slit-search-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": false,
+        "searchOpenFilterEscapeEmptyError": true
+      }
+    },
+    {
+      "id": "switchboard-search",
+      "name": "Switchboard Search",
+      "category": "searchbars",
+      "designType": "A",
+      "judgment": "維持",
+      "reason": "読取り窓・送信キー・小さいフィルタキーに役割が分かれる。展開候補は安定した暗面で読みやすい。",
+      "cssSha256": "f3a58c9cbe342a16b016e3fc359f45e59b2453bbbffad3da3f23bc492805636c",
+      "defaultHeightByRootWidth": {
+        "280": 173.5,
+        "360": 173.5
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/switchboard-search-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 173.546875
+            }
+          },
+          "400": {
+            "image": "baseline-images/switchboard-search-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 173.546875
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "open": "state-images/switchboard-search-400-open.png",
+            "query": "state-images/switchboard-search-400-query.png",
+            "empty": "state-images/switchboard-search-400-empty.png",
+            "error": "state-images/switchboard-search-400-error.png"
+          },
+          "320": {
+            "open": "state-images/switchboard-search-320-open.png",
+            "query": "state-images/switchboard-search-320-query.png",
+            "empty": "state-images/switchboard-search-320-empty.png",
+            "error": "state-images/switchboard-search-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": false,
+        "searchOpenFilterEscapeEmptyError": true
+      }
+    },
+    {
+      "id": "lagoon-search",
+      "name": "Lagoon Search",
+      "category": "searchbars",
+      "designType": "A",
+      "judgment": "維持",
+      "reason": "連続した曲面の陰影と入力の光が特徴。グラデーションは許容範囲で、候補文字を強い硬い継ぎ目が横断しない。",
+      "cssSha256": "4de4470b6a6e525398f379cfd398c01dbedba079d3ff6e84708bfcd61950554c",
+      "defaultHeightByRootWidth": {
+        "280": 186.5,
+        "360": 186.5
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/lagoon-search-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 186.546875
+            }
+          },
+          "400": {
+            "image": "baseline-images/lagoon-search-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 186.546875
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "open": "state-images/lagoon-search-400-open.png",
+            "query": "state-images/lagoon-search-400-query.png",
+            "empty": "state-images/lagoon-search-400-empty.png",
+            "error": "state-images/lagoon-search-400-error.png"
+          },
+          "320": {
+            "open": "state-images/lagoon-search-320-open.png",
+            "query": "state-images/lagoon-search-320-query.png",
+            "empty": "state-images/lagoon-search-320-empty.png",
+            "error": "state-images/lagoon-search-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": false,
+        "searchOpenFilterEscapeEmptyError": true
+      }
+    },
+    {
+      "id": "orbit-query",
+      "name": "Orbit Query",
+      "category": "searchbars",
+      "designType": "A",
+      "judgment": "維持",
+      "reason": "小さい軌道状の検索起点と静かな候補面で構成。実入力・候補・エラーは普通に読め、巨大支持物がない。",
+      "cssSha256": "618d654dabbfc7286b76f0ce9598b28273d3710171244f5b84f922740abeea0e",
+      "defaultHeightByRootWidth": {
+        "280": 189.5,
+        "360": 189.5
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/orbit-query-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 189.546875
+            }
+          },
+          "400": {
+            "image": "baseline-images/orbit-query-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 189.546875
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "open": "state-images/orbit-query-400-open.png",
+            "query": "state-images/orbit-query-400-query.png",
+            "empty": "state-images/orbit-query-400-empty.png",
+            "error": "state-images/orbit-query-400-error.png"
+          },
+          "320": {
+            "open": "state-images/orbit-query-320-open.png",
+            "query": "state-images/orbit-query-320-query.png",
+            "empty": "state-images/orbit-query-320-empty.png",
+            "error": "state-images/orbit-query-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": false,
+        "searchOpenFilterEscapeEmptyError": true
+      }
+    },
+    {
+      "id": "magnetic-query",
+      "name": "Magnetic Query",
+      "category": "searchbars",
+      "designType": "A",
+      "judgment": "維持",
+      "reason": "金属の送信キーと暗い読取り窓に意匠が集中し、候補列は簡潔。絞込時も余分な物体が増えない。",
+      "cssSha256": "6e5edaa6798c9f223e4f6f9a08d936ad6a7f25d91abf308fc995e0a998c5a032",
+      "defaultHeightByRootWidth": {
+        "280": 198.5,
+        "360": 198.5
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/magnetic-query-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 198.546875
+            }
+          },
+          "400": {
+            "image": "baseline-images/magnetic-query-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 198.546875
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "open": "state-images/magnetic-query-400-open.png",
+            "query": "state-images/magnetic-query-400-query.png",
+            "empty": "state-images/magnetic-query-400-empty.png",
+            "error": "state-images/magnetic-query-400-error.png"
+          },
+          "320": {
+            "open": "state-images/magnetic-query-320-open.png",
+            "query": "state-images/magnetic-query-320-query.png",
+            "empty": "state-images/magnetic-query-320-empty.png",
+            "error": "state-images/magnetic-query-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": false,
+        "searchOpenFilterEscapeEmptyError": true
+      }
+    },
+    {
+      "id": "margin-search",
+      "name": "Margin Search",
+      "category": "searchbars",
+      "designType": "A",
+      "judgment": "維持",
+      "reason": "欄外の細い色帯と活字が紙面の階層を作り、入力から候補へ読みが連続。中央を分断する強い線はない。",
+      "cssSha256": "55eec8236802efaa6482326512ff282f93dd6d0c45e82d5af0cd5c6f1031dae9",
+      "defaultHeightByRootWidth": {
+        "280": 189.5,
+        "360": 189.5
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/margin-search-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 189.5
+            }
+          },
+          "400": {
+            "image": "baseline-images/margin-search-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 189.5
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "open": "state-images/margin-search-400-open.png",
+            "query": "state-images/margin-search-400-query.png",
+            "empty": "state-images/margin-search-400-empty.png",
+            "error": "state-images/margin-search-400-error.png"
+          },
+          "320": {
+            "open": "state-images/margin-search-320-open.png",
+            "query": "state-images/margin-search-320-query.png",
+            "empty": "state-images/margin-search-320-empty.png",
+            "error": "state-images/margin-search-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": false,
+        "searchOpenFilterEscapeEmptyError": true
+      }
+    },
+    {
+      "id": "satellite-search",
+      "name": "Satellite Search",
+      "category": "searchbars",
+      "designType": "A",
+      "judgment": "維持",
+      "reason": "入力カプセルと脇の丸い送信が明快に分かれ、候補は独立した簡潔な面。狭幅でも入力済み・エラーを保持。",
+      "cssSha256": "a4638c302f95b570788d33b8f9f5e317a392bd77df3e1119c1bf9d8c3c3ab5a9",
+      "defaultHeightByRootWidth": {
+        "280": 159.5,
+        "360": 159.5
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/satellite-search-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 159.546875
+            }
+          },
+          "400": {
+            "image": "baseline-images/satellite-search-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 159.546875
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "open": "state-images/satellite-search-400-open.png",
+            "query": "state-images/satellite-search-400-query.png",
+            "empty": "state-images/satellite-search-400-empty.png",
+            "error": "state-images/satellite-search-400-error.png"
+          },
+          "320": {
+            "open": "state-images/satellite-search-320-open.png",
+            "query": "state-images/satellite-search-320-query.png",
+            "empty": "state-images/satellite-search-320-empty.png",
+            "error": "state-images/satellite-search-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": false,
+        "searchOpenFilterEscapeEmptyError": true
+      }
+    },
+    {
+      "id": "beam-search",
+      "name": "Beam Search",
+      "category": "searchbars",
+      "designType": "A",
+      "judgment": "維持",
+      "reason": "検索窓の細い光軸に意匠を限定し、候補は同じ暗い読み面へ続く。実操作と候補密度が主役。",
+      "cssSha256": "fa85b56d1e57d5ac075b7c83368d2822964f152632b1a9523910b0f0f1bea9ed",
+      "defaultHeightByRootWidth": {
+        "280": 184.5,
+        "360": 184.5
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/beam-search-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 184.546875
+            }
+          },
+          "400": {
+            "image": "baseline-images/beam-search-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 184.546875
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "open": "state-images/beam-search-400-open.png",
+            "query": "state-images/beam-search-400-query.png",
+            "empty": "state-images/beam-search-400-empty.png",
+            "error": "state-images/beam-search-400-error.png"
+          },
+          "320": {
+            "open": "state-images/beam-search-320-open.png",
+            "query": "state-images/beam-search-320-query.png",
+            "empty": "state-images/beam-search-320-empty.png",
+            "error": "state-images/beam-search-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": false,
+        "searchOpenFilterEscapeEmptyError": true
+      }
+    },
+    {
+      "id": "essential-searchbar",
+      "name": "Essential Search",
+      "category": "searchbars",
+      "designType": "B",
+      "judgment": "維持",
+      "reason": "入力・フィルタ・候補の階層が素直。展開・1件・エラーで実用Bとして無駄の少ない構成。",
+      "cssSha256": "bc3194a84d8c6bddb4bbfecf99ef3ed45b1bb06600c7fbf0be66365bebae31f7",
+      "defaultHeightByRootWidth": {
+        "280": 161.5,
+        "360": 161.5
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/essential-searchbar-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 161.546875
+            }
+          },
+          "400": {
+            "image": "baseline-images/essential-searchbar-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 161.546875
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "open": "state-images/essential-searchbar-400-open.png",
+            "query": "state-images/essential-searchbar-400-query.png",
+            "empty": "state-images/essential-searchbar-400-empty.png",
+            "error": "state-images/essential-searchbar-400-error.png"
+          },
+          "320": {
+            "open": "state-images/essential-searchbar-320-open.png",
+            "query": "state-images/essential-searchbar-320-query.png",
+            "empty": "state-images/essential-searchbar-320-empty.png",
+            "error": "state-images/essential-searchbar-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": false,
+        "searchOpenFilterEscapeEmptyError": true
+      }
+    },
+    {
+      "id": "soft-searchbar",
+      "name": "Soft Search Bar",
+      "category": "searchbars",
+      "designType": "B",
+      "judgment": "維持",
+      "reason": "明色の入力面と候補を穏やかにまとめる。狭幅の入力済みとエラーでも読み順・操作の配置を保つ。",
+      "cssSha256": "531dc08cb1c5aba12c5809dcbc9c86268f38dd02d32567aafd048910702fd4ae",
+      "defaultHeightByRootWidth": {
+        "280": 159.5,
+        "360": 159.5
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/soft-searchbar-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 159.546875
+            }
+          },
+          "400": {
+            "image": "baseline-images/soft-searchbar-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 159.546875
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "open": "state-images/soft-searchbar-400-open.png",
+            "query": "state-images/soft-searchbar-400-query.png",
+            "empty": "state-images/soft-searchbar-400-empty.png",
+            "error": "state-images/soft-searchbar-400-error.png"
+          },
+          "320": {
+            "open": "state-images/soft-searchbar-320-open.png",
+            "query": "state-images/soft-searchbar-320-query.png",
+            "empty": "state-images/soft-searchbar-320-empty.png",
+            "error": "state-images/soft-searchbar-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": false,
+        "searchOpenFilterEscapeEmptyError": true
+      }
+    },
+    {
+      "id": "outlined-searchbar",
+      "name": "Outlined Search",
+      "category": "searchbars",
+      "designType": "B",
+      "judgment": "維持",
+      "reason": "細い入力輪郭と素の候補列だけで成立し、低い閉状態を保つ。Bとして用途と密度が明確。",
+      "cssSha256": "be3f23f8324fa2d4cab2a8ddb1e2870e2d09680010eb0feceff4d302f6927bd8",
+      "defaultHeightByRootWidth": {
+        "280": 127.5,
+        "360": 127.5
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/outlined-searchbar-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 127.546875
+            }
+          },
+          "400": {
+            "image": "baseline-images/outlined-searchbar-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 127.546875
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "open": "state-images/outlined-searchbar-400-open.png",
+            "query": "state-images/outlined-searchbar-400-query.png",
+            "empty": "state-images/outlined-searchbar-400-empty.png",
+            "error": "state-images/outlined-searchbar-400-error.png"
+          },
+          "320": {
+            "open": "state-images/outlined-searchbar-320-open.png",
+            "query": "state-images/outlined-searchbar-320-query.png",
+            "empty": "state-images/outlined-searchbar-320-empty.png",
+            "error": "state-images/outlined-searchbar-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": false,
+        "searchOpenFilterEscapeEmptyError": true
+      }
+    },
+    {
+      "id": "filled-searchbar",
+      "name": "Filled Search",
+      "category": "searchbars",
+      "designType": "B",
+      "judgment": "維持",
+      "reason": "塗りの入力面に視線を集め、候補は静かな列へ続く。展開後も余分な支持面はない。",
+      "cssSha256": "0d156edb58445207ecc0267b812c0ba8bc7a0e993b3e83fa2250a7539c682b44",
+      "defaultHeightByRootWidth": {
+        "280": 159.5,
+        "360": 159.5
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/filled-searchbar-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 159.546875
+            }
+          },
+          "400": {
+            "image": "baseline-images/filled-searchbar-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 159.546875
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "open": "state-images/filled-searchbar-400-open.png",
+            "query": "state-images/filled-searchbar-400-query.png",
+            "empty": "state-images/filled-searchbar-400-empty.png",
+            "error": "state-images/filled-searchbar-400-error.png"
+          },
+          "320": {
+            "open": "state-images/filled-searchbar-320-open.png",
+            "query": "state-images/filled-searchbar-320-query.png",
+            "empty": "state-images/filled-searchbar-320-empty.png",
+            "error": "state-images/filled-searchbar-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": false,
+        "searchOpenFilterEscapeEmptyError": true
+      }
+    },
+    {
+      "id": "compact-searchbar",
+      "name": "Compact Search",
+      "category": "searchbars",
+      "designType": "B",
+      "judgment": "維持",
+      "reason": "低い閉状態と簡潔な候補列が小型Bの用途に合う。入力済みのclearと送信も同じ行で保たれる。",
+      "cssSha256": "63836d48d3191ff6ee0ed177a47bf70524b43249ac6370ebdf77d14f4b118778",
+      "defaultHeightByRootWidth": {
+        "280": 95.5,
+        "360": 95.5
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/compact-searchbar-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 95.5
+            }
+          },
+          "400": {
+            "image": "baseline-images/compact-searchbar-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 95.5
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "open": "state-images/compact-searchbar-400-open.png",
+            "query": "state-images/compact-searchbar-400-query.png",
+            "empty": "state-images/compact-searchbar-400-empty.png",
+            "error": "state-images/compact-searchbar-400-error.png"
+          },
+          "320": {
+            "open": "state-images/compact-searchbar-320-open.png",
+            "query": "state-images/compact-searchbar-320-query.png",
+            "empty": "state-images/compact-searchbar-320-empty.png",
+            "error": "state-images/compact-searchbar-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": false,
+        "searchOpenFilterEscapeEmptyError": true
+      }
+    },
+    {
+      "id": "capsule-searchbar",
+      "name": "Capsule Search",
+      "category": "searchbars",
+      "designType": "B",
+      "judgment": "維持",
+      "reason": "一つのカプセル入力と穏やかな候補面にまとまり、狭幅の展開・絞込・エラーで破綻しない。",
+      "cssSha256": "254d775239ffdcf5970daf9d3c3a8b69d38d1aa7db18a3c27a6fb5e6e4cfa997",
+      "defaultHeightByRootWidth": {
+        "280": 173.5,
+        "360": 173.5
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/capsule-searchbar-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 173.546875
+            }
+          },
+          "400": {
+            "image": "baseline-images/capsule-searchbar-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 173.546875
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "open": "state-images/capsule-searchbar-400-open.png",
+            "query": "state-images/capsule-searchbar-400-query.png",
+            "empty": "state-images/capsule-searchbar-400-empty.png",
+            "error": "state-images/capsule-searchbar-400-error.png"
+          },
+          "320": {
+            "open": "state-images/capsule-searchbar-320-open.png",
+            "query": "state-images/capsule-searchbar-320-query.png",
+            "empty": "state-images/capsule-searchbar-320-empty.png",
+            "error": "state-images/capsule-searchbar-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": false,
+        "searchOpenFilterEscapeEmptyError": true
+      }
+    },
+    {
+      "id": "sill-workflow",
+      "name": "Sill Workflow",
+      "category": "wizards",
+      "designType": "A",
+      "judgment": "維持",
+      "reason": "実工程片を支える細い敷居と本文横の軽い支えに留まり、読取り面の中央を分断しない。入力・エラーも整然。",
+      "cssSha256": "bdb7fe083cc04b0534e269e4638eb92f370851ceb06dcac8b626c1b2818a355f",
+      "defaultHeightByRootWidth": {
+        "280": 390.7,
+        "360": 370.3
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/sill-workflow-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 390.671875
+            }
+          },
+          "400": {
+            "image": "baseline-images/sill-workflow-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 370.328125
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "required": "state-images/sill-workflow-400-required.png",
+            "next": "state-images/sill-workflow-400-next.png",
+            "review": "state-images/sill-workflow-400-review.png",
+            "error": "state-images/sill-workflow-400-error.png"
+          },
+          "320": {
+            "required": "state-images/sill-workflow-320-required.png",
+            "next": "state-images/sill-workflow-320-next.png",
+            "review": "state-images/sill-workflow-320-review.png",
+            "error": "state-images/sill-workflow-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": true,
+        "searchOpenFilterEscapeEmptyError": false
+      }
+    },
+    {
+      "id": "railhead-workflow",
+      "name": "Railhead Workflow",
+      "category": "wizards",
+      "designType": "A",
+      "judgment": "調整",
+      "reason": "縦の工程軸は成立するが、狭幅の明示エラーが細いナビ列へ自動配置され文字が縦断片になる。フォーム側に配置し、見出し比率も抑える。",
+      "cssSha256": "fe64e4bc49f0d325e02cd492c6b58ecea23d954cd886e8adfba075152f037c3c",
+      "defaultHeightByRootWidth": {
+        "280": 407.9,
+        "360": 407.9
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/railhead-workflow-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 407.875
+            }
+          },
+          "400": {
+            "image": "baseline-images/railhead-workflow-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 407.875
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "required": "state-images/railhead-workflow-400-required.png",
+            "next": "state-images/railhead-workflow-400-next.png",
+            "review": "state-images/railhead-workflow-400-review.png",
+            "error": "state-images/railhead-workflow-400-error.png"
+          },
+          "320": {
+            "required": "state-images/railhead-workflow-320-required.png",
+            "next": "state-images/railhead-workflow-320-next.png",
+            "review": "state-images/railhead-workflow-320-review.png",
+            "error": "state-images/railhead-workflow-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": true,
+        "searchOpenFilterEscapeEmptyError": false
+      }
+    },
+    {
+      "id": "fabrication-workflow",
+      "name": "Fabrication Workflow",
+      "category": "wizards",
+      "designType": "A",
+      "judgment": "維持",
+      "reason": "連結した小さい工程キーと加工面が実手順に対応。本文・確認・エラーは支持物より優先される。",
+      "cssSha256": "3941e20b80e93b12b7782bc3c8da6359aea47ad9fd0254332edf87f03f206b1a",
+      "defaultHeightByRootWidth": {
+        "280": 399.8,
+        "360": 379.4
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/fabrication-workflow-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 399.765625
+            }
+          },
+          "400": {
+            "image": "baseline-images/fabrication-workflow-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 379.421875
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "required": "state-images/fabrication-workflow-400-required.png",
+            "next": "state-images/fabrication-workflow-400-next.png",
+            "review": "state-images/fabrication-workflow-400-review.png",
+            "error": "state-images/fabrication-workflow-400-error.png"
+          },
+          "320": {
+            "required": "state-images/fabrication-workflow-320-required.png",
+            "next": "state-images/fabrication-workflow-320-next.png",
+            "review": "state-images/fabrication-workflow-320-review.png",
+            "error": "state-images/fabrication-workflow-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": true,
+        "searchOpenFilterEscapeEmptyError": false
+      }
+    },
+    {
+      "id": "path-column-workflow",
+      "name": "Path Column Workflow",
+      "category": "wizards",
+      "designType": "A",
+      "judgment": "維持",
+      "reason": "小さい縦索引と右のフォームが近接し、低い全高で独自の組み方を持つ。エラーは本文側に収まり読める。",
+      "cssSha256": "1f0e327b8b53b14c79b2f95f0934d48ebb830edeea8324182fb98ea3d5148ccc",
+      "defaultHeightByRootWidth": {
+        "280": 286.7,
+        "360": 266.3
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/path-column-workflow-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 286.671875
+            }
+          },
+          "400": {
+            "image": "baseline-images/path-column-workflow-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 266.328125
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "required": "state-images/path-column-workflow-400-required.png",
+            "next": "state-images/path-column-workflow-400-next.png",
+            "review": "state-images/path-column-workflow-400-review.png",
+            "error": "state-images/path-column-workflow-400-error.png"
+          },
+          "320": {
+            "required": "state-images/path-column-workflow-320-required.png",
+            "next": "state-images/path-column-workflow-320-next.png",
+            "review": "state-images/path-column-workflow-320-review.png",
+            "error": "state-images/path-column-workflow-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": true,
+        "searchOpenFilterEscapeEmptyError": false
+      }
+    },
+    {
+      "id": "caption-stage-workflow",
+      "name": "Caption Stage Workflow",
+      "category": "wizards",
+      "designType": "A",
+      "judgment": "調整",
+      "reason": "上段索引と大きい本文見出しの間の無内容の空きが目立つ。タイポグラフィの個性を残し、章見出しまでの間隔を再配分。",
+      "cssSha256": "43f1969471d33275f79838ddfb00fe7698aea2ae89b1ca97b270f1c982123706",
+      "defaultHeightByRootWidth": {
+        "280": 454.1,
+        "360": 454.1
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/caption-stage-workflow-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 454.125
+            }
+          },
+          "400": {
+            "image": "baseline-images/caption-stage-workflow-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 454.125
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "required": "state-images/caption-stage-workflow-400-required.png",
+            "next": "state-images/caption-stage-workflow-400-next.png",
+            "review": "state-images/caption-stage-workflow-400-review.png",
+            "error": "state-images/caption-stage-workflow-400-error.png"
+          },
+          "320": {
+            "required": "state-images/caption-stage-workflow-320-required.png",
+            "next": "state-images/caption-stage-workflow-320-next.png",
+            "review": "state-images/caption-stage-workflow-320-review.png",
+            "error": "state-images/caption-stage-workflow-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": true,
+        "searchOpenFilterEscapeEmptyError": false
+      }
+    },
+    {
+      "id": "notched-module-workflow",
+      "name": "Notched Module Workflow",
+      "category": "wizards",
+      "designType": "A",
+      "judgment": "調整",
+      "reason": "切欠き工程片は固有だが、工程板と別の白い本文箱が二重に主張する。工程片・本文面の面積と囲いの強度を整理。",
+      "cssSha256": "bfc78b69b0fa1b3b6f04e6ab903084a1a14c162f72d09b1eb5b5a37b703bf8b2",
+      "defaultHeightByRootWidth": {
+        "280": 391.3,
+        "360": 396
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/notched-module-workflow-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 391.265625
+            }
+          },
+          "400": {
+            "image": "baseline-images/notched-module-workflow-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 396
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "required": "state-images/notched-module-workflow-400-required.png",
+            "next": "state-images/notched-module-workflow-400-next.png",
+            "review": "state-images/notched-module-workflow-400-review.png",
+            "error": "state-images/notched-module-workflow-400-error.png"
+          },
+          "320": {
+            "required": "state-images/notched-module-workflow-320-required.png",
+            "next": "state-images/notched-module-workflow-320-next.png",
+            "review": "state-images/notched-module-workflow-320-review.png",
+            "error": "state-images/notched-module-workflow-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": true,
+        "searchOpenFilterEscapeEmptyError": false
+      }
+    },
+    {
+      "id": "outline-room-workflow",
+      "name": "Outline Room Workflow",
+      "category": "wizards",
+      "designType": "A",
+      "judgment": "調整",
+      "reason": "右の工程列と本文枠は独自だが、狭幅では二重輪郭と内余白が入力欄を圧迫。情報列を保ち読み面の幅を戻す。",
+      "cssSha256": "a317762bffe2da849494e0a974eb5265ac42713a83e501b50a72e7e4339120b7",
+      "defaultHeightByRootWidth": {
+        "280": 378.9,
+        "360": 378.9
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/outline-room-workflow-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 378.875
+            }
+          },
+          "400": {
+            "image": "baseline-images/outline-room-workflow-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 378.875
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "required": "state-images/outline-room-workflow-400-required.png",
+            "next": "state-images/outline-room-workflow-400-next.png",
+            "review": "state-images/outline-room-workflow-400-review.png",
+            "error": "state-images/outline-room-workflow-400-error.png"
+          },
+          "320": {
+            "required": "state-images/outline-room-workflow-320-required.png",
+            "next": "state-images/outline-room-workflow-320-next.png",
+            "review": "state-images/outline-room-workflow-320-review.png",
+            "error": "state-images/outline-room-workflow-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": true,
+        "searchOpenFilterEscapeEmptyError": false
+      }
+    },
+    {
+      "id": "corner-anchor-workflow",
+      "name": "Corner Anchor Workflow",
+      "category": "wizards",
+      "designType": "A",
+      "judgment": "維持",
+      "reason": "小さい工程角と外周の保持端が実状態に対応し、本文を横切る境界はない。次段・確認・エラーの階層も保たれる。",
+      "cssSha256": "1f371687044602cf332e9c9a3fe164070025ef806b28c9b994ceadf073e352cc",
+      "defaultHeightByRootWidth": {
+        "280": 395.9,
+        "360": 375.5
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/corner-anchor-workflow-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 395.875
+            }
+          },
+          "400": {
+            "image": "baseline-images/corner-anchor-workflow-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 375.53125
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "required": "state-images/corner-anchor-workflow-400-required.png",
+            "next": "state-images/corner-anchor-workflow-400-next.png",
+            "review": "state-images/corner-anchor-workflow-400-review.png",
+            "error": "state-images/corner-anchor-workflow-400-error.png"
+          },
+          "320": {
+            "required": "state-images/corner-anchor-workflow-320-required.png",
+            "next": "state-images/corner-anchor-workflow-320-next.png",
+            "review": "state-images/corner-anchor-workflow-320-review.png",
+            "error": "state-images/corner-anchor-workflow-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": true,
+        "searchOpenFilterEscapeEmptyError": false
+      }
+    },
+    {
+      "id": "paper-console-workflow",
+      "name": "Paper Console Workflow",
+      "category": "wizards",
+      "designType": "A",
+      "judgment": "調整",
+      "reason": "小さい手順列は良いが、緑の全罫線面と大見出しが本文以上に目立つ。罫の強度・見出し・上下間隔を調整。",
+      "cssSha256": "3c825d0d03ce922ccb57bff99c3348a933db17138150bd1e17a28aa232288284",
+      "defaultHeightByRootWidth": {
+        "280": 406.9,
+        "360": 386.5
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/paper-console-workflow-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 406.875
+            }
+          },
+          "400": {
+            "image": "baseline-images/paper-console-workflow-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 386.53125
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "required": "state-images/paper-console-workflow-400-required.png",
+            "next": "state-images/paper-console-workflow-400-next.png",
+            "review": "state-images/paper-console-workflow-400-review.png",
+            "error": "state-images/paper-console-workflow-400-error.png"
+          },
+          "320": {
+            "required": "state-images/paper-console-workflow-320-required.png",
+            "next": "state-images/paper-console-workflow-320-next.png",
+            "review": "state-images/paper-console-workflow-320-review.png",
+            "error": "state-images/paper-console-workflow-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": true,
+        "searchOpenFilterEscapeEmptyError": false
+      }
+    },
+    {
+      "id": "swing-board-workflow",
+      "name": "Swing Board Workflow",
+      "category": "wizards",
+      "designType": "A",
+      "judgment": "調整",
+      "reason": "傾いた小さい工程札には個性がある一方、本文の別枠と広い外余白で二重の台紙に見える。実フォームを縮めず外側の支配を減らす。",
+      "cssSha256": "1c15a08d007e666d48968b580d59f7cf4ea8c082b4ef6b881808834a570e1bc0",
+      "defaultHeightByRootWidth": {
+        "280": 470.9,
+        "360": 450.5
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/swing-board-workflow-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 470.875
+            }
+          },
+          "400": {
+            "image": "baseline-images/swing-board-workflow-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 450.53125
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "required": "state-images/swing-board-workflow-400-required.png",
+            "next": "state-images/swing-board-workflow-400-next.png",
+            "review": "state-images/swing-board-workflow-400-review.png",
+            "error": "state-images/swing-board-workflow-400-error.png"
+          },
+          "320": {
+            "required": "state-images/swing-board-workflow-320-required.png",
+            "next": "state-images/swing-board-workflow-320-next.png",
+            "review": "state-images/swing-board-workflow-320-review.png",
+            "error": "state-images/swing-board-workflow-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": true,
+        "searchOpenFilterEscapeEmptyError": false
+      }
+    },
+    {
+      "id": "swept-chapter-workflow",
+      "name": "Swept Chapter Workflow",
+      "category": "wizards",
+      "designType": "A",
+      "judgment": "調整",
+      "reason": "斜行する細い工程線は用途を示す。大きい章見出しと本文上下の余白・長い横罫の比率を抑える。",
+      "cssSha256": "f25a4ebe6bbd4d1ce313b0bd9e086ae43901204d4b63d9a0a423d184397a2f02",
+      "defaultHeightByRootWidth": {
+        "280": 425.4,
+        "360": 405.0
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/swept-chapter-workflow-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 425.375
+            }
+          },
+          "400": {
+            "image": "baseline-images/swept-chapter-workflow-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 405.03125
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "required": "state-images/swept-chapter-workflow-400-required.png",
+            "next": "state-images/swept-chapter-workflow-400-next.png",
+            "review": "state-images/swept-chapter-workflow-400-review.png",
+            "error": "state-images/swept-chapter-workflow-400-error.png"
+          },
+          "320": {
+            "required": "state-images/swept-chapter-workflow-320-required.png",
+            "next": "state-images/swept-chapter-workflow-320-next.png",
+            "review": "state-images/swept-chapter-workflow-320-review.png",
+            "error": "state-images/swept-chapter-workflow-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": true,
+        "searchOpenFilterEscapeEmptyError": false
+      }
+    },
+    {
+      "id": "hinge-rail-workflow",
+      "name": "Hinge Rail Workflow",
+      "category": "wizards",
+      "designType": "A",
+      "judgment": "調整",
+      "reason": "左の蝶番軸は小さいが、縦書きの小ラベルと本文箱の内余白で狭幅が窮屈。軸を残して工程名・入力の可読幅を改善。",
+      "cssSha256": "9df67877a08944fd07b4fd73e77e7e76c8d75ac3a95f273d194bd125d94fb939",
+      "defaultHeightByRootWidth": {
+        "280": 375.9,
+        "360": 355.5
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/hinge-rail-workflow-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 375.875
+            }
+          },
+          "400": {
+            "image": "baseline-images/hinge-rail-workflow-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 355.53125
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "required": "state-images/hinge-rail-workflow-400-required.png",
+            "next": "state-images/hinge-rail-workflow-400-next.png",
+            "review": "state-images/hinge-rail-workflow-400-review.png",
+            "error": "state-images/hinge-rail-workflow-400-error.png"
+          },
+          "320": {
+            "required": "state-images/hinge-rail-workflow-320-required.png",
+            "next": "state-images/hinge-rail-workflow-320-next.png",
+            "review": "state-images/hinge-rail-workflow-320-review.png",
+            "error": "state-images/hinge-rail-workflow-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": true,
+        "searchOpenFilterEscapeEmptyError": false
+      }
+    },
+    {
+      "id": "finder-lip-search",
+      "name": "Finder Lip Search",
+      "category": "searchbars",
+      "designType": "A",
+      "judgment": "調整",
+      "reason": "入力の下端と候補の縦索引は保持。focus時にinput単体の強い矩形と外の窓枠が重なり、狭幅の読取りを窮屈にするため輪郭の階層を整理。",
+      "cssSha256": "769cd41d726e8db1b3e420d4885cf6fa2032f0c406fd2c673f628a44592496ca",
+      "defaultHeightByRootWidth": {
+        "280": 195.5,
+        "360": 195.5
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/finder-lip-search-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 195.546875
+            }
+          },
+          "400": {
+            "image": "baseline-images/finder-lip-search-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 195.546875
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "open": "state-images/finder-lip-search-400-open.png",
+            "query": "state-images/finder-lip-search-400-query.png",
+            "empty": "state-images/finder-lip-search-400-empty.png",
+            "error": "state-images/finder-lip-search-400-error.png"
+          },
+          "320": {
+            "open": "state-images/finder-lip-search-320-open.png",
+            "query": "state-images/finder-lip-search-320-query.png",
+            "empty": "state-images/finder-lip-search-320-empty.png",
+            "error": "state-images/finder-lip-search-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": false,
+        "searchOpenFilterEscapeEmptyError": true
+      }
+    },
+    {
+      "id": "query-counterweight",
+      "name": "Query Counterweight",
+      "category": "searchbars",
+      "designType": "A",
+      "judgment": "調整",
+      "reason": "左の小さい重りと右の送信は対応する。focus時の内側矩形と外枠、上下の罫の重複が強く、入力を一つの読取り面として整理。",
+      "cssSha256": "91add60886f46dd14a57a3a2baae63f7f6e7f2a3374c8d48295245257d28847d",
+      "defaultHeightByRootWidth": {
+        "280": 169.5,
+        "360": 169.5
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/query-counterweight-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 169.546875
+            }
+          },
+          "400": {
+            "image": "baseline-images/query-counterweight-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 169.546875
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "open": "state-images/query-counterweight-400-open.png",
+            "query": "state-images/query-counterweight-400-query.png",
+            "empty": "state-images/query-counterweight-400-empty.png",
+            "error": "state-images/query-counterweight-400-error.png"
+          },
+          "320": {
+            "open": "state-images/query-counterweight-320-open.png",
+            "query": "state-images/query-counterweight-320-query.png",
+            "empty": "state-images/query-counterweight-320-empty.png",
+            "error": "state-images/query-counterweight-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": false,
+        "searchOpenFilterEscapeEmptyError": true
+      }
+    },
+    {
+      "id": "index-gutter-search",
+      "name": "Index Gutter Search",
+      "category": "searchbars",
+      "designType": "A",
+      "judgment": "調整",
+      "reason": "左の索引背と候補のまとまりは残す。inputの内側focus矩形と外枠が重複し、明るい境界が検索文字を囲い過ぎる。",
+      "cssSha256": "e2d1a46aa4ca1fb86777145f7b7a3ea87c6d283524964f691c009a9721ca7ec0",
+      "defaultHeightByRootWidth": {
+        "280": 177.5,
+        "360": 177.5
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/index-gutter-search-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 177.546875
+            }
+          },
+          "400": {
+            "image": "baseline-images/index-gutter-search-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 177.546875
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "open": "state-images/index-gutter-search-400-open.png",
+            "query": "state-images/index-gutter-search-400-query.png",
+            "empty": "state-images/index-gutter-search-400-empty.png",
+            "error": "state-images/index-gutter-search-400-error.png"
+          },
+          "320": {
+            "open": "state-images/index-gutter-search-320-open.png",
+            "query": "state-images/index-gutter-search-320-query.png",
+            "empty": "state-images/index-gutter-search-320-empty.png",
+            "error": "state-images/index-gutter-search-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": false,
+        "searchOpenFilterEscapeEmptyError": true
+      }
+    },
+    {
+      "id": "pane-handle-search",
+      "name": "Pane Handle Search",
+      "category": "searchbars",
+      "designType": "A",
+      "judgment": "維持",
+      "reason": "小さい金属の取手を送信へ直接対応させ、フィルタは短い下線、候補は細い行罫でまとめる。狭幅でも支持物が支配しない。",
+      "cssSha256": "560ac58182f8739ae60cf9d44139ced04b99da2e4d6b6b2492e81e149b7ffcac",
+      "defaultHeightByRootWidth": {
+        "280": 177.5,
+        "360": 177.5
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/pane-handle-search-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 177.546875
+            }
+          },
+          "400": {
+            "image": "baseline-images/pane-handle-search-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 177.546875
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "open": "state-images/pane-handle-search-400-open.png",
+            "query": "state-images/pane-handle-search-400-query.png",
+            "empty": "state-images/pane-handle-search-400-empty.png",
+            "error": "state-images/pane-handle-search-400-error.png"
+          },
+          "320": {
+            "open": "state-images/pane-handle-search-320-open.png",
+            "query": "state-images/pane-handle-search-320-query.png",
+            "empty": "state-images/pane-handle-search-320-empty.png",
+            "error": "state-images/pane-handle-search-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": false,
+        "searchOpenFilterEscapeEmptyError": true
+      }
+    },
+    {
+      "id": "ruler-edge-search",
+      "name": "Ruler Edge Search",
+      "category": "searchbars",
+      "designType": "A",
+      "judgment": "調整",
+      "reason": "フィルタの目盛は固有の役割を持つ。入力focus枠と窓の複数輪郭、候補前の罫線を整理して読取り階層を明快にする。",
+      "cssSha256": "f9a6626020ff2903fb6853fe9c0203c27b19462f5715e384a64e4583aa9ade35",
+      "defaultHeightByRootWidth": {
+        "280": 191.5,
+        "360": 191.5
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/ruler-edge-search-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 191.546875
+            }
+          },
+          "400": {
+            "image": "baseline-images/ruler-edge-search-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 191.546875
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "open": "state-images/ruler-edge-search-400-open.png",
+            "query": "state-images/ruler-edge-search-400-query.png",
+            "empty": "state-images/ruler-edge-search-400-empty.png",
+            "error": "state-images/ruler-edge-search-400-error.png"
+          },
+          "320": {
+            "open": "state-images/ruler-edge-search-320-open.png",
+            "query": "state-images/ruler-edge-search-320-query.png",
+            "empty": "state-images/ruler-edge-search-320-empty.png",
+            "error": "state-images/ruler-edge-search-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": false,
+        "searchOpenFilterEscapeEmptyError": true
+      }
+    },
+    {
+      "id": "bookplate-search",
+      "name": "Bookplate Search",
+      "category": "searchbars",
+      "designType": "A",
+      "judgment": "調整",
+      "reason": "小さい蔵書票の外縁は保つが、二重の外枠・入力面・内側focus枠が重なり面の区別が弱い。輪郭と補助文字の対比を整理。",
+      "cssSha256": "ec7f8420e63afd398b775a8037d4cd3ea3ab657fbfb1baf05348161b95a90d1d",
+      "defaultHeightByRootWidth": {
+        "280": 189.5,
+        "360": 189.5
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/bookplate-search-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 189.546875
+            }
+          },
+          "400": {
+            "image": "baseline-images/bookplate-search-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 189.546875
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "open": "state-images/bookplate-search-400-open.png",
+            "query": "state-images/bookplate-search-400-query.png",
+            "empty": "state-images/bookplate-search-400-empty.png",
+            "error": "state-images/bookplate-search-400-error.png"
+          },
+          "320": {
+            "open": "state-images/bookplate-search-320-open.png",
+            "query": "state-images/bookplate-search-320-query.png",
+            "empty": "state-images/bookplate-search-320-empty.png",
+            "error": "state-images/bookplate-search-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": false,
+        "searchOpenFilterEscapeEmptyError": true
+      }
+    },
+    {
+      "id": "capped-rail-search",
+      "name": "Capped Rail Search",
+      "category": "searchbars",
+      "designType": "A",
+      "judgment": "調整",
+      "reason": "両端の短い保持端と低い入力帯は良い。focusで内部の大きい矩形が帯を分断するため、外側の保持と入力focusの関係を整理。",
+      "cssSha256": "4edafb197d6ff3f8d7f7ccd8cd12a05d267dccd5f53e9270c9ffa10ac9654053",
+      "defaultHeightByRootWidth": {
+        "280": 144.5,
+        "360": 144.5
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/capped-rail-search-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 144.546875
+            }
+          },
+          "400": {
+            "image": "baseline-images/capped-rail-search-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 144.546875
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "open": "state-images/capped-rail-search-400-open.png",
+            "query": "state-images/capped-rail-search-400-query.png",
+            "empty": "state-images/capped-rail-search-400-empty.png",
+            "error": "state-images/capped-rail-search-400-error.png"
+          },
+          "320": {
+            "open": "state-images/capped-rail-search-320-open.png",
+            "query": "state-images/capped-rail-search-320-query.png",
+            "empty": "state-images/capped-rail-search-320-empty.png",
+            "error": "state-images/capped-rail-search-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": false,
+        "searchOpenFilterEscapeEmptyError": true
+      }
+    },
+    {
+      "id": "filter-shelf-search",
+      "name": "Filter Shelf Search",
+      "category": "searchbars",
+      "designType": "A",
+      "judgment": "調整",
+      "reason": "フィルタを小さい棚に載せる関係は成立。focus時の入力内外枠と棚の強い下線が競合するため強弱を再配分。",
+      "cssSha256": "45f1e49489726ecd0a4c1a95115ff26abe63e8216a45c5d1bcaed2b2448fc1e0",
+      "defaultHeightByRootWidth": {
+        "280": 196.5,
+        "360": 196.5
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/filter-shelf-search-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 196.546875
+            }
+          },
+          "400": {
+            "image": "baseline-images/filter-shelf-search-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 196.546875
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "open": "state-images/filter-shelf-search-400-open.png",
+            "query": "state-images/filter-shelf-search-400-query.png",
+            "empty": "state-images/filter-shelf-search-400-empty.png",
+            "error": "state-images/filter-shelf-search-400-error.png"
+          },
+          "320": {
+            "open": "state-images/filter-shelf-search-320-open.png",
+            "query": "state-images/filter-shelf-search-320-query.png",
+            "empty": "state-images/filter-shelf-search-320-empty.png",
+            "error": "state-images/filter-shelf-search-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": false,
+        "searchOpenFilterEscapeEmptyError": true
+      }
+    },
+    {
+      "id": "angled-index-search",
+      "name": "Angled Index Search",
+      "category": "searchbars",
+      "designType": "A",
+      "judgment": "調整",
+      "reason": "外端の小さい斜め索引は残せる。inputの二重focus枠と低い補助文字対比を整え、角を増やさず読取りを優先。",
+      "cssSha256": "0935f56188ca2e508834525e39faec1cff494543e1fcc9cf7f3b3f9bea83cb81",
+      "defaultHeightByRootWidth": {
+        "280": 183.5,
+        "360": 183.5
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/angled-index-search-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 183.546875
+            }
+          },
+          "400": {
+            "image": "baseline-images/angled-index-search-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 183.546875
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "open": "state-images/angled-index-search-400-open.png",
+            "query": "state-images/angled-index-search-400-query.png",
+            "empty": "state-images/angled-index-search-400-empty.png",
+            "error": "state-images/angled-index-search-400-error.png"
+          },
+          "320": {
+            "open": "state-images/angled-index-search-320-open.png",
+            "query": "state-images/angled-index-search-320-query.png",
+            "empty": "state-images/angled-index-search-320-empty.png",
+            "error": "state-images/angled-index-search-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": false,
+        "searchOpenFilterEscapeEmptyError": true
+      }
+    },
+    {
+      "id": "switch-register-search",
+      "name": "Switch Register Search",
+      "category": "searchbars",
+      "designType": "A",
+      "judgment": "調整",
+      "reason": "フィルタの実切替盤は固有だが、280pxでドキュメントだけ不均衡に二行化する。ラベル配分と入力の重複focus輪郭を調整。",
+      "cssSha256": "3280239fdc93a75f20a53ca6e5494b7f2471fe25652d8faf63bd59f05f08ddff",
+      "defaultHeightByRootWidth": {
+        "280": 205.0,
+        "360": 189.5
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/switch-register-search-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 205.046875
+            }
+          },
+          "400": {
+            "image": "baseline-images/switch-register-search-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 189.546875
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "open": "state-images/switch-register-search-400-open.png",
+            "query": "state-images/switch-register-search-400-query.png",
+            "empty": "state-images/switch-register-search-400-empty.png",
+            "error": "state-images/switch-register-search-400-error.png"
+          },
+          "320": {
+            "open": "state-images/switch-register-search-320-open.png",
+            "query": "state-images/switch-register-search-320-query.png",
+            "empty": "state-images/switch-register-search-320-empty.png",
+            "error": "state-images/switch-register-search-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": false,
+        "searchOpenFilterEscapeEmptyError": true
+      }
+    },
+    {
+      "id": "folio-chapter-wizard",
+      "name": "Folio Chapter Wizard",
+      "category": "wizards",
+      "designType": "A",
+      "judgment": "全面再設計",
+      "reason": "広い紙台紙と大きい工程欄が支配し、狭幅では縦積みの工程で約606pxへ増大。同じ紙面の短縮ではなく構造・配色・素材を作り直す。",
+      "cssSha256": "585622a287d0e897473af8672ee97889cdec0636753edb0e48cf54e37f727839",
+      "defaultHeightByRootWidth": {
+        "280": 605.6,
+        "360": 499.4
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/folio-chapter-wizard-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 605.625
+            }
+          },
+          "400": {
+            "image": "baseline-images/folio-chapter-wizard-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 499.375
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "required": "state-images/folio-chapter-wizard-400-required.png",
+            "next": "state-images/folio-chapter-wizard-400-next.png",
+            "review": "state-images/folio-chapter-wizard-400-review.png",
+            "error": "state-images/folio-chapter-wizard-400-error.png"
+          },
+          "320": {
+            "required": "state-images/folio-chapter-wizard-320-required.png",
+            "next": "state-images/folio-chapter-wizard-320-next.png",
+            "review": "state-images/folio-chapter-wizard-320-review.png",
+            "error": "state-images/folio-chapter-wizard-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": true,
+        "searchOpenFilterEscapeEmptyError": false
+      }
+    },
+    {
+      "id": "station-route-wizard",
+      "name": "Station Route Wizard",
+      "category": "wizards",
+      "designType": "A",
+      "judgment": "全面再設計",
+      "reason": "大きい駅ノードと広い空白が実フォームを押し下げ、狭幅では約621px。既存の駅路線を小型化するだけでなく新しい構成・素材・配色が必要。",
+      "cssSha256": "20624006c8c015ed2f469754e91d824a8cb66621203aa627e978835397e82f74",
+      "defaultHeightByRootWidth": {
+        "280": 621.3,
+        "360": 487.4
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/station-route-wizard-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 621.265625
+            }
+          },
+          "400": {
+            "image": "baseline-images/station-route-wizard-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 487.375
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "required": "state-images/station-route-wizard-400-required.png",
+            "next": "state-images/station-route-wizard-400-next.png",
+            "review": "state-images/station-route-wizard-400-review.png",
+            "error": "state-images/station-route-wizard-400-error.png"
+          },
+          "320": {
+            "required": "state-images/station-route-wizard-320-required.png",
+            "next": "state-images/station-route-wizard-320-next.png",
+            "review": "state-images/station-route-wizard-320-review.png",
+            "error": "state-images/station-route-wizard-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": true,
+        "searchOpenFilterEscapeEmptyError": false
+      }
+    },
+    {
+      "id": "folded-step-wizard",
+      "name": "Folded Step Wizard",
+      "category": "wizards",
+      "designType": "A",
+      "judgment": "全面再設計",
+      "reason": "上の工程盤・黒い空洞・巨大な折り紙面・下部支持面が約770pxを占める。入力より物体が主役で、全面的な別設計が必要。",
+      "cssSha256": "ca7fd39194c7a1cf70b69bba8d534730b7fed56e60f7ffb0c333f423fefe8d4b",
+      "defaultHeightByRootWidth": {
+        "280": 770,
+        "360": 782
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/folded-step-wizard-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 770
+            }
+          },
+          "400": {
+            "image": "baseline-images/folded-step-wizard-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 782
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "required": "state-images/folded-step-wizard-400-required.png",
+            "next": "state-images/folded-step-wizard-400-next.png",
+            "review": "state-images/folded-step-wizard-400-review.png",
+            "error": "state-images/folded-step-wizard-400-error.png"
+          },
+          "320": {
+            "required": "state-images/folded-step-wizard-320-required.png",
+            "next": "state-images/folded-step-wizard-320-next.png",
+            "review": "state-images/folded-step-wizard-320-review.png",
+            "error": "state-images/folded-step-wizard-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": true,
+        "searchOpenFilterEscapeEmptyError": false
+      }
+    },
+    {
+      "id": "stone-path-wizard",
+      "name": "Stone Path Wizard",
+      "category": "wizards",
+      "designType": "A",
+      "judgment": "全面再設計",
+      "reason": "大きい石の工程面、太い側面と台座、未到達面が積み重なる。約730pxの石模型を縮める案ではなく構成と材料感から転換する。",
+      "cssSha256": "816baa37646804344a1d20af209230824eebb14383af543116097babbccec1ad",
+      "defaultHeightByRootWidth": {
+        "280": 726.7,
+        "360": 731.1
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/stone-path-wizard-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 726.71875
+            }
+          },
+          "400": {
+            "image": "baseline-images/stone-path-wizard-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 731.0625
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "required": "state-images/stone-path-wizard-400-required.png",
+            "next": "state-images/stone-path-wizard-400-next.png",
+            "review": "state-images/stone-path-wizard-400-review.png",
+            "error": "state-images/stone-path-wizard-400-error.png"
+          },
+          "320": {
+            "required": "state-images/stone-path-wizard-320-required.png",
+            "next": "state-images/stone-path-wizard-320-next.png",
+            "review": "state-images/stone-path-wizard-320-review.png",
+            "error": "state-images/stone-path-wizard-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": true,
+        "searchOpenFilterEscapeEmptyError": false
+      }
+    },
+    {
+      "id": "ledger-procedure-wizard",
+      "name": "Ledger Procedure Wizard",
+      "category": "wizards",
+      "designType": "A",
+      "judgment": "全面再設計",
+      "reason": "巻いた上板と縦に広い帳簿台が実入力以上に支配し、狭幅は約693px。既存の茶色い台紙を残した寸法修正では足りない。",
+      "cssSha256": "7dd9e9e248bc13a1e777fa749d932428ec4914a23bb6ebff0f08f8ee1466c626",
+      "defaultHeightByRootWidth": {
+        "280": 692.7,
+        "360": 565.1
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/ledger-procedure-wizard-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 692.71875
+            }
+          },
+          "400": {
+            "image": "baseline-images/ledger-procedure-wizard-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 565.0625
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "required": "state-images/ledger-procedure-wizard-400-required.png",
+            "next": "state-images/ledger-procedure-wizard-400-next.png",
+            "review": "state-images/ledger-procedure-wizard-400-review.png",
+            "error": "state-images/ledger-procedure-wizard-400-error.png"
+          },
+          "320": {
+            "required": "state-images/ledger-procedure-wizard-320-required.png",
+            "next": "state-images/ledger-procedure-wizard-320-next.png",
+            "review": "state-images/ledger-procedure-wizard-320-review.png",
+            "error": "state-images/ledger-procedure-wizard-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": true,
+        "searchOpenFilterEscapeEmptyError": false
+      }
+    },
+    {
+      "id": "index-flap-wizard",
+      "name": "Index Flap Wizard",
+      "category": "wizards",
+      "designType": "A",
+      "judgment": "全面再設計",
+      "reason": "三段の大きい索引帯と別の白い入力箱が約532pxを占め、短いフォームに対して支持面が重い。配置・配色・素材を再構築。",
+      "cssSha256": "f60523cada0c9fc5f2fcbff8008495d672867ee84a2e539d4114b91d30a75972",
+      "defaultHeightByRootWidth": {
+        "280": 531.9,
+        "360": 531.9
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/index-flap-wizard-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 531.875
+            }
+          },
+          "400": {
+            "image": "baseline-images/index-flap-wizard-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 531.875
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "required": "state-images/index-flap-wizard-400-required.png",
+            "next": "state-images/index-flap-wizard-400-next.png",
+            "review": "state-images/index-flap-wizard-400-review.png",
+            "error": "state-images/index-flap-wizard-400-error.png"
+          },
+          "320": {
+            "required": "state-images/index-flap-wizard-320-required.png",
+            "next": "state-images/index-flap-wizard-320-next.png",
+            "review": "state-images/index-flap-wizard-320-review.png",
+            "error": "state-images/index-flap-wizard-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": true,
+        "searchOpenFilterEscapeEmptyError": false
+      }
+    },
+    {
+      "id": "control-sequence-wizard",
+      "name": "Control Sequence Wizard",
+      "category": "wizards",
+      "designType": "A",
+      "judgment": "全面再設計",
+      "reason": "巨大な縦工程盤と右側配管、ラベルごとの支持板が約740〜778pxに伸びる。操作情報に直結した別構造へ全面転換。",
+      "cssSha256": "53f73d992f91ce322619768efb4d1797431d34573c34f8826c73681dd65ce0a2",
+      "defaultHeightByRootWidth": {
+        "280": 777.9,
+        "360": 743.9
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/control-sequence-wizard-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 777.875
+            }
+          },
+          "400": {
+            "image": "baseline-images/control-sequence-wizard-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 743.890625
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "required": "state-images/control-sequence-wizard-400-required.png",
+            "next": "state-images/control-sequence-wizard-400-next.png",
+            "review": "state-images/control-sequence-wizard-400-review.png",
+            "error": "state-images/control-sequence-wizard-400-error.png"
+          },
+          "320": {
+            "required": "state-images/control-sequence-wizard-320-required.png",
+            "next": "state-images/control-sequence-wizard-320-next.png",
+            "review": "state-images/control-sequence-wizard-320-review.png",
+            "error": "state-images/control-sequence-wizard-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": true,
+        "searchOpenFilterEscapeEmptyError": false
+      }
+    },
+    {
+      "id": "stitched-journey-wizard",
+      "name": "Stitched Journey Wizard",
+      "category": "wizards",
+      "designType": "A",
+      "judgment": "全面再設計",
+      "reason": "三本の幅広工程札と大きい二重の布・紙面が約550px。実際の入力より台紙が支配するため、縫い目の縮小だけにせず別の構造・素材・配色へ。",
+      "cssSha256": "faacc135df1e5125100baf7647bd51f9182286fdf1e6dd8ad4fdd78bdd38ebdb",
+      "defaultHeightByRootWidth": {
+        "280": 546.7,
+        "360": 551.1
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/stitched-journey-wizard-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 546.71875
+            }
+          },
+          "400": {
+            "image": "baseline-images/stitched-journey-wizard-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 551.0625
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "required": "state-images/stitched-journey-wizard-400-required.png",
+            "next": "state-images/stitched-journey-wizard-400-next.png",
+            "review": "state-images/stitched-journey-wizard-400-review.png",
+            "error": "state-images/stitched-journey-wizard-400-error.png"
+          },
+          "320": {
+            "required": "state-images/stitched-journey-wizard-320-required.png",
+            "next": "state-images/stitched-journey-wizard-320-next.png",
+            "review": "state-images/stitched-journey-wizard-320-review.png",
+            "error": "state-images/stitched-journey-wizard-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": true,
+        "searchOpenFilterEscapeEmptyError": false
+      }
+    },
+    {
+      "id": "open-plan-wizard",
+      "name": "Open Plan Wizard",
+      "category": "wizards",
+      "designType": "A",
+      "judgment": "全面再設計",
+      "reason": "大きい01〜03と広い無内容面が主役で、狭幅は約740px。タイポグラフィの縮小ではなく工程と実フォームの関係から別設計が必要。",
+      "cssSha256": "1dc74e55c6f785842943660ee4961e3c863cdc7da0d39ecbb248ff9c3e5cffa6",
+      "defaultHeightByRootWidth": {
+        "280": 740.0,
+        "360": 550.2
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/open-plan-wizard-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 739.96875
+            }
+          },
+          "400": {
+            "image": "baseline-images/open-plan-wizard-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 550.171875
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "required": "state-images/open-plan-wizard-400-required.png",
+            "next": "state-images/open-plan-wizard-400-next.png",
+            "review": "state-images/open-plan-wizard-400-review.png",
+            "error": "state-images/open-plan-wizard-400-error.png"
+          },
+          "320": {
+            "required": "state-images/open-plan-wizard-320-required.png",
+            "next": "state-images/open-plan-wizard-320-next.png",
+            "review": "state-images/open-plan-wizard-320-review.png",
+            "error": "state-images/open-plan-wizard-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": true,
+        "searchOpenFilterEscapeEmptyError": false
+      }
+    },
+    {
+      "id": "bookend-stage-wizard",
+      "name": "Bookend Stage Wizard",
+      "category": "wizards",
+      "designType": "A",
+      "judgment": "全面再設計",
+      "reason": "大きい上部手順台と両側の書止め、厚い下台が約680px。フォームの必要高を保ち、模型の支持構造と配色・素材を全面的に変更。",
+      "cssSha256": "f8eb94a1c6c4822b27446868a712e13e9e7d7aa9c674fcfb2bc04071b95ebc2e",
+      "defaultHeightByRootWidth": {
+        "280": 680.7,
+        "360": 685.1
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/bookend-stage-wizard-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 680.71875
+            }
+          },
+          "400": {
+            "image": "baseline-images/bookend-stage-wizard-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 685.0625
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "required": "state-images/bookend-stage-wizard-400-required.png",
+            "next": "state-images/bookend-stage-wizard-400-next.png",
+            "review": "state-images/bookend-stage-wizard-400-review.png",
+            "error": "state-images/bookend-stage-wizard-400-error.png"
+          },
+          "320": {
+            "required": "state-images/bookend-stage-wizard-320-required.png",
+            "next": "state-images/bookend-stage-wizard-320-next.png",
+            "review": "state-images/bookend-stage-wizard-320-review.png",
+            "error": "state-images/bookend-stage-wizard-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": true,
+        "searchOpenFilterEscapeEmptyError": false
+      }
+    },
+    {
+      "id": "clipped-page-wizard",
+      "name": "Clipped Page Wizard",
+      "category": "wizards",
+      "designType": "A",
+      "judgment": "全面再設計",
+      "reason": "大きいクリップ・重なった紙台紙と高い空白が約517pxを占める。クリップ付きの同じ紙を縮めるだけでは要求を満たさない。",
+      "cssSha256": "ace055e721e07862dd85cd92f341fd38b93021c1d6575920c29ce07e2b6f3794",
+      "defaultHeightByRootWidth": {
+        "280": 517,
+        "360": 517
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/clipped-page-wizard-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 517
+            }
+          },
+          "400": {
+            "image": "baseline-images/clipped-page-wizard-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 517
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "required": "state-images/clipped-page-wizard-400-required.png",
+            "next": "state-images/clipped-page-wizard-400-next.png",
+            "review": "state-images/clipped-page-wizard-400-review.png",
+            "error": "state-images/clipped-page-wizard-400-error.png"
+          },
+          "320": {
+            "required": "state-images/clipped-page-wizard-320-required.png",
+            "next": "state-images/clipped-page-wizard-320-next.png",
+            "review": "state-images/clipped-page-wizard-320-review.png",
+            "error": "state-images/clipped-page-wizard-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": true,
+        "searchOpenFilterEscapeEmptyError": false
+      }
+    },
+    {
+      "id": "blueprint-stage-wizard",
+      "name": "Blueprint Stage Wizard",
+      "category": "wizards",
+      "designType": "A",
+      "judgment": "全面再設計",
+      "reason": "巨大な工程ボードを斜めの脚が支え、黒い空洞と次工程面が重なる。約670pxの物体構成・青い材料感から作り直す。",
+      "cssSha256": "f322ae396df07e126dce880547b047c76e639d99fb4ddec1ecedb8b468ba83b3",
+      "defaultHeightByRootWidth": {
+        "280": 682.4,
+        "360": 672
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/blueprint-stage-wizard-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 682.375
+            }
+          },
+          "400": {
+            "image": "baseline-images/blueprint-stage-wizard-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 672
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "required": "state-images/blueprint-stage-wizard-400-required.png",
+            "next": "state-images/blueprint-stage-wizard-400-next.png",
+            "review": "state-images/blueprint-stage-wizard-400-review.png",
+            "error": "state-images/blueprint-stage-wizard-400-error.png"
+          },
+          "320": {
+            "required": "state-images/blueprint-stage-wizard-320-required.png",
+            "next": "state-images/blueprint-stage-wizard-320-next.png",
+            "review": "state-images/blueprint-stage-wizard-320-review.png",
+            "error": "state-images/blueprint-stage-wizard-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": true,
+        "searchOpenFilterEscapeEmptyError": false
+      }
+    },
+    {
+      "id": "ribbon-stage-wizard",
+      "name": "Ribbon Stage Wizard",
+      "category": "wizards",
+      "designType": "A",
+      "judgment": "全面再設計",
+      "reason": "大きい工程盤、右の支持柱と留め具、黒い空洞、厚い送り台で約760px。小さいリボン装飾への置換ではなく独立した別構成へ。",
+      "cssSha256": "808910171e5b7da14989af0086b6fd70dcd5053b5e4da122303787f4f8886a3b",
+      "defaultHeightByRootWidth": {
+        "280": 756.7,
+        "360": 761.1
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/ribbon-stage-wizard-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 756.71875
+            }
+          },
+          "400": {
+            "image": "baseline-images/ribbon-stage-wizard-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 761.0625
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "required": "state-images/ribbon-stage-wizard-400-required.png",
+            "next": "state-images/ribbon-stage-wizard-400-next.png",
+            "review": "state-images/ribbon-stage-wizard-400-review.png",
+            "error": "state-images/ribbon-stage-wizard-400-error.png"
+          },
+          "320": {
+            "required": "state-images/ribbon-stage-wizard-320-required.png",
+            "next": "state-images/ribbon-stage-wizard-320-next.png",
+            "review": "state-images/ribbon-stage-wizard-320-review.png",
+            "error": "state-images/ribbon-stage-wizard-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": true,
+        "searchOpenFilterEscapeEmptyError": false
+      }
+    },
+    {
+      "id": "ceramic-stage-wizard",
+      "name": "Ceramic Stage Wizard",
+      "category": "wizards",
+      "designType": "A",
+      "judgment": "全面再設計",
+      "reason": "独立した大きい陶片工程と別の陶板フォームが分断され、狭幅では約586px。板の角丸・縮尺を変えるだけでなく全体の関係と素材・配色を転換。",
+      "cssSha256": "381dd8c52f07a0b2ba5e5cc2a9ca5a1840caf0b619715ab7cd608f25498cf04e",
+      "defaultHeightByRootWidth": {
+        "280": 586.0,
+        "360": 445.8
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/ceramic-stage-wizard-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 585.96875
+            }
+          },
+          "400": {
+            "image": "baseline-images/ceramic-stage-wizard-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 445.796875
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "required": "state-images/ceramic-stage-wizard-400-required.png",
+            "next": "state-images/ceramic-stage-wizard-400-next.png",
+            "review": "state-images/ceramic-stage-wizard-400-review.png",
+            "error": "state-images/ceramic-stage-wizard-400-error.png"
+          },
+          "320": {
+            "required": "state-images/ceramic-stage-wizard-320-required.png",
+            "next": "state-images/ceramic-stage-wizard-320-next.png",
+            "review": "state-images/ceramic-stage-wizard-320-review.png",
+            "error": "state-images/ceramic-stage-wizard-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": true,
+        "searchOpenFilterEscapeEmptyError": false
+      }
+    },
+    {
+      "id": "letterpress-stage-wizard",
+      "name": "Letterpress Stage Wizard",
+      "category": "wizards",
+      "designType": "A",
+      "judgment": "全面再設計",
+      "reason": "太いプレス梁上の次へ操作が本文より上にあり、支柱と紙面で約550〜692px。読み順と構造・材料・配色を全面的に変える。",
+      "cssSha256": "963bbb0863882c6eb756f2f54aa5dd524ce4ec55d34061db78305ac422a54e7a",
+      "defaultHeightByRootWidth": {
+        "280": 692,
+        "360": 551.1
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/letterpress-stage-wizard-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 692
+            }
+          },
+          "400": {
+            "image": "baseline-images/letterpress-stage-wizard-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 551.09375
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "required": "state-images/letterpress-stage-wizard-400-required.png",
+            "next": "state-images/letterpress-stage-wizard-400-next.png",
+            "review": "state-images/letterpress-stage-wizard-400-review.png",
+            "error": "state-images/letterpress-stage-wizard-400-error.png"
+          },
+          "320": {
+            "required": "state-images/letterpress-stage-wizard-320-required.png",
+            "next": "state-images/letterpress-stage-wizard-320-next.png",
+            "review": "state-images/letterpress-stage-wizard-320-review.png",
+            "error": "state-images/letterpress-stage-wizard-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": true,
+        "searchOpenFilterEscapeEmptyError": false
+      }
+    },
+    {
+      "id": "plain-onboarding-wizard",
+      "name": "Plain Onboarding Wizard",
+      "category": "wizards",
+      "designType": "B",
+      "judgment": "調整",
+      "reason": "低いBの構成は維持できるが、明色地で共通エラーが薄すぎる。エラーの対比を修正して用途を保つ。",
+      "cssSha256": "46df8c653309138161ba29672cacb4f82fc9b3ca8fe2a0fa03d03996bc5b3035",
+      "defaultHeightByRootWidth": {
+        "280": 338.3,
+        "360": 338.3
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/plain-onboarding-wizard-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 338.328125
+            }
+          },
+          "400": {
+            "image": "baseline-images/plain-onboarding-wizard-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 338.328125
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "required": "state-images/plain-onboarding-wizard-400-required.png",
+            "next": "state-images/plain-onboarding-wizard-400-next.png",
+            "review": "state-images/plain-onboarding-wizard-400-review.png",
+            "error": "state-images/plain-onboarding-wizard-400-error.png"
+          },
+          "320": {
+            "required": "state-images/plain-onboarding-wizard-320-required.png",
+            "next": "state-images/plain-onboarding-wizard-320-next.png",
+            "review": "state-images/plain-onboarding-wizard-320-review.png",
+            "error": "state-images/plain-onboarding-wizard-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": true,
+        "searchOpenFilterEscapeEmptyError": false
+      }
+    },
+    {
+      "id": "compact-setup-wizard",
+      "name": "Compact Setup Wizard",
+      "category": "wizards",
+      "designType": "B",
+      "judgment": "調整",
+      "reason": "小型の手順・入力・送りは良好。明色面の淡いエラー文字だけを確実に読める対比へ調整。",
+      "cssSha256": "34eb18f0f1e706189a263529c7653fb8e9d7f892e5af788b11ecc8e24378c57f",
+      "defaultHeightByRootWidth": {
+        "280": 322.3,
+        "360": 322.3
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/compact-setup-wizard-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 322.328125
+            }
+          },
+          "400": {
+            "image": "baseline-images/compact-setup-wizard-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 322.328125
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "required": "state-images/compact-setup-wizard-400-required.png",
+            "next": "state-images/compact-setup-wizard-400-next.png",
+            "review": "state-images/compact-setup-wizard-400-review.png",
+            "error": "state-images/compact-setup-wizard-400-error.png"
+          },
+          "320": {
+            "required": "state-images/compact-setup-wizard-320-required.png",
+            "next": "state-images/compact-setup-wizard-320-next.png",
+            "review": "state-images/compact-setup-wizard-320-review.png",
+            "error": "state-images/compact-setup-wizard-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": true,
+        "searchOpenFilterEscapeEmptyError": false
+      }
+    },
+    {
+      "id": "soft-enrollment-wizard",
+      "name": "Soft Enrollment Wizard",
+      "category": "wizards",
+      "designType": "B",
+      "judgment": "調整",
+      "reason": "柔らかい実用Bとして成立するが、狭幅の縦工程と本文までの空きで約512pxになる。工程間隔を整理しフォーム自体は切り詰めない。",
+      "cssSha256": "9124e8512618814b410aec2dd2489e831496c3b5f1331e53e2560881e81a371d",
+      "defaultHeightByRootWidth": {
+        "280": 512,
+        "360": 412.8
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/soft-enrollment-wizard-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 512
+            }
+          },
+          "400": {
+            "image": "baseline-images/soft-enrollment-wizard-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 412.796875
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "required": "state-images/soft-enrollment-wizard-400-required.png",
+            "next": "state-images/soft-enrollment-wizard-400-next.png",
+            "review": "state-images/soft-enrollment-wizard-400-review.png",
+            "error": "state-images/soft-enrollment-wizard-400-error.png"
+          },
+          "320": {
+            "required": "state-images/soft-enrollment-wizard-320-required.png",
+            "next": "state-images/soft-enrollment-wizard-320-next.png",
+            "review": "state-images/soft-enrollment-wizard-320-review.png",
+            "error": "state-images/soft-enrollment-wizard-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": true,
+        "searchOpenFilterEscapeEmptyError": false
+      }
+    },
+    {
+      "id": "clear-process-wizard",
+      "name": "Clear Process Wizard",
+      "category": "wizards",
+      "designType": "B",
+      "judgment": "調整",
+      "reason": "手順の細い行罫は実用的。縦工程に固定された大きい空きと本文周囲を整理し、約450〜480pxの余剰を減らす。",
+      "cssSha256": "a52600693c8b879dd9761d69ec40b1bd436ebbab8e542410403274e996afeece",
+      "defaultHeightByRootWidth": {
+        "280": 480,
+        "360": 452
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/clear-process-wizard-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 480
+            }
+          },
+          "400": {
+            "image": "baseline-images/clear-process-wizard-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 452
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "required": "state-images/clear-process-wizard-400-required.png",
+            "next": "state-images/clear-process-wizard-400-next.png",
+            "review": "state-images/clear-process-wizard-400-review.png",
+            "error": "state-images/clear-process-wizard-400-error.png"
+          },
+          "320": {
+            "required": "state-images/clear-process-wizard-320-required.png",
+            "next": "state-images/clear-process-wizard-320-next.png",
+            "review": "state-images/clear-process-wizard-320-review.png",
+            "error": "state-images/clear-process-wizard-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": true,
+        "searchOpenFilterEscapeEmptyError": false
+      }
+    },
+    {
+      "id": "warm-form-wizard",
+      "name": "Warm Form Wizard",
+      "category": "wizards",
+      "designType": "B",
+      "judgment": "調整",
+      "reason": "暖色の本文・送りは明快。狭幅の縦工程と大きい章見出し間隔で約508pxになるため、Bの静けさを保ち上下比率を調整。",
+      "cssSha256": "05af5c4c1ea65582781a2db63e065dffff8e0fb7c1dc8fb9abd3bbc24689b499",
+      "defaultHeightByRootWidth": {
+        "280": 507.8,
+        "360": 412.8
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/warm-form-wizard-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 507.828125
+            }
+          },
+          "400": {
+            "image": "baseline-images/warm-form-wizard-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 412.828125
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "required": "state-images/warm-form-wizard-400-required.png",
+            "next": "state-images/warm-form-wizard-400-next.png",
+            "review": "state-images/warm-form-wizard-400-review.png",
+            "error": "state-images/warm-form-wizard-400-error.png"
+          },
+          "320": {
+            "required": "state-images/warm-form-wizard-320-required.png",
+            "next": "state-images/warm-form-wizard-320-next.png",
+            "review": "state-images/warm-form-wizard-320-review.png",
+            "error": "state-images/warm-form-wizard-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": true,
+        "searchOpenFilterEscapeEmptyError": false
+      }
+    },
+    {
+      "id": "card-catalog-search",
+      "name": "Card Catalog Search",
+      "category": "searchbars",
+      "designType": "A",
+      "judgment": "全面再設計",
+      "reason": "太い引出し前面と折れた側板、巨大な候補紙で展開全体が長大。既存の木色引出しを短縮せず、配置・配色・素材から再設計。",
+      "cssSha256": "3e682b012c1117e498f85f8351c171c082cac466992a746e4849193358b4eeb0",
+      "defaultHeightByRootWidth": {
+        "280": 320.6,
+        "360": 268.8
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/card-catalog-search-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 320.59375
+            }
+          },
+          "400": {
+            "image": "baseline-images/card-catalog-search-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 268.796875
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "open": "state-images/card-catalog-search-400-open.png",
+            "query": "state-images/card-catalog-search-400-query.png",
+            "empty": "state-images/card-catalog-search-400-empty.png",
+            "error": "state-images/card-catalog-search-400-error.png"
+          },
+          "320": {
+            "open": "state-images/card-catalog-search-320-open.png",
+            "query": "state-images/card-catalog-search-320-query.png",
+            "empty": "state-images/card-catalog-search-320-empty.png",
+            "error": "state-images/card-catalog-search-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": false,
+        "searchOpenFilterEscapeEmptyError": true
+      }
+    },
+    {
+      "id": "radar-window-search",
+      "name": "Radar Window Search",
+      "category": "searchbars",
+      "designType": "A",
+      "judgment": "全面再設計",
+      "reason": "件数用の縦計器面と右の候補カードが入力以上に主張し、狭幅の候補本文も細い。計器の縮小ではなく別の情報構造と材料感へ。",
+      "cssSha256": "cf8496bde3c48a12d55db13445ae661dc229649f39c1ea78b83197f7bd603bb8",
+      "defaultHeightByRootWidth": {
+        "280": 215.6,
+        "360": 213.6
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/radar-window-search-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 215.59375
+            }
+          },
+          "400": {
+            "image": "baseline-images/radar-window-search-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 213.59375
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "open": "state-images/radar-window-search-400-open.png",
+            "query": "state-images/radar-window-search-400-query.png",
+            "empty": "state-images/radar-window-search-400-empty.png",
+            "error": "state-images/radar-window-search-400-error.png"
+          },
+          "320": {
+            "open": "state-images/radar-window-search-320-open.png",
+            "query": "state-images/radar-window-search-320-query.png",
+            "empty": "state-images/radar-window-search-320-empty.png",
+            "error": "state-images/radar-window-search-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": false,
+        "searchOpenFilterEscapeEmptyError": true
+      }
+    },
+    {
+      "id": "folded-query-search",
+      "name": "Folded Query Search",
+      "category": "searchbars",
+      "designType": "A",
+      "judgment": "全面再設計",
+      "reason": "入力と候補の間に太い折り返しと黒い空洞、候補側に大きい折り紙を持つ。薄桃色の同じ折りを短縮する案では不足。",
+      "cssSha256": "716e2f1a1fa023dc45594036c7ef18a4689c3c96e4b951e6209a5b4ef1ac6055",
+      "defaultHeightByRootWidth": {
+        "280": 244.8,
+        "360": 252.8
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/folded-query-search-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 244.796875
+            }
+          },
+          "400": {
+            "image": "baseline-images/folded-query-search-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 252.796875
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "open": "state-images/folded-query-search-400-open.png",
+            "query": "state-images/folded-query-search-400-query.png",
+            "empty": "state-images/folded-query-search-400-empty.png",
+            "error": "state-images/folded-query-search-400-error.png"
+          },
+          "320": {
+            "open": "state-images/folded-query-search-320-open.png",
+            "query": "state-images/folded-query-search-320-query.png",
+            "empty": "state-images/folded-query-search-320-empty.png",
+            "error": "state-images/folded-query-search-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": false,
+        "searchOpenFilterEscapeEmptyError": true
+      }
+    },
+    {
+      "id": "stone-desk-search",
+      "name": "Stone Desk Search",
+      "category": "searchbars",
+      "designType": "A",
+      "judgment": "全面再設計",
+      "reason": "大きい石の斜面と段差が読取り面の中央を分断。入力済みはclearで送信も次行へ落ちる。石の縮小ではなく構造・素材・配色を全面転換。",
+      "cssSha256": "e8f237ba08c72b2fd737077233002486aeac9a67a8c05d5fbf88b2cc8c18575d",
+      "defaultHeightByRootWidth": {
+        "280": 369.6,
+        "360": 347.6
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/stone-desk-search-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 369.59375
+            }
+          },
+          "400": {
+            "image": "baseline-images/stone-desk-search-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 347.59375
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "open": "state-images/stone-desk-search-400-open.png",
+            "query": "state-images/stone-desk-search-400-query.png",
+            "empty": "state-images/stone-desk-search-400-empty.png",
+            "error": "state-images/stone-desk-search-400-error.png"
+          },
+          "320": {
+            "open": "state-images/stone-desk-search-320-open.png",
+            "query": "state-images/stone-desk-search-320-query.png",
+            "empty": "state-images/stone-desk-search-320-empty.png",
+            "error": "state-images/stone-desk-search-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": false,
+        "searchOpenFilterEscapeEmptyError": true
+      }
+    },
+    {
+      "id": "letterpress-query-search",
+      "name": "Letterpress Query Search",
+      "category": "searchbars",
+      "designType": "A",
+      "judgment": "全面再設計",
+      "reason": "大きい上下の色面と突き出した保持具、余白の大きい候補紙が支配。組版の飾りを小さくするだけでなく検索の構成全体を作り直す。",
+      "cssSha256": "3352fb8c533ffb1c5797685ac332f83bd5fd1fb9aaf275952f17ebeddadfd3a1",
+      "defaultHeightByRootWidth": {
+        "280": 238.8,
+        "360": 247.8
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/letterpress-query-search-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 238.796875
+            }
+          },
+          "400": {
+            "image": "baseline-images/letterpress-query-search-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 247.796875
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "open": "state-images/letterpress-query-search-400-open.png",
+            "query": "state-images/letterpress-query-search-400-query.png",
+            "empty": "state-images/letterpress-query-search-400-empty.png",
+            "error": "state-images/letterpress-query-search-400-error.png"
+          },
+          "320": {
+            "open": "state-images/letterpress-query-search-320-open.png",
+            "query": "state-images/letterpress-query-search-320-query.png",
+            "empty": "state-images/letterpress-query-search-320-empty.png",
+            "error": "state-images/letterpress-query-search-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": false,
+        "searchOpenFilterEscapeEmptyError": true
+      }
+    },
+    {
+      "id": "slotted-mail-search",
+      "name": "Slotted Mail Search",
+      "category": "searchbars",
+      "designType": "A",
+      "judgment": "全面再設計",
+      "reason": "太い投入口の影と独立した大きい封筒候補が続き、候補数に対し過大。配置・材質・配色を変え検索に固有の別構成へ。",
+      "cssSha256": "f529bffa6d8e764c2ebca5baba73a03b5b109a7147f83a287097abeeb185658f",
+      "defaultHeightByRootWidth": {
+        "280": 230.6,
+        "360": 230.6
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/slotted-mail-search-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 230.59375
+            }
+          },
+          "400": {
+            "image": "baseline-images/slotted-mail-search-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 230.59375
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "open": "state-images/slotted-mail-search-400-open.png",
+            "query": "state-images/slotted-mail-search-400-query.png",
+            "empty": "state-images/slotted-mail-search-400-empty.png",
+            "error": "state-images/slotted-mail-search-400-error.png"
+          },
+          "320": {
+            "open": "state-images/slotted-mail-search-320-open.png",
+            "query": "state-images/slotted-mail-search-320-query.png",
+            "empty": "state-images/slotted-mail-search-320-empty.png",
+            "error": "state-images/slotted-mail-search-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": false,
+        "searchOpenFilterEscapeEmptyError": true
+      }
+    },
+    {
+      "id": "rail-mounted-search",
+      "name": "Rail Mounted Search",
+      "category": "searchbars",
+      "designType": "A",
+      "judgment": "全面再設計",
+      "reason": "太い左レールと保持具付き候補が大きい。狭幅で入力済みの送信が次行へ落ち、検索と候補が長く離れるため全面的に別設計。",
+      "cssSha256": "666e1bf578aab29b8abf045c0c2299f3467a7bf5e182340daf1f64411546b796",
+      "defaultHeightByRootWidth": {
+        "280": 319.6,
+        "360": 237.8
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/rail-mounted-search-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 319.59375
+            }
+          },
+          "400": {
+            "image": "baseline-images/rail-mounted-search-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 237.796875
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "open": "state-images/rail-mounted-search-400-open.png",
+            "query": "state-images/rail-mounted-search-400-query.png",
+            "empty": "state-images/rail-mounted-search-400-empty.png",
+            "error": "state-images/rail-mounted-search-400-error.png"
+          },
+          "320": {
+            "open": "state-images/rail-mounted-search-320-open.png",
+            "query": "state-images/rail-mounted-search-320-query.png",
+            "empty": "state-images/rail-mounted-search-320-empty.png",
+            "error": "state-images/rail-mounted-search-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": false,
+        "searchOpenFilterEscapeEmptyError": true
+      }
+    },
+    {
+      "id": "stitched-query-search",
+      "name": "Stitched Query Search",
+      "category": "searchbars",
+      "designType": "A",
+      "judgment": "全面再設計",
+      "reason": "太い布背と黒い空洞に独立した候補札が並び、実情報幅が狭い。入力済みの送信も折れるため布札の縮小だけでは足りない。",
+      "cssSha256": "fc0834105fab360da34e77fe2176eed2be27519704ec90761be1062fcefe57a2",
+      "defaultHeightByRootWidth": {
+        "280": 355.6,
+        "360": 338.6
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/stitched-query-search-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 355.59375
+            }
+          },
+          "400": {
+            "image": "baseline-images/stitched-query-search-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 338.59375
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "open": "state-images/stitched-query-search-400-open.png",
+            "query": "state-images/stitched-query-search-400-query.png",
+            "empty": "state-images/stitched-query-search-400-empty.png",
+            "error": "state-images/stitched-query-search-400-error.png"
+          },
+          "320": {
+            "open": "state-images/stitched-query-search-320-open.png",
+            "query": "state-images/stitched-query-search-320-query.png",
+            "empty": "state-images/stitched-query-search-320-empty.png",
+            "error": "state-images/stitched-query-search-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": false,
+        "searchOpenFilterEscapeEmptyError": true
+      }
+    },
+    {
+      "id": "open-shelf-search",
+      "name": "Open Shelf Search",
+      "category": "searchbars",
+      "designType": "A",
+      "judgment": "全面再設計",
+      "reason": "閉状態の巨大さは比較的弱いが、展開では各候補が個別の棚付き紙となり大きい間隔を占める。実候補の比較に適した別構成・素材・配色へ。",
+      "cssSha256": "1c498339b3de71a2a689e17f9c0c6c5a6bc26cc23f9493a032bf3f0e51ff717a",
+      "defaultHeightByRootWidth": {
+        "280": 235.6,
+        "360": 235.6
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/open-shelf-search-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 235.59375
+            }
+          },
+          "400": {
+            "image": "baseline-images/open-shelf-search-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 235.59375
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "open": "state-images/open-shelf-search-400-open.png",
+            "query": "state-images/open-shelf-search-400-query.png",
+            "empty": "state-images/open-shelf-search-400-empty.png",
+            "error": "state-images/open-shelf-search-400-error.png"
+          },
+          "320": {
+            "open": "state-images/open-shelf-search-320-open.png",
+            "query": "state-images/open-shelf-search-320-query.png",
+            "empty": "state-images/open-shelf-search-320-empty.png",
+            "error": "state-images/open-shelf-search-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": false,
+        "searchOpenFilterEscapeEmptyError": true
+      }
+    },
+    {
+      "id": "folio-tab-search",
+      "name": "Folio Tab Search",
+      "category": "searchbars",
+      "designType": "A",
+      "judgment": "全面再設計",
+      "reason": "太い背と大きいフィルタ耳、候補の留め具が支持物として支配。入力済みでは内側のfocus矩形も巨大化し、全面的な再構成が必要。",
+      "cssSha256": "cfac91a3093f6a5f8fa5727b2aed02f5473ec101f0dcd4319526de4967d706e5",
+      "defaultHeightByRootWidth": {
+        "280": 264.9,
+        "360": 279.8
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/folio-tab-search-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 264.9375
+            }
+          },
+          "400": {
+            "image": "baseline-images/folio-tab-search-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 279.84375
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "open": "state-images/folio-tab-search-400-open.png",
+            "query": "state-images/folio-tab-search-400-query.png",
+            "empty": "state-images/folio-tab-search-400-empty.png",
+            "error": "state-images/folio-tab-search-400-error.png"
+          },
+          "320": {
+            "open": "state-images/folio-tab-search-320-open.png",
+            "query": "state-images/folio-tab-search-320-query.png",
+            "empty": "state-images/folio-tab-search-320-empty.png",
+            "error": "state-images/folio-tab-search-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": false,
+        "searchOpenFilterEscapeEmptyError": true
+      }
+    },
+    {
+      "id": "caption-line-search",
+      "name": "Caption Line Search",
+      "category": "searchbars",
+      "designType": "A",
+      "judgment": "全面再設計",
+      "reason": "閉状態より展開時が問題。多重の見出し罫と大きい番号、通常幅の二列候補で文字列が細分化し候補比較が遅い。配置・素材・配色を再設計。",
+      "cssSha256": "ed4edfdb8acf5436e8a69208e9b86a7049e571d84436bc2cbbb8a26578b200ca",
+      "defaultHeightByRootWidth": {
+        "280": 233.8,
+        "360": 233.8
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/caption-line-search-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 233.796875
+            }
+          },
+          "400": {
+            "image": "baseline-images/caption-line-search-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 233.796875
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "open": "state-images/caption-line-search-400-open.png",
+            "query": "state-images/caption-line-search-400-query.png",
+            "empty": "state-images/caption-line-search-400-empty.png",
+            "error": "state-images/caption-line-search-400-error.png"
+          },
+          "320": {
+            "open": "state-images/caption-line-search-320-open.png",
+            "query": "state-images/caption-line-search-320-query.png",
+            "empty": "state-images/caption-line-search-320-empty.png",
+            "error": "state-images/caption-line-search-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": false,
+        "searchOpenFilterEscapeEmptyError": true
+      }
+    },
+    {
+      "id": "console-query-search",
+      "name": "Console Query Search",
+      "category": "searchbars",
+      "designType": "A",
+      "judgment": "全面再設計",
+      "reason": "入力と候補の間の黒い空洞、大きい片持ち筐体と保持具が主役。候補1件でも大きい台紙を残すため別の構造・素材・配色へ転換。",
+      "cssSha256": "ff6d3f119dc1cb59dc598419e4180593ba36922be4991d5bd24ebceef14cf395",
+      "defaultHeightByRootWidth": {
+        "280": 265.4,
+        "360": 274.2
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/console-query-search-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 265.390625
+            }
+          },
+          "400": {
+            "image": "baseline-images/console-query-search-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 274.1875
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "open": "state-images/console-query-search-400-open.png",
+            "query": "state-images/console-query-search-400-query.png",
+            "empty": "state-images/console-query-search-400-empty.png",
+            "error": "state-images/console-query-search-400-error.png"
+          },
+          "320": {
+            "open": "state-images/console-query-search-320-open.png",
+            "query": "state-images/console-query-search-320-query.png",
+            "empty": "state-images/console-query-search-320-empty.png",
+            "error": "state-images/console-query-search-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": false,
+        "searchOpenFilterEscapeEmptyError": true
+      }
+    },
+    {
+      "id": "ribbon-index-search",
+      "name": "Ribbon Index Search",
+      "category": "searchbars",
+      "designType": "A",
+      "judgment": "全面再設計",
+      "reason": "巨大な上見出し帯・右の垂れ・候補へ続く折り面で実情報が分断。既存のリボンを短縮せず構成・配色・材質から転換。",
+      "cssSha256": "57568234395e6d65b58a3bbb5cf5b6d8d302c3cfad6e212cdb0c0434079b7b71",
+      "defaultHeightByRootWidth": {
+        "280": 285.8,
+        "360": 269.0
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/ribbon-index-search-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 285.796875
+            }
+          },
+          "400": {
+            "image": "baseline-images/ribbon-index-search-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 268.984375
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "open": "state-images/ribbon-index-search-400-open.png",
+            "query": "state-images/ribbon-index-search-400-query.png",
+            "empty": "state-images/ribbon-index-search-400-empty.png",
+            "error": "state-images/ribbon-index-search-400-error.png"
+          },
+          "320": {
+            "open": "state-images/ribbon-index-search-320-open.png",
+            "query": "state-images/ribbon-index-search-320-query.png",
+            "empty": "state-images/ribbon-index-search-320-empty.png",
+            "error": "state-images/ribbon-index-search-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": false,
+        "searchOpenFilterEscapeEmptyError": true
+      }
+    },
+    {
+      "id": "ceramic-query-search",
+      "name": "Ceramic Query Search",
+      "category": "searchbars",
+      "designType": "A",
+      "judgment": "全面再設計",
+      "reason": "大きい丸い板と候補の間に太い黒い空洞・返しを持ち、1件でも支持物が支配する。同じ陶板の小型化では足りない。",
+      "cssSha256": "4d0696b1d8a102612b12ebed257f3ce4f4d0490fa8409ed6eabc04b6d56a5171",
+      "defaultHeightByRootWidth": {
+        "280": 270.6,
+        "360": 277.5
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/ceramic-query-search-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 270.59375
+            }
+          },
+          "400": {
+            "image": "baseline-images/ceramic-query-search-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 277.484375
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "open": "state-images/ceramic-query-search-400-open.png",
+            "query": "state-images/ceramic-query-search-400-query.png",
+            "empty": "state-images/ceramic-query-search-400-empty.png",
+            "error": "state-images/ceramic-query-search-400-error.png"
+          },
+          "320": {
+            "open": "state-images/ceramic-query-search-320-open.png",
+            "query": "state-images/ceramic-query-search-320-query.png",
+            "empty": "state-images/ceramic-query-search-320-empty.png",
+            "error": "state-images/ceramic-query-search-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": false,
+        "searchOpenFilterEscapeEmptyError": true
+      }
+    },
+    {
+      "id": "receipt-query-search",
+      "name": "Receipt Query Search",
+      "category": "searchbars",
+      "designType": "A",
+      "judgment": "全面再設計",
+      "reason": "太い上部筐体と三つの強い色帯、長い独立レシート面が支配。切断端を小さく残すだけでなく検索の配置・配色・素材を全面変更。",
+      "cssSha256": "5b3c15df6e63df7b7c9202810f4b1eda90d6fe1fa1bc09a87c44b7a8fa207207",
+      "defaultHeightByRootWidth": {
+        "280": 272.0,
+        "360": 276.9
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/receipt-query-search-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 272.046875
+            }
+          },
+          "400": {
+            "image": "baseline-images/receipt-query-search-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 276.9375
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "open": "state-images/receipt-query-search-400-open.png",
+            "query": "state-images/receipt-query-search-400-query.png",
+            "empty": "state-images/receipt-query-search-400-empty.png",
+            "error": "state-images/receipt-query-search-400-error.png"
+          },
+          "320": {
+            "open": "state-images/receipt-query-search-320-open.png",
+            "query": "state-images/receipt-query-search-320-query.png",
+            "empty": "state-images/receipt-query-search-320-empty.png",
+            "error": "state-images/receipt-query-search-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": false,
+        "searchOpenFilterEscapeEmptyError": true
+      }
+    },
+    {
+      "id": "plain-site-search",
+      "name": "Plain Site Search",
+      "category": "searchbars",
+      "designType": "B",
+      "judgment": "維持",
+      "reason": "穏やかな入力面と候補列を一体にまとめ、展開・絞込・エラーで余分な支持物がない。汎用Bとして成立。",
+      "cssSha256": "c060b0961f1672af71ad7ab0fad5f69288bec642c5b08bcc117321618781c84a",
+      "defaultHeightByRootWidth": {
+        "280": 161.5,
+        "360": 161.5
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/plain-site-search-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 161.546875
+            }
+          },
+          "400": {
+            "image": "baseline-images/plain-site-search-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 161.546875
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "open": "state-images/plain-site-search-400-open.png",
+            "query": "state-images/plain-site-search-400-query.png",
+            "empty": "state-images/plain-site-search-400-empty.png",
+            "error": "state-images/plain-site-search-400-error.png"
+          },
+          "320": {
+            "open": "state-images/plain-site-search-320-open.png",
+            "query": "state-images/plain-site-search-320-query.png",
+            "empty": "state-images/plain-site-search-320-empty.png",
+            "error": "state-images/plain-site-search-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": false,
+        "searchOpenFilterEscapeEmptyError": true
+      }
+    },
+    {
+      "id": "compact-tool-search",
+      "name": "Compact Tool Search",
+      "category": "searchbars",
+      "designType": "B",
+      "judgment": "維持",
+      "reason": "低い閉状態と短い候補列が道具用Bに合う。狭幅でも入力済みのclearと送信を同じ行に保つ。",
+      "cssSha256": "4323a82defa760b6466353afe2a23c57995b676605e5b0385d50b2083c97a5da",
+      "defaultHeightByRootWidth": {
+        "280": 149.5,
+        "360": 149.5
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/compact-tool-search-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 149.546875
+            }
+          },
+          "400": {
+            "image": "baseline-images/compact-tool-search-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 149.546875
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "open": "state-images/compact-tool-search-400-open.png",
+            "query": "state-images/compact-tool-search-400-query.png",
+            "empty": "state-images/compact-tool-search-400-empty.png",
+            "error": "state-images/compact-tool-search-400-error.png"
+          },
+          "320": {
+            "open": "state-images/compact-tool-search-320-open.png",
+            "query": "state-images/compact-tool-search-320-query.png",
+            "empty": "state-images/compact-tool-search-320-empty.png",
+            "error": "state-images/compact-tool-search-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": false,
+        "searchOpenFilterEscapeEmptyError": true
+      }
+    },
+    {
+      "id": "soft-resource-search",
+      "name": "Soft Resource Search",
+      "category": "searchbars",
+      "designType": "B",
+      "judgment": "維持",
+      "reason": "淡い背景と候補カードでまとまり、余白は候補の区別に使われる。エラー・1件時も大きい物体が残らない。",
+      "cssSha256": "d995b0f7597802afbbf196f1c3f69fd1b08b9a2e780f1f86e27167c9933a1b5a",
+      "defaultHeightByRootWidth": {
+        "280": 186.0,
+        "360": 186.0
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/soft-resource-search-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 186.046875
+            }
+          },
+          "400": {
+            "image": "baseline-images/soft-resource-search-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 186.046875
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "open": "state-images/soft-resource-search-400-open.png",
+            "query": "state-images/soft-resource-search-400-query.png",
+            "empty": "state-images/soft-resource-search-400-empty.png",
+            "error": "state-images/soft-resource-search-400-error.png"
+          },
+          "320": {
+            "open": "state-images/soft-resource-search-320-open.png",
+            "query": "state-images/soft-resource-search-320-query.png",
+            "empty": "state-images/soft-resource-search-320-empty.png",
+            "error": "state-images/soft-resource-search-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": false,
+        "searchOpenFilterEscapeEmptyError": true
+      }
+    },
+    {
+      "id": "clear-line-search",
+      "name": "Clear Line Search",
+      "category": "searchbars",
+      "designType": "B",
+      "judgment": "維持",
+      "reason": "細い下線と候補行罫が実比較を支える。閉状態・展開・絞込・エラーのいずれも軽いBの用途に整合。",
+      "cssSha256": "e069f5f2bcfbc049c15ce12752c82595b1c0376918468888613a1214200a993b",
+      "defaultHeightByRootWidth": {
+        "280": 187.0,
+        "360": 187.0
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/clear-line-search-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 187.046875
+            }
+          },
+          "400": {
+            "image": "baseline-images/clear-line-search-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 187.046875
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "open": "state-images/clear-line-search-400-open.png",
+            "query": "state-images/clear-line-search-400-query.png",
+            "empty": "state-images/clear-line-search-400-empty.png",
+            "error": "state-images/clear-line-search-400-error.png"
+          },
+          "320": {
+            "open": "state-images/clear-line-search-320-open.png",
+            "query": "state-images/clear-line-search-320-query.png",
+            "empty": "state-images/clear-line-search-320-empty.png",
+            "error": "state-images/clear-line-search-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": false,
+        "searchOpenFilterEscapeEmptyError": true
+      }
+    },
+    {
+      "id": "warm-library-search",
+      "name": "Warm Library Search",
+      "category": "searchbars",
+      "designType": "B",
+      "judgment": "維持",
+      "reason": "控えめな活字見出しと細い候補縦端で図書的な読み面を作る。巨大な本や台座へ頼らず、狭幅でも読み順を保持。",
+      "cssSha256": "134b7b58298224b4966f85cfd8a9687fa9f2b7e0eb08e075706912254349eb51",
+      "defaultHeightByRootWidth": {
+        "280": 196,
+        "360": 196
+      },
+      "evidence": {
+        "default": {
+          "320": {
+            "image": "baseline-images/warm-library-search-320.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 280,
+              "height": 196
+            }
+          },
+          "400": {
+            "image": "baseline-images/warm-library-search-400.png",
+            "box": {
+              "x": 20,
+              "y": 50,
+              "width": 360,
+              "height": 196
+            }
+          }
+        },
+        "states": {
+          "400": {
+            "open": "state-images/warm-library-search-400-open.png",
+            "query": "state-images/warm-library-search-400-query.png",
+            "empty": "state-images/warm-library-search-400-empty.png",
+            "error": "state-images/warm-library-search-400-error.png"
+          },
+          "320": {
+            "open": "state-images/warm-library-search-320-open.png",
+            "query": "state-images/warm-library-search-320-query.png",
+            "empty": "state-images/warm-library-search-320-empty.png",
+            "error": "state-images/warm-library-search-320-error.png"
+          }
+        }
+      },
+      "operationChecks": {
+        "executionFailure": false,
+        "pageOverflow": false,
+        "escapedControlBoxes": false,
+        "wizardRequiredNextReviewError": false,
+        "searchOpenFilterEscapeEmptyError": true
+      }
+    }
+  ]
+}

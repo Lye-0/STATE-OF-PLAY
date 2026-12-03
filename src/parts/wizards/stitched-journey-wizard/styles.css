@@ -1,108 +1,64 @@
 @import "../../../shared/signature/wizard.css";
-/* 縫い綴じた表紙に入力用紙を留めるウィザード。工程の布札と紙面を分け、綴じ糸が余白をまたぐ。氏名・入力位置を動かさず、選択と完了は実際の工程状態で示す。 */
-
-.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard{--paper:#f7f2e9;--ink:#4b4338;--muted:#6b6256;--accent:#947657;--edge:#c2b299;--sg-bg:var(--paper);--sg-ink:var(--ink);--sg-muted:var(--muted);--sg-a:var(--accent);--sg-line:var(--edge);--sg-soft:color-mix(in srgb,var(--accent) 15%,transparent);width:100%;max-width:min(100%,480px);min-width:0;container-type:inline-size;color:var(--ink);color-scheme:light;overflow-wrap:anywhere}
-.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard,.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard *,.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard *::before,.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard *::after{box-sizing:border-box}
-.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard{padding:24px;background:var(--paper);border:0;border-radius:0;overflow:visible;min-width:0}
-.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-nav{gap:12px;min-width:0;position:relative}
-.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-nav li{min-width:0;position:relative}
-.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-nav button{padding:12px 8px;gap:10px;min-height:96px;min-width:44px;border-radius:0;color:var(--muted);font:14px/1.65 Arial,'Yu Gothic',sans-serif;transition:none;transform:none}
-.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-step-index{width:44px;height:44px;min-width:44px;flex:none;border:1px solid var(--edge);border-radius:0;background:var(--paper);color:var(--ink);transform:none!important;transition:none;box-shadow:none!important}
-.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-step-index b{font:14px/1.5 Consolas,monospace}
-.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-step-index svg{width:20px;height:20px}
-.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-step-title{font:14px/1.65 Arial,'Yu Gothic',sans-serif;min-width:0;text-align:center;overflow-wrap:anywhere}
-.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard [data-step-state=current] .sg-step-index{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard [data-step-state=done] .sg-step-index{border-color:var(--ink);color:var(--ink)}
-.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard [data-step-state=current] .sg-step-title{color:var(--ink);font-weight:600}
-.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-step-shape,.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-meter{display:none}
-.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-panels{margin-top:24px;min-width:0}
-.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-panel{padding:20px 0;min-height:200px;min-width:0}
-.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-panel h3{font:600 26px/1.45 Georgia,'Yu Gothic',serif;color:var(--ink);margin:0 0 14px;min-width:0}
-.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-panel p{font:14px/1.85 Arial,'Yu Gothic',sans-serif;color:var(--muted);margin:0 0 24px;min-width:0}
-.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-fields{gap:18px;min-width:0}
-.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-fields label{font:14px/1.7 Arial,'Yu Gothic',sans-serif;color:var(--ink);gap:8px;min-width:0}
-.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-fields small{font:13px/1.7 Arial,'Yu Gothic',sans-serif;color:var(--muted)}
-.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-fields input,.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-fields textarea{font:14px/1.7 Arial,'Yu Gothic',sans-serif;min-height:48px;padding:12px 14px;background:#fffaf4;color:var(--ink);border:1px solid var(--edge);border-radius:0;min-width:0;max-width:100%;transform:none!important;transition:none}
-.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-fields textarea{min-height:104px}
+/* 実際の項目名を入力値の隣の象嵌へ組み、工程の駒と記入する面を黄土と濃紺の一体の入力盤にするウィザード。 */
+.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard{--paper:#f7f0e0;--ink:#293d50;--muted:#706c60;--accent:#a36b26;--edge:#d8c7a6;--sg-bg:var(--paper);--sg-ink:var(--ink);--sg-muted:var(--muted);--sg-a:var(--accent);--sg-line:var(--edge);--sg-soft:color-mix(in srgb,var(--accent) 12%,var(--paper));width:100%;max-width:520px;min-width:0;color:var(--ink);background:var(--paper);color-scheme:light;container-type:inline-size;isolation:isolate;overflow-wrap:anywhere}
+.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard *,.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard *::before,.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard *::after{box-sizing:border-box}
+.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard{position:relative;isolation:isolate;display:grid;gap:20px;min-width:0;padding:20px;border:0;border-radius:0;background:var(--paper);overflow:visible}
+.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard::before,.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard::after{content:"";display:none;position:absolute;pointer-events:none;z-index:-1}
+.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0;margin:0;list-style:none;min-width:0}
+.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-nav li{position:relative;min-width:0}
+.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-nav li::before,.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-nav li::after{content:"";display:none;position:absolute;pointer-events:none}
+.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-nav button{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:8px;width:100%;min-width:0;min-height:48px;padding:6px 3px;color:var(--muted);background:none;border:0;border-radius:0;text-align:start;transform:none!important;transition:none;isolation:isolate}
+.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-nav button:disabled{opacity:.8;cursor:default}
+.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-step-index{position:relative;flex:0 0 24px;width:24px;min-width:24px;height:24px;display:grid;place-items:center;border:1px solid var(--edge);border-radius:50%;background:var(--paper);color:var(--muted);box-shadow:none!important;transform:none!important;transition:none;z-index:2}
+.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-step-index b{font:12px/1 ui-monospace,monospace}
+.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-step-index svg{width:15px;height:15px}
+.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-step-title{position:relative;z-index:2;min-width:0;font:12px/1.5 Arial,"Yu Gothic",sans-serif;text-align:start;letter-spacing:0;transform:none;transition:none}
+.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard [data-step-state=current] .sg-step-index{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard [data-step-state=current] .sg-step-title{color:var(--ink);font-weight:700}
+.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard [data-step-state=done] .sg-step-index{border-color:var(--accent);color:var(--accent);background:var(--paper)}
+.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-step-shape{position:absolute;inset:0;display:block;pointer-events:none;border-radius:0;background:none;opacity:0;transform:none;transition:opacity .18s;z-index:0}
+.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard [data-step-state=current] .sg-step-shape{opacity:1}
+.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-step-shape i{display:none}
+.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-panels{position:relative;min-width:0;margin:0;z-index:1}
+.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-panel{position:relative;min-width:0;min-height:196px;margin:0;padding:0;isolation:isolate;transform:none;transition:none}
+.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-panel h3{position:relative;z-index:1;margin:0 0 8px;color:var(--ink);font:600 24px/1.45 Arial,"Yu Gothic",sans-serif;letter-spacing:-.02em;transform:none;transition:none}
+.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-panel p{position:relative;z-index:1;font:13px/1.8 Arial,"Yu Gothic",sans-serif;color:var(--muted);margin:0 0 16px;overflow-wrap:anywhere}
+.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-fields{position:relative;z-index:1;display:grid;gap:14px;min-width:0}
+.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-fields label{display:grid;gap:6px;min-width:0;font:13px/1.6 Arial,"Yu Gothic",sans-serif;color:var(--ink)}
+.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-fields small{font:11px/1.5 Arial,"Yu Gothic",sans-serif;color:var(--muted);margin-inline-start:8px;white-space:nowrap}
+.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-fields input,.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-fields textarea{appearance:none;display:block;min-width:0;width:100%;min-height:44px;padding:9px 11px;border:1px solid var(--edge);border-radius:3px;background:color-mix(in srgb,var(--paper) 94%,var(--ink));color:var(--ink);font:16px/1.5 Arial,"Yu Gothic",sans-serif;box-shadow:none;transform:none;transition:border-color .16s}
+.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-fields textarea{min-height:88px;resize:vertical}
+.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-fields :is(input,textarea)::placeholder{color:var(--muted);opacity:1}
 .sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-page-art{display:none}
-.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;margin-top:20px;align-items:center;min-width:0}
-.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-back,.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-next{min-height:48px;min-width:44px;font:14px/1.7 Arial,'Yu Gothic',sans-serif;border-radius:0;padding:10px 12px;transform:none!important;transition:none}
-.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-back{color:var(--ink)}.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-next{gap:12px;background:var(--ink);color:var(--paper);border:1px solid var(--ink)}
-.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-next svg{width:16px;height:16px;flex:none}
-.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-progress{height:3px;opacity:1;background:var(--edge)}.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-progress i{background:var(--accent);transition:none}
-.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-error{font:14px/1.8 Arial,'Yu Gothic',sans-serif;color:#963b37;padding-top:12px}
-.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-sub{font:14px/1.8 Arial,'Yu Gothic',sans-serif}
-.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard :is(button,input,textarea,a,[tabindex]):focus-visible{outline:2px solid #2878c7;outline-offset:4px}
-.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard [hidden]{display:none!important}
-@container(max-width:350px){.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard{padding:20px 16px}.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-nav{flex-direction:column;gap:8px}.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-nav button{flex-direction:row;align-items:flex-start;padding:8px;min-height:60px;gap:14px}.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-step-title{text-align:start;align-self:center}.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-panel h3{font-size:23px}.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-footer{gap:8px}.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-back,.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-next{padding:10px 8px}.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-next{gap:8px}}
-@media(prefers-reduced-motion:reduce){.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard,.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard *,.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard *::before,.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard *::after{animation:none!important;transition:none!important}}
-
-.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-nav:has(li:nth-child(4)){flex-direction:column;gap:0}
-.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-nav:has(li:nth-child(4)) button{flex-direction:row;gap:18px;padding:12px;min-height:76px}
-.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-nav:has(li:nth-child(4)) .sg-step-title{text-align:start;align-self:center}
+.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-footer{display:flex;align-items:center;gap:12px;min-width:0;margin:0;padding:0;z-index:2}
+.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-back{appearance:none;flex:none;min-height:44px;min-width:54px;padding:8px 0;border:0;border-radius:2px;background:none;color:var(--muted);font:13px/1.5 Arial,"Yu Gothic",sans-serif;white-space:nowrap;transform:none;transition:none}
+.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-next{appearance:none;display:flex;align-items:center;justify-content:center;flex:none;gap:10px;min-width:88px;min-height:44px;padding:9px 13px;border:1px solid transparent;border-radius:3px;background:var(--accent);color:var(--paper);font:600 13px/1.5 Arial,"Yu Gothic",sans-serif;white-space:nowrap;transform:none!important;transition:background .16s}
+.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-next svg{width:17px;height:17px;flex:none;transform:none;transition:none}
+.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-progress{height:2px;flex:1;min-width:8px;background:var(--edge);opacity:1;overflow:hidden}
+.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-progress i{height:100%;background:var(--accent);transform:none;transition:width .2s}
+.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-meter{display:none}
+.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-error{margin:0;padding:10px 12px;border-inline-start:2px solid #ab3645;background:#fff0f1;color:#8e2335;font:13px/1.7 Arial,"Yu Gothic",sans-serif;overflow-wrap:anywhere}
 .sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-error:empty{display:none}
-
-.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard{--paper:#f1e8f3;--ink:#654d6b;--muted:#806685;--accent:#af91b7;--edge:#cdb7d4;background:transparent}
-.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard{padding:0;background:none;isolation:isolate}
-.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-nav{gap:0;padding:0;background:none}
-.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-nav li{isolation:isolate}
-.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-nav li::before{content:'';position:absolute;inset:0;background:#e4d4e8;mask:radial-gradient(circle 44px at 50% 56px,transparent 98%,#000 100%);z-index:-1;pointer-events:none}
-.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-nav button{padding:34px 12px 22px;min-height:160px;gap:24px;background:none;border:0;align-items:center}
-.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-step-index{position:relative;border:0;border-radius:0;background:#e4d4e8;color:#654d6b;width:44px;height:44px;min-width:44px;isolation:isolate}
-.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-step-index::before{content:'';position:absolute;top:15px;left:-22px;width:88px;height:14px;background:#e4d4e8;z-index:-1;border-block:2px dashed #ad91b7;pointer-events:none}
-.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard [data-step-state=current] .sg-step-index{background:#654d6b;color:#f1e8f3}
-.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-step-title{align-self:center;text-align:center}
-.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-panels{margin:0;padding:28px;background:#e4d4e8;border-top:2px dashed #ad91b7}
-.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-panel{padding:24px;background:#f6eff7;min-height:220px;border-inline:2px dashed #c2a9c9}
-.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-error{padding:16px 28px;background:#e4d4e8}
-.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-footer{margin:0;padding:24px 28px 30px;background:#e4d4e8;border-bottom:18px solid #c8afd0}
-.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-nav:has(li:nth-child(4)){flex-direction:column}
-.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-nav:has(li:nth-child(4)) li::before{mask:radial-gradient(circle 44px at 56px 56px,transparent 98%,#000 100%)}
-.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard:dir(rtl) .sg-wizard-nav:has(li:nth-child(4)) li::before{mask:radial-gradient(circle 44px at calc(100% - 56px) 56px,transparent 98%,#000 100%)}
-.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-nav:has(li:nth-child(4)) button{flex-direction:row;padding:34px;min-height:112px;gap:44px}
-@container(max-width:420px){.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-nav{flex-direction:column}.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-nav li::before{mask:radial-gradient(circle 44px at 56px 56px,transparent 98%,#000 100%)}.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard:dir(rtl) .sg-wizard-nav li::before{mask:radial-gradient(circle 44px at calc(100% - 56px) 56px,transparent 98%,#000 100%)}.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-nav button{flex-direction:row;padding:34px;min-height:112px;gap:30px}.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-step-title{text-align:start}.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-panels{padding:20px 12px}.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-panel{padding:20px 12px}.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-footer{padding:24px 16px}}
-@media(forced-colors:active){.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-nav li::before,.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-step-index::before{display:none!important}}
-
-@media(forced-colors:active){.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard{--paper:Canvas!important;--ink:CanvasText!important;--muted:CanvasText!important;--accent:Highlight!important;--edge:ButtonText!important;color:CanvasText!important;background:Canvas!important}.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard,.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-panel,.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-nav button,.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-footer,.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard input,.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard textarea,.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-step-index{background:Canvas!important;color:CanvasText!important;border-color:ButtonText!important;box-shadow:none!important;clip-path:none!important;mask:none!important}.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-step-title,.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard h3,.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard p,.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard label,.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard small,.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-error{color:CanvasText!important}.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard::before,.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard::after,.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-nav::before,.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-nav::after,.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-nav li::before,.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-nav li::after,.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-panels::before,.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-footer::before,.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-footer::after{display:none!important}.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard [aria-current=step] .sg-step-index,.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-next{background:Highlight!important;color:HighlightText!important;border-color:Highlight!important}.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard :is(button,input,textarea,[tabindex]):focus-visible{outline-color:Highlight!important}}
-
-.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-step-index::before{mask:linear-gradient(to right,#000 0 22px,transparent 22px 66px,#000 66px)}
-@container(max-width:420px){.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-nav:has(li:nth-child(4)) button{gap:30px}}
-
-.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-nav:has(li:nth-child(4)) button{align-items:flex-start}
-@container(max-width:420px){.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-nav button{align-items:flex-start}}
-
-@media(forced-colors:active){.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard [aria-current=step] .sg-step-index b,.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-next [data-next-label]{background:Highlight!important;color:HighlightText!important;forced-color-adjust:none}}
-
-@media(forced-colors:none){
-
-.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-nav,.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-nav:has(li:nth-child(4)){flex-direction:column;padding:12px 16px;gap:0;background:#e8dcea}
-.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-nav li::before{display:none}
-.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-nav button,.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-nav:has(li:nth-child(4)) button{flex-direction:row;align-items:center;padding:8px 0;min-height:60px;gap:18px}
-.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-step-index{width:34px;height:34px;min-width:34px;background:#f5eef6;border:1px solid #b396be;border-radius:2px}
-.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-step-index::before{left:4px;top:-12px;width:24px;height:58px;border:0;border-inline:1px dashed #b296bc;background:none;z-index:-1}
-.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-step-title{text-align:start;font-size:14px}
-.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-panels{padding:20px 16px;border-top:1px dashed #aa8db4;background:#e8dcea}
-.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-panel{padding:18px 12px;background:#f8f1fa;border:1px dashed #bda4c6}
-.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-footer{background:#e8dcea;padding:0 16px 20px;margin:0}
-
-}
-
-@media(forced-colors:none){.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard{--muted:#674a6b;}.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-nav button:disabled{opacity:1}}
-
-@media(forced-colors:none){
-
-.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard{position:relative;padding-inline-start:22px;background:#e8dcea;border-bottom:6px solid #b99fc4;box-shadow:inset 8px 0 #bba2c5}
-.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard::before{content:'';display:block;position:absolute;inset:10px auto 10px 11px;width:2px;height:auto;border:0;transform:none;background:repeating-linear-gradient(to bottom,#fff8ff 0 5px,transparent 5px 9px);pointer-events:none;z-index:3}
-.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-nav{padding:16px 14px 4px;background:none;gap:6px}
-.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-step-index::before{display:none}
-.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-nav button{border:1px dashed #ac8db8;padding:8px 10px;background:#f4eaf6;min-height:54px}
-.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-nav [aria-current=step]{background:#e0cfe8;border-color:#866795}
-.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-panels{margin-top:0;padding:16px 14px 12px;border:0;background:none}
-.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-panel{position:relative;padding:20px 14px;background:#fffaf4;border:1px solid #d4c4cb;border-inline-start:2px dashed #a88daf;border-bottom:3px solid #c5b0cd}
-.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-panel::before{content:'';position:absolute;inset:12px auto 12px -12px;width:15px;background:radial-gradient(ellipse 6px 2px at 50% 50%,transparent 60%,#8c6e99 70% 90%,transparent 100%) 0 0/15px 30px repeat-y;pointer-events:none}
-.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-footer{padding:4px 14px 18px;background:none;border-bottom:0}
-.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard:dir(rtl) .sg-wizard{box-shadow:inset -8px 0 #bba2c5}
-.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard:dir(rtl) .sg-wizard::before{left:auto;right:11px}
-.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard:dir(rtl) .sg-wizard-panel::before{left:auto;right:-12px}
-
-}
+.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard :is(button,input,textarea):focus-visible{outline:2px solid #2878c7;outline-offset:3px}
+.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-nav button:focus-visible{z-index:4}
+.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard :is(input,textarea):disabled{opacity:.65}
+.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard{padding:18px;gap:20px;border-top:3px solid #293d50}
+.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-nav{gap:8px}
+.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-nav button{min-height:50px;padding:7px 4px;gap:6px;border-bottom:1px solid #d8c7a6}
+.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-step-index{border-radius:0;border:0;background:#e8d9b9;width:23px;min-width:23px;height:23px;flex-basis:23px}
+.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard [data-step-state=current] .sg-step-index{background:#293d50;color:#fff}
+.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-step-index b{font-size:11px}
+.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-step-title{font-size:11px}
+.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-step-shape{inset:auto 0 -2px;height:3px;background:#293d50}
+.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-panel h3{font:500 24px/1.5 Georgia,"Yu Mincho",serif}
+.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-fields{gap:10px}
+.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-fields label{grid-template-columns:minmax(64px,.75fr) minmax(0,1.25fr);align-items:stretch;gap:0;border:1px solid #cdbb96;border-inline-start:3px solid #a36b26;background:#e8d9b9}
+.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-fields label>span{display:flex;flex-wrap:wrap;align-items:center;gap:4px;min-width:0;padding:10px 7px;font:12px/1.7 Arial,"Yu Gothic",sans-serif;color:#293d50}
+.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-fields small{font-size:10px;margin:0;color:#665a42}
+.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-fields input,.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-fields textarea{height:100%;min-height:52px;align-self:stretch;padding:10px 8px;border:0;border-radius:0;background:#fffcf6}
+.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-fields textarea{min-height:104px}
+.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-next{border-radius:0;background:#293d50}
+.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-progress{height:3px;background:#dfcfac}
+@media(prefers-reduced-motion:reduce){.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard *,.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard *::before,.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard *::after{animation:none!important;transition:none!important}}
+@media(forced-colors:active){.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard{--paper:Canvas!important;--ink:CanvasText!important;--muted:CanvasText!important;--accent:Highlight!important;--edge:ButtonText!important}.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard::before,.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard::after,.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-step-shape{display:none!important}.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard,.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-panel,.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-fields input,.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-fields textarea{background:Canvas!important;box-shadow:none!important;border-color:ButtonText!important}.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard [data-step-state=current] .sg-step-index,.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-next{background:Highlight!important;color:HighlightText!important}.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-error{background:Canvas!important;color:CanvasText!important;border-color:CanvasText!important}.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard :is(button,input,textarea):focus-visible{outline-color:Highlight!important}}
+@media(forced-colors:active){.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-next,.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-step-index{forced-color-adjust:none}.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-next span,.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-step-index b{forced-color-adjust:none;color:inherit!important;background:transparent!important}.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-wizard-next svg,.sop-sig.sop-stitched-journey-wizard.sop-stitched-journey-wizard .sg-step-index svg{forced-color-adjust:none;color:inherit!important;background:transparent!important}}
