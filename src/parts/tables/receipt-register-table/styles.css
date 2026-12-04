@@ -79,3 +79,7 @@
 
 .sop-wb.sop-receipt-register-table.sop-receipt-register-table .wb-data-frame{width:min(100%,calc(var(--wb-configured-table-width,688px) + 102px));margin-inline:auto}.sop-wb.sop-receipt-register-table.sop-receipt-register-table table{width:var(--wb-configured-table-width);min-width:var(--wb-configured-table-width)}
 @container(max-width:860px){.sop-wb.sop-receipt-register-table.sop-receipt-register-table .wb-data-frame{display:block;width:100%}.sop-wb.sop-receipt-register-table.sop-receipt-register-table .wb-data-footer{flex-direction:row;border-inline:0;border-top:1px solid var(--wb-line);padding-inline:0}.sop-wb.sop-receipt-register-table.sop-receipt-register-table .wb-data-footer nav{flex-direction:row}.sop-wb.sop-receipt-register-table.sop-receipt-register-table .wb-data-footer output{writing-mode:horizontal-tb;font-size:18px}}
+
+/* Selection actions occupy their own row; the search field keeps its hit area. */
+.sop-wb.sop-receipt-register-table.sop-receipt-register-table .wb-data-toolbar{display:grid;grid-template-columns:minmax(0,1fr)}
+.sop-wb.sop-receipt-register-table.sop-receipt-register-table .wb-table-search{width:100%;box-sizing:border-box}

@@ -96,7 +96,13 @@ export function lifecycle(root: HTMLElement) {
   document.addEventListener('visibilitychange',sync,{signal:abort.signal});sync();
   return { signal:abort.signal, get dead(){return dead;}, get reduced(){return reduced.matches;},
     cleanup(fn:()=>void){cleanups.push(fn);},
-    setPaused(value:boolean){paused=value;sync();},
+    setPaused(value:boolean){
+      if(dead)return;paused=value;sync();
+      // Stop in-flight CSS transitions immediately as well as future ones.
+      // Visible surfaces and open overlays can be moving; avoid an animation
+      // flush for every offscreen card when opening the gallery inspector.
+      if(value&&(visible||root.dataset.wbOpen==='true')&&!reduced.matches)for(const animation of root.getAnimations({subtree:true}))if('transitionProperty' in animation)animation.cancel();
+    },
     pulse(name='change') { root.dataset.wbPulse=name; stopPulses();if(reduced.matches||paused||!visible||document.hidden)return;root.querySelectorAll<HTMLElement>('.wb-art').forEach(e=>{const a=e.animate([{opacity:.25,filter:'brightness(.9)'},{opacity:1,filter:'brightness(1.4)',offset:.3},{opacity:1,filter:'brightness(1)'}],{duration:520,easing:'cubic-bezier(.16,1,.3,1)'});pulses.add(a);a.finished.catch(()=>{}).finally(()=>pulses.delete(a));}); },
     destroy(){if(dead)return;dead=true;stopPulses();abort.abort();io?.disconnect();cleanups.reverse().forEach(fn=>fn());root.getAnimations({subtree:true}).forEach(a=>a.cancel());},
   };

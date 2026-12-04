@@ -46,7 +46,7 @@ class FixtureRequestError extends Error {
  * recover. Reload once for a transient transport failure within the same total
  * deadline; missing files, runtime errors and render timeouts remain failures.
  */
-export async function openRenderedFixture(page: Page, url: string, expectedParts: number, timeout = 120000) {
+export async function openRenderedFixture(page: Page, url: string, expectedParts: number, timeout = 120000, selector = '[data-part]') {
   const deadline = Date.now() + timeout;
   const remaining = () => Math.max(1, deadline - Date.now());
   const diagnostics: string[] = [];
@@ -90,8 +90,8 @@ export async function openRenderedFixture(page: Page, url: string, expectedParts
       await Promise.race([
         (async () => {
           await page.goto(url, {waitUntil: 'domcontentloaded', timeout: remaining()});
-          await page.waitForFunction(count => document.querySelectorAll('[data-part]').length === count,
-            expectedParts, {timeout: remaining()});
+          await page.waitForFunction(({count,selector}) => document.querySelectorAll(selector).length === count,
+            {count:expectedParts,selector}, {timeout: remaining()});
         })(),
         loadFailure,
       ]);

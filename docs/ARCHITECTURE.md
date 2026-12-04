@@ -70,6 +70,8 @@ CIの検査を追加する際は、`package.json` の `verify` と `.github/work
 
 `SOP_WORKBENCH_GALLERY_ONLY` と `SOP_WORKBENCH_SAMPLE_FILES=1` はローカルの切り分け用です。後者は各形式・配置のエントリーファイルを表示して検査します。CIでは設定せず、配布ファイルをすべて照合します。
 
+Reactの事前最適化にはSSR用の `react-dom/server` も含めます。ガラス部品のReact検査も専用のcomponent serverを使い、起動失敗時はモジュール取得・実行エラーを出力します。ブラウザー検査はPlaywrightが各OSへインストールした実行ファイルを使い、ローカル実行時だけ `CHROMIUM_PATH` で上書きします。
+
 選択文字のコントラストは `tests/light-selected-contrast.ts` で検査します。非活性コントロールを除く表示文字を対象に、平坦な不透明背景は計算し、グラデーション・疑似要素・半透明面は実描画の背景画素を測ります。特定のスキンIDや以前の疑似要素の構造を前提にしません。文字を隠す際は `currentColor` で塗る背景を変えず、測定後に元のstyle属性を復元します。`test:browser-helpers` は低コントラストを正しく不合格にすることも確認します。
 
 常時動く操作対象には `tests/native-pointer.ts` の `nativeClick` を使えます。無限アニメーションの静止待ちやforceクリックではなく、表示・有効状態・実当たり判定を確認してポインターを動かします。操作後の値やARIAの検証は各テストに残し、覆われた対象や無効対象を通過させません。

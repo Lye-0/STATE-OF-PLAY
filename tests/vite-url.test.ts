@@ -1,3 +1,5 @@
+import {browserExecutable} from './browser-launch.ts';
+import {reactOptimizeDependencies} from '../scripts/vite-dependencies.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -72,5 +74,23 @@ test('CI retains the interaction and actual-paint regressions added with UI rede
   for (const name of ['test:browser-helpers', 'test:command-context', 'test:color-skeleton-timeline', 'test:wizard-search', 'test:navigation-tables']) {
     assert.ok(scripts[name], name+' must remain a runnable npm script');
     assert.equal(stages.filter(stage => stage === 'npm run '+name).length, 1, name+' must remain in verify exactly once');
+  }
+});
+
+
+test('browser executables use the installed OS browser unless explicitly overridden', () => {
+  assert.deepEqual(browserExecutable('chromium', {}), {});
+  for (const executable of ['/opt/test/chrome', 'C:/fixture/chrome.exe']) {
+    assert.deepEqual(browserExecutable('chromium', {CHROMIUM_PATH: executable}), {executablePath: executable});
+    assert.deepEqual(browserExecutable('webkit', {CHROMIUM_PATH: executable}), {});
+  }
+  for (const name of fs.readdirSync(new URL('.', import.meta.url)).filter(name => name.endsWith('.browser.ts'))) {
+    assert.doesNotMatch(fs.readFileSync(new URL(name, import.meta.url), 'utf8'), /executablePath[^;\n]*['"]\/usr\/bin\/chromium['"]/, name+' must not assume a Linux executable in CI');
+  }
+});
+
+test('React fixture optimization includes SSR alongside client and JSX runtimes', () => {
+  for (const entry of ['react','react-dom/client','react-dom/server','react/jsx-runtime','react/jsx-dev-runtime']) {
+    assert.ok(reactOptimizeDependencies.includes(entry), 'missing fixture dependency: '+entry);
   }
 });

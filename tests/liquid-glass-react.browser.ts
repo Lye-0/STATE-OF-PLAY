@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import {chromium} from 'playwright';
-import {createServer} from 'vite';
+import {createComponentServer,openRenderedFixture} from './component-server.ts';
 import {ROOT} from '../scripts/catalog.ts';
 
 const fixture=path.join(ROOT,'.test-output','liquid-glass-react');
@@ -33,14 +33,14 @@ window.unmountGlassReact=()=>{root.unmount()};
 window.hydrateGlassReact=()=>{const target=document.getElementById('hydrate');target.innerHTML=renderToString(<App/>);window.hydratedGlassRoot=hydrateRoot(target,<React.StrictMode><App/></React.StrictMode>);return target.innerHTML};
 `);
 
-const server=await createServer({root:ROOT,server:{host:'127.0.0.1',port:0}});
+const server=await createComponentServer('liquid-glass-react');
 await server.listen();
 const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{})});
 try{
  const page=await browser.newPage({viewport:{width:1200,height:900}}),errors:string[]=[];
  page.on('pageerror',error=>errors.push(error.message));
  page.on('console',message=>{if(message.type()==='error')errors.push(message.text());});
- await page.goto(new URL('.test-output/liquid-glass-react/index.html',server.resolvedUrls!.local[0]).href,{waitUntil:'commit',timeout:180000});
+ await openRenderedFixture(page,new URL('.test-output/liquid-glass-react/index.html',server.resolvedUrls!.local[0]).href,8,180000,'#root [data-react-glass]');
  await page.locator('[data-react-glass]').first().waitFor({timeout:180000});
  assert.equal(await page.locator('#root [data-react-glass]').count(),8);
  for(const id of ['lens','mist']){const control=page.locator(`[data-react-glass="${id}"] [role="switch"]`);await control.click();assert.equal(await control.getAttribute('aria-checked'),'true');}
