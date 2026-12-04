@@ -1,14 +1,78 @@
 @import "../../../shared/workbench/base.css";
-/* Dated Card Table — 列見出しの小さな札と、下の明細行を紙の層として組む。 */
-.sop-wb.sop-dated-card-table{--wb-bg:#e1e3cb;--wb-ink:#384d32;--wb-accent:#65824f;--wb-line:#95ad78;--wb-muted:#586448;color-scheme:light}.sop-wb.sop-dated-card-table .wb-data-frame{background:#e6ead0;border:1px solid #9cae7c;border-radius:0;border-left:7px solid #afbf8e}.sop-wb.sop-dated-card-table .wb-data-heading{background:#d2dfb9;border-bottom:1px dashed #8aa666;padding-bottom:22px}.sop-wb.sop-dated-card-table .wb-data-heading h3{font:25px Georgia}.sop-wb.sop-dated-card-table .wb-data-toolbar{padding-top:18px}.sop-wb.sop-dated-card-table th{background:#bbd19d;border-right:1px solid #8fa46d;border-bottom:3px solid #7e985d;border-radius:0}.sop-wb.sop-dated-card-table tbody td{background:#e2e9c8;border-bottom:1px solid #a0b684;padding-top:16px;padding-bottom:16px}.sop-wb.sop-dated-card-table .wb-cell-badge{border-radius:0;border:1px solid #91aa71;background:#c9dab0;color:#466039}.sop-wb.sop-dated-card-table .wb-table-search{border-radius:0;background:#eef1d8}
-@media(prefers-reduced-motion:reduce){.sop-wb.sop-dated-card-table,.sop-wb.sop-dated-card-table *,.sop-wb.sop-dated-card-table::before,.sop-wb.sop-dated-card-table::after{animation:none!important;transition:none!important}}
-@media(forced-colors:active){.sop-wb.sop-dated-card-table{color:CanvasText;background:Canvas;border:1px solid CanvasText;box-shadow:none}.sop-wb.sop-dated-card-table :is(button,input,a):focus-visible{outline:2px solid Highlight}}
-.sop-wb.sop-dated-card-table:focus-visible,.sop-wb.sop-dated-card-table :is(button,input,a):focus-visible{outline:2px solid var(--sop-focus,#b8dacb);outline-offset:4px}
+.sop-wb.sop-dated-card-table.sop-dated-card-table{--nt-table:1;--wb-action-column-width:100;--wb-bg:#27262c;--wb-surface:#33323c;--wb-ink:#e7e4e7;--wb-muted:#b8b0bc;--wb-accent:#c3b8cd;--wb-line:#91849955;--wb-font:Arial,"Yu Gothic",sans-serif;width:100%;min-width:0;color:var(--wb-ink);background:var(--wb-bg);border-radius:12px;color-scheme:light;container-type:inline-size;overflow-wrap:anywhere}
+.sop-wb.sop-dated-card-table.sop-dated-card-table *,.sop-wb.sop-dated-card-table.sop-dated-card-table *::before,.sop-wb.sop-dated-card-table.sop-dated-card-table *::after{box-sizing:border-box}
+.sop-wb.sop-dated-card-table.sop-dated-card-table .wb-art{display:none}
+.sop-wb.sop-dated-card-table.sop-dated-card-table .wb-data-frame{border:1px solid var(--wb-line);border-radius:12px;background:var(--wb-bg);box-shadow:none;min-width:0;max-width:100%;overflow:hidden;isolation:isolate}
+.sop-wb.sop-dated-card-table.sop-dated-card-table .wb-data-heading{min-width:0;align-items:center;padding:16px 16px 10px;gap:16px}
+.sop-wb.sop-dated-card-table.sop-dated-card-table .wb-data-heading>div{min-width:0}
+.sop-wb.sop-dated-card-table.sop-dated-card-table .wb-eyebrow{font:8px/1.6 ui-monospace,monospace;letter-spacing:.12em;color:var(--wb-muted)}
+.sop-wb.sop-dated-card-table.sop-dated-card-table .wb-data-heading h3{font:500 20px/1.5 Arial,"Yu Gothic",sans-serif;letter-spacing:-.02em;margin:4px 0 0;color:var(--wb-ink);overflow-wrap:anywhere}
+.sop-wb.sop-dated-card-table.sop-dated-card-table .wb-data-heading p{font:11px/1.7 Arial,"Yu Gothic",sans-serif;color:var(--wb-muted);margin:4px 0 0}
+.sop-wb.sop-dated-card-table.sop-dated-card-table .wb-data-total{font:9px/1.6 ui-monospace,monospace;color:var(--wb-muted);white-space:normal;overflow-wrap:anywhere;flex:none}
+.sop-wb.sop-dated-card-table.sop-dated-card-table .wb-data-toolbar{padding:8px 16px 14px;gap:10px;flex-wrap:wrap;min-width:0}
+.sop-wb.sop-dated-card-table.sop-dated-card-table .wb-table-search{min-width:0;min-height:42px;padding:0 11px;gap:9px;max-width:360px;border:1px solid var(--wb-line);border-radius:8px;background:var(--wb-surface)}
+.sop-wb.sop-dated-card-table.sop-dated-card-table .wb-table-search svg{width:16px;height:16px;flex:none;color:var(--wb-muted)}
+.sop-wb.sop-dated-card-table.sop-dated-card-table .wb-table-search input{font:16px/1.5 Arial,"Yu Gothic",sans-serif;min-width:0;min-height:40px;color:var(--wb-ink);background:none}
+.sop-wb.sop-dated-card-table.sop-dated-card-table .wb-table-search input::placeholder{color:var(--wb-muted);opacity:1;font-size:12px}
+.sop-wb.sop-dated-card-table.sop-dated-card-table .wb-data-selection{font:11px/1.6 Arial,sans-serif;color:var(--wb-ink);gap:8px;flex-wrap:wrap}
+.sop-wb.sop-dated-card-table.sop-dated-card-table .wb-data-selection button{min-width:44px;min-height:36px;border:1px solid var(--wb-line);border-radius:6px;padding:5px 9px;background:var(--wb-surface);font:11px/1.6 Arial,sans-serif;color:var(--wb-ink)}
+.sop-wb.sop-dated-card-table.sop-dated-card-table .wb-table-scroll{width:100%;min-width:0;max-height:420px;border-color:var(--wb-line);scrollbar-width:thin;scrollbar-color:var(--wb-accent) var(--wb-bg);overscroll-behavior:contain}
+.sop-wb.sop-dated-card-table.sop-dated-card-table table{table-layout:fixed;width:100%;min-width:620px;border-collapse:separate;border-spacing:0;font:13px/1.6 Arial,"Yu Gothic",sans-serif;color:var(--wb-ink);background:var(--wb-bg)}
+.sop-wb.sop-dated-card-table.sop-dated-card-table th{background:var(--wb-surface);color:var(--wb-muted);border-bottom:1px solid var(--wb-line);font:11px/1.5 Arial,"Yu Gothic",sans-serif}
+.sop-wb.sop-dated-card-table.sop-dated-card-table .wb-th-content{min-height:44px;position:relative}
+.sop-wb.sop-dated-card-table.sop-dated-card-table .wb-th-content button{height:auto;min-height:44px;padding:10px 13px;color:inherit;font:inherit;gap:8px;overflow-wrap:anywhere}
+.sop-wb.sop-dated-card-table.sop-dated-card-table .wb-sort-glyph{color:var(--wb-accent);opacity:.75}
+.sop-wb.sop-dated-card-table.sop-dated-card-table .wb-column-resizer{position:absolute;inset-inline-end:-5px;top:0;bottom:0;width:12px;z-index:6}
+.sop-wb.sop-dated-card-table.sop-dated-card-table .wb-column-resizer::before{inset:12px 5px;background:var(--wb-line)}
+.sop-wb.sop-dated-card-table.sop-dated-card-table td{padding:12px 13px;border-bottom:1px solid var(--wb-line);background:var(--wb-bg);font-size:13px;line-height:1.6;vertical-align:middle;transition:background .25s}
+.sop-wb.sop-dated-card-table.sop-dated-card-table .wb-cell-text{overflow-wrap:anywhere}
+.sop-wb.sop-dated-card-table.sop-dated-card-table .wb-select-cell{padding:8px 4px}.sop-wb.sop-dated-card-table.sop-dated-card-table .nt-check-target{display:grid;place-items:center;min-width:30px;width:32px;min-height:36px;cursor:pointer}
+.sop-wb.sop-dated-card-table.sop-dated-card-table .wb-select-cell input{width:16px;height:16px;margin:0;accent-color:var(--wb-accent)}
+.sop-wb.sop-dated-card-table.sop-dated-card-table tbody tr:hover td{background:color-mix(in srgb,var(--wb-accent) 7%,var(--wb-bg))}
+.sop-wb.sop-dated-card-table.sop-dated-card-table tbody tr[data-selected=true] td{background:color-mix(in srgb,var(--wb-accent) 16%,var(--wb-bg))}
+.sop-wb.sop-dated-card-table.sop-dated-card-table tbody tr[data-selected=true] td:first-child{box-shadow:inset 2px 0 var(--wb-accent)}
+.sop-wb.sop-dated-card-table.sop-dated-card-table .wb-cell-badge{font:10px/1.5 Arial,sans-serif;border:1px solid var(--wb-line);border-radius:5px;padding:4px 7px;color:var(--wb-ink);background:var(--wb-surface);gap:5px}
+.sop-wb.sop-dated-card-table.sop-dated-card-table .wb-cell-badge[data-value=review]{background:color-mix(in srgb,#ad8b53 18%,var(--wb-bg));color:var(--wb-ink);border-color:color-mix(in srgb,#ad8b53 60%,var(--wb-line))}
+.sop-wb.sop-dated-card-table.sop-dated-card-table .wb-cell-badge[data-value=draft]{color:var(--wb-muted)}
+.sop-wb.sop-dated-card-table.sop-dated-card-table .wb-cell-progress>span{height:4px;background:var(--wb-line);border-radius:3px}
+.sop-wb.sop-dated-card-table.sop-dated-card-table .wb-cell-progress i{background:var(--wb-accent);border-radius:3px}
+.sop-wb.sop-dated-card-table.sop-dated-card-table .wb-cell-progress b{font:10px/1.5 ui-monospace,monospace;color:var(--wb-muted);min-width:4ch}
+.sop-wb.sop-dated-card-table.sop-dated-card-table .wb-row-actions{padding-inline:4px}.sop-wb.sop-dated-card-table.sop-dated-card-table .wb-row-actions>div{gap:4px;justify-content:center;flex-wrap:wrap}
+.sop-wb.sop-dated-card-table.sop-dated-card-table .wb-row-actions button{width:32px;height:36px;min-width:32px;min-height:36px;padding:8px;border-radius:7px;border:1px solid transparent;background:none;color:var(--wb-muted)}
+.sop-wb.sop-dated-card-table.sop-dated-card-table .wb-row-actions button:hover{background:var(--wb-surface);border-color:var(--wb-line);color:var(--wb-ink)}
+.sop-wb.sop-dated-card-table.sop-dated-card-table .wb-row-actions svg{width:15px;height:15px}
+.sop-wb.sop-dated-card-table.sop-dated-card-table .wb-data-status{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0;margin:0;border:0}
+.sop-wb.sop-dated-card-table.sop-dated-card-table .wb-data-footer{padding:8px 16px 14px;border:0;gap:10px;flex-wrap:wrap;color:var(--wb-muted);font:10px/1.6 ui-monospace,monospace}
+.sop-wb.sop-dated-card-table.sop-dated-card-table .wb-data-footer nav{gap:8px}
+.sop-wb.sop-dated-card-table.sop-dated-card-table .wb-data-footer nav button{width:36px;height:36px;min-width:36px;min-height:36px;padding:9px;border:1px solid var(--wb-line);border-radius:7px;color:var(--wb-ink);background:var(--wb-surface)}
+.sop-wb.sop-dated-card-table.sop-dated-card-table .wb-data-footer nav button:disabled{opacity:.4}
+.sop-wb.sop-dated-card-table.sop-dated-card-table .wb-data-footer output{font:10px/1.6 ui-monospace,monospace}
+.sop-wb.sop-dated-card-table.sop-dated-card-table .wb-data-empty{height:96px;font:13px/1.8 Arial,sans-serif;color:var(--wb-muted)}
+.sop-wb.sop-dated-card-table.sop-dated-card-table .wb-table-page-index{display:flex;align-items:center;gap:7px;padding:10px 16px;flex-wrap:wrap}
+.sop-wb.sop-dated-card-table.sop-dated-card-table .wb-table-page-index button{min-width:36px;min-height:36px;border:1px solid var(--wb-line);border-radius:6px;background:var(--wb-surface);color:var(--wb-ink);font:12px/1.5 ui-monospace,monospace;padding:5px 8px}
+.sop-wb.sop-dated-card-table.sop-dated-card-table .wb-table-page-index [aria-current=page]{background:var(--wb-ink);color:var(--wb-bg);border-color:var(--wb-ink)}
+.sop-wb.sop-dated-card-table.sop-dated-card-table .wb-table-scroll-control{padding:10px 16px;display:flex;gap:10px;align-items:center;color:var(--wb-muted);font:10px/1.6 Arial,sans-serif;background:var(--wb-surface)}
+.sop-wb.sop-dated-card-table.sop-dated-card-table .wb-table-scroll-control input{min-width:0;flex:1;accent-color:var(--wb-accent)}
+.sop-wb.sop-dated-card-table.sop-dated-card-table .wb-table-scroll-control output{min-width:4ch;font:10px/1.6 ui-monospace,monospace}
+.sop-wb.sop-dated-card-table.sop-dated-card-table :is(button,input,[tabindex]):focus-visible{outline:2px solid var(--wb-accent);outline-offset:-2px}
+.sop-wb.sop-dated-card-table.sop-dated-card-table[data-wb-sticky=true] [data-first-column]{inset-inline-start:var(--nt-selection-offset,0px)}
+.sop-wb.sop-dated-card-table.sop-dated-card-table[data-wb-sticky=true][data-nt-pin-first=false] td[data-first-column]{position:relative;inset-inline-start:auto}
+.sop-wb.sop-dated-card-table.sop-dated-card-table[data-wb-sticky=true][data-nt-pin-first=false] th[data-first-column]{position:sticky;inset-inline-start:auto;top:0}
+@container(max-width:400px){.sop-wb.sop-dated-card-table.sop-dated-card-table .wb-data-heading{padding-inline:12px}.sop-wb.sop-dated-card-table.sop-dated-card-table .wb-data-toolbar{padding-inline:12px}}
+.sop-wb.sop-dated-card-table.sop-dated-card-table *,.sop-wb.sop-dated-card-table.sop-dated-card-table *::before,.sop-wb.sop-dated-card-table.sop-dated-card-table *::after{animation-play-state:var(--wb-play,running)!important}.sop-wb.sop-dated-card-table.sop-dated-card-table[data-nt-motion=off] *,.sop-wb.sop-dated-card-table.sop-dated-card-table[data-nt-motion=off] *::before,.sop-wb.sop-dated-card-table.sop-dated-card-table[data-nt-motion=off] *::after{transition:none!important}
+@media(prefers-reduced-motion:reduce){.sop-wb.sop-dated-card-table.sop-dated-card-table *,.sop-wb.sop-dated-card-table.sop-dated-card-table *::before,.sop-wb.sop-dated-card-table.sop-dated-card-table *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(forced-colors:active){.sop-wb.sop-dated-card-table.sop-dated-card-table{--wb-bg:Canvas!important;--wb-surface:Canvas!important;--wb-ink:CanvasText!important;--wb-muted:CanvasText!important;--wb-accent:Highlight!important;--wb-line:ButtonText!important}}
 
-.sop-wb.sop-dated-card-table :is([data-sg-error],[data-upload-error],.sg-wizard-error,[data-danger=true]){color:#8a3f46}
+.sop-wb.sop-dated-card-table.sop-dated-card-table .wb-data-frame{border:0;background:none;border-radius:0}.sop-wb.sop-dated-card-table.sop-dated-card-table table{border-spacing:0 5px;background:none}.sop-wb.sop-dated-card-table.sop-dated-card-table th{border:0;background:none}.sop-wb.sop-dated-card-table.sop-dated-card-table td{border:0;background:#34333f;padding-block:16px}.sop-wb.sop-dated-card-table.sop-dated-card-table td[data-order-source]{background:#514d60;box-shadow:inset 0 -2px #c3b8cd55}.sop-wb.sop-dated-card-table.sop-dated-card-table td[data-order-source] .wb-cell-text{font:400 19px/1.5 Georgia,serif}.sop-wb.sop-dated-card-table.sop-dated-card-table .wb-data-heading h3{font:400 26px/1.4 Georgia,serif}.sop-wb.sop-dated-card-table.sop-dated-card-table td:first-child{border-radius:10px 0 0 10px}.sop-wb.sop-dated-card-table.sop-dated-card-table td:last-child{border-radius:0 10px 10px 0}.sop-wb.sop-dated-card-table.sop-dated-card-table .wb-cell-badge{border-radius:30px}.sop-wb.sop-dated-card-table.sop-dated-card-table tbody tr[data-selected=true] td{background:#595263}
 
-.sop-wb.sop-dated-card-table[data-sop-paused] *,.sop-wb.sop-dated-card-table[data-paused=true] *,.sop-wb.sop-dated-card-table[data-wb-paused=true] *{animation-play-state:paused!important;transition:none!important}
+/* NT actual interaction refinement */
+.sop-wb.sop-dated-card-table.sop-dated-card-table{--nt-reflow:1}.sop-wb.sop-dated-card-table.sop-dated-card-table tbody tr{position:relative}.sop-wb.sop-dated-card-table.sop-dated-card-table td[data-order-source]{font-size:17px}
+/* Horizontal reading leaves native selection controls above the moving record surface. */
+.sop-wb.sop-dated-card-table.sop-dated-card-table td.wb-select-cell{z-index:12}.sop-wb.sop-dated-card-table.sop-dated-card-table th.wb-select-cell{z-index:16}.sop-wb.sop-dated-card-table.sop-dated-card-table[data-wb-sticky=true][data-nt-pin-first=false] td[data-first-column]{z-index:auto}.sop-wb.sop-dated-card-table.sop-dated-card-table[data-wb-sticky=true][data-nt-pin-first=false] th[data-first-column]{z-index:3}
 
+.sop-wb.sop-dated-card-table.sop-dated-card-table .wb-table-page-index button{width:auto;min-width:max(36px,calc(var(--wb-page-digits,1)*.7em + 16px))}.sop-wb.sop-dated-card-table.sop-dated-card-table .wb-table-page-index button>span{display:block;white-space:nowrap;overflow-wrap:normal;word-break:normal}.sop-wb.sop-dated-card-table.sop-dated-card-table .wb-table-page-index small{display:none}
 
-/* Visual review: composition and state separation. */
-.sop-wb.sop-dated-card-table .wb-data-heading{padding:24px 20px;border-bottom:6px double var(--wb-line)}.sop-wb.sop-dated-card-table .wb-data-heading h3{font:32px Georgia}.sop-wb.sop-dated-card-table .wb-data-total{font:11px Georgia;transform:rotate(-6deg);border:2px solid var(--wb-line);padding:10px}.sop-wb.sop-dated-card-table .wb-data-toolbar{background:#d2dfb9;padding:14px 20px}.sop-wb.sop-dated-card-table .wb-table-search{max-width:100%;border:0;border-bottom:1px solid var(--wb-line);background:transparent}.sop-wb.sop-dated-card-table th{padding-block:16px;font:12px Georgia;letter-spacing:1px}.sop-wb.sop-dated-card-table tbody td{padding-block:23px;background:repeating-linear-gradient(0deg,transparent 0 23px,#6c874d11 24px 25px),#e2e9c8}.sop-wb.sop-dated-card-table .wb-cell-progress{flex-direction:column;gap:5px;align-items:start}.sop-wb.sop-dated-card-table .wb-cell-progress>span{height:3px;flex:none;width:75px;min-width:75px}.sop-wb.sop-dated-card-table .wb-cell-progress b{font:12px Georgia}
+/* The final boundary grip stays inside the scrollport when there is no action column. */
+.sop-wb.sop-dated-card-table.sop-dated-card-table thead th:last-child .wb-column-resizer{inset-inline-end:0}.sop-wb.sop-dated-card-table.sop-dated-card-table thead th:last-child .wb-column-resizer::before{inset-inline-start:auto;inset-inline-end:1px;width:1px}
+
+.sop-wb.sop-dated-card-table.sop-dated-card-table .wb-row-position,.sop-wb.sop-dated-card-table.sop-dated-card-table .wb-row-number{white-space:nowrap;overflow-wrap:normal;word-break:normal}
