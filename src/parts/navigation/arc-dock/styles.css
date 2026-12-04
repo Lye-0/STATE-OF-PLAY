@@ -9,3 +9,10 @@
 .sop-wb.sop-arc-dock .wb-nav-link:hover .wb-nav-link-icon svg {transform:translateY(-4px) rotate(-5deg);}
 .sop-wb.sop-arc-dock .wb-nav-link[aria-current=page] .wb-nav-link-icon {color:#d6ebe0;}
 @media(prefers-reduced-motion:reduce){.sop-wb.sop-arc-dock *,.sop-wb.sop-arc-dock *::before,.sop-wb.sop-arc-dock *::after{animation:none!important;transition:none!important;}}
+
+/* NT route relationship */
+.sop-wb.sop-arc-dock{--nt-navigation:1}.sop-wb.sop-arc-dock .wb-nav-desktop>.wb-nav-list>li{translate:0 calc(clamp(0,var(--route-distance-abs),4)*-4px);transition:translate .65s cubic-bezier(.2,.8,.2,1)}.sop-wb.sop-arc-dock .wb-nav-desktop{padding-top:16px}.sop-wb.sop-arc-dock .wb-nav-dialog [aria-current=page]{border-radius:18px 4px 18px 18px}
+.sop-wb.sop-arc-dock.sop-arc-dock[data-nt-motion=off] *,.sop-wb.sop-arc-dock.sop-arc-dock[data-nt-motion=off] *::before,.sop-wb.sop-arc-dock.sop-arc-dock[data-nt-motion=off] *::after{transition:none!important;animation:none!important}
+
+.sop-wb.sop-arc-dock.sop-arc-dock{--nt-navigation:1}
+.sop-wb.sop-arc-dock.sop-arc-dock[data-route-dense=true] .wb-nav-desktop{max-width:100%;overflow:auto;max-height:420px}.sop-wb.sop-arc-dock.sop-arc-dock[data-route-dense=true] .wb-nav-desktop>.wb-nav-list,.sop-wb.sop-arc-dock.sop-arc-dock[data-route-dense=true] .wb-nav-dialog>nav>.wb-nav-list{display:flex;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:4px;height:auto;min-height:0;padding:0}.sop-wb.sop-arc-dock.sop-arc-dock[data-route-dense=true] .wb-nav-desktop>.wb-nav-list>li,.sop-wb.sop-arc-dock.sop-arc-dock[data-route-dense=true] .wb-nav-dialog>nav>.wb-nav-list>li{display:block;flex:0 0 auto;grid-area:auto;width:100%;margin:0;padding:0;translate:none;transform:none;position:relative;inset:auto}.sop-wb.sop-arc-dock.sop-arc-dock[data-route-dense=true] .wb-nav-link,.sop-wb.sop-arc-dock.sop-arc-dock[data-route-dense=true] .wb-nav-disclosure{width:100%;max-width:100%;min-width:0;min-height:58px;flex-direction:row;font-size:16px;white-space:normal}.sop-wb.sop-arc-dock.sop-arc-dock[data-route-dense=true] .wb-nav-link strong{font-size:16px}
