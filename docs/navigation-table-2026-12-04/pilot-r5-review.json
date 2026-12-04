@@ -1,0 +1,79 @@
+{
+  "formalBaseline": "82f6aa84",
+  "status": "pilot partial aesthetic acceptance;2 accepted directions/2 local returns",
+  "sourceScope": "r5 sources despite recording folder name r4",
+  "sourceSHA256": {
+    "src/parts/navigation/stone-terrace-navigation/styles.css": "04c140277bc5c46c5bd3f68fdd6e21b79abdcca961309af1ba6d37e5f112ec28",
+    "src/parts/navigation/book-jacket-navigation/styles.css": "e2b045f6639988ff8c591ddc112f5c2d32b275232dcfb8fc0c8d589c9747061f",
+    "src/parts/tables/inspection-grid-table/styles.css": "cf711144fb5a6bfb888d53ba7b5680c782143c927d893d340a064aa0750da428",
+    "src/parts/tables/folded-register-table/styles.css": "4376093fbf34471acd3c2901c8ddc2ab78b1dd2a9a5e8ca9bd7c2efd8be80678",
+    "src/shared/workbench/collection-motion.ts": "9d52a6e8bf5f5ed4d4af4728b03df72cca03947b642e5ccf82db2b249018c146",
+    "src/shared/workbench/navigation.ts": "54296a057650ba49a54a9535c02d7e3d26cdf3b2eac47c092e4a0bde5bf0167a",
+    "src/shared/workbench/table.ts": "2b5059f6feb4e73a38a36c1750fef5f56f6e0b55b7ea1fda6fdd59d75ba87d26",
+    "src/shared/workbench/base.css": "67922b414500997e58d4581350647c5b2f0383ee75f1eb58777e5b508e6a11f2",
+    "src/shared/workbench/core.ts": "2784da14d1290ee6cabbeec1523e3776e8c4b97e4f4323306f3fb925bc3b9a5e",
+    "src/shared/workbench/model.ts": "8d40dbfcc314d8eea3b13e27330ac05869e84d3f523a460fdf8c2f505c373a8f"
+  },
+  "recording": ".test-output/nt/pilot-motion-r4/clips.json",
+  "recordingSHA256": "6055d525a6affb9ff5801a25c20d813db3cde4850ce1c29c9701b8c5fd0d85f9",
+  "beforeAfterSnapshotMatch": true,
+  "records": [
+    {
+      "id": "book-jacket-navigation",
+      "verdict": "審美方向受理・機能統合は別途",
+      "reason": "li scaleが撤去され、文字の比率を保ったまま位置と旧窓からの開きへ変更。実現在語が全幅の章行を受け、残る行先の二列組みが変わる核が素直に読める。4代表中の静かな活字Aとして成立。Yu Mincho文字列も復旧を確認。"
+    },
+    {
+      "id": "stone-terrace-navigation",
+      "verdict": "方向維持・局所差戻し2",
+      "reason": "320も四枚cardから連続bandへ改善し、現在地が高さを受ける構図になった。一方、最後summaryの文字下端が丸底で切れる。desktop選択直後0.6秒標本で明面へ白に近い文字が残り、0.7秒以降に濃色へ落着く。",
+      "issues": [
+        {
+          "kind": "confirmed-static",
+          "evidence": ".test-output/nt-review/pilot-r5/stone-bottom.png",
+          "detail": "route-count=4のband262px/overflow:hiddenに対しsummary min-height76pxが残る。現在地が高さを受ける分、最後行が割当へ収まらない。"
+        },
+        {
+          "kind": "sampled-motion",
+          "evidence": ".test-output/nt-review/pilot-r5/stone-terrace-navigation-0.jpg",
+          "time": ".6s",
+          "detail": "明面への反転と前景補間の時差。単発標本で全位相の数値対比を測定したとはしない。"
+        }
+      ]
+    },
+    {
+      "id": "inspection-grid-table",
+      "verdict": "審美方向受理・機能統合は別途",
+      "reason": "大きいheader keyを撤去し、実列の全高境界がresizerとなった。実pxと可動境界が同じ列軸に対応し、本文は平坦に保つ。太い外部支持物ではなく実column自体を伸縮する核が見える。静かな計測表として成立。"
+    },
+    {
+      "id": "folded-register-table",
+      "verdict": "motion差戻し・機構方向は改善",
+      "reason": "交差row FLIPはなくなり、sort列を残してtupleが左右へ開く独自方向へ進んだ。ただし0.3/0.4秒で新行名が全文表示→0.5秒で消える→0.6–0.9秒断片から復帰する。既読の値を消す反復が不自然。",
+      "issues": [
+        {
+          "kind": "confirmed-motion-and-source",
+          "evidence": ".test-output/nt-review/pilot-r5/folded-register-table-0.jpg",
+          "detail": "WAAPI delayがある一方fill指定なし。delay中の通常値表示から開始時clip:hiddenへ戻る。backwards追加で本文表示を待たせるだけの解決も慎重にし、実値保持と開く面の分離を推奨。"
+        }
+      ]
+    }
+  ],
+  "scope": {
+    "static": "16 PNG independently read at original pixels, 320 paired without scaling; Stone bottom crop3x reread",
+    "motion": "10fps extracted all4 clips. Book0–3.1s, Stone0–1.5s, Inspection1.6–3.1s, Relay0–1.5s contact sheets independently read. Not full real-time playback/performance measurement.",
+    "source": "collection-motion.ts full and relevant author/integration rules; before/after and independent10-file snapshot SHA match.",
+    "notRun": "No new browser; WebKit/long/RTL/manual/disabled/pause/reduced/React/all-column scrolling not independently rerun."
+  },
+  "sourceObservations": [
+    "Nav no scale keyframe remains; CSS coordinate deltas use root scale compensation. Measure output now uses offsetWidth CSS px.",
+    "Lifecycle animation cancellation remains; paused/reduced data attribute bridge now publishes ntMotion off. These are source conclusions, not independent runtime coverage.",
+    "Relay stops reveal on tbody focus and skips search-input focus; this does not resolve the already-visible-then-hidden ordinary sort sequence."
+  ],
+  "pending": [
+    "Stone summary clipping",
+    "Stone front/surface flip synchronization",
+    "Relay immediate-value retention/reveal direction"
+  ],
+  "evidenceDirectory": ".test-output/nt-review/pilot-r5"
+}

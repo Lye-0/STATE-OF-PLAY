@@ -790,3 +790,15 @@ Chromium/WebKitの全件操作、一覧/詳細、4形式の配布とReact Strict
 最終1015ソースと採用74録画の実依存SHAを照合。動画の開閉・代表の連続像による審美判断と、全編/FPS検査は区別する。WebKitはLinux版で実機Safariではない。全体verifyとpush後Actionsの追跡は行っていない。
 
 次の指示は、上記完了後に停止せず「ナビゲーション」「テーブル/データグリッド」へ進むこと。全96点（A72/B24、Liquid Glass計4点を除外）の予備監査は docs/navigation-table-2026-12-04/ に保存済み。正式baselineは上記報告のcommit/push先端で確定する。
+
+## 2026-12-04 ナビゲーション・テーブル／データグリッド
+
+コマンド／右クリックの完了後、停止せず全96点（ナビ48・表48、A72/B24）を点検・修正した。最新は[比較HTML](navigation-table-2026-12-04/report.html)・[A72点の実操作144動画](navigation-table-2026-12-04/motion.html)・[変更と制約](navigation-table-2026-12-04/README.md)・[個別独立講評](navigation-table-2026-12-04/final-review.md)・[検証結果](navigation-table-2026-12-04/verification.json)。正式基準82f6aa84、実装確定先端e2eea822。
+
+A71/B4の作者ファイルを修正し、A1/B20を維持。Liquid Glass各2点（計4点）はデザイン修正から除外し、作者ファイル不変・両engineの修正前後32画像の画素一致を確認した。Aは実行先の軌道・非均等配分・活字の組み替え・実親子、実ソート列・実幅・実選択記録・読取り位置を構図と動きの核へ使い分けた。最終比較で近すぎたナビ4点を再構成し、狭幅子展開の隣候補のstretch、縮小カード内の3D当たり判定も実表示・操作で補正した。静かな表の近縁群は独立講評に残し、全点を別機構と認定してはいない。
+
+両engineの全件native操作192ケースずつ、長文/多数/RTL192ずつ、forced-colors各96、mobile/touch各96、8契約とA72点のpause/reduced/destroyを確認。workbench42、unit31、React既定値9、4形式×2構成の配布768グラフ・1536 ZIP・実ブラウザー384ケースと後続作者補完、実サイトの一覧/詳細192組、型検査とbuildを確認した。検査スクリプトはdocsを対象一覧の必須依存にせず、docs削除後も対象レジストリから実行できる。
+
+HTML29ファイルは各2MB未満、画像・動画を内包。両engine/JS有無で開封・画像decode・全144動画の実再生と末尾読込みを確認。管理下Chromiumのfile://拒否とHTML破損は区別し、ローカル開封・再生はWebKitでも確認した。最終1024ソースと採用144録画の作者4＋共有ランタイム6の1440照合に不一致なし。録画の連続4fps像による独立審美レビューと、実時間全編/全フレームの評価は区別する。
+
+Improvementへ実装と報告書をpush。コミット群は当該フォルダのsource-commits.jsonとGit履歴を参照。SafariはLinux WebKitによる確認で、iPhone/iPad/macOS実機、全体verify、push後Actionsは未確認。今回の後に着手する別カテゴリの指示はまだない。
