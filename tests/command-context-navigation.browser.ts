@@ -175,8 +175,49 @@ try {
     cases.push(`loop continuity/pause ${index}`);
   }
   await mount(8);await page.evaluate(()=>(window as any).api.open());
-  const ribbon=await page.evaluate(async()=>{await new Promise(requestAnimationFrame);const root=document.querySelector('.sop-wb')!;const pick=()=>root.getAnimations().find(a=>a.effect?.getTiming().iterations===Infinity);const before=pick();if(!before)throw Error('Expected the actual ribbon phase');const time=Number(before.currentTime),at=performance.now();(window as any).api.update({label:'Retained ribbon'});return{delta:Number(pick()?.currentTime)-time,elapsed:performance.now()-at}});
-  assert.ok(ribbon.delta>=-1&&ribbon.delta<=ribbon.elapsed+80,'real ribbon phase survives content rerender');await page.evaluate(()=>(window as any).api.setPaused(true));assert.equal(await page.locator('.sop-wb').evaluate(e=>e.getAnimations().find(a=>a.effect?.getTiming().iterations===Infinity)?.playState),'paused');cases.push('root-held ribbon phase and pause');
+  // The continuous material now belongs to the three real ribbon batches.
+  // A root-held inherited phase would invalidate the entire menu on every frame.
+  const ribbons=await page.evaluate(async()=>{
+    await new Promise(requestAnimationFrame);await new Promise(requestAnimationFrame);
+    const nodes=[...document.querySelectorAll('.wb-context-items[data-wb-compact=true]>.wb-context-batch')];
+    if(document.querySelector('.sop-wb')!.getAnimations().some(a=>a.effect?.getTiming().iterations===Infinity))throw Error('The ribbon phase must not tick an inherited root variable');
+    const pick=(node:Element)=>node.getAnimations().find(a=>(a as CSSAnimation).animationName==='c3-ribbon-roll'&&a.effect?.getTiming().iterations===Infinity);
+    const before=nodes.map(node=>({node,a:pick(node)}));
+    if(before.length!==3||before.some(r=>!r.a))throw Error('Expected the three actual ribbon animations');
+    const times=before.map(r=>Number(r.a!.currentTime)),at=performance.now();
+    (window as any).api.update({label:'Retained ribbons'});
+    const after=[...document.querySelectorAll('.wb-context-items[data-wb-compact=true]>.wb-context-batch')];
+    (window as any).ribbonPhases=before;
+    return before.map((r,i)=>({sameNode:r.node===after[i],sameAnimation:r.a===pick(after[i]),delta:Number(r.a!.currentTime)-times[i],elapsed:performance.now()-at,state:r.a!.playState}));
+  });
+  assert.equal(ribbons.length,3);
+  assert.ok(ribbons.some(r=>r.state==='running'),'real ribbons must move before pausing');
+  for(const ribbon of ribbons){
+    assert.ok(ribbon.sameNode&&ribbon.sameAnimation,'content updates retain the real ribbon node and timeline');
+    assert.ok(ribbon.delta>=-1&&ribbon.delta<=ribbon.elapsed+80,'real ribbon phase survives content rerender: '+JSON.stringify(ribbon));
+  }
+  await page.evaluate(()=>(window as any).api.setPaused(true));
+  const held=await page.evaluate(async()=>{
+    const phases=(window as any).ribbonPhases as {node:Element;a:Animation}[];
+    // Flush the CSS pause request before awaiting its actual animation readiness.
+    phases.forEach(r=>r.node.getAnimations());
+    await Promise.all(phases.map(r=>r.a.ready));
+    return phases.map(r=>({time:Number(r.a.currentTime),state:r.a.playState}));
+  });
+  assert.ok(held.every(r=>r.state==='paused'),'all real ribbon timelines pause');
+  await page.waitForTimeout(100);
+  const retained=await page.evaluate(()=>{
+    const phases=(window as any).ribbonPhases as {node:Element;a:Animation}[];
+    (window as any).api.update({label:'Paused ribbon update'});
+    return phases.map(r=>({same:r.node.isConnected&&r.node.getAnimations().includes(r.a),time:Number(r.a.currentTime)}));
+  });
+  retained.forEach((r,i)=>{assert.ok(r.same,'paused update preserves actual ribbon ownership');assert.ok(Math.abs(r.time-held[i].time)<1,'paused update preserves exact phase');});
+  await page.evaluate(()=>(window as any).api.setPaused(false));
+  await page.waitForFunction(held=>((window as any).ribbonPhases as {node:Element;a:Animation}[]).some((r,i)=>r.node.getAnimations().includes(r.a)&&r.a.playState==='running'&&Number(r.a.currentTime)>held[i].time+20),held);
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.waitForFunction(()=>[...document.querySelectorAll('.wb-context-batch')].every(node=>node.getAnimations().every(a=>a.effect?.getTiming().iterations!==Infinity)));
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  cases.push('three actual ribbon timelines retain phase, pause, resume and respect reduced motion');
   await mount(7);
   await page.locator('.wb-context-open').click();
   await page.keyboard.press('ArrowDown');

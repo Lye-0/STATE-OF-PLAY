@@ -1,0 +1,70 @@
+{
+  "baseline": "04d5cb97cbb20571899bc4ee4323f17cbdb676fc",
+  "scope": {
+    "navigationAuthors": 50,
+    "includesLiquidGlassAuthors": 2,
+    "changedAuthorMetadata": 30
+  },
+  "checks": {
+    "Chromium normal native flows": 100,
+    "WebKit normal native flows": 100,
+    "Chromium 7 representative authors at 390/320": 14,
+    "WebKit 7 representative authors at 768/320": 14,
+    "final contrast regressions Chromium": 4,
+    "final live drift phase retention Chromium": 2,
+    "final Orbital and Receipt Chromium": 4,
+    "final Orbital and Receipt WebKit": 4,
+    "React StrictMode exported TSX portable and JSX original; 6 authors ×2 widths": 24,
+    "long content LTR/RTL; non-glass 48 authors": 96,
+    "forced colors mounts; non-glass 48 authors": 48,
+    "scoped unit tests": 29,
+    "command/context navigation regression Chromium": 14,
+    "command/context navigation regression WebKit": 14,
+    "built gallery/inspector native flows: 12 branches + 2 Orbital primary selections": 14,
+    "production build": "PASS final authored CSS; validation/build-final-delivery.log",
+    "final changed tests typecheck": "PASS validation/typecheck-final-tests.log"
+  },
+  "actualPaint": {
+    "authorWidthCases": 100,
+    "titleAndDescriptionSamples": 400,
+    "failures": 0,
+    "minimumMeasuredRatio": 5.698149280973002,
+    "method": "Hide text paint only, preserve layout/motion, read actual backing pixels at glyph rects, restore styles. For continuously floating rows, use native instant scrollIntoView without Playwright stable-element scrolling; no motion freeze. The 100 records were collected with resume after identifying stable-scrolling limitations."
+  },
+  "visualEvidence": {
+    "comparisonEmbeddedImages": 260,
+    "finalExpandedViewsReviewed": 100,
+    "contactSheets": 10,
+    "lateCorrections": [
+      "Orbital capsule current caption is one line",
+      "Receipt mobile branch label clears the number; reviewed at full size"
+    ]
+  },
+  "sourceLayers": [
+    "Full 100 native flows per engine cover branch layout and hit geometry. Final foreground isolation/description ink received separate final paint checks and focused regressions.",
+    "After the whole-author pass, Scored mobile expanded drift received a phase-preserving hold; it has its own final native checks.",
+    "Orbital single-line caption and Receipt summary inset received final native checks in both engines and fresh paint/images.",
+    "React export and LTR/RTL runs precede these last local caption/inset/phase changes; shared code ownership and hierarchy semantics are unchanged."
+  ],
+  "limits": [
+    "Linux WebKit is not Safari hardware. No device GPU/FPS guarantee.",
+    "Counts are overlapping scopes and must not be added as unique coverage.",
+    "No full verify/full npm test/Actions-completion wait.",
+    "The added ribbon CI correction was run in local Chromium/WebKit; no Windows host or Actions-completion wait."
+  ],
+  "typecheck": "All 3 typechecks passed; final updated test files also passed typecheck:tools.",
+  "build": "PASS production build from final authored CSS; validation/build-final-delivery.log",
+  "reportOpen": [
+    {
+      "engine": "webkit",
+      "records": 25,
+      "errors": []
+    },
+    {
+      "engine": "chromium",
+      "records": 24,
+      "errors": []
+    }
+  ],
+  "ribbonRegression": "The old test looked for an inherited root animation. The final test requires all 3 actual named ribbon animations, retained nodes/timelines, phase continuity, pause readiness/hold, paused update, resume and reduced motion; root infinite phase is forbidden."
+}

@@ -782,7 +782,7 @@ Improvementへ実装と報告書をpush。コミット群は当該フォルダ�
 
 ## 2026-12-04：４種類の動き・読み取り再点検
 
-[全192点の比較と検証](interaction-refinement-2026-12-04/report.html)・[通常速度動画](interaction-refinement-2026-12-04/motion.html)・[変更内容](interaction-refinement-2026-12-04/README.md)。コマンド／メニューのDOM保持、押下の局所応答、ナビの読み取り面積、表の情報密度と見出し構成を修正。Liquid Glass各2点は作者変更対象外。詳細な範囲と未確認事項は新報告のverification.jsonへ記録。旧コマンド報告は最新２件の保管方針に従いGit履歴へ移した。
+[全192点の比較と検証](https://github.com/Lye-0/STATE-OF-PLAY/blob/04d5cb97cbb20571899bc4ee4323f17cbdb676fc/docs/interaction-refinement-2026-12-04/report.html)・[通常速度動画](https://github.com/Lye-0/STATE-OF-PLAY/blob/04d5cb97cbb20571899bc4ee4323f17cbdb676fc/docs/interaction-refinement-2026-12-04/motion.html)・[変更内容](https://github.com/Lye-0/STATE-OF-PLAY/blob/04d5cb97cbb20571899bc4ee4323f17cbdb676fc/docs/interaction-refinement-2026-12-04/README.md)。コマンド／メニューのDOM保持、押下の局所応答、ナビの読み取り面積、表の情報密度と見出し構成を修正。Liquid Glass各2点は作者変更対象外。詳細な範囲と未確認事項は新報告のverification.jsonへ記録。旧コマンド報告は最新２件の保管方針に従いGit履歴へ移した。
 
 ## 2026-12-04：Liquid Glass hover CIの固定時間判定
 
@@ -794,3 +794,8 @@ Windows Actionsの `lg-frost-button boxShadow did not begin returning` を受け
 ## 2026-12-04：開く途中・展開負荷・現在地の動き
 
 [全144点の比較](selection-motion-2026-12-04/report.html)・[288条件の通常速度動画](selection-motion-2026-12-04/motion.html)・[変更と検証](selection-motion-2026-12-04/README.md)・[独立レビュー](selection-motion-2026-12-04/independent-review.md)。基準main9dde2db3。同一hover反復、SVG寸法の自己参照、AtlasのCSS浮遊samplingを整理し、浮遊を維持するWAAPI ownerへ変更。開く途中だけのoverflowを収め、長い実内容はスクロール可能なままにした。ナビは先頭固定を実現在地へ戻し、外枠と文字の寸法を守りながら内部の読み面を受け渡す。Receipt/Registerの停止後の現在地も実番号で明確化した。Liquid Glass各2点、計6点は作者変更対象外。古いナビ／表報告は最新2件の方針でGit履歴へ移した。検査件数・採用媒体・ソースSHA・未確認範囲は新報告のverificationと各manifestを参照。
+
+
+## 2026-12-05 ナビゲーションの子階層・実操作面の再点検
+
+[全50点の比較](navigation-detail-2026-12-05/report.html)・[指摘箇所の比較](navigation-detail-2026-12-05/examples.html)・[変更と検証](navigation-detail-2026-12-05/README.md)。子階層の独立した文字と面、5点の既定popover化、狭幅での展開行の内容確保、Receiptの番号を含むリンク面、拡縮と経路移動へ追従する選択背景を修正。既存の主経路の構図とmotionは保持。実際の入力・描画色・書き出し・組込みの確認範囲はverification.jsonへ記録。

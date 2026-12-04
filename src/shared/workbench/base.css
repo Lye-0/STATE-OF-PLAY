@@ -399,3 +399,22 @@
 /* Commit the initial selected pose before the authored entry flight starts.
    This avoids a second, accidental CSS layout transition beneath that flight. */
 .sop-wb.sop-wb.sop-wb.sop-wb[data-wb-initializing=true] :is(.wb-command-list,.wb-context-items) *{transition:none!important}
+
+/* Secondary navigation is a reading list, independent of the authored primary route geometry. */
+.sop-wb.sop-wb.sop-wb.sop-wb.sop-wb .wb-nav-secondary{display:flex;flex-direction:column;flex-wrap:nowrap;grid-template:none;gap:4px;margin:0;padding:0;list-style:none;min-width:0;width:100%;height:auto;min-height:0;transform:none;translate:none;rotate:none;scale:none;counter-reset:none;overflow:visible}
+.sop-wb.sop-wb.sop-wb.sop-wb.sop-wb .wb-nav-secondary>li{display:block;position:relative;inset:auto;grid-area:auto;flex:none;width:100%;height:auto;min-height:0;max-height:none;margin:0;padding:0;border:0;background:none;box-shadow:none;transform:none;translate:none;rotate:none;scale:none;clip-path:none;writing-mode:horizontal-tb;overflow:visible;animation:none;transition:none}
+.sop-wb.sop-wb.sop-wb.sop-wb.sop-wb .wb-nav-secondary>li::before,.sop-wb.sop-wb.sop-wb.sop-wb.sop-wb .wb-nav-secondary>li::after{content:none}
+.sop-wb.sop-wb.sop-wb.sop-wb.sop-wb .wb-nav-secondary .wb-nav-link[data-nav]{display:flex;position:relative;inset:auto;align-items:center;justify-content:flex-start;flex-direction:row;gap:10px;width:100%;height:auto;min-height:48px;max-height:none;margin:0;padding:10px 12px;border:1px solid transparent;border-radius:min(10px,var(--wb-radius,10px));background:none;color:var(--wb-ink);box-shadow:none;transform:none;translate:none;rotate:none;scale:none;clip-path:none;writing-mode:horizontal-tb;animation:none;transition:background-color .18s,color .18s,border-color .18s;text-align:start;text-decoration:none}
+.sop-wb.sop-wb.sop-wb.sop-wb.sop-wb .wb-nav-secondary .wb-nav-link[data-nav]:hover,.sop-wb.sop-wb.sop-wb.sop-wb.sop-wb .wb-nav-secondary .wb-nav-link[data-nav][aria-current=page]{background:color-mix(in srgb,var(--wb-accent) 9%,var(--wb-bg));border-color:var(--wb-line)}
+.sop-wb.sop-wb.sop-wb.sop-wb.sop-wb .wb-nav-secondary .wb-nav-link-copy{display:block;position:static;flex:1;min-width:0;width:auto;transform:none;writing-mode:horizontal-tb}
+.sop-wb.sop-wb.sop-wb.sop-wb.sop-wb .wb-nav-secondary .wb-nav-link[data-nav] strong{display:block;position:static;margin:0;padding:0;color:var(--wb-ink);font:500 14px/1.5 var(--wb-font,Arial,sans-serif)!important;letter-spacing:.01em!important;writing-mode:horizontal-tb;text-align:start;text-wrap:pretty;white-space:normal;word-break:normal;overflow-wrap:anywhere;transform:none;translate:none;rotate:none;scale:none}
+.sop-wb.sop-wb.sop-wb.sop-wb.sop-wb .wb-nav-secondary .wb-nav-link[data-nav] small{display:block;margin:3px 0 0;padding:0;font:400 11px/1.6 var(--wb-font,Arial,sans-serif);letter-spacing:normal;writing-mode:horizontal-tb;white-space:normal;word-break:normal;overflow-wrap:anywhere;color:color-mix(in srgb,var(--wb-ink) 65%,var(--wb-muted))}
+.sop-wb.sop-wb.sop-wb.sop-wb.sop-wb .wb-nav-secondary .wb-nav-link-icon{display:flex;position:static;flex:none;align-self:flex-start;margin-top:2px;color:var(--wb-muted);transform:none;translate:none;rotate:none}
+.sop-wb.sop-wb.sop-wb.sop-wb.sop-wb .wb-nav-secondary .wb-nav-link-icon svg{width:16px;height:16px}
+.sop-wb.sop-wb.sop-wb.sop-wb.sop-wb .wb-nav-secondary .wb-nav-link[data-nav]::before,.sop-wb.sop-wb.sop-wb.sop-wb.sop-wb .wb-nav-secondary .wb-nav-link[data-nav]::after{content:none}
+.sop-wb.sop-wb.sop-wb.sop-wb.sop-wb .wb-nav-mobile-group>.wb-nav-secondary{margin-top:8px;padding-inline-start:8px;border-inline-start:1px solid var(--wb-line)}
+/* An open branch must reserve its own content, including inside a fixed-track mobile composition. */
+.sop-wb.sop-wb.sop-wb.sop-wb.sop-wb .wb-nav-dialog>nav>.wb-nav-list:has(>li>details[open]){grid-template-rows:none;grid-auto-rows:minmax(min-content,auto);height:auto;max-height:none;align-items:stretch;overflow:visible}
+.sop-wb.sop-wb.sop-wb.sop-wb.sop-wb .wb-nav-dialog>nav>.wb-nav-list>li:has(>details[open]){height:auto;min-height:0;flex:0 0 auto;align-self:stretch}
+.sop-wb.sop-wb.sop-wb.sop-wb.sop-wb .wb-nav-mobile-group[open]{height:auto;max-height:none}
+.sop-wb.sop-wb.sop-wb.sop-wb.sop-wb .wb-nav-mobile-group[open]>summary{height:auto;min-height:44px}
