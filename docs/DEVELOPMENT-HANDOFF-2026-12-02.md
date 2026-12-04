@@ -654,19 +654,9 @@ HMRやページ再読み込みにより実行コンテキストが消えるこ�
 
 ### 13.1 作業資料の場所
 
-過去の作業フォルダ：
-
-docs/interaction-design-repair-2026-10-10/
-
-報告された資料：
-
-- 修正結果.html
-- actions-repair.md
-- バッチ記録、検証記録など
-
-別途、docs/design-renewalやdocs/design-refinement-225にも、
-以前の検査資料やツールが存在すると報告されている。
-一括追加・削除せず、用途と所有する作業を確認する。
+現行の修正結果報告は [報告書一覧](README.md) にある最新2件を保管する。
+古い比較画像・HTML・バッチ記録・検査用ツールは2026-12-04の整理で削除した。
+過去の成果物が必要な場合はGit履歴を参照する。
 
 ### 13.2 直近の報告コミット
 
@@ -759,25 +749,13 @@ docs/interaction-design-repair-2026-10-10/
 
 ---
 
-## 16. 2026-12-03 コマンドパレット・右クリックメニュー
+## 16. 修正結果報告の保管
 
-Improvementで全96点を点検。43点を全面再設計、33点を調整、20点の個別造形を維持した。Liquid Glass各2点は対象外。
-
-[全96点の比較HTML](command-context-2026-12-03/report.html)・[変更と検証](command-context-2026-12-03/completion.md)・[最終独立レビュー](command-context-2026-12-03/final-review.md)を参照。各HTMLは画像内包、2MB未満で、JavaScriptなしでも閲覧できる。
-
-Chromium/WebKitの全件操作、一覧/詳細、4形式の配布とReact Strict Mode、HTMLの単独閲覧、型検査とbuildを確認。WebKitはLinux版で、Safari実機では未確認。全体verifyとActions追跡は行っていない。
-
-## コマンドパレット・右クリックメニューの再修正
-
-最新は[再修正の比較HTML](command-context-refinement-2026-12-03/report.html)・[動きの記録](command-context-refinement-2026-12-03/motion.html)・[変更と検証](command-context-refinement-2026-12-03/completion.md)。上のcommand-context-2026-12-03は再修正前の履歴。
-
-全96点を再点検し、A74点を再設計・調整、B22点の作者意匠を維持。Liquid Glass4点は対象外。Aのskillsは配色を中心に参照し、構図と動きへ一律の制約を課さない。色替えだけの反復を差し戻し、実候補・分類・階層・状態の読み方から構成を分けた。
-
-両engineの全件機能、通常motionの非重複、pause/縮小motion、実サイトの一覧/詳細、4形式の配布とReact、静的HTML、型検査とbuildを確認。動画は実操作の代表8点で、全74点の動画審査ではない。最終source SHAと個別理由は[独立レビュー](command-context-refinement-2026-12-03/final-review.md)、数値と範囲は[verification.json](command-context-refinement-2026-12-03/verification.json)。Safari実機、全体verify、push後のActionsは未確認として区別する。
+2026-12-04に古い報告を整理した。最新のナビゲーション／テーブルと、その直前のコマンドパレット／右クリックメニューの2件を一式で維持する。比較HTML、動画、検証記録、個別講評は以下の各節と [報告書一覧](README.md) を参照する。
 
 ## カテゴリ選択の配置（2026-12-04）
 
-カテゴリ選択は全画面幅で右寄せ。PCではタブの右側、1050px以下では上段の右端とし、タブは次段に配置する。幅は最大270px。DOMとキーボード順は選択欄→タブを維持。[画像付き記録](category-position-2026-12-04/report.html)と[修正・検証内容](category-position-2026-12-04/README.md)を参照。
+カテゴリ選択は全画面幅で右寄せ。PCではタブの右側、1050px以下では上段の右端とし、タブは次段に配置する。幅は最大270px。DOMとキーボード順は選択欄→タブを維持。
 
 ## 2026-12-04 Aの構図・操作を再構成
 
@@ -788,8 +766,6 @@ Chromium/WebKitの全件操作、一覧/詳細、4形式の配布とReact Strict
 全96点の操作・通常motionの配置・実pointer、全A74点の録画、全context50点の多件数/RTL/forced-colors、実サイトの一覧/詳細192組、4形式の配布・React StrictMode・ZIP、型検査、build、workbench42項目を確認。HTML21ファイルは各2MB未満。比較12ファイルは両engine/JS有効無効、動画74本も両engine/JS有効無効で再生確認し、WebKitのローカルファイルも確認した。
 
 最終1015ソースと採用74録画の実依存SHAを照合。動画の開閉・代表の連続像による審美判断と、全編/FPS検査は区別する。WebKitはLinux版で実機Safariではない。全体verifyとpush後Actionsの追跡は行っていない。
-
-次の指示は、上記完了後に停止せず「ナビゲーション」「テーブル/データグリッド」へ進むこと。全96点（A72/B24、Liquid Glass計4点を除外）の予備監査は docs/navigation-table-2026-12-04/ に保存済み。正式baselineは上記報告のcommit/push先端で確定する。
 
 ## 2026-12-04 ナビゲーション・テーブル／データグリッド
 
