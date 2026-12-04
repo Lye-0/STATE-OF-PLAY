@@ -229,7 +229,7 @@
 .sop-wb tbody tr[data-selected=true] td {background:color-mix(in srgb,var(--wb-accent) 12%,var(--wb-bg));}
 .sop-wb tbody tr[data-selected=true] td:first-child {box-shadow:inset 3px 0 var(--wb-accent);}
 .sop-wb[data-wb-sticky=true] [data-first-column] {position:sticky;inset-inline-start:0;z-index:2;}
-.sop-wb[data-wb-sticky=true][data-wb-has-selection=true] [data-first-column] {inset-inline-start:42px;}
+.sop-wb[data-wb-sticky=true][data-wb-has-selection=true] [data-first-column] {inset-inline-start:var(--wb-selection-column-width,42px);}
 .sop-wb[data-wb-sticky=true] .wb-select-cell {position:sticky;inset-inline-start:0;z-index:2;}
 .sop-wb[data-wb-sticky=true] th[data-first-column],.sop-wb[data-wb-sticky=true] th.wb-select-cell {z-index:4;}
 .sop-wb [data-align=end] {text-align:end;font-variant-numeric:tabular-nums;}
@@ -377,3 +377,11 @@
 .sop-wb .wb-scene-active{stroke:currentColor;stroke-width:1.2;opacity:.5;stroke-dasharray:3 5}
 .sop-wb .wb-letter{display:inline-block;white-space:pre}
 @media(prefers-reduced-motion:reduce),(forced-colors:active){.sop-wb .wb-scene-map{display:none!important}}
+
+/* Navigation/table pause cancels transitions while retaining the actual current state. */
+.sop-wb:is([data-wb-kind=navigation],[data-wb-kind=tables])[data-wb-paused=true]:not([class*="sop-lgc-"]) *,
+.sop-wb:is([data-wb-kind=navigation],[data-wb-kind=tables])[data-wb-paused=true]:not([class*="sop-lgc-"]) *::before,
+.sop-wb:is([data-wb-kind=navigation],[data-wb-kind=tables])[data-wb-paused=true]:not([class*="sop-lgc-"]) *::after{transition:none!important;animation-play-state:paused!important}
+
+/* Newly mounted actual route nodes take their first position without an entrance pile-up. */
+.sop-wb [data-nt-initial]{transition:none!important}
