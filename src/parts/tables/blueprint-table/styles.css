@@ -1,13 +1,85 @@
 @import "../../../shared/workbench/base.css";
-/* Blueprint Table: 製図の寸法線と座標のリズムで、数値と状態を整然と読む。 */
-.sop-wb.sop-blueprint-table {--wb-bg:#172538;--wb-surface:#2b3c50;--wb-ink:#e5ebee;--wb-muted:#adbfcf;--wb-accent:#bad2e2;--wb-line:#879fb86e;}
-.sop-wb.sop-blueprint-table .wb-data-frame {background:#102b40;border-radius:3px;border:1px solid #8eb8c888;box-shadow:inset 0 0 0 5px #102b40,inset 0 0 0 6px #9bced230;}
-.sop-wb.sop-blueprint-table .wb-art-table {background-image:linear-gradient(#c8e6e508 1px,transparent 1px),linear-gradient(90deg,#c8e6e508 1px,transparent 1px);background-size:20px 20px;}
-.sop-wb.sop-blueprint-table .wb-data-heading h3 {font:22px Consolas,monospace;letter-spacing:-.5px;}
-.sop-wb.sop-blueprint-table .wb-data-frame th {background:#17384a;font:9px Consolas,monospace;border-right:1px solid #8bbcc744;}
-.sop-wb.sop-blueprint-table .wb-data-frame td {background:#102b40;border-right:1px dashed #8bbcc72c;font-size:11px;}
-.sop-wb.sop-blueprint-table .wb-table-search {border-radius:0;border-style:dashed;}
-.sop-wb.sop-blueprint-table .wb-cell-badge {border-radius:0;background:none;}
-.sop-wb.sop-blueprint-table .wb-data-footer nav button {border-radius:0;}
-.sop-wb.sop-blueprint-table .wb-data-frame th[aria-sort]::after {left:0;right:0;height:1px;background:#d4eadd;}
-@media(prefers-reduced-motion:reduce){.sop-wb.sop-blueprint-table *,.sop-wb.sop-blueprint-table *::before,.sop-wb.sop-blueprint-table *::after{animation:none!important;transition:none!important;}}
+.sop-wb.sop-blueprint-table.sop-blueprint-table{--nt-table:1;--wb-action-column-width:100;--wb-bg:#dce5e4;--wb-surface:#eaf0eb;--wb-ink:#273b3e;--wb-muted:#586f70;--wb-accent:#678a8c;--wb-line:#829d9b55;--wb-font:Arial,"Yu Gothic",sans-serif;width:100%;min-width:0;color:var(--wb-ink);background:var(--wb-bg);border-radius:12px;color-scheme:light;container-type:inline-size;overflow-wrap:anywhere}
+.sop-wb.sop-blueprint-table.sop-blueprint-table *,.sop-wb.sop-blueprint-table.sop-blueprint-table *::before,.sop-wb.sop-blueprint-table.sop-blueprint-table *::after{box-sizing:border-box}
+.sop-wb.sop-blueprint-table.sop-blueprint-table .wb-art{display:none}
+.sop-wb.sop-blueprint-table.sop-blueprint-table .wb-data-frame{border:1px solid var(--wb-line);border-radius:12px;background:var(--wb-bg);box-shadow:none;min-width:0;max-width:100%;overflow:hidden;isolation:isolate}
+.sop-wb.sop-blueprint-table.sop-blueprint-table .wb-data-heading{min-width:0;align-items:center;padding:16px 16px 10px;gap:16px}
+.sop-wb.sop-blueprint-table.sop-blueprint-table .wb-data-heading>div{min-width:0}
+.sop-wb.sop-blueprint-table.sop-blueprint-table .wb-eyebrow{font:8px/1.6 ui-monospace,monospace;letter-spacing:.12em;color:var(--wb-muted)}
+.sop-wb.sop-blueprint-table.sop-blueprint-table .wb-data-heading h3{font:500 20px/1.5 Arial,"Yu Gothic",sans-serif;letter-spacing:-.02em;margin:4px 0 0;color:var(--wb-ink);overflow-wrap:anywhere}
+.sop-wb.sop-blueprint-table.sop-blueprint-table .wb-data-heading p{font:11px/1.7 Arial,"Yu Gothic",sans-serif;color:var(--wb-muted);margin:4px 0 0}
+.sop-wb.sop-blueprint-table.sop-blueprint-table .wb-data-total{font:9px/1.6 ui-monospace,monospace;color:var(--wb-muted);white-space:normal;overflow-wrap:anywhere;flex:none}
+.sop-wb.sop-blueprint-table.sop-blueprint-table .wb-data-toolbar{padding:8px 16px 14px;gap:10px;flex-wrap:wrap;min-width:0}
+.sop-wb.sop-blueprint-table.sop-blueprint-table .wb-table-search{min-width:0;min-height:42px;padding:0 11px;gap:9px;max-width:360px;border:1px solid var(--wb-line);border-radius:8px;background:var(--wb-surface)}
+.sop-wb.sop-blueprint-table.sop-blueprint-table .wb-table-search svg{width:16px;height:16px;flex:none;color:var(--wb-muted)}
+.sop-wb.sop-blueprint-table.sop-blueprint-table .wb-table-search input{font:16px/1.5 Arial,"Yu Gothic",sans-serif;min-width:0;min-height:40px;color:var(--wb-ink);background:none}
+.sop-wb.sop-blueprint-table.sop-blueprint-table .wb-table-search input::placeholder{color:var(--wb-muted);opacity:1;font-size:12px}
+.sop-wb.sop-blueprint-table.sop-blueprint-table .wb-data-selection{font:11px/1.6 Arial,sans-serif;color:var(--wb-ink);gap:8px;flex-wrap:wrap}
+.sop-wb.sop-blueprint-table.sop-blueprint-table .wb-data-selection button{min-width:44px;min-height:36px;border:1px solid var(--wb-line);border-radius:6px;padding:5px 9px;background:var(--wb-surface);font:11px/1.6 Arial,sans-serif;color:var(--wb-ink)}
+.sop-wb.sop-blueprint-table.sop-blueprint-table .wb-table-scroll{width:100%;min-width:0;max-height:420px;border-color:var(--wb-line);scrollbar-width:thin;scrollbar-color:var(--wb-accent) var(--wb-bg);overscroll-behavior:contain}
+.sop-wb.sop-blueprint-table.sop-blueprint-table table{table-layout:fixed;width:100%;min-width:620px;border-collapse:separate;border-spacing:0;font:13px/1.6 Arial,"Yu Gothic",sans-serif;color:var(--wb-ink);background:var(--wb-bg)}
+.sop-wb.sop-blueprint-table.sop-blueprint-table th{background:var(--wb-surface);color:var(--wb-muted);border-bottom:1px solid var(--wb-line);font:11px/1.5 Arial,"Yu Gothic",sans-serif}
+.sop-wb.sop-blueprint-table.sop-blueprint-table .wb-th-content{min-height:44px;position:relative}
+.sop-wb.sop-blueprint-table.sop-blueprint-table .wb-th-content button{height:auto;min-height:44px;padding:10px 13px;color:inherit;font:inherit;gap:8px;overflow-wrap:anywhere}
+.sop-wb.sop-blueprint-table.sop-blueprint-table .wb-sort-glyph{color:var(--wb-accent);opacity:.75}
+.sop-wb.sop-blueprint-table.sop-blueprint-table .wb-column-resizer{position:absolute;inset-inline-end:-5px;top:0;bottom:0;width:12px;z-index:6}
+.sop-wb.sop-blueprint-table.sop-blueprint-table .wb-column-resizer::before{inset:12px 5px;background:var(--wb-line)}
+.sop-wb.sop-blueprint-table.sop-blueprint-table td{padding:12px 13px;border-bottom:1px solid var(--wb-line);background:var(--wb-bg);font-size:13px;line-height:1.6;vertical-align:middle;transition:background .25s}
+.sop-wb.sop-blueprint-table.sop-blueprint-table .wb-cell-text{overflow-wrap:anywhere}
+.sop-wb.sop-blueprint-table.sop-blueprint-table .wb-select-cell{padding:8px 4px}.sop-wb.sop-blueprint-table.sop-blueprint-table .nt-check-target{display:grid;place-items:center;min-width:30px;width:32px;min-height:36px;cursor:pointer}
+.sop-wb.sop-blueprint-table.sop-blueprint-table .wb-select-cell input{width:16px;height:16px;margin:0;accent-color:var(--wb-accent)}
+.sop-wb.sop-blueprint-table.sop-blueprint-table tbody tr:hover td{background:color-mix(in srgb,var(--wb-accent) 7%,var(--wb-bg))}
+.sop-wb.sop-blueprint-table.sop-blueprint-table tbody tr[data-selected=true] td{background:color-mix(in srgb,var(--wb-accent) 16%,var(--wb-bg))}
+.sop-wb.sop-blueprint-table.sop-blueprint-table tbody tr[data-selected=true] td:first-child{box-shadow:inset 2px 0 var(--wb-accent)}
+.sop-wb.sop-blueprint-table.sop-blueprint-table .wb-cell-badge{font:10px/1.5 Arial,sans-serif;border:1px solid var(--wb-line);border-radius:5px;padding:4px 7px;color:var(--wb-ink);background:var(--wb-surface);gap:5px}
+.sop-wb.sop-blueprint-table.sop-blueprint-table .wb-cell-badge[data-value=review]{background:color-mix(in srgb,#ad8b53 18%,var(--wb-bg));color:var(--wb-ink);border-color:color-mix(in srgb,#ad8b53 60%,var(--wb-line))}
+.sop-wb.sop-blueprint-table.sop-blueprint-table .wb-cell-badge[data-value=draft]{color:var(--wb-muted)}
+.sop-wb.sop-blueprint-table.sop-blueprint-table .wb-cell-progress>span{height:4px;background:var(--wb-line);border-radius:3px}
+.sop-wb.sop-blueprint-table.sop-blueprint-table .wb-cell-progress i{background:var(--wb-accent);border-radius:3px}
+.sop-wb.sop-blueprint-table.sop-blueprint-table .wb-cell-progress b{font:10px/1.5 ui-monospace,monospace;color:var(--wb-muted);min-width:4ch}
+.sop-wb.sop-blueprint-table.sop-blueprint-table .wb-row-actions{padding-inline:4px}.sop-wb.sop-blueprint-table.sop-blueprint-table .wb-row-actions>div{gap:4px;justify-content:center;flex-wrap:wrap}
+.sop-wb.sop-blueprint-table.sop-blueprint-table .wb-row-actions button{width:32px;height:36px;min-width:32px;min-height:36px;padding:8px;border-radius:7px;border:1px solid transparent;background:none;color:var(--wb-muted)}
+.sop-wb.sop-blueprint-table.sop-blueprint-table .wb-row-actions button:hover{background:var(--wb-surface);border-color:var(--wb-line);color:var(--wb-ink)}
+.sop-wb.sop-blueprint-table.sop-blueprint-table .wb-row-actions svg{width:15px;height:15px}
+.sop-wb.sop-blueprint-table.sop-blueprint-table .wb-data-status{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0;margin:0;border:0}
+.sop-wb.sop-blueprint-table.sop-blueprint-table .wb-data-footer{padding:8px 16px 14px;border:0;gap:10px;flex-wrap:wrap;color:var(--wb-muted);font:10px/1.6 ui-monospace,monospace}
+.sop-wb.sop-blueprint-table.sop-blueprint-table .wb-data-footer nav{gap:8px}
+.sop-wb.sop-blueprint-table.sop-blueprint-table .wb-data-footer nav button{width:36px;height:36px;min-width:36px;min-height:36px;padding:9px;border:1px solid var(--wb-line);border-radius:7px;color:var(--wb-ink);background:var(--wb-surface)}
+.sop-wb.sop-blueprint-table.sop-blueprint-table .wb-data-footer nav button:disabled{opacity:.4}
+.sop-wb.sop-blueprint-table.sop-blueprint-table .wb-data-footer output{font:10px/1.6 ui-monospace,monospace}
+.sop-wb.sop-blueprint-table.sop-blueprint-table .wb-data-empty{height:96px;font:13px/1.8 Arial,sans-serif;color:var(--wb-muted)}
+.sop-wb.sop-blueprint-table.sop-blueprint-table .wb-table-page-index{display:flex;align-items:center;gap:7px;padding:10px 16px;flex-wrap:wrap}
+.sop-wb.sop-blueprint-table.sop-blueprint-table .wb-table-page-index button{min-width:36px;min-height:36px;border:1px solid var(--wb-line);border-radius:6px;background:var(--wb-surface);color:var(--wb-ink);font:12px/1.5 ui-monospace,monospace;padding:5px 8px}
+.sop-wb.sop-blueprint-table.sop-blueprint-table .wb-table-page-index [aria-current=page]{background:var(--wb-ink);color:var(--wb-bg);border-color:var(--wb-ink)}
+.sop-wb.sop-blueprint-table.sop-blueprint-table .wb-table-scroll-control{padding:10px 16px;display:flex;gap:10px;align-items:center;color:var(--wb-muted);font:10px/1.6 Arial,sans-serif;background:var(--wb-surface)}
+.sop-wb.sop-blueprint-table.sop-blueprint-table .wb-table-scroll-control input{min-width:0;flex:1;accent-color:var(--wb-accent)}
+.sop-wb.sop-blueprint-table.sop-blueprint-table .wb-table-scroll-control output{min-width:4ch;font:10px/1.6 ui-monospace,monospace}
+.sop-wb.sop-blueprint-table.sop-blueprint-table :is(button,input,[tabindex]):focus-visible{outline:2px solid var(--wb-accent);outline-offset:-2px}
+.sop-wb.sop-blueprint-table.sop-blueprint-table[data-wb-sticky=true] [data-first-column]{inset-inline-start:var(--nt-selection-offset,0px)}
+.sop-wb.sop-blueprint-table.sop-blueprint-table[data-wb-sticky=true][data-nt-pin-first=false] td[data-first-column]{position:relative;inset-inline-start:auto}
+.sop-wb.sop-blueprint-table.sop-blueprint-table[data-wb-sticky=true][data-nt-pin-first=false] th[data-first-column]{position:sticky;inset-inline-start:auto;top:0}
+@container(max-width:400px){.sop-wb.sop-blueprint-table.sop-blueprint-table .wb-data-heading{padding-inline:12px}.sop-wb.sop-blueprint-table.sop-blueprint-table .wb-data-toolbar{padding-inline:12px}}
+.sop-wb.sop-blueprint-table.sop-blueprint-table *,.sop-wb.sop-blueprint-table.sop-blueprint-table *::before,.sop-wb.sop-blueprint-table.sop-blueprint-table *::after{animation-play-state:var(--wb-play,running)!important}.sop-wb.sop-blueprint-table.sop-blueprint-table[data-nt-motion=off] *,.sop-wb.sop-blueprint-table.sop-blueprint-table[data-nt-motion=off] *::before,.sop-wb.sop-blueprint-table.sop-blueprint-table[data-nt-motion=off] *::after{transition:none!important}
+@media(prefers-reduced-motion:reduce){.sop-wb.sop-blueprint-table.sop-blueprint-table *,.sop-wb.sop-blueprint-table.sop-blueprint-table *::before,.sop-wb.sop-blueprint-table.sop-blueprint-table *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(forced-colors:active){.sop-wb.sop-blueprint-table.sop-blueprint-table{--wb-bg:Canvas!important;--wb-surface:Canvas!important;--wb-ink:CanvasText!important;--wb-muted:CanvasText!important;--wb-accent:Highlight!important;--wb-line:ButtonText!important}}
+
+.sop-wb.sop-blueprint-table.sop-blueprint-table{--nt-measure:1}.sop-wb.sop-blueprint-table.sop-blueprint-table .wb-data-frame{border:0;border-radius:2px}.sop-wb.sop-blueprint-table.sop-blueprint-table th{border-inline-end:1px solid var(--wb-line);background:linear-gradient(#eef4ed,#dce7e2)}.sop-wb.sop-blueprint-table.sop-blueprint-table .wb-th-content{min-height:74px}.sop-wb.sop-blueprint-table.sop-blueprint-table .wb-th-content button{min-height:42px}.sop-wb.sop-blueprint-table.sop-blueprint-table .nt-column-measure{display:block;text-align:end;padding:0 12px 9px;font:10px/1.6 ui-monospace,monospace;color:var(--wb-muted)}.sop-wb.sop-blueprint-table.sop-blueprint-table .wb-column-resizer{width:16px;inset-inline-end:-8px}.sop-wb.sop-blueprint-table.sop-blueprint-table .wb-column-resizer::before{inset:5px 7px;background:var(--wb-accent)}.sop-wb.sop-blueprint-table.sop-blueprint-table .wb-data-heading h3{font:400 20px/1.5 ui-monospace,monospace;letter-spacing:-.04em}.sop-wb.sop-blueprint-table.sop-blueprint-table td{border-inline-end:1px solid #829d9b22}
+
+/* NT individual refinement */
+.sop-wb.sop-blueprint-table.sop-blueprint-table .wb-data-frame{display:grid;grid-template-columns:minmax(0,1fr) 210px}.sop-wb.sop-blueprint-table.sop-blueprint-table .wb-data-heading{grid-column:2;grid-row:1/3;align-items:start;flex-direction:column;padding:18px;border-inline-start:1px solid var(--wb-line)}.sop-wb.sop-blueprint-table.sop-blueprint-table .wb-data-toolbar{grid-column:1;padding:14px}.sop-wb.sop-blueprint-table.sop-blueprint-table .wb-table-scroll{grid-column:1;grid-row:2}.sop-wb.sop-blueprint-table.sop-blueprint-table .wb-data-footer,.sop-wb.sop-blueprint-table.sop-blueprint-table .wb-table-scroll-control,.sop-wb.sop-blueprint-table.sop-blueprint-table .wb-table-page-index{grid-column:1/-1}.sop-wb.sop-blueprint-table.sop-blueprint-table .wb-data-heading h3{font-size:23px}@container(max-width:650px){.sop-wb.sop-blueprint-table.sop-blueprint-table .wb-data-frame{display:block}.sop-wb.sop-blueprint-table.sop-blueprint-table .wb-data-heading{border:0;padding:14px}.sop-wb.sop-blueprint-table.sop-blueprint-table .wb-data-toolbar{padding-top:0}}
+/* NT actual interaction refinement */
+.sop-wb.sop-blueprint-table.sop-blueprint-table .wb-data-frame{display:grid;grid-template-columns:minmax(0,1fr) 180px}.sop-wb.sop-blueprint-table.sop-blueprint-table .wb-data-heading{grid-column:1;grid-row:1;padding:14px;flex-direction:row;border:0}.sop-wb.sop-blueprint-table.sop-blueprint-table .wb-data-heading h3{font-size:20px}.sop-wb.sop-blueprint-table.sop-blueprint-table .wb-data-toolbar{grid-column:1;grid-row:2;padding:0 14px 14px}.sop-wb.sop-blueprint-table.sop-blueprint-table .wb-table-scroll{grid-column:1;grid-row:3}.sop-wb.sop-blueprint-table.sop-blueprint-table .wb-column-controls{grid-column:2;grid-row:1/span 4;min-width:0;margin:0;padding:16px;border:0;border-inline-start:1px solid var(--wb-line);display:flex;flex-direction:column;gap:18px;background:#cbdcd4}.sop-wb.sop-blueprint-table.sop-blueprint-table .wb-column-controls legend{float:left;font:10px/1.6 ui-monospace,monospace;color:var(--wb-muted);margin-bottom:14px}.sop-wb.sop-blueprint-table.sop-blueprint-table .wb-column-controls label{display:grid;grid-template-columns:minmax(0,1fr) 58px;gap:8px;align-items:center;font:11px/1.5 Arial,sans-serif}.sop-wb.sop-blueprint-table.sop-blueprint-table .wb-column-controls input{min-width:0;width:58px;border:1px solid #829d9b66;border-radius:4px;padding:8px 4px;background:#edf4e8;color:#273b3e;font:14px/1.5 ui-monospace,monospace}.sop-wb.sop-blueprint-table.sop-blueprint-table .wb-column-controls input:focus-visible{outline:2px solid var(--wb-accent)}.sop-wb.sop-blueprint-table.sop-blueprint-table .wb-data-footer{grid-column:1;grid-row:4}@container(max-width:650px){.sop-wb.sop-blueprint-table.sop-blueprint-table .wb-data-frame{display:block}.sop-wb.sop-blueprint-table.sop-blueprint-table .wb-column-controls{border-inline:0;border-top:1px solid var(--wb-line);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:14px}.sop-wb.sop-blueprint-table.sop-blueprint-table .wb-column-controls legend{float:none;grid-column:1/-1;margin:0}.sop-wb.sop-blueprint-table.sop-blueprint-table .wb-column-controls label{grid-template-columns:minmax(0,1fr) 54px}.sop-wb.sop-blueprint-table.sop-blueprint-table .wb-column-controls input{width:54px}}
+/* Requested calibration and the measured column share the same CSS-pixel width. */
+.sop-wb.sop-blueprint-table.sop-blueprint-table table{width:var(--wb-configured-table-width);min-width:var(--wb-configured-table-width)}
+
+.sop-wb.sop-blueprint-table.sop-blueprint-table .nt-column-measure{white-space:nowrap;overflow-wrap:normal;word-break:normal;min-width:5ch}
+
+/* Horizontal reading leaves native selection controls above the moving record surface. */
+.sop-wb.sop-blueprint-table.sop-blueprint-table td.wb-select-cell{z-index:12}.sop-wb.sop-blueprint-table.sop-blueprint-table th.wb-select-cell{z-index:16}.sop-wb.sop-blueprint-table.sop-blueprint-table[data-wb-sticky=true][data-nt-pin-first=false] td[data-first-column]{z-index:auto}.sop-wb.sop-blueprint-table.sop-blueprint-table[data-wb-sticky=true][data-nt-pin-first=false] th[data-first-column]{z-index:3}
+
+.sop-wb.sop-blueprint-table.sop-blueprint-table .wb-table-page-index button{width:auto;min-width:max(36px,calc(var(--wb-page-digits,1)*.7em + 16px))}.sop-wb.sop-blueprint-table.sop-blueprint-table .wb-table-page-index button>span{display:block;white-space:nowrap;overflow-wrap:normal;word-break:normal}.sop-wb.sop-blueprint-table.sop-blueprint-table .wb-table-page-index small{display:none}
+
+/* The final boundary grip stays inside the scrollport when there is no action column. */
+.sop-wb.sop-blueprint-table.sop-blueprint-table thead th:last-child .wb-column-resizer{inset-inline-end:0}.sop-wb.sop-blueprint-table.sop-blueprint-table thead th:last-child .wb-column-resizer::before{inset-inline-start:auto;inset-inline-end:1px;width:1px}
+
+.sop-wb.sop-blueprint-table.sop-blueprint-table .wb-row-position,.sop-wb.sop-blueprint-table.sop-blueprint-table .wb-row-number{white-space:nowrap;overflow-wrap:normal;word-break:normal}

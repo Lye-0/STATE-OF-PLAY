@@ -1,15 +1,15 @@
 {
   "id": "blueprint-table",
-  "name": "Blueprint Table",
+  "name": "Column Gauge",
   "category": "tables",
-  "description": "製図の寸法線と座標のリズムで、数値と状態を整然と読む。",
+  "description": "実列幅の測定値と列の境界を、右の小さい読取り欄に接続した計測表。",
   "designType": "A",
-  "tagline": "情報に、秩序と表情を。",
-  "motion": "NAVIGATOR",
+  "tagline": "実列幅の測定値と列の境界を、右の小さい読取り欄に接続した計測表",
+  "motion": "DATA / EXPRESSION",
   "order": 1988,
-  "version": "1.0.0",
-  "material": "DATA / ORDER",
-  "accent": "186,210,226",
+  "version": "1.0.1",
+  "material": "COLUMN GAUGE",
+  "accent": "103,138,140",
   "componentName": "BlueprintTable",
   "runtime": "CSS + native DOM",
   "workbench": {
@@ -17,7 +17,7 @@
   },
   "tags": [
     "NAVIGATOR",
-    "Blueprint Table",
+    "Column Gauge",
     "tables",
     "テーブル／データグリッド",
     "workbench"
@@ -58,6 +58,11 @@
       "loading / error",
       "boolean / string",
       "読込中・失敗表示。仮想スクロールやセル編集は含みません。"
+    ],
+    [
+      "columnControls",
+      "boolean",
+      "数値欄で実列幅をCSS pxで調整。既定true。"
     ]
   ]
 }

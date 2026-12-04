@@ -1,6 +1,6 @@
-# Glass Ledger
+# Layered Ledger
 
-一枚の透明な台帳。選択する行に薄いガラスの層が現れる。
+実列が薄い縦の媒体を作り、固定名列と横へ送る値列を比較する。
 
 ## 組み込み
 本体フォルダーを既存のコンポーネント置き場へ配置してください。Reactは`GlassLedger`、通常サイトは`init(root, options)`を使用します。CSSとinternalの必要ファイルを一緒に配置してください。デモ文言やデータは変更できます。examplesとpreviewは実行時に不要です。

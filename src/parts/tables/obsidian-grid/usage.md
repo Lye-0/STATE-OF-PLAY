@@ -1,6 +1,6 @@
-# Obsidian Grid
+# Polished Matrix
 
-黒い石の面を整列し、選択された行の継ぎ目だけが開く。
+読む実行と列の交点にだけ薄い研磨面が現れる、落ち着いた比較表。
 
 ## 組み込み
 本体フォルダーを既存のコンポーネント置き場へ配置してください。Reactは`ObsidianGrid`、通常サイトは`init(root, options)`を使用します。CSSとinternalの必要ファイルを一緒に配置してください。デモ文言やデータは変更できます。examplesとpreviewは実行時に不要です。

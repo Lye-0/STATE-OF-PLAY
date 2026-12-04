@@ -14,3 +14,7 @@
 .sop-wb.sop-ledger-table .wb-data-footer nav button {border-radius:0;}
 .sop-wb.sop-ledger-table .wb-data-frame tbody tr[data-selected=true] td {background:#e0d5bf;}
 @media(prefers-reduced-motion:reduce){.sop-wb.sop-ledger-table *,.sop-wb.sop-ledger-table *::before,.sop-wb.sop-ledger-table *::after{animation:none!important;transition:none!important;}}
+
+/* Actual review status remains readable on the light reading surface. */
+.sop-wb.sop-ledger-table .wb-cell-badge[data-value=review]{background:#ebe0c5;color:#66512b;border-color:#a28b5f77}
+@media(forced-colors:active){.sop-wb.sop-ledger-table .wb-cell-badge[data-value=review]{background:Canvas;color:CanvasText;border-color:CanvasText}}

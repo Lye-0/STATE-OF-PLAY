@@ -7,3 +7,7 @@
 .sop-wb.sop-zebra-table .wb-data-frame th {background:#e3e9e4}
 .sop-wb.sop-zebra-table .wb-data-frame tr[data-selected=true] td {background:#d4e2d8}
 @media(prefers-reduced-motion:reduce){.sop-wb.sop-zebra-table *,.sop-wb.sop-zebra-table *::before,.sop-wb.sop-zebra-table *::after{animation:none!important;transition:none!important;}}
+
+/* Actual review status remains readable on the light reading surface. */
+.sop-wb.sop-zebra-table .wb-cell-badge[data-value=review]{background:#ebe0c5;color:#66512b;border-color:#a28b5f77}
+@media(forced-colors:active){.sop-wb.sop-zebra-table .wb-cell-badge[data-value=review]{background:Canvas;color:CanvasText;border-color:CanvasText}}

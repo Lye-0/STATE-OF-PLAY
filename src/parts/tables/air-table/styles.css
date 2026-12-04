@@ -7,3 +7,7 @@
 .sop-wb.sop-air-table .wb-data-frame td {background:#fafaf7;padding-block:18px}
 .sop-wb.sop-air-table .wb-table-search {border-radius:5px}
 @media(prefers-reduced-motion:reduce){.sop-wb.sop-air-table *,.sop-wb.sop-air-table *::before,.sop-wb.sop-air-table *::after{animation:none!important;transition:none!important;}}
+
+/* Actual review status remains readable on the light reading surface. */
+.sop-wb.sop-air-table .wb-cell-badge[data-value=review]{background:#ebe0c5;color:#66512b;border-color:#a28b5f77}
+@media(forced-colors:active){.sop-wb.sop-air-table .wb-cell-badge[data-value=review]{background:Canvas;color:CanvasText;border-color:CanvasText}}
