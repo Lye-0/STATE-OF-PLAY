@@ -1,6 +1,6 @@
-# Blueprint Register Table
+# Reading Coordinates
 
-図面のデータ格子。列と行の細い罫を共有し、状態や進行度を文字と数値でも確認できる構成。
+実行と列の交点を焦点場として読み、比較する位置を同じ面で追える。
 
 ## 組み込み
 本体フォルダーを既存のコンポーネント置き場へ配置してください。Reactは`BlueprintRegisterTable`、通常サイトは`init(root, options)`を使用します。CSSとinternalの必要ファイルを一緒に配置してください。デモ文言やデータは変更できます。examplesとpreviewは実行時に不要です。

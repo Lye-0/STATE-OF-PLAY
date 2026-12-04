@@ -1,6 +1,6 @@
-# Ceramic Register Table
+# Liquid Measures
 
-薄い縁と凹面の操作帯を持つ陶器の記録面。表の内容を平らな面へ保ち、見出しと操作欄の縁だけを柔らかく仕上げる。
+実数値と割合を薄い液面で比較し、正確な値の読取りを同じ列へ保つ。
 
 ## 組み込み
 本体フォルダーを既存のコンポーネント置き場へ配置してください。Reactは`CeramicRegisterTable`、通常サイトは`init(root, options)`を使用します。CSSとinternalの必要ファイルを一緒に配置してください。デモ文言やデータは変更できます。examplesとpreviewは実行時に不要です。

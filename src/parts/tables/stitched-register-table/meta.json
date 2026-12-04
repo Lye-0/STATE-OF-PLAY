@@ -1,15 +1,15 @@
 {
   "id": "stitched-register-table",
-  "name": "Stitched Register Table",
+  "name": "Elastic Columns",
   "category": "tables",
-  "description": "布の見出しから本文へ縫い代が続く登録表。",
+  "description": "実列幅を隣列へ受け渡し、薄い曲面の連なりが張りを変える。",
   "designType": "A",
-  "tagline": "布の見出しから本文へ縫い代が続く登録表",
-  "motion": "STATE / MATERIAL",
+  "tagline": "実列幅を隣列へ受け渡し、薄い曲面の連なりが張りを変える",
+  "motion": "DATA / EXPRESSION",
   "order": 5677,
-  "version": "1.2.0",
-  "material": "STITCHED REGISTER TABLE",
-  "accent": "192,216,201",
+  "version": "1.2.1",
+  "material": "ELASTIC COLUMNS",
+  "accent": "195,184,205",
   "componentName": "StitchedRegisterTable",
   "runtime": "CSS + native DOM",
   "workbench": {
@@ -17,7 +17,7 @@
   },
   "tags": [
     "EXPANSION-50",
-    "Stitched Register Table",
+    "Elastic Columns",
     "NAVIGATOR"
   ],
   "related": [],
@@ -56,6 +56,11 @@
       "loading / error",
       "boolean / string",
       "読込中・失敗表示。仮想スクロールやセル編集は含みません。"
+    ],
+    [
+      "resizeMode",
+      "independent | redistribute",
+      "隣列へ幅を受け渡す。既定redistribute。"
     ]
   ],
   "features": [

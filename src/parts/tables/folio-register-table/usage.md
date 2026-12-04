@@ -1,6 +1,6 @@
-# Folio Register Table
+# Comparator Louvres
 
-見開きの登録簿。背の線を左に残し、検索とデータを同じ紙面へ置いて記録を読み進める。
+実際の並替列が見出しと全値に連続した薄い陰影を作る。
 
 ## 組み込み
 本体フォルダーを既存のコンポーネント置き場へ配置してください。Reactは`FolioRegisterTable`、通常サイトは`init(root, options)`を使用します。CSSとinternalの必要ファイルを一緒に配置してください。デモ文言やデータは変更できます。examplesとpreviewは実行時に不要です。

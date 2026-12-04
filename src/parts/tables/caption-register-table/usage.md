@@ -1,6 +1,6 @@
-# Caption Register Table
+# Caption Records
 
-キャプション付きの記録面。件数と表題を同じ見出し帯へ置き、検索・表・ページ操作を三段に分ける。
+名前列が各実行のキャプションとなり、左の編集欄と同じ基準で値を受ける。
 
 ## 組み込み
 本体フォルダーを既存のコンポーネント置き場へ配置してください。Reactは`CaptionRegisterTable`、通常サイトは`init(root, options)`を使用します。CSSとinternalの必要ファイルを一緒に配置してください。デモ文言やデータは変更できます。examplesとpreviewは実行時に不要です。
