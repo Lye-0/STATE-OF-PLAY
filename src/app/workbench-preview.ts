@@ -1,20 +1,28 @@
 import {required} from './utils';
 import type {Part,PartPreview,PartController} from '../catalog/types';
 /** Demo callbacks live here, never in exported runtime files. */
-export function mountWorkbenchSample(root:HTMLElement,part:PartPreview,api:PartController){
- // Context menus already show the chosen action in their own result output.
- if(part.category==='contextmenus')return ()=>{};
- // Navigation already marks the active destination; keep demo clicks local without a second caption.
+export function prepareWorkbenchSample(root:HTMLElement,part:PartPreview){
+ // Prepare callbacks before gallery initialization: installing them afterwards
+ // rebuilt every card a second time, including its measured material layout.
+ const options:Record<string,unknown>={};
+ if(part.category==='contextmenus')return{options,cleanup:()=>{}};
  if(part.category==='navigation'){
-  api.updateWorkbench?.({onNavigate:()=>false});
-  return ()=>{};
+  options.onNavigate=()=>false;
+  return{options,cleanup:()=>{}};
  }
- const events=new AbortController();
  const status=document.createElement('output');status.className='wb-demo-feedback';status.setAttribute('aria-live','polite');status.dataset.demoRoot='';root.after(status);
- if(part.category==='commands')api.updateWorkbench?.({onExecute:(item:{label:string})=>{status.textContent=`「${item.label}」を実行しました（デモ）。`;}});
- if(part.category==='searchbars')api.updateWorkbench?.({onSubmit:(query:string,filter:string)=>{status.textContent=`検索: ${query||'すべて'} / ${filter}`;},onResult:(item:{label:string})=>{status.textContent=`「${item.label}」を選択しました。`;}});
- if(part.category==='tables')api.updateWorkbench?.({onRowAction:(action:{label:string},row:{name?:string})=>{status.textContent=`${row.name??'行'} / ${action.label}（デモ）`;}});
- return ()=>{events.abort();status.remove();};
+ if(part.category==='commands')options.onExecute=(item:{label:string})=>{status.textContent=`「${item.label}」を実行しました（デモ）。`;};
+ if(part.category==='searchbars'){
+  options.onSubmit=(query:string,filter:string)=>{status.textContent=`検索: ${query||'すべて'} / ${filter}`;};
+  options.onResult=(item:{label:string})=>{status.textContent=`「${item.label}」を選択しました。`;};
+ }
+ if(part.category==='tables')options.onRowAction=(action:{label:string},row:{name?:string})=>{status.textContent=`${row.name??'行'} / ${action.label}（デモ）`;};
+ return{options,cleanup:()=>status.remove()};
+}
+export function mountWorkbenchSample(root:HTMLElement,part:PartPreview,api:PartController){
+ const prepared=prepareWorkbenchSample(root,part);
+ if(Object.keys(prepared.options).length)api.updateWorkbench?.(prepared.options);
+ return prepared.cleanup;
 }
 export function mountWorkbenchControls(dialog:HTMLDialogElement,root:HTMLElement,part:Part,api:PartController){
  const events=new AbortController(),cleanup=mountWorkbenchSample(root,part,api),panel=document.createElement('div');panel.className='workbench-controls';

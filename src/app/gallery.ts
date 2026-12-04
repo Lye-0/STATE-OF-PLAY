@@ -86,6 +86,10 @@ async function renderGallery(append = false) {
         // Without this, the short loading message clamps scrollY toward the top.
         grid.style.minHeight = Math.ceil(grid.getBoundingClientRect().height) + 'px';
         visibleLimit = 24;
+        // Detach the old collection together before destroying its controllers.
+        // Per-card animation cleanup on a live collection repeatedly flushed
+        // style/layout for every other card; minHeight already preserves scroll.
+        grid.replaceChildren();
         rendered.forEach(r => { r.cleanup?.(); r.controller.destroy(); r.surface?.destroy(); });
         rendered = [];
     }
@@ -146,7 +150,7 @@ async function renderGallery(append = false) {
         return `<article class="object-card ${isGlassPart(part) ? 'glass-series ' : ''}${workbench ? 'workbench-card workbench-'+part.category : signature ? 'signature-card signature-'+part.category : foundation ? 'foundation-card foundation-'+part.category : toggle ? 'sop-surface sop-original-surface toggle-card' : scroll ? 'scroll-card' : dropdown ? 'dropdown-card' : accordion ? 'accordion-card' : textbox ? 'textbox-card' : action ? 'action-card' : link ? 'link-card' : tabs ? 'tabs-card' : segments ? 'segments-card' : checkbox ? 'checkbox-card' : popup ? 'popup-card' : ornament ? 'ornament-card' : 'block-card'}" data-part="${escapeHTML(part.id)}" data-design="${part.designType}" style="--sop-accent:${part.accent};--accent:${part.accent}"><header class="card-top"><span class="object-no mono">${String(part.order).padStart(2, '0')} /</span><span class="design-badge design-${part.designType}" title="${part.designType === 'A' ? '表現重視' : '実用重視'}">${part.designType}</span><span class="object-type mono">${part.tags.includes('KINETIC') ? 'KINETIC / ' : ''}${escapeHTML(part.material)}</span><span class="state-readout mono" aria-hidden="true"><i></i><span class="state-word">${toggle ? (state.get(part.id) ? 'ON' : 'OFF') : scroll ? 'SCROLL' : dropdown ? 'SELECT' : accordion ? 'EXPAND' : textbox ? 'WRITE' : action ? 'READY' : link ? 'LINK' : tabs ? 'EXPLORE' : segments ? 'CHOOSE' : checkbox ? 'CHECK' : popup ? 'OPEN' : workbench ? 'TRY IT' : signature ? 'TRY IT' : foundation ? 'TRY IT' : ornament ? 'AMBIENT' : 'SURFACE'}</span></span></header><div class="object-stage" data-stage="${escapeHTML(part.id)}"><div class="stage-glow"></div><div class="stage-mount"></div></div><footer class="card-bottom"><div><h2>${escapeHTML(part.name)}</h2><p>${escapeHTML(part.description)}</p></div><button type="button" class="open-part" data-open="${escapeHTML(part.id)}" aria-label="${escapeHTML(part.name)} のコードと詳細を開く">${icon('code')}<span>CODE</span>${icon('arrow')}</button></footer></article>`;
     }).join('') : `<div class="empty-state"><span class="empty-symbol">∅</span><h2>まだ、そのパーツはありません。</h2><p>カテゴリやデザインの方向性を変えてみてください。</p><button type="button" class="small-button" id="clear-empty">すべてのパーツを表示</button></div>`;
     if (append) grid.insertAdjacentHTML('beforeend', cardsHTML); else grid.innerHTML = cardsHTML;
-    for (const part of visible) {
+    for (const [index, part] of visible.entries()) {
         const card = required(`[data-part="${part.id}"]`, grid);
         const mount = required('.stage-mount', card);
         mount.innerHTML = part.markup;
@@ -154,10 +158,11 @@ async function renderGallery(append = false) {
         if (!(root instanceof HTMLElement)) throw new Error(`Invalid markup: ${part.id}`);
         root.dataset.demoRoot = '';
         if (part.category === 'blocks' || part.category === 'scrollbars') sampleHelper!.fillSample(root, part);
-        const controller = mounts[part.id](root, { onValueChange: value => { if(part.category==='tabs'||part.category==='segments') required('.state-word',card).textContent=value.replace('choice-','0'); }, onOpenChange: open => { required('.state-word', card).textContent = open ? 'OPEN' : part.category === 'popups' ? 'CLOSED' : 'SELECT'; }, onExpandedChange: values => { required('.state-word', card).textContent = String(values.length) + ' OPEN'; }, onProgressChange: progress => { required('.state-word', card).textContent = Math.round(progress * 100) + '%'; }, checked: state.get(part.id), onCheckedChange: (value: boolean) => { stopDemo(); if(part.category==='toggles') syncCard(part.id, value); } });
+        const preparedWorkbench=part.workbench?workbenchHelper!.prepareWorkbenchSample(root,part):undefined;
+        const controller = mounts[part.id](root, { onValueChange: value => { if(part.category==='tabs'||part.category==='segments') required('.state-word',card).textContent=value.replace('choice-','0'); }, onOpenChange: open => { required('.state-word', card).textContent = open ? 'OPEN' : part.category === 'popups' ? 'CLOSED' : 'SELECT'; }, onExpandedChange: values => { required('.state-word', card).textContent = String(values.length) + ' OPEN'; }, onProgressChange: progress => { required('.state-word', card).textContent = Math.round(progress * 100) + '%'; }, checked: state.get(part.id), onCheckedChange: (value: boolean) => { stopDemo(); if(part.category==='toggles') syncCard(part.id, value); }, ...preparedWorkbench?.options });
         const surface = part.category === 'toggles' ? createSurfaceController(card) : undefined;
         const demo = part.category === 'buttons' || part.category === 'links' ? actionHelper!.mountActionDemo(root,part,controller,card,text=>required('.state-word',card).textContent=text) : undefined;
-        rendered.push({ part, controller, card, surface, cleanup:part.workbench ? workbenchHelper!.mountWorkbenchSample(root,part,controller) : part.signature ? signatureHelper!.mountSignatureSample(root,part,controller) : part.foundation ? foundationHelper!.mountFoundationSample(root,part,controller) : part.category==='popups'?popupHelper!.mountPopupSample(root,part):demo?.destroy });
+        rendered.push({ part, controller, card, surface, cleanup:preparedWorkbench ? preparedWorkbench.cleanup : part.signature ? signatureHelper!.mountSignatureSample(root,part,controller) : part.foundation ? foundationHelper!.mountFoundationSample(root,part,controller) : part.category==='popups'?popupHelper!.mountPopupSample(root,part):demo?.destroy });
         if (isGlassPart(part)) { const entry=rendered[rendered.length-1], prior=entry.cleanup, clean=glassHelper!.glassScene(required('.object-stage',card),root); entry.cleanup=()=>{prior?.();clean();}; }
         if (part.category === 'checkboxes') {
             const sync=()=>{required('.state-word',card).textContent=(controller.getIndeterminate?.()?'mixed':controller.getChecked?.()?'checked':'unchecked').toUpperCase();};
@@ -178,6 +183,12 @@ async function renderGallery(append = false) {
             const info = (event as CustomEvent<{focused:boolean;filled:boolean;composing:boolean}>).detail;
             required('.state-word',card).textContent = info.composing ? 'COMPOSING' : info.focused ? 'EDITING' : info.filled ? 'FILLED' : 'WRITE';
         });
+        // Fifty material previews must not monopolize the click handler's task.
+        // Yield between small batches and let a newer selection cancel this work.
+        if ((index + 1) % 4 === 0) {
+            await new Promise<void>(resolve => setTimeout(resolve, 0));
+            if (token !== galleryRequest) return;
+        }
     }
     if (details?.isOpen()) for (const r of rendered) { r.controller.setPaused?.(true); r.surface?.setPaused?.(true); }
     grid.setAttribute('aria-busy', 'false');

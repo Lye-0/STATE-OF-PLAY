@@ -76,8 +76,20 @@ export const art = (name='surface') => `<span class="wb-art wb-art-${name}" aria
 export function lifecycle(root: HTMLElement) {
   const abort = new AbortController(), cleanups: (()=>void)[] = [];
   let dead=false,paused=false,visible=true;
+  const pulses=new Set<Animation>();
+  const stopPulses=()=>{pulses.forEach(a=>a.cancel());pulses.clear();};
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  const sync=()=>{ root.dataset.wbPaused=String(paused); root.dataset.wbReduced=String(reduced.matches); root.style.setProperty('--wb-play',paused||!visible||document.hidden||reduced.matches?'paused':'running');if(reduced.matches||paused||!visible||document.hidden)root.querySelectorAll<HTMLElement>('.wb-art').forEach(e=>e.getAnimations().forEach(a=>a.cancel())); };
+  const sync=()=>{
+    const stopped=paused||!visible||document.hidden||reduced.matches;
+    const pausedValue=String(paused),reducedValue=String(reduced.matches),play=stopped?'paused':'running';
+    const visibleValue=String(visible);if(root.dataset.wbVisible!==visibleValue)root.dataset.wbVisible=visibleValue;
+    if(root.dataset.wbPaused!==pausedValue)root.dataset.wbPaused=pausedValue;
+    if(root.dataset.wbReduced!==reducedValue)root.dataset.wbReduced=reducedValue;
+    if(root.style.getPropertyValue('--wb-play')!==play)root.style.setProperty('--wb-play',play);
+    // CSS animations obey --wb-play / reduced-motion. Cancel only our own
+    // WAAPI pulses instead of flushing every animation in the document per card.
+    if(stopped)stopPulses();
+  };
   const io=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>{visible=entries[0]?.isIntersecting??true;sync();}):undefined;
   io?.observe(root);
   reduced.addEventListener('change',sync,{signal:abort.signal});
@@ -85,8 +97,8 @@ export function lifecycle(root: HTMLElement) {
   return { signal:abort.signal, get dead(){return dead;}, get reduced(){return reduced.matches;},
     cleanup(fn:()=>void){cleanups.push(fn);},
     setPaused(value:boolean){paused=value;sync();},
-    pulse(name='change') { root.dataset.wbPulse=name; if(reduced.matches||paused||document.hidden)return; root.querySelectorAll<HTMLElement>('.wb-art').forEach(e=>{ e.getAnimations().forEach(a=>a.cancel()); e.animate([{opacity:.25,filter:'brightness(.9)'},{opacity:1,filter:'brightness(1.4)',offset:.3},{opacity:1,filter:'brightness(1)'}],{duration:520,easing:'cubic-bezier(.16,1,.3,1)'}); }); },
-    destroy(){if(dead)return;dead=true;abort.abort();io?.disconnect();cleanups.reverse().forEach(fn=>fn());root.getAnimations({subtree:true}).forEach(a=>a.cancel());},
+    pulse(name='change') { root.dataset.wbPulse=name; stopPulses();if(reduced.matches||paused||!visible||document.hidden)return;root.querySelectorAll<HTMLElement>('.wb-art').forEach(e=>{const a=e.animate([{opacity:.25,filter:'brightness(.9)'},{opacity:1,filter:'brightness(1.4)',offset:.3},{opacity:1,filter:'brightness(1)'}],{duration:520,easing:'cubic-bezier(.16,1,.3,1)'});pulses.add(a);a.finished.catch(()=>{}).finally(()=>pulses.delete(a));}); },
+    destroy(){if(dead)return;dead=true;stopPulses();abort.abort();io?.disconnect();cleanups.reverse().forEach(fn=>fn());root.getAnimations({subtree:true}).forEach(a=>a.cancel());},
   };
 }
 export function listenReset(root:HTMLElement,signal:AbortSignal,reset:()=>void){root.closest('form')?.addEventListener('reset',e=>queueMicrotask(()=>{if(!e.defaultPrevented&&!signal.aborted)reset();}),{signal});}

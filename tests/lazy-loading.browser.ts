@@ -5,22 +5,28 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import {chromium, type Page} from 'playwright';
-import {createServer, preview} from 'vite';
+import {createServer, preview, createLogger} from 'vite';
 import {ROOT, buildCatalog} from '../scripts/catalog.ts';
 import {readBrowserIndex} from '../scripts/vite-catalog.ts';
 import {getDelivery, buildPrompt, packageContents, packageRoot} from '../src/catalog/delivery.ts';
 import {unpackCatalog} from '../src/catalog/transport.ts';
-import {selectCategory,selectedCategory} from './gallery-ready.ts';
+import {galleryReady,selectCategory,selectedCategory} from './gallery-ready.ts';
 import {JSZip} from '../scripts/zip.ts';
 const {index} = readBrowserIndex();
 const output=path.join(ROOT,'.test-output/lazy-loading');fs.mkdirSync(output,{recursive:true});
-const browser=await chromium.launch({headless:true, ...(process.env.CHROMIUM_PATH ? {executablePath:process.env.CHROMIUM_PATH} : process.env.SOP_BROWSER_CHANNEL ? {channel:process.env.SOP_BROWSER_CHANNEL} : {})});
+// This is deliberately not an application entry. Discovering generated review
+// HTML must never add a dependency or restart the live gallery's optimizer.
+fs.writeFileSync(path.join(output,'unrelated-review.html'),'<script type="module">import "sop-saved-review-must-not-be-scanned";</script>');
+// The 74 category switches retain all CSS modules. Bound V8's old generation
+// so detached preview DOM is collected before a small CI runner exhausts RAM.
+const browser=await chromium.launch({headless:true,args:['--js-flags=--max-old-space-size=512'], ...(process.env.CHROMIUM_PATH ? {executablePath:process.env.CHROMIUM_PATH} : process.env.SOP_BROWSER_CHANNEL ? {channel:process.env.SOP_BROWSER_CHANNEL} : {})});
 const results: string[]=[];
-async function ready(p:Page) { await p.waitForFunction(()=>document.querySelector('#part-grid')?.getAttribute('aria-busy')==='false'); }
-async function category(p:Page,id:string) { await selectCategory(p,id); await p.mouse.move(0,0); }
+async function ready(p:Page) { await galleryReady(p); }
+async function category(p:Page,id:string) { await selectCategory(p,id); await p.mouse.move(0,0); if(process.env.SOP_LAZY_MEMORY)console.log('HEAP',id,await p.evaluate(()=>({mb:Math.round((performance as any).memory.usedJSHeapSize/1048576),nodes:document.querySelectorAll('*').length}))); }
 try {
  for (const mode of (process.env.SOP_LAZY_MODE ? [process.env.SOP_LAZY_MODE] : ['development','production'])) {
-  const server = mode==='development' ? await createServer({root:ROOT,server:{port:0,host:'127.0.0.1'}}) : await preview({root:ROOT,base:'/STATE-OF-PLAY/',preview:{port:0,host:'127.0.0.1'}});
+  const optimizerErrors:string[]=[];const logger=createLogger();const logError=logger.error.bind(logger);logger.error=(message,options)=>{optimizerErrors.push(message);logError(message,options);};
+  const server = mode==='development' ? await createServer({root:ROOT,customLogger:logger,server:{port:0,host:'127.0.0.1'}}) : await preview({root:ROOT,base:'/STATE-OF-PLAY/',preview:{port:0,host:'127.0.0.1'}});
   if ('listen' in server) await server.listen();
   const url=server.resolvedUrls!.local[0];
   const close=()=> 'listen' in server ? server.close() : new Promise<void>((resolve,reject)=>server.httpServer.close(e=>e?reject(e):resolve()));
@@ -94,9 +100,34 @@ try {
    // Repeated category entry in both orders detects late CSS causing different styles.
    const ids=[...new Set(index.map(x=>x.category))];const signatures=new Map<string,unknown>();
    const signature=()=>p.locator('.stage-mount').first().evaluate(el=>[el.firstElementChild,...Array.from(el.firstElementChild?.children??[]).slice(0,3)].filter(Boolean).map(node=>{const s=getComputedStyle(node!);return {display:s.display,color:s.color,background:s.backgroundColor,border:s.borderTopWidth,borderColor:s.borderTopColor,font:s.fontFamily};}));
-   for(const id of ids){await category(p,id);assert.equal(await p.locator('[data-part]').count(),await galleryCount(p));signatures.set(id,await signature());}
-   for(const id of [...ids].reverse()){await category(p,id);assert.deepEqual(await signature(),signatures.get(id),'style order '+id);}
+   for(const id of ids){console.log(mode+' forward '+id);await category(p,id);assert.equal(await p.locator('[data-part]').count(),await galleryCount(p));signatures.set(id,await signature());}
+   for(const id of [...ids].reverse()){console.log(mode+' reverse '+id);await category(p,id);assert.deepEqual(await signature(),signatures.get(id),'style order '+id);}
    assert.deepEqual(errors,[]);
+   assert.deepEqual(optimizerErrors,[],'saved fixture HTML must not enter application dependency discovery');
+   // Interrupt a cached category after its first batch, not only during fetch.
+   // A user can choose again while the remaining material cards initialize.
+   await category(p,'all');
+   await p.evaluate(()=>{
+    (window as any).interruptedMount=false;
+    const grid=document.querySelector('#part-grid')!;
+    const observer=new MutationObserver(()=>{
+     const mounted=grid.querySelectorAll('.stage-mount>[data-demo-root]').length;
+     if(document.querySelector('#category-jump')?.getAttribute('data-value')==='navigation'&&mounted>=4&&mounted<50){
+      observer.disconnect();(window as any).interruptedMount=true;
+      document.querySelector<HTMLButtonElement>('[data-category="blocks"]')!.click();
+     }
+    });
+    observer.observe(grid,{childList:true,subtree:true});
+    (window as any).stopMountObserver=()=>observer.disconnect();
+   });
+   await selectCategory(p,'navigation',false);
+   await p.waitForFunction(()=>(window as any).interruptedMount,undefined,{timeout:120000});
+   await ready(p);await p.waitForLoadState('networkidle');
+   await p.evaluate(()=>(window as any).stopMountObserver());
+   assert.equal(await selectedCategory(p),'blocks');
+   assert.equal(await p.locator('[data-part]').count(),await galleryCount(p));
+   assert.equal(await p.locator('#part-grid .wb-navigation-frame').count(),0,'stale batch must not attach or finish in the new collection');
+   results.push(mode+': interrupted card initialization yields to a newer selection');
    results.push(mode+': all 37 categories, forward/reverse CSS order, no runtime errors');
    await p.setViewportSize({width:390,height:844});await category(p,'numbers');
    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));

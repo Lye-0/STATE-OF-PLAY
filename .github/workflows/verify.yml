@@ -7,7 +7,7 @@ on:
 permissions:
   contents: read
 # Batch pushes should verify the latest revision instead of queueing obsolete
-# 14-job matrices behind one another. PRs and branches remain independent.
+# OS/suite matrices behind one another. PRs and branches remain independent.
 concurrency:
   group: verify-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
@@ -17,7 +17,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest]
-        suite: [preflight, gallery, relocation, controls, features, glass, expansion]
+        suite: [preflight, gallery, relocation, controls, features, workbench, glass, expansion]
     runs-on: ${{ matrix.os }}
     # Each OS verifies every suite in parallel so the complete library fits the job limit.
     timeout-minutes: 90
@@ -57,6 +57,9 @@ jobs:
       - name: Block surface hover motion and containment
         if: ${{ !cancelled() && steps.browser-ready.outcome == 'success' && matrix.suite == 'gallery' }}
         run: npm run test:surface-motion
+      - name: Painted contrast and native pointer helper regressions
+        if: ${{ !cancelled() && steps.browser-ready.outcome == 'success' && matrix.suite == 'gallery' }}
+        run: npm run test:browser-helpers
       - name: Relocated component tests
         if: ${{ !cancelled() && steps.browser-ready.outcome == 'success' && matrix.suite == 'relocation' }}
         run: npm run test:relocation
@@ -175,10 +178,13 @@ jobs:
         if: ${{ !cancelled() && steps.browser-ready.outcome == 'success' && matrix.suite == 'features' }}
         run: npm run test:signature:gallery
       - name: Navigator search, commands, contextual actions, navigation and tables
-        if: ${{ !cancelled() && steps.browser-ready.outcome == 'success' && matrix.suite == 'features' }}
+        if: ${{ !cancelled() && steps.browser-ready.outcome == 'success' && matrix.suite == 'workbench' }}
         run: npm run test:workbench
+      - name: Command and context menu native interaction regressions
+        if: ${{ !cancelled() && steps.browser-ready.outcome == 'success' && matrix.suite == 'workbench' }}
+        run: npm run test:command-context
       - name: Navigator lazy gallery, inspector and delivery
-        if: ${{ !cancelled() && steps.browser-ready.outcome == 'success' && matrix.suite == 'features' }}
+        if: ${{ !cancelled() && steps.browser-ready.outcome == 'success' && matrix.suite == 'workbench' }}
         run: npm run test:workbench:gallery
       - name: Ornament gallery, motion and delivery
         if: ${{ !cancelled() && steps.browser-ready.outcome == 'success' && matrix.suite == 'features' }}
@@ -213,6 +219,15 @@ jobs:
       - name: Fifty designs per category, native states and React delivery formats
         if: ${{ !cancelled() && steps.browser-ready.outcome == 'success' && matrix.suite == 'expansion' }}
         run: npm run test:expansion-50
+      - name: Color pickers, skeletons and timelines
+        if: ${{ !cancelled() && steps.browser-ready.outcome == 'success' && matrix.suite == 'expansion' }}
+        run: npm run test:color-skeleton-timeline
+      - name: Wizard and search state regressions
+        if: ${{ !cancelled() && steps.browser-ready.outcome == 'success' && matrix.suite == 'workbench' }}
+        run: npm run test:wizard-search
+      - name: Navigation and data table regressions
+        if: ${{ !cancelled() && steps.browser-ready.outcome == 'success' && matrix.suite == 'workbench' }}
+        run: npm run test:navigation-tables
       - name: Build full source archive
         if: matrix.suite == 'preflight'
         run: npm run package

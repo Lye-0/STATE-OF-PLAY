@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';import fs from 'node:fs';import path from 'node:path';
 import {chromium} from 'playwright';import {createGalleryTestServer} from './gallery-server.ts';
+import {nativeClick} from './native-pointer.ts';
 import {ROOT} from '../scripts/catalog.ts';import {currentParts} from './gallery-counts.ts';import {galleryReady,selectCategory} from './gallery-ready.ts';
 const out=process.env.SOP_EXPANSION_OUTPUT??path.join(ROOT,'.test-output/expansion-50');
 const designs=currentParts().filter(part=>part.tags.includes('EXPANSION-50'));
@@ -64,7 +65,7 @@ try{
   else if(d.category==='timelines'){await card.locator('.sg-event summary').last().click();assert.ok(await card.locator('.sg-event details').last().getAttribute('open')!==null);}
   else if(d.category==='wizards'){const before=await card.locator('[aria-current=step]').innerText();await card.locator('.sg-wizard-fields input').first().fill('Design studio');await card.locator('[data-wizard-next]').click();assert.notEqual(await card.locator('[aria-current=step]').innerText(),before);}
   else if(d.category==='searchbars'){await card.locator('.wb-search-input').fill('design');await page.waitForTimeout(280);assert.ok(await card.locator('.wb-search-results').isVisible());assert.ok(await card.locator('.wb-results-list [role=option]').count()>0);}
-  else if(d.category==='navigation'){const link=card.locator('.wb-nav-desktop .wb-nav-link').nth(1);await link.click();assert.equal(await link.getAttribute('aria-current'),'page');}
+  else if(d.category==='navigation'){const link=card.locator('.wb-nav-desktop .wb-nav-link').nth(1);await nativeClick(page,link);assert.equal(await link.getAttribute('aria-current'),'page');}
   else if(d.category==='tables'){await card.locator('.wb-table-search input').fill('Interaction');assert.equal(await card.locator('tbody tr').count(),1);await card.locator('tbody input[type=checkbox]').check();await card.locator('[data-sort=name]').click();assert.equal(await card.locator('th[data-column=name]').getAttribute('aria-sort'),'ascending');}
   else if(d.category==='commands'){await card.locator('.wb-command-launch').click();assert.ok(await card.locator('.wb-command-dialog').isVisible());await card.locator('.wb-command-frame').screenshot({path:path.join(out,'photos',d.id+'-expanded.png'),animations:'disabled'});const query=await card.locator('.wb-command-copy strong').first().innerText();await card.locator('.wb-command-input').fill(query);assert.equal(await card.locator('.wb-command-option').count(),1);await card.locator('.wb-command-close').click();await card.locator('.wb-command-dialog').waitFor({state:'hidden'});}
   else if(d.category==='contextmenus'){await card.locator('.wb-context-open').click();assert.ok(await card.locator('.wb-context-panel').isVisible());await card.locator('.wb-context-panel').screenshot({path:path.join(out,'photos',d.id+'-expanded.png'),animations:'disabled'});await page.keyboard.press('Escape');}

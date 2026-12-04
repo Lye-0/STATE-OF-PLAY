@@ -6,7 +6,9 @@ const { version } = JSON.parse(readFileSync(new URL('./package.json', import.met
 export default defineConfig({
   base: './',
   plugins: [catalogPlugin()],
-  optimizeDeps: { include: reactOptimizeDependencies },
+  // Only the live entry belongs to dependency discovery. Saved review/export
+  // HTML can contain thousands of modules and invalidate a live category load.
+  optimizeDeps: { entries: ['index.html'], noDiscovery: true, include: reactOptimizeDependencies },
   define: { __APP_VERSION__: JSON.stringify(version) },
   // Review snapshots are generated evidence, not live application sources.
   // Watching their copied source trees can exhaust OS file-watch handles.

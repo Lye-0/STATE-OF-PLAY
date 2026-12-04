@@ -49,8 +49,8 @@ test('CI assigns every verify stage once across bounded OS shards', () => {
   const expected = manifest.scripts.verify.split(' && ');
   const commands = [...workflow.matchAll(/^\s+run: (.+)$/gm)].map(match => match[1]);
   assert.deepEqual(commands.filter(command => expected.includes(command)), expected);
-  const suites = ['preflight', 'gallery', 'relocation', 'controls', 'features', 'glass', 'expansion'];
-  assert.match(workflow, /suite: \[preflight, gallery, relocation, controls, features, glass, expansion\]/);
+  const suites = ['preflight', 'gallery', 'relocation', 'controls', 'features', 'workbench', 'glass', 'expansion'];
+  assert.match(workflow, /suite: \[preflight, gallery, relocation, controls, features, workbench, glass, expansion\]/);
   // Browser checks also require successful setup and continue collecting failures.
   // Read the complete condition so the gate cannot hide a real stage from this inventory.
   const assigned = [...workflow.matchAll(/^\s+if: ([^\r\n]+)\r?\n\s+run: (npm run \S+|npm test)$/gm)]
@@ -64,4 +64,13 @@ test('CI assigns every verify stage once across bounded OS shards', () => {
   assert.match(workflow, /if: matrix\.suite != 'preflight' && runner\.os == 'Linux'/);
   assert.match(workflow, /if: matrix\.suite != 'preflight' && runner\.os == 'Windows'/);
   assert.match(workflow, /name: verification-\$\{\{ matrix\.os \}\}-\$\{\{ matrix\.suite \}\}/);
+});
+
+test('CI retains the interaction and actual-paint regressions added with UI redesigns', () => {
+  const {scripts} = JSON.parse(fs.readFileSync(new URL('../package.json', import.meta.url), 'utf8')) as {scripts:Record<string,string>};
+  const stages = scripts.verify.split(' && ');
+  for (const name of ['test:browser-helpers', 'test:command-context', 'test:color-skeleton-timeline', 'test:wizard-search', 'test:navigation-tables']) {
+    assert.ok(scripts[name], name+' must remain a runnable npm script');
+    assert.equal(stages.filter(stage => stage === 'npm run '+name).length, 1, name+' must remain in verify exactly once');
+  }
 });

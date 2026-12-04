@@ -5,29 +5,32 @@ import type {Locator, Page} from 'playwright';
  * paint, preserve its layout, sample its glyph rectangles, and always restore it.
  */
 export async function paintedTextContrast(page: Page, targets: Locator) {
-  const results: {text: string; ratio: number}[] = [];
+  const results: {text: string; ratio: number; minimum: number}[] = [];
   for (const target of await targets.all()) {
     if (!await target.evaluate(e => e.checkVisibility({checkOpacity: true, checkVisibilityCSS: true}))) continue;
     await target.scrollIntoViewIfNeeded();
     const saved = await target.evaluate(e => {
       const canvas = document.createElement('canvas'), context = canvas.getContext('2d')!;
       const walker = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
-      const nodes: {text: string; fg: number[]; rects: {x: number; y: number; width: number; height: number}[]}[] = [];
+      const nodes: {text: string; fg: number[]; minimum: number; rects: {x: number; y: number; width: number; height: number}[]}[] = [];
       const parents = new Set<HTMLElement>();
       let node: Node | null;
       while (node = walker.nextNode()) {
         const text = node.textContent?.trim(), parent = node.parentElement;
-        if (!text || !parent || parent.closest('[aria-hidden=true]') || !parent.checkVisibility({checkOpacity: true, checkVisibilityCSS: true})) continue;
+        if (!text || !parent || parent.closest('[aria-hidden=true],:disabled,[aria-disabled=true]') || !parent.checkVisibility({checkOpacity: true, checkVisibilityCSS: true})) continue;
         for(let ancestor:Element|null=parent;ancestor;ancestor=ancestor.parentElement)if(Number(getComputedStyle(ancestor).opacity)!==1)throw new Error('Text opacity must settle to 1 before measuring actual paint: '+text+' / '+ancestor.className+' / '+getComputedStyle(ancestor).opacity);
         const range = document.createRange(); range.selectNodeContents(node);
         const rects = [...range.getClientRects()].filter(r => r.width > 0 && r.height > 0).map(r => ({x:r.x,y:r.y,width:r.width,height:r.height}));
         if (!rects.length) continue;
-        context.clearRect(0,0,1,1); context.fillStyle = getComputedStyle(parent).color; context.fillRect(0,0,1,1);
-        nodes.push({text, fg:[...context.getImageData(0,0,1,1).data], rects}); parents.add(parent);
+        const style = getComputedStyle(parent);
+        const large = parseFloat(style.fontSize) >= 24 || (parseFloat(style.fontSize) >= 18.66 && parseInt(style.fontWeight) >= 700);
+        context.clearRect(0,0,1,1); context.fillStyle = style.webkitTextFillColor || style.color; context.fillRect(0,0,1,1);
+        nodes.push({text, fg:[...context.getImageData(0,0,1,1).data], minimum:large?3:4.5, rects}); parents.add(parent);
       }
       const styles = [...parents].map(parent => ({index: [...e.querySelectorAll('*')].indexOf(parent), root: parent === e, style: parent.getAttribute('style')}));
       for (const parent of parents) {
-        parent.style.setProperty('color','transparent','important');
+        // Hide glyphs without changing currentColor backgrounds/borders/pseudo-elements.
+        parent.style.setProperty('-webkit-text-fill-color','transparent','important');
         parent.style.setProperty('text-shadow','none','important');
         parent.style.setProperty('-webkit-text-stroke-color','transparent','important');
       }
@@ -51,7 +54,7 @@ export async function paintedTextContrast(page: Page, targets: Locator) {
             const fg=node.fg.slice(0,3).map((v,i)=>v*alpha+bg[i]*(1-alpha));
             const a=lum(fg),b=lum(bg); ratio=Math.min(ratio,(Math.max(a,b)+.05)/(Math.min(a,b)+.05));
           }
-          return {text:node.text,ratio};
+          return {text:node.text,ratio,minimum:node.minimum};
         });
       }, {image:'data:image/png;base64,'+png.toString('base64'),nodes:saved.nodes}));
     } finally {

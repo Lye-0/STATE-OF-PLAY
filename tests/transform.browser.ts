@@ -24,8 +24,8 @@ try {
    await mount(id);const list=p.locator('.sop-choice-list');
    for(const index of [0,2]){
     await list.locator('.sop-choice-item').nth(index).click();await p.waitForTimeout(700);
-    const state=await list.evaluate(el=>{const node=el as HTMLElement,css=getComputedStyle(node);return{overflowY:css.overflowY,gutter:node.offsetWidth-node.clientWidth-parseFloat(css.borderLeftWidth)-parseFloat(css.borderRightWidth)};});
-    assert.equal(state.overflowY,'hidden',id);assert.ok(state.gutter<=1,`${id}: ${JSON.stringify(state)}`);
+    const state=await list.evaluate(el=>{const node=el as HTMLElement,css=getComputedStyle(node);return{overflowY:css.overflowY,excessY:node.scrollHeight-node.clientHeight,gutter:node.offsetWidth-node.clientWidth-parseFloat(css.borderLeftWidth)-parseFloat(css.borderRightWidth)};});
+    assert.ok(!(['auto','scroll'].includes(state.overflowY)&&state.excessY>1),`${id}: native vertical scrollbar eligible: ${JSON.stringify(state)}`);assert.ok(state.gutter<=1,`${id}: ${JSON.stringify(state)}`);
     assert.equal(await list.locator('.sop-choice-item').nth(index).getAttribute('data-selected'),'true');
    }
    const originalHeight=await list.evaluate(el=>el.clientHeight);

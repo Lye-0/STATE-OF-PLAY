@@ -50,8 +50,8 @@ const memory=new Map<string,string>();
 try{
  if(offline){for(const [key,value]of offlineFiles())memory.set(key,value);}
  else{const {createServer}=await import('vite');const server=await createServer({root:ROOT,server:{port:0,host:'127.0.0.1'}});closeServer=()=>server.close();await server.listen();url=requireLocalServerUrl(server, 'Vite development server').replace(/\/$/,'');}
- browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),args:['--no-sandbox']});
- // Count/filter checks mount the full collection; motion is exercised separately.
+ browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),args:['--no-sandbox','--js-flags=--max-old-space-size=512']});
+ // Count/filter checks follow bounded gallery pagination; motion is exercised separately.
  const context=await browser.newContext({viewport:{width:1440,height:960},acceptDownloads:true,reducedMotion:'reduce'});
  await context.addInitScript(()=>{const active=new Set<number>();const request=window.requestAnimationFrame.bind(window);const cancel=window.cancelAnimationFrame.bind(window);window.requestAnimationFrame=callback=>{const id=request(time=>{active.delete(id);callback(time);});active.add(id);return id;};window.cancelAnimationFrame=id=>{active.delete(id);cancel(id);};(window as unknown as {activeRAF:Set<number>}).activeRAF=active;});
  page=await context.newPage();page.setDefaultTimeout(60000);page.on('pageerror',error=>errors.push(error.message));page.on('requestfailed',request=>requestFailures.push(`${request.method()} ${request.url()}: ${request.failure()?.errorText}`));
@@ -102,23 +102,41 @@ try{
    },{modules,entry:script.name});
   }
  }
- await load();await galleryReady(page);await page.locator('[data-category="all"]').click();await galleryReady(page,!process.env.SOP_BROWSER_ONLY||new RegExp(process.env.SOP_BROWSER_ONLY).test('Gallery')||new RegExp(process.env.SOP_BROWSER_ONLY).test('A/B and category filters'));
- await run(`Gallery: ${summaries.length} parts, no runtime errors`,async()=>{assert.equal(await page.locator('[data-part]').count(),await galleryCount(page,offline?summaries:undefined));assert.deepEqual(errors,[]);});
+ await load();await galleryReady(page);await page.locator('[data-category="all"]').click();await galleryReady(page);
+ await run(`Gallery: ${summaries.length} catalogue entries, exact first page and no runtime errors`,async()=>{
+  // All 37 categories are mounted in lazy-loading.browser.ts; relocation tests
+  // exercise every part. Keeping 1850 live animated roots in one document here
+  // exhausted a renderer, rather than testing the application's paginated flow.
+  assert.deepEqual(await page.evaluate(()=>window.SOP_CATALOG.map(part=>part.id).sort()),summaries.map(part=>part.id).sort());
+  assert.equal(await galleryCount(page,offline?summaries:undefined),summaries.length);
+  assert.deepEqual(await page.locator('[data-part]').evaluateAll(nodes=>nodes.map(node=>(node as HTMLElement).dataset.part)),summaries.slice(0,24).map(part=>part.id));
+  assert.equal(await page.locator('#load-more').isVisible(),true);
+  assert.deepEqual(errors,[]);
+ });
  await run('A/B and category filters intersect, counts remain correct, and the selector stays in sync',async()=>{
   for(const category of ['all','toggles','blocks','scrollbars','dropdowns','accordions','textboxes']){
-   await selectCategory(page,category);await galleryReady(page,true);
+   await selectCategory(page,category);await galleryReady(page);
    for(const kind of ['A','B','all']){
-    await page.locator(`[data-design-filter="${kind}"]`).click();await galleryReady(page,true);
+    await page.locator(`[data-design-filter="${kind}"]`).click();await galleryReady(page);
     const expected=summaries.filter(p=>(category==='all'||p.category===category)&&(kind==='all'||p.designType===kind));
-    assert.equal(await page.locator('[data-part]').count(),await galleryCount(page,offline?summaries:undefined));
+    assert.equal(await galleryCount(page,offline?summaries:undefined),expected.length);
+    assert.equal(await page.locator('[data-part]').count(),category==='all'?Math.min(24,expected.length):expected.length);
     assert.equal(await page.locator(`[data-design-filter="${kind}"]`).getAttribute('aria-pressed'),'true');
-    const visible=await page.locator('[data-part]').evaluateAll(nodes=>Object.fromEntries(nodes.map(node=>[(node as HTMLElement).dataset.part,(node as HTMLElement).dataset.design])));for(const part of expected)assert.equal(visible[part.id],part.designType);console.log('  verified filter '+category+' / '+kind+' = '+expected.length);
+    if(category==='all'&&expected.length>24){
+     await page.locator('#load-more').click();await galleryReady(page);
+     assert.equal(await page.locator('[data-part]').count(),Math.min(48,expected.length));
+    }
+    const visible=await page.locator('[data-part]').evaluateAll(nodes=>Object.fromEntries(nodes.map(node=>[(node as HTMLElement).dataset.part,(node as HTMLElement).dataset.design])));
+    const shown=category==='all'?expected.slice(0,Math.min(48,expected.length)):expected;
+    assert.deepEqual(Object.keys(visible).sort(),shown.map(part=>part.id).sort());
+    for(const part of shown)assert.equal(visible[part.id],part.designType);
+    console.log('  verified filter '+category+' / '+kind+' = '+expected.length);
    }
   }
   await selectCategory(page,'numbers');assert.equal(await page.locator('[data-part]').count(),await galleryCount(page,offline?summaries:undefined));
   assert.equal(await page.locator('[data-category="numbers"]').getAttribute('aria-selected'),'true');
-  // Full-list counts were checked above. Keep the ordinary first page mounted
-  // for interaction checks; unpausing the full library on every dialog close is not representative.
+  // Catalogue totals and actual pages were checked above. Restore the ordinary
+  // first page for interaction checks.
   await selectCategory(page,'all');await galleryReady(page);
   assert.equal(await page.locator('[data-part]').count(),24);
  });

@@ -97,3 +97,6 @@
 .sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-desktop>.wb-nav-list{pointer-events:none}.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-desktop>.wb-nav-list>li{pointer-events:auto}
 /* Project the interactive leaf itself, keeping the ancestor hit planes flat in scaled previews. */
 .sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-desktop{perspective:none}.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-desktop>.wb-nav-list>li{transform:none}.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation:not([data-route-dense=true]) .wb-nav-desktop>.wb-nav-list>li>:is(.wb-nav-link,.wb-nav-disclosure){transform:perspective(800px) rotateY(calc(clamp(-2,var(--route-distance),2)*-7deg)) translateZ(calc((2 - clamp(0,var(--route-distance-abs),2))*14px))}
+
+/* Keep small current-route copy readable on the illuminated face. */
+.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-link[aria-current] small{color:#c1cfcd}
