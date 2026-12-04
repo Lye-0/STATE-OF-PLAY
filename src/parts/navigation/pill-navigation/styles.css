@@ -6,3 +6,7 @@
 .sop-wb.sop-pill-navigation .wb-nav-link[aria-current=page] {color:#16291f}
 .sop-wb.sop-pill-navigation .wb-nav-foot {border:0}
 @media(prefers-reduced-motion:reduce){.sop-wb.sop-pill-navigation *,.sop-wb.sop-pill-navigation *::before,.sop-wb.sop-pill-navigation *::after{animation:none!important;transition:none!important;}}
+/* Keep the selected pill's text and supporting labels on the same readable surface. */
+.sop-wb.sop-pill-navigation .wb-nav-dialog .wb-nav-link[aria-current=page]{background:#bfd8c7;color:#16291f;border-color:transparent}
+.sop-wb.sop-pill-navigation .wb-nav-link[aria-current=page] :is(small,.wb-nav-link-icon,.wb-nav-badge){color:#415b4d}
+@media(forced-colors:active){.sop-wb.sop-pill-navigation .wb-nav-link[aria-current=page]{background:Highlight;color:HighlightText}.sop-wb.sop-pill-navigation .wb-nav-link[aria-current=page] :is(small,.wb-nav-link-icon,.wb-nav-badge){color:HighlightText}}

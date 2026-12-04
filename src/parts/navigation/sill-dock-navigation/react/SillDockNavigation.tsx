@@ -3,7 +3,7 @@ import React from 'react';
 import {NavigationView,type NavigationProps} from '../../../../shared/workbench/navigation-view';
 import '../styles.css';
 export type { NavigationProps as SillDockNavigationProps };
-/** 細い台の上に行き先の札を置き、現在地だけを下へ接続する。 */
+/** 実現在地を小さい手前の面へ受け、周辺候補の高低が自然に位置を譲る。 */
 export default function SillDockNavigation(props:NavigationProps) {
- return <NavigationView {...props} skin="sill-dock-navigation" layout={props.layout ?? 'header'} />;
+ return <NavigationView {...props} currentPresentation={props.currentPresentation ?? 'footer'} skin="sill-dock-navigation" layout={props.layout ?? 'header'} />;
 }

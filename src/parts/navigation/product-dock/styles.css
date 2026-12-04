@@ -5,3 +5,5 @@
 .sop-wb.sop-product-dock .wb-nav-marker {border-radius:9px;background:#dce6df;border:0}
 .sop-wb.sop-product-dock .wb-nav-brand {padding-top:14px}
 @media(prefers-reduced-motion:reduce){.sop-wb.sop-product-dock *,.sop-wb.sop-product-dock *::before,.sop-wb.sop-product-dock *::after{animation:none!important;transition:none!important;}}
+/* Dense caller-provided routes remain reachable within the dock viewport. */
+.sop-wb.sop-product-dock .wb-nav-desktop{max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:thin;scrollbar-color:var(--wb-accent) var(--wb-bg)}
