@@ -94,9 +94,30 @@
 .sop-wb.sop-mosaic-navigation.sop-mosaic-navigation:is([data-nav-current-presentation=inline],[data-nav-current-presentation=window],[data-nav-current-presentation=crossing],[data-nav-current-presentation=return]) .wb-nav-foot{display:flex;min-height:0;padding:8px;font:11px/1.6 Arial,sans-serif}
 
 /* Stable reading geometry; feedback follows the actual surface. */
-.sop-wb.sop-mosaic-navigation.sop-mosaic-navigation:not([data-route-dense=true]) .wb-nav-desktop>.wb-nav-list>li:first-child{grid-column:span 2;grid-row:span 2}
-.sop-wb.sop-mosaic-navigation.sop-mosaic-navigation:not([data-route-dense=true]) .wb-nav-dialog>nav>.wb-nav-list>li:first-child{grid-column:1/-1;grid-row:auto}
+.sop-wb.sop-mosaic-navigation.sop-mosaic-navigation:not([data-route-dense=true]) .wb-nav-desktop>.wb-nav-list>li:has(>[aria-current=page],>[data-current],>details [aria-current=page]){grid-column:span 2;grid-row:span 2}
+.sop-wb.sop-mosaic-navigation.sop-mosaic-navigation:not([data-route-dense=true]) .wb-nav-dialog>nav>.wb-nav-list>li:has(>[aria-current=page],>[data-current],>details [aria-current=page]){grid-column:1/-1;grid-row:auto}
 .sop-wb.sop-mosaic-navigation.sop-mosaic-navigation .wb-nav-link{height:100%;min-height:120px}
 .sop-wb.sop-mosaic-navigation.sop-mosaic-navigation .wb-nav-link strong{font-size:18px}
-.sop-wb.sop-mosaic-navigation.sop-mosaic-navigation .wb-nav-list>li:first-child>.wb-nav-link strong{font-size:30px}
+.sop-wb.sop-mosaic-navigation.sop-mosaic-navigation .wb-nav-list>li:has(>[aria-current=page],>[data-current],>details [aria-current=page])>.wb-nav-link strong{font-size:30px}
 .sop-wb.sop-mosaic-navigation.sop-mosaic-navigation .wb-nav-disclosure[data-current]::after{font-size:18px}
+
+/* Selection owns the reading feature; layout transfer does not scale the glyphs. */
+.sop-wb.sop-mosaic-navigation.sop-mosaic-navigation{--nt-navigation-reflow:1}
+.sop-wb.sop-mosaic-navigation.sop-mosaic-navigation:not([data-route-dense=true]) .wb-nav-list>li>.wb-nav-link strong{font-size:19px;line-height:1.5}
+.sop-wb.sop-mosaic-navigation.sop-mosaic-navigation .wb-nav-link,.sop-wb.sop-mosaic-navigation.sop-mosaic-navigation .wb-nav-disclosure{transition:background-color .28s,color .28s,box-shadow .28s}
+@media(max-width:520px){.sop-wb.sop-mosaic-navigation.sop-mosaic-navigation:not([data-route-dense=true]) .wb-nav-dialog .wb-nav-list>li>.wb-nav-link strong{font-size:16px}}
+
+.sop-wb.sop-mosaic-navigation.sop-mosaic-navigation:not([data-route-dense=true]) .wb-nav-desktop>.wb-nav-list>li:has(>[aria-current=page],>[data-current],>details [aria-current=page]){grid-column:1/span 2;grid-row:1/span 2}
+
+.sop-wb.sop-mosaic-navigation.sop-mosaic-navigation:not([data-route-dense=true]) .wb-nav-desktop>.wb-nav-list>li>.wb-nav-link strong,.sop-wb.sop-mosaic-navigation.sop-mosaic-navigation:not([data-route-dense=true]) .wb-nav-dialog>nav>.wb-nav-list>li>.wb-nav-link strong{font-size:19px!important}
+@media(max-width:520px){.sop-wb.sop-mosaic-navigation.sop-mosaic-navigation:not([data-route-dense=true]) .wb-nav-desktop>.wb-nav-list>li>.wb-nav-link strong,.sop-wb.sop-mosaic-navigation.sop-mosaic-navigation:not([data-route-dense=true]) .wb-nav-dialog>nav>.wb-nav-list>li>.wb-nav-link strong{font-size:16px!important}}
+
+.sop-wb.sop-mosaic-navigation.sop-mosaic-navigation:not([data-route-dense=true]) .wb-nav-desktop>.wb-nav-list{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:140px 140px}
+.sop-wb.sop-mosaic-navigation.sop-mosaic-navigation:not([data-route-dense=true]) .wb-nav-desktop>.wb-nav-list>li:nth-child(n){grid-area:auto}
+.sop-wb.sop-mosaic-navigation.sop-mosaic-navigation:not([data-route-dense=true]) .wb-nav-desktop>.wb-nav-list>li:has(>[aria-current=page],>[data-current],>details [aria-current=page]){grid-column:1/span 2;grid-row:1/span 2}
+.sop-wb.sop-mosaic-navigation.sop-mosaic-navigation:not([data-route-dense=true]) .wb-nav-list>li>:is(.wb-nav-link,.wb-nav-disclosure),.sop-wb.sop-mosaic-navigation.sop-mosaic-navigation:not([data-route-dense=true]) .wb-nav-list>li>details>summary{height:100%;min-height:0}
+.sop-wb.sop-mosaic-navigation.sop-mosaic-navigation:not([data-route-dense=true]) .wb-nav-list>li>.wb-nav-link strong{font-size:clamp(16px,1.9cqw,19px)!important}
+.sop-wb.sop-mosaic-navigation.sop-mosaic-navigation:not([data-route-dense=true]) .wb-nav-dialog>nav>.wb-nav-list{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:120px 104px 64px}
+.sop-wb.sop-mosaic-navigation.sop-mosaic-navigation:not([data-route-dense=true]) .wb-nav-dialog>nav>.wb-nav-list>li:nth-child(n){grid-area:auto}
+.sop-wb.sop-mosaic-navigation.sop-mosaic-navigation:not([data-route-dense=true]) .wb-nav-dialog>nav>.wb-nav-list>li:has(>[aria-current=page],>[data-current],>details [aria-current=page]){grid-column:1/-1;grid-row:1}
+.sop-wb.sop-mosaic-navigation.sop-mosaic-navigation:not([data-route-dense=true]) .wb-nav-dialog>nav>.wb-nav-list>li:last-child:not(:has(>[aria-current=page],>[data-current],>details [aria-current=page])){grid-column:1/-1;grid-row:3}

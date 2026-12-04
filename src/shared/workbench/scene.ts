@@ -15,13 +15,32 @@ export function createScene(root:HTMLElement,viewport:HTMLElement,life:Life,onSe
  const response=enabled?style.getPropertyValue('--wb-response').trim():'';
  const tracking=enabled&&style.getPropertyValue('--wb-track-selection').trim()==='1';
  const duration=Number(style.getPropertyValue('--wb-arrival-ms').trim())||360;
- const animations=new Set<Animation>(),reactions=new Set<Animation>();let focus:HTMLElement|undefined,depth=0,frame=0,trackingFrame=0,dragged=false,suppressUntil=0,rebuilding=false,cancelDrag=()=>{};
+ const floatPeriod=Number(style.getPropertyValue('--wb-float-period').trim())||0,floats=new Map<HTMLElement,Animation>();
+ const animations=new Set<Animation>(),reactions=new Set<Animation>();let focus:HTMLElement|undefined,depth=0,frame=0,trackingFrame=0,drawFrame=0,pointerFrame=0,contentHeight=0,arrivalGeneration=0,dragged=false,suppressUntil=0,rebuilding=false,cancelDrag=()=>{},resetPointer=()=>{};
  const items=()=>[...viewport.querySelectorAll<HTMLElement>('[data-command],[data-menu-action]')];
  const key=(e:HTMLElement)=>e.dataset.command??e.dataset.menuAction!;
  let dialButton:HTMLButtonElement|undefined;
  let reading:HTMLElement|undefined;
  const moving=()=>!life.dead&&!life.reduced&&root.dataset.wbPaused!=='true'&&!document.hidden;
- function stop(){cancelDrag();animations.forEach(a=>a.cancel());animations.clear();reactions.clear();if(frame)cancelAnimationFrame(frame);if(trackingFrame)cancelAnimationFrame(trackingFrame);frame=trackingFrame=0;}
+ function syncFloats(){
+  for(const [node,a]of floats)if(!node.isConnected){a.cancel();floats.delete(node);}
+  if(!floatPeriod)return;
+  const live=moving()&&root.dataset.wbOpen==='true'&&root.dataset.wbVisible!=='false'&&viewport.dataset.wbCompact==='true';
+  for(const [i,node]of items().entries()){
+   let a=floats.get(node);
+   if(!a&&live){a=node.animate([{transform:'translateY(-2px)',easing:'ease-in-out'},{transform:'translateY(2px)',offset:.5,easing:'ease-in-out'},{transform:'translateY(-2px)'}],{duration:floatPeriod,iterations:Infinity,easing:'linear',composite:'add'});a.id='wb-ambient-float';a.currentTime=i*1200;floats.set(node,a);}
+   if(a){if(live&&a.playState==='paused')a.play();else if(!live&&a.playState==='running')a.pause();}
+  }
+ }
+ function stop(){cancelDrag();resetPointer();arrivalGeneration++;animations.forEach(a=>a.cancel());animations.clear();reactions.clear();floats.forEach(a=>a.pause());for(const id of [frame,trackingFrame,drawFrame,pointerFrame])cancelAnimationFrame(id);frame=trackingFrame=drawFrame=pointerFrame=0;delete viewport.dataset.wbArriving;}
+ function scheduleDraw(){if(drawFrame||life.dead||(!tracking&&!links))return;drawFrame=requestAnimationFrame(()=>{drawFrame=0;draw();});}
+ function restingExtent(controls:HTMLElement[]){
+  const v=viewport.getBoundingClientRect(),sx=v.width/Math.max(1,viewport.offsetWidth),sy=v.height/Math.max(1,viewport.offsetHeight);let right=0,bottom=0;
+  // Called before arrival effects, so authored static poses count, but the
+  // temporary flight and the SVG's own dimensions never enter the budget.
+  for(const e of controls){const r=e.getBoundingClientRect();right=Math.max(right,(r.right-v.left)/(sx||1)+viewport.scrollLeft);bottom=Math.max(bottom,(r.bottom-v.top)/(sy||1)+viewport.scrollTop);}
+  const s=getComputedStyle(viewport);return{width:right+(parseFloat(s.paddingRight)||0),height:bottom+(parseFloat(s.paddingBottom)||0)};
+ }
  function follow(){
   if(!tracking||trackingFrame||!moving()||!viewport.getClientRects().length)return;
   const tick=()=>{trackingFrame=0;if(!moving())return;draw();if(focus?.getAnimations().some(a=>a.playState==='running'&&a.effect?.getTiming().iterations!==Infinity))trackingFrame=requestAnimationFrame(tick)};
@@ -31,7 +50,7 @@ export function createScene(root:HTMLElement,viewport:HTMLElement,life:Life,onSe
   if(!moving())return;
   const startOpacity=from.opacity;delete from.opacity;delete to.opacity;
   const a=node.animate(react?[to,{...from,offset:.24},to]:[from,to],{duration:ms,delay,easing:'cubic-bezier(.2,.8,.2,1)',composite:'add',fill:'backwards'});
-  animations.add(a);if(react)reactions.add(a);a.finished.catch(()=>{}).finally(()=>{animations.delete(a);reactions.delete(a);if(!life.dead)draw();});
+  animations.add(a);if(react)reactions.add(a);a.finished.catch(()=>{}).finally(()=>{animations.delete(a);reactions.delete(a);if(!life.dead)scheduleDraw();});
   if(startOpacity!==undefined){const alpha=node.animate([{opacity:startOpacity},{opacity:getComputedStyle(node).opacity}],{duration:ms,delay,easing:'ease-out',fill:'backwards'});animations.add(alpha);alpha.finished.catch(()=>{}).finally(()=>animations.delete(alpha));}
  }
  function draw(){
@@ -43,15 +62,18 @@ export function createScene(root:HTMLElement,viewport:HTMLElement,life:Life,onSe
   const v=viewport.getBoundingClientRect(),sx=v.width/Math.max(1,viewport.offsetWidth),sy=v.height/Math.max(1,viewport.offsetHeight);
   const box=(e:HTMLElement)=>{const r=e.getBoundingClientRect();return{x:(r.left+r.width/2-v.left)/sx+viewport.scrollLeft,y:(r.top+r.height/2-v.top)/sy+viewport.scrollTop}};
   const points=controls.filter(e=>e.getAttribute('aria-disabled')!=='true').map(box);
-  svg.setAttribute('viewBox',`0 0 ${viewport.clientWidth} ${viewport.scrollHeight}`);svg.style.height=viewport.scrollHeight+'px';
+  // The decoration must not feed its own transformed overflow back into its size.
+  const height=Math.max(viewport.clientHeight,contentHeight),viewBox=`0 0 ${viewport.clientWidth} ${height}`;
+  if(svg.getAttribute('viewBox')!==viewBox)svg.setAttribute('viewBox',viewBox);if(svg.style.height!==height+'px')svg.style.height=height+'px';
   const path=points.map((p,i)=>(i?'L':'M')+p.x.toFixed(2)+' '+p.y.toFixed(2)).join(' ');
   // A selected item is already identified by its actual surface. An arbitrary
   // dashed curve from the search field suggested a relationship that did not exist.
-  svg.innerHTML=`<path class="wb-scene-route" d="${path}"/>`;
+  let route=svg.querySelector('path');if(!route){route=document.createElementNS('http://www.w3.org/2000/svg','path');route.setAttribute('class','wb-scene-route');svg.append(route);}if(route.getAttribute('d')!==path)route.setAttribute('d',path);
 
  }
  function select(current?:HTMLElement){
   if(!enabled)return;
+  if(current===focus&&!rebuilding)return;
   focus=current;
   const controls=items(),index=controls.indexOf(current!);
   root.style.setProperty('--wb-current-index',String(Math.max(0,index)));
@@ -59,7 +81,7 @@ export function createScene(root:HTMLElement,viewport:HTMLElement,life:Life,onSe
   controls.forEach((e,i)=>{e.style.setProperty('--wb-distance',String(i-index));e.style.setProperty('--wb-abs-distance',String(Math.abs(i-index)));e.style.setProperty('--wb-focus',String(i===index?1:0));});
   if(dialButton){const label=current?.querySelector('strong')?.textContent??'';dialButton.querySelector('strong')!.textContent=label;dialButton.hidden=viewport.dataset.wbCompact==='false'||controls.length<2;dialButton.setAttribute('aria-label',`回して選択。現在：${label}。クリックで次、矢印キーで選択、Enterで実行`);dialButton.disabled=!!root.querySelector('[aria-busy=true]')||!controls.some(e=>e.getAttribute('aria-disabled')!=='true');}
   if(reading){reading.hidden=!current;reading.querySelector('strong')!.textContent=current?.querySelector('strong')?.textContent??'';reading.querySelector('span')!.textContent=current?.querySelector('small')?.textContent??'';}
-  draw();
+  scheduleDraw();
   follow();
 
  }
@@ -73,20 +95,36 @@ export function createScene(root:HTMLElement,viewport:HTMLElement,life:Life,onSe
  function arrange(before:Frame,level:number,enter=false){
   if(!enabled)return;depth=level;root.style.setProperty('--wb-depth',String(level));
   if(!viewport.getClientRects().length){rebuilding=false;return;}
+  const map=viewport.querySelector<SVGSVGElement>(':scope>.wb-scene-map');if(map)map.style.height='0px';
+  const extent=restingExtent(items());contentHeight=extent.height;
+  if(links)draw();
   for(const a of animations){const target=(a.effect as KeyframeEffect|null)?.target;if(target instanceof Element&&!target.isConnected){a.cancel();animations.delete(a);reactions.delete(a);}}
   select(focus);
+  const entering:Animation[]=[],arriving=enter||items().some(node=>!before.boxes.has(key(node))),generation=arriving?++arrivalGeneration:arrivalGeneration;
+  if(arriving){viewport.dataset.wbClipArrivalX=String(!drag&&extent.width<=viewport.clientWidth+1);viewport.dataset.wbClipArrivalY=String(extent.height<=viewport.clientHeight+1);viewport.dataset.wbArriving='true';}
   for(const [i,node]of items().entries()){
    const next=node.getBoundingClientRect(),old=before.boxes.get(key(node));
    if(reflow&&old&&before.nodes?.get(key(node))!==node&&old.width&&Math.abs(old.x-next.x)+Math.abs(old.y-next.y)>3){
     play(node,{transform:`translate(${old.x-next.x}px,${old.y-next.y}px)`},{transform:'translate(0,0)'},0,320);
    }else if(enter||!old){
+    const v=viewport.getBoundingClientRect();
+    if(next.bottom<v.top||next.top>v.bottom||next.right<v.left||next.left>v.right)continue;
     const s=getComputedStyle(node),x=parseFloat(s.getPropertyValue('--wb-arrive-x'))||0,y=parseFloat(s.getPropertyValue('--wb-arrive-y'))||0,turn=parseFloat(s.getPropertyValue('--wb-arrive-turn'))||0;
     const parent=before.depth!==level?before.focus:undefined;
-    const dx=parent?(parent.x+parent.width/2-next.x-next.width/2)*.55:x,dy=parent?(parent.y+parent.height/2-next.y-next.height/2)*.55:y;
-    play(node,{opacity:0,transform:`translate(${dx}px,${dy}px) rotate(${turn}deg) scale(.94)`},{opacity:1,transform:'translate(0,0) rotate(0deg) scale(1)'},Math.min(i,8)*18);
+    const sx=v.width/Math.max(1,viewport.offsetWidth),sy=v.height/Math.max(1,viewport.offsetHeight);
+    const wantedX=parent?(parent.x+parent.width/2-next.x-next.width/2)*.55:x,wantedY=parent?(parent.y+parent.height/2-next.y-next.height/2)*.55:y;
+    // Enter within the resting scrollport. A fly-in is visual feedback, not
+    // additional scrollable content. Partially clipped/offscreen rows don't fly.
+    const fitsX=next.left>=v.left-1&&next.right<=v.right+1,fitsY=next.top>=v.top-1&&next.bottom<=v.bottom+1;
+    const dx=fitsX?clamp(wantedX,(v.left-next.left)/(sx||1),(v.right-next.right)/(sx||1)):0,dy=fitsY?clamp(wantedY,(v.top-next.top)/(sy||1),(v.bottom-next.bottom)/(sy||1)):0;
+    const angle=Math.min(next.left-v.left,v.right-next.right,next.top-v.top,v.bottom-next.bottom)>12?clamp(turn,-3,3):0;
+    play(node,{opacity:0,transform:`translate(${dx}px,${dy}px) rotate(${angle}deg) scale(.94)`},{opacity:1,transform:'translate(0,0) rotate(0deg) scale(1)'},Math.min(i,8)*18);
+    entering.push(...node.getAnimations().filter(a=>animations.has(a)));
    }
   }
   rebuilding=false;
+  syncFloats();
+  if(arriving)void Promise.all(entering.map(a=>a.finished.catch(()=>{}))).then(()=>{if(generation===arrivalGeneration)delete viewport.dataset.wbArriving;});
   follow();
  }
  if(enabled){
@@ -104,20 +142,23 @@ export function createScene(root:HTMLElement,viewport:HTMLElement,life:Life,onSe
    }else if(response==='hinge')play(node,{transform:'perspective(900px) rotateX(-2deg)'},{transform:'perspective(900px) rotateX(0deg)'},0,200,true);
    else if(response)play(node,{transform:'scale(.985)'},{transform:'scale(1)'},0,200,true);
   },{signal:life.signal});
+  let pointerTarget:HTMLElement|undefined,point={x:0,y:0},lit:HTMLElement|undefined;
   const pointer=(event:PointerEvent)=>{
    if(event.pointerType==='touch'||!moving())return;
    const target=(event.target as Element).closest<HTMLElement>('.wb-command-dialog,.wb-context-panel,.wb-command-launcher,.wb-context-target');if(!target)return;
-   const r=target.getBoundingClientRect();root.style.setProperty('--wb-mx',String(clamp((event.clientX-r.left)/r.width*2-1,-1,1)));root.style.setProperty('--wb-my',String(clamp((event.clientY-r.top)/r.height*2-1,-1,1)));
+   pointerTarget=(event.target as Element).closest<HTMLElement>('[data-command],[data-menu-action]')??target;point={x:event.clientX,y:event.clientY};
+   if(pointerFrame)return;pointerFrame=requestAnimationFrame(()=>{pointerFrame=0;const node=pointerTarget;if(!node||!moving())return;const r=node.getBoundingClientRect(),x=String(Math.round(clamp((point.x-r.left)/r.width*2-1,-1,1)*100)/100),y=String(Math.round(clamp((point.y-r.top)/r.height*2-1,-1,1)*100)/100);if(lit&&lit!==node){lit.style.removeProperty('--wb-mx');lit.style.removeProperty('--wb-my');}lit=node;if(node.style.getPropertyValue('--wb-mx')!==x)node.style.setProperty('--wb-mx',x);if(node.style.getPropertyValue('--wb-my')!==y)node.style.setProperty('--wb-my',y);});
   };
   root.addEventListener('pointermove',pointer,{signal:life.signal,passive:true});
-  root.addEventListener('pointerleave',()=>{root.style.setProperty('--wb-mx','0');root.style.setProperty('--wb-my','0');},{signal:life.signal});
-  const preferences=new MutationObserver(()=>{if(!moving())stop();});preferences.observe(root,{attributes:true,attributeFilter:['data-wb-paused','data-wb-reduced']});
-  viewport.addEventListener('scroll',draw,{signal:life.signal,passive:true});
+  resetPointer=()=>{cancelAnimationFrame(pointerFrame);pointerFrame=0;if(lit){lit.style.removeProperty('--wb-mx');lit.style.removeProperty('--wb-my');lit=undefined;}};
+  root.addEventListener('pointerleave',resetPointer,{signal:life.signal});
+  const preferences=new MutationObserver(()=>{if(!moving())stop();syncFloats();});preferences.observe(root,{attributes:true,attributeFilter:['data-wb-paused','data-wb-reduced','data-wb-visible','data-wb-open']});
+  viewport.addEventListener('scroll',scheduleDraw,{signal:life.signal,passive:true});
   viewport.addEventListener('transitionrun',event=>{if((event.target as Element).closest('[data-command],[data-menu-action]'))follow();},{signal:life.signal});
-  viewport.addEventListener('transitionend',event=>{if((event.target as Element).closest('[data-command],[data-menu-action]'))draw();},{signal:life.signal});
-  window.addEventListener('resize',()=>select(focus),{signal:life.signal});
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();},{signal:life.signal});
-  life.cleanup(()=>{stop();preferences.disconnect();viewport.querySelector(':scope>.wb-scene-map')?.remove();});
+  viewport.addEventListener('transitionend',event=>{if((event.target as Element).closest('[data-command],[data-menu-action]'))scheduleDraw();},{signal:life.signal});
+  window.addEventListener('resize',()=>{if(!animations.size)contentHeight=restingExtent(items()).height;scheduleDraw();},{signal:life.signal});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();syncFloats();},{signal:life.signal});
+  life.cleanup(()=>{stop();floats.forEach(a=>a.cancel());floats.clear();preferences.disconnect();viewport.querySelector(':scope>.wb-scene-map')?.remove();});
  }
  if(drag){
   let down=false,startX=0,startScroll=0,lastX=0,lastTime=0,velocity=0,pointerId=0;
@@ -145,6 +186,8 @@ export function createScene(root:HTMLElement,viewport:HTMLElement,life:Life,onSe
  if(readout){reading=document.createElement('div');reading.className='wb-scene-readout';reading.setAttribute('aria-hidden','true');reading.innerHTML='<strong></strong><span></span>';viewport.closest('.wb-command-frame,.wb-context-panel')!.append(reading);life.cleanup(()=>reading?.remove());}
  return{
   select,capture,arrange,
+  beginEntry(){if(enabled)root.dataset.wbInitializing='true';},
+  readyEntry(){if(enabled){viewport.getBoundingClientRect();delete root.dataset.wbInitializing;}},
   enter(origin?:{x:number;y:number}){if(!enabled)return;const r=viewport.getBoundingClientRect();if(origin){viewport.style.setProperty('--wb-origin-x',`${origin.x-r.left}px`);viewport.style.setProperty('--wb-origin-y',`${origin.y-r.top}px`);}arrange({boxes:new Map(),depth},depth,true);},
   stop,
   name(label:string,description?:string){return enabled?` aria-label="${escape(label+(description?' '+description:''))}"`:'';},

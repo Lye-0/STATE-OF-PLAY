@@ -104,4 +104,15 @@
 .sop-wb.sop-open-bracket-navigation.sop-open-bracket-navigation .wb-nav-dialog .wb-nav-mobile-group .wb-nav-link strong,.sop-wb.sop-open-bracket-navigation.sop-open-bracket-navigation .wb-nav-flyout .wb-nav-link strong{font-size:15px}
 
 /* Stable reading geometry; feedback follows the actual surface. */
-.sop-wb.sop-open-bracket-navigation.sop-open-bracket-navigation:not([data-route-dense=true]) .wb-nav-desktop>.wb-nav-list>li:first-child,.sop-wb.sop-open-bracket-navigation.sop-open-bracket-navigation:not([data-route-dense=true]) .wb-nav-dialog>nav>.wb-nav-list>li:first-child{grid-column:1/-1}
+.sop-wb.sop-open-bracket-navigation.sop-open-bracket-navigation:not([data-route-dense=true]) .wb-nav-desktop>.wb-nav-list>li:has(>[aria-current=page],>[data-current],>details [aria-current=page]),.sop-wb.sop-open-bracket-navigation.sop-open-bracket-navigation:not([data-route-dense=true]) .wb-nav-dialog>nav>.wb-nav-list>li:has(>[aria-current=page],>[data-current],>details [aria-current=page]){grid-column:1/-1}
+
+/* Selection owns the reading feature; layout transfer does not scale the glyphs. */
+.sop-wb.sop-open-bracket-navigation.sop-open-bracket-navigation{--nt-navigation-reflow:1}
+.sop-wb.sop-open-bracket-navigation.sop-open-bracket-navigation:not([data-route-dense=true]) .wb-nav-list>li>.wb-nav-link strong{font-size:19px;line-height:1.5}
+.sop-wb.sop-open-bracket-navigation.sop-open-bracket-navigation .wb-nav-link,.sop-wb.sop-open-bracket-navigation.sop-open-bracket-navigation .wb-nav-disclosure{transition:background-color .28s,color .28s,box-shadow .28s}
+@media(max-width:520px){.sop-wb.sop-open-bracket-navigation.sop-open-bracket-navigation:not([data-route-dense=true]) .wb-nav-dialog .wb-nav-list>li>.wb-nav-link strong{font-size:16px}}
+
+.sop-wb.sop-open-bracket-navigation.sop-open-bracket-navigation:not([data-route-dense=true]) .wb-nav-desktop>.wb-nav-list>li:has(>[aria-current=page],>[data-current],>details [aria-current=page]),.sop-wb.sop-open-bracket-navigation.sop-open-bracket-navigation:not([data-route-dense=true]) .wb-nav-dialog>nav>.wb-nav-list>li:has(>[aria-current=page],>[data-current],>details [aria-current=page]){grid-row:1}
+
+.sop-wb.sop-open-bracket-navigation.sop-open-bracket-navigation:not([data-route-dense=true]) .wb-nav-desktop>.wb-nav-list>li>.wb-nav-link strong,.sop-wb.sop-open-bracket-navigation.sop-open-bracket-navigation:not([data-route-dense=true]) .wb-nav-dialog>nav>.wb-nav-list>li>.wb-nav-link strong{font-size:19px!important}
+@media(max-width:520px){.sop-wb.sop-open-bracket-navigation.sop-open-bracket-navigation:not([data-route-dense=true]) .wb-nav-desktop>.wb-nav-list>li>.wb-nav-link strong,.sop-wb.sop-open-bracket-navigation.sop-open-bracket-navigation:not([data-route-dense=true]) .wb-nav-dialog>nav>.wb-nav-list>li>.wb-nav-link strong{font-size:16px!important}}

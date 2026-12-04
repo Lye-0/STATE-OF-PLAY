@@ -1,0 +1,120 @@
+{
+  "baseline": "9dde2db3668a0ef1fe4bf0fe5ab11b3f4e2b3643",
+  "scope": {
+    "authors": 144,
+    "perCategory": 48,
+    "A": 109,
+    "B": 35,
+    "excludedLiquidGlassAuthors": 6
+  },
+  "checks": [
+    {
+      "name": "overlay arrivals Chromium",
+      "passed": 192,
+      "log": "validation/arrival-chromium.log"
+    },
+    {
+      "name": "overlay arrivals WebKit",
+      "passed": 192,
+      "log": "validation/arrival-webkit.log"
+    },
+    {
+      "name": "short-height arrivals Chromium",
+      "passed": 14,
+      "log": "validation/arrival-short-chromium.log"
+    },
+    {
+      "name": "short-height arrivals WebKit",
+      "passed": 14,
+      "log": "validation/arrival-short-webkit.log"
+    },
+    {
+      "name": "scene behavior Chromium",
+      "passed": 19,
+      "log": "validation/scene-final.log"
+    },
+    {
+      "name": "overlay preferences Chromium",
+      "passed": 96,
+      "log": "validation/preferences-final.log"
+    },
+    {
+      "name": "native overlay pointer Chromium",
+      "passed": 192,
+      "log": "validation/pointer-final.log"
+    },
+    {
+      "name": "navigation/table functional Chromium",
+      "passed": 192,
+      "log": "validation/nav-functional-final.log"
+    },
+    {
+      "name": "navigation/table content LTR/RTL Chromium",
+      "passed": 192,
+      "log": "validation/nav-content-final.log"
+    },
+    {
+      "name": "continuity Chromium",
+      "passed": 64,
+      "log": "validation/continuity-chromium-final.log"
+    },
+    {
+      "name": "continuity WebKit",
+      "passed": 34,
+      "log": "validation/continuity-webkit-final.log"
+    },
+    {
+      "name": "scoped unit",
+      "passed": 32,
+      "log": "validation/scoped-unit.log"
+    },
+    {
+      "name": "built site inspector flows",
+      "passed": 11,
+      "log": "validation/site-smoke-final.log"
+    },
+    {
+      "name": "React StrictMode float ownership",
+      "passed": 2,
+      "log": "validation/react-float.log"
+    }
+  ],
+  "build": "PASS production; validation/build-final.log",
+  "typecheck": "PASS all 3; validation/typecheck-release.log",
+  "reportOpen": [
+    {
+      "file": "static-open-check-webkit.json",
+      "records": 76,
+      "errors": []
+    },
+    {
+      "file": "motion-open-check-webkit.json",
+      "records": 578,
+      "errors": []
+    },
+    {
+      "file": "static-open-check-chromium.json",
+      "records": 76,
+      "errors": []
+    },
+    {
+      "file": "motion-open-check-chromium.json",
+      "records": 578,
+      "errors": []
+    }
+  ],
+  "evidence": {
+    "comparisonImages": 576,
+    "normalSpeedClips": 288,
+    "independentAdoptedImages": 428,
+    "sourceHashesVerified": 592
+  },
+  "limitations": [
+    "Counts are separate scopes, not additive coverage. Navigation/table fixtures include unmodified tables.",
+    "Full npm test and full verify were not completed; scoped checks are listed. GitHub Actions completion not awaited.",
+    "Linux WebKit is not Safari hardware. No device-wide FPS guarantee.",
+    "Full arrival runs precede final offscreen/light-reset/SVG-height corrections; final all-author captures and short-height checks use frozen final source.",
+    "Independent review retains aesthetic reservations on Folio/Folded similarity and quieter narrow navigation."
+  ],
+  "performance": "performance-results.json"
+}

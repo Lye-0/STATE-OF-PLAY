@@ -105,3 +105,8 @@
 .sop-wb.sop-blueprint-file-context.sop-blueprint-file-context .wb-context-items[data-wb-compact=true] .wb-menu-glyph{width:23px;height:23px}
 .sop-wb.sop-blueprint-file-context.sop-blueprint-file-context .wb-context-items[data-wb-compact=true] .wb-menu-chevron svg{width:13px;height:13px}
 .sop-wb.sop-blueprint-file-context.sop-blueprint-file-context .wb-context-items[data-wb-compact=true] kbd{font-size:8px;line-height:1.3}
+
+/* Flow belongs to the actual stroke; descendants do not inherit a ticking phase. */
+.sop-wb.sop-blueprint-file-context.sop-blueprint-file-context{animation:none}
+.sop-wb.sop-blueprint-file-context.sop-blueprint-file-context .wb-context-items[data-wb-compact=true] .wb-scene-route{animation:c3-diagram-stroke 12s linear infinite;stroke-dashoffset:0}
+@keyframes c3-diagram-stroke{to{stroke-dashoffset:-90}}

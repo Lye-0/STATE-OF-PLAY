@@ -385,3 +385,17 @@
 
 /* Newly mounted actual route nodes take their first position without an entrance pile-up. */
 .sop-wb [data-nt-initial]{transition:none!important}
+/* A real scroller keeps its author palette, without platform arrows or a bright rail. */
+.sop-wb:not([class*="sop-lgc-"]) :is(.wb-command-dialog,.wb-command-list,.wb-context-panel,.wb-context-items,.wb-nav-dialog,.wb-nav-flyout){scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--wb-muted) 65%,transparent) transparent!important}
+.sop-wb:not([class*="sop-lgc-"]) :is(.wb-command-dialog,.wb-command-list,.wb-context-panel,.wb-context-items,.wb-nav-dialog,.wb-nav-flyout)::-webkit-scrollbar{width:7px;height:7px}
+.sop-wb:not([class*="sop-lgc-"]) :is(.wb-command-dialog,.wb-command-list,.wb-context-panel,.wb-context-items,.wb-nav-dialog,.wb-nav-flyout)::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--wb-muted) 48%,transparent);border:2px solid transparent;background-clip:padding-box;border-radius:10px}
+.sop-wb:not([class*="sop-lgc-"]) :is(.wb-command-dialog,.wb-command-list,.wb-context-panel,.wb-context-items,.wb-nav-dialog,.wb-nav-flyout)::-webkit-scrollbar-track{background:transparent}
+.sop-wb:not([class*="sop-lgc-"]) :is(.wb-command-dialog,.wb-command-list,.wb-context-panel,.wb-context-items,.wb-nav-dialog,.wb-nav-flyout)::-webkit-scrollbar-button{display:none;width:0;height:0}
+/* Mask only transient arrival overflow on axes whose actual content fits.
+   Long lists and authored horizontal rails remain scrollable throughout. */
+.sop-wb [data-wb-arriving=true][data-wb-clip-arrival-x=true]{overflow-x:clip!important}
+.sop-wb [data-wb-arriving=true][data-wb-clip-arrival-y=true]{overflow-y:clip!important}
+.sop-wb .wb-scene-map{overflow:hidden;contain:strict}
+/* Commit the initial selected pose before the authored entry flight starts.
+   This avoids a second, accidental CSS layout transition beneath that flight. */
+.sop-wb.sop-wb.sop-wb.sop-wb[data-wb-initializing=true] :is(.wb-command-list,.wb-context-items) *{transition:none!important}

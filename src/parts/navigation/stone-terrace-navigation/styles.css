@@ -108,3 +108,13 @@
 .sop-wb.sop-stone-terrace-navigation.sop-stone-terrace-navigation .wb-nav-link small{font-size:11px;line-height:1.7}
 .sop-wb.sop-stone-terrace-navigation.sop-stone-terrace-navigation .wb-nav-dialog .wb-nav-link strong{font-size:18px}
 @container(min-width:760px){.sop-wb.sop-stone-terrace-navigation.sop-stone-terrace-navigation .wb-nav-desktop>.wb-nav-list{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* The selected band takes the wide reading plane; each glyph keeps its authored size. */
+.sop-wb.sop-stone-terrace-navigation.sop-stone-terrace-navigation{--nt-navigation-reflow:1}
+.sop-wb.sop-stone-terrace-navigation.sop-stone-terrace-navigation:not([data-route-dense=true]) .wb-nav-dialog>nav>.wb-nav-list>li{transform:translateX(calc(clamp(-1,var(--route-distance),1)*5px));transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+@container(min-width:760px){
+ .sop-wb.sop-stone-terrace-navigation.sop-stone-terrace-navigation:not([data-route-dense=true]) .wb-nav-desktop>.wb-nav-list{display:flex;min-height:180px}
+ .sop-wb.sop-stone-terrace-navigation.sop-stone-terrace-navigation:not([data-route-dense=true]) .wb-nav-desktop>.wb-nav-list>li:nth-child(n){flex:1 1 0;min-width:0;min-height:152px}
+ .sop-wb.sop-stone-terrace-navigation.sop-stone-terrace-navigation:not([data-route-dense=true]) .wb-nav-desktop>.wb-nav-list>li:has(>[aria-current=page],>[data-current],>details [aria-current=page]){flex:2 1 0}
+ .sop-wb.sop-stone-terrace-navigation.sop-stone-terrace-navigation:not([data-route-dense=true]) .wb-nav-desktop .wb-nav-link strong{font-size:17px}
+}

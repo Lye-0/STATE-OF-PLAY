@@ -104,3 +104,7 @@
 .sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-items button[role][data-danger=true],
 .sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-items button[role][data-danger=true]:hover,
 .sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-items button[role][data-danger=true]:focus{background:var(--paper)}
+
+/* Animate only the three actual ribbons, not an inherited variable on the whole tree. */
+.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context{animation:none}
+.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-items[data-wb-compact=true] .wb-context-batch{animation:c3-ribbon-roll 10s ease-in-out infinite;animation-delay:calc(var(--wb-group-index)*-3.333s)}

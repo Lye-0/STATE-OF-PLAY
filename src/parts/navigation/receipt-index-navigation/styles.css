@@ -119,3 +119,10 @@
 
 /* Stable reading geometry; feedback follows the actual surface. */
 .sop-wb.sop-receipt-index-navigation.sop-receipt-index-navigation:not([data-route-dense=true]) .wb-nav-dialog .wb-nav-link strong,.sop-wb.sop-receipt-index-navigation.sop-receipt-index-navigation:not([data-route-dense=true]) .wb-nav-dialog .wb-nav-link[aria-current] strong{font-size:17px;line-height:1.5}
+
+/* The actual current receipt is fed to the reading edge; the paper stack keeps its height. */
+.sop-wb.sop-receipt-index-navigation.sop-receipt-index-navigation:not([data-route-dense=true]) .wb-nav-desktop>.wb-nav-list,.sop-wb.sop-receipt-index-navigation.sop-receipt-index-navigation:not([data-route-dense=true]) .wb-nav-dialog>nav>.wb-nav-list{padding-inline:14px}
+.sop-wb.sop-receipt-index-navigation.sop-receipt-index-navigation:not([data-route-dense=true]) .wb-nav-desktop>.wb-nav-list>li,.sop-wb.sop-receipt-index-navigation.sop-receipt-index-navigation:not([data-route-dense=true]) .wb-nav-dialog>nav>.wb-nav-list>li{transform:translateX(calc(clamp(-2,var(--route-distance),2)*7px));transition:transform .42s cubic-bezier(.2,.8,.2,1)}
+/* The real receipt number keeps the current reading edge visible after the feed settles. */
+.sop-wb.sop-receipt-index-navigation.sop-receipt-index-navigation .wb-nav-desktop>.wb-nav-list>li::before,.sop-wb.sop-receipt-index-navigation.sop-receipt-index-navigation .wb-nav-dialog>nav>.wb-nav-list>li::before{align-self:start;width:24px;height:22px;margin-top:16px;padding:3px 0;text-align:center;border-radius:2px;transition:background-color .24s,color .24s}
+.sop-wb.sop-receipt-index-navigation.sop-receipt-index-navigation .wb-nav-desktop>.wb-nav-list>li:has(>[aria-current=page],>[data-current])::before,.sop-wb.sop-receipt-index-navigation.sop-receipt-index-navigation .wb-nav-dialog>nav>.wb-nav-list>li:has(>[aria-current=page],>details [aria-current=page])::before{background:var(--wb-ink);color:var(--wb-bg)}

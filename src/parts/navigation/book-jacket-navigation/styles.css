@@ -100,8 +100,23 @@
 .sop-wb.sop-book-jacket-navigation.sop-book-jacket-navigation:is([data-nav-current-presentation=inline],[data-nav-current-presentation=window],[data-nav-current-presentation=crossing],[data-nav-current-presentation=return]) .wb-nav-foot{display:flex;min-height:0;padding:8px;font:11px/1.6 Arial,sans-serif}
 
 /* Stable reading geometry; feedback follows the actual surface. */
-.sop-wb.sop-book-jacket-navigation.sop-book-jacket-navigation:not([data-route-dense=true]) .wb-nav-desktop>.wb-nav-list>li:first-child,.sop-wb.sop-book-jacket-navigation.sop-book-jacket-navigation:not([data-route-dense=true]) .wb-nav-dialog>nav>.wb-nav-list>li:first-child{grid-column:1/-1}
-.sop-wb.sop-book-jacket-navigation.sop-book-jacket-navigation .wb-nav-list>li:first-child>.wb-nav-link strong{font-size:clamp(28px,4cqw,42px)}
+.sop-wb.sop-book-jacket-navigation.sop-book-jacket-navigation:not([data-route-dense=true]) .wb-nav-desktop>.wb-nav-list>li:has(>[aria-current=page],>[data-current],>details [aria-current=page]),.sop-wb.sop-book-jacket-navigation.sop-book-jacket-navigation:not([data-route-dense=true]) .wb-nav-dialog>nav>.wb-nav-list>li:has(>[aria-current=page],>[data-current],>details [aria-current=page]){grid-column:1/-1}
+.sop-wb.sop-book-jacket-navigation.sop-book-jacket-navigation .wb-nav-list>li:has(>[aria-current=page],>[data-current],>details [aria-current=page])>.wb-nav-link strong{font-size:clamp(28px,4cqw,42px)}
 .sop-wb.sop-book-jacket-navigation.sop-book-jacket-navigation .wb-nav-link{min-height:82px}
-.sop-wb.sop-book-jacket-navigation.sop-book-jacket-navigation .wb-nav-list>li:first-child>.wb-nav-link{min-height:112px}
-.sop-wb.sop-book-jacket-navigation.sop-book-jacket-navigation .wb-nav-dialog .wb-nav-list>li:first-child>.wb-nav-link strong{font-size:28px}
+.sop-wb.sop-book-jacket-navigation.sop-book-jacket-navigation .wb-nav-list>li:has(>[aria-current=page],>[data-current],>details [aria-current=page])>.wb-nav-link{min-height:112px}
+.sop-wb.sop-book-jacket-navigation.sop-book-jacket-navigation .wb-nav-dialog .wb-nav-list>li:has(>[aria-current=page],>[data-current],>details [aria-current=page])>.wb-nav-link strong{font-size:28px}
+
+/* Selection owns the reading feature; layout transfer does not scale the glyphs. */
+.sop-wb.sop-book-jacket-navigation.sop-book-jacket-navigation{--nt-navigation-reflow:1}
+.sop-wb.sop-book-jacket-navigation.sop-book-jacket-navigation:not([data-route-dense=true]) .wb-nav-list>li>.wb-nav-link strong{font-size:19px;line-height:1.5}
+.sop-wb.sop-book-jacket-navigation.sop-book-jacket-navigation .wb-nav-link,.sop-wb.sop-book-jacket-navigation.sop-book-jacket-navigation .wb-nav-disclosure{transition:background-color .28s,color .28s,box-shadow .28s}
+@media(max-width:520px){.sop-wb.sop-book-jacket-navigation.sop-book-jacket-navigation:not([data-route-dense=true]) .wb-nav-dialog .wb-nav-list>li>.wb-nav-link strong{font-size:16px}}
+
+.sop-wb.sop-book-jacket-navigation.sop-book-jacket-navigation:not([data-route-dense=true]) .wb-nav-desktop>.wb-nav-list>li:has(>[aria-current=page],>[data-current],>details [aria-current=page]),.sop-wb.sop-book-jacket-navigation.sop-book-jacket-navigation:not([data-route-dense=true]) .wb-nav-dialog>nav>.wb-nav-list>li:has(>[aria-current=page],>[data-current],>details [aria-current=page]){grid-row:1}
+
+.sop-wb.sop-book-jacket-navigation.sop-book-jacket-navigation:not([data-route-dense=true]) .wb-nav-desktop>.wb-nav-list>li>.wb-nav-link strong,.sop-wb.sop-book-jacket-navigation.sop-book-jacket-navigation:not([data-route-dense=true]) .wb-nav-dialog>nav>.wb-nav-list>li>.wb-nav-link strong{font-size:19px!important}
+@media(max-width:520px){.sop-wb.sop-book-jacket-navigation.sop-book-jacket-navigation:not([data-route-dense=true]) .wb-nav-desktop>.wb-nav-list>li>.wb-nav-link strong,.sop-wb.sop-book-jacket-navigation.sop-book-jacket-navigation:not([data-route-dense=true]) .wb-nav-dialog>nav>.wb-nav-list>li>.wb-nav-link strong{font-size:16px!important}}
+
+.sop-wb.sop-book-jacket-navigation.sop-book-jacket-navigation:not([data-route-dense=true]) .wb-nav-desktop>.wb-nav-list,.sop-wb.sop-book-jacket-navigation.sop-book-jacket-navigation:not([data-route-dense=true]) .wb-nav-dialog>nav>.wb-nav-list{grid-template-rows:112px 110px 62px}
+.sop-wb.sop-book-jacket-navigation.sop-book-jacket-navigation:not([data-route-dense=true]) .wb-nav-list>li>:is(.wb-nav-link,.wb-nav-disclosure),.sop-wb.sop-book-jacket-navigation.sop-book-jacket-navigation:not([data-route-dense=true]) .wb-nav-list>li>details>summary{height:100%;min-height:0}
+.sop-wb.sop-book-jacket-navigation.sop-book-jacket-navigation:not([data-route-dense=true]) .wb-nav-list>li:last-child:not(:has(>[aria-current=page],>[data-current],>details [aria-current=page])){grid-column:1/-1;grid-row:3}

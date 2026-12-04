@@ -111,9 +111,9 @@
 
 /* Stable reading geometry; feedback follows the actual surface. */
 .sop-wb.sop-letterhead-navigation.sop-letterhead-navigation:not([data-route-dense=true]) .wb-nav-desktop>.wb-nav-list>li:nth-child(n),.sop-wb.sop-letterhead-navigation.sop-letterhead-navigation:not([data-route-dense=true]) .wb-nav-dialog>nav>.wb-nav-list>li:nth-child(n){flex:1 1 40%;order:0}
-.sop-wb.sop-letterhead-navigation.sop-letterhead-navigation:not([data-route-dense=true]) .wb-nav-desktop>.wb-nav-list>li:first-child,.sop-wb.sop-letterhead-navigation.sop-letterhead-navigation:not([data-route-dense=true]) .wb-nav-dialog>nav>.wb-nav-list>li:first-child{flex-basis:100%}
+.sop-wb.sop-letterhead-navigation.sop-letterhead-navigation:not([data-route-dense=true]) .wb-nav-desktop>.wb-nav-list>li:has(>[aria-current=page],>[data-current],>details [aria-current=page]),.sop-wb.sop-letterhead-navigation.sop-letterhead-navigation:not([data-route-dense=true]) .wb-nav-dialog>nav>.wb-nav-list>li:has(>[aria-current=page],>[data-current],>details [aria-current=page]){flex-basis:100%}
 .sop-wb.sop-letterhead-navigation.sop-letterhead-navigation .wb-nav-link strong{font-size:20px}
-.sop-wb.sop-letterhead-navigation.sop-letterhead-navigation .wb-nav-list>li:first-child>.wb-nav-link strong{font-size:30px}
+.sop-wb.sop-letterhead-navigation.sop-letterhead-navigation .wb-nav-list>li:has(>[aria-current=page],>[data-current],>details [aria-current=page])>.wb-nav-link strong{font-size:30px}
 
 /* Stable reading geometry; feedback follows the actual surface. */
 .sop-wb.sop-letterhead-navigation.sop-letterhead-navigation .wb-nav-link small,.sop-wb.sop-letterhead-navigation.sop-letterhead-navigation .wb-nav-link:hover small,.sop-wb.sop-letterhead-navigation.sop-letterhead-navigation .wb-nav-link:focus-visible small{max-height:none;margin-top:6px;overflow:visible;transition:color 180ms ease-out}
@@ -126,3 +126,20 @@
 .sop-wb.sop-letterhead-navigation.sop-letterhead-navigation .wb-nav-dialog .wb-nav-link-copy{width:100%;min-width:0;flex:0 0 auto}
 .sop-wb.sop-letterhead-navigation.sop-letterhead-navigation .wb-nav-dialog .wb-nav-badge{align-self:start;margin:3px 0 0}
 .sop-wb.sop-letterhead-navigation.sop-letterhead-navigation .wb-nav-dialog .wb-nav-link strong,.sop-wb.sop-letterhead-navigation.sop-letterhead-navigation .wb-nav-dialog .wb-nav-link small{text-wrap:balance;line-break:strict}
+
+/* Selection owns the reading feature; layout transfer does not scale the glyphs. */
+.sop-wb.sop-letterhead-navigation.sop-letterhead-navigation{--nt-navigation-reflow:1}
+.sop-wb.sop-letterhead-navigation.sop-letterhead-navigation:not([data-route-dense=true]) .wb-nav-list>li>.wb-nav-link strong{font-size:19px;line-height:1.5}
+.sop-wb.sop-letterhead-navigation.sop-letterhead-navigation .wb-nav-link,.sop-wb.sop-letterhead-navigation.sop-letterhead-navigation .wb-nav-disclosure{transition:background-color .28s,color .28s,box-shadow .28s}
+@media(max-width:520px){.sop-wb.sop-letterhead-navigation.sop-letterhead-navigation:not([data-route-dense=true]) .wb-nav-dialog .wb-nav-list>li>.wb-nav-link strong{font-size:16px}}
+
+.sop-wb.sop-letterhead-navigation.sop-letterhead-navigation:not([data-route-dense=true]) .wb-nav-desktop>.wb-nav-list>li:has(>[aria-current=page],>[data-current],>details [aria-current=page]),.sop-wb.sop-letterhead-navigation.sop-letterhead-navigation:not([data-route-dense=true]) .wb-nav-dialog>nav>.wb-nav-list>li:has(>[aria-current=page],>[data-current],>details [aria-current=page]){grid-row:1}
+
+.sop-wb.sop-letterhead-navigation.sop-letterhead-navigation:not([data-route-dense=true]) .wb-nav-desktop>.wb-nav-list>li>.wb-nav-link strong,.sop-wb.sop-letterhead-navigation.sop-letterhead-navigation:not([data-route-dense=true]) .wb-nav-dialog>nav>.wb-nav-list>li>.wb-nav-link strong{font-size:19px!important}
+@media(max-width:520px){.sop-wb.sop-letterhead-navigation.sop-letterhead-navigation:not([data-route-dense=true]) .wb-nav-desktop>.wb-nav-list>li>.wb-nav-link strong,.sop-wb.sop-letterhead-navigation.sop-letterhead-navigation:not([data-route-dense=true]) .wb-nav-dialog>nav>.wb-nav-list>li>.wb-nav-link strong{font-size:16px!important}}
+
+.sop-wb.sop-letterhead-navigation.sop-letterhead-navigation:not([data-route-dense=true]) .wb-nav-desktop>.wb-nav-list,.sop-wb.sop-letterhead-navigation.sop-letterhead-navigation:not([data-route-dense=true]) .wb-nav-dialog>nav>.wb-nav-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:110px 100px 64px;gap:8px}
+.sop-wb.sop-letterhead-navigation.sop-letterhead-navigation:not([data-route-dense=true]) .wb-nav-desktop>.wb-nav-list>li:nth-child(n),.sop-wb.sop-letterhead-navigation.sop-letterhead-navigation:not([data-route-dense=true]) .wb-nav-dialog>nav>.wb-nav-list>li:nth-child(n){grid-area:auto;flex:none;order:0;min-width:0}
+.sop-wb.sop-letterhead-navigation.sop-letterhead-navigation:not([data-route-dense=true]) .wb-nav-desktop>.wb-nav-list>li:has(>[aria-current=page],>[data-current],>details [aria-current=page]),.sop-wb.sop-letterhead-navigation.sop-letterhead-navigation:not([data-route-dense=true]) .wb-nav-dialog>nav>.wb-nav-list>li:has(>[aria-current=page],>[data-current],>details [aria-current=page]){grid-column:1/-1;grid-row:1}
+.sop-wb.sop-letterhead-navigation.sop-letterhead-navigation:not([data-route-dense=true]) .wb-nav-list>li:last-child:not(:has(>[aria-current=page],>[data-current],>details [aria-current=page])){grid-column:1/-1;grid-row:3}
+.sop-wb.sop-letterhead-navigation.sop-letterhead-navigation:not([data-route-dense=true]) .wb-nav-list>li>.wb-nav-link,.sop-wb.sop-letterhead-navigation.sop-letterhead-navigation:not([data-route-dense=true]) .wb-nav-list>li>.wb-nav-disclosure{height:100%;min-height:0;padding:12px;gap:7px}

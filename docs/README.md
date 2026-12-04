@@ -4,8 +4,8 @@
 
 最新の2件を、比較画像・動画・検証記録を含む一式で保管しています。
 
-1. **４種類の操作・動き・デザイン再点検**： [比較HTML](interaction-refinement-2026-12-04/report.html) · [通常速度動画](interaction-refinement-2026-12-04/motion.html) · [変更と検証](interaction-refinement-2026-12-04/README.md)
-2. **ナビゲーション／テーブル・データグリッド**： [比較HTML](navigation-table-2026-12-04/report.html) · [実操作動画](navigation-table-2026-12-04/motion.html) · [変更と検証](navigation-table-2026-12-04/README.md)
+1. **３種類の開閉・負荷・選択の再点検**： [比較HTML](selection-motion-2026-12-04/report.html) · [通常速度動画](selection-motion-2026-12-04/motion.html) · [変更と検証](selection-motion-2026-12-04/README.md)
+2. **４種類の操作・動き・デザイン再点検**： [比較HTML](interaction-refinement-2026-12-04/report.html) · [通常速度動画](interaction-refinement-2026-12-04/motion.html) · [変更と検証](interaction-refinement-2026-12-04/README.md)
 
 古い報告は2026-12-04に整理しました。過去の内容はGit履歴から確認できます。
 

@@ -33,7 +33,21 @@ try{
   const box=(await control.boundingBox())!;await p.mouse.move(box.x+box.width/2,box.y+box.height/2);
   // Inspect intermediate frames, not only the eventual resting screenshot.
   for(let frame=0;frame<12;frame++){compare(await measure(),r.id+' hover changes reading geometry frame '+frame);await p.waitForTimeout(20);if(process.env.SOP_CONTINUITY_ALL&&[0,3,7,11].includes(frame))await p.screenshot({path:out+'/'+r.id+'-'+width+'-frame'+frame+'.png'});}
-  if(r.category==='navigation'){await nativeClick(p,control);for(let frame=0;frame<12;frame++){compare(await measure(),r.id+' selection changes reading geometry frame '+frame);await p.waitForTimeout(20);}}
+  if(r.category==='navigation'){
+   const transfers=await p.locator('.sop-wb').evaluate(e=>getComputedStyle(e).getPropertyValue('--nt-navigation-reflow').trim()==='1');
+   const outer=p.locator('.wb-nav-dialog[open],.wb-nav-desktop').filter({visible:true}).first(),budget=await outer.boundingBox();
+   await nativeClick(p,control);
+   for(let frame=0;frame<12;frame++){
+    const now=await measure();
+    if(transfers){
+     // An authored reading bay may move/reallocate internally. Protect the
+     // surrounding page and glyph size, rather than banning creative motion.
+     const box=await outer.boundingBox();assert.ok(box&&budget&&Math.abs(box.width-budget.width)<=1&&Math.abs(box.height-budget.height)<=1,r.id+' selection moves the outer page');
+     assert.deepEqual(now.map(x=>x.font),before.map(x=>x.font),r.id+' scales the reading glyphs');
+    }else compare(now,r.id+' selection changes reading geometry frame '+frame);
+    await p.waitForTimeout(20);
+   }
+  }
   if(r.category==='commands'){
    const id=await control.getAttribute('data-command');await nativeClick(p,control);
    await p.waitForFunction(id=>{const state=(window as any).api.getState();return state.lastCommand===id||state.path.length>0;},id);

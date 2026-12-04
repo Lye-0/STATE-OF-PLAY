@@ -769,7 +769,7 @@ HMRやページ再読み込みにより実行コンテキストが消えるこ�
 
 ## 2026-12-04 ナビゲーション・テーブル／データグリッド
 
-コマンド／右クリックの完了後、停止せず全96点（ナビ48・表48、A72/B24）を点検・修正した。最新は[比較HTML](navigation-table-2026-12-04/report.html)・[A72点の実操作144動画](navigation-table-2026-12-04/motion.html)・[変更と制約](navigation-table-2026-12-04/README.md)・[個別独立講評](navigation-table-2026-12-04/final-review.md)・[検証結果](navigation-table-2026-12-04/verification.json)。正式基準82f6aa84、実装確定先端e2eea822。
+コマンド／右クリックの完了後、停止せず全96点（ナビ48・表48、A72/B24）を点検・修正した。当時の報告は[比較HTML](https://github.com/Lye-0/STATE-OF-PLAY/blob/9dde2db3668a0ef1fe4bf0fe5ab11b3f4e2b3643/docs/navigation-table-2026-12-04/report.html)・[A72点の実操作144動画](https://github.com/Lye-0/STATE-OF-PLAY/blob/9dde2db3668a0ef1fe4bf0fe5ab11b3f4e2b3643/docs/navigation-table-2026-12-04/motion.html)・[変更と制約](https://github.com/Lye-0/STATE-OF-PLAY/blob/9dde2db3668a0ef1fe4bf0fe5ab11b3f4e2b3643/docs/navigation-table-2026-12-04/README.md)・[個別独立講評](https://github.com/Lye-0/STATE-OF-PLAY/blob/9dde2db3668a0ef1fe4bf0fe5ab11b3f4e2b3643/docs/navigation-table-2026-12-04/final-review.md)・[検証結果](https://github.com/Lye-0/STATE-OF-PLAY/blob/9dde2db3668a0ef1fe4bf0fe5ab11b3f4e2b3643/docs/navigation-table-2026-12-04/verification.json)。正式基準82f6aa84、実装確定先端e2eea822。
 
 A71/B4の作者ファイルを修正し、A1/B20を維持。Liquid Glass各2点（計4点）はデザイン修正から除外し、作者ファイル不変・両engineの修正前後32画像の画素一致を確認した。Aは実行先の軌道・非均等配分・活字の組み替え・実親子、実ソート列・実幅・実選択記録・読取り位置を構図と動きの核へ使い分けた。最終比較で近すぎたナビ4点を再構成し、狭幅子展開の隣候補のstretch、縮小カード内の3D当たり判定も実表示・操作で補正した。静かな表の近縁群は独立講評に残し、全点を別機構と認定してはいない。
 
@@ -789,3 +789,8 @@ Improvementへ実装と報告書をpush。コミット群は当該フォルダ�
 Windows Actionsの `lg-frost-button boxShadow did not begin returning` を受け、`test:liquid-glass:hover` の40ms後一回だけの判定を置き換えた。描画が遅れると正常な遷移でも開始前の値を読むため、実ポインターを外す前にブラウザ内のRAF観測を開始し、ホバー解除後の最初の変化を取得する。ボタン・リンク・ラジオ・アバター・評価の対象８点に適用。中間値がホバー／静止のどちらとも異なることと、最終的に静止値へ戻ることを検査する。
 
 80ms遅れて変化する検査用部品は通過し、transitionを除いた瞬間復帰と、値が固定された戻りなしは意図どおり拒否することも同じコマンドで確認。最終ソースで対象コマンドを連続２回、さらに実ギャラリーページのCPUをCDPで４倍低速化して１回通過。`typecheck:tools` も通過した。Liquid Glass本体・CSS・配布ソースは変更していない。Windows実機／Actionsの再実行完了は確認しておらず、全verifyの再実行も行っていない。
+
+
+## 2026-12-04：開く途中・展開負荷・現在地の動き
+
+[全144点の比較](selection-motion-2026-12-04/report.html)・[288条件の通常速度動画](selection-motion-2026-12-04/motion.html)・[変更と検証](selection-motion-2026-12-04/README.md)・[独立レビュー](selection-motion-2026-12-04/independent-review.md)。基準main9dde2db3。同一hover反復、SVG寸法の自己参照、AtlasのCSS浮遊samplingを整理し、浮遊を維持するWAAPI ownerへ変更。開く途中だけのoverflowを収め、長い実内容はスクロール可能なままにした。ナビは先頭固定を実現在地へ戻し、外枠と文字の寸法を守りながら内部の読み面を受け渡す。Receipt/Registerの停止後の現在地も実番号で明確化した。Liquid Glass各2点、計6点は作者変更対象外。古いナビ／表報告は最新2件の方針でGit履歴へ移した。検査件数・採用媒体・ソースSHA・未確認範囲は新報告のverificationと各manifestを参照。
