@@ -31,6 +31,13 @@ try {
   assert.equal(await page.locator('.probe').getAttribute('style'),style,'restore exact inline attributes');
   passed.push(sample.id);console.log('PASS contrast',sample.id);
  }
+ // Accessible names can accompany individually animated, aria-hidden glyphs.
+ await page.setContent('<button aria-label="Delete" style="color:#111;background:linear-gradient(90deg,#fff,#eee);padding:20px"><strong><span aria-hidden="true" style="color:#a3273d">Delete</span></strong></button>');
+ const glyphs=page.locator('strong');
+ await assert.rejects(()=>paintedTextContrast(page,glyphs),/no measurable text/);
+ const readable=await paintedTextContrast(page,glyphs,{includeAriaHidden:true});assert.equal(readable.length,1);assert.ok(readable[0].ratio>=4.5);passed.push('actual animated glyph color on gradient');
+ await page.locator('span').evaluate(e=>(e as HTMLElement).style.color='#eee');
+ assert.ok((await paintedTextContrast(page,glyphs,{includeAriaHidden:true}))[0].ratio<4.5,'aria-hidden visual glyphs must not evade contrast failures');passed.push('pale animated glyph rejected');
  // Inactive controls are exempt from text contrast; enabled labels are not.
  await page.setContent('<section data-part="inactive"><button disabled aria-current="page" style="opacity:.45;color:white;background:white">Inactive page</button></section>');
  assert.deepEqual(await lightSelectedContrast(page,['inactive']),{checked:0,failures:[]});passed.push('inactive control exemption');
@@ -52,6 +59,8 @@ try {
  await nativeClick(page,page.locator('button'));assert.equal(await page.evaluate(()=>(window as any).clicked),true);passed.push('native top-layer target');
  await page.setContent('<style>html{scroll-behavior:smooth}button{margin-top:1400px;width:180px;height:48px}</style><button>Below viewport</button><script>window.clicked=false;document.querySelector("button").onclick=e=>window.clicked=e.isTrusted</script>');
  await nativeClick(page,page.locator('button'));assert.equal(await page.evaluate(()=>(window as any).clicked),true);passed.push('target below a smooth-scrolling viewport');
+ await page.setContent('<style>.clip{overflow:hidden;width:50px;height:30px}dialog{width:300px;padding:30px}</style><div class="clip"><dialog><button>Escaped clipping</button></dialog></div><script>window.clicked=false;document.querySelector("button").onclick=e=>window.clicked=e.isTrusted;document.querySelector("dialog").showModal()</script>');
+ await nativeClick(page,page.locator('button'));assert.equal(await page.evaluate(()=>(window as any).clicked),true);passed.push('modal target escapes narrow clipping ancestor');
  console.log('PASS native pointer: moving, disabled, covered and modal targets');
  await page.setContent(`<iframe style="display:none" srcdoc='<div id="part-grid" aria-busy="true"></div>'></iframe>`);
  const frame=page.frames().find(f=>f!==page.mainFrame())!;

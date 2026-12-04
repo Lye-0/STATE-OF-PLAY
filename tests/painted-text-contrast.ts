@@ -4,12 +4,12 @@ import type {Locator, Page} from 'playwright';
  * A computed ancestor background cannot describe these surfaces. Hide only text
  * paint, preserve its layout, sample its glyph rectangles, and always restore it.
  */
-export async function paintedTextContrast(page: Page, targets: Locator) {
+export async function paintedTextContrast(page: Page, targets: Locator, options: {includeAriaHidden?: boolean} = {}) {
   const results: {text: string; ratio: number; minimum: number}[] = [];
   for (const target of await targets.all()) {
     if (!await target.evaluate(e => e.checkVisibility({checkOpacity: true, checkVisibilityCSS: true}))) continue;
     await target.scrollIntoViewIfNeeded();
-    const saved = await target.evaluate(e => {
+    const saved = await target.evaluate((e, includeAriaHidden) => {
       const canvas = document.createElement('canvas'), context = canvas.getContext('2d')!;
       const walker = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
       const nodes: {text: string; fg: number[]; minimum: number; rects: {x: number; y: number; width: number; height: number}[]}[] = [];
@@ -17,7 +17,7 @@ export async function paintedTextContrast(page: Page, targets: Locator) {
       let node: Node | null;
       while (node = walker.nextNode()) {
         const text = node.textContent?.trim(), parent = node.parentElement;
-        if (!text || !parent || parent.closest('[aria-hidden=true],:disabled,[aria-disabled=true]') || !parent.checkVisibility({checkOpacity: true, checkVisibilityCSS: true})) continue;
+        if (!text || !parent || parent.closest(':disabled,[aria-disabled=true]') || (!includeAriaHidden && parent.closest('[aria-hidden=true]')) || !parent.checkVisibility({checkOpacity: true, checkVisibilityCSS: true})) continue;
         for(let ancestor:Element|null=parent;ancestor;ancestor=ancestor.parentElement)if(Number(getComputedStyle(ancestor).opacity)!==1)throw new Error('Text opacity must settle to 1 before measuring actual paint: '+text+' / '+ancestor.className+' / '+getComputedStyle(ancestor).opacity);
         const range = document.createRange(); range.selectNodeContents(node);
         const rects = [...range.getClientRects()].filter(r => r.width > 0 && r.height > 0).map(r => ({x:r.x,y:r.y,width:r.width,height:r.height}));
@@ -35,7 +35,7 @@ export async function paintedTextContrast(page: Page, targets: Locator) {
         parent.style.setProperty('-webkit-text-stroke-color','transparent','important');
       }
       return {nodes, styles};
-    });
+    }, !!options.includeAriaHidden);
     try {
       if (!saved.nodes.length) throw new Error('Visible contrast target has no measurable text');
       const png = await page.screenshot();

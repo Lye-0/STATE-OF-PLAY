@@ -100,3 +100,7 @@
 .sop-wb.sop-ribbon-file-context.sop-ribbon-file-context:not([data-wb-open=true]){animation-play-state:paused!important}
 .sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-items[data-wb-compact=true] .wb-context-batch{animation:none;transform:perspective(900px) rotateY(calc(4deg*sin(calc(var(--wb-ribbon-phase) + var(--wb-group-index)*120deg)))) rotateZ(calc(.6deg*sin(calc(var(--wb-ribbon-phase) + var(--wb-group-index)*120deg))))}
 @property --wb-ribbon-phase{syntax:"<angle>";inherits:true;initial-value:0deg}@keyframes c3-ribbon-phase{to{--wb-ribbon-phase:360deg}}@media(prefers-reduced-motion:reduce){.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context{animation:none!important;--wb-ribbon-phase:0deg}}
+/* Keep the destructive label on the authored dark reading surface in every state. */
+.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-items button[role][data-danger=true],
+.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-items button[role][data-danger=true]:hover,
+.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-items button[role][data-danger=true]:focus{background:var(--paper)}

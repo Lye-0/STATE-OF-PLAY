@@ -207,9 +207,9 @@ try {
   const root=page.locator(`.sop-${part.id}`); await root.scrollIntoViewIfNeeded();
   if(part.category==='dropdowns') await root.locator('.sop-select-trigger').click();
   if(part.category==='contextmenus') await root.locator('.wb-context-open').click();
-  const selector:Record<string,string>={segments:'.sop-choice-item:not([data-selected=true]) .sop-choice-label',dropdowns:'.sop-select-option-copy small,.sop-select-caption',textboxes:'.sop-field-help',contextmenus:'[data-danger=true]',tables:'.wb-cell-badge[data-value=review]'};
-  const painted=['railcar-select','hex-bolster-select','relay-bank-segments','circuit-rail-segments','inspection-card-context'].includes(part.id);
-  const contrasts=painted?await paintedTextContrast(page,root.locator(selector[part.category])):await root.locator(selector[part.category]).evaluateAll(es=>{
+  const selector:Record<string,string>={segments:'.sop-choice-item:not([data-selected=true]) .sop-choice-label',dropdowns:'.sop-select-option-copy small,.sop-select-caption',textboxes:'.sop-field-help',contextmenus:'[data-danger=true] .wb-menu-copy strong',tables:'.wb-cell-badge[data-value=review]'};
+  const painted=part.category==='contextmenus'||['railcar-select','hex-bolster-select','relay-bank-segments','circuit-rail-segments','inspection-card-context'].includes(part.id);
+  const contrasts=painted?await paintedTextContrast(page,root.locator(selector[part.category]),{includeAriaHidden:part.category==='contextmenus'}):await root.locator(selector[part.category]).evaluateAll(es=>{
    const canvas=document.createElement('canvas'); canvas.width=canvas.height=1; const context=canvas.getContext('2d')!;
    const color=(value:string)=>{context.clearRect(0,0,1,1);context.fillStyle=value;context.fillRect(0,0,1,1);return [...context.getImageData(0,0,1,1).data].map((v,i)=>i===3?v/255:v)};
    const mix=(a:number[],b:number[])=>a.slice(0,3).map((v,i)=>v*a[3]+b[i]*(1-a[3])).concat(1);
@@ -224,6 +224,15 @@ try {
   });
   assert.ok(contrasts.length>0,part.id+' expected text is visible');
   contrastFailures.push(...contrasts.filter(c=>c.ratio<4.5).map(c=>({id:part.id,...c})));
+  if(part.category==='contextmenus'){
+   const action=root.locator('[data-danger=true]'),label=action.locator('.wb-menu-copy strong');
+   for(const state of ['hover','focus'] as const){
+    if(state==='hover')await action.hover();else await action.focus();
+    const samples=await paintedTextContrast(page,label,{includeAriaHidden:true});
+    assert.ok(samples.length>0,part.id+' '+state+' danger glyphs must be measured');
+    contrastFailures.push(...samples.filter(c=>c.ratio<4.5).map(c=>({id:part.id+' / '+state,...c})));
+   }
+  }
   if(['dropdowns','contextmenus'].includes(part.category))await page.keyboard.press('Escape');
  }
  console.log((contrastFailures.length?'FAIL':'PASS')+' descriptions, danger actions and Review badges contrast: '+JSON.stringify(contrastFailures));
