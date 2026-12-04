@@ -1,6 +1,6 @@
-# Folded Register Table
+# Comparator Transfer
 
-検索帯から12pxの折り返しでデータ面へ続く台帳。上の見出し帯と表本体を分け、行の内容には装飾を重ねない。
+実際に並べ替える列が見出しと全値を伴い、先頭の比較窓へ受け渡される。
 
 ## 組み込み
 本体フォルダーを既存のコンポーネント置き場へ配置してください。Reactは`FoldedRegisterTable`、通常サイトは`init(root, options)`を使用します。CSSとinternalの必要ファイルを一緒に配置してください。デモ文言やデータは変更できます。examplesとpreviewは実行時に不要です。
@@ -28,3 +28,6 @@
 
 実表・列幅・検索・選択・ページ送りを保持します。非選択でも選択情報の領域を同寸予約し、文字とnative押面を動かしません。狭幅の表は専用の横スクロールで読みます。
 <!-- /design-renewal -->
+
+## 比較列
+`comparisonFirst`は既定で`true`。実sort列を先頭へ移し、見出し・値・colgroupを同じ列IDで並べ替えます。元のrowsとcolumnsを変更せず、manual/controlledの要求値も確定済みの状態へ従います。`false`で元の列順を保てます。

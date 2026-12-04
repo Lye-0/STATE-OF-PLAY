@@ -1,6 +1,6 @@
-# Archive Ledger Table
+# Page Archive
 
-保管帳簿のデータ。左の背と上の索引を持ち、表の行は細い横罫で読みやすく固定する。
+左の実ページ索引から同じ列軸へ、薄い記録面を連続して送る。
 
 ## 組み込み
 本体フォルダーを既存のコンポーネント置き場へ配置してください。Reactは`ArchiveLedgerTable`、通常サイトは`init(root, options)`を使用します。CSSとinternalの必要ファイルを一緒に配置してください。デモ文言やデータは変更できます。examplesとpreviewは実行時に不要です。

@@ -1,15 +1,15 @@
 {
   "id": "folded-register-table",
-  "name": "Folded Register Table",
+  "name": "Comparator Transfer",
   "category": "tables",
-  "description": "薄い折り返しで検索と一覧をつなぐ、紙の登録表。",
+  "description": "実際に並べ替える列が見出しと全値を伴い、先頭の比較窓へ受け渡される。",
   "designType": "A",
-  "tagline": "薄い折り返しで検索と一覧をつなぐ、紙の登録表",
-  "motion": "STATE / MATERIAL",
+  "tagline": "実際に並べ替える列が見出しと全値を伴い、先頭の比較窓へ受け渡される",
+  "motion": "DATA / EXPRESSION",
   "order": 5672,
-  "version": "1.2.0",
-  "material": "FOLDED REGISTER TABLE",
-  "accent": "192,216,201",
+  "version": "1.2.1",
+  "material": "COMPARATOR TRANSFER",
+  "accent": "184,198,195",
   "componentName": "FoldedRegisterTable",
   "runtime": "CSS + native DOM",
   "workbench": {
@@ -17,7 +17,7 @@
   },
   "tags": [
     "EXPANSION-50",
-    "Folded Register Table",
+    "Comparator Transfer",
     "NAVIGATOR"
   ],
   "related": [],
@@ -56,6 +56,11 @@
       "loading / error",
       "boolean / string",
       "読込中・失敗表示。仮想スクロールやセル編集は含みません。"
+    ],
+    [
+      "comparisonFirst",
+      "boolean",
+      "実sort列を先頭の比較窓へ移す。既定true。"
     ]
   ],
   "features": [

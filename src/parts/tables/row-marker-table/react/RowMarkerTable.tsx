@@ -3,7 +3,7 @@ import React from 'react';
 import {TableView,type TableProps} from '../../../../shared/workbench/table-view';
 import '../styles.css';
 export type { TableProps as RowMarkerTableProps };
-/** 選択行に短い位置印を置き、長いデータ表でも読取位置を失わない。 */
+/** 実行の表示番号と読む交点を拡げ、実セルを同じ列軸の読取りレンズにする。 */
 export default function RowMarkerTable(props:TableProps) {
- return <TableView {...props} skin="row-marker-table" />;
+ return <TableView {...props} rowNumbers={props.rowNumbers ?? true} skin="row-marker-table" />;
 }
