@@ -783,3 +783,9 @@ Improvementへ実装と報告書をpush。コミット群は当該フォルダ�
 ## 2026-12-04：４種類の動き・読み取り再点検
 
 [全192点の比較と検証](interaction-refinement-2026-12-04/report.html)・[通常速度動画](interaction-refinement-2026-12-04/motion.html)・[変更内容](interaction-refinement-2026-12-04/README.md)。コマンド／メニューのDOM保持、押下の局所応答、ナビの読み取り面積、表の情報密度と見出し構成を修正。Liquid Glass各2点は作者変更対象外。詳細な範囲と未確認事項は新報告のverification.jsonへ記録。旧コマンド報告は最新２件の保管方針に従いGit履歴へ移した。
+
+## 2026-12-04：Liquid Glass hover CIの固定時間判定
+
+Windows Actionsの `lg-frost-button boxShadow did not begin returning` を受け、`test:liquid-glass:hover` の40ms後一回だけの判定を置き換えた。描画が遅れると正常な遷移でも開始前の値を読むため、実ポインターを外す前にブラウザ内のRAF観測を開始し、ホバー解除後の最初の変化を取得する。ボタン・リンク・ラジオ・アバター・評価の対象８点に適用。中間値がホバー／静止のどちらとも異なることと、最終的に静止値へ戻ることを検査する。
+
+80ms遅れて変化する検査用部品は通過し、transitionを除いた瞬間復帰と、値が固定された戻りなしは意図どおり拒否することも同じコマンドで確認。最終ソースで対象コマンドを連続２回、さらに実ギャラリーページのCPUをCDPで４倍低速化して１回通過。`typecheck:tools` も通過した。Liquid Glass本体・CSS・配布ソースは変更していない。Windows実機／Actionsの再実行完了は確認しておらず、全verifyの再実行も行っていない。

@@ -4,6 +4,7 @@ import {createRequire} from 'node:module';
 import {preview} from 'vite';
 import {ROOT} from '../scripts/catalog.ts';
 import {selectCategory} from './gallery-ready.ts';
+import {hoverReturn} from './hover-return.ts';
 
 const require=createRequire(import.meta.url),{chromium}=require(process.env.PLAYWRIGHT_PATH??'playwright') as typeof import('playwright');
 const server=await preview({root:ROOT,base:'/STATE-OF-PLAY/',preview:{host:'127.0.0.1',port:0}});
@@ -12,6 +13,30 @@ const page=await browser.newPage({viewport:{width:1440,height:960}});
 page.setDefaultTimeout(120000);
 
 try{
+  // The observer must tolerate a late first frame without accepting a snap or
+  // a surface that never returns. These are real :hover / pointer transitions.
+  const fixture=await browser.newPage();
+  try{
+    await fixture.setContent('<style>body{margin:80px}.sample{width:80px;height:60px;background:#345;transform:translateX(0);transition:transform .3s linear .08s}.sample:hover{transform:translateX(8px)}</style><div data-part="return-fixture"><div class="sample"></div></div>');
+    const target=fixture.locator('.sample');
+    const enter=async()=>{
+      await fixture.mouse.move(0,0);
+      const rest=await target.evaluate(el=>getComputedStyle(el).transform);
+      await target.hover();
+      await target.evaluate(async el=>{getComputedStyle(el).transform;await Promise.all(el.getAnimations().map(a=>a.finished));});
+      return{rest,held:await target.evaluate(el=>getComputedStyle(el).transform)};
+    };
+    let pose=await enter();
+    await hoverReturn(fixture,target,'transform',pose.rest,pose.held);
+    pose=await enter();
+    await target.evaluate(el=>(el as HTMLElement).style.transition='none');
+    await assert.rejects(hoverReturn(fixture,target,'transform',pose.rest,pose.held),/snapped back/);
+    pose=await enter();
+    await target.evaluate((el,held)=>(el as HTMLElement).style.transform=held,pose.held);
+    await assert.rejects(hoverReturn(fixture,target,'transform',pose.rest,pose.held,{timeout:250}),/did not begin returning/);
+    console.log('PASS hover observer tolerates a delayed first change and rejects snapped/stuck returns');
+  }finally{await fixture.close();}
+
   await page.goto(server.resolvedUrls!.local[0],{waitUntil:'commit'});
   await page.waitForFunction(()=>document.documentElement.classList.contains('site-ready'));
   await selectCategory(page,'toggles');
@@ -60,9 +85,7 @@ try{
     await page.mouse.move(box.x+box.width*.65,box.y+box.height*.55);
     await page.waitForTimeout(400);const hoveredValue=await value();
     assert.notEqual(hoveredValue,before,`${test.id} should react to hover`);
-    await page.mouse.move(0,0);await page.waitForTimeout(40);const returningValue=await value();
-    assert.notEqual(returningValue,before,`${test.id} ${test.property} snapped back on leave`);
-    assert.notEqual(returningValue,hoveredValue,`${test.id} ${test.property} did not begin returning`);
+    await hoverReturn(page,target,test.property,before,hoveredValue,{name:test.id});
   }
   console.log('PASS glass button, link, radio, and avatar hover return');
 
@@ -75,8 +98,7 @@ try{
     const box=await unit.boundingBox();assert.ok(box);
     await page.mouse.move(box.x+box.width/2,box.y+box.height/2);await page.waitForTimeout(450);
     const hoveredFilter=await filter();assert.notEqual(hoveredFilter,before,`${id} should react to hover`);
-    await page.mouse.move(0,0);await page.waitForTimeout(40);
-    const returningFilter=await filter();assert.notEqual(returningFilter,before,`${id} filter snapped back on leave`);
+    await hoverReturn(page,star,'filter',before,hoveredFilter,{name:id});
   }
   console.log('PASS glass rating filter returns smoothly');
 } finally {
