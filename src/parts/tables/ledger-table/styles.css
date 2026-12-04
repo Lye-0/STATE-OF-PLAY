@@ -18,3 +18,20 @@
 /* Actual review status remains readable on the light reading surface. */
 .sop-wb.sop-ledger-table .wb-cell-badge[data-value=review]{background:#ebe0c5;color:#66512b;border-color:#a28b5f77}
 @media(forced-colors:active){.sop-wb.sop-ledger-table .wb-cell-badge[data-value=review]{background:Canvas;color:CanvasText;border-color:CanvasText}}
+
+/* Stable reading geometry; feedback follows the actual surface. */
+.sop-wb.sop-ledger-table.sop-ledger-table .wb-th-content{position:relative}
+.sop-wb.sop-ledger-table.sop-ledger-table .nt-column-measure{position:absolute;inset:auto 10px 2px auto;display:block;min-width:0;padding:0;font:9px/1.4 ui-monospace,monospace;opacity:0;pointer-events:none;transition:opacity 140ms ease-out}
+.sop-wb.sop-ledger-table.sop-ledger-table th:has(.wb-column-resizer:is(:hover,:focus-visible,:active)) .nt-column-measure{opacity:1}
+.sop-wb.sop-ledger-table.sop-ledger-table .wb-column-resizer::before{opacity:.35;transition:opacity 140ms ease-out}
+.sop-wb.sop-ledger-table.sop-ledger-table .wb-column-resizer:is(:hover,:focus-visible,:active)::before{opacity:1}
+.sop-wb.sop-ledger-table.sop-ledger-table .wb-th-content button{overflow-wrap:normal;word-break:normal;line-height:1.5;gap:6px}
+.sop-wb.sop-ledger-table.sop-ledger-table .wb-sort-glyph{flex:none;width:12px}
+.sop-wb.sop-ledger-table.sop-ledger-table .wb-data-heading h3{max-width:100%;line-height:1.4}
+.sop-wb.sop-ledger-table.sop-ledger-table .wb-select-cell{padding-block:6px}
+.sop-wb.sop-ledger-table.sop-ledger-table .nt-check-target{min-height:44px;min-width:32px}
+.sop-wb.sop-ledger-table.sop-ledger-table input[type=checkbox]{cursor:pointer}
+.sop-wb.sop-ledger-table.sop-ledger-table td{font-variant-numeric:tabular-nums}
+.sop-wb.sop-ledger-table.sop-ledger-table .wb-data-toolbar{align-items:center}
+.sop-wb.sop-ledger-table.sop-ledger-table .wb-data-selection[hidden]{display:none}
+.sop-wb.sop-ledger-table.sop-ledger-table .wb-status-badge{white-space:nowrap}

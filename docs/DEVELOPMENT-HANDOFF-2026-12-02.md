@@ -759,7 +759,7 @@ HMRやページ再読み込みにより実行コンテキストが消えるこ�
 
 ## 2026-12-04 Aの構図・操作を再構成
 
-最新は[全96点の比較](command-context-creative-2026-12-04/report.html)・[全A74点の実操作動画](command-context-creative-2026-12-04/motion.html)・[変更内容](command-context-creative-2026-12-04/README.md)・[検証結果](command-context-creative-2026-12-04/verification.json)・[最終独立レビュー](command-context-creative-2026-12-04/final-review.md)。基準6def6d3a、実装の確定先端a300761e。A71点を再構成し、静かなA3点とB22点の作者意匠を維持。Liquid Glass各2点は修正対象外。
+当時の報告は[全96点の比較](https://github.com/Lye-0/STATE-OF-PLAY/blob/1b62638e0b376ff7f239e603a5f3aed457c39181/docs/command-context-creative-2026-12-04/report.html)・[全A74点の実操作動画](https://github.com/Lye-0/STATE-OF-PLAY/blob/1b62638e0b376ff7f239e603a5f3aed457c39181/docs/command-context-creative-2026-12-04/motion.html)・[変更内容](https://github.com/Lye-0/STATE-OF-PLAY/blob/1b62638e0b376ff7f239e603a5f3aed457c39181/docs/command-context-creative-2026-12-04/README.md)・[検証結果](https://github.com/Lye-0/STATE-OF-PLAY/blob/1b62638e0b376ff7f239e603a5f3aed457c39181/docs/command-context-creative-2026-12-04/verification.json)・[最終独立レビュー](https://github.com/Lye-0/STATE-OF-PLAY/blob/1b62638e0b376ff7f239e603a5f3aed457c39181/docs/command-context-creative-2026-12-04/final-review.md)。基準6def6d3a、実装の確定先端a300761e。A71点を再構成し、静かなA3点とB22点の作者意匠を維持。Liquid Glass各2点は修正対象外。
 
 色違いをAの核にせず、実候補の配置、長短の鍵、分類面、回転選択、横送り、活字、実親子からの展開へ違いを持たせた。多い操作は読めるスクロール面へ切り替え、重複readoutを退避。変形するAのパネルはResizeObserverで画面内へ収める。B/Liquid Glassではこのobserverを作らず、close/destroyで停止・解放する。旧検査の固定サイズ条件は、今回許容する面の伸縮と矛盾するため、実当たり判定・可読な操作面・viewport内という不変条件へ更新した。
 
@@ -778,3 +778,8 @@ A71/B4の作者ファイルを修正し、A1/B20を維持。Liquid Glass各2点�
 HTML29ファイルは各2MB未満、画像・動画を内包。両engine/JS有無で開封・画像decode・全144動画の実再生と末尾読込みを確認。管理下Chromiumのfile://拒否とHTML破損は区別し、ローカル開封・再生はWebKitでも確認した。最終1024ソースと採用144録画の作者4＋共有ランタイム6の1440照合に不一致なし。録画の連続4fps像による独立審美レビューと、実時間全編/全フレームの評価は区別する。
 
 Improvementへ実装と報告書をpush。コミット群は当該フォルダのsource-commits.jsonとGit履歴を参照。SafariはLinux WebKitによる確認で、iPhone/iPad/macOS実機、全体verify、push後Actionsは未確認。今回の後に着手する別カテゴリの指示はまだない。
+
+
+## 2026-12-04：４種類の動き・読み取り再点検
+
+[全192点の比較と検証](interaction-refinement-2026-12-04/report.html)・[通常速度動画](interaction-refinement-2026-12-04/motion.html)・[変更内容](interaction-refinement-2026-12-04/README.md)。コマンド／メニューのDOM保持、押下の局所応答、ナビの読み取り面積、表の情報密度と見出し構成を修正。Liquid Glass各2点は作者変更対象外。詳細な範囲と未確認事項は新報告のverification.jsonへ記録。旧コマンド報告は最新２件の保管方針に従いGit履歴へ移した。

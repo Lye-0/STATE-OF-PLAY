@@ -132,3 +132,15 @@
 
 .sop-wb.sop-stepped-list-command.sop-stepped-list-command .wb-command-list[data-wb-compact=true]:is([data-wb-item-count="1"],[data-wb-item-count="2"]){min-height:0;max-height:260px;grid-auto-rows:auto;align-content:start}
 .sop-wb.sop-stepped-list-command.sop-stepped-list-command .wb-command-list[data-wb-compact=true]:is([data-wb-item-count="1"],[data-wb-item-count="2"]) .wb-command-option{min-height:100px;grid-row:auto;translate:none}
+
+/* Stable reading geometry; feedback follows the actual surface. */
+.sop-wb.sop-stepped-list-command.sop-stepped-list-command .wb-command-list[data-wb-compact=true]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+.sop-wb.sop-stepped-list-command.sop-stepped-list-command .wb-command-list[data-wb-compact=true] .wb-command-option,.sop-wb.sop-stepped-list-command.sop-stepped-list-command .wb-command-list[data-wb-compact=true] .wb-command-option[aria-selected=true]{flex:none;min-height:140px;transition-property:transform,box-shadow!important}
+.sop-wb.sop-stepped-list-command.sop-stepped-list-command .wb-command-list[data-wb-compact=true] .wb-command-option small,.sop-wb.sop-stepped-list-command.sop-stepped-list-command .wb-command-list[data-wb-compact=true] .wb-command-option[aria-selected=true] small{display:block;font-size:11px;margin-top:8px}
+
+/* Stable reading geometry; feedback follows the actual surface. */
+.sop-wb.sop-stepped-list-command.sop-stepped-list-command .wb-command-list[data-wb-compact=true]{grid-template-columns:repeat(6,minmax(0,1fr))}
+.sop-wb.sop-stepped-list-command.sop-stepped-list-command .wb-command-list[data-wb-compact=true] .wb-command-option{grid-column:span 2}
+.sop-wb.sop-stepped-list-command.sop-stepped-list-command .wb-command-list[data-wb-compact=true] .wb-command-option:nth-of-type(4){grid-column:span 3}
+.sop-wb.sop-stepped-list-command.sop-stepped-list-command .wb-command-list[data-wb-compact=true] .wb-command-option:nth-of-type(6){grid-column:span 1}
+@media(max-width:480px){.sop-wb.sop-stepped-list-command.sop-stepped-list-command .wb-command-list[data-wb-compact=true]{grid-template-columns:repeat(2,minmax(0,1fr))}.sop-wb.sop-stepped-list-command.sop-stepped-list-command .wb-command-list[data-wb-compact=true] .wb-command-option:nth-of-type(n){grid-column:span 1}}

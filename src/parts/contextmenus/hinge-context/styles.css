@@ -94,3 +94,11 @@
 .sop-wb.sop-hinge-context.sop-hinge-context .wb-context-items[data-wb-compact=true] button[role]{margin-block:4px}
 
 .sop-wb.sop-hinge-context.sop-hinge-context{--wb-response:hinge}
+
+/* Stable reading geometry; feedback follows the actual surface. */
+.sop-wb.sop-hinge-context.sop-hinge-context .wb-context-batch{transition:transform 260ms cubic-bezier(.22,1,.36,1),box-shadow 220ms ease-out;background-clip:padding-box}
+
+/* Stable reading geometry; feedback follows the actual surface. */
+.sop-wb.sop-hinge-context.sop-hinge-context .wb-context-items[data-wb-compact=true] .wb-context-batch{transform:rotateY(-3deg);transition:transform 260ms cubic-bezier(.22,1,.36,1),box-shadow 220ms ease-out}
+.sop-wb.sop-hinge-context.sop-hinge-context .wb-context-items[data-wb-compact=true] .wb-context-batch:first-of-type{transform:rotateY(-3deg)}
+.sop-wb.sop-hinge-context.sop-hinge-context .wb-context-items[data-wb-compact=true] .wb-context-batch:has(:focus){transform:rotateY(0deg)}

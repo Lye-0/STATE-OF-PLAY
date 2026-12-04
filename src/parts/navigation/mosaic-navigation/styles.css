@@ -60,14 +60,13 @@
 
 .sop-wb.sop-mosaic-navigation.sop-mosaic-navigation{--nt-navigation-reflow:1}.sop-wb.sop-mosaic-navigation.sop-mosaic-navigation .wb-navigation-frame{border:0;background:none;padding:0}.sop-wb.sop-mosaic-navigation.sop-mosaic-navigation .wb-nav-brand{padding:8px 0}
 .sop-wb.sop-mosaic-navigation.sop-mosaic-navigation .wb-nav-desktop>.wb-nav-list,.sop-wb.sop-mosaic-navigation.sop-mosaic-navigation .wb-nav-dialog>nav>.wb-nav-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.sop-wb.sop-mosaic-navigation.sop-mosaic-navigation .wb-nav-desktop>.wb-nav-list>li:has(>[aria-current]),.sop-wb.sop-mosaic-navigation.sop-mosaic-navigation .wb-nav-desktop>.wb-nav-list>li:has(>[data-current]),.sop-wb.sop-mosaic-navigation.sop-mosaic-navigation .wb-nav-dialog>nav>.wb-nav-list>li:has(>[aria-current]){grid-column:span 2;grid-row:span 2}
 .sop-wb.sop-mosaic-navigation.sop-mosaic-navigation .wb-nav-link,.sop-wb.sop-mosaic-navigation.sop-mosaic-navigation .wb-nav-disclosure{height:100%;min-height:90px;display:flex;flex-direction:column;align-items:start;background:#263338;padding:18px;border-radius:4px;transition:background .3s}
-.sop-wb.sop-mosaic-navigation.sop-mosaic-navigation .wb-nav-link[aria-current],.sop-wb.sop-mosaic-navigation.sop-mosaic-navigation .wb-nav-disclosure[data-current]{background:#b4c9c4;color:#233638;justify-content:end;min-height:180px}.sop-wb.sop-mosaic-navigation.sop-mosaic-navigation .wb-nav-link[aria-current] strong{font-size:32px;letter-spacing:-.05em}.sop-wb.sop-mosaic-navigation.sop-mosaic-navigation .wb-nav-link[aria-current] :is(small,.wb-nav-link-icon,.wb-nav-badge){color:#425e5e}
-.sop-wb.sop-mosaic-navigation.sop-mosaic-navigation .wb-nav-dialog .wb-nav-link{min-height:76px;padding:12px}.sop-wb.sop-mosaic-navigation.sop-mosaic-navigation .wb-nav-dialog .wb-nav-link strong{font-size:14px}.sop-wb.sop-mosaic-navigation.sop-mosaic-navigation .wb-nav-dialog .wb-nav-link[aria-current] strong{font-size:26px}.sop-wb.sop-mosaic-navigation.sop-mosaic-navigation .wb-nav-dialog .wb-nav-link small{display:none}
+.sop-wb.sop-mosaic-navigation.sop-mosaic-navigation .wb-nav-link[aria-current],.sop-wb.sop-mosaic-navigation.sop-mosaic-navigation .wb-nav-disclosure[data-current]{background:#b4c9c4;color:#233638}.sop-wb.sop-mosaic-navigation.sop-mosaic-navigation .wb-nav-link[aria-current] :is(small,.wb-nav-link-icon,.wb-nav-badge){color:#425e5e}
+.sop-wb.sop-mosaic-navigation.sop-mosaic-navigation .wb-nav-dialog .wb-nav-link{min-height:76px;padding:12px}.sop-wb.sop-mosaic-navigation.sop-mosaic-navigation .wb-nav-dialog .wb-nav-link strong{font-size:14px}.sop-wb.sop-mosaic-navigation.sop-mosaic-navigation .wb-nav-dialog .wb-nav-link small{display:none}
 .sop-wb.sop-mosaic-navigation.sop-mosaic-navigation .wb-nav-flyout[data-nav-inline=true]{border:0;border-radius:3px;background:#263338}.sop-wb.sop-mosaic-navigation.sop-mosaic-navigation .wb-nav-flyout .wb-nav-link{flex-direction:row;min-height:60px}
 
 /* NT individual refinement */
-@container(max-width:420px){.sop-wb.sop-mosaic-navigation.sop-mosaic-navigation .wb-nav-dialog>nav>.wb-nav-list{grid-template-columns:1fr 1fr}.sop-wb.sop-mosaic-navigation.sop-mosaic-navigation .wb-nav-dialog>nav>.wb-nav-list>li:has(>[aria-current]){grid-column:1/-1;grid-row:auto}.sop-wb.sop-mosaic-navigation.sop-mosaic-navigation .wb-nav-dialog .wb-nav-link[aria-current]{min-height:110px}.sop-wb.sop-mosaic-navigation.sop-mosaic-navigation .wb-nav-dialog .wb-nav-disclosure{font-size:14px;padding:12px 8px;min-height:70px}}
+@container(max-width:420px){.sop-wb.sop-mosaic-navigation.sop-mosaic-navigation .wb-nav-dialog>nav>.wb-nav-list{grid-template-columns:1fr 1fr}.sop-wb.sop-mosaic-navigation.sop-mosaic-navigation .wb-nav-dialog .wb-nav-disclosure{font-size:14px;padding:12px 8px;min-height:70px}}
 .sop-wb.sop-mosaic-navigation.sop-mosaic-navigation .wb-nav-dialog .wb-nav-link-icon{display:none}
 
 
@@ -75,7 +74,7 @@
 .sop-wb.sop-mosaic-navigation.sop-mosaic-navigation .wb-nav-desktop>.wb-nav-list:has(>li>.wb-nav-flyout[data-nav-inline=true])>li>:is(.wb-nav-link,.wb-nav-disclosure){height:auto;min-height:90px}
 .sop-wb.sop-mosaic-navigation.sop-mosaic-navigation .wb-nav-badge{margin:0}
 
-@media(max-width:420px){.sop-wb.sop-mosaic-navigation.sop-mosaic-navigation .wb-nav-dialog{padding:14px}.sop-wb.sop-mosaic-navigation.sop-mosaic-navigation .wb-nav-dialog .wb-nav-disclosure,.sop-wb.sop-mosaic-navigation.sop-mosaic-navigation .wb-nav-dialog .wb-nav-mobile-group summary{font-size:14px;padding-inline:8px;gap:5px}.sop-wb.sop-mosaic-navigation.sop-mosaic-navigation .wb-nav-dialog .wb-nav-disclosure>svg:first-child{display:none}.sop-wb.sop-mosaic-navigation.sop-mosaic-navigation .wb-nav-dialog .wb-nav-link strong{font-size:14px}.sop-wb.sop-mosaic-navigation.sop-mosaic-navigation .wb-nav-dialog .wb-nav-link[aria-current] strong{font-size:26px}}
+@media(max-width:420px){.sop-wb.sop-mosaic-navigation.sop-mosaic-navigation .wb-nav-dialog{padding:14px}.sop-wb.sop-mosaic-navigation.sop-mosaic-navigation .wb-nav-dialog .wb-nav-disclosure,.sop-wb.sop-mosaic-navigation.sop-mosaic-navigation .wb-nav-dialog .wb-nav-mobile-group summary{font-size:14px;padding-inline:8px;gap:5px}.sop-wb.sop-mosaic-navigation.sop-mosaic-navigation .wb-nav-dialog .wb-nav-disclosure>svg:first-child{display:none}.sop-wb.sop-mosaic-navigation.sop-mosaic-navigation .wb-nav-dialog .wb-nav-link strong{font-size:14px}}
 
 .sop-wb.sop-mosaic-navigation.sop-mosaic-navigation[data-nt-motion=off] *,.sop-wb.sop-mosaic-navigation.sop-mosaic-navigation[data-nt-motion=off] *::before,.sop-wb.sop-mosaic-navigation.sop-mosaic-navigation[data-nt-motion=off] *::after{transition:none!important;animation:none!important}
 
@@ -84,7 +83,7 @@
 .sop-wb.sop-mosaic-navigation.sop-mosaic-navigation[data-route-dense=true] .wb-nav-desktop>.wb-nav-list,.sop-wb.sop-mosaic-navigation.sop-mosaic-navigation[data-route-dense=true] .wb-nav-dialog>nav>.wb-nav-list{display:flex;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:4px;height:auto;min-height:0;padding:0;max-width:100%}
 .sop-wb.sop-mosaic-navigation.sop-mosaic-navigation[data-route-dense=true] .wb-nav-desktop>.wb-nav-list>li,.sop-wb.sop-mosaic-navigation.sop-mosaic-navigation[data-route-dense=true] .wb-nav-dialog>nav>.wb-nav-list>li{display:block;grid-area:auto;flex:0 0 auto;width:100%;margin:0;padding:0;translate:none;min-height:0}
 .sop-wb.sop-mosaic-navigation.sop-mosaic-navigation[data-route-dense=true] .wb-nav-desktop>.wb-nav-list>li>:is(.wb-nav-link,.wb-nav-disclosure),.sop-wb.sop-mosaic-navigation.sop-mosaic-navigation[data-route-dense=true] .wb-nav-dialog>nav>.wb-nav-list>li>:is(.wb-nav-link,.wb-nav-disclosure){min-height:58px;height:auto;padding:12px;flex-direction:row;width:100%}
-.sop-wb.sop-mosaic-navigation.sop-mosaic-navigation[data-route-dense=true] .wb-nav-link strong{font-size:17px}.sop-wb.sop-mosaic-navigation.sop-mosaic-navigation[data-route-dense=true] .wb-nav-link[aria-current] strong{font-size:25px}
+.sop-wb.sop-mosaic-navigation.sop-mosaic-navigation[data-route-dense=true] .wb-nav-link strong{font-size:17px}
 
 .sop-wb.sop-mosaic-navigation.sop-mosaic-navigation .wb-navigation-frame{padding:20px}
 .sop-wb.sop-mosaic-navigation.sop-mosaic-navigation .wb-nav-link,.sop-wb.sop-mosaic-navigation.sop-mosaic-navigation .wb-nav-disclosure{transition-property:translate,transform,padding,min-height,border-radius,scale,box-shadow}
@@ -93,3 +92,11 @@
 .sop-wb.sop-mosaic-navigation.sop-mosaic-navigation .wb-nav-current-window,.sop-wb.sop-mosaic-navigation.sop-mosaic-navigation .wb-nav-mobile-window{min-width:0;grid-column:1/-1}
 
 .sop-wb.sop-mosaic-navigation.sop-mosaic-navigation:is([data-nav-current-presentation=inline],[data-nav-current-presentation=window],[data-nav-current-presentation=crossing],[data-nav-current-presentation=return]) .wb-nav-foot{display:flex;min-height:0;padding:8px;font:11px/1.6 Arial,sans-serif}
+
+/* Stable reading geometry; feedback follows the actual surface. */
+.sop-wb.sop-mosaic-navigation.sop-mosaic-navigation:not([data-route-dense=true]) .wb-nav-desktop>.wb-nav-list>li:first-child{grid-column:span 2;grid-row:span 2}
+.sop-wb.sop-mosaic-navigation.sop-mosaic-navigation:not([data-route-dense=true]) .wb-nav-dialog>nav>.wb-nav-list>li:first-child{grid-column:1/-1;grid-row:auto}
+.sop-wb.sop-mosaic-navigation.sop-mosaic-navigation .wb-nav-link{height:100%;min-height:120px}
+.sop-wb.sop-mosaic-navigation.sop-mosaic-navigation .wb-nav-link strong{font-size:18px}
+.sop-wb.sop-mosaic-navigation.sop-mosaic-navigation .wb-nav-list>li:first-child>.wb-nav-link strong{font-size:30px}
+.sop-wb.sop-mosaic-navigation.sop-mosaic-navigation .wb-nav-disclosure[data-current]::after{font-size:18px}

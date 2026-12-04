@@ -127,3 +127,11 @@
 .sop-wb.sop-shelf-command.sop-shelf-command .wb-command-list[data-wb-compact=false] .wb-command-option>kbd,.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-list[data-wb-compact=false] .wb-command-next{grid-column:3;grid-row:1;align-self:center;justify-self:end;max-width:9ch}
 
 .sop-wb.sop-shelf-command.sop-shelf-command{--wb-response:hinge}
+
+/* Stable reading geometry; feedback follows the actual surface. */
+.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-batch{transition:transform 260ms cubic-bezier(.22,1,.36,1),box-shadow 220ms ease-out;background-clip:padding-box}
+
+/* Stable reading geometry; feedback follows the actual surface. */
+.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-list[data-wb-compact=true] .wb-command-batch{transform:rotateX(4deg);transition:transform 260ms cubic-bezier(.22,1,.36,1),box-shadow 220ms ease-out}
+.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-list[data-wb-compact=true] .wb-command-batch:first-of-type{transform:rotateX(4deg)}
+.sop-wb.sop-shelf-command.sop-shelf-command .wb-command-list[data-wb-compact=true] .wb-command-batch:has([aria-selected=true]){transform:rotateY(0deg)}

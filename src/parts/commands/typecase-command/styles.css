@@ -135,3 +135,7 @@
 .sop-wb.sop-typecase-command.sop-typecase-command .wb-command-list[data-wb-compact=true] .wb-command-option{transform:none;box-shadow:inset 0 -3px #78988255,0 5px 8px #4f695729;--wb-arrive-turn:0deg}
 .sop-wb.sop-typecase-command.sop-typecase-command .wb-command-list[data-wb-compact=true] .wb-command-copy strong{font-size:25px;letter-spacing:-.07em}
 .sop-wb.sop-typecase-command.sop-typecase-command .wb-command-list[data-wb-compact=true] .wb-command-option[aria-selected=true]{background:linear-gradient(130deg,#f7f8ed,#dce9d8);box-shadow:inset 0 -1px #78988255,inset 0 3px 9px #8aa98f26}
+
+/* Stable reading geometry; feedback follows the actual surface. */
+.sop-wb.sop-typecase-command.sop-typecase-command .wb-command-list[data-wb-compact=true] .wb-command-option::after{content:"";inset:8px;background:none;border-block:1px solid #6c8c7599;opacity:0;transform:scaleX(.45);transform-origin:left center;transition:transform 240ms cubic-bezier(.22,1,.36,1),opacity 180ms ease-out;pointer-events:none}
+.sop-wb.sop-typecase-command.sop-typecase-command .wb-command-list[data-wb-compact=true] .wb-command-option[aria-selected=true]::after{opacity:.7;transform:scaleX(1)}

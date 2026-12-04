@@ -132,3 +132,11 @@
 .sop-wb.sop-folded-command.sop-folded-command{--wb-response:hinge}
 
 .sop-wb.sop-folded-command.sop-folded-command .wb-command-list[data-wb-compact=true] .wb-command-batch:not(:has(>.wb-command-group)){grid-template-columns:repeat(2,minmax(0,1fr))}
+
+/* Stable reading geometry; feedback follows the actual surface. */
+.sop-wb.sop-folded-command.sop-folded-command .wb-command-batch{transition:transform 260ms cubic-bezier(.22,1,.36,1),box-shadow 220ms ease-out;background-clip:padding-box}
+
+/* Stable reading geometry; feedback follows the actual surface. */
+.sop-wb.sop-folded-command.sop-folded-command .wb-command-list[data-wb-compact=true] .wb-command-batch{transform:rotateY(-4deg);transition:transform 260ms cubic-bezier(.22,1,.36,1),box-shadow 220ms ease-out}
+.sop-wb.sop-folded-command.sop-folded-command .wb-command-list[data-wb-compact=true] .wb-command-batch:first-of-type{transform:rotateY(-4deg)}
+.sop-wb.sop-folded-command.sop-folded-command .wb-command-list[data-wb-compact=true] .wb-command-batch:has([aria-selected=true]){transform:rotateY(0deg)}

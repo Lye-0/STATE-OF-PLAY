@@ -98,3 +98,33 @@
 /* Selection actions occupy their own row; the search field keeps its hit area. */
 .sop-wb.sop-inspection-grid-table.sop-inspection-grid-table .wb-data-toolbar{display:grid;grid-template-columns:minmax(0,1fr)}
 .sop-wb.sop-inspection-grid-table.sop-inspection-grid-table .wb-table-search{width:100%;box-sizing:border-box}
+
+/* Stable reading geometry; feedback follows the actual surface. */
+.sop-wb.sop-inspection-grid-table.sop-inspection-grid-table .wb-th-content{position:relative}
+.sop-wb.sop-inspection-grid-table.sop-inspection-grid-table .nt-column-measure{position:absolute;inset:auto 10px 2px auto;display:block;min-width:0;padding:0;font:9px/1.4 ui-monospace,monospace;opacity:0;pointer-events:none;transition:opacity 140ms ease-out}
+.sop-wb.sop-inspection-grid-table.sop-inspection-grid-table th:has(.wb-column-resizer:is(:hover,:focus-visible,:active)) .nt-column-measure{opacity:1}
+.sop-wb.sop-inspection-grid-table.sop-inspection-grid-table .wb-column-resizer::before{opacity:.35;transition:opacity 140ms ease-out}
+.sop-wb.sop-inspection-grid-table.sop-inspection-grid-table .wb-column-resizer:is(:hover,:focus-visible,:active)::before{opacity:1}
+.sop-wb.sop-inspection-grid-table.sop-inspection-grid-table .wb-th-content button{overflow-wrap:normal;word-break:normal;line-height:1.5;gap:6px}
+.sop-wb.sop-inspection-grid-table.sop-inspection-grid-table .wb-sort-glyph{flex:none;width:12px}
+.sop-wb.sop-inspection-grid-table.sop-inspection-grid-table .wb-data-heading h3{max-width:100%;line-height:1.4}
+.sop-wb.sop-inspection-grid-table.sop-inspection-grid-table .wb-select-cell{padding-block:6px}
+.sop-wb.sop-inspection-grid-table.sop-inspection-grid-table .nt-check-target{min-height:44px;min-width:32px}
+.sop-wb.sop-inspection-grid-table.sop-inspection-grid-table input[type=checkbox]{cursor:pointer}
+.sop-wb.sop-inspection-grid-table.sop-inspection-grid-table td{font-variant-numeric:tabular-nums}
+.sop-wb.sop-inspection-grid-table.sop-inspection-grid-table .wb-data-toolbar{align-items:center}
+.sop-wb.sop-inspection-grid-table.sop-inspection-grid-table .wb-data-selection[hidden]{display:none}
+.sop-wb.sop-inspection-grid-table.sop-inspection-grid-table .wb-status-badge{white-space:nowrap}
+
+
+/* Stable reading geometry; feedback follows the actual surface. */
+.sop-wb.sop-inspection-grid-table.sop-inspection-grid-table{--wb-bg:#eeede8;--wb-surface:#f8f7f3;--wb-ink:#333b3f;--wb-muted:#606c70;--wb-accent:#597681;--wb-line:#70818a35}
+.sop-wb.sop-inspection-grid-table.sop-inspection-grid-table .wb-data-frame{background:var(--wb-bg);border:1px solid var(--wb-line);border-radius:8px;box-shadow:none}
+.sop-wb.sop-inspection-grid-table.sop-inspection-grid-table .wb-data-heading{padding:20px 18px 8px}
+.sop-wb.sop-inspection-grid-table.sop-inspection-grid-table .wb-data-heading h3{font:500 21px/1.4 Arial,sans-serif;letter-spacing:-.02em}
+.sop-wb.sop-inspection-grid-table.sop-inspection-grid-table table{border-spacing:0}
+.sop-wb.sop-inspection-grid-table.sop-inspection-grid-table th{background:var(--wb-surface);padding:0;border-bottom:1px solid var(--wb-line)}
+.sop-wb.sop-inspection-grid-table.sop-inspection-grid-table .wb-th-content{min-height:46px;background:none;border:0}
+.sop-wb.sop-inspection-grid-table.sop-inspection-grid-table td{background:var(--wb-surface);padding-block:12px}
+.sop-wb.sop-inspection-grid-table.sop-inspection-grid-table .wb-column-controls{background:#e3e6e3;border-inline-start:1px solid var(--wb-line);padding:16px}
+.sop-wb.sop-inspection-grid-table.sop-inspection-grid-table .wb-column-controls input{background:var(--wb-surface);border-color:var(--wb-line);color:var(--wb-ink)}

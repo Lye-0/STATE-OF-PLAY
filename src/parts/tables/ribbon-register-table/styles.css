@@ -78,3 +78,27 @@
 /* Selection actions occupy their own row; the search field keeps its hit area. */
 .sop-wb.sop-ribbon-register-table.sop-ribbon-register-table .wb-data-toolbar{display:grid;grid-template-columns:minmax(0,1fr)}
 .sop-wb.sop-ribbon-register-table.sop-ribbon-register-table .wb-table-search{width:100%;box-sizing:border-box}
+
+/* Stable reading geometry; feedback follows the actual surface. */
+.sop-wb.sop-ribbon-register-table.sop-ribbon-register-table .wb-th-content{position:relative}
+.sop-wb.sop-ribbon-register-table.sop-ribbon-register-table .nt-column-measure{position:absolute;inset:auto 10px 2px auto;display:block;min-width:0;padding:0;font:9px/1.4 ui-monospace,monospace;opacity:0;pointer-events:none;transition:opacity 140ms ease-out}
+.sop-wb.sop-ribbon-register-table.sop-ribbon-register-table th:has(.wb-column-resizer:is(:hover,:focus-visible,:active)) .nt-column-measure{opacity:1}
+.sop-wb.sop-ribbon-register-table.sop-ribbon-register-table .wb-column-resizer::before{opacity:.35;transition:opacity 140ms ease-out}
+.sop-wb.sop-ribbon-register-table.sop-ribbon-register-table .wb-column-resizer:is(:hover,:focus-visible,:active)::before{opacity:1}
+.sop-wb.sop-ribbon-register-table.sop-ribbon-register-table .wb-th-content button{overflow-wrap:normal;word-break:normal;line-height:1.5;gap:6px}
+.sop-wb.sop-ribbon-register-table.sop-ribbon-register-table .wb-sort-glyph{flex:none;width:12px}
+.sop-wb.sop-ribbon-register-table.sop-ribbon-register-table .wb-data-heading h3{max-width:100%;line-height:1.4}
+.sop-wb.sop-ribbon-register-table.sop-ribbon-register-table .wb-select-cell{padding-block:6px}
+.sop-wb.sop-ribbon-register-table.sop-ribbon-register-table .nt-check-target{min-height:44px;min-width:32px}
+.sop-wb.sop-ribbon-register-table.sop-ribbon-register-table input[type=checkbox]{cursor:pointer}
+.sop-wb.sop-ribbon-register-table.sop-ribbon-register-table td{font-variant-numeric:tabular-nums}
+.sop-wb.sop-ribbon-register-table.sop-ribbon-register-table .wb-data-toolbar{align-items:center}
+.sop-wb.sop-ribbon-register-table.sop-ribbon-register-table .wb-data-selection[hidden]{display:none}
+.sop-wb.sop-ribbon-register-table.sop-ribbon-register-table .wb-status-badge{white-space:nowrap}
+
+
+/* Stable reading geometry; feedback follows the actual surface. */
+.sop-wb.sop-ribbon-register-table.sop-ribbon-register-table td,.sop-wb.sop-ribbon-register-table.sop-ribbon-register-table tr[data-selected=true] td,.sop-wb.sop-ribbon-register-table.sop-ribbon-register-table tbody tr[data-reading-row] td[data-column-focus],.sop-wb.sop-ribbon-register-table.sop-ribbon-register-table td[data-order-source]{font-size:14px;padding-block:12px;letter-spacing:0;transition:background-color 180ms ease-out}
+.sop-wb.sop-ribbon-register-table.sop-ribbon-register-table .wb-cell-text,.sop-wb.sop-ribbon-register-table.sop-ribbon-register-table td[data-order-source] .wb-cell-text,.sop-wb.sop-ribbon-register-table.sop-ribbon-register-table tr[data-selected=true] .wb-cell-text{font-size:inherit;letter-spacing:inherit}
+.sop-wb.sop-ribbon-register-table.sop-ribbon-register-table td[data-first-column],.sop-wb.sop-ribbon-register-table.sop-ribbon-register-table tr[data-selected=true] td[data-first-column]{font-size:15px}
+.sop-wb.sop-ribbon-register-table.sop-ribbon-register-table .wb-select-cell,.sop-wb.sop-ribbon-register-table.sop-ribbon-register-table tr[data-selected=true] .wb-select-cell{padding-block:6px}

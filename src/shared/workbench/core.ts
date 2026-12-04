@@ -137,6 +137,31 @@ export function selectionPlane(viewport:HTMLElement,current?:HTMLElement){
  viewport.style.setProperty('--wb-selection-height',`${r.height/scale}px`);
 }
 
+/** Retain actual controls, focus and transition progress when only their state changes. */
+export function updateItemMarkup(scope:HTMLElement,html:string){
+ const template=document.createElement('template');template.innerHTML=html;
+ // Scene decoration is runtime-owned and is not a child in the content template.
+ const map=scope.querySelector(':scope>.wb-scene-map');map?.remove();
+ const key=(node:Element)=>node.getAttribute('data-command')??node.getAttribute('data-menu-action');
+ const patch=(parent:Node,next:Node)=>{
+  const previous=[...parent.childNodes],incoming=[...next.childNodes];
+  incoming.forEach((node,index)=>{
+   const old=previous[index];
+   if(!old){parent.appendChild(node);return;}
+   if(old.nodeType!==node.nodeType||(old instanceof Element&&node instanceof Element&&(old.tagName!==node.tagName||key(old)!==key(node)))){old.replaceWith(node);return;}
+   if(old instanceof HTMLElement&&node instanceof HTMLElement){
+    for(const attr of [...old.attributes])if(attr.name!=='style'&&!node.hasAttribute(attr.name))old.removeAttribute(attr.name);
+    for(const attr of [...node.attributes])if(attr.name==='style'){for(const property of node.style)old.style.setProperty(property,node.style.getPropertyValue(property));}else if(old.getAttribute(attr.name)!==attr.value)old.setAttribute(attr.name,attr.value);
+    patch(old,node);
+   }else if(old.nodeType===Node.TEXT_NODE){if(old.textContent!==node.textContent)old.textContent=node.textContent;}
+   else if(old instanceof Element&&node instanceof Element&&old.outerHTML!==node.outerHTML)old.replaceWith(node);
+  });
+  previous.slice(incoming.length).forEach(node=>node.remove());
+ };
+ patch(scope,template.content);
+ if(map)scope.prepend(map);
+}
+
 /** Carry an unchanged item's loop phase through keyed content updates (checks, busy state, filtering). */
 export function preserveItemMotion(scope:HTMLElement){
  const saved=new Map<string,{time:number;delay:number;running:boolean}>(),at=performance.now();

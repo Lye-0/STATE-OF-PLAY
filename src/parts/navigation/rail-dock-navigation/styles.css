@@ -61,7 +61,7 @@
 .sop-wb.sop-rail-dock-navigation.sop-rail-dock-navigation .wb-navigation-frame{border:0;background:none;padding:0}.sop-wb.sop-rail-dock-navigation.sop-rail-dock-navigation .wb-nav-desktop>.wb-nav-list{display:flex;gap:0;border-bottom:1px solid var(--wb-line);padding-bottom:16px}
 .sop-wb.sop-rail-dock-navigation.sop-rail-dock-navigation .wb-nav-desktop>.wb-nav-list>li{flex:1;margin-inline-end:-1px;translate:0 calc(clamp(0,var(--route-distance-abs),4)*4px);transition:translate .6s cubic-bezier(.2,.8,.2,1)}
 .sop-wb.sop-rail-dock-navigation.sop-rail-dock-navigation .wb-nav-link,.sop-wb.sop-rail-dock-navigation.sop-rail-dock-navigation .wb-nav-disclosure{min-height:100px;height:100%;padding:18px 14px;flex-direction:column;align-items:start;background:linear-gradient(#a4c7c21b,#a4c7c205);border:1px solid var(--wb-line);border-radius:0}
-.sop-wb.sop-rail-dock-navigation.sop-rail-dock-navigation .wb-nav-link[aria-current],.sop-wb.sop-rail-dock-navigation.sop-rail-dock-navigation .wb-nav-disclosure[data-current]{background:#344a4c;border-top:2px solid var(--wb-accent)}.sop-wb.sop-rail-dock-navigation.sop-rail-dock-navigation .wb-nav-link[aria-current] strong{font-size:25px}
+.sop-wb.sop-rail-dock-navigation.sop-rail-dock-navigation .wb-nav-link[aria-current],.sop-wb.sop-rail-dock-navigation.sop-rail-dock-navigation .wb-nav-disclosure[data-current]{background:#344a4c;border-top:2px solid var(--wb-accent)}
 .sop-wb.sop-rail-dock-navigation.sop-rail-dock-navigation .wb-nav-dialog>nav>.wb-nav-list{display:flex;flex-direction:column;gap:0}.sop-wb.sop-rail-dock-navigation.sop-rail-dock-navigation .wb-nav-dialog .wb-nav-link{min-height:64px;flex-direction:row}.sop-wb.sop-rail-dock-navigation.sop-rail-dock-navigation .wb-nav-dialog [aria-current=page]{background:#344a4c}.sop-wb.sop-rail-dock-navigation.sop-rail-dock-navigation .wb-nav-flyout .wb-nav-link{min-height:58px;flex-direction:row;border:0}
 @container(max-width:560px){.sop-wb.sop-rail-dock-navigation.sop-rail-dock-navigation .wb-nav-desktop>.wb-nav-list{flex-direction:column}.sop-wb.sop-rail-dock-navigation.sop-rail-dock-navigation .wb-nav-desktop>.wb-nav-list>li{translate:0 0}.sop-wb.sop-rail-dock-navigation.sop-rail-dock-navigation .wb-nav-link,.sop-wb.sop-rail-dock-navigation.sop-rail-dock-navigation .wb-nav-disclosure{flex-direction:row;min-height:64px}}
 
@@ -72,7 +72,7 @@
 .sop-wb.sop-rail-dock-navigation.sop-rail-dock-navigation .wb-nav-desktop>.wb-nav-list:has(>li>.wb-nav-flyout[data-nav-inline=true])>li>:is(.wb-nav-link,.wb-nav-disclosure){height:auto;min-height:90px}
 .sop-wb.sop-rail-dock-navigation.sop-rail-dock-navigation .wb-nav-badge{margin:0}
 
-@media(max-width:420px){.sop-wb.sop-rail-dock-navigation.sop-rail-dock-navigation .wb-nav-dialog{padding:14px}.sop-wb.sop-rail-dock-navigation.sop-rail-dock-navigation .wb-nav-dialog .wb-nav-disclosure,.sop-wb.sop-rail-dock-navigation.sop-rail-dock-navigation .wb-nav-dialog .wb-nav-mobile-group summary{font-size:14px;padding-inline:8px;gap:5px}.sop-wb.sop-rail-dock-navigation.sop-rail-dock-navigation .wb-nav-dialog .wb-nav-disclosure>svg:first-child{display:none}.sop-wb.sop-rail-dock-navigation.sop-rail-dock-navigation .wb-nav-dialog .wb-nav-link strong{font-size:14px}.sop-wb.sop-rail-dock-navigation.sop-rail-dock-navigation .wb-nav-dialog .wb-nav-link[aria-current] strong{font-size:26px}}
+@media(max-width:420px){.sop-wb.sop-rail-dock-navigation.sop-rail-dock-navigation .wb-nav-dialog{padding:14px}.sop-wb.sop-rail-dock-navigation.sop-rail-dock-navigation .wb-nav-dialog .wb-nav-disclosure,.sop-wb.sop-rail-dock-navigation.sop-rail-dock-navigation .wb-nav-dialog .wb-nav-mobile-group summary{font-size:14px;padding-inline:8px;gap:5px}.sop-wb.sop-rail-dock-navigation.sop-rail-dock-navigation .wb-nav-dialog .wb-nav-disclosure>svg:first-child{display:none}.sop-wb.sop-rail-dock-navigation.sop-rail-dock-navigation .wb-nav-dialog .wb-nav-link strong{font-size:14px}}
 
 .sop-wb.sop-rail-dock-navigation.sop-rail-dock-navigation[data-nt-motion=off] *,.sop-wb.sop-rail-dock-navigation.sop-rail-dock-navigation[data-nt-motion=off] *::before,.sop-wb.sop-rail-dock-navigation.sop-rail-dock-navigation[data-nt-motion=off] *::after{transition:none!important;animation:none!important}
 
@@ -81,7 +81,7 @@
 .sop-wb.sop-rail-dock-navigation.sop-rail-dock-navigation[data-route-dense=true] .wb-nav-desktop>.wb-nav-list,.sop-wb.sop-rail-dock-navigation.sop-rail-dock-navigation[data-route-dense=true] .wb-nav-dialog>nav>.wb-nav-list{display:flex;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:4px;height:auto;min-height:0;padding:0;max-width:100%}
 .sop-wb.sop-rail-dock-navigation.sop-rail-dock-navigation[data-route-dense=true] .wb-nav-desktop>.wb-nav-list>li,.sop-wb.sop-rail-dock-navigation.sop-rail-dock-navigation[data-route-dense=true] .wb-nav-dialog>nav>.wb-nav-list>li{display:block;grid-area:auto;flex:0 0 auto;width:100%;margin:0;padding:0;translate:none;min-height:0}
 .sop-wb.sop-rail-dock-navigation.sop-rail-dock-navigation[data-route-dense=true] .wb-nav-desktop>.wb-nav-list>li>:is(.wb-nav-link,.wb-nav-disclosure),.sop-wb.sop-rail-dock-navigation.sop-rail-dock-navigation[data-route-dense=true] .wb-nav-dialog>nav>.wb-nav-list>li>:is(.wb-nav-link,.wb-nav-disclosure){min-height:58px;height:auto;padding:12px;flex-direction:row;width:100%}
-.sop-wb.sop-rail-dock-navigation.sop-rail-dock-navigation[data-route-dense=true] .wb-nav-link strong{font-size:17px}.sop-wb.sop-rail-dock-navigation.sop-rail-dock-navigation[data-route-dense=true] .wb-nav-link[aria-current] strong{font-size:25px}
+.sop-wb.sop-rail-dock-navigation.sop-rail-dock-navigation[data-route-dense=true] .wb-nav-link strong{font-size:17px}
 
 .sop-wb.sop-rail-dock-navigation.sop-rail-dock-navigation .wb-navigation-frame{padding:20px}
 .sop-wb.sop-rail-dock-navigation.sop-rail-dock-navigation .wb-nav-link,.sop-wb.sop-rail-dock-navigation.sop-rail-dock-navigation .wb-nav-disclosure{transition-property:translate,transform,padding,min-height,border-radius,scale,box-shadow}
@@ -93,3 +93,12 @@
 
 /* Keep small current-route copy readable on the illuminated face. */
 .sop-wb.sop-rail-dock-navigation.sop-rail-dock-navigation .wb-nav-link[aria-current] small{color:#c1cfcd}
+
+/* Stable reading geometry; feedback follows the actual surface. */
+.sop-wb.sop-rail-dock-navigation.sop-rail-dock-navigation .wb-nav-link strong,.sop-wb.sop-rail-dock-navigation.sop-rail-dock-navigation .wb-nav-link[aria-current] strong{font-size:19px;line-height:1.5;letter-spacing:0}
+.sop-wb.sop-rail-dock-navigation.sop-rail-dock-navigation .wb-nav-link,.sop-wb.sop-rail-dock-navigation.sop-rail-dock-navigation .wb-nav-disclosure,.sop-wb.sop-rail-dock-navigation.sop-rail-dock-navigation .wb-nav-link[aria-current],.sop-wb.sop-rail-dock-navigation.sop-rail-dock-navigation .wb-nav-disclosure[data-current]{min-height:100px;padding:16px;box-sizing:border-box}
+.sop-wb.sop-rail-dock-navigation.sop-rail-dock-navigation .wb-nav-disclosure[data-current]::after{font-size:17px;line-height:1.5}
+.sop-wb.sop-rail-dock-navigation.sop-rail-dock-navigation .wb-nav-dialog .wb-nav-link,.sop-wb.sop-rail-dock-navigation.sop-rail-dock-navigation .wb-nav-dialog .wb-nav-link[aria-current]{height:auto;min-height:88px;padding:14px}
+.sop-wb.sop-rail-dock-navigation.sop-rail-dock-navigation .wb-nav-dialog .wb-nav-link strong{font-size:17px}
+.sop-wb.sop-rail-dock-navigation.sop-rail-dock-navigation .wb-nav-dialog .wb-nav-mobile-group .wb-nav-link,.sop-wb.sop-rail-dock-navigation.sop-rail-dock-navigation .wb-nav-flyout .wb-nav-link{min-height:56px;padding:10px 12px}
+.sop-wb.sop-rail-dock-navigation.sop-rail-dock-navigation .wb-nav-dialog .wb-nav-mobile-group .wb-nav-link strong,.sop-wb.sop-rail-dock-navigation.sop-rail-dock-navigation .wb-nav-flyout .wb-nav-link strong{font-size:15px}

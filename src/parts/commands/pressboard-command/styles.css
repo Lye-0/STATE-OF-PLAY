@@ -131,3 +131,9 @@
 .sop-wb.sop-pressboard-command.sop-pressboard-command .wb-command-list[data-wb-compact=true]:is([data-wb-item-count="1"],[data-wb-item-count="2"]) .wb-command-option{min-height:100px;grid-row:auto;translate:none}
 
 .sop-wb.sop-pressboard-command.sop-pressboard-command{--wb-response:ripple}
+
+/* Stable reading geometry; feedback follows the actual surface. */
+.sop-wb.sop-pressboard-command.sop-pressboard-command .wb-command-list[data-wb-compact=true] .wb-command-option,.sop-wb.sop-pressboard-command.sop-pressboard-command .wb-command-list[data-wb-compact=true] .wb-command-option[aria-selected=true]{height:auto;min-height:112px;transition-property:transform,opacity,box-shadow!important;transition-duration:260ms}
+.sop-wb.sop-pressboard-command.sop-pressboard-command .wb-command-list[data-wb-compact=true] .wb-command-option .wb-command-copy{display:block}
+.sop-wb.sop-pressboard-command.sop-pressboard-command .wb-command-list[data-wb-compact=true] .wb-command-option strong{font-size:16px;transition:none!important}
+.sop-wb.sop-pressboard-command.sop-pressboard-command .wb-command-list[data-wb-compact=true] .wb-command-option small,.sop-wb.sop-pressboard-command.sop-pressboard-command .wb-command-list[data-wb-compact=true] .wb-command-option[aria-selected=true] small{display:block;opacity:1;padding-top:4px;margin:0;font-size:11px}

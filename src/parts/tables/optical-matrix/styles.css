@@ -76,3 +76,28 @@
 .sop-wb.sop-optical-matrix.sop-optical-matrix thead th:last-child .wb-column-resizer{inset-inline-end:0}.sop-wb.sop-optical-matrix.sop-optical-matrix thead th:last-child .wb-column-resizer::before{inset-inline-start:auto;inset-inline-end:1px;width:1px}
 
 .sop-wb.sop-optical-matrix.sop-optical-matrix .wb-row-position,.sop-wb.sop-optical-matrix.sop-optical-matrix .wb-row-number{white-space:nowrap;overflow-wrap:normal;word-break:normal}
+
+/* Stable reading geometry; feedback follows the actual surface. */
+.sop-wb.sop-optical-matrix.sop-optical-matrix .wb-th-content{position:relative}
+.sop-wb.sop-optical-matrix.sop-optical-matrix .nt-column-measure{position:absolute;inset:auto 10px 2px auto;display:block;min-width:0;padding:0;font:9px/1.4 ui-monospace,monospace;opacity:0;pointer-events:none;transition:opacity 140ms ease-out}
+.sop-wb.sop-optical-matrix.sop-optical-matrix th:has(.wb-column-resizer:is(:hover,:focus-visible,:active)) .nt-column-measure{opacity:1}
+.sop-wb.sop-optical-matrix.sop-optical-matrix .wb-column-resizer::before{opacity:.35;transition:opacity 140ms ease-out}
+.sop-wb.sop-optical-matrix.sop-optical-matrix .wb-column-resizer:is(:hover,:focus-visible,:active)::before{opacity:1}
+.sop-wb.sop-optical-matrix.sop-optical-matrix .wb-th-content button{overflow-wrap:normal;word-break:normal;line-height:1.5;gap:6px}
+.sop-wb.sop-optical-matrix.sop-optical-matrix .wb-sort-glyph{flex:none;width:12px}
+.sop-wb.sop-optical-matrix.sop-optical-matrix .wb-data-heading h3{max-width:100%;line-height:1.4}
+.sop-wb.sop-optical-matrix.sop-optical-matrix .wb-select-cell{padding-block:6px}
+.sop-wb.sop-optical-matrix.sop-optical-matrix .nt-check-target{min-height:44px;min-width:32px}
+.sop-wb.sop-optical-matrix.sop-optical-matrix input[type=checkbox]{cursor:pointer}
+.sop-wb.sop-optical-matrix.sop-optical-matrix td{font-variant-numeric:tabular-nums}
+.sop-wb.sop-optical-matrix.sop-optical-matrix .wb-data-toolbar{align-items:center}
+.sop-wb.sop-optical-matrix.sop-optical-matrix .wb-data-selection[hidden]{display:none}
+.sop-wb.sop-optical-matrix.sop-optical-matrix .wb-status-badge{white-space:nowrap}
+
+
+/* Stable reading geometry; feedback follows the actual surface. */
+.sop-wb.sop-optical-matrix.sop-optical-matrix .wb-data-frame{border:1px solid var(--wb-line);border-radius:6px;background:var(--wb-bg)}
+.sop-wb.sop-optical-matrix.sop-optical-matrix .wb-data-heading{padding:18px 20px}
+.sop-wb.sop-optical-matrix.sop-optical-matrix .wb-th-content{min-height:46px}
+.sop-wb.sop-optical-matrix.sop-optical-matrix th[aria-sort]{box-shadow:inset 0 -2px var(--wb-accent)}
+.sop-wb.sop-optical-matrix.sop-optical-matrix td[data-order-source]{box-shadow:inset 1px 0 var(--wb-line),inset -1px 0 var(--wb-line)}

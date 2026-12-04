@@ -1,5 +1,5 @@
 import {createScene} from './scene.ts';
-import {escape as h,selectionPlane,preserveItemMotion,icon,art,unique,identity,seed,owned,lifecycle,emit,showPanel,hidePanel,positionPanel,type WorkbenchAPI} from './core.ts';
+import {escape as h,selectionPlane,preserveItemMotion,updateItemMarkup,icon,art,unique,identity,seed,owned,lifecycle,emit,showPanel,hidePanel,positionPanel,type WorkbenchAPI} from './core.ts';
 import {matchItems} from './model.ts';
 export interface ContextAction {
  id:string;label:string;description?:string;icon?:string;shortcut?:string;disabled?:boolean;
@@ -75,12 +75,12 @@ export function createContextMenu(root:HTMLElement,provided:ContextOptions={}):W
   for(const title of panel.querySelectorAll<HTMLElement>('.wb-context-subject,.wb-context-heading'))title.style.color=denseScene?'var(--ink,var(--wb-ink))':'';
   const beforeScene=scene.capture(trail.length);
   const restoreMotion=preserveItemMotion(menu);
-  let group:string|undefined,opened=false,flatIndex=0,actionIndex=0,groupIndex=0;menu.innerHTML=shown.map(item=>{
+  let group:string|undefined,opened=false,flatIndex=0,actionIndex=0,groupIndex=0;const menuHTML=shown.map(item=>{
    if(item.kind==='separator'){flatIndex++;const closing=opened?'</div>':'';opened=false;group=undefined;return closing+'<div class="wb-context-separator" role="separator"></div>';}
    const name=item.group??'',changed=!opened||name!==group;const head=changed?`${opened?'</div>':''}<div class="wb-context-batch" style="--wb-group-index:${groupIndex++}" ${name?`role="group" aria-label="${h(name)}"`:''}>${name?`<div class="wb-menu-group" role="presentation">${h(name)}</div>`:''}`:'';opened=true;group=name;if(changed&&name)flatIndex++;flatIndex++;
    const check=item.kind==='checkbox'||item.kind==='radio',role=check?`menuitem${item.kind}`:'menuitem';
    return `${head}<button type="button" role="${role}" data-menu-action="${h(item.id)}" data-wb-index="${actionIndex}"${scene.name(item.label,item.description)} data-menu-flat-index="${flatIndex}" style="--wb-item-index:${actionIndex++}" tabindex="-1" ${check?`aria-checked="${!!(options.checked??checked)[item.id]}"`:''} ${item.disabled?'aria-disabled="true"':''} ${item.children?.length?'aria-haspopup="menu" aria-expanded="false"':''} ${item.danger?'data-danger="true"':''}><span class="wb-menu-glyph">${check?((options.checked??checked)[item.id]?icon('check'):'<i></i>'):icon(item.icon)}</span><span class="wb-menu-copy"><strong>${scene.text(item.label)}</strong>${item.description?`<small>${h(item.description)}</small>`:''}</span>${item.children?.length?`<span class="wb-menu-chevron">${icon('chevron')}</span>`:item.shortcut?`<kbd>${h(item.shortcut)}</kbd>`:''}</button>`;
-  }).join('')+(opened?'</div>':'');restoreMotion();
+  }).join('')+(opened?'</div>':'');updateItemMarkup(menu,menuHTML);restoreMotion();
   host.querySelector<HTMLElement>('.wb-context-subject')!.textContent=trail.at(-1)?.label??options.targetLabel??'選択したアイテム';
   root.dataset.wbContextDepth=String(trail.length);
   host.querySelector<HTMLElement>('[data-menu-back]')!.hidden=!trail.length;host.querySelector<HTMLElement>('.wb-context-heading > span')!.textContent=trail.at(-1)?.label??options.label??'操作';

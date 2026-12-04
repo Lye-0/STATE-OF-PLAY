@@ -80,3 +80,36 @@
 /* Selection actions occupy their own row; the search field keeps its hit area. */
 .sop-wb.sop-caption-register-table.sop-caption-register-table .wb-data-toolbar{display:grid;grid-template-columns:minmax(0,1fr)}
 .sop-wb.sop-caption-register-table.sop-caption-register-table .wb-table-search{width:100%;box-sizing:border-box}
+
+/* Stable reading geometry; feedback follows the actual surface. */
+.sop-wb.sop-caption-register-table.sop-caption-register-table .wb-th-content{position:relative}
+.sop-wb.sop-caption-register-table.sop-caption-register-table .nt-column-measure{position:absolute;inset:auto 10px 2px auto;display:block;min-width:0;padding:0;font:9px/1.4 ui-monospace,monospace;opacity:0;pointer-events:none;transition:opacity 140ms ease-out}
+.sop-wb.sop-caption-register-table.sop-caption-register-table th:has(.wb-column-resizer:is(:hover,:focus-visible,:active)) .nt-column-measure{opacity:1}
+.sop-wb.sop-caption-register-table.sop-caption-register-table .wb-column-resizer::before{opacity:.35;transition:opacity 140ms ease-out}
+.sop-wb.sop-caption-register-table.sop-caption-register-table .wb-column-resizer:is(:hover,:focus-visible,:active)::before{opacity:1}
+.sop-wb.sop-caption-register-table.sop-caption-register-table .wb-th-content button{overflow-wrap:normal;word-break:normal;line-height:1.5;gap:6px}
+.sop-wb.sop-caption-register-table.sop-caption-register-table .wb-sort-glyph{flex:none;width:12px}
+.sop-wb.sop-caption-register-table.sop-caption-register-table .wb-data-heading h3{max-width:100%;line-height:1.4}
+.sop-wb.sop-caption-register-table.sop-caption-register-table .wb-select-cell{padding-block:6px}
+.sop-wb.sop-caption-register-table.sop-caption-register-table .nt-check-target{min-height:44px;min-width:32px}
+.sop-wb.sop-caption-register-table.sop-caption-register-table input[type=checkbox]{cursor:pointer}
+.sop-wb.sop-caption-register-table.sop-caption-register-table td{font-variant-numeric:tabular-nums}
+.sop-wb.sop-caption-register-table.sop-caption-register-table .wb-data-toolbar{align-items:center}
+.sop-wb.sop-caption-register-table.sop-caption-register-table .wb-data-selection[hidden]{display:none}
+.sop-wb.sop-caption-register-table.sop-caption-register-table .wb-status-badge{white-space:nowrap}
+
+/* Stable reading geometry; feedback follows the actual surface. */
+.sop-wb.sop-caption-register-table.sop-caption-register-table .wb-data-frame{display:grid;grid-template-columns:minmax(0,1fr) auto;background:var(--wb-bg)}
+.sop-wb.sop-caption-register-table.sop-caption-register-table .wb-data-toolbar{grid-column:1/-1;grid-row:1;padding:0 0 16px}
+.sop-wb.sop-caption-register-table.sop-caption-register-table .wb-table-scroll{grid-column:1/-1;grid-row:2}
+.sop-wb.sop-caption-register-table.sop-caption-register-table .wb-data-heading{grid-column:1;grid-row:3;display:flex;flex-direction:row;align-items:start;padding:16px 16px 16px 0;border:0;gap:18px}
+.sop-wb.sop-caption-register-table.sop-caption-register-table .wb-data-heading .wb-eyebrow{display:none}
+.sop-wb.sop-caption-register-table.sop-caption-register-table .wb-data-heading h3{font:italic 20px/1.4 Georgia,serif;margin:0;text-wrap:balance}
+.sop-wb.sop-caption-register-table.sop-caption-register-table .wb-data-heading p{margin-top:4px;font-size:11px}
+.sop-wb.sop-caption-register-table.sop-caption-register-table .wb-data-heading .wb-data-total{margin-top:5px;font-size:10px}
+.sop-wb.sop-caption-register-table.sop-caption-register-table .wb-data-footer{grid-column:2;grid-row:3;align-self:end;padding:16px 0;border:0}
+.sop-wb.sop-caption-register-table.sop-caption-register-table .wb-table-page-index,.sop-wb.sop-caption-register-table.sop-caption-register-table .wb-table-scroll-control{grid-column:1/-1;grid-row:auto}
+.sop-wb.sop-caption-register-table.sop-caption-register-table td{padding-block:12px}
+.sop-wb.sop-caption-register-table.sop-caption-register-table td[data-first-column]{font-size:16px;background:transparent}
+.sop-wb.sop-caption-register-table.sop-caption-register-table th{border-bottom:1px solid var(--wb-accent);background:none}
+@container(max-width:520px){.sop-wb.sop-caption-register-table.sop-caption-register-table .wb-data-frame{display:grid;grid-template-columns:minmax(0,1fr)}.sop-wb.sop-caption-register-table.sop-caption-register-table .wb-data-heading{grid-column:1;padding-right:0;flex-wrap:wrap;gap:4px 16px}.sop-wb.sop-caption-register-table.sop-caption-register-table .wb-data-footer{grid-column:1;grid-row:4;padding-top:0}}

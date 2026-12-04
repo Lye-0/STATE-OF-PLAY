@@ -80,3 +80,20 @@
 /* Selection actions occupy their own row; the search field keeps its hit area. */
 .sop-wb.sop-open-sheet-table.sop-open-sheet-table .wb-data-toolbar{display:grid;grid-template-columns:minmax(0,1fr)}
 .sop-wb.sop-open-sheet-table.sop-open-sheet-table .wb-table-search{width:100%;box-sizing:border-box}
+
+/* Stable reading geometry; feedback follows the actual surface. */
+.sop-wb.sop-open-sheet-table.sop-open-sheet-table .wb-th-content{position:relative}
+.sop-wb.sop-open-sheet-table.sop-open-sheet-table .nt-column-measure{position:absolute;inset:auto 10px 2px auto;display:block;min-width:0;padding:0;font:9px/1.4 ui-monospace,monospace;opacity:0;pointer-events:none;transition:opacity 140ms ease-out}
+.sop-wb.sop-open-sheet-table.sop-open-sheet-table th:has(.wb-column-resizer:is(:hover,:focus-visible,:active)) .nt-column-measure{opacity:1}
+.sop-wb.sop-open-sheet-table.sop-open-sheet-table .wb-column-resizer::before{opacity:.35;transition:opacity 140ms ease-out}
+.sop-wb.sop-open-sheet-table.sop-open-sheet-table .wb-column-resizer:is(:hover,:focus-visible,:active)::before{opacity:1}
+.sop-wb.sop-open-sheet-table.sop-open-sheet-table .wb-th-content button{overflow-wrap:normal;word-break:normal;line-height:1.5;gap:6px}
+.sop-wb.sop-open-sheet-table.sop-open-sheet-table .wb-sort-glyph{flex:none;width:12px}
+.sop-wb.sop-open-sheet-table.sop-open-sheet-table .wb-data-heading h3{max-width:100%;line-height:1.4}
+.sop-wb.sop-open-sheet-table.sop-open-sheet-table .wb-select-cell{padding-block:6px}
+.sop-wb.sop-open-sheet-table.sop-open-sheet-table .nt-check-target{min-height:44px;min-width:32px}
+.sop-wb.sop-open-sheet-table.sop-open-sheet-table input[type=checkbox]{cursor:pointer}
+.sop-wb.sop-open-sheet-table.sop-open-sheet-table td{font-variant-numeric:tabular-nums}
+.sop-wb.sop-open-sheet-table.sop-open-sheet-table .wb-data-toolbar{align-items:center}
+.sop-wb.sop-open-sheet-table.sop-open-sheet-table .wb-data-selection[hidden]{display:none}
+.sop-wb.sop-open-sheet-table.sop-open-sheet-table .wb-status-badge{white-space:nowrap}

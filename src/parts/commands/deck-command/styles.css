@@ -134,3 +134,16 @@
 .sop-wb.sop-deck-command.sop-deck-command .wb-command-list[data-wb-compact=true]:is([data-wb-item-count="1"],[data-wb-item-count="2"]){justify-content:center}
 .sop-wb.sop-deck-command.sop-deck-command .wb-command-list[data-wb-compact=true]:is([data-wb-item-count="1"],[data-wb-item-count="2"]) .wb-command-batch{flex:0 1 300px;max-width:340px}
 @media(max-width:560px){.sop-wb.sop-deck-command.sop-deck-command .wb-command-list[data-wb-compact=true]:is([data-wb-item-count="1"],[data-wb-item-count="2"]) .wb-command-batch{width:min(100%,340px);margin-inline:auto}}
+/* Stable reading geometry; feedback follows the actual surface. */
+.sop-wb.sop-deck-command.sop-deck-command .wb-command-batch{transition:transform 260ms cubic-bezier(.22,1,.36,1),box-shadow 220ms ease-out;background-clip:padding-box}
+
+/* Stable reading geometry; feedback follows the actual surface. */
+.sop-wb.sop-deck-command.sop-deck-command .wb-command-list[data-wb-compact=true] .wb-command-batch,.sop-wb.sop-deck-command.sop-deck-command .wb-command-list[data-wb-compact=true] .wb-command-batch:has([aria-selected=true]){flex:1 1 0;transform:rotateY(-3deg);align-self:start}
+.sop-wb.sop-deck-command.sop-deck-command .wb-command-list[data-wb-compact=true] .wb-command-batch:nth-child(2){flex:1.45 1 0;margin-top:12px}
+.sop-wb.sop-deck-command.sop-deck-command .wb-command-list[data-wb-compact=true] .wb-command-batch:nth-child(3){margin-top:24px}
+.sop-wb.sop-deck-command.sop-deck-command .wb-command-list[data-wb-compact=true] .wb-command-batch:has([aria-selected=true]){transform:rotateY(0deg)}
+.sop-wb.sop-deck-command.sop-deck-command .wb-command-list[data-wb-compact=true] .wb-command-batch .wb-command-copy small{display:block;min-height:2.8em}
+.sop-wb.sop-deck-command.sop-deck-command .wb-command-list[data-wb-compact=true] .wb-command-option{min-height:118px}
+@media(max-width:560px),(max-height:740px){.sop-wb.sop-deck-command.sop-deck-command .wb-command-list[data-wb-compact=true] .wb-command-batch:nth-child(n){margin-top:0;transform:none}.sop-wb.sop-deck-command.sop-deck-command .wb-command-list[data-wb-compact=true] .wb-command-option{min-height:112px}}
+
+.sop-wb.sop-deck-command.sop-deck-command .wb-command-list[data-wb-compact=true] .wb-command-batch:not(:has([aria-selected=true])) .wb-command-copy small{display:block;min-height:2.8em}

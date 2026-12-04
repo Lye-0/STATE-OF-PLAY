@@ -1,7 +1,7 @@
 import {escape,clamp,selectionPlane} from './core.ts';
 
 type Life={signal:AbortSignal;readonly dead:boolean;readonly reduced:boolean;cleanup(fn:()=>void):void};
-type Frame={boxes:Map<string,DOMRect>;focus?:DOMRect;depth:number};
+type Frame={boxes:Map<string,DOMRect>;nodes?:Map<string,HTMLElement>;focus?:DOMRect;depth:number};
 /** Author-opted presentation of real controls. State, focus and execution never wait for motion. */
 export function createScene(root:HTMLElement,viewport:HTMLElement,life:Life,onSelect?:(index:number)=>void){
  const style=getComputedStyle(root),enabled=style.getPropertyValue('--wb-scene').trim()==='1';
@@ -45,14 +45,13 @@ export function createScene(root:HTMLElement,viewport:HTMLElement,life:Life,onSe
   const points=controls.filter(e=>e.getAttribute('aria-disabled')!=='true').map(box);
   svg.setAttribute('viewBox',`0 0 ${viewport.clientWidth} ${viewport.scrollHeight}`);svg.style.height=viewport.scrollHeight+'px';
   const path=points.map((p,i)=>(i?'L':'M')+p.x.toFixed(2)+' '+p.y.toFixed(2)).join(' ');
-  const selected=focus&&viewport.contains(focus)?box(focus):undefined;
-  const input=root.querySelector<HTMLElement>('.wb-command-entry');const a=input?.getBoundingClientRect();
-  const origin={x:a?clamp((a.left+a.width/2-v.left)/sx,10,viewport.clientWidth-10):viewport.clientWidth/2,y:a?clamp((a.top+a.height/2-v.top)/sy,0,viewport.scrollHeight):0};
-  svg.innerHTML=`<path class="wb-scene-route" d="${path}"/>`+(selected?`<path class="wb-scene-active" d="M${origin.x} ${origin.y} Q${origin.x} ${selected.y} ${selected.x} ${selected.y}"/>`:'');
+  // A selected item is already identified by its actual surface. An arbitrary
+  // dashed curve from the search field suggested a relationship that did not exist.
+  svg.innerHTML=`<path class="wb-scene-route" d="${path}"/>`;
+
  }
  function select(current?:HTMLElement){
   if(!enabled)return;
-  const previous=focus?key(focus):undefined;
   focus=current;
   const controls=items(),index=controls.indexOf(current!);
   root.style.setProperty('--wb-current-index',String(Math.max(0,index)));
@@ -62,27 +61,23 @@ export function createScene(root:HTMLElement,viewport:HTMLElement,life:Life,onSe
   if(reading){reading.hidden=!current;reading.querySelector('strong')!.textContent=current?.querySelector('strong')?.textContent??'';reading.querySelector('span')!.textContent=current?.querySelector('small')?.textContent??'';}
   draw();
   follow();
-  if(current&&previous!==undefined&&previous!==key(current)&&!rebuilding&&root.dataset.wbOpen==='true'&&viewport.dataset.wbCompact==='true'&&moving()){
-   // Respond to a real selection change, never to pointer samples over the
-   // same item or a rerender of unchanged data. Values stay immediate.
-   reactions.forEach(a=>a.cancel());reactions.clear();
-   if(response==='ripple')controls.forEach((node,i)=>{const distance=Math.abs(i-index),amount=12*Math.exp(-distance*.65);play(node,{transform:`translateY(${amount}px)`},{transform:'translateY(0)'},distance*25,420,true)});
-   if(response==='typeset')current.querySelectorAll<HTMLElement>('.wb-letter').forEach((node,i)=>play(node,{transform:`translateY(${i%2?8:-8}px) rotate(${i%2?3:-3}deg)`},{transform:'translateY(0) rotate(0deg)'},Math.min(i,16)*14,280,true));
-   if(response==='hinge'){const batch=current.closest<HTMLElement>('.wb-command-batch,.wb-context-batch');if(batch)play(batch,{transform:'rotateY(-12deg)'},{transform:'rotateY(0deg)'},0,460,true)}
-  }
+
  }
  function capture(_level:number):Frame{
   if(!enabled)return{boxes:new Map(),depth};
   const boxes=new Map(items().map(e=>[key(e),e.getBoundingClientRect()])),selected=focus?.getBoundingClientRect();
-  stop();rebuilding=true;return{boxes,focus:selected,depth};
+  // A check/busy update can retain the same actual nodes. Do not cancel their
+  // current pose mid-flight, then invent a second arrival from that pose.
+  rebuilding=true;return{boxes,nodes:new Map(items().map(e=>[key(e),e])),focus:selected,depth};
  }
  function arrange(before:Frame,level:number,enter=false){
   if(!enabled)return;depth=level;root.style.setProperty('--wb-depth',String(level));
   if(!viewport.getClientRects().length){rebuilding=false;return;}
+  for(const a of animations){const target=(a.effect as KeyframeEffect|null)?.target;if(target instanceof Element&&!target.isConnected){a.cancel();animations.delete(a);reactions.delete(a);}}
   select(focus);
   for(const [i,node]of items().entries()){
    const next=node.getBoundingClientRect(),old=before.boxes.get(key(node));
-   if(reflow&&old&&old.width&&Math.abs(old.x-next.x)+Math.abs(old.y-next.y)>3){
+   if(reflow&&old&&before.nodes?.get(key(node))!==node&&old.width&&Math.abs(old.x-next.x)+Math.abs(old.y-next.y)>3){
     play(node,{transform:`translate(${old.x-next.x}px,${old.y-next.y}px)`},{transform:'translate(0,0)'},0,320);
    }else if(enter||!old){
     const s=getComputedStyle(node),x=parseFloat(s.getPropertyValue('--wb-arrive-x'))||0,y=parseFloat(s.getPropertyValue('--wb-arrive-y'))||0,turn=parseFloat(s.getPropertyValue('--wb-arrive-turn'))||0;
@@ -95,6 +90,20 @@ export function createScene(root:HTMLElement,viewport:HTMLElement,life:Life,onSe
   follow();
  }
  if(enabled){
+  viewport.addEventListener('pointerdown',event=>{
+   if(event.button!==0||!moving())return;
+   const node=(event.target as Element).closest<HTMLElement>('[data-command],[data-menu-action]');
+   if(!node||node.getAttribute('aria-disabled')==='true')return;
+   // Feedback belongs to the pressed control, not every neighbour on hover.
+   // Additive transforms preserve the authored pose and ambient motion.
+   reactions.forEach(a=>a.cancel());reactions.clear();
+   if(response==='typeset'){
+    // A brief impression of the actual type, not a hover wave that tears words apart.
+    const type=[...node.querySelectorAll<HTMLElement>('.wb-letter')];
+    type.forEach((letter,i)=>play(letter,{transform:'translateY(1.5px)'},{transform:'translateY(0)'},Math.min(i,10)*5,180,true));
+   }else if(response==='hinge')play(node,{transform:'perspective(900px) rotateX(-2deg)'},{transform:'perspective(900px) rotateX(0deg)'},0,200,true);
+   else if(response)play(node,{transform:'scale(.985)'},{transform:'scale(1)'},0,200,true);
+  },{signal:life.signal});
   const pointer=(event:PointerEvent)=>{
    if(event.pointerType==='touch'||!moving())return;
    const target=(event.target as Element).closest<HTMLElement>('.wb-command-dialog,.wb-context-panel,.wb-command-launcher,.wb-context-target');if(!target)return;

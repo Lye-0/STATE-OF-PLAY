@@ -99,3 +99,11 @@
 .sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-items button[role][data-danger=true],
 .sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-items button[role][data-danger=true]:hover,
 .sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-items button[role][data-danger=true]:focus{background:var(--paper)}
+
+/* Stable reading geometry; feedback follows the actual surface. */
+.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-batch{transition:transform 260ms cubic-bezier(.22,1,.36,1),box-shadow 220ms ease-out;background-clip:padding-box}
+
+/* Stable reading geometry; feedback follows the actual surface. */
+.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-items[data-wb-compact=true] .wb-context-batch{transform:rotateY(4deg);transition:transform 260ms cubic-bezier(.22,1,.36,1),box-shadow 220ms ease-out}
+.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-items[data-wb-compact=true] .wb-context-batch:first-of-type{transform:rotateY(4deg)}
+.sop-wb.sop-folding-dossier-context.sop-folding-dossier-context .wb-context-items[data-wb-compact=true] .wb-context-batch:has(:focus){transform:rotateY(0deg)}
