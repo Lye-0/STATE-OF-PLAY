@@ -41,7 +41,7 @@ const config: FoundationConfig = {
   ]
 };
 export type WarmCategoryTagsProps = FoundationProps;
-/** Warm Category Tags: Bタイプ。元の外観と、ネイティブ操作を保つ独立したDOM領域。 */
+/** 温かいセリフ体のラベルと件数を同じ行で読む、分類用のタグ。 */
 export default forwardRef<HTMLDivElement, WarmCategoryTagsProps>(function WarmCategoryTags(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBadges} mountContent={mountBadges}/>;
 });

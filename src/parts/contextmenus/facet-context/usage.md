@@ -1,6 +1,6 @@
-# Facet Menu
+# Lens Field
 
-切り欠いた輪郭と分光する境界。選択面が左右から合わさる。
+実操作が一枚の光学面の異なる窓になる。選択した窓へ光と曲率が寄り、二列の読取面が同じ焦点を支える。
 
 ## 組み込み
 本体フォルダーを既存のコンポーネント置き場へ配置してください。Reactは`FacetContext`、通常サイトは`init(root, options)`を使用します。CSSとinternalの必要ファイルを一緒に配置してください。デモ文言やデータは変更できます。examplesとpreviewは実行時に不要です。
@@ -23,3 +23,6 @@
 
 ## 既存要素への接続
 `targetElement` に既存の行・カード等のHTMLElementを渡すと、展示用の対象枠を隠してその要素へ接続します。内部コンテンツは変更しません。対象はキーボードからも到達できるようにし、タッチ用のボタンからはAPIの`open()`を使ってください。`update({targetElement: null})`で標準表示へ戻せます。
+
+
+pointerの位置に遅れて静かな反射が追従します。文字と実hit領域は移動しません。 `setPaused(true)` と `prefers-reduced-motion` を尊重します。

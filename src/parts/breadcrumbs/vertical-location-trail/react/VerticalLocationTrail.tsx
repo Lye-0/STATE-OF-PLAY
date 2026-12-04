@@ -39,7 +39,7 @@ const config: FoundationConfig = {
   ]
 };
 export type VerticalLocationTrailProps = FoundationProps;
-/** Vertical Location Trail: Bタイプ。元の外観と、ネイティブ操作を保つ独立したDOM領域。 */
+/** 縦方向の階層順を細い案内線と短い行で示す実用的なパンくず。 */
 export default forwardRef<HTMLDivElement, VerticalLocationTrailProps>(function VerticalLocationTrail(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBreadcrumbs} mountContent={mountBreadcrumbs}/>;
 });

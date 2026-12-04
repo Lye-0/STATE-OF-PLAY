@@ -1,6 +1,6 @@
-# Index Drawer Table
+# Fixed Index
 
-整理引き出しの一覧。見出しを前板、検索を短い差込口、結果を同じ棚の資料行として表示。
+名前の固定面から実値列を横に送り、読取り位置を小さい操作面で調整する。
 
 ## 組み込み
 本体フォルダーを既存のコンポーネント置き場へ配置してください。Reactは`IndexDrawerTable`、通常サイトは`init(root, options)`を使用します。CSSとinternalの必要ファイルを一緒に配置してください。デモ文言やデータは変更できます。examplesとpreviewは実行時に不要です。

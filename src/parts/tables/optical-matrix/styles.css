@@ -1,13 +1,78 @@
 @import "../../../shared/workbench/base.css";
-/* Optical Matrix: 列見出しのスリットを光が横切る、奥行きのある精密な表。 */
-.sop-wb.sop-optical-matrix {--wb-bg:#172538;--wb-surface:#2b3c50;--wb-ink:#e5ebee;--wb-muted:#adbfcf;--wb-accent:#bad2e2;--wb-line:#879fb86e;}
-.sop-wb.sop-optical-matrix .wb-data-frame {background:linear-gradient(150deg,#222c35,#0c1722);border-color:#9bb6cb61;border-radius:16px;box-shadow:inset 0 1px #d2e4e926,0 20px 30px #0006;}
-.sop-wb.sop-optical-matrix .wb-data-heading h3 {font-size:28px;}
-.sop-wb.sop-optical-matrix .wb-data-heading {padding-bottom:22px;}
-.sop-wb.sop-optical-matrix .wb-data-frame th {background:linear-gradient(#2a3a43,#172b33);box-shadow:inset 0 1px #c3dee720;}
-.sop-wb.sop-optical-matrix .wb-data-frame td {background:#111e2a;}
-.sop-wb.sop-optical-matrix .wb-data-frame th[aria-sort]::after {height:3px;background:linear-gradient(90deg,#aab9da,#b3decf,#d1bbc9);box-shadow:0 0 11px #91c5c88a;}
-.sop-wb.sop-optical-matrix .wb-cell-badge {border-color:#accbd54d;background:#7ab7bf13;}
-.sop-wb.sop-optical-matrix .wb-data-frame tbody tr[data-selected=true] td {background:#233b49;}
-.sop-wb.sop-optical-matrix .wb-table-search {border-radius:25px;background:#0a1621;box-shadow:inset 0 3px 4px #0004;}
-@media(prefers-reduced-motion:reduce){.sop-wb.sop-optical-matrix *,.sop-wb.sop-optical-matrix *::before,.sop-wb.sop-optical-matrix *::after{animation:none!important;transition:none!important;}}
+.sop-wb.sop-optical-matrix.sop-optical-matrix{--nt-table:1;--wb-action-column-width:100;--wb-bg:#182328;--wb-surface:#233238;--wb-ink:#e2e9e5;--wb-muted:#a8b8b8;--wb-accent:#b7cec7;--wb-line:#718e8d55;--wb-font:Arial,"Yu Gothic",sans-serif;width:100%;min-width:0;color:var(--wb-ink);background:var(--wb-bg);border-radius:12px;color-scheme:light;container-type:inline-size;overflow-wrap:anywhere}
+.sop-wb.sop-optical-matrix.sop-optical-matrix *,.sop-wb.sop-optical-matrix.sop-optical-matrix *::before,.sop-wb.sop-optical-matrix.sop-optical-matrix *::after{box-sizing:border-box}
+.sop-wb.sop-optical-matrix.sop-optical-matrix .wb-art{display:none}
+.sop-wb.sop-optical-matrix.sop-optical-matrix .wb-data-frame{border:1px solid var(--wb-line);border-radius:12px;background:var(--wb-bg);box-shadow:none;min-width:0;max-width:100%;overflow:hidden;isolation:isolate}
+.sop-wb.sop-optical-matrix.sop-optical-matrix .wb-data-heading{min-width:0;align-items:center;padding:16px 16px 10px;gap:16px}
+.sop-wb.sop-optical-matrix.sop-optical-matrix .wb-data-heading>div{min-width:0}
+.sop-wb.sop-optical-matrix.sop-optical-matrix .wb-eyebrow{font:8px/1.6 ui-monospace,monospace;letter-spacing:.12em;color:var(--wb-muted)}
+.sop-wb.sop-optical-matrix.sop-optical-matrix .wb-data-heading h3{font:500 20px/1.5 Arial,"Yu Gothic",sans-serif;letter-spacing:-.02em;margin:4px 0 0;color:var(--wb-ink);overflow-wrap:anywhere}
+.sop-wb.sop-optical-matrix.sop-optical-matrix .wb-data-heading p{font:11px/1.7 Arial,"Yu Gothic",sans-serif;color:var(--wb-muted);margin:4px 0 0}
+.sop-wb.sop-optical-matrix.sop-optical-matrix .wb-data-total{font:9px/1.6 ui-monospace,monospace;color:var(--wb-muted);white-space:normal;overflow-wrap:anywhere;flex:none}
+.sop-wb.sop-optical-matrix.sop-optical-matrix .wb-data-toolbar{padding:8px 16px 14px;gap:10px;flex-wrap:wrap;min-width:0}
+.sop-wb.sop-optical-matrix.sop-optical-matrix .wb-table-search{min-width:0;min-height:42px;padding:0 11px;gap:9px;max-width:360px;border:1px solid var(--wb-line);border-radius:8px;background:var(--wb-surface)}
+.sop-wb.sop-optical-matrix.sop-optical-matrix .wb-table-search svg{width:16px;height:16px;flex:none;color:var(--wb-muted)}
+.sop-wb.sop-optical-matrix.sop-optical-matrix .wb-table-search input{font:16px/1.5 Arial,"Yu Gothic",sans-serif;min-width:0;min-height:40px;color:var(--wb-ink);background:none}
+.sop-wb.sop-optical-matrix.sop-optical-matrix .wb-table-search input::placeholder{color:var(--wb-muted);opacity:1;font-size:12px}
+.sop-wb.sop-optical-matrix.sop-optical-matrix .wb-data-selection{font:11px/1.6 Arial,sans-serif;color:var(--wb-ink);gap:8px;flex-wrap:wrap}
+.sop-wb.sop-optical-matrix.sop-optical-matrix .wb-data-selection button{min-width:44px;min-height:36px;border:1px solid var(--wb-line);border-radius:6px;padding:5px 9px;background:var(--wb-surface);font:11px/1.6 Arial,sans-serif;color:var(--wb-ink)}
+.sop-wb.sop-optical-matrix.sop-optical-matrix .wb-table-scroll{width:100%;min-width:0;max-height:420px;border-color:var(--wb-line);scrollbar-width:thin;scrollbar-color:var(--wb-accent) var(--wb-bg);overscroll-behavior:contain}
+.sop-wb.sop-optical-matrix.sop-optical-matrix table{table-layout:fixed;width:100%;min-width:620px;border-collapse:separate;border-spacing:0;font:13px/1.6 Arial,"Yu Gothic",sans-serif;color:var(--wb-ink);background:var(--wb-bg)}
+.sop-wb.sop-optical-matrix.sop-optical-matrix th{background:var(--wb-surface);color:var(--wb-muted);border-bottom:1px solid var(--wb-line);font:11px/1.5 Arial,"Yu Gothic",sans-serif}
+.sop-wb.sop-optical-matrix.sop-optical-matrix .wb-th-content{min-height:44px;position:relative}
+.sop-wb.sop-optical-matrix.sop-optical-matrix .wb-th-content button{height:auto;min-height:44px;padding:10px 13px;color:inherit;font:inherit;gap:8px;overflow-wrap:anywhere}
+.sop-wb.sop-optical-matrix.sop-optical-matrix .wb-sort-glyph{color:var(--wb-accent);opacity:.75}
+.sop-wb.sop-optical-matrix.sop-optical-matrix .wb-column-resizer{position:absolute;inset-inline-end:-5px;top:0;bottom:0;width:12px;z-index:6}
+.sop-wb.sop-optical-matrix.sop-optical-matrix .wb-column-resizer::before{inset:12px 5px;background:var(--wb-line)}
+.sop-wb.sop-optical-matrix.sop-optical-matrix td{padding:12px 13px;border-bottom:1px solid var(--wb-line);background:var(--wb-bg);font-size:13px;line-height:1.6;vertical-align:middle;transition:background .25s}
+.sop-wb.sop-optical-matrix.sop-optical-matrix .wb-cell-text{overflow-wrap:anywhere}
+.sop-wb.sop-optical-matrix.sop-optical-matrix .wb-select-cell{padding:8px 4px}.sop-wb.sop-optical-matrix.sop-optical-matrix .nt-check-target{display:grid;place-items:center;min-width:30px;width:32px;min-height:36px;cursor:pointer}
+.sop-wb.sop-optical-matrix.sop-optical-matrix .wb-select-cell input{width:16px;height:16px;margin:0;accent-color:var(--wb-accent)}
+.sop-wb.sop-optical-matrix.sop-optical-matrix tbody tr:hover td{background:color-mix(in srgb,var(--wb-accent) 7%,var(--wb-bg))}
+.sop-wb.sop-optical-matrix.sop-optical-matrix tbody tr[data-selected=true] td{background:color-mix(in srgb,var(--wb-accent) 16%,var(--wb-bg))}
+.sop-wb.sop-optical-matrix.sop-optical-matrix tbody tr[data-selected=true] td:first-child{box-shadow:inset 2px 0 var(--wb-accent)}
+.sop-wb.sop-optical-matrix.sop-optical-matrix .wb-cell-badge{font:10px/1.5 Arial,sans-serif;border:1px solid var(--wb-line);border-radius:5px;padding:4px 7px;color:var(--wb-ink);background:var(--wb-surface);gap:5px}
+.sop-wb.sop-optical-matrix.sop-optical-matrix .wb-cell-badge[data-value=review]{background:color-mix(in srgb,#ad8b53 18%,var(--wb-bg));color:var(--wb-ink);border-color:color-mix(in srgb,#ad8b53 60%,var(--wb-line))}
+.sop-wb.sop-optical-matrix.sop-optical-matrix .wb-cell-badge[data-value=draft]{color:var(--wb-muted)}
+.sop-wb.sop-optical-matrix.sop-optical-matrix .wb-cell-progress>span{height:4px;background:var(--wb-line);border-radius:3px}
+.sop-wb.sop-optical-matrix.sop-optical-matrix .wb-cell-progress i{background:var(--wb-accent);border-radius:3px}
+.sop-wb.sop-optical-matrix.sop-optical-matrix .wb-cell-progress b{font:10px/1.5 ui-monospace,monospace;color:var(--wb-muted);min-width:4ch}
+.sop-wb.sop-optical-matrix.sop-optical-matrix .wb-row-actions{padding-inline:4px}.sop-wb.sop-optical-matrix.sop-optical-matrix .wb-row-actions>div{gap:4px;justify-content:center;flex-wrap:wrap}
+.sop-wb.sop-optical-matrix.sop-optical-matrix .wb-row-actions button{width:32px;height:36px;min-width:32px;min-height:36px;padding:8px;border-radius:7px;border:1px solid transparent;background:none;color:var(--wb-muted)}
+.sop-wb.sop-optical-matrix.sop-optical-matrix .wb-row-actions button:hover{background:var(--wb-surface);border-color:var(--wb-line);color:var(--wb-ink)}
+.sop-wb.sop-optical-matrix.sop-optical-matrix .wb-row-actions svg{width:15px;height:15px}
+.sop-wb.sop-optical-matrix.sop-optical-matrix .wb-data-status{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0;margin:0;border:0}
+.sop-wb.sop-optical-matrix.sop-optical-matrix .wb-data-footer{padding:8px 16px 14px;border:0;gap:10px;flex-wrap:wrap;color:var(--wb-muted);font:10px/1.6 ui-monospace,monospace}
+.sop-wb.sop-optical-matrix.sop-optical-matrix .wb-data-footer nav{gap:8px}
+.sop-wb.sop-optical-matrix.sop-optical-matrix .wb-data-footer nav button{width:36px;height:36px;min-width:36px;min-height:36px;padding:9px;border:1px solid var(--wb-line);border-radius:7px;color:var(--wb-ink);background:var(--wb-surface)}
+.sop-wb.sop-optical-matrix.sop-optical-matrix .wb-data-footer nav button:disabled{opacity:.4}
+.sop-wb.sop-optical-matrix.sop-optical-matrix .wb-data-footer output{font:10px/1.6 ui-monospace,monospace}
+.sop-wb.sop-optical-matrix.sop-optical-matrix .wb-data-empty{height:96px;font:13px/1.8 Arial,sans-serif;color:var(--wb-muted)}
+.sop-wb.sop-optical-matrix.sop-optical-matrix .wb-table-page-index{display:flex;align-items:center;gap:7px;padding:10px 16px;flex-wrap:wrap}
+.sop-wb.sop-optical-matrix.sop-optical-matrix .wb-table-page-index button{min-width:36px;min-height:36px;border:1px solid var(--wb-line);border-radius:6px;background:var(--wb-surface);color:var(--wb-ink);font:12px/1.5 ui-monospace,monospace;padding:5px 8px}
+.sop-wb.sop-optical-matrix.sop-optical-matrix .wb-table-page-index [aria-current=page]{background:var(--wb-ink);color:var(--wb-bg);border-color:var(--wb-ink)}
+.sop-wb.sop-optical-matrix.sop-optical-matrix .wb-table-scroll-control{padding:10px 16px;display:flex;gap:10px;align-items:center;color:var(--wb-muted);font:10px/1.6 Arial,sans-serif;background:var(--wb-surface)}
+.sop-wb.sop-optical-matrix.sop-optical-matrix .wb-table-scroll-control input{min-width:0;flex:1;accent-color:var(--wb-accent)}
+.sop-wb.sop-optical-matrix.sop-optical-matrix .wb-table-scroll-control output{min-width:4ch;font:10px/1.6 ui-monospace,monospace}
+.sop-wb.sop-optical-matrix.sop-optical-matrix :is(button,input,[tabindex]):focus-visible{outline:2px solid var(--wb-accent);outline-offset:-2px}
+.sop-wb.sop-optical-matrix.sop-optical-matrix[data-wb-sticky=true] [data-first-column]{inset-inline-start:var(--nt-selection-offset,0px)}
+.sop-wb.sop-optical-matrix.sop-optical-matrix[data-wb-sticky=true][data-nt-pin-first=false] td[data-first-column]{position:relative;inset-inline-start:auto}
+.sop-wb.sop-optical-matrix.sop-optical-matrix[data-wb-sticky=true][data-nt-pin-first=false] th[data-first-column]{position:sticky;inset-inline-start:auto;top:0}
+@container(max-width:400px){.sop-wb.sop-optical-matrix.sop-optical-matrix .wb-data-heading{padding-inline:12px}.sop-wb.sop-optical-matrix.sop-optical-matrix .wb-data-toolbar{padding-inline:12px}}
+.sop-wb.sop-optical-matrix.sop-optical-matrix *,.sop-wb.sop-optical-matrix.sop-optical-matrix *::before,.sop-wb.sop-optical-matrix.sop-optical-matrix *::after{animation-play-state:var(--wb-play,running)!important}.sop-wb.sop-optical-matrix.sop-optical-matrix[data-nt-motion=off] *,.sop-wb.sop-optical-matrix.sop-optical-matrix[data-nt-motion=off] *::before,.sop-wb.sop-optical-matrix.sop-optical-matrix[data-nt-motion=off] *::after{transition:none!important}
+@media(prefers-reduced-motion:reduce){.sop-wb.sop-optical-matrix.sop-optical-matrix *,.sop-wb.sop-optical-matrix.sop-optical-matrix *::before,.sop-wb.sop-optical-matrix.sop-optical-matrix *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(forced-colors:active){.sop-wb.sop-optical-matrix.sop-optical-matrix{--wb-bg:Canvas!important;--wb-surface:Canvas!important;--wb-ink:CanvasText!important;--wb-muted:CanvasText!important;--wb-accent:Highlight!important;--wb-line:ButtonText!important}}
+
+.sop-wb.sop-optical-matrix.sop-optical-matrix{--nt-column-focus:1}.sop-wb.sop-optical-matrix.sop-optical-matrix .wb-data-frame{border:0;border-radius:18px;background:radial-gradient(ellipse at 50% 0,#3f5d6260,transparent 70%),var(--wb-bg)}.sop-wb.sop-optical-matrix.sop-optical-matrix table{background:none}.sop-wb.sop-optical-matrix.sop-optical-matrix td{background:var(--wb-bg);transition:background .45s,box-shadow .45s}.sop-wb.sop-optical-matrix.sop-optical-matrix td[data-column-focus],.sop-wb.sop-optical-matrix.sop-optical-matrix th[data-column-focus]{background:#304b4e;box-shadow:inset 1px 0 #c6dedb18,inset -1px 0 #c6dedb18}.sop-wb.sop-optical-matrix.sop-optical-matrix th[aria-sort]{background:#3d5859;color:#e7f1e8}.sop-wb.sop-optical-matrix.sop-optical-matrix .wb-data-heading h3{font-size:24px;font-weight:300;letter-spacing:-.05em}
+
+/* NT individual refinement */
+.sop-wb.sop-optical-matrix.sop-optical-matrix .wb-data-frame{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,320px)}.sop-wb.sop-optical-matrix.sop-optical-matrix .wb-data-heading{padding:18px}.sop-wb.sop-optical-matrix.sop-optical-matrix .wb-data-toolbar{padding:18px 18px 18px 0}.sop-wb.sop-optical-matrix.sop-optical-matrix .wb-table-scroll,.sop-wb.sop-optical-matrix.sop-optical-matrix .wb-data-footer,.sop-wb.sop-optical-matrix.sop-optical-matrix .wb-table-page-index,.sop-wb.sop-optical-matrix.sop-optical-matrix .wb-table-scroll-control{grid-column:1/-1}.sop-wb.sop-optical-matrix.sop-optical-matrix .wb-data-heading p{display:none}.sop-wb.sop-optical-matrix.sop-optical-matrix .wb-th-content{min-height:50px}.sop-wb.sop-optical-matrix.sop-optical-matrix td{padding-block:17px}@container(max-width:580px){.sop-wb.sop-optical-matrix.sop-optical-matrix .wb-data-frame{display:block}.sop-wb.sop-optical-matrix.sop-optical-matrix .wb-data-toolbar{padding:0 14px 14px}}
+/* Horizontal reading leaves native selection controls above the moving record surface. */
+.sop-wb.sop-optical-matrix.sop-optical-matrix td.wb-select-cell{z-index:12}.sop-wb.sop-optical-matrix.sop-optical-matrix th.wb-select-cell{z-index:16}.sop-wb.sop-optical-matrix.sop-optical-matrix[data-wb-sticky=true][data-nt-pin-first=false] td[data-first-column]{z-index:auto}.sop-wb.sop-optical-matrix.sop-optical-matrix[data-wb-sticky=true][data-nt-pin-first=false] th[data-first-column]{z-index:3}
+
+.sop-wb.sop-optical-matrix.sop-optical-matrix .wb-table-page-index button{width:auto;min-width:max(36px,calc(var(--wb-page-digits,1)*.7em + 16px))}.sop-wb.sop-optical-matrix.sop-optical-matrix .wb-table-page-index button>span{display:block;white-space:nowrap;overflow-wrap:normal;word-break:normal}.sop-wb.sop-optical-matrix.sop-optical-matrix .wb-table-page-index small{display:none}
+
+/* The final boundary grip stays inside the scrollport when there is no action column. */
+.sop-wb.sop-optical-matrix.sop-optical-matrix thead th:last-child .wb-column-resizer{inset-inline-end:0}.sop-wb.sop-optical-matrix.sop-optical-matrix thead th:last-child .wb-column-resizer::before{inset-inline-start:auto;inset-inline-end:1px;width:1px}
+
+.sop-wb.sop-optical-matrix.sop-optical-matrix .wb-row-position,.sop-wb.sop-optical-matrix.sop-optical-matrix .wb-row-number{white-space:nowrap;overflow-wrap:normal;word-break:normal}

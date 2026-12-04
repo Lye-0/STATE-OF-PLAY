@@ -41,7 +41,7 @@ const config: FoundationConfig = {
   ]
 };
 export type RibbonEndTagsProps = FoundationProps;
-/** 読み面の背後で折り返し、末端がのぞくリボンタグ。本文は平らな表面に保ち、折り目を操作領域から離す。 */
+/** 短いラベルの外側だけにリボンの尾を残す、薄い帯のタグ。 */
 export default forwardRef<HTMLDivElement, RibbonEndTagsProps>(function RibbonEndTags(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBadges} mountContent={mountBadges}/>;
 });

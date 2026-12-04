@@ -1,6 +1,6 @@
-# Ribbon Register Table
+# Comparator Band
 
-綴じ帯と選択枚数の短い札を持つ台帳。表題から列見出しへ細い赤紫の帯を引き、セルの本文は明るく固定。
+実並替列を一本の比較帯へまとめ、隣列と行の対応を保つ。
 
 ## 組み込み
 本体フォルダーを既存のコンポーネント置き場へ配置してください。Reactは`RibbonRegisterTable`、通常サイトは`init(root, options)`を使用します。CSSとinternalの必要ファイルを一緒に配置してください。デモ文言やデータは変更できます。examplesとpreviewは実行時に不要です。

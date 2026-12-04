@@ -41,7 +41,7 @@ const config: FoundationConfig = {
   ]
 };
 export type BracketTagsProps = FoundationProps;
-/** 薄いコの字金具で読み面を挟むタグ。留め具の幅と厚みを抑え、文字と操作の領域を広く保つ。 */
+/** 短いラベルの端だけを開いた保持具で支える、角括弧のタグ。 */
 export default forwardRef<HTMLDivElement, BracketTagsProps>(function BracketTags(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBadges} mountContent={mountBadges}/>;
 });

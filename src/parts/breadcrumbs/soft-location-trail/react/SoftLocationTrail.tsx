@@ -39,7 +39,7 @@ const config: FoundationConfig = {
   ]
 };
 export type SoftLocationTrailProps = FoundationProps;
-/** Soft Location Trail: Bタイプ。元の外観と、ネイティブ操作を保つ独立したDOM領域。 */
+/** 柔らかい面の一続きの経路の中で、現在地を控えめな太さで示すパンくず。 */
 export default forwardRef<HTMLDivElement, SoftLocationTrailProps>(function SoftLocationTrail(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBreadcrumbs} mountContent={mountBreadcrumbs}/>;
 });

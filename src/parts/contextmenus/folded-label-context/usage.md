@@ -1,6 +1,6 @@
-# Folded Label Context
+# Folded Labels
 
-対象の角を折り返し、操作を印刷面のような余白へ広げる。
+実操作名を保持する小口から読取面がひらく。親の名を端へ残し、子候補も同じ折りへ続くラベル・フォリオ。
 
 
 対象の角を折り返し、操作を印刷面のような余白へ広げる。
@@ -26,3 +26,8 @@
 
 ## 既存要素への接続
 `targetElement` に既存の行・カード等のHTMLElementを渡すと、展示用の対象枠を隠してその要素へ接続します。内部コンテンツは変更しません。対象はキーボードからも到達できるようにし、タッチ用のボタンからはAPIの`open()`を使ってください。`update({targetElement: null})`で標準表示へ戻せます。
+
+
+## この意匠の追加操作
+
+`hierarchyPreview` を既定にし、開いている実階層だけをsidebarへ表示します。native ancestor buttonと通常のArrowLeft/Rightによる戻りを使えます。

@@ -1,5 +1,13 @@
-/* Copper Trail — WAYFINDER / 4.10.0 rebuilt.
-   Public CSS entry: native content stays legible; decorative structure is isolated. */
+/* 銅の細い導線を短い階層に接続し、反復模様より現在地を優先するパンくず。 */
 @import "../../../shared/foundation/base.css";
 @import "../../../shared/foundation/wayfinding/breadcrumbs.css";
 .sop-foundation.sop-copper-trail { --wf-edition: 1; }
+
+/* Route density */
+.sop-foundation.sop-copper-trail.sop-copper-trail.sop-wayfinder[data-wf-kind=breadcrumbs][data-wf-material=copper] >.wf-trail{background:none;border-inline-start:0;padding:6px 3px 19px}
+.sop-foundation.sop-copper-trail.sop-copper-trail.sop-wayfinder[data-wf-kind=breadcrumbs][data-wf-material=copper] >.wf-trail>ol{display:flex;flex-wrap:wrap;gap:5px 10px}
+.sop-foundation.sop-copper-trail.sop-copper-trail.sop-wayfinder[data-wf-kind=breadcrumbs][data-wf-material=copper] >.wf-trail>ol>li{display:block;text-align:start;border:0;font-size:12px}
+.sop-foundation.sop-copper-trail.sop-copper-trail.sop-wayfinder[data-wf-kind=breadcrumbs][data-wf-material=copper] >.wf-trail>ol>li>[aria-current]{border:0;border-bottom:1px solid #c8a36c;background:#4f382014}
+
+.sop-foundation.sop-copper-trail.sop-copper-trail.sop-wayfinder[data-wf-kind=breadcrumbs][data-wf-material=copper] .ff-crumb-more{min-width:40px;min-height:40px}
+.sop-foundation.sop-copper-trail.sop-copper-trail.sop-wayfinder[data-wf-kind=breadcrumbs][data-wf-material=copper] .ff-breadcrumb li{font-size:12px}

@@ -1,6 +1,6 @@
-# Cabled Command
+# Connected Branches
 
-検索の短い導線を左に置き、操作群をその導線から呼び出す。
+親の接点から子候補へ読取面が伸びる。祖先へ戻る操作も同じ縦の接続へ収まる、小さなケーブル図。
 
 
 検索の短い導線を左に置き、操作群をその導線から呼び出す。
@@ -23,3 +23,8 @@ native dialogを使う。open時に検索入力へ、Escapeで閉じて開いた
 - `onExecute` ((item, signal) => void | false | Promise): 処理中の重複を抑止。falseなら開いたまま。例外はエラー表示。
 - `hotkey` (boolean): trueでCtrl/Cmd+Kを登録。ギャラリーではfalse。
 - `apiRef` (Ref<WorkbenchAPI>): Reactからopen()/close()を呼べる参照。
+
+
+## この意匠の追加操作
+
+`hierarchyPreview` を既定にし、実際の子候補名と、開いた階層のancestorナビゲーションを表示します。root/ancestorへ戻る操作は実際のpathだけを更新し、表示を待たずに成立します。

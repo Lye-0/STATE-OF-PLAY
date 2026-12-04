@@ -39,7 +39,7 @@ const config: FoundationConfig = {
   ]
 };
 export type SlopeTrailProps = FoundationProps;
-/** Slope Trail: Aタイプ。元の外観と、ネイティブ操作を保つ独立したDOM領域。 */
+/** 短い階層を緩やかな段差の連続面に置き、現在地への下りを示すパンくず。 */
 export default forwardRef<HTMLDivElement, SlopeTrailProps>(function SlopeTrail(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBreadcrumbs} mountContent={mountBreadcrumbs}/>;
 });

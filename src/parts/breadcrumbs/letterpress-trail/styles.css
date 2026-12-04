@@ -1,12 +1,12 @@
 @import "../../../shared/foundation/base.css";
-/* 実祖先が占める一体の組版胴から、現在名の校正紙を一枚引き出すパンくず。離れていた矩形片と紙カードを廃し、全祖先の読む面を隙間なく一つの鋳物の胴へ結び、7pxの上面/12pxの下面/丸く返る両端を作る。現在の紙は胴の裏へ6px入って接合し、実階層の組版面から直接出る一つの自由な読む面になる。紙の26pxの返端と8pxの小口を描き、文字は材料に合わせて変形させない。 */
+/* 細い組版台へ活字の小片を連ね、現在地の字面を少し立ち上げたパンくず。 */
 
-.sop-foundation.sop-letterpress-trail.sop-letterpress-trail{--paper:#fbf1df;--ink:#735b3c;--muted:#8c7558;--accent:#916e3d;--edge:#d6bd94;--ff-base:var(--paper);--ff-panel:var(--paper);--ff-ink:var(--ink);--ff-muted:var(--muted);--ff-accent:var(--accent);--ff-accent2:var(--accent);--ff-line:var(--edge);color:var(--ink);color-scheme:light;width:100%;min-width:0;max-width:min(100%,380px);padding:18px;background:var(--paper);overflow-wrap:anywhere;container-type:inline-size}
+.sop-foundation.sop-letterpress-trail.sop-letterpress-trail{--paper:#fbf1df;--ink:#735b3c;--muted:#8c7558;--accent:#916e3d;--edge:#d6bd94;--ff-base:var(--paper);--ff-panel:var(--paper);--ff-ink:var(--ink);--ff-muted:var(--muted);--ff-accent:var(--accent);--ff-accent2:var(--accent);--ff-line:var(--edge);color:var(--ink);color-scheme:light;width:100%;min-width:0;max-width:min(100%,380px);padding:16px;background:var(--paper);overflow-wrap:anywhere;container-type:inline-size}
 .sop-foundation.sop-letterpress-trail.sop-letterpress-trail,.sop-foundation.sop-letterpress-trail.sop-letterpress-trail *,.sop-foundation.sop-letterpress-trail.sop-letterpress-trail *::before,.sop-foundation.sop-letterpress-trail.sop-letterpress-trail *::after{box-sizing:border-box}
 .sop-foundation.sop-letterpress-trail.sop-letterpress-trail .ff-eyebrow{display:none}
 .sop-foundation.sop-letterpress-trail.sop-letterpress-trail .ff-heading{font:600 13px/1.6 Arial,"Yu Gothic",sans-serif;min-width:0}
 .sop-foundation.sop-letterpress-trail.sop-letterpress-trail .ff-description{font:12px/1.8 Arial,"Yu Gothic",sans-serif;color:var(--muted)}
-.sop-foundation.sop-letterpress-trail.sop-letterpress-trail .ff-breadcrumb{position:relative;isolation:isolate;border:0;border-radius:0;background:none;padding:18px 0 0;min-width:0}
+.sop-foundation.sop-letterpress-trail.sop-letterpress-trail .ff-breadcrumb{position:relative;isolation:isolate;border:0;border-radius:0;background:none;padding:2px 0 0;min-width:0}
 .sop-foundation.sop-letterpress-trail.sop-letterpress-trail .ff-breadcrumb ol{position:relative;isolation:isolate;display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0;padding:0;list-style:none;min-width:0}
 .sop-foundation.sop-letterpress-trail.sop-letterpress-trail .ff-breadcrumb li{position:relative;isolation:isolate;display:flex;align-items:center;gap:6px;min-width:0;max-width:100%;font:13px/1.7 Arial,"Yu Gothic",sans-serif;padding:0;background:none;border:0}
 .sop-foundation.sop-letterpress-trail.sop-letterpress-trail .ff-breadcrumb li::before,.sop-foundation.sop-letterpress-trail.sop-letterpress-trail .ff-breadcrumb li::after,.sop-foundation.sop-letterpress-trail.sop-letterpress-trail .ff-breadcrumb ol::before,.sop-foundation.sop-letterpress-trail.sop-letterpress-trail .ff-breadcrumb ol::after{content:"";position:absolute;display:none;pointer-events:none;z-index:-1}
@@ -23,22 +23,30 @@
 .sop-foundation.sop-letterpress-trail.sop-letterpress-trail [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){.sop-foundation.sop-letterpress-trail.sop-letterpress-trail,.sop-foundation.sop-letterpress-trail.sop-letterpress-trail *,.sop-foundation.sop-letterpress-trail.sop-letterpress-trail *::before,.sop-foundation.sop-letterpress-trail.sop-letterpress-trail *::after{animation:none!important;transition:none!important}}
 @media(forced-colors:active){.sop-foundation.sop-letterpress-trail.sop-letterpress-trail{--paper:Canvas;--ink:CanvasText;--muted:CanvasText;--accent:Highlight;--edge:ButtonText;--ff-base:Canvas;--ff-panel:Canvas;--ff-ink:CanvasText;--ff-muted:CanvasText;color:CanvasText!important;background:Canvas!important}.sop-foundation.sop-letterpress-trail.sop-letterpress-trail .ff-breadcrumb :is(a,button,[aria-current=page]),.sop-foundation.sop-letterpress-trail.sop-letterpress-trail .ff-crumb-menu,.sop-foundation.sop-letterpress-trail.sop-letterpress-trail .ff-crumb-menu a{color:CanvasText!important;background:Canvas!important;border-color:ButtonText!important;box-shadow:none!important;clip-path:none!important}.sop-foundation.sop-letterpress-trail.sop-letterpress-trail .ff-breadcrumb [aria-current=page]{color:HighlightText!important;background:Highlight!important;forced-color-adjust:none}.sop-foundation.sop-letterpress-trail.sop-letterpress-trail .ff-breadcrumb li::before,.sop-foundation.sop-letterpress-trail.sop-letterpress-trail .ff-breadcrumb li::after,.sop-foundation.sop-letterpress-trail.sop-letterpress-trail .ff-breadcrumb ol::before,.sop-foundation.sop-letterpress-trail.sop-letterpress-trail .ff-breadcrumb ol::after{display:none!important}}
+.sop-foundation.sop-letterpress-trail.sop-letterpress-trail{--paper:#f3ede3;--ink:#675640;--muted:#89775f;--accent:#8b6641;--edge:#cdb796;max-width:100%;}
+.sop-foundation.sop-letterpress-trail.sop-letterpress-trail .ff-breadcrumb ol{gap:2px 8px;align-items:center;}
+.sop-foundation.sop-letterpress-trail.sop-letterpress-trail .ff-breadcrumb li{max-width:100%;flex:0 1 auto;}
+.sop-foundation.sop-letterpress-trail.sop-letterpress-trail .ff-breadcrumb li:not(:last-child)::after{content:"/";display:block;position:static;z-index:auto;color:var(--muted);font:11px Arial;opacity:.55;}
+.sop-foundation.sop-letterpress-trail.sop-letterpress-trail .ff-breadcrumb :is(a,[aria-current=page]){gap:6px;min-height:40px;}
+.sop-foundation.sop-letterpress-trail.sop-letterpress-trail .ff-crumb-more{min-height:40px;min-width:40px;}
+.sop-foundation.sop-letterpress-trail.sop-letterpress-trail .ff-breadcrumb ol{gap:3px 8px}
+.sop-foundation.sop-letterpress-trail.sop-letterpress-trail .ff-breadcrumb :is(a,[aria-current=page]){font-family:Georgia,serif;font-size:14px;text-shadow:0 1px 0 #fff9}
+.sop-foundation.sop-letterpress-trail.sop-letterpress-trail .ff-breadcrumb [aria-current=page]{font-weight:700;font-size:16px;text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--edge)}
+.sop-foundation.sop-letterpress-trail.sop-letterpress-trail .ff-crumb-more{background:none;border:0;border-inline:1px solid #d6bd9477;font-family:Georgia,serif}
 
-.sop-foundation.sop-letterpress-trail.sop-letterpress-trail{--paper:#f3ede3;--ink:#675640;--muted:#89775f;--accent:#8b6641;--edge:#cdb796}
-.sop-foundation.sop-letterpress-trail.sop-letterpress-trail .ff-breadcrumb ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;align-items:stretch;padding:0}
-.sop-foundation.sop-letterpress-trail.sop-letterpress-trail .ff-breadcrumb li:not(:last-child){display:flex;flex-wrap:wrap;align-content:center;min-height:76px;padding:12px 8px;background:#dfd4c2;border-top:7px solid #f6f0e5;border-bottom:12px solid #b9aa92}
-.sop-foundation.sop-letterpress-trail.sop-letterpress-trail .ff-breadcrumb li:first-child:not(:last-child){border-inline-start:12px solid #a38f72;border-start-start-radius:28px}
-.sop-foundation.sop-letterpress-trail.sop-letterpress-trail .ff-breadcrumb li:nth-last-child(2){border-inline-end:12px solid #a38f72;border-start-end-radius:28px}
-.sop-foundation.sop-letterpress-trail.sop-letterpress-trail .ff-breadcrumb li:last-child{grid-column:1/-1;min-height:148px;padding:26px 22px 36px;margin: -6px 12px 0;background:none;z-index:-1}
-.sop-foundation.sop-letterpress-trail.sop-letterpress-trail .ff-breadcrumb li:last-child::before{display:block;inset:0;background:#fff9ee;border-bottom:8px solid #e2d2b6;clip-path:polygon(0 0,100% 0,100% calc(100% - 26px),calc(100% - 26px) 100%,0 100%)}
-.sop-foundation.sop-letterpress-trail.sop-letterpress-trail .ff-breadcrumb li:last-child::after{display:block;inset-inline-end:0;bottom:0;width:26px;height:26px;background:#d4bd97;clip-path:polygon(0 0,100% 0,0 100%)}
-.sop-foundation.sop-letterpress-trail.sop-letterpress-trail .ff-breadcrumb li:only-child{grid-row:1;margin:0}
-.sop-foundation.sop-letterpress-trail.sop-letterpress-trail .ff-breadcrumb [aria-current=page]{font:600 28px/1.5 Georgia,"Yu Mincho",serif;color:#675640}
-.sop-foundation.sop-letterpress-trail.sop-letterpress-trail .ff-breadcrumb li>svg{display:none}
-@container(max-width:300px){.sop-foundation.sop-letterpress-trail.sop-letterpress-trail .ff-breadcrumb ol{grid-template-columns:minmax(0,1fr)}.sop-foundation.sop-letterpress-trail.sop-letterpress-trail .ff-breadcrumb li:not(:last-child){border-top:0;border-bottom:1px solid #c4b49c;border-inline:12px solid #a38f72;border-radius:0;padding:12px 16px;min-height:56px}.sop-foundation.sop-letterpress-trail.sop-letterpress-trail .ff-breadcrumb li:first-child:not(:last-child){border-top:7px solid #f6f0e5;border-start-start-radius:28px;border-start-end-radius:28px}.sop-foundation.sop-letterpress-trail.sop-letterpress-trail .ff-breadcrumb li:nth-last-child(2){border-bottom:12px solid #b9aa92}}
-.sop-foundation.sop-letterpress-trail.sop-letterpress-trail .ff-crumb-more{border:0;background:none}
-.sop-foundation.sop-letterpress-trail.sop-letterpress-trail .ff-crumb-menu{border:0;border-bottom:12px solid #b9aa92;background:#f6f0e5}
-.sop-foundation.sop-letterpress-trail.sop-letterpress-trail:dir(rtl) .ff-breadcrumb li:last-child::before,.sop-foundation.sop-letterpress-trail.sop-letterpress-trail:dir(rtl) .ff-breadcrumb li:last-child::after{transform:scaleX(-1)}
+/* Material connection */
+.sop-foundation.sop-letterpress-trail.sop-letterpress-trail .ff-breadcrumb ol{gap:1px 10px;padding-inline:9px;border-inline:1px solid #d3c4a8}
+.sop-foundation.sop-letterpress-trail.sop-letterpress-trail .ff-breadcrumb li:last-child{padding-inline:8px;background:#fffbed;box-shadow:0 1px 0 #d0b68c}
+.sop-foundation.sop-letterpress-trail.sop-letterpress-trail .ff-breadcrumb li::after{display:none!important}
+.sop-foundation.sop-letterpress-trail.sop-letterpress-trail .ff-breadcrumb :is(a,[aria-current=page]){font-size:15px}
+.sop-foundation.sop-letterpress-trail.sop-letterpress-trail .ff-breadcrumb [aria-current=page]{font-size:18px;text-decoration:none}
+.sop-foundation.sop-letterpress-trail.sop-letterpress-trail .ff-crumb-more{min-width:30px}
 
-.sop-foundation.sop-letterpress-trail.sop-letterpress-trail .ff-crumb-more:disabled{opacity:.45;cursor:default}
-@media(forced-colors:active){.sop-foundation.sop-letterpress-trail.sop-letterpress-trail .ff-breadcrumb ol,.sop-foundation.sop-letterpress-trail.sop-letterpress-trail .ff-breadcrumb li{background:Canvas!important;border-color:ButtonText!important;box-shadow:none!important;clip-path:none!important;mask:none!important}}
+/* Small material structure */
+.sop-foundation.sop-letterpress-trail.sop-letterpress-trail .ff-breadcrumb ol{gap:2px 5px;padding:2px 5px 4px;border:0;border-bottom:2px solid #b7a17b;align-items:flex-end;max-width:max-content;box-shadow:0 1px 0 #fff7}
+.sop-foundation.sop-letterpress-trail.sop-letterpress-trail .ff-breadcrumb li{padding-inline:6px;background:#f8f1e1;border-inline-start:1px solid #e1d1b4;box-shadow:1px 1px 0 #d8c7a6}
+.sop-foundation.sop-letterpress-trail.sop-letterpress-trail .ff-breadcrumb li:not(:last-child)::after{display:none}
+.sop-foundation.sop-letterpress-trail.sop-letterpress-trail .ff-breadcrumb li:last-child{padding-inline:8px;background:#fffbef;box-shadow:1px 2px 0 #c2aa82}
+.sop-foundation.sop-letterpress-trail.sop-letterpress-trail .ff-breadcrumb :is(a,[aria-current=page]){font-family:Georgia,serif;font-size:13px;text-shadow:0 1px 0 #fffd}
+.sop-foundation.sop-letterpress-trail.sop-letterpress-trail .ff-breadcrumb [aria-current=page]{font-size:17px;font-weight:700;min-height:44px}
+.sop-foundation.sop-letterpress-trail.sop-letterpress-trail .ff-crumb-more{min-width:40px;min-height:40px;border:0;background:none}

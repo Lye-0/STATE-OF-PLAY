@@ -3,7 +3,7 @@ import React from 'react';
 import {TableView,type TableProps} from '../../../../shared/workbench/table-view';
 import '../styles.css';
 export type { TableProps as ColumnBayTableProps };
-/** 細い縦の仕切りで項目を区画し、行の順序を保ったまま比較する。 */
+/** 実列の幅がそれぞれの薄い縦の読取り窓を決め、測定値と本文を一体に保つ。 */
 export default function ColumnBayTable(props:TableProps) {
  return <TableView {...props} skin="column-bay-table" />;
 }

@@ -1,6 +1,6 @@
-# Blueprint Table
+# Column Gauge
 
-製図の寸法線と座標のリズムで、数値と状態を整然と読む。
+実列幅の測定値と列の境界を、右の小さい読取り欄に接続した計測表。
 
 ## 組み込み
 本体フォルダーを既存のコンポーネント置き場へ配置してください。Reactは`BlueprintTable`、通常サイトは`init(root, options)`を使用します。CSSとinternalの必要ファイルを一緒に配置してください。デモ文言やデータは変更できます。examplesとpreviewは実行時に不要です。
@@ -22,3 +22,6 @@
 - `resizable / stickyFirst` (boolean): 列幅調整と先頭列固定。列幅は矢印キーでも操作。
 - `onRowAction` ((action, row) => void): 各行の操作を利用先へ接続。
 - `loading / error` (boolean / string): 読込中・失敗表示。仮想スクロールやセル編集は含みません。
+
+## 列幅の校正
+`columnControls`は既定で`true`。実列幅をCSS pxで変更する数値欄です。列の見出しにも実測値を示し、入力と実列幅を一致させます。通常の境界ドラッグ・矢印キーも使えます。`false`で数値欄を省けます。

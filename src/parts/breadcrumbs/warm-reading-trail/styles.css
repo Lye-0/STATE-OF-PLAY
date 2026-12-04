@@ -1,5 +1,5 @@
 @import "../../../shared/foundation/base.css";
-/* Warm Reading Trail — 親のパスから現在の章見出しへつなぐ読書向けの経路表示。明朝体と細い罫線で、本文の冒頭へ馴染ませる。 */
+/* 温かいセリフ体を保ち、現在地を同じ経路に収める読書向けパンくず。 */
 .sop-foundation.sop-warm-reading-trail {--ff-base:#e6dfd2;--ff-panel:#f6efdf;--ff-ink:#453d32;--ff-muted:#5b4c36;--ff-accent:#745933;--ff-accent2:#745933;--ff-line:#c2b399;--ff-radius:5px;color-scheme:light;background:#e6dfd2;padding:18px;border-radius:4px}.sop-foundation.sop-warm-reading-trail .ff-eyebrow{display:none}.sop-foundation.sop-warm-reading-trail .ff-heading{line-height:1.6;font-size:12px}.sop-foundation.sop-warm-reading-trail .ff-floating{color:var(--ff-ink);background:var(--ff-panel)}.sop-foundation.sop-warm-reading-trail .ff-breadcrumb{border-radius:5px;border-color:#c6b28c;padding:16px}.sop-foundation.sop-warm-reading-trail .ff-breadcrumb li{font-size:11px}
 .sop-foundation.sop-warm-reading-trail{max-width:100%}.sop-foundation.sop-warm-reading-trail,.sop-foundation.sop-warm-reading-trail *{box-sizing:border-box}.sop-foundation.sop-warm-reading-trail :is(button,input,textarea,a){min-width:0}
 .sop-foundation.sop-warm-reading-trail:focus-visible,.sop-foundation.sop-warm-reading-trail :is(button,input,textarea,a,[tabindex]):focus-visible{outline:2px solid var(--sop-focus,#719ad4);outline-offset:3px}
@@ -21,3 +21,13 @@
 }
 
 .sop-foundation.sop-warm-reading-trail.sop-warm-reading-trail .ff-crumb-menu{min-width:0;max-width:calc(100vw - 24px)}.sop-foundation.sop-warm-reading-trail.sop-warm-reading-trail .ff-crumb-menu a{display:block;min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;line-height:1.7}
+
+/* Route density */
+.sop-foundation.sop-warm-reading-trail.sop-warm-reading-trail .ff-breadcrumb{padding-block:5px;border:0}
+.sop-foundation.sop-warm-reading-trail.sop-warm-reading-trail .ff-breadcrumb ol{gap:3px 7px}
+.sop-foundation.sop-warm-reading-trail.sop-warm-reading-trail .ff-breadcrumb li:last-child{flex-basis:auto!important;width:auto;padding:0 0 0 4px;margin:0;border:0}
+.sop-foundation.sop-warm-reading-trail.sop-warm-reading-trail .ff-breadcrumb [aria-current=page]{font-size:15px;min-height:36px}
+.sop-foundation.sop-warm-reading-trail.sop-warm-reading-trail .ff-crumb-more{min-width:30px;min-height:36px}
+
+.sop-foundation.sop-warm-reading-trail.sop-warm-reading-trail .ff-crumb-more{min-width:40px;min-height:40px}
+.sop-foundation.sop-warm-reading-trail.sop-warm-reading-trail .ff-breadcrumb li{font-size:12px}

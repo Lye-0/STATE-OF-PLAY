@@ -6,3 +6,13 @@
 .sop-wb.sop-query-counterweight:focus-visible,.sop-wb.sop-query-counterweight :is(button,input,a):focus-visible{outline:2px solid var(--sop-focus,#b8dacb);outline-offset:4px}
 
 .sop-wb.sop-query-counterweight[data-sop-paused] *,.sop-wb.sop-query-counterweight[data-paused=true] *,.sop-wb.sop-query-counterweight[data-wb-paused=true] *{animation-play-state:paused!important;transition:none!important}
+
+/* Review adjustment: preserve the design and improve the reading surface. */
+.sop-wb.sop-query-counterweight.sop-query-counterweight.sop-query-counterweight .wb-search-input:focus-visible,.sop-wb.sop-query-counterweight.sop-query-counterweight.sop-query-counterweight .wb-search-input:focus{outline:0;box-shadow:none}
+.sop-wb.sop-query-counterweight.sop-query-counterweight.sop-query-counterweight .wb-search-field:focus-within{outline:2px solid var(--wb-accent);outline-offset:3px}
+.sop-wb.sop-query-counterweight.sop-query-counterweight.sop-query-counterweight .wb-search-input{font-size:16px;min-width:0}
+.sop-wb.sop-query-counterweight.sop-query-counterweight.sop-query-counterweight .wb-search-clear,.sop-wb.sop-query-counterweight.sop-query-counterweight.sop-query-counterweight .wb-search-submit{transform:none!important}
+.sop-wb.sop-query-counterweight.sop-query-counterweight.sop-query-counterweight .wb-search-field{box-shadow:none;border-bottom-width:1px}
+.sop-wb.sop-query-counterweight.sop-query-counterweight.sop-query-counterweight .wb-search-results{border-top-width:1px}
+@media(forced-colors:active){.sop-wb.sop-query-counterweight.sop-query-counterweight.sop-query-counterweight .wb-search-field:focus-within{outline-color:Highlight}}
+@media(forced-colors:active){.sop-wb.sop-query-counterweight.sop-query-counterweight.sop-query-counterweight .wb-search-input::placeholder{color:CanvasText!important;opacity:1}}

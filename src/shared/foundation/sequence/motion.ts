@@ -29,18 +29,28 @@ export function pageMotion(root:HTMLElement,list:HTMLElement,viewport:HTMLElemen
   indicator.style.transform=`translate3d(${v.x}px,${v.y}px,0)`;indicator.style.width=`${Math.max(1,v.width)}px`;indicator.style.height=`${Math.max(1,v.height)}px`;
   root.style.setProperty('--sq-flight',String(Math.max(0,v.flight)));
  });
- const measure=(immediate=false,reveal=false)=>{
+ const measure=(immediate=false,reveal=false,preferFocused=false)=>{
   if(dead)return;const current=list.querySelector<HTMLElement>('[aria-current="page"]');
   if(!current){indicator.hidden=true;return;}indicator.hidden=false;
   const outer=list.getBoundingClientRect(),r=current.getBoundingClientRect(),sx=list.offsetWidth/(outer.width||1),sy=list.offsetHeight/(outer.height||1);
   const changed=lastTarget!==current;lastTarget=current;
   spring.to({x:(r.left-outer.left)*sx-2,y:(r.top-outer.top)*sy-4,width:current.offsetWidth+4,height:current.offsetHeight+8},immediate||paused||!initialized);
   if(initialized&&changed&&!immediate&&!paused){spring.pulse('flight',1);art.pulse();}initialized=true;
-  if(reveal){const visible=viewport.getBoundingClientRect();if(r.left<visible.left)viewport.scrollBy({left:r.left-visible.left-3,behavior:'instant'});else if(r.right>visible.right)viewport.scrollBy({left:r.right-visible.right+3,behavior:'instant'});}
+  if(reveal&&viewport.clientWidth>0){
+   const focused=document.activeElement instanceof HTMLElement&&list.contains(document.activeElement)&&document.activeElement.matches('.sq-page-key')?document.activeElement:null;
+   const target=preferFocused&&focused?focused.getBoundingClientRect():r;
+   const visible=viewport.getBoundingClientRect(),scale=visible.width/(viewport.offsetWidth||1);
+   const left=visible.left+viewport.clientLeft*scale,right=left+viewport.clientWidth*scale;
+   const oversized=target.width>right-left;
+   const delta=oversized?(getComputedStyle(viewport).direction==='rtl'?target.right-right:target.left-left):target.left<left?target.left-left:target.right>right?target.right-right:0;
+   if(scale>0&&Math.abs(delta)>.5)viewport.scrollBy({left:delta/scale,behavior:'instant'});
+  }
  };
- const observer=typeof ResizeObserver==='undefined'?null:new ResizeObserver(()=>measure(true));observer?.observe(list);observer?.observe(root);
- window.addEventListener('resize',()=>measure(true),{signal:life.signal,passive:true});
- document.fonts?.ready.then(()=>{if(!dead)measure(true);});
+ // Native Tab scrolling can be inaccurate in scaled hosts; reveal only the focused key's own viewport.
+ viewport.addEventListener('focusin',()=>measure(false,true,true),{signal:life.signal});
+ const observer=typeof ResizeObserver==='undefined'?null:new ResizeObserver(()=>measure(true,true,true));observer?.observe(list);observer?.observe(root);
+ window.addEventListener('resize',()=>measure(true,true,true),{signal:life.signal,passive:true});
+ document.fonts?.ready.then(()=>{if(!dead)measure(true,true,true);});
  return {measure,pulse:()=>{if(!paused){spring.pulse('flight',1);art.pulse();}},pause(on:boolean){paused=on;art.pause(on);if(on)spring.snap();},destroy(){dead=true;observer?.disconnect();life.abort();spring.destroy();art.destroy();indicator.remove();root.style.removeProperty('--sq-flight');}};
 }
 

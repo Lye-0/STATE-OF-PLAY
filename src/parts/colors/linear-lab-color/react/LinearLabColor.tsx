@@ -3,7 +3,7 @@ import React from 'react';
 import {ColorView,type ColorProps} from '../../../../shared/signature/color-view';
 import '../styles.css';
 export type { ColorProps as LinearLabColorProps };
-/** 三本の測定レーンで色を調整するカラーピッカー。横長の色面、細い指標、枠付きの実数値を同じ軸方向にまとめる。 */
+/** 縦のSV面と三つの目盛付き読み取り行を並べ、実入力と測定値の関係を示すカラーピッカー。 */
 export default function LinearLabColor(props: ColorProps) {
   return <ColorView {...props} skin="linear-lab-color" />;
 }

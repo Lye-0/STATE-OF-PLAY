@@ -97,7 +97,9 @@ try{
  await check('Hero Asterisk matches the site mark and rotates only when motion is allowed',async()=>{
   const root=page.locator('[data-part="hero-asterisk"] .sop-ornament'),mark=root.locator('.hero-asterisk-mark');
   const site=page.locator('.hero-asterisk');
-  assert.equal(await mark.textContent(),'✳');
+  assert.equal(await mark.locator('svg').count(),1);
+  assert.equal(await mark.locator('svg path').getAttribute('d'),await site.locator('svg path').getAttribute('d'));
+  assert.equal(await mark.textContent(),'');
   const siteStyle=await site.evaluate(element=>{const s=getComputedStyle(element);return {fontSize:s.fontSize,color:s.color,duration:s.transitionDuration}});
   const partStyle=await mark.evaluate(element=>{const s=getComputedStyle(element);return {fontSize:s.fontSize,color:s.color,duration:s.transitionDuration}});
   assert.deepEqual(partStyle,siteStyle);

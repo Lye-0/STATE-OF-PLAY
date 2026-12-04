@@ -1,15 +1,15 @@
 {
   "id": "tension-grid-table",
-  "name": "Tension Grid Table",
+  "name": "Tension Grid",
   "category": "tables",
-  "description": "四方に張った薄い格子の上で、選んだ行を一本の線で示す。",
+  "description": "実境界を動かすと隣列へ幅を受け渡し、二列の合計幅を保って比較する。",
   "designType": "A",
-  "tagline": "四方に張った薄い格子の上で、選んだ行を一本の線で示す。",
-  "motion": "RESPONSIVE DETAIL",
+  "tagline": "実境界を動かすと隣列へ幅を受け渡し、二列の合計幅を保って比較する",
+  "motion": "DATA / EXPRESSION",
   "order": 3315,
-  "version": "1.0.0",
-  "material": "TENSION GRID TABLE",
-  "accent": "192,216,201",
+  "version": "1.0.1",
+  "material": "TENSION GRID",
+  "accent": "183,206,199",
   "componentName": "TensionGridTable",
   "runtime": "CSS + native DOM",
   "workbench": {
@@ -17,7 +17,7 @@
   },
   "tags": [
     "EXPANSION-30",
-    "Tension Grid Table",
+    "Tension Grid",
     "四方に張った薄い格子の上で、選んだ行を一本の線で示す。",
     "NAVIGATOR"
   ],
@@ -57,6 +57,11 @@
       "loading / error",
       "boolean / string",
       "読込中・失敗表示。仮想スクロールやセル編集は含みません。"
+    ],
+    [
+      "resizeMode",
+      "independent | redistribute",
+      "隣列へ幅を受け渡す。既定redistribute。"
     ]
   ]
 }

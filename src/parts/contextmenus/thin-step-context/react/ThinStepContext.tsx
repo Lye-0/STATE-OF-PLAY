@@ -3,7 +3,7 @@ import React from 'react';
 import {ContextView,type ContextProps} from '../../../../shared/workbench/context-view';
 import '../styles.css';
 export type { ContextProps as ThinStepContextProps };
-/** 対象の端に小さな段を作り、操作の行ごとに浅い縁を置く。 */
+/** 実分類の薄い面を順にひらく。段の小口と操作名が一続きになり、選択面が読む角度へ静かに向く。 */
 export default function ThinStepContext(props:ContextProps) {
  return <ContextView {...props} skin="thin-step-context" />;
 }

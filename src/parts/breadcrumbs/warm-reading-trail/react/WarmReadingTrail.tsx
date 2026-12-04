@@ -39,7 +39,7 @@ const config: FoundationConfig = {
   ]
 };
 export type WarmReadingTrailProps = FoundationProps;
-/** Warm Reading Trail: Bタイプ。元の外観と、ネイティブ操作を保つ独立したDOM領域。 */
+/** 温かいセリフ体を保ち、現在地を同じ経路に収める読書向けパンくず。 */
 export default forwardRef<HTMLDivElement, WarmReadingTrailProps>(function WarmReadingTrail(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBreadcrumbs} mountContent={mountBreadcrumbs}/>;
 });

@@ -3,7 +3,7 @@ import React from 'react';
 import {CommandView,type CommandProps} from '../../../../shared/workbench/command-view';
 import '../styles.css';
 export type { CommandProps as CaptionCommandProps };
-/** 操作名の本文と説明の傍注を別欄で読むコマンド。連番の余白、大きな操作名、短い注記とキーを編集紙面に組み、狭幅では注記を本文の下へ接続する。 */
+/** 実操作名が読みの見出しへ移り、その言葉の補足が同じ基準線からひらく。活字片のモザイクとは異なる、一続きのキャプション。 */
 export default function CaptionCommand(props:CommandProps) {
  return <CommandView {...props} skin="caption-command" />;
 }

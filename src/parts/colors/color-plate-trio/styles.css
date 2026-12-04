@@ -1,5 +1,5 @@
 @import "../../../shared/signature/color.css";
-/* 白い校正台に三枚の色板。固定色を抑え、選択中の色を主役にする。 */
+/* 選んだ色と色相を映す三枚の色板を重ね、調整軸は読みやすい横一列に戻す。 */
 .sop-sig.sop-color-plate-trio{--sg-bg:#f4f2ed;--sg-ink:#292b30;--sg-muted:#62646b;--sg-line:#b8b8b5;--sg-a:#4d5874;--sg-soft:#d8d9df;--sg-radius:3px;color-scheme:light}
 .sop-sig.sop-color-plate-trio .sg-color-panel{background:#f4f2ed;border:1px solid #d0ceca;border-radius:4px;padding:24px;box-shadow:0 10px 24px #0002,inset 0 1px #fff}
 .sop-sig.sop-color-plate-trio .sg-color-heading{border-bottom:1px solid #d4d2cd;padding-bottom:16px;margin-bottom:22px}
@@ -19,3 +19,10 @@
 @media(prefers-reduced-motion:reduce){.sop-sig.sop-color-plate-trio *,.sop-sig.sop-color-plate-trio *::before,.sop-sig.sop-color-plate-trio *::after{transition:none!important;animation:none!important}}
 .sop-sig.sop-color-plate-trio[data-sop-paused] *,.sop-sig.sop-color-plate-trio[data-paused=true] *,.sop-sig.sop-color-plate-trio[data-wb-paused=true] *{animation-play-state:paused!important;transition:none!important}
 @media(forced-colors:active){.sop-sig.sop-color-plate-trio{--sg-bg:Canvas;--sg-ink:CanvasText;--sg-muted:CanvasText;--sg-a:Highlight;--sg-line:CanvasText;--sg-soft:Canvas;color:CanvasText;color-scheme:light dark}.sop-sig.sop-color-plate-trio :is(button,input,a):focus-visible{outline:2px solid Highlight}}
+
+/* Density and legibility review; preserve the original visual structure. */
+.sop-sig.sop-color-plate-trio.sop-color-plate-trio.sop-color-plate-trio .sg-color-panel{padding:16px;border-width:1px}
+.sop-sig.sop-color-plate-trio.sop-color-plate-trio.sop-color-plate-trio .sg-color-workspace{min-height:130px;height:130px}
+.sop-sig.sop-color-plate-trio.sop-color-plate-trio.sop-color-plate-trio .sg-color-sv{height:120px;border-width:2px}
+.sop-sig.sop-color-plate-trio.sop-color-plate-trio.sop-color-plate-trio .sg-color-controls{margin-block:6px;padding-block:4px}
+.sop-sig.sop-color-plate-trio.sop-color-plate-trio.sop-color-plate-trio .sg-color-axis{margin-block:4px}

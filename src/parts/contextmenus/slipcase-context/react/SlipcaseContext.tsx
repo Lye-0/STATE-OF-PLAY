@@ -3,7 +3,7 @@ import React from 'react';
 import {ContextView,type ContextProps} from '../../../../shared/workbench/context-view';
 import '../styles.css';
 export type { ContextProps as SlipcaseContextProps };
-/** 二重の四辺枠を廃止し、実対象の紙と実メニュー紙を右の64pxのケース口へ12px差し込む。ケースは片側だけの厚い断面と24pxの斜め開口、紙は左へ引き出された読む面として独立する。起動はケース端の44pxの実ボタンへ置き、角飾りで違いを作らない。 */
+/** 実候補の薄いスリップが、選択した面を支える縦のスタック。前後の読み面も連動し、子候補は同じケースからひらく。 */
 export default function SlipcaseContext(props:ContextProps) {
- return <ContextView {...props} skin="slipcase-context" />;
+ return <ContextView hierarchyPreview {...props} skin="slipcase-context" />;
 }

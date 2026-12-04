@@ -1,5 +1,5 @@
 @import "../../../shared/foundation/base.css";
-/* 七つの曜日索引を、月面から張り出す大きい肩付きの札へ分ける日付選択。月表示の小札を撤去し、48pxの実曜日札と、その下の実日付の列を直結する。選択日の曜日に対応する索引へ同じ色を付け、飾りだけの札でなく、日付を見つける手掛かりとして使う。 */
+/* 中立な曜日見出しと週ごとの索引面から、選んだ日だけが小口を持つ札になる日時選択。 */
 
 .sop-foundation.sop-index-month-calendar.sop-index-month-calendar{--paper:#fbf1dc;--ink:#775d3f;--muted:#8d7759;--accent:#b08c59;--edge:#d4bd96;--ff-base:var(--paper);--ff-panel:var(--paper);--ff-ink:var(--ink);--ff-muted:var(--muted);--ff-accent:var(--accent);--ff-accent2:var(--accent);--ff-line:var(--edge);--ff-radius:0;color:var(--ink);color-scheme:light;max-width:min(100%,380px);width:100%;min-width:0;padding:18px;background:var(--paper);overflow-wrap:anywhere;container-type:inline-size}
 .sop-foundation.sop-index-month-calendar.sop-index-month-calendar,.sop-foundation.sop-index-month-calendar.sop-index-month-calendar *,.sop-foundation.sop-index-month-calendar.sop-index-month-calendar *::before,.sop-foundation.sop-index-month-calendar.sop-index-month-calendar *::after{box-sizing:border-box}
@@ -56,3 +56,23 @@
 .sop-foundation.sop-index-month-calendar.sop-index-month-calendar .ff-calendar:has(.ff-calendar-grid [role=gridcell]:nth-child(7) [data-selected=true]) .ff-weekdays span:nth-child(7){background:#c5a16a;border-top-color:#a98149;color:#fff7e4}
 
 @media(forced-colors:active){.sop-foundation.sop-index-month-calendar.sop-index-month-calendar .ff-calendar-grid [role=row]::before,.sop-foundation.sop-index-month-calendar.sop-index-month-calendar .ff-calendar-grid [role=row]::after,.sop-foundation.sop-index-month-calendar.sop-index-month-calendar .ff-calendar-grid::before,.sop-foundation.sop-index-month-calendar.sop-index-month-calendar .ff-calendar-grid::after,.sop-foundation.sop-index-month-calendar.sop-index-month-calendar .ff-calendar-header button::before,.sop-foundation.sop-index-month-calendar.sop-index-month-calendar .ff-calendar-header button::after{display:none!important}.sop-foundation.sop-index-month-calendar.sop-index-month-calendar .ff-calendar-grid [role=row]{background:Canvas!important;border-color:ButtonText!important}.sop-foundation.sop-index-month-calendar.sop-index-month-calendar .ff-calendar-grid button{border-color:ButtonText!important;clip-path:none!important;text-shadow:none!important}.sop-foundation.sop-index-month-calendar.sop-index-month-calendar .ff-weekdays span{background:Canvas!important;color:CanvasText!important;border-color:ButtonText!important;clip-path:none!important}}
+
+/* Design review: connect the material structure to the actual selection. */
+.sop-foundation.sop-index-month-calendar.sop-index-month-calendar .ff-weekdays{height:auto;gap:0;margin:6px 0;border-bottom:1px solid #d4b782}
+.sop-foundation.sop-index-month-calendar.sop-index-month-calendar .ff-weekdays span{height:28px;clip-path:none;border:0;background:none!important;color:var(--ink)!important;font-size:12px}
+.sop-foundation.sop-index-month-calendar.sop-index-month-calendar .ff-calendar-grid{border-top:0;background:#fffbf1}
+.sop-foundation.sop-index-month-calendar.sop-index-month-calendar .ff-calendar-grid [role=row]{border-bottom:1px solid #e8d8bd}
+.sop-foundation.sop-index-month-calendar.sop-index-month-calendar .ff-calendar-grid button{font-size:14px;font-weight:600}
+.sop-foundation.sop-index-month-calendar.sop-index-month-calendar .ff-calendar-grid button[data-selected=true]{background:#89683d;color:#fff;box-shadow:3px 3px 0 #d5bd94;border-inline-start:4px solid #bda06d}
+.sop-foundation.sop-index-month-calendar.sop-index-month-calendar .ff-calendar-header strong{border-bottom:0;padding-block:6px}
+.sop-foundation.sop-index-month-calendar.sop-index-month-calendar .ff-date-fields{border-top-width:2px;border-bottom-width:4px}
+
+/* The actual displayed month is the index; weekday names are neutral column labels. */
+.sop-foundation.sop-index-month-calendar.sop-index-month-calendar .ff-floating.ff-calendar{padding:16px 14px;background:linear-gradient(#e5d0ad 0 70px,#fff9eb 70px);border:1px solid #cfb58c;border-bottom:5px solid #b39770}
+.sop-foundation.sop-index-month-calendar.sop-index-month-calendar .ff-calendar-header{padding:0;margin-bottom:0;align-items:end;gap:6px}
+.sop-foundation.sop-index-month-calendar.sop-index-month-calendar .ff-calendar-header strong{position:relative;min-height:54px;padding:14px 8px 10px;background:#fff9eb;border:1px solid #d0b68f;border-bottom:0;border-top:6px solid #ad8959;border-radius:8px 8px 0 0;font-size:19px;line-height:1.3;box-shadow:none}
+.sop-foundation.sop-index-month-calendar.sop-index-month-calendar .ff-calendar-header button{margin-bottom:5px}
+.sop-foundation.sop-index-month-calendar.sop-index-month-calendar .ff-weekdays{margin:0;background:#fff9eb;padding-top:12px;border:0}
+.sop-foundation.sop-index-month-calendar.sop-index-month-calendar .ff-calendar-grid{background:#fff9eb;border-inline-start:6px solid #e3cfaa;padding-inline-start:3px}
+.sop-foundation.sop-index-month-calendar.sop-index-month-calendar .ff-calendar-grid [role=row]{border-bottom:1px solid #e7d6b9}
+.sop-foundation.sop-index-month-calendar.sop-index-month-calendar .ff-calendar-grid button[data-selected=true]{position:relative;background:#89683d;color:#fff;border:0;border-inline-end:5px solid #c7a56e;box-shadow:2px 3px #ddc6a1}

@@ -3,7 +3,7 @@ import React from 'react';
 import {NavigationView,type NavigationProps} from '../../../../shared/workbench/navigation-view';
 import '../styles.css';
 export type { NavigationProps as ScoredRouteNavigationProps };
-/** 太い外縁を使わず、行き先の区画を細い切込みと下線で分ける。 */
+/** 不均等な実行先の断片が静かに漂い、現在地を受け止めると小さい面が落ち着く。 */
 export default function ScoredRouteNavigation(props:NavigationProps) {
- return <NavigationView {...props} skin="scored-route-navigation" layout={props.layout ?? 'header'} />;
+ return <NavigationView {...props} currentPresentation={props.currentPresentation ?? 'footer'} skin="scored-route-navigation" layout={props.layout ?? 'header'} />;
 }

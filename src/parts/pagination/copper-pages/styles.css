@@ -5,3 +5,12 @@
   --sq-bg: #302821; --sq-ink: #f0dfcf; --sq-muted: #c4ae9b;
   --sq-a: #e5bfa0; --sq-b: #bd9474; --sq-line: color-mix(in srgb,#e5bfa0,transparent 66%);
 }
+
+/* Design review: readable page keys and a material-specific committed state. */
+.sop-foundation.sop-copper-pages.sop-copper-pages .sq-pages .sq-page-key{font-size:13px}
+.sop-foundation.sop-copper-pages.sop-copper-pages .sq-pager{border-radius:3px;border-bottom:5px solid #78513b;box-shadow:inset 0 1px #e3b18b66;background:linear-gradient(110deg,#483329,#29241e 60%)}
+.sop-foundation.sop-copper-pages.sop-copper-pages .sq-page-folio{font-size:30px}
+.sop-foundation.sop-copper-pages.sop-copper-pages .sq-pages .sq-page-key[aria-current=page]::after{height:3px;background:#e5b38c}
+.sop-foundation.sop-copper-pages.sop-copper-pages .sq-key-copy{font-weight:600}
+
+.sop-foundation.sop-copper-pages.sop-copper-pages .sq-pages [data-sq-role=step]{font-size:22px}

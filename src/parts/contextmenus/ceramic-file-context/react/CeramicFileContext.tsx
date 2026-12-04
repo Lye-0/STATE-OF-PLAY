@@ -3,7 +3,7 @@ import React from 'react';
 import {ContextView,type ContextProps} from '../../../../shared/workbench/context-view';
 import '../styles.css';
 export type { ContextProps as CeramicFileContextProps };
-/** 陶の操作台を、分類ごとに段差24pxのある実際の棚へ分ける。左の丸い側壁は一続き、右の小口は各実分類に沿う短い厚みで、全体を四角い箱へ囲わない。各棚のnative項目は同じ平らな面に並び、チェック・説明・長い名称を安定して読む。 */
+/** 広さの異なる実操作片が、一つの釉薬面を作る。選択した片から小さな弾性が周囲へ伝わり、保持した状態は受けへ沈む。 */
 export default function CeramicFileContext(props:ContextProps) {
  return <ContextView {...props} skin="ceramic-file-context" />;
 }

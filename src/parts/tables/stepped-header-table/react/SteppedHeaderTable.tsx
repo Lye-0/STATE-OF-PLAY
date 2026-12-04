@@ -3,7 +3,7 @@ import React from 'react';
 import {TableView,type TableProps} from '../../../../shared/workbench/table-view';
 import '../styles.css';
 export type { TableProps as SteppedHeaderTableProps };
-/** 見出しの段とデータの面を分け、記録を安定した線で読む。 */
+/** 並べ替える実見出しと対応する値列が、一つの低い段を共有する。 */
 export default function SteppedHeaderTable(props:TableProps) {
  return <TableView {...props} skin="stepped-header-table" />;
 }

@@ -37,7 +37,7 @@ const config: FoundationConfig = {
   ]
 };
 export type CopperTagsProps = FoundationProps;
-/** Copper Tags: Aタイプ。元の外観と、ネイティブ操作を保つ独立したDOM領域。 */
+/** 銅の押し面と小さな縁を残し、ラベルより強い反射を抑えたタグ。 */
 export default forwardRef<HTMLDivElement, CopperTagsProps>(function CopperTags(props, ref) {
   return <FoundationWidget {...props} className={`sop-sequence ${props.className??''}`} ref={ref} config={config} renderContent={renderBadges} mountContent={mountBadges}/>;
 });

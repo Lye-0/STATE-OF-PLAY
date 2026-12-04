@@ -1,5 +1,5 @@
 @import "../../../shared/signature/timeline.css";
-/* Dialmark History — 大きな時刻の印と小さな状態文字を分離し、日付を軸に記録を読む。 */
+/* 大きな時刻の印と小さな状態文字を分離し、日付を軸に記録を読む。 */
 .sop-sig.sop-dialmark-history{--sg-a:#884d37;--sg-line:#c7b59d;--sg-bg:#f3ede2;--sg-muted:#884d37}.sop-sig.sop-dialmark-history .sg-timeline{padding:21px 10px;background:#f3ede2;border-top:1px solid #884d37}.sop-sig.sop-dialmark-history .sg-event{grid-template-columns:61px 1fr;gap:17px;padding-left:0;padding-bottom:28px}.sop-sig.sop-dialmark-history .sg-event-route{display:none}.sop-sig.sop-dialmark-history .sg-event-time{font:18px Georgia;border:1px solid #c7b59d;border-radius:50%;width:59px;height:59px;display:grid;place-items:center;padding:0;background:#e9e0d1}.sop-sig.sop-dialmark-history .sg-event-main{border-left:1px solid #c7b59d;padding-left:13px}.sop-sig.sop-dialmark-history .sg-event[data-status=active] .sg-event-time{background:#c7b59d;color:#f3ede2;border-color:#884d37}
 @media(prefers-reduced-motion:reduce){.sop-sig.sop-dialmark-history,.sop-sig.sop-dialmark-history *,.sop-sig.sop-dialmark-history::before,.sop-sig.sop-dialmark-history::after{animation:none!important;transition:none!important}}
 @media(forced-colors:active){.sop-sig.sop-dialmark-history{color:CanvasText;background:Canvas;border:1px solid CanvasText;box-shadow:none}.sop-sig.sop-dialmark-history :is(button,input,a):focus-visible{outline:2px solid Highlight}}
@@ -13,3 +13,14 @@
 .sop-sig.sop-dialmark-history .sg-timeline{padding:24px 18px;border:0} .sop-sig.sop-dialmark-history .sg-event-time{background:#eee2d0;border:1px solid #bca082;box-shadow:inset 0 0 0 4px #f3ede2;color:#79573a} .sop-sig.sop-dialmark-history .sg-event[data-status=active] .sg-event-time{background:#413931;color:#f8eddb;border-color:#413931;box-shadow:inset 0 0 0 4px #635242} .sop-sig.sop-dialmark-history .sg-event-main{border-left-color:#c7b59d}
 .sop-sig.sop-dialmark-history .sg-loaded-content{background:#f3ede2;color:#3a322c}
 @media(forced-colors:active){.sop-sig.sop-dialmark-history{color:CanvasText;--sg-ink:CanvasText;--sg-muted:CanvasText;--sg-line:CanvasText;--sg-bg:Canvas;--sg-base:Canvas;--sg-panel:Canvas;--sg-surface:Canvas;--sg-a:Highlight;background:Canvas}.sop-sig.sop-dialmark-history :is(button,input,a):focus-visible{outline:2px solid Highlight}}
+
+/* Information density without moving the text or the control. */
+.sop-sig.sop-dialmark-history.sop-dialmark-history.sop-dialmark-history .sg-timeline{padding:16px 12px}
+.sop-sig.sop-dialmark-history.sop-dialmark-history.sop-dialmark-history .sg-event{grid-template-columns:46px minmax(0,1fr);gap:10px;padding-bottom:17px}
+.sop-sig.sop-dialmark-history.sop-dialmark-history.sop-dialmark-history .sg-event-time{width:45px;height:auto;min-height:45px;aspect-ratio:1;font:13px/1.5 Georgia,serif;padding:4px;box-shadow:inset 0 0 0 2px #f3ede2}
+.sop-sig.sop-dialmark-history.sop-dialmark-history.sop-dialmark-history .sg-event-main{padding-inline-start:9px}
+.sop-sig.sop-dialmark-history.sop-dialmark-history.sop-dialmark-history .sg-event-heading{font-size:15px}
+.sop-sig.sop-dialmark-history.sop-dialmark-history.sop-dialmark-history .sg-event summary{min-height:44px}
+.sop-sig.sop-dialmark-history.sop-dialmark-history.sop-dialmark-history .sg-event details[open] .sg-event-body{animation:none;transform:none;opacity:1}
+/* The date grows with actual text; its rounded ends keep fixed clearance. */
+.sop-sig.sop-dialmark-history.sop-dialmark-history.sop-dialmark-history .sg-event-time{display:block;aspect-ratio:auto;height:max-content;min-height:45px;max-height:none;padding:12px 4px;border-radius:18px;text-align:center;white-space:normal;overflow-wrap:anywhere}

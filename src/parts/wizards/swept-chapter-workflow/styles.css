@@ -11,3 +11,18 @@
 
 /* Visual review: composition and state separation. */
 .sop-sig.sop-swept-chapter-workflow .sg-wizard-nav{gap:0;margin:0 -10px 24px;padding:0;border-bottom:0}.sop-sig.sop-swept-chapter-workflow .sg-wizard-nav button{display:flex;flex-direction:column-reverse;justify-content:center;gap:8px;min-height:78px;border:0;border-radius:0;background:transparent;transform:skewY(-4deg);border-bottom:5px solid var(--sg-line)}.sop-sig.sop-swept-chapter-workflow .sg-wizard-nav button>*{transform:skewY(4deg)}.sop-sig.sop-swept-chapter-workflow .sg-step-title{font:13px Georgia}.sop-sig.sop-swept-chapter-workflow .sg-step-index{background:none;border:0;font:10px Consolas;height:16px}.sop-sig.sop-swept-chapter-workflow .sg-wizard-panel h3{font:35px Georgia;line-height:1.1}.sop-sig.sop-swept-chapter-workflow .sg-wizard-fields input{border:0;border-bottom:3px solid var(--sg-line);border-radius:0;background:#15354144;padding:16px}.sop-sig.sop-swept-chapter-workflow .sg-wizard-footer{border-top:1px solid var(--sg-line);padding-top:16px}
+
+/* Review adjustment: preserve the design and improve the reading surface. */
+.sop-sig.sop-swept-chapter-workflow.sop-swept-chapter-workflow.sop-swept-chapter-workflow .sg-wizard{padding:18px}
+.sop-sig.sop-swept-chapter-workflow.sop-swept-chapter-workflow.sop-swept-chapter-workflow .sg-wizard-panel h3{font-size:27px;line-height:1.4}
+.sop-sig.sop-swept-chapter-workflow.sop-swept-chapter-workflow.sop-swept-chapter-workflow .sg-wizard-panels{margin-top:14px}
+.sop-sig.sop-swept-chapter-workflow.sop-swept-chapter-workflow.sop-swept-chapter-workflow .sg-wizard-panel{padding-top:12px}
+.sop-sig.sop-swept-chapter-workflow.sop-swept-chapter-workflow.sop-swept-chapter-workflow .sg-wizard-footer{margin-top:8px;border-top-width:1px}
+@media(forced-colors:active){.sop-sig.sop-swept-chapter-workflow.sop-swept-chapter-workflow.sop-swept-chapter-workflow .sg-wizard-error{color:CanvasText}}
+
+/* The backing may tilt or extend; the native key and its text stay on a fixed axis. */
+.sop-sig.sop-swept-chapter-workflow.sop-swept-chapter-workflow.sop-swept-chapter-workflow .sg-wizard-nav button{position:relative;isolation:isolate;transform:none!important;border-bottom-color:transparent;transition:none}
+.sop-sig.sop-swept-chapter-workflow.sop-swept-chapter-workflow.sop-swept-chapter-workflow .sg-wizard-nav button>*{transform:none!important}
+.sop-sig.sop-swept-chapter-workflow.sop-swept-chapter-workflow.sop-swept-chapter-workflow .sg-wizard-nav button::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-bottom:5px solid var(--sg-line);transform:skewY(-4deg)}
+.sop-sig.sop-swept-chapter-workflow.sop-swept-chapter-workflow.sop-swept-chapter-workflow [data-step-state=current] button::before{border-bottom-color:#bed6db}
+@media(forced-colors:active){.sop-sig.sop-swept-chapter-workflow.sop-swept-chapter-workflow.sop-swept-chapter-workflow .sg-wizard-nav button::before{display:none}}

@@ -1,6 +1,6 @@
-# Gallery Table
+# Selection Gallery
 
-大きな余白と浮いた行。作品の目録のようにデータを展示する。
+選択した実行が連続した比較面を作り、右の操作欄へ選択数を渡す。
 
 ## 組み込み
 本体フォルダーを既存のコンポーネント置き場へ配置してください。Reactは`GalleryTable`、通常サイトは`init(root, options)`を使用します。CSSとinternalの必要ファイルを一緒に配置してください。デモ文言やデータは変更できます。examplesとpreviewは実行時に不要です。
@@ -22,3 +22,6 @@
 - `resizable / stickyFirst` (boolean): 列幅調整と先頭列固定。列幅は矢印キーでも操作。
 - `onRowAction` ((action, row) => void): 各行の操作を利用先へ接続。
 - `loading / error` (boolean / string): 読込中・失敗表示。仮想スクロールやセル編集は含みません。
+
+## 選択した実記録
+選択棚は実際の`selected` IDに対応する記録名と比較値を表示します。各記録のボタンでそのIDの選択を解除できます。キーボード解除後は元の行へフォーカスを戻し、行が別ページの場合は検索欄へ戻します。disabledとcontrolled状態に従います。

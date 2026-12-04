@@ -39,7 +39,7 @@ const config: FoundationConfig = {
   ]
 };
 export type CornerRibbonTrailProps = FoundationProps;
-/** Corner Ribbon Trail: Aタイプ。元の外観と、ネイティブ操作を保つ独立したDOM領域。 */
+/** 隅の折りを残した薄い案内札と、濃い文字で現在地を示すパンくず。 */
 export default forwardRef<HTMLDivElement, CornerRibbonTrailProps>(function CornerRibbonTrail(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBreadcrumbs} mountContent={mountBreadcrumbs}/>;
 });

@@ -1,0 +1,27 @@
+import fs from 'node:fs';import assert from 'node:assert/strict';import {chromium,webkit,type Locator,type Page} from 'playwright';import {createComponentServer,openComponentFixture} from './component-server.ts';
+import {navigationTablesFixture} from './navigation-tables-fixture.ts';
+const engine=process.env.SOP_BROWSER??'chromium',out=`.test-output/nt/functional-${engine}`,{records,fixture}=navigationTablesFixture(out);
+import{click,settle}from'./navigation-tables-input.ts';
+const errors:string[]=[],passed:any[]=[],server=await createComponentServer('navigation-tables-'+engine);await server.listen();const b=engine==='webkit'?await webkit.launch({headless:true}):await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{})});
+try{const p=await b.newPage({viewport:{width:1040,height:950},reducedMotion:'reduce'});p.setDefaultTimeout(7000);p.on('pageerror',e=>errors.push(e.message));await openComponentFixture(p,server.resolvedUrls!.local[0]+fixture+'/index.html');const state=()=>p.evaluate(()=>(window as any).api.getState());const update=(o:unknown)=>p.evaluate(o=>(window as any).api.update(o),o);
+for(const width of [1040,320]){await p.setViewportSize({width,height:950});for(const[i,r]of records.entries()){await p.evaluate(i=>(window as any).mount(i),i);await p.evaluate(()=>document.fonts.ready);await settle(p);
+try{assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,r.id+' viewport');
+if(r.category==='navigation'){
+ const open=p.locator('.wb-nav-mobile-open'),mobile=await open.isVisible();if(mobile){await click(p,open);assert.equal((await state()).open,true);}const scope=p.locator(mobile?'.wb-nav-dialog':'.wb-nav-desktop'),project=scope.locator('[data-nav=projects]');await click(p,project);assert.equal((await state()).active,'projects');assert.ok(await p.evaluate(()=>(window as any).events.some((e:any)=>e.navigate==='projects')));
+ // Controlled state declines, href/callback stays native, actual children are reachable.
+ await update({active:'overview'});if(mobile)await click(p,open);await click(p,scope.locator('[data-nav=projects]'));assert.equal((await state()).active,'overview');
+ if(mobile){await click(p,open);await click(p,scope.locator('summary').first());await click(p,scope.locator('[data-nav=settings]'));}else{await click(p,scope.locator('[data-nav-group=more]'));await click(p,p.locator('.wb-nav-flyout [data-nav=settings]'));}assert.equal((await state()).active,'overview');assert.ok(await p.evaluate(()=>(window as any).events.some((e:any)=>e.navigate==='settings')));
+ await update({active:'settings'});if(mobile){await click(p,open);assert.ok(await scope.locator('[data-nav=settings]').getAttribute('aria-current'));await p.keyboard.press('Escape');assert.equal((await state()).open,false);assert.equal(await open.evaluate(e=>e===document.activeElement),true);}else assert.notEqual(await scope.locator('[data-nav-group=more]').getAttribute('data-current'),null);
+ await update({disabled:true});assert.equal((await state()).open,false);
+}else{
+ const ids=()=>p.locator('tbody [data-row]').evaluateAll(es=>es.map(e=>e.getAttribute('data-row')));assert.equal((await ids()).length,5);await click(p,p.locator('[data-sort=size]'));assert.deepEqual(await ids(),['r4','r6','r2','r8','r5']);assert.equal((await state()).sort.key,'size');
+ const headerIds=await p.locator('thead [data-column]').evaluateAll(es=>es.map(e=>e.getAttribute('data-column')));assert.deepEqual(await p.locator('tbody tr').first().locator('[data-column]').evaluateAll(es=>es.map(e=>e.getAttribute('data-column'))),headerIds);assert.equal(await p.locator('tbody [data-row=r4] [data-column=name]').innerText(),'Release checklist');assert.equal(await p.locator('tbody [data-row=r4] [data-column=size]').innerText(),'32');
+ const first=p.locator('tbody [data-row-check]').first();await click(p,first);assert.equal((await state()).selected.length,1);assert.equal(await p.locator('tbody [data-row-check]').first().evaluate(e=>e===document.activeElement),true);
+ const handle=p.locator('[data-resize=size]');await handle.focus();await handle.press('ArrowRight');assert.ok((await state()).widths.size>106);
+ await click(p,p.locator('[data-table-page=next]'));assert.equal((await state()).page,2);await p.locator('input[type=search]').fill('nothing_xyz_');assert.equal((await state()).total,0);assert.equal(await p.locator('.wb-data-empty').count(),1);
+ await p.locator('input[type=search]').fill('');await update({loading:true});assert.equal(await p.locator('table').getAttribute('aria-busy'),'true');await update({loading:false,error:'接続できません'});assert.equal(await p.locator('.wb-data-empty').innerText(),'接続できません');await update({error:undefined,disabled:true});assert.equal(await p.locator('input[type=search]').isDisabled(),true);
+}
+ const dead=await state();await p.evaluate(()=>{(window as any).api.destroy();(window as any).api.reset();(window as any).api.update({brand:'mutated',query:'mutated'});});assert.deepEqual(await state(),dead,'destroyed API inert');passed.push({id:r.id,width});console.log('PASS',width,r.id);
+}catch(e){await p.screenshot({path:out+'/'+r.id+'-'+width+'-failure.png',fullPage:true});throw new Error(r.id+' '+width+': '+String(e));}finally{fs.writeFileSync(out+'/results.json',JSON.stringify({passed,errors},null,2));}}
+}
+assert.deepEqual(errors,[]);console.log('PASS',passed.length,'author/viewport native flows');}finally{await b.close();await server.close();}

@@ -75,3 +75,11 @@
 }
 
 @media(forced-colors:none){.sop-foundation.sop-open-week-calendar.sop-open-week-calendar .ff-calendar-grid button[data-outside=true]:not(:disabled){color:#526348}}
+
+/* Keep binding, orbit, fold and recess cues around the actual readable calendar. */
+.sop-foundation.sop-open-week-calendar.sop-open-week-calendar .ff-calendar-grid [role=row]{background:#f4f6e9;box-shadow:0 1px #d9dfc9;border-color:transparent;margin-block:2px;padding-block:2px}
+.sop-foundation.sop-open-week-calendar.sop-open-week-calendar .ff-calendar-grid [role=row]::before{opacity:.35}
+.sop-foundation.sop-open-week-calendar.sop-open-week-calendar .ff-calendar-grid [role=row]:has(button[data-selected=true]){background:#e5ebd7;box-shadow:inset 3px 0 #809762,0 1px #c4d0ad}
+.sop-foundation.sop-open-week-calendar.sop-open-week-calendar .ff-calendar-grid button{font-size:14px;font-weight:600}
+.sop-foundation.sop-open-week-calendar.sop-open-week-calendar .ff-calendar-grid button[data-selected=true]{background:#536d41;color:#fff}
+.sop-foundation.sop-open-week-calendar.sop-open-week-calendar .ff-calendar-header strong{font-size:19px}

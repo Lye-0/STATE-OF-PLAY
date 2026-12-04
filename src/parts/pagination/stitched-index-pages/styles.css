@@ -1,5 +1,5 @@
 @import "../../../shared/foundation/base.css";
-/* 一枚の織布の上下を大きく折り返し、縫合の孔と折返しの小口で実索引を支えるページ送り。点線の番号枠を廃し、30pxの丸く張った上下の布返し、16pxピッチの孔へ通る32px周期の一本の縫い糸、横糸の読む面へ再構成する。数字は一枚の布の内側へ固定し、狭幅では三列にして長い番号を縫う端へ寄せない。前後の実操作も同じ布返しの小口を持つ。 */
+/* 上下の縫い目の間を一続きの紙札が通り、現在の索引を濃く示すページ送り。 */
 
 .sop-foundation.sop-stitched-index-pages.sop-stitched-index-pages{--paper:#f7f1e6;--ink:#554b3e;--muted:#796c59;--accent:#805e3b;--edge:#d5c4a6;--ff-base:var(--paper);--ff-panel:var(--paper);--ff-ink:var(--ink);--ff-muted:var(--muted);--ff-accent:var(--accent);--ff-accent2:var(--accent);--ff-line:var(--edge);color:var(--ink);color-scheme:light;max-width:min(100%,380px);width:100%;min-width:0;background:var(--paper);padding:18px;container-type:inline-size;overflow-wrap:anywhere}
 .sop-foundation.sop-stitched-index-pages.sop-stitched-index-pages,.sop-foundation.sop-stitched-index-pages.sop-stitched-index-pages *,.sop-foundation.sop-stitched-index-pages.sop-stitched-index-pages *::before,.sop-foundation.sop-stitched-index-pages.sop-stitched-index-pages *::after{box-sizing:border-box}
@@ -43,3 +43,21 @@
 .sop-foundation.sop-stitched-index-pages.sop-stitched-index-pages .ff-page-window::before{display:block;inset:0;width:auto;height:auto;background:linear-gradient(#edcfdf 0 7px,#dfbfd3 7px 24px,#bc91ab 24px 30px,transparent 30px calc(100% - 30px),#edcfdf calc(100% - 30px) calc(100% - 23px),#dfbfd3 calc(100% - 23px) calc(100% - 6px),#bc91ab calc(100% - 6px)),repeating-linear-gradient(0deg,#f2dce9 0 1px,#f8e9f2 1px 4px);border:0;border-radius:12px / 8px;mask:radial-gradient(circle 2px at 8px 15px,transparent 98%,#000 100%) 0 0/16px 100% repeat-x,radial-gradient(circle 2px at 8px calc(100% - 15px),transparent 98%,#000 100%) 0 0/16px 100% repeat-x;mask-composite:intersect;z-index:-1}
 .sop-foundation.sop-stitched-index-pages.sop-stitched-index-pages .ff-page-window::after{display:block;inset:0;width:auto;height:auto;border:0;border-radius:0;mask:none;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2030%22%3E%3Cpath%20d%3D%22M8%2015Q16%205%2024%2015%22%20fill%3D%22none%22%20stroke%3D%22%23936b83%22%20stroke-width%3D%222.5%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E") 0 0/32px 30px repeat-x,url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2030%22%3E%3Cpath%20d%3D%22M8%2015Q16%205%2024%2015%22%20fill%3D%22none%22%20stroke%3D%22%23936b83%22%20stroke-width%3D%222.5%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E") 0 100%/32px 30px repeat-x;z-index:0}
 .sop-foundation.sop-stitched-index-pages.sop-stitched-index-pages .ff-pages[data-layout=anchored]>.ff-page-window{min-height:0}
+
+/* Design review: connect the material structure to the actual selection. */
+.sop-foundation.sop-stitched-index-pages.sop-stitched-index-pages .ff-pages[data-layout=anchored]>.ff-page-window{display:flex;align-items:center;min-height:0;gap:3px;padding:10px 0;overflow-x:auto;overflow-y:hidden;border-block:1px dashed #9b7188;background:#f6e9f0}
+.sop-foundation.sop-stitched-index-pages.sop-stitched-index-pages .ff-page-window::before,.sop-foundation.sop-stitched-index-pages.sop-stitched-index-pages .ff-page-window::after{display:none}
+.sop-foundation.sop-stitched-index-pages.sop-stitched-index-pages .ff-page-window :is(button,a){flex:1 0 36px;width:auto;height:44px;margin:0;border:0;border-bottom:3px solid #d1aec2;background:#fff8fc;font-size:13px}
+.sop-foundation.sop-stitched-index-pages.sop-stitched-index-pages .ff-page-window [aria-current=page]{background:#97607f;color:#fff;border-bottom:6px solid #633d52}
+.sop-foundation.sop-stitched-index-pages.sop-stitched-index-pages .ff-ellipsis{flex:0 0 14px;height:44px}
+.sop-foundation.sop-stitched-index-pages.sop-stitched-index-pages .ff-pages[data-layout=anchored]{gap:8px;padding-top:8px}
+.sop-foundation.sop-stitched-index-pages.sop-stitched-index-pages .ff-pages[data-layout=anchored]>:is(button,a){height:36px}
+.sop-foundation.sop-stitched-index-pages.sop-stitched-index-pages .ff-page-info{margin-top:6px}
+
+/* Each numbered leaf is sewn to the same cloth spine through a visible pair of holes. */
+.sop-foundation.sop-stitched-index-pages.sop-stitched-index-pages .ff-pages[data-layout=anchored]>.ff-page-window{position:relative;display:flex;align-items:stretch;padding:14px 0 0;background:linear-gradient(#9b7088 0 13px,transparent 13px);border:0;gap:7px;overflow-x:auto;overflow-y:hidden}
+.sop-foundation.sop-stitched-index-pages.sop-stitched-index-pages .ff-page-window :is(button,a){position:relative;isolation:isolate;flex:1 0 40px;width:auto;height:60px;padding-top:14px;border:0;border-bottom:4px solid #d1b3c4;background:#fff5fa;color:#65475a;box-shadow:none;font-size:13px}
+.sop-foundation.sop-stitched-index-pages.sop-stitched-index-pages .ff-page-window :is(button,a)::before{content:"";display:block;position:absolute;inset:-8px 0 auto;height:22px;z-index:1;pointer-events:none;background:radial-gradient(circle at calc(50% - 7px) 15px,#684558 0 2px,transparent 2.5px),radial-gradient(circle at calc(50% + 7px) 15px,#684558 0 2px,transparent 2.5px)}
+.sop-foundation.sop-stitched-index-pages.sop-stitched-index-pages .ff-page-window :is(button,a)::after{content:"";display:block;position:absolute;top:-4px;left:calc(50% - 7px);width:14px;height:12px;border:2px solid #e4cbd8;border-top:0;border-radius:0 0 5px 5px;pointer-events:none;z-index:2;background:none}
+.sop-foundation.sop-stitched-index-pages.sop-stitched-index-pages .ff-page-window [aria-current=page]{background:#8b5b75;color:#fff;border-bottom-color:#5c384d}
+.sop-foundation.sop-stitched-index-pages.sop-stitched-index-pages .ff-ellipsis{flex:0 0 12px;align-self:end;height:48px}

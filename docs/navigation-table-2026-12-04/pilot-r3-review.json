@@ -1,0 +1,84 @@
+{
+  "formalBaseline": "82f6aa84",
+  "status": "prototype review; no final acceptance",
+  "scope": {
+    "static": "4 IDs x2 widths x2 states =16 PNG independently read at native scale; 320 pairs preserve original pixels",
+    "motion": "Chromium ordinary motion raw recording sampled at10fps; all4 extracted. Folded complete contact sheet + first1sec detail, other3 twelve selected samples each independently read. Not real-time full playback or FPS verification.",
+    "source": "collection-motion.ts and integration/author rules read; all10 recorded source hashes before/after/current match",
+    "notRun": "No new browser job; no independent full functional/RTL/forced/manual/scale regression."
+  },
+  "sourceSHA256": {
+    "src/parts/navigation/stone-terrace-navigation/styles.css": "e396bcbde2517d84e31e38d61a824966e2af7f425be061bef2cf4b4682b87006",
+    "src/parts/navigation/book-jacket-navigation/styles.css": "1cc5c470c35cfb954d5f8062e574335de119ac71cef97d60a74d12413c573564",
+    "src/parts/tables/inspection-grid-table/styles.css": "1cad3e73b9bf9ac0c754e82e43572b078b2032737468a23d67eb52b8ead24ff1",
+    "src/parts/tables/folded-register-table/styles.css": "32d9f11c73b15699c074f12351879efb38038bb3b97afd5d29b7afb7a020ca75",
+    "src/shared/workbench/collection-motion.ts": "8a694c44b65187d1ae0b96f62ff3fd543275a788526699521ba9ea98bc517b1a",
+    "src/shared/workbench/navigation.ts": "54296a057650ba49a54a9535c02d7e3d26cdf3b2eac47c092e4a0bde5bf0167a",
+    "src/shared/workbench/table.ts": "2b5059f6feb4e73a38a36c1750fef5f56f6e0b55b7ea1fda6fdd59d75ba87d26",
+    "src/shared/workbench/base.css": "67922b414500997e58d4581350647c5b2f0383ee75f1eb58777e5b508e6a11f2",
+    "src/shared/workbench/core.ts": "2784da14d1290ee6cabbeec1523e3776e8c4b97e4f4323306f3fb925bc3b9a5e",
+    "src/shared/workbench/model.ts": "8d40dbfcc314d8eea3b13e27330ac05869e84d3f523a460fdf8c2f505c373a8f"
+  },
+  "recordingManifestSHA256": "a740d30a2dc7a7aa66a553d52b696e16f9e7755121ec95b4a02e813ed10aac3e",
+  "recording": ".test-output/nt/pilot-motion/clips.json",
+  "records": [
+    {
+      "id": "book-jacket-navigation",
+      "name": "Type Routes",
+      "verdict": "方向維持・motion修正後に再確認",
+      "positive": "旧見開き/中央継目がなくなり、現在語が全幅の一段を取り、残る行先の二列組みが変わる。紙面に実語が直接組まれ、旧表紙の小型化ではない。",
+      "issues": [
+        "li全体FLIPのscale sx/syが文字とiconも変形。0.3–0.6秒標本で旧幅/新幅に伴う文字の縦横比変化が見える。面幅の受渡しと文字を一緒に拡縮しない方が端正。",
+        "font-familyに Yu .sop-wb...incho というselector文字列が混入。意図した和文書体が適用されない可能性がある。"
+      ],
+      "direction": "文字は自然なfont-size変化または読みやすい固定字面で位置を受渡し、罫線/面の幅だけを伸縮させる。二列から全幅への組版核は保持。"
+    },
+    {
+      "id": "stone-terrace-navigation",
+      "name": "Offset Band",
+      "verdict": "方向維持・狭幅核の再調整",
+      "positive": "旧石台713pxから実4行先の幅の受渡しへ変わり、274pxの小さい経路としてまとまる。Bookの紙/全幅章行とは別の面と操作関係が見える。",
+      "issues": [
+        "320展開では4枚の縦カード＋小さい左右offsetになり、desktopの現在へ幅を譲るbandの核が薄い。一般縦カードへ戻った印象。",
+        "Desktop選択変更もli全体scaleが作用し、短い区間で字面が面に追随して変形する。"
+      ],
+      "direction": "狭幅では全幅札を並べるだけでなく、現在語/非現在語の保持面や実子の開く位置にbandの受渡しを残す。大舞台は再導入しない。"
+    },
+    {
+      "id": "inspection-grid-table",
+      "name": "Caliper",
+      "verdict": "方向維持・機構の造形を深めて再確認",
+      "positive": "幅数値が実columnと対応し、keyboard/pointer resizeで測定面が追従する。値は平坦な表へ残り、table意味をカード化で失っていない。",
+      "issues": [
+        "81px級の高い角丸header4個が通常tableの上に載り、短いgripとpx数値が中心。実用的だが、計測器の核がheaderの装飾に留まる懸念。",
+        "320は選択列と名列で大半を占める。ただし現像では名列sticky解除があり、最後の列までの実横送りは今回未再実行。"
+      ],
+      "direction": "実resizer/列境界と本文の伸縮面を連続させる。headerだけの大支持キーを増やさず、実幅を受ける薄い可動境界を主役へ。"
+    },
+    {
+      "id": "folded-register-table",
+      "name": "Transit Rows",
+      "verdict": "Aとして差戻し・構成と体験の再設計",
+      "positive": "紙端/折りの架空支持物は撤去でき、数値の整列と状態の区別は保たれる。抑えたgraphite色も読取りを妨げない。",
+      "issues": [
+        "静止は一般的な角丸row table、操作は汎用sort FLIPが中心。実row ID対応は妥当だが、それだけでは今回のAのcreative核として弱い。",
+        "並替0.3–0.5秒標本で離脱/到着rowが同じ読取り位置を交差し、名前や値の重なりが見える。opacity .62も重なりを解消しない。"
+      ],
+      "direction": "実sort列から行面へ順序が受渡される機構など、通常FLIPに留まらない主役を一つ設計する。比較表の列軸/同じrow tupleは保ち、全件の共通rowカード見本として横展開しない。"
+    }
+  ],
+  "sharedSourceObservations": [
+    "Opt-in root CSS flags isolate animation; lifecycle cleanup cancels WAAPI animations and observer. Paused/reduced guards checked before starting.",
+    "Native navigation li scale affects all glyphs and text; independent of whether current state itself is correct.",
+    "Table row-ID association is meaningful, but current crossing motion is not sufficiently distinct aesthetic evidence for Transit Rows.",
+    "Geometry uses getBoundingClientRect physical deltas directly as CSS translate and reports physical header width as px. Ancestor CSS transform/zoom may require scale compensation; source risk only, not reproduced.",
+    "Static checkbox wrapping target uses native label and retains original input; accessible name/controlled rerender/keyboard state not independently browser-tested here."
+  ],
+  "pending": [
+    "Revised native-text geometry",
+    "Transit Rows A mechanism",
+    "320 Offset Band nucleus",
+    "Caliper material/measurement integration"
+  ],
+  "evidenceDirectory": ".test-output/nt-review/pilot-r3"
+}

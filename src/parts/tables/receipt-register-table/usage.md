@@ -1,6 +1,6 @@
-# Receipt Register Table
+# Record Transport
 
-受領票の記録一覧。件数を控えとして見出しへ揃え、検索・表・ページ操作をミシン目で区切る。
+実ページを右の短い送り軸で切り替え、次の記録面を同じ列軸へ受ける。
 
 ## 組み込み
 本体フォルダーを既存のコンポーネント置き場へ配置してください。Reactは`ReceiptRegisterTable`、通常サイトは`init(root, options)`を使用します。CSSとinternalの必要ファイルを一緒に配置してください。デモ文言やデータは変更できます。examplesとpreviewは実行時に不要です。

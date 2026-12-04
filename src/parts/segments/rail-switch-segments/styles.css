@@ -16,6 +16,6 @@
 .sop-choice.sop-rail-switch-segments[data-sop-paused] *,.sop-choice.sop-rail-switch-segments[data-paused=true] *,.sop-choice.sop-rail-switch-segments[data-wb-paused=true] *{animation-play-state:paused!important;transition:none!important}
 @media(forced-colors:active){.sop-choice.sop-rail-switch-segments{color:CanvasText;background:Canvas;border:1px solid CanvasText;box-shadow:none}.sop-choice.sop-rail-switch-segments :is(button,input,a):focus-visible{outline:2px solid Highlight}.sop-choice.sop-rail-switch-segments::before,.sop-choice.sop-rail-switch-segments::after{forced-color-adjust:auto}}
 
-/* Allow short choices to share one rail even in a narrow host. */
-.sop-choice.sop-rail-switch-segments>.sop-choice-list>.sop-choice-item{flex:1 1 0;min-width:0;padding-inline:clamp(6px,2vw,14px)}
+/* Short choices still share a rail; extra choices wrap before index + text collapse. */
+.sop-choice.sop-rail-switch-segments>.sop-choice-list>.sop-choice-item{flex:1 1 70px;min-width:min(100%,70px);padding-inline:clamp(6px,2vw,14px)}
 .sop-choice.sop-rail-switch-segments .sop-choice-label{overflow-wrap:anywhere}

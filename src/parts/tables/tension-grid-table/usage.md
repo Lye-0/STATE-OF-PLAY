@@ -1,6 +1,6 @@
-# Tension Grid Table
+# Tension Grid
 
-四方に張った薄い格子の上で、選んだ行を一本の線で示す。
+実境界を動かすと隣列へ幅を受け渡し、二列の合計幅を保って比較する。
 
 
 四方に張った薄い格子の上で、選んだ行を一本の線で示す。
@@ -25,3 +25,6 @@
 - `resizable / stickyFirst` (boolean): 列幅調整と先頭列固定。列幅は矢印キーでも操作。
 - `onRowAction` ((action, row) => void): 各行の操作を利用先へ接続。
 - `loading / error` (boolean / string): 読込中・失敗表示。仮想スクロールやセル編集は含みません。
+
+## 実列幅の受渡し
+`resizeMode`は既定で`redistribute`。隣の実列と合計幅を保ち、各列88–520pxの範囲で幅を受け渡します。最後の列は単独で変更します。`independent`で各列を独立させられます。ポインターと矢印キーのどちらも利用できます。

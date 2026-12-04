@@ -1,6 +1,6 @@
-# Shelf Command
+# Sliding Shelves
 
-操作の札を独立した小棚に載せ、現在の操作だけを前へ選ぶ。
+分類棚に沿って実候補がひらく。選んだ棚は手前へ寄り、分類で絞ると同じ位置から操作面が組み替わる。
 
 
 操作の札を独立した小棚に載せ、現在の操作だけを前へ選ぶ。
@@ -23,3 +23,8 @@ native dialogを使う。open時に検索入力へ、Escapeで閉じて開いた
 - `onExecute` ((item, signal) => void | false | Promise): 処理中の重複を抑止。falseなら開いたまま。例外はエラー表示。
 - `hotkey` (boolean): trueでCtrl/Cmd+Kを登録。ギャラリーではfalse。
 - `apiRef` (Ref<WorkbenchAPI>): Reactからopen()/close()を呼べる参照。
+
+
+## この意匠の追加操作
+
+`groupNavigation="tabs"` を既定にし、実分類のbuttonから候補を絞り込めます。`group` と `onGroupChange` でcontrolledな分類も扱えます。検索文字は現在の分類へ適用され、リセット/再表示で通常の状態へ戻ります。

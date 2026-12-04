@@ -39,7 +39,7 @@ const config: FoundationConfig = {
   ]
 };
 export type PerforatedPathTrailProps = FoundationProps;
-/** 続き紙のミシン目で親階層をつなぐ経路表示。現在位置だけを一段進め、一覧ではなく到達した場所として示す。 */
+/** ミシン目で隣の階層を区切る、細いチケット状のパンくず。 */
 export default forwardRef<HTMLDivElement, PerforatedPathTrailProps>(function PerforatedPathTrail(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBreadcrumbs} mountContent={mountBreadcrumbs}/>;
 });

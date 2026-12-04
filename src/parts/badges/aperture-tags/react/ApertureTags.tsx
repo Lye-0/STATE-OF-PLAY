@@ -37,7 +37,7 @@ const config: FoundationConfig = {
   ]
 };
 export type ApertureTagsProps = FoundationProps;
-/** Aperture Tags: Aタイプ。元の外観と、ネイティブ操作を保つ独立したDOM領域。 */
+/** 小さな開口窓を札の端に集め、ラベルと件数を優先するタグ。 */
 export default forwardRef<HTMLDivElement, ApertureTagsProps>(function ApertureTags(props, ref) {
   return <FoundationWidget {...props} className={`sop-sequence ${props.className??''}`} ref={ref} config={config} renderContent={renderBadges} mountContent={mountBadges}/>;
 });

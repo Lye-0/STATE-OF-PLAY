@@ -3,7 +3,7 @@ import React from 'react';
 import {SearchView,type SearchProps} from '../../../../shared/workbench/search-view';
 import '../styles.css';
 export type { SearchProps as OpenShelfSearchProps };
-/** 開いた棚に候補を載せる検索。左右の支柱、短い棚受け、薄い棚板が各結果の位置を支え、文字は平らな面に置く。 */
+/** 薄い紫の登録紙へ実候補をまとめ、下の検索対象帯とコード欄を同じ一覧の終端へ揃える検索バー。 */
 export default function OpenShelfSearch(props:SearchProps) {
  return <SearchView {...props} skin="open-shelf-search" />;
 }

@@ -18,6 +18,18 @@ export function createTimeline(root:HTMLElement,provided:TimelineOptions={}):Sig
  if(target&&!wasHead)target.focus({preventScroll:true});else{const heading=host.querySelector<HTMLElement>('.sg-timeline-head');if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true});}}
 }
  host.addEventListener('click',event=>{const target=(event.target as Element).closest('summary');if(!target)return;if(options.disabled){event.preventDefault();return;}event.preventDefault();const id=target.closest<HTMLElement>('[data-event]')!.dataset.event!;const next=expanded.includes(id)?expanded.filter(x=>x!==id):[...expanded,id];if(options.expanded===undefined)expanded=next;options.onExpandedChange?.(next);paint();pulse(root,'event');announce(root,{expanded:[...expanded],requested:next});},{signal:life.signal});
+ // A partially visible native focus target may not trigger browser scrolling.
+ // Reveal it inside a horizontal history without scrolling the surrounding page.
+ if(!root.matches('[class*="sop-lgc-"]'))host.addEventListener('focusin',event=>{
+  const target=event.target instanceof HTMLElement?event.target:null;
+  const list=target?.closest<HTMLElement>('.sg-timeline-list');
+  if(!target||!list||list.scrollWidth<=list.clientWidth+1)return;
+  const view=list.getBoundingClientRect(),box=target.getBoundingClientRect();
+  const scale=list.offsetWidth?view.width/list.offsetWidth:1;
+  const left=view.left+list.clientLeft*scale,right=left+list.clientWidth*scale;
+  const delta=box.left<left?box.left-left:box.right>right?box.right-right:0;
+  if(delta)list.scrollBy({left:delta/scale,behavior:'instant'});
+ },{signal:life.signal});
  // details/summary retains native keyboard behaviour and can be rendered without JS.
  host.addEventListener('toggle',event=>{if(painting||life.dead)return;const detail=event.target as HTMLDetailsElement;if(detail.tagName!=='DETAILS')return;const id=detail.closest<HTMLElement>('[data-event]')?.dataset.event;if(!id)return;const should=expanded.includes(id);if(detail.open!==should)detail.open=should;},{capture:true,signal:life.signal});
  render();

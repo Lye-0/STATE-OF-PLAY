@@ -6,3 +6,10 @@
 .sop-foundation.sop-suspended-pages:focus-visible,.sop-foundation.sop-suspended-pages :is(button,input,a):focus-visible{outline:2px solid var(--sop-focus,#b8dacb);outline-offset:4px}
 
 .sop-foundation.sop-suspended-pages[data-sop-paused] *,.sop-foundation.sop-suspended-pages[data-paused=true] *,.sop-foundation.sop-suspended-pages[data-wb-paused=true] *{animation-play-state:paused!important;transition:none!important}
+
+/* Per-part density and material state; real labels and targets remain stable. */
+.sop-foundation.sop-suspended-pages.sop-suspended-pages .ff-pages{gap:6px}
+.sop-foundation.sop-suspended-pages.sop-suspended-pages .ff-pages :is(button,a){position:relative;isolation:isolate;transform:none;background:none;border:0;font-size:13px;min-width:36px;min-height:42px;color:#e3f0eb}
+.sop-foundation.sop-suspended-pages.sop-suspended-pages .ff-pages :is(button,a)::after{content:"";position:absolute;inset:0;background:#446b6d;border:1px solid #a3beba;border-radius:1px;transform:rotate(3deg);transform-origin:50% 0;z-index:-1;pointer-events:none;transition:transform .25s}
+.sop-foundation.sop-suspended-pages.sop-suspended-pages .ff-pages [aria-current=page]{transform:none;background:none;color:#1d3d3d;box-shadow:none;font-weight:700}
+.sop-foundation.sop-suspended-pages.sop-suspended-pages .ff-pages [aria-current=page]::after{transform:rotate(0);background:#bed8cb;border-bottom:4px solid #6c948a}

@@ -1,6 +1,6 @@
-# Stepped Document Context
+# Cascading Type
 
-薄い書類が二段の台へ載る操作面。角丸の大きな塊を廃し、紙・下敷き・選択した操作段の厚みを揃える。
+実操作名と符号の読み段が、選択位置へ向かって連続する。本文を載せる面を最小限にした可動ドキュメント。
 
 ## 組み込み
 本体フォルダーを既存のコンポーネント置き場へ配置してください。Reactは`SteppedDocumentContext`、通常サイトは`init(root, options)`を使用します。CSSとinternalの必要ファイルを一緒に配置してください。デモ文言やデータは変更できます。examplesとpreviewは実行時に不要です。

@@ -17,3 +17,18 @@
 .sop-sig.sop-swing-board-workflow .sg-wizard{background:#f3ede2;border:1px solid #c7b59d;padding:22px} .sop-sig.sop-swing-board-workflow .sg-wizard-nav{border-top:2px solid #645347;padding-top:12px} .sop-sig.sop-swing-board-workflow .sg-wizard-nav button{background:#e0d3bf;color:#6b5646;border:1px solid #b9a185;box-shadow:0 3px 4px #49342420} .sop-sig.sop-swing-board-workflow [data-step-state=current] button{background:#574238;color:#fff4e5;border-color:#84614b} .sop-sig.sop-swing-board-workflow [data-step-state=current] .sg-step-title{color:#fff4e5} .sop-sig.sop-swing-board-workflow .sg-step-index{background:transparent;color:inherit} .sop-sig.sop-swing-board-workflow [data-step-state=current] .sg-step-index{background:transparent;color:#f7e2c4} .sop-sig.sop-swing-board-workflow .sg-wizard-panel{background:#fffbf4;padding:18px;border:1px solid #d2c1a9;border-radius:2px} .sop-sig.sop-swing-board-workflow .sg-wizard-panel h3{border-bottom-color:#d8c9b3} .sop-sig.sop-swing-board-workflow .sg-wizard-error{color:#9b392f} .sop-sig.sop-swing-board-workflow .sg-wizard-next{background:#674a37;color:#fff4e5}
 .sop-sig.sop-swing-board-workflow .sg-loaded-content{background:#f3ede2;color:#3a322c}
 @media(forced-colors:active){.sop-sig.sop-swing-board-workflow{color:CanvasText;--sg-ink:CanvasText;--sg-muted:CanvasText;--sg-line:CanvasText;--sg-bg:Canvas;--sg-base:Canvas;--sg-panel:Canvas;--sg-surface:Canvas;--sg-a:Highlight;background:Canvas}.sop-sig.sop-swing-board-workflow :is(button,input,a):focus-visible{outline:2px solid Highlight}}
+
+/* Review adjustment: preserve the design and improve the reading surface. */
+.sop-sig.sop-swing-board-workflow.sop-swing-board-workflow.sop-swing-board-workflow .sg-wizard{padding:18px}
+.sop-sig.sop-swing-board-workflow.sop-swing-board-workflow.sop-swing-board-workflow .sg-wizard-panels{padding:12px 0;background:transparent;border:0;border-top:1px solid #d8c9b3}
+.sop-sig.sop-swing-board-workflow.sop-swing-board-workflow.sop-swing-board-workflow .sg-wizard-panel h3{font-size:25px;padding-bottom:7px;border-bottom:0}
+.sop-sig.sop-swing-board-workflow.sop-swing-board-workflow.sop-swing-board-workflow .sg-wizard-panels{margin-top:14px}
+@media(forced-colors:active){.sop-sig.sop-swing-board-workflow.sop-swing-board-workflow.sop-swing-board-workflow .sg-wizard-error{color:CanvasText}}
+
+/* The backing may tilt or extend; the native key and its text stay on a fixed axis. */
+.sop-sig.sop-swing-board-workflow.sop-swing-board-workflow.sop-swing-board-workflow .sg-wizard-nav button{position:relative;isolation:isolate;background:transparent!important;border-color:transparent!important;transform:none!important;box-shadow:none;transition:none}
+.sop-sig.sop-swing-board-workflow.sop-swing-board-workflow.sop-swing-board-workflow .sg-wizard-nav button::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:#e0d3bf;border:1px solid #b9a185;box-shadow:0 3px 4px #49342420;transform:rotate(-5deg);transform-origin:50% 0;transition:transform .35s,background .25s}
+.sop-sig.sop-swing-board-workflow.sop-swing-board-workflow.sop-swing-board-workflow .sg-wizard-nav li:nth-child(2) button::before{transform:rotate(4deg)}
+.sop-sig.sop-swing-board-workflow.sop-swing-board-workflow.sop-swing-board-workflow .sg-wizard-nav li:nth-child(3) button::before{transform:rotate(-3deg)}
+.sop-sig.sop-swing-board-workflow.sop-swing-board-workflow.sop-swing-board-workflow [data-step-state=current] button::before{transform:none!important;background:#574238;border-color:#84614b}
+@media(forced-colors:active){.sop-sig.sop-swing-board-workflow.sop-swing-board-workflow.sop-swing-board-workflow .sg-wizard-nav button::before{display:none}}

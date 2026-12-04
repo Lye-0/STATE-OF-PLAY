@@ -39,7 +39,7 @@ const config: FoundationConfig = {
   ]
 };
 export type StitchedRouteTrailProps = FoundationProps;
-/** 縫い線を辿って現在位置へ入る経路表示。親リンクの細い面から、綴じ目のある到達面へ接続する。 */
+/** 細い縫い目を沿わせたラベルの連なりに、現在地の小さな縫い留めを置くパンくず。 */
 export default forwardRef<HTMLDivElement, StitchedRouteTrailProps>(function StitchedRouteTrail(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBreadcrumbs} mountContent={mountBreadcrumbs}/>;
 });

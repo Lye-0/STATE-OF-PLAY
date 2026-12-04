@@ -39,7 +39,7 @@ const config: FoundationConfig = {
   ]
 };
 export type LabelStackTrailProps = FoundationProps;
-/** Label Stack Trail: Aタイプ。元の外観と、ネイティブ操作を保つ独立したDOM領域。 */
+/** 重なる小さな索引札を横に接続し、最後の一枚を現在地として引き出すパンくず。 */
 export default forwardRef<HTMLDivElement, LabelStackTrailProps>(function LabelStackTrail(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBreadcrumbs} mountContent={mountBreadcrumbs}/>;
 });

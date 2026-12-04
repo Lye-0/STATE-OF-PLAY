@@ -39,7 +39,7 @@ const config: FoundationConfig = {
   ]
 };
 export type LoopedRouteTrailProps = FoundationProps;
-/** 小さな輪を各階層に一つずつ置き、細い線で順につなぐ経路表示。大きな輪と横棒を除き、文字の余白を守る。 */
+/** 階層を保持する輪が隣の輪へ連なり、最後の環で現在地を示すパンくず。 */
 export default forwardRef<HTMLDivElement, LoopedRouteTrailProps>(function LoopedRouteTrail(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBreadcrumbs} mountContent={mountBreadcrumbs}/>;
 });

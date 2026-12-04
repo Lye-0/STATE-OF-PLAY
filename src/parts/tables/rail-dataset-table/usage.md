@@ -1,6 +1,6 @@
-# Rail Dataset Table
+# Dataset Track
 
-データを載せるレール。表の上下に細い支えを置き、列の境界は薄い線で読み取りを助ける。
+実列の表示位置を見出しに接する短い軌道で送り、値と同じ列軸で読む。
 
 ## 組み込み
 本体フォルダーを既存のコンポーネント置き場へ配置してください。Reactは`RailDatasetTable`、通常サイトは`init(root, options)`を使用します。CSSとinternalの必要ファイルを一緒に配置してください。デモ文言やデータは変更できます。examplesとpreviewは実行時に不要です。

@@ -12,3 +12,10 @@
 .sop-wb.sop-prism-slit-search .wb-search-submit span {display:none;}
 .sop-wb.sop-prism-slit-search .wb-results-list [aria-selected=true] {background:linear-gradient(100deg,#baa8de25,#a3d5d520);border-color:#babfe344;}
 @media(prefers-reduced-motion:reduce){.sop-wb.sop-prism-slit-search *,.sop-wb.sop-prism-slit-search *::before,.sop-wb.sop-prism-slit-search *::after{animation:none!important;transition:none!important;}}
+
+/* Review adjustment: preserve the design and improve the reading surface. */
+.sop-wb.sop-prism-slit-search.sop-prism-slit-search.sop-prism-slit-search .wb-search-field::after{opacity:.2}
+.sop-wb.sop-prism-slit-search.sop-prism-slit-search.sop-prism-slit-search .wb-search-field::before{opacity:.35}
+.sop-wb.sop-prism-slit-search.sop-prism-slit-search.sop-prism-slit-search .wb-search-filters{position:relative;z-index:2;margin-top:14px}
+@media(forced-colors:active){.sop-wb.sop-prism-slit-search.sop-prism-slit-search.sop-prism-slit-search .wb-search-field:focus-within{outline-color:Highlight}}
+@media(forced-colors:active){.sop-wb.sop-prism-slit-search.sop-prism-slit-search.sop-prism-slit-search .wb-search-input::placeholder{color:CanvasText!important;opacity:1}}

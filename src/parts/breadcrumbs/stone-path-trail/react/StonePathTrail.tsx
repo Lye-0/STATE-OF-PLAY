@@ -39,7 +39,7 @@ const config: FoundationConfig = {
   ]
 };
 export type StonePathTrailProps = FoundationProps;
-/** 少しずつ奥へ入る石の段を細い接続でつなぐ経路表示。親リンクと現在位置の深さを、段のずれと枝で示す。 */
+/** 薄い石の足場を経路順に渡り、現在地の石だけを浅く沈めるパンくず。 */
 export default forwardRef<HTMLDivElement, StonePathTrailProps>(function StonePathTrail(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBreadcrumbs} mountContent={mountBreadcrumbs}/>;
 });

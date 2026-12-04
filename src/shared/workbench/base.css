@@ -229,7 +229,7 @@
 .sop-wb tbody tr[data-selected=true] td {background:color-mix(in srgb,var(--wb-accent) 12%,var(--wb-bg));}
 .sop-wb tbody tr[data-selected=true] td:first-child {box-shadow:inset 3px 0 var(--wb-accent);}
 .sop-wb[data-wb-sticky=true] [data-first-column] {position:sticky;inset-inline-start:0;z-index:2;}
-.sop-wb[data-wb-sticky=true][data-wb-has-selection=true] [data-first-column] {inset-inline-start:42px;}
+.sop-wb[data-wb-sticky=true][data-wb-has-selection=true] [data-first-column] {inset-inline-start:var(--wb-selection-column-width,42px);}
 .sop-wb[data-wb-sticky=true] .wb-select-cell {position:sticky;inset-inline-start:0;z-index:2;}
 .sop-wb[data-wb-sticky=true] th[data-first-column],.sop-wb[data-wb-sticky=true] th.wb-select-cell {z-index:4;}
 .sop-wb [data-align=end] {text-align:end;font-variant-numeric:tabular-nums;}
@@ -312,3 +312,76 @@
 .sop-wb .wb-table-page-index button{min-width:44px;min-height:44px}
 .sop-wb[data-wb-scroll-control=true][data-wb-pin-first=false] td[data-first-column]{position:static;inset-inline-start:auto}
 .sop-wb[data-wb-scroll-control=true][data-wb-pin-first=false] th[data-first-column]{inset-inline-start:auto}
+
+/* Navigation follows inherited writing direction; artwork and user content keep their orientation. */
+.sop-wb[data-wb-kind=commands]:not([class*="sop-lgc-"]):dir(rtl) .wb-command-next svg{transform:scaleX(-1)}
+.sop-wb[data-wb-kind=commands]:not([class*="sop-lgc-"]):dir(rtl) .wb-command-path svg{transform:none}
+.sop-wb[data-wb-kind=contextmenus]:not([class*="sop-lgc-"]):dir(rtl) .wb-menu-chevron svg{transform:scaleX(-1)}
+.sop-wb[data-wb-kind=contextmenus]:not([class*="sop-lgc-"]):dir(rtl) [data-menu-back] svg{transform:none}
+
+/* Keep the search caret at a fixed viewport origin as the result list changes. */
+.sop-wb[data-wb-kind=commands]:not([class*="sop-lgc-"]) .wb-command-dialog{--wb-command-anchor:max(14px,calc(50dvh - 320px));inset-block-start:var(--wb-command-anchor)!important;inset-block-end:auto!important;margin-block:0!important;max-height:min(680px,calc(100dvh - var(--wb-command-anchor) - 14px))!important}
+
+/* Foreground and reading-surface polarity change together; material edges may still move. */
+.sop-wb[data-wb-kind=commands]:not([class*="sop-lgc-"]) .wb-command-option,
+.sop-wb[data-wb-kind=contextmenus]:not([class*="sop-lgc-"]) .wb-context-items button[role]{transition-property:transform,box-shadow,border-color,background-position!important}
+.sop-wb[data-wb-kind=commands]:not([class*="sop-lgc-"]) .wb-command-option::before,
+.sop-wb[data-wb-kind=contextmenus]:not([class*="sop-lgc-"]) .wb-context-items button[role]::before{transition-property:transform,box-shadow,background-position!important}
+.sop-wb[data-wb-kind=commands]:not([class*="sop-lgc-"]) .wb-command-option :is(strong,small,kbd,svg,.wb-command-icon,.wb-command-next),
+.sop-wb[data-wb-kind=contextmenus]:not([class*="sop-lgc-"]) .wb-context-items button[role] :is(strong,small,kbd,svg,.wb-menu-glyph,.wb-menu-chevron){transition-property:transform,box-shadow,border-color,background-position!important}
+/* Explicit pause also ends material transitions; values and native actions stay immediate. */
+.sop-wb[data-wb-kind=commands][data-wb-paused=true]:not([class*="sop-lgc-"]) *,
+.sop-wb[data-wb-kind=contextmenus][data-wb-paused=true]:not([class*="sop-lgc-"]) *,
+.sop-wb[data-wb-kind=commands][data-wb-paused=true]:not([class*="sop-lgc-"]) *::before,
+.sop-wb[data-wb-kind=contextmenus][data-wb-paused=true]:not([class*="sop-lgc-"]) *::before,
+.sop-wb[data-wb-kind=commands][data-wb-paused=true]:not([class*="sop-lgc-"]) *::after,
+.sop-wb[data-wb-kind=contextmenus][data-wb-paused=true]:not([class*="sop-lgc-"]) *::after{transition:none!important}
+/* Frequent menus reveal immediately; material planes carry motion without moving the native layer. */
+.sop-wb[data-wb-kind=commands]:not([class*="sop-lgc-"]) .wb-command-dialog,
+.sop-wb[data-wb-kind=contextmenus]:not([class*="sop-lgc-"]) .wb-context-panel{animation:none!important;transform:none!important}
+.sop-wb[data-wb-kind=commands]:not([class*="sop-lgc-"]) .wb-command-input::placeholder{opacity:1}
+.sop-wb[data-wb-kind=contextmenus]:not([class*="sop-lgc-"]) .wb-context-heading small{opacity:1;font-size:10px}
+/* Explicit group navigation is opt-in per palette; legacy skins keep their section layout. */
+.sop-wb .wb-command-groups{display:none;min-width:0}
+.sop-wb .wb-command-groups button{font:11px/1.5 var(--wb-font);color:var(--wb-muted);background:none;border:1px solid transparent;border-radius:6px;min-height:36px;padding:8px 10px;overflow-wrap:anywhere;cursor:pointer}
+.sop-wb .wb-command-groups button[aria-pressed=true]{color:var(--wb-ink);border-color:var(--wb-line);background:color-mix(in srgb,var(--wb-accent) 12%,transparent)}
+.sop-wb .wb-command-ancestors,.sop-wb .wb-context-ancestors,.sop-wb .wb-context-search{display:none;min-width:0}
+.sop-wb .wb-command-ancestors button,.sop-wb .wb-context-ancestors button{min-width:0;min-height:44px;max-width:100%;padding:9px;font:12px/1.5 var(--wb-font);color:var(--wb-ink);border:1px solid var(--wb-line);border-radius:6px;background:none;white-space:normal;overflow-wrap:anywhere;cursor:pointer}
+.sop-wb .wb-command-ancestors span,.sop-wb .wb-context-ancestors span{display:block;padding:9px;font:12px/1.6 var(--wb-font);color:var(--wb-muted);overflow-wrap:anywhere}
+.sop-wb .wb-command-child-preview{display:none}
+@media(forced-colors:active){
+.sop-wb :is(.wb-command-groups,.wb-command-ancestors,.wb-context-ancestors,.wb-context-search) :is(button,input,span,kbd,svg),.sop-wb .wb-command-child-preview,.sop-wb .wb-command-child-preview>span{color:CanvasText!important;background:Canvas!important;border-color:ButtonText!important;box-shadow:none!important}
+.sop-wb .wb-context-search{background:Canvas!important;border-color:ButtonText!important;box-shadow:none!important}
+.sop-wb .wb-context-search input::placeholder{color:CanvasText!important;opacity:1}
+.sop-wb[data-wb-kind=commands]:not([class*="sop-lgc-"]) .wb-command-list::after{display:none!important}
+}
+@property --wb-pointer-x{syntax:"<percentage>";inherits:true;initial-value:50%}
+@property --wb-pointer-y{syntax:"<percentage>";inherits:true;initial-value:30%}
+/* Functional optional controls remain usable in any skin; bespoke skins refine the composition. */
+.sop-wb .wb-command-groups:not([hidden]){display:flex;gap:6px;flex-wrap:wrap;margin:0 16px 10px}
+.sop-wb .wb-command-ancestors:not([hidden]),.sop-wb .wb-context-ancestors:not([hidden]){display:flex;gap:6px;flex-wrap:wrap;padding:8px 10px}
+.sop-wb .wb-context-search:not([hidden]){display:flex;align-items:center;gap:8px;min-height:48px;padding:6px 9px;margin:5px;border:1px solid var(--wb-line);border-radius:7px;background:var(--wb-surface)}
+.sop-wb .wb-context-search input{flex:1;min-width:0;width:100%;font:16px/1.5 var(--wb-font);border:0;background:none;color:var(--wb-ink);min-height:36px}
+.sop-wb .wb-context-search>svg{width:17px;height:17px;flex:none}
+.sop-wb .wb-context-search kbd{font:10px/1.5 ui-monospace,monospace;color:var(--wb-muted);padding:3px}
+
+/* Creative presentation is explicit per author; practical and glass skins stay opt-out. */
+.sop-wb{--wb-scene:0}
+@property --wb-mx{syntax:"<number>";inherits:true;initial-value:0}
+@property --wb-my{syntax:"<number>";inherits:true;initial-value:0}
+@property --wb-arrive-x{syntax:"<length>";inherits:false;initial-value:0px}
+@property --wb-arrive-y{syntax:"<length>";inherits:false;initial-value:16px}
+@property --wb-arrive-turn{syntax:"<angle>";inherits:false;initial-value:0deg}
+.sop-wb .wb-scene-map{position:absolute;inset:0;width:100%;pointer-events:none;overflow:visible;z-index:0;fill:none}
+.sop-wb .wb-scene-route{stroke:currentColor;stroke-width:1;opacity:.12}
+.sop-wb .wb-scene-active{stroke:currentColor;stroke-width:1.2;opacity:.5;stroke-dasharray:3 5}
+.sop-wb .wb-letter{display:inline-block;white-space:pre}
+@media(prefers-reduced-motion:reduce),(forced-colors:active){.sop-wb .wb-scene-map{display:none!important}}
+
+/* Navigation/table pause cancels transitions while retaining the actual current state. */
+.sop-wb:is([data-wb-kind=navigation],[data-wb-kind=tables])[data-wb-paused=true]:not([class*="sop-lgc-"]) *,
+.sop-wb:is([data-wb-kind=navigation],[data-wb-kind=tables])[data-wb-paused=true]:not([class*="sop-lgc-"]) *::before,
+.sop-wb:is([data-wb-kind=navigation],[data-wb-kind=tables])[data-wb-paused=true]:not([class*="sop-lgc-"]) *::after{transition:none!important;animation-play-state:paused!important}
+
+/* Newly mounted actual route nodes take their first position without an entrance pile-up. */
+.sop-wb [data-nt-initial]{transition:none!important}

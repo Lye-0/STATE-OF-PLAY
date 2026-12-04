@@ -78,3 +78,12 @@
 
 /* Navigation buttons have columns matching their actual hit areas. */
 .sop-foundation.sop-instrument-date.sop-instrument-date .ff-calendar-header{grid-template-columns:40px minmax(0,1fr) 40px;height:auto;min-height:52px}
+
+/* The calibrated header supports the dates; its ornament stays outside the reading grid. */
+.sop-foundation.sop-instrument-date.sop-instrument-date .ff-calendar-header strong{font-size:18px;height:44px;background:linear-gradient(#b7d2da 0 4px,#eff8f7 4px 20px,#d6e9ec 20px 38px,#91b4c1 38px)}
+.sop-foundation.sop-instrument-date.sop-instrument-date .ff-calendar-header{min-height:44px}
+.sop-foundation.sop-instrument-date.sop-instrument-date .ff-calendar-grid button{font-size:14px;font-weight:600;margin-block:0}
+.sop-foundation.sop-instrument-date.sop-instrument-date .ff-calendar-grid [role=row]{min-height:40px}
+
+/* Rod reflections stay behind the dates as soft light, not opaque rules. */
+.sop-foundation.sop-instrument-date.sop-instrument-date .ff-calendar-grid{background:linear-gradient(90deg,transparent calc(50% - 5px),#dce8e766 50%,transparent calc(50% + 5px)) -1px 0 / calc((100% + 2px) / 7) 100% repeat-x}

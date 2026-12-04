@@ -8,3 +8,13 @@
 .sop-wb.sop-bookplate-search :is([data-sg-error],[data-upload-error],.sg-wizard-error,[data-danger=true]){color:#8a3f46}
 
 .sop-wb.sop-bookplate-search[data-sop-paused] *,.sop-wb.sop-bookplate-search[data-paused=true] *,.sop-wb.sop-bookplate-search[data-wb-paused=true] *{animation-play-state:paused!important;transition:none!important}
+
+/* Review adjustment: preserve the design and improve the reading surface. */
+.sop-wb.sop-bookplate-search.sop-bookplate-search.sop-bookplate-search .wb-search-input:focus-visible,.sop-wb.sop-bookplate-search.sop-bookplate-search.sop-bookplate-search .wb-search-input:focus{outline:0;box-shadow:none}
+.sop-wb.sop-bookplate-search.sop-bookplate-search.sop-bookplate-search .wb-search-field:focus-within{outline:2px solid var(--wb-accent);outline-offset:3px}
+.sop-wb.sop-bookplate-search.sop-bookplate-search.sop-bookplate-search .wb-search-input{font-size:16px;min-width:0}
+.sop-wb.sop-bookplate-search.sop-bookplate-search.sop-bookplate-search .wb-search-clear,.sop-wb.sop-bookplate-search.sop-bookplate-search.sop-bookplate-search .wb-search-submit{transform:none!important}
+.sop-wb.sop-bookplate-search.sop-bookplate-search.sop-bookplate-search .wb-search-shell{box-shadow:none;border-width:1px}
+.sop-wb.sop-bookplate-search.sop-bookplate-search.sop-bookplate-search .wb-search-field{box-shadow:none}
+@media(forced-colors:active){.sop-wb.sop-bookplate-search.sop-bookplate-search.sop-bookplate-search .wb-search-field:focus-within{outline-color:Highlight}}
+@media(forced-colors:active){.sop-wb.sop-bookplate-search.sop-bookplate-search.sop-bookplate-search .wb-search-input::placeholder{color:CanvasText!important;opacity:1}}

@@ -72,12 +72,12 @@ export const icons = {
 export type IconName = keyof typeof icons;
 export const icon = (name: string | undefined) => name && name in icons ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name as IconName]}</svg>` : '';
 export const art = (name='surface') => `<span class="wb-art wb-art-${name}" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>`;
-/** Only decoration animates. Cleanup is explicit; there is no permanent RAF loop. */
+/** Own bounded presentation motion and cleanup without a permanent RAF loop. */
 export function lifecycle(root: HTMLElement) {
   const abort = new AbortController(), cleanups: (()=>void)[] = [];
   let dead=false,paused=false,visible=true;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  const sync=()=>{ root.dataset.wbReduced=String(reduced.matches); root.style.setProperty('--wb-play',paused||!visible||document.hidden||reduced.matches?'paused':'running');if(reduced.matches)root.querySelectorAll<HTMLElement>('.wb-art').forEach(e=>e.getAnimations().forEach(a=>a.cancel())); };
+  const sync=()=>{ root.dataset.wbPaused=String(paused); root.dataset.wbReduced=String(reduced.matches); root.style.setProperty('--wb-play',paused||!visible||document.hidden||reduced.matches?'paused':'running');if(reduced.matches||paused||!visible||document.hidden)root.querySelectorAll<HTMLElement>('.wb-art').forEach(e=>e.getAnimations().forEach(a=>a.cancel())); };
   const io=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>{visible=entries[0]?.isIntersecting??true;sync();}):undefined;
   io?.observe(root);
   reduced.addEventListener('change',sync,{signal:abort.signal});
@@ -106,3 +106,23 @@ export function trapModal(dialog:HTMLDialogElement,signal:AbortSignal){dialog.ad
 const scrollLocks = new WeakMap<Document,{count:number;overflow:string}>();
 export function lockScroll(doc:Document){let state=scrollLocks.get(doc);if(!state){state={count:0,overflow:doc.documentElement.style.overflow};scrollLocks.set(doc,state);}if(state.count++===0)doc.documentElement.style.overflow='hidden';let released=false;return ()=>{if(released)return;released=true;if(--state!.count===0){doc.documentElement.style.overflow=state!.overflow;scrollLocks.delete(doc);}};}
 export function parseConfig<O extends object>(root:HTMLElement,provided:O,defaults:O){return {...defaults,...seed(root,provided)};}
+
+/** Opt-in visual selection plane. Reads only the real selected control; never delays state or execution. */
+export function selectionPlane(viewport:HTMLElement,current?:HTMLElement){
+ viewport.style.setProperty('--wb-selection-visible',current?'1':'0');
+ if(!current)return;
+ const v=viewport.getBoundingClientRect(),r=current.getBoundingClientRect(),scale=viewport.offsetWidth?v.width/viewport.offsetWidth:1;
+ if(!scale)return;
+ viewport.style.setProperty('--wb-selection-x',`${(r.left-v.left)/scale+viewport.scrollLeft-viewport.clientLeft}px`);
+ viewport.style.setProperty('--wb-selection-y',`${(r.top-v.top)/scale+viewport.scrollTop-viewport.clientTop}px`);
+ viewport.style.setProperty('--wb-selection-width',`${r.width/scale}px`);
+ viewport.style.setProperty('--wb-selection-height',`${r.height/scale}px`);
+}
+
+/** Carry an unchanged item's loop phase through keyed content updates (checks, busy state, filtering). */
+export function preserveItemMotion(scope:HTMLElement){
+ const saved=new Map<string,{time:number;delay:number;running:boolean}>(),at=performance.now();
+ const walk=(read:(key:string,a:Animation)=>void)=>{for(const node of scope.querySelectorAll<HTMLElement>('[data-command],[data-menu-action]')){const counts=new Map<string,number>();for(const a of node.getAnimations({subtree:true})){const name=(a as CSSAnimation).animationName;if(!name||a.effect?.getTiming().iterations!==Infinity)continue;const n=counts.get(name)??0;counts.set(name,n+1);read(`${node.dataset.command??node.dataset.menuAction}|${name}|${n}`,a);}}};
+ walk((key,a)=>{if(typeof a.currentTime==='number')saved.set(key,{time:a.currentTime,delay:Number(a.effect?.getTiming().delay??0),running:a.playState==='running'});});
+ return ()=>{if(!saved.size)return;walk((key,a)=>{const old=saved.get(key);if(old)a.currentTime=old.time+(old.running?performance.now()-at:0)+Number(a.effect?.getTiming().delay??0)-old.delay;});};
+}

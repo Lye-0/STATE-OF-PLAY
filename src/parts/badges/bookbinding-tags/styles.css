@@ -1,5 +1,5 @@
 @import "../../../shared/foundation/base.css";
-/* 各実タグの読む表紙と裏の紙葉を、一筆の露出した綴糸で結ぶ。片丸札の小さな製本記号を廃し、表紙と8pxの裏紙の間に10pxの真の空隙を作る。幅16pxのC形の糸が一つの表紙孔から外へ回り、空隙を越えて裏紙の孔へ戻る。孔の端29pxに対し全文・アイコンは40px内側へ確保する。糸を小さい記号として貼らず、二つの読む素材の連結が札の外形を決める。 */
+/* 短い綴じ糸が紙片の端を留める、ラベルと件数を一緒に読めるタグ。 */
 
 .sop-foundation.sop-bookbinding-tags.sop-bookbinding-tags{--paper:#f4ede5;--ink:#645548;--muted:#8b7e70;--accent:#89674a;--edge:#d2bda7;--ff-base:var(--paper);--ff-panel:var(--paper);--ff-ink:var(--ink);--ff-muted:var(--muted);--ff-accent:var(--accent);--ff-line:var(--edge);color:var(--ink);color-scheme:light;width:100%;min-width:0;max-width:min(100%,400px);padding:18px;background:var(--paper);overflow-wrap:anywhere;container-type:inline-size}
 .sop-foundation.sop-bookbinding-tags.sop-bookbinding-tags,.sop-foundation.sop-bookbinding-tags.sop-bookbinding-tags *,.sop-foundation.sop-bookbinding-tags.sop-bookbinding-tags *::before,.sop-foundation.sop-bookbinding-tags.sop-bookbinding-tags *::after{box-sizing:border-box}
@@ -21,15 +21,21 @@
 .sop-foundation.sop-bookbinding-tags.sop-bookbinding-tags [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){.sop-foundation.sop-bookbinding-tags.sop-bookbinding-tags,.sop-foundation.sop-bookbinding-tags.sop-bookbinding-tags *,.sop-foundation.sop-bookbinding-tags.sop-bookbinding-tags *::before,.sop-foundation.sop-bookbinding-tags.sop-bookbinding-tags *::after{animation:none!important;transition:none!important}}
 @media(forced-colors:active){.sop-foundation.sop-bookbinding-tags.sop-bookbinding-tags{--paper:Canvas;--ink:CanvasText;--muted:CanvasText;--accent:Highlight;--ff-base:Canvas;--ff-panel:Canvas;--ff-ink:CanvasText;--ff-muted:CanvasText;color:CanvasText!important;background:Canvas!important}.sop-foundation.sop-bookbinding-tags.sop-bookbinding-tags .ff-tag{color:CanvasText!important;background:Canvas!important;border:1px solid ButtonText!important;box-shadow:none!important}.sop-foundation.sop-bookbinding-tags.sop-bookbinding-tags .ff-tag[data-selected=true]{color:HighlightText!important;background:Highlight!important;forced-color-adjust:none}.sop-foundation.sop-bookbinding-tags.sop-bookbinding-tags .ff-tag button{color:inherit!important}.sop-foundation.sop-bookbinding-tags.sop-bookbinding-tags .ff-tag::before,.sop-foundation.sop-bookbinding-tags.sop-bookbinding-tags .ff-tag::after,.sop-foundation.sop-bookbinding-tags.sop-bookbinding-tags .ff-tags::before,.sop-foundation.sop-bookbinding-tags.sop-bookbinding-tags .ff-tags::after{display:none!important}.sop-foundation.sop-bookbinding-tags.sop-bookbinding-tags .ff-tag:has(input:focus-visible),.sop-foundation.sop-bookbinding-tags.sop-bookbinding-tags .ff-tag:has(button:focus-visible){outline-color:Highlight}}
+.sop-foundation.sop-bookbinding-tags.sop-bookbinding-tags{--paper:#f5eee2;--ink:#6b563e;--muted:#8f7b61;--accent:#8a603b;--edge:#d3bb98;padding:16px;max-width:100%;}
+.sop-foundation.sop-bookbinding-tags.sop-bookbinding-tags .ff-tags{gap:10px 9px;padding:6px 0;align-items:center}
+.sop-foundation.sop-bookbinding-tags.sop-bookbinding-tags .ff-tag{min-height:40px;max-width:100%;padding:2px 9px;gap:6px}
+.sop-foundation.sop-bookbinding-tags.sop-bookbinding-tags .ff-tag label{min-height:36px;flex:0 1 auto;gap:3px}
+.sop-foundation.sop-bookbinding-tags.sop-bookbinding-tags .ff-tag label>span,.sop-foundation.sop-bookbinding-tags.sop-bookbinding-tags .ff-tag>span{gap:5px;font-size:13px}
+.sop-foundation.sop-bookbinding-tags.sop-bookbinding-tags .ff-tag svg{width:13px;height:13px}
+.sop-foundation.sop-bookbinding-tags.sop-bookbinding-tags .ff-tag small{font-size:11px;border-inline-start:1px solid var(--edge);padding-inline-start:6px;max-width:45%}
+.sop-foundation.sop-bookbinding-tags.sop-bookbinding-tags .ff-tag[data-selected=true]{font-weight:600}
+.sop-foundation.sop-bookbinding-tags.sop-bookbinding-tags .ff-tag button{width:32px;height:32px;min-width:32px;min-height:32px}
+.sop-foundation.sop-bookbinding-tags.sop-bookbinding-tags .ff-footnote{margin-top:12px;font-size:11px}
+.sop-foundation.sop-bookbinding-tags.sop-bookbinding-tags .ff-tag{padding-inline-start:15px;background:#fff8e9;box-shadow:0 2px 0 #c8a77a}
+.sop-foundation.sop-bookbinding-tags.sop-bookbinding-tags .ff-tag::before{display:block;inset-inline-start:2px;top:9px;bottom:9px;width:7px;border:1px solid var(--accent);border-inline-end:0;border-radius:5px 0 0 5px}
+.sop-foundation.sop-bookbinding-tags.sop-bookbinding-tags .ff-tag[data-selected=true]{background:#eedcbc;box-shadow:0 2px 0 var(--accent)}
+.sop-foundation.sop-bookbinding-tags.sop-bookbinding-tags .ff-tag[data-selected=true] label>span{font-weight:600}
 
-.sop-foundation.sop-bookbinding-tags.sop-bookbinding-tags{--paper:#f5eee2;--ink:#6b563e;--muted:#8f7b61;--accent:#8a603b;--edge:#d3bb98}
-.sop-foundation.sop-bookbinding-tags.sop-bookbinding-tags .ff-tag{padding:14px 14px 34px 40px;min-height:84px;gap:10px}
-.sop-foundation.sop-bookbinding-tags.sop-bookbinding-tags .ff-tag::before{display:block;inset:0;background:linear-gradient(#fff7e8,#fff7e8) right top/calc(100% - 18px) calc(100% - 18px) no-repeat,linear-gradient(#c8a77a,#c8a77a) right bottom/calc(100% - 18px) 8px no-repeat;mask:radial-gradient(ellipse 5px 4px at 24px calc(25% + 1.5px),transparent 98%,#000 100%),radial-gradient(ellipse 5px 4px at 24px calc(100% - 5.5px),transparent 98%,#000 100%);mask-composite:intersect}
-.sop-foundation.sop-bookbinding-tags.sop-bookbinding-tags .ff-tag::after{display:block;left:8px;top:25%;bottom:4px;width:16px;border:3px solid #976f43;border-inline-end:0;border-radius:10px 0 0 10px;background:none;z-index:-2}
-.sop-foundation.sop-bookbinding-tags.sop-bookbinding-tags .ff-tag small{border-inline-start:1px solid #ddc49f;padding-inline-start:10px}
-.sop-foundation.sop-bookbinding-tags.sop-bookbinding-tags .ff-tag[data-selected=true]::before{background-image:linear-gradient(#eedcbc,#eedcbc),linear-gradient(#b18c5b,#b18c5b)}
-.sop-foundation.sop-bookbinding-tags.sop-bookbinding-tags:dir(rtl) .ff-tag{padding:14px 40px 34px 14px}
-.sop-foundation.sop-bookbinding-tags.sop-bookbinding-tags:dir(rtl) .ff-tag::before{transform:scaleX(-1)}
-.sop-foundation.sop-bookbinding-tags.sop-bookbinding-tags:dir(rtl) .ff-tag::after{left:auto;right:8px;transform:scaleX(-1);border-right:0;border-left:3px solid #976f43}
-
-@container(max-width:300px){.sop-foundation.sop-bookbinding-tags.sop-bookbinding-tags .ff-tag{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 12px}.sop-foundation.sop-bookbinding-tags.sop-bookbinding-tags .ff-tag label,.sop-foundation.sop-bookbinding-tags.sop-bookbinding-tags .ff-tag>span{grid-column:1/-1;min-height:36px}.sop-foundation.sop-bookbinding-tags.sop-bookbinding-tags .ff-tag small{grid-column:1;grid-row:2;max-width:100%;padding:0;border-inline-start:0}.sop-foundation.sop-bookbinding-tags.sop-bookbinding-tags .ff-tag button{grid-column:2;grid-row:2}}
+/* Selected text remains readable */
+.sop-foundation.sop-bookbinding-tags.sop-bookbinding-tags .ff-tag[data-selected=true]{color:var(--ink)}
+.sop-foundation.sop-bookbinding-tags.sop-bookbinding-tags .ff-footnote{color:var(--ink)}

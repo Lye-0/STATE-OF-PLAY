@@ -12,3 +12,19 @@
 @media(prefers-reduced-motion:reduce){.sop-foundation.sop-imprint-pages,.sop-foundation.sop-imprint-pages *,.sop-foundation.sop-imprint-pages::before,.sop-foundation.sop-imprint-pages::after,.sop-foundation.sop-imprint-pages *::before,.sop-foundation.sop-imprint-pages *::after{transition:none!important;animation:none!important}}
 .sop-foundation.sop-imprint-pages[data-sop-paused] *,.sop-foundation.sop-imprint-pages[data-paused=true] *,.sop-foundation.sop-imprint-pages[data-wb-paused=true] *{animation-play-state:paused!important;transition:none!important}
 @media(forced-colors:active){.sop-foundation.sop-imprint-pages{color:CanvasText;background:Canvas;border:1px solid CanvasText;box-shadow:none}.sop-foundation.sop-imprint-pages :is(button,input,a):focus-visible{outline:2px solid Highlight}.sop-foundation.sop-imprint-pages::before,.sop-foundation.sop-imprint-pages::after{forced-color-adjust:auto}}
+
+/* Per-part density and material state; real labels and targets remain stable. */
+.sop-foundation.sop-imprint-pages.sop-imprint-pages{padding:14px}
+.sop-foundation.sop-imprint-pages.sop-imprint-pages .ff-pages{padding-block:10px;gap:6px}
+.sop-foundation.sop-imprint-pages.sop-imprint-pages .ff-pages :is(button,a){font-size:13px;min-width:36px;min-height:42px}
+.sop-foundation.sop-imprint-pages.sop-imprint-pages .ff-pages [aria-current=page]{font-weight:700;box-shadow:inset 1px 3px 4px #65794b66,0 1px #ffffed;border:2px solid #879a70}
+.sop-foundation.sop-imprint-pages.sop-imprint-pages .ff-page-info{margin-top:6px}
+.sop-foundation.sop-imprint-pages.sop-imprint-pages .ff-page-info strong{font-size:20px}
+
+/* Keep both step controls beside a readable, independently scrolling number window. */
+.sop-foundation.sop-imprint-pages.sop-imprint-pages .ff-pages[data-layout=anchored]{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:6px;align-items:center;min-width:0}
+.sop-foundation.sop-imprint-pages.sop-imprint-pages .ff-pages[data-layout=anchored]>.ff-page-window{display:flex;gap:6px;min-width:0;overflow:auto;overscroll-behavior-x:contain;padding:5px 4px;scrollbar-width:thin}
+.sop-foundation.sop-imprint-pages.sop-imprint-pages .ff-pages[data-layout=anchored]>:is(button,a){width:44px;height:44px;min-width:44px;padding:0}
+.sop-foundation.sop-imprint-pages.sop-imprint-pages .ff-page-window :is(button,a){flex:0 0 auto;min-width:44px;height:44px;padding:8px}
+.sop-foundation.sop-imprint-pages.sop-imprint-pages .ff-page-window .ff-ellipsis{flex:0 0 12px;align-self:center}
+.sop-foundation.sop-imprint-pages.sop-imprint-pages .ff-page-window :is(button,a){width:50px;height:50px;min-width:50px;border-radius:50%;padding:0;display:grid;place-items:center}

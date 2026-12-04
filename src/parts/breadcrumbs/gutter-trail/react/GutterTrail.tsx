@@ -39,7 +39,7 @@ const config: FoundationConfig = {
   ]
 };
 export type GutterTrailProps = FoundationProps;
-/** Gutter Trail: Aタイプ。元の外観と、ネイティブ操作を保つ独立したDOM領域。 */
+/** 外縁だけに浅い溝を残し、連続する経路と現在地を読みやすくしたパンくず。 */
 export default forwardRef<HTMLDivElement, GutterTrailProps>(function GutterTrail(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBreadcrumbs} mountContent={mountBreadcrumbs}/>;
 });

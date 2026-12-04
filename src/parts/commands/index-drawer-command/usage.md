@@ -1,6 +1,6 @@
-# Index Drawer Command
+# Index Drawers
 
-側壁の奥に索引紙を重ね、手前の取手付き前板で受けるコマンドパレット。検索口・紙札・引出しの前面を異なる深さへ分け、文字と操作位置は固定する。
+分類の小口から実候補の引き出しへ。検索欄は保持端に残り、選択した候補の面がすべり出すインデックス。
 
 ## 組み込み
 本体フォルダーを既存のコンポーネント置き場へ配置してください。Reactは`IndexDrawerCommand`、通常サイトは`init(root, options)`を使用します。CSSとinternalの必要ファイルを一緒に配置してください。デモ文言やデータは変更できます。examplesとpreviewは実行時に不要です。
@@ -20,3 +20,8 @@ native dialogを使う。open時に検索入力へ、Escapeで閉じて開いた
 - `onExecute` ((item, signal) => void | false | Promise): 処理中の重複を抑止。falseなら開いたまま。例外はエラー表示。
 - `hotkey` (boolean): trueでCtrl/Cmd+Kを登録。ギャラリーではfalse。
 - `apiRef` (Ref<WorkbenchAPI>): Reactからopen()/close()を呼べる参照。
+
+
+## この意匠の追加操作
+
+`groupNavigation="rail"` を既定にし、実分類ナビゲーションと候補のdrawerを分けます。狭幅ではナビゲーションを横へ戻します。`group` と `onGroupChange` も利用できます。

@@ -10,3 +10,11 @@
 
 /* Visual review: composition and state separation. */
 .sop-foundation.sop-upper-deck-pages .ff-pages{padding:0;background:transparent;border:0;border-top:1px solid var(--ff-line);border-bottom:5px double var(--ff-line);gap:6px;padding-block:15px 20px}.sop-foundation.sop-upper-deck-pages .ff-pages a,.sop-foundation.sop-upper-deck-pages .ff-pages button{border-radius:0 0 10px 10px;min-height:44px;border:1px solid var(--ff-line);background:transparent}.sop-foundation.sop-upper-deck-pages .ff-pages [aria-current]{transform:translateY(15px);min-height:52px;border-radius:0;background:#b79acd}.sop-foundation.sop-upper-deck-pages .ff-page-info{border:0;padding-top:25px;font-size:13px}
+
+/* Design review: readable page keys and a material-specific committed state. */
+.sop-foundation.sop-upper-deck-pages.sop-upper-deck-pages .ff-pages{padding:6px 6px 12px;border-bottom-width:4px}
+.sop-foundation.sop-upper-deck-pages.sop-upper-deck-pages .ff-pages :is(button,a){font-size:13px;min-height:42px;min-width:34px;padding:7px}
+.sop-foundation.sop-upper-deck-pages.sop-upper-deck-pages .ff-pages [aria-current=page]{position:relative;isolation:isolate;transform:none;background:none;box-shadow:none;color:#281e34}
+.sop-foundation.sop-upper-deck-pages.sop-upper-deck-pages .ff-pages [aria-current=page]::before{content:"";position:absolute;inset:6px 0 -6px;background:#c0a4cf;border-bottom:5px solid #6b4b7d;z-index:-1;pointer-events:none}
+.sop-foundation.sop-upper-deck-pages.sop-upper-deck-pages .ff-page-info{margin-top:7px;padding-block:5px;border-left-width:2px}
+.sop-foundation.sop-upper-deck-pages.sop-upper-deck-pages .ff-page-info strong{font-size:22px}

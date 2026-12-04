@@ -1,6 +1,6 @@
-# Stitched File Context
+# Stitched Spine
 
-縫い合わされた布の背で操作の紙束を受けるメニュー。縫い目の接合部を文字から離し、分類ごとの紙を布面の上へ重ねる。
+実操作名の小口を綴じ、選択した紙片が読む角度へひらく。短い縦組と保持されたショートカットで読む可動スパイン。
 
 ## 組み込み
 本体フォルダーを既存のコンポーネント置き場へ配置してください。Reactは`StitchedFileContext`、通常サイトは`init(root, options)`を使用します。CSSとinternalの必要ファイルを一緒に配置してください。デモ文言やデータは変更できます。examplesとpreviewは実行時に不要です。
@@ -23,3 +23,6 @@
 
 ## 既存要素への接続
 `targetElement` に既存の行・カード等のHTMLElementを渡すと、展示用の対象枠を隠してその要素へ接続します。内部コンテンツは変更しません。対象はキーボードからも到達できるようにし、タッチ用のボタンからはAPIの`open()`を使ってください。`update({targetElement: null})`で標準表示へ戻せます。
+
+
+短いCJKラベルは縦のspineとして並びます。欧文や長文は通常の横組へ戻ります。 `setPaused(true)` と `prefers-reduced-motion` を尊重します。

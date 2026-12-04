@@ -1,7 +1,12 @@
-/* Copper Tags · SEQUENCE. 銅箔の端がしなり、細い反射線が折り目を渡ります。 */
+/* 銅の押し面と小さな縁を残し、ラベルより強い反射を抑えたタグ。 */
 @import "../../../shared/foundation/base.css";
 @import "../../../shared/foundation/sequence/style.css";
 .sop-foundation.sop-sequence.sop-copper-tags {
   --sq-bg: #302821; --sq-ink: #f0dfcf; --sq-muted: #c4ae9b;
   --sq-a: #e5bfa0; --sq-b: #bd9474; --sq-line: color-mix(in srgb,#e5bfa0,transparent 66%);
 }
+
+/* Label priority */
+.sop-foundation.sop-copper-tags.sop-copper-tags.sop-sequence .sq-chip>.sq-skin{opacity:.78}
+.sop-foundation.sop-copper-tags.sop-copper-tags.sop-sequence .sq-chip>.sq-skin>svg>path:nth-of-type(2){opacity:.25}
+.sop-foundation.sop-copper-tags.sop-copper-tags.sop-sequence .sq-chip>.sq-skin>svg>path[stroke-width]{opacity:.25}

@@ -11,3 +11,17 @@
 .sop-foundation.sop-wide-touch-pages .ff-pages{display:flex;flex-wrap:nowrap;gap:3px;padding:6px 0}
 .sop-foundation.sop-wide-touch-pages .ff-pages button,.sop-foundation.sop-wide-touch-pages .ff-pages a{flex:1 1 0;min-width:0;min-height:44px;padding:8px 2px}
 .sop-foundation.sop-wide-touch-pages .ff-ellipsis{flex:0 0 8px;text-align:center}
+
+/* Per-part density and material state; real labels and targets remain stable. */
+.sop-foundation.sop-wide-touch-pages.sop-wide-touch-pages .ff-pages{gap:5px}
+.sop-foundation.sop-wide-touch-pages.sop-wide-touch-pages .ff-pages :is(button,a){font-size:13px;min-width:44px;min-height:44px;background:#2b3f31;border-color:#637d66}
+.sop-foundation.sop-wide-touch-pages.sop-wide-touch-pages .ff-pages [aria-current=page]{background:#d0dfc9;color:#203825;border:2px solid #edf4e8;font-weight:700}
+.sop-foundation.sop-wide-touch-pages.sop-wide-touch-pages .ff-page-info{padding-top:6px}
+.sop-foundation.sop-wide-touch-pages.sop-wide-touch-pages .ff-page-info strong{font-size:20px}
+
+/* Keep both step controls beside a readable, independently scrolling number window. */
+.sop-foundation.sop-wide-touch-pages.sop-wide-touch-pages .ff-pages[data-layout=anchored]{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:6px;align-items:center;min-width:0}
+.sop-foundation.sop-wide-touch-pages.sop-wide-touch-pages .ff-pages[data-layout=anchored]>.ff-page-window{display:flex;gap:6px;min-width:0;overflow:auto;overscroll-behavior-x:contain;padding:5px 4px;scrollbar-width:thin}
+.sop-foundation.sop-wide-touch-pages.sop-wide-touch-pages .ff-pages[data-layout=anchored]>:is(button,a){width:44px;height:44px;min-width:44px;padding:0}
+.sop-foundation.sop-wide-touch-pages.sop-wide-touch-pages .ff-page-window :is(button,a){flex:0 0 auto;min-width:44px;height:44px;padding:8px}
+.sop-foundation.sop-wide-touch-pages.sop-wide-touch-pages .ff-page-window .ff-ellipsis{flex:0 0 12px;align-self:center}

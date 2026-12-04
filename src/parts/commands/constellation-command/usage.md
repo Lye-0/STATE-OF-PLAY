@@ -1,6 +1,6 @@
-# Constellation Command
+# Branch Atlas
 
-細い経路と節点でグループをつなぐ、星図のような選択経路。
+実候補の接点を辿る探索図。選択した候補から子階層がひらき、検索で残る点も連続した道へ組み直される。
 
 ## 組み込み
 本体フォルダーを既存のコンポーネント置き場へ配置してください。Reactは`ConstellationCommand`、通常サイトは`init(root, options)`を使用します。CSSとinternalの必要ファイルを一緒に配置してください。デモ文言やデータは変更できます。examplesとpreviewは実行時に不要です。

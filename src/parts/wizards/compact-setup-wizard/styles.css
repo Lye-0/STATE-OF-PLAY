@@ -6,3 +6,8 @@
 @media(prefers-reduced-motion:reduce){.sop-sig.sop-compact-setup-wizard,.sop-sig.sop-compact-setup-wizard *,.sop-sig.sop-compact-setup-wizard::before,.sop-sig.sop-compact-setup-wizard::after,.sop-sig.sop-compact-setup-wizard *::before,.sop-sig.sop-compact-setup-wizard *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 .sop-sig.sop-compact-setup-wizard[data-sop-paused] *,.sop-sig.sop-compact-setup-wizard[data-paused=true] *,.sop-sig.sop-compact-setup-wizard[data-motion-running=false] *,.sop-sig.sop-compact-setup-wizard[data-wb-paused=true] *{animation-play-state:paused!important}
 @media(forced-colors:active){.sop-sig.sop-compact-setup-wizard{color:CanvasText;background:Canvas;border:1px solid CanvasText;box-shadow:none}.sop-sig.sop-compact-setup-wizard :is(button,input,textarea,select,a){color:ButtonText;border-color:ButtonText;box-shadow:none}}
+
+/* Review adjustment: preserve the design and improve the reading surface. */
+.sop-sig.sop-compact-setup-wizard.sop-compact-setup-wizard.sop-compact-setup-wizard{--sg-error:#8c2944}
+.sop-sig.sop-compact-setup-wizard.sop-compact-setup-wizard.sop-compact-setup-wizard .sg-wizard-error{color:var(--sg-error)}
+@media(forced-colors:active){.sop-sig.sop-compact-setup-wizard.sop-compact-setup-wizard.sop-compact-setup-wizard .sg-wizard-error{color:CanvasText}}

@@ -3,7 +3,7 @@ import React from 'react';
 import {NavigationView,type NavigationProps} from '../../../../shared/workbench/navigation-view';
 import '../styles.css';
 export type { NavigationProps as MosaicNavigationProps };
-/** 行き先を小さな面として並べ、選択したタイルに光が流れ込む。 */
+/** 現在の実行先が面積を受け取り、周辺の候補が位置を譲る非均等モザイク。 */
 export default function MosaicNavigation(props:NavigationProps) {
- return <NavigationView {...props} skin="mosaic-navigation" layout={props.layout ?? 'header'} />;
+ return <NavigationView {...props} currentPresentation={props.currentPresentation ?? 'footer'} skin="mosaic-navigation" layout={props.layout ?? 'header'} />;
 }

@@ -1,6 +1,6 @@
-# Inspection Grid Table
+# Caliper Table
 
-検査データの格子。見出し、状態、進行度を独立した列へ揃え、選択した行を明面で追える。
+実列の境界が全高の可動キャリパーになり、列幅と測定面が一緒に伸縮する。
 
 ## 組み込み
 本体フォルダーを既存のコンポーネント置き場へ配置してください。Reactは`InspectionGridTable`、通常サイトは`init(root, options)`を使用します。CSSとinternalの必要ファイルを一緒に配置してください。デモ文言やデータは変更できます。examplesとpreviewは実行時に不要です。

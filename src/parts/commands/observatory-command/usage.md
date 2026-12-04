@@ -1,6 +1,6 @@
-# Observatory Command
+# Focal Drum
 
-夜の観測室。軌道の輪郭の内側で、光が選択した候補に集まる。
+選択位置を軸に実候補の読み面が起き上がる。前後の言葉も同じ曲面に残り、焦点の移動を追えるドラム。
 
 ## 組み込み
 本体フォルダーを既存のコンポーネント置き場へ配置してください。Reactは`ObservatoryCommand`、通常サイトは`init(root, options)`を使用します。CSSとinternalの必要ファイルを一緒に配置してください。デモ文言やデータは変更できます。examplesとpreviewは実行時に不要です。

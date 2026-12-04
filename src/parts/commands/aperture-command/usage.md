@@ -1,6 +1,6 @@
-# Aperture Command
+# Drift Atlas
 
-開口が広がってコマンド空間が現れ、選択した行へ焦点が移る。
+検索から候補の島へ、選択から実行へ。実候補が配列を変えながら浮遊するコマンドの星図。
 
 ## 組み込み
 本体フォルダーを既存のコンポーネント置き場へ配置してください。Reactは`ApertureCommand`、通常サイトは`init(root, options)`を使用します。CSSとinternalの必要ファイルを一緒に配置してください。デモ文言やデータは変更できます。examplesとpreviewは実行時に不要です。
@@ -20,3 +20,6 @@ native dialogを使う。open時に検索入力へ、Escapeで閉じて開いた
 - `onExecute` ((item, signal) => void | false | Promise): 処理中の重複を抑止。falseなら開いたまま。例外はエラー表示。
 - `hotkey` (boolean): trueでCtrl/Cmd+Kを登録。ギャラリーではfalse。
 - `apiRef` (Ref<WorkbenchAPI>): Reactからopen()/close()を呼べる参照。
+
+
+操作片は約9秒周期・上下3pxの範囲で微かに浮遊します。クリック時は小さく応答し、再描画でも各実項目のloop位相を保ちます。 `setPaused(true)` と `prefers-reduced-motion` を尊重します。

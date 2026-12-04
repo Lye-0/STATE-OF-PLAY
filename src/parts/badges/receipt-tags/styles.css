@@ -1,5 +1,5 @@
 @import "../../../shared/foundation/base.css";
-/* 分類の実ラベルと実件数を、小さな独立した受領紙へ配置するタグ。黄色い箱の下線を廃し、縦に読む紙の上段へ名称、下段へ実件数、8pxの真の切取り端を作る。デモの架空の総額や番号は追加せず、件数がない札は同じ紙の名前だけで成立する。選択は紙の色の密度で示し、文字やnative当たりを動かさない。 */
+/* 切り取り端を細く残し、ラベルと件数を同じ行へ収めるチケットタグ。 */
 
 .sop-foundation.sop-receipt-tags.sop-receipt-tags{--paper:#f4ede5;--ink:#645548;--muted:#8b7e70;--accent:#89674a;--edge:#d2bda7;--ff-base:var(--paper);--ff-panel:var(--paper);--ff-ink:var(--ink);--ff-muted:var(--muted);--ff-accent:var(--accent);--ff-line:var(--edge);color:var(--ink);color-scheme:light;width:100%;min-width:0;max-width:min(100%,400px);padding:18px;background:var(--paper);overflow-wrap:anywhere;container-type:inline-size}
 .sop-foundation.sop-receipt-tags.sop-receipt-tags,.sop-foundation.sop-receipt-tags.sop-receipt-tags *,.sop-foundation.sop-receipt-tags.sop-receipt-tags *::before,.sop-foundation.sop-receipt-tags.sop-receipt-tags *::after{box-sizing:border-box}
@@ -21,12 +21,22 @@
 .sop-foundation.sop-receipt-tags.sop-receipt-tags [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){.sop-foundation.sop-receipt-tags.sop-receipt-tags,.sop-foundation.sop-receipt-tags.sop-receipt-tags *,.sop-foundation.sop-receipt-tags.sop-receipt-tags *::before,.sop-foundation.sop-receipt-tags.sop-receipt-tags *::after{animation:none!important;transition:none!important}}
 @media(forced-colors:active){.sop-foundation.sop-receipt-tags.sop-receipt-tags{--paper:Canvas;--ink:CanvasText;--muted:CanvasText;--accent:Highlight;--ff-base:Canvas;--ff-panel:Canvas;--ff-ink:CanvasText;--ff-muted:CanvasText;color:CanvasText!important;background:Canvas!important}.sop-foundation.sop-receipt-tags.sop-receipt-tags .ff-tag{color:CanvasText!important;background:Canvas!important;border:1px solid ButtonText!important;box-shadow:none!important}.sop-foundation.sop-receipt-tags.sop-receipt-tags .ff-tag[data-selected=true]{color:HighlightText!important;background:Highlight!important;forced-color-adjust:none}.sop-foundation.sop-receipt-tags.sop-receipt-tags .ff-tag button{color:inherit!important}.sop-foundation.sop-receipt-tags.sop-receipt-tags .ff-tag::before,.sop-foundation.sop-receipt-tags.sop-receipt-tags .ff-tag::after,.sop-foundation.sop-receipt-tags.sop-receipt-tags .ff-tags::before,.sop-foundation.sop-receipt-tags.sop-receipt-tags .ff-tags::after{display:none!important}.sop-foundation.sop-receipt-tags.sop-receipt-tags .ff-tag:has(input:focus-visible),.sop-foundation.sop-receipt-tags.sop-receipt-tags .ff-tag:has(button:focus-visible){outline-color:Highlight}}
+.sop-foundation.sop-receipt-tags.sop-receipt-tags{--paper:#fbf0e3;--ink:#7c5d45;--muted:#a18871;--accent:#936a45;--edge:#dbc4a5;padding:16px;max-width:100%;}
+.sop-foundation.sop-receipt-tags.sop-receipt-tags .ff-tags{gap:10px 9px;padding:6px 0;align-items:center}
+.sop-foundation.sop-receipt-tags.sop-receipt-tags .ff-tag{min-height:40px;max-width:100%;padding:2px 9px;gap:6px}
+.sop-foundation.sop-receipt-tags.sop-receipt-tags .ff-tag label{min-height:36px;flex:0 1 auto;gap:3px}
+.sop-foundation.sop-receipt-tags.sop-receipt-tags .ff-tag label>span,.sop-foundation.sop-receipt-tags.sop-receipt-tags .ff-tag>span{gap:5px;font-size:13px}
+.sop-foundation.sop-receipt-tags.sop-receipt-tags .ff-tag svg{width:13px;height:13px}
+.sop-foundation.sop-receipt-tags.sop-receipt-tags .ff-tag small{font-size:11px;border-inline-start:1px solid var(--edge);padding-inline-start:6px;max-width:45%}
+.sop-foundation.sop-receipt-tags.sop-receipt-tags .ff-tag[data-selected=true]{font-weight:600}
+.sop-foundation.sop-receipt-tags.sop-receipt-tags .ff-tag button{width:32px;height:32px;min-width:32px;min-height:32px}
+.sop-foundation.sop-receipt-tags.sop-receipt-tags .ff-footnote{margin-top:12px;font-size:11px}
+.sop-foundation.sop-receipt-tags.sop-receipt-tags .ff-tag{background:#fff9eb;border-top:1px solid #d8c49e;padding-block:2px 5px}
+.sop-foundation.sop-receipt-tags.sop-receipt-tags .ff-tag::before{display:block;inset-inline:0;bottom:0;height:3px;background:var(--paper);clip-path:polygon(0 100%,5% 0,10% 100%,15% 0,20% 100%,25% 0,30% 100%,35% 0,40% 100%,45% 0,50% 100%,55% 0,60% 100%,65% 0,70% 100%,75% 0,80% 100%,85% 0,90% 100%,95% 0,100% 100%)}
+.sop-foundation.sop-receipt-tags.sop-receipt-tags .ff-tag small{border-inline-start:1px dashed var(--edge)}
+.sop-foundation.sop-receipt-tags.sop-receipt-tags .ff-tag[data-selected=true]{background:#f1dfba;border-top-color:var(--accent)}
+.sop-foundation.sop-receipt-tags.sop-receipt-tags .ff-tag[data-selected=true] label>span{font-weight:600}
 
-.sop-foundation.sop-receipt-tags.sop-receipt-tags{--paper:#fbf0e3;--ink:#7c5d45;--muted:#a18871;--accent:#936a45;--edge:#dbc4a5}
-.sop-foundation.sop-receipt-tags.sop-receipt-tags .ff-tags{align-items:flex-start;gap:16px}
-.sop-foundation.sop-receipt-tags.sop-receipt-tags .ff-tag{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;max-width:170px;padding:18px 14px 28px;min-height:120px}
-.sop-foundation.sop-receipt-tags.sop-receipt-tags .ff-tag label,.sop-foundation.sop-receipt-tags.sop-receipt-tags .ff-tag>span{grid-column:1;min-height:34px}
-.sop-foundation.sop-receipt-tags.sop-receipt-tags .ff-tag small{grid-column:1/-1;grid-row:2;max-width:100%;font:600 24px/1.3 Georgia,serif;padding-top:12px;border-top:1px dashed #d8bd96}
-.sop-foundation.sop-receipt-tags.sop-receipt-tags .ff-tag button{grid-column:2;grid-row:1}
-.sop-foundation.sop-receipt-tags.sop-receipt-tags .ff-tag::before{display:block;inset:0;background:#fffaf0;border-top:5px solid #e9d6b7;mask:linear-gradient(#000 0 0) top/100% calc(100% - 8px) no-repeat,conic-gradient(from 135deg at 50% 0,transparent 0 90deg,#000 90deg 270deg,transparent 270deg) bottom/16px 8px repeat-x}
-.sop-foundation.sop-receipt-tags.sop-receipt-tags .ff-tag[data-selected=true]::before{background:#f2dfc1;border-top-color:#c9a571}
+/* Selected text remains readable */
+.sop-foundation.sop-receipt-tags.sop-receipt-tags .ff-tag[data-selected=true]{color:var(--ink)}
+.sop-foundation.sop-receipt-tags.sop-receipt-tags .ff-footnote{color:var(--ink)}

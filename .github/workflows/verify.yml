@@ -147,6 +147,9 @@ jobs:
       - name: Tabs, prompts and exported source scrolling
         if: ${{ !cancelled() && steps.browser-ready.outcome == 'success' && matrix.suite == 'features' }}
         run: npm run test:tab-strip
+      - name: Segment decoration overflow and exported components
+        if: ${{ !cancelled() && steps.browser-ready.outcome == 'success' && matrix.suite == 'features' }}
+        run: npm run test:segments-scrollbar
       - name: Loader orbit continuity and source packages
         if: ${{ !cancelled() && steps.browser-ready.outcome == 'success' && matrix.suite == 'features' }}
         run: npm run test:loader-orbit

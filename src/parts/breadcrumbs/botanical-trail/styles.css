@@ -1,5 +1,16 @@
-/* Botanical Trail — WAYFINDER / 4.10.0 rebuilt.
-   Public CSS entry: native content stays legible; decorative structure is isolated. */
+/* 細い蔓の縦経路を、短い行と小さな葉で軽くたどるパンくず。 */
 @import "../../../shared/foundation/base.css";
 @import "../../../shared/foundation/wayfinding/breadcrumbs.css";
 .sop-foundation.sop-botanical-trail { --wf-edition: 1; }
+
+/* Route density */
+.sop-foundation.sop-botanical-trail.sop-botanical-trail.sop-wayfinder[data-wf-kind=breadcrumbs][data-wf-material=botanical] >.wf-trail{padding-block-end:2px}
+.sop-foundation.sop-botanical-trail.sop-botanical-trail.sop-wayfinder[data-wf-kind=breadcrumbs][data-wf-material=botanical] >.wf-trail>ol>li{font-size:15px;margin-inline-start:calc(var(--wf-index)*8px)}
+.sop-foundation.sop-botanical-trail.sop-botanical-trail.sop-wayfinder[data-wf-kind=breadcrumbs][data-wf-material=botanical] >.wf-trail>ol>li :is(a,button,[aria-current]){min-height:40px;padding-block:3px}
+.sop-foundation.sop-botanical-trail.sop-botanical-trail.sop-wayfinder[data-wf-kind=breadcrumbs][data-wf-material=botanical] >.wf-trail>ol>li:before{width:15px;height:8px}
+
+.sop-foundation.sop-botanical-trail.sop-botanical-trail.sop-wayfinder[data-wf-kind=breadcrumbs][data-wf-material=botanical] .ff-crumb-more{min-width:40px;min-height:40px}
+.sop-foundation.sop-botanical-trail.sop-botanical-trail.sop-wayfinder[data-wf-kind=breadcrumbs][data-wf-material=botanical] .ff-breadcrumb li{font-size:12px}
+.sop-foundation.sop-botanical-trail.sop-botanical-trail.sop-wayfinder[data-wf-kind=breadcrumbs][data-wf-material=botanical]>.wf-trail{padding-inline:24px 4px}
+.sop-foundation.sop-botanical-trail.sop-botanical-trail.sop-wayfinder[data-wf-kind=breadcrumbs][data-wf-material=botanical]>.wf-trail>ol>li::before{left:auto;inset-inline-start:-13px}
+.sop-foundation.sop-botanical-trail.sop-botanical-trail:dir(rtl)>.wf-trail>ol>li::before{transform:scaleX(-1) rotate(-25deg)}

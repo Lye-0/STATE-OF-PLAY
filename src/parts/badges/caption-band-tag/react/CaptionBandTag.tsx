@@ -41,7 +41,7 @@ const config: FoundationConfig = {
   ]
 };
 export type CaptionBandTagProps = FoundationProps;
-/** Caption Band Tag: Aタイプ。元の外観と、ネイティブ操作を保つ独立したDOM領域。 */
+/** 件数をラベルの隣の短い帯に収め、一つの情報として読むタグ。 */
 export default forwardRef<HTMLDivElement, CaptionBandTagProps>(function CaptionBandTag(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBadges} mountContent={mountBadges}/>;
 });

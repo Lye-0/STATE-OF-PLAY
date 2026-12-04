@@ -1,5 +1,5 @@
 @import "../../../shared/foundation/base.css";
-/* 開いたL断面の組版受けへ、実索引の読む床と大きい現在ノンブルの活字面を載せるページ送り。赤い細罫と大きい数字だけの方式を廃止し、28pxの厚い側受けと14pxの下底、一枚の込め物の床、現在面の14pxの上肩/8pxの側面/12pxの受面で実段差を作る。他の小さい索引は同じ床に固定し、四辺の額縁や独立した箱の列を作らない。番号とnative hitはhoverで動かさない。 */
+/* 一続きの番号列と欄外の現在位置を分け、紙面の余白で読み順を示すページ送り。 */
 
 .sop-foundation.sop-margin-line-pages.sop-margin-line-pages{--paper:#f7f1e6;--ink:#554b3e;--muted:#796c59;--accent:#805e3b;--edge:#d5c4a6;--ff-base:var(--paper);--ff-panel:var(--paper);--ff-ink:var(--ink);--ff-muted:var(--muted);--ff-accent:var(--accent);--ff-accent2:var(--accent);--ff-line:var(--edge);color:var(--ink);color-scheme:light;max-width:min(100%,380px);width:100%;min-width:0;background:var(--paper);padding:18px;container-type:inline-size;overflow-wrap:anywhere}
 .sop-foundation.sop-margin-line-pages.sop-margin-line-pages,.sop-foundation.sop-margin-line-pages.sop-margin-line-pages *,.sop-foundation.sop-margin-line-pages.sop-margin-line-pages *::before,.sop-foundation.sop-margin-line-pages.sop-margin-line-pages *::after{box-sizing:border-box}
@@ -49,3 +49,31 @@
 .sop-foundation.sop-margin-line-pages.sop-margin-line-pages .ff-page-info{padding-inline-start:28px}
 .sop-foundation.sop-margin-line-pages.sop-margin-line-pages:dir(rtl) .ff-pages[data-layout=anchored]>.ff-page-window{padding:0 28px 14px 0;background:linear-gradient(270deg,transparent 0 28px,#eed9cb 28px)}
 .sop-foundation.sop-margin-line-pages.sop-margin-line-pages:dir(rtl) .ff-page-window::before{background:linear-gradient(270deg,#c59d88 0 10px,#dec1af 10px 28px,transparent 28px)}
+
+/* Compact pagination: retain material identity without a full-height index. */
+.sop-foundation.sop-margin-line-pages.sop-margin-line-pages .ff-pages[data-layout=anchored]>.ff-page-window{display:flex;align-items:end;gap:4px;padding:0 0 8px 12px;min-height:0;background:transparent;border-inline-start:3px solid #b87869}
+.sop-foundation.sop-margin-line-pages.sop-margin-line-pages .ff-page-window::before{display:none}
+.sop-foundation.sop-margin-line-pages.sop-margin-line-pages .ff-page-window :is(button,a){flex:1 1 0;min-width:24px;height:44px;padding:0;justify-items:center;font-size:13px;border-bottom:1px solid #d7b8a5}
+.sop-foundation.sop-margin-line-pages.sop-margin-line-pages .ff-page-window [aria-current=page]{height:56px;font-size:23px;border:0;border-bottom:4px solid #a55b4c;background:#f9e9dc}
+.sop-foundation.sop-margin-line-pages.sop-margin-line-pages .ff-ellipsis{flex:0 0 12px;height:44px;padding:0;justify-content:center;background:none}
+.sop-foundation.sop-margin-line-pages.sop-margin-line-pages :dir(rtl) .ff-pages[data-layout=anchored]>.ff-page-window{padding:0 12px 8px 0;background:transparent}
+
+/* Independent material structure after design review. */
+.sop-foundation.sop-margin-line-pages.sop-margin-line-pages{display:grid;grid-template-columns:minmax(0,1fr) 58px;column-gap:12px;align-items:center}
+.sop-foundation.sop-margin-line-pages.sop-margin-line-pages .ff-heading,.sop-foundation.sop-margin-line-pages.sop-margin-line-pages .ff-description{grid-column:1/-1}
+.sop-foundation.sop-margin-line-pages.sop-margin-line-pages .ff-pages[data-layout=anchored]{grid-column:1;grid-row:2}
+.sop-foundation.sop-margin-line-pages.sop-margin-line-pages .ff-page-info{grid-column:2;grid-row:2;display:flex;flex-direction:column;align-items:start;border-inline-start:2px solid #b87869;padding:8px!important;margin:0;gap:4px}
+.sop-foundation.sop-margin-line-pages.sop-margin-line-pages .ff-page-info strong{font-size:28px}
+.sop-foundation.sop-margin-line-pages.sop-margin-line-pages .ff-page-info span{font-size:10px}
+.sop-foundation.sop-margin-line-pages.sop-margin-line-pages .ff-pages[data-layout=anchored]>.ff-page-window{flex-wrap:wrap;border-inline-start:0;padding-inline:0!important}
+.sop-foundation.sop-margin-line-pages.sop-margin-line-pages .ff-page-window :is(button,a){flex:1 0 30px;height:40px}
+.sop-foundation.sop-margin-line-pages.sop-margin-line-pages .ff-page-window [aria-current=page]{height:40px;font-size:15px;background:#a55b4c;color:#fff;border-bottom:0}
+.sop-foundation.sop-margin-line-pages.sop-margin-line-pages .ff-ellipsis{height:40px}
+/* Keep the marginal folio readable at four-digit page counts. */
+.sop-foundation.sop-margin-line-pages.sop-margin-line-pages{grid-template-columns:minmax(0,1fr) 88px}
+.sop-foundation.sop-margin-line-pages.sop-margin-line-pages .ff-page-info strong{font-size:24px;white-space:nowrap}
+.sop-foundation.sop-margin-line-pages.sop-margin-line-pages .ff-page-info span{white-space:nowrap;font-size:9px}
+.sop-foundation.sop-margin-line-pages.sop-margin-line-pages:dir(rtl) .ff-pages[data-layout=anchored]>.ff-page-window{background:transparent;padding:0 0 8px}
+/* Preserve numerical reading order beside the marginal folio. */
+.sop-foundation.sop-margin-line-pages.sop-margin-line-pages .ff-pages[data-layout=anchored]>.ff-page-window{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden}
+.sop-foundation.sop-margin-line-pages.sop-margin-line-pages .ff-page-window :is(button,a){flex:1 0 32px}
