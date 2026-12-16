@@ -34,6 +34,37 @@ export function createDataTable(root:HTMLElement,provided:TableOptions={}):Workb
  const canMove=()=>!life.reduced&&!document.hidden&&root.dataset.wbPaused!=='true'&&root.dataset.wbVisible!=='false';
  const totalLabel=host.querySelector<HTMLElement>('.wb-data-total')!;
  const description=host.querySelector<HTMLElement>('.wb-data-title p')!;
+ // These layouts expose the current row rather than a second copy of the page totals.
+ const inspect=layout==='crosshair'||layout==='marker';
+ const inspector=document.createElement('div');
+ inspector.className='wb-cell-inspector';
+ const position=document.createElement('span'),detail=document.createElement('strong');
+ if(inspect){
+  inspector.setAttribute('aria-hidden','true');
+  inspector.append(position,detail);
+  overview.before(inspector);
+  const follow=(event:Event)=>{
+   const target=event.target as Element;
+   if(event.type==='pointerleave'||event.type==='focusout'){
+    const other=event.type==='pointerleave'?tbody.querySelector(':focus'):tbody.querySelector('td:hover');
+    readCell(other);
+   }else readCell(target);
+  };
+  for(const event of ['pointerover','pointerleave','focusin','focusout'])tbody.addEventListener(event,follow,{signal:life.signal});
+ }
+ function readCell(target:Element|null){
+  const row=target?.closest('tr')??tbody.querySelector<HTMLTableRowElement>('tr[data-selected=true]')??tbody.querySelector<HTMLTableRowElement>('tr[data-row]');
+  inspector.hidden=!row;
+  if(!row)return;
+  const number=(page-1)*Math.round(clamp(options.pageSize??5,1,500))+row.sectionRowIndex+1;
+  const name=row.querySelector<HTMLElement>('[data-first-column]')?.textContent??'';
+  const cell=target?.closest<HTMLTableCellElement>('td[data-column]');
+  const label=cell&&columns.find(c=>c.id===cell.dataset.column)?.label;
+  const compare=layout==='crosshair'&&label&&!cell?.hasAttribute('data-first-column');
+  position.textContent=String(number).padStart(2,'0')+(compare?'  /  '+name:'');
+  detail.textContent=compare?label+'   '+cell?.textContent:name;
+  detail.title=detail.textContent;
+ }
  // Summaries describe the visible page, including when paging is server-side.
  // Never infer units or aggregations from custom-formatted fields.
  function renderOverview(){
@@ -238,6 +269,7 @@ export function createDataTable(root:HTMLElement,provided:TableOptions={}):Workb
   }
   const selectedUI=host.querySelector<HTMLElement>('.wb-data-selection')!;selectedUI.hidden=!selected.size;selectedUI.querySelector<HTMLButtonElement>('[data-table-clear]')!.disabled=!!options.disabled;selectedUI.querySelector('span')!.textContent=`${selected.size} 件選択`;
   renderOverview();
+  if(inspect)readCell(tbody.querySelector('td:hover'));
   totalLabel.textContent=!overview.hidden&&mode!=='folio'?`全${total}件中 ${visible.length}件表示`:`${total} 件`;
   root.style.setProperty('--wb-page-digits',String(String(pages).length));pageIndex.hidden=!options.pageIndex;root.dataset.wbPageIndex=String(!!options.pageIndex);root.dataset.wbScrollControl=String(!!options.scrollControl);
   if(options.pageIndex){const entries=[...new Set([1,...Array.from({length:5},(_,i)=>Math.max(1,Math.min(pages,page-2+i))),pages])].sort((a,b)=>a-b);pageIndex.innerHTML=entries.map((n,i)=>`${i&&n-entries[i-1]>1?'<span class="wb-page-index-gap" aria-hidden="true">…</span>':''}<button type="button" data-table-page-index="${n}" data-focus-key="page-index-${n}" aria-label="ページ ${n}" ${n===page?'aria-current="page"':''} ${!total||options.disabled||options.loading?'disabled':''}><span>${n}</span><small>ページ</small></button>`).join('');}else pageIndex.replaceChildren();syncColumnScroll();

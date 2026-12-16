@@ -1,5 +1,5 @@
 @import "../../../shared/workbench/base.css";
-.sop-wb.sop-tension-grid-table.sop-tension-grid-table{--wb-reading:tension;--wb-overview:number;--nt-table:1;--wb-action-column-width:100;--wb-bg:#182328;--wb-surface:#233238;--wb-ink:#e2e9e5;--wb-muted:#a8b8b8;--wb-accent:#b7cec7;--wb-line:#718e8d55;--wb-font:Arial,"Yu Gothic",sans-serif;width:100%;min-width:0;color:var(--wb-ink);background:var(--wb-bg);border-radius:12px;color-scheme:light;container-type:inline-size;overflow-wrap:anywhere}
+.sop-wb.sop-tension-grid-table.sop-tension-grid-table{--wb-reading:tension;--nt-table:1;--wb-action-column-width:100;--wb-bg:#182328;--wb-surface:#233238;--wb-ink:#e2e9e5;--wb-muted:#a8b8b8;--wb-accent:#b7cec7;--wb-line:#718e8d55;--wb-font:Arial,"Yu Gothic",sans-serif;width:100%;min-width:0;color:var(--wb-ink);background:var(--wb-bg);border-radius:12px;color-scheme:light;container-type:inline-size;overflow-wrap:anywhere}
 .sop-wb.sop-tension-grid-table.sop-tension-grid-table *,.sop-wb.sop-tension-grid-table.sop-tension-grid-table *::before,.sop-wb.sop-tension-grid-table.sop-tension-grid-table *::after{box-sizing:border-box}
 .sop-wb.sop-tension-grid-table.sop-tension-grid-table .wb-art{display:none}
 .sop-wb.sop-tension-grid-table.sop-tension-grid-table .wb-data-frame{border:1px solid var(--wb-line);border-radius:12px;background:var(--wb-bg);box-shadow:none;min-width:0;max-width:100%;overflow:hidden;isolation:isolate}
@@ -104,8 +104,13 @@
 .sop-wb.sop-tension-grid-table.sop-tension-grid-table .wb-column-resizer::before{inset-block:14px}
 
 .sop-wb.sop-tension-grid-table .wb-data-frame[data-reading=tension] {
- & .wb-plot i{height:2px;position:relative;margin-block:2px}
- & .wb-plot i::after{content:"";position:absolute;inset-inline-start:var(--level);transform:translateX(-50%);background:var(--wb-mark);border-radius:50%;width:7px;height:7px;top:-2.5px}
  & .wb-column-resizer:is(:hover,:active,:focus-visible)::before{width:2px;background:var(--wb-ink)}
  & td[data-column]{border-inline-end:1px solid var(--wb-line)}
+}
+.sop-wb.sop-tension-grid-table .wb-data-frame[data-reading=tension] {
+ & .wb-th-content{min-height:58px}
+ & .wb-column-resizer::before{inset-block:16px;width:2px;border-radius:2px}
+ & th:has(.wb-column-resizer:is(:hover,:active,:focus-visible)){box-shadow:inset 0 -2px var(--wb-mark)}
+ & th:has(.wb-column-resizer:is(:hover,:active,:focus-visible))+th[data-column]{box-shadow:inset 0 -2px var(--wb-accent)}
+ & .nt-column-measure{inset-block-end:1px;inset-inline-end:12px;font-size:10px}
 }
