@@ -1,5 +1,5 @@
 @import "../../../shared/workbench/base.css";
-.sop-wb.sop-numeric-deck-table.sop-numeric-deck-table{--wb-overview:number;--nt-table:1;--wb-action-column-width:100;--wb-bg:#222627;--wb-surface:#303734;--wb-ink:#e6e7df;--wb-muted:#b0b8ac;--wb-accent:#c3ccad;--wb-line:#88977d55;--wb-font:Arial,"Yu Gothic",sans-serif;width:100%;min-width:0;color:var(--wb-ink);background:var(--wb-bg);border-radius:12px;color-scheme:light;container-type:inline-size;overflow-wrap:anywhere}
+.sop-wb.sop-numeric-deck-table.sop-numeric-deck-table{--wb-reading:scale;--wb-overview:number;--nt-table:1;--wb-action-column-width:100;--wb-bg:#222627;--wb-surface:#303734;--wb-ink:#e6e7df;--wb-muted:#b0b8ac;--wb-accent:#c3ccad;--wb-line:#88977d55;--wb-font:Arial,"Yu Gothic",sans-serif;width:100%;min-width:0;color:var(--wb-ink);background:var(--wb-bg);border-radius:12px;color-scheme:light;container-type:inline-size;overflow-wrap:anywhere}
 .sop-wb.sop-numeric-deck-table.sop-numeric-deck-table *,.sop-wb.sop-numeric-deck-table.sop-numeric-deck-table *::before,.sop-wb.sop-numeric-deck-table.sop-numeric-deck-table *::after{box-sizing:border-box}
 .sop-wb.sop-numeric-deck-table.sop-numeric-deck-table .wb-art{display:none}
 .sop-wb.sop-numeric-deck-table.sop-numeric-deck-table .wb-data-frame{border:1px solid var(--wb-line);border-radius:12px;background:var(--wb-bg);box-shadow:none;min-width:0;max-width:100%;overflow:hidden;isolation:isolate}
@@ -91,3 +91,10 @@
 .sop-wb.sop-numeric-deck-table.sop-numeric-deck-table .wb-data-toolbar{align-items:center}
 .sop-wb.sop-numeric-deck-table.sop-numeric-deck-table .wb-data-selection[hidden]{display:none}
 .sop-wb.sop-numeric-deck-table.sop-numeric-deck-table .wb-status-badge{white-space:nowrap}
+
+.sop-wb.sop-numeric-deck-table .wb-data-frame[data-reading=scale] {
+ & .wb-readout strong{font:30px/1.15 Georgia,serif}
+ & .wb-plot i{height:8px;border-radius:0;mask:repeating-linear-gradient(90deg,black 0 5px,transparent 5px 7px)}
+ & td[data-numeric]{background-image:linear-gradient(to right,var(--wb-line) var(--nt-value-ratio),transparent 0);background-size:100% 4px;background-position:bottom;background-repeat:no-repeat}
+ & td[data-numeric] .wb-cell-text{border:0;font-variant-numeric:tabular-nums}
+}

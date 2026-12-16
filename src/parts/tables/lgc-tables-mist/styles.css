@@ -2,7 +2,7 @@
 @import "../../../shared/liquid-glass/collection.css";
 @import "../../../shared/workbench/base.css";
 /* A single dark frosted ledger with integrated controls and readable translucent cells. */
-.lgc-root.sop-lgc-tables-mist{
+.lgc-root.sop-lgc-tables-mist{--wb-reading:utility;
  --ff-base:transparent;--ff-panel:var(--lgc-fill);--ff-line:var(--lgc-line);--ff-ink:var(--lgc-ink);--ff-muted:var(--lgc-muted);--ff-accent:var(--lgc-accent);--ff-accent2:var(--lgc-accent);--ff-radius:var(--lgc-radius);
  --field-bg:var(--lgc-fill);--field-ink:var(--lgc-ink);--field-muted:var(--lgc-muted);--field-accent:var(--lgc-accent);--field-edge:var(--lgc-line);--field-radius:var(--lgc-radius);
  --choice-ink:var(--lgc-ink);--choice-muted:var(--lgc-muted);--choice-accent:var(--lgc-accent);--choice-base:var(--lgc-fill);--choice-line:var(--lgc-line);--choice-radius:var(--lgc-radius);--choice-marker:var(--lgc-selection);--choice-on:var(--lgc-ink);
@@ -63,3 +63,8 @@
  .sop-wb.sop-lgc-tables-mist .wb-select-cell input[type="checkbox"]{appearance:auto;forced-color-adjust:auto;}
 }
 @media(prefers-reduced-motion:reduce){.sop-wb.sop-lgc-tables-mist *,.sop-wb.sop-lgc-tables-mist *::before,.sop-wb.sop-lgc-tables-mist *::after{animation:none!important;transition:none!important;}}
+
+.sop-wb.sop-lgc-tables-mist .wb-data-frame[data-reading=utility] {
+ & .wb-cell-text{font-size:13px}
+ & .wb-data-total{font-variant-numeric:tabular-nums}
+}

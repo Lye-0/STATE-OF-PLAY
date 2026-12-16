@@ -1,5 +1,5 @@
 @import "../../../shared/workbench/base.css";
-.sop-wb.sop-stepped-header-table.sop-stepped-header-table{--wb-overview:badge;--nt-table:1;--wb-action-column-width:100;--wb-bg:#eeece4;--wb-surface:#e4e6dc;--wb-ink:#303833;--wb-muted:#67756c;--wb-accent:#6c8878;--wb-line:#929d8c55;--wb-font:Arial,"Yu Gothic",sans-serif;width:100%;min-width:0;color:var(--wb-ink);background:var(--wb-bg);border-radius:12px;color-scheme:light;container-type:inline-size;overflow-wrap:anywhere}
+.sop-wb.sop-stepped-header-table.sop-stepped-header-table{--wb-reading:steps;--wb-overview:badge;--nt-table:1;--wb-action-column-width:100;--wb-bg:#eeece4;--wb-surface:#e4e6dc;--wb-ink:#303833;--wb-muted:#67756c;--wb-accent:#6c8878;--wb-line:#929d8c55;--wb-font:Arial,"Yu Gothic",sans-serif;width:100%;min-width:0;color:var(--wb-ink);background:var(--wb-bg);border-radius:12px;color-scheme:light;container-type:inline-size;overflow-wrap:anywhere}
 .sop-wb.sop-stepped-header-table.sop-stepped-header-table *,.sop-wb.sop-stepped-header-table.sop-stepped-header-table *::before,.sop-wb.sop-stepped-header-table.sop-stepped-header-table *::after{box-sizing:border-box}
 .sop-wb.sop-stepped-header-table.sop-stepped-header-table .wb-art{display:none}
 .sop-wb.sop-stepped-header-table.sop-stepped-header-table .wb-data-frame{border:1px solid var(--wb-line);border-radius:12px;background:var(--wb-bg);box-shadow:none;min-width:0;max-width:100%;overflow:hidden;isolation:isolate}
@@ -98,3 +98,11 @@
 .sop-wb.sop-stepped-header-table.sop-stepped-header-table th{padding-top:0}
 .sop-wb.sop-stepped-header-table.sop-stepped-header-table .wb-th-content button{padding-block:12px}
 .sop-wb.sop-stepped-header-table.sop-stepped-header-table .wb-column-resizer::before{inset-block:14px}
+
+.sop-wb.sop-stepped-header-table .wb-data-frame[data-reading=steps] {
+ & .wb-tally{border:0;padding:0}
+ & .wb-tally:nth-child(2){margin-top:8px}
+ & .wb-tally:nth-child(3){margin-top:16px}
+ & th[aria-sort]{box-shadow:inset 0 4px var(--wb-mark)}
+ & td[data-order-source]{border-inline-start:1px solid var(--wb-mark)}
+}

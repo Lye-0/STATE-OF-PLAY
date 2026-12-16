@@ -1,6 +1,6 @@
 @import "../../../shared/workbench/base.css";
 /* Air Table: ソート、選択、固定列を読みやすくまとめた汎用のデータテーブル。 */
-.sop-wb.sop-air-table {--wb-bg:#f3f6f3;--wb-surface:#e3e9e4;--wb-ink:#2e413b;--wb-muted:#5e756b;--wb-accent:#537967;--wb-line:#8aa09366;color-scheme:light;}
+.sop-wb.sop-air-table {--wb-reading:utility;--wb-bg:#f3f6f3;--wb-surface:#e3e9e4;--wb-ink:#2e413b;--wb-muted:#5e756b;--wb-accent:#537967;--wb-line:#8aa09366;color-scheme:light;}
 .sop-wb.sop-air-table .wb-data-frame {border:0;box-shadow:none;background:#fafaf7}
 .sop-wb.sop-air-table .wb-data-heading h3 {font:23px Arial,sans-serif}
 .sop-wb.sop-air-table .wb-data-frame th {background:#f2f3ee}
@@ -11,3 +11,8 @@
 /* Actual review status remains readable on the light reading surface. */
 .sop-wb.sop-air-table .wb-cell-badge[data-value=review]{background:#ebe0c5;color:#66512b;border-color:#a28b5f77}
 @media(forced-colors:active){.sop-wb.sop-air-table .wb-cell-badge[data-value=review]{background:Canvas;color:CanvasText;border-color:CanvasText}}
+
+.sop-wb.sop-air-table .wb-data-frame[data-reading=utility] {
+ & td[data-column]{font-size:14px}
+ & tbody td{padding-block:14px}
+}

@@ -1,5 +1,5 @@
 @import "../../../shared/workbench/base.css";
-.sop-wb.sop-receipt-register-table.sop-receipt-register-table{--wb-overview:folio;--nt-table:1;--wb-action-column-width:100;--wb-bg:#222627;--wb-surface:#303734;--wb-ink:#e6e7df;--wb-muted:#b0b8ac;--wb-accent:#c3ccad;--wb-line:#88977d55;--wb-font:Arial,"Yu Gothic",sans-serif;width:100%;min-width:0;color:var(--wb-ink);background:var(--wb-bg);border-radius:12px;color-scheme:light;container-type:inline-size;overflow-wrap:anywhere}
+.sop-wb.sop-receipt-register-table.sop-receipt-register-table{--wb-reading:receipt;--wb-overview:folio;--nt-table:1;--wb-action-column-width:100;--wb-bg:#222627;--wb-surface:#303734;--wb-ink:#e6e7df;--wb-muted:#b0b8ac;--wb-accent:#c3ccad;--wb-line:#88977d55;--wb-font:Arial,"Yu Gothic",sans-serif;width:100%;min-width:0;color:var(--wb-ink);background:var(--wb-bg);border-radius:12px;color-scheme:light;container-type:inline-size;overflow-wrap:anywhere}
 .sop-wb.sop-receipt-register-table.sop-receipt-register-table *,.sop-wb.sop-receipt-register-table.sop-receipt-register-table *::before,.sop-wb.sop-receipt-register-table.sop-receipt-register-table *::after{box-sizing:border-box}
 .sop-wb.sop-receipt-register-table.sop-receipt-register-table .wb-art{display:none}
 .sop-wb.sop-receipt-register-table.sop-receipt-register-table .wb-data-frame{border:1px solid var(--wb-line);border-radius:12px;background:var(--wb-bg);box-shadow:none;min-width:0;max-width:100%;overflow:hidden;isolation:isolate}
@@ -100,3 +100,12 @@
 .sop-wb.sop-receipt-register-table.sop-receipt-register-table .wb-data-toolbar{align-items:center}
 .sop-wb.sop-receipt-register-table.sop-receipt-register-table .wb-data-selection[hidden]{display:none}
 .sop-wb.sop-receipt-register-table.sop-receipt-register-table .wb-status-badge{white-space:nowrap}
+
+.sop-wb.sop-receipt-register-table .wb-data-frame[data-reading=receipt] {
+ & .wb-data-heading{padding-inline:16px;border-block-start:1px dashed var(--wb-line)}
+ & .wb-data-toolbar{padding-inline:16px}
+ & .wb-leaves{display:none}
+ & .wb-folio strong{font:26px ui-monospace,monospace}
+ & tbody td{border-bottom:1px dashed var(--wb-line)}
+ & .wb-cell-progress>span{height:9px;border-radius:0;mask:repeating-linear-gradient(90deg,#000 0 2px,transparent 2px 4px)}
+}

@@ -1,5 +1,5 @@
 @import "../../../shared/workbench/base.css";
-.sop-wb.sop-progress-tube-table.sop-progress-tube-table{--wb-overview:progress;--nt-table:1;--wb-action-column-width:100;--wb-bg:#182328;--wb-surface:#233238;--wb-ink:#e2e9e5;--wb-muted:#a8b8b8;--wb-accent:#b7cec7;--wb-line:#718e8d55;--wb-font:Arial,"Yu Gothic",sans-serif;width:100%;min-width:0;color:var(--wb-ink);background:var(--wb-bg);border-radius:12px;color-scheme:light;container-type:inline-size;overflow-wrap:anywhere}
+.sop-wb.sop-progress-tube-table.sop-progress-tube-table{--wb-reading:tubes;--wb-overview:progress;--nt-table:1;--wb-action-column-width:100;--wb-bg:#182328;--wb-surface:#233238;--wb-ink:#e2e9e5;--wb-muted:#a8b8b8;--wb-accent:#b7cec7;--wb-line:#718e8d55;--wb-font:Arial,"Yu Gothic",sans-serif;width:100%;min-width:0;color:var(--wb-ink);background:var(--wb-bg);border-radius:12px;color-scheme:light;container-type:inline-size;overflow-wrap:anywhere}
 .sop-wb.sop-progress-tube-table.sop-progress-tube-table *,.sop-wb.sop-progress-tube-table.sop-progress-tube-table *::before,.sop-wb.sop-progress-tube-table.sop-progress-tube-table *::after{box-sizing:border-box}
 .sop-wb.sop-progress-tube-table.sop-progress-tube-table .wb-art{display:none}
 .sop-wb.sop-progress-tube-table.sop-progress-tube-table .wb-data-frame{border:1px solid var(--wb-line);border-radius:12px;background:var(--wb-bg);box-shadow:none;min-width:0;max-width:100%;overflow:hidden;isolation:isolate}
@@ -93,3 +93,10 @@
 .sop-wb.sop-progress-tube-table.sop-progress-tube-table .wb-data-toolbar{align-items:center}
 .sop-wb.sop-progress-tube-table.sop-progress-tube-table .wb-data-selection[hidden]{display:none}
 .sop-wb.sop-progress-tube-table.sop-progress-tube-table .wb-status-badge{white-space:nowrap}
+
+.sop-wb.sop-progress-tube-table .wb-data-frame[data-reading=tubes] {
+ & .wb-plot i{width:12px;height:46px;border-radius:8px;box-shadow:inset 1px 0 2px #0005}
+ & .wb-plot i::before{background:linear-gradient(90deg,var(--wb-accent),var(--wb-ink) 42%,var(--wb-accent));border-radius:6px}
+ & .wb-readout strong{font:27px/1.2 ui-monospace,monospace}
+ & .wb-table-search{border-radius:22px}
+}

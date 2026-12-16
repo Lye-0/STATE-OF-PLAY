@@ -2,7 +2,7 @@
 @import "../../../shared/liquid-glass/collection.css";
 @import "../../../shared/workbench/base.css";
 /* An open ledger with separate refractive heading, search, and table surfaces. */
-.lgc-root.sop-lgc-tables-lens{--wb-overview:progress;
+.lgc-root.sop-lgc-tables-lens{--wb-reading:dial;--wb-overview:progress;
  --ff-base:transparent;--ff-panel:var(--lgc-fill);--ff-line:var(--lgc-line);--ff-ink:var(--lgc-ink);--ff-muted:var(--lgc-muted);--ff-accent:var(--lgc-accent);--ff-accent2:var(--lgc-accent);--ff-radius:var(--lgc-radius);
  --field-bg:var(--lgc-fill);--field-ink:var(--lgc-ink);--field-muted:var(--lgc-muted);--field-accent:var(--lgc-accent);--field-edge:var(--lgc-line);--field-radius:var(--lgc-radius);
  --choice-ink:var(--lgc-ink);--choice-muted:var(--lgc-muted);--choice-accent:var(--lgc-accent);--choice-base:var(--lgc-fill);--choice-line:var(--lgc-line);--choice-radius:var(--lgc-radius);--choice-marker:var(--lgc-selection);--choice-on:var(--lgc-ink);
@@ -68,3 +68,8 @@
 
 /* Clear template: preserve optical edges while admitting more of the background. */
 .sop-lgc-tables-lens{--lg-density:.82;}
+
+.sop-wb.sop-lgc-tables-lens .wb-data-frame[data-reading=dial] {
+ & .wb-dial{mask:radial-gradient(closest-side,transparent 82%,black 85%)}
+ & .wb-readout strong{font-weight:400;font-size:25px}
+}

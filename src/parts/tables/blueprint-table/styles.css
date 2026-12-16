@@ -1,5 +1,5 @@
 @import "../../../shared/workbench/base.css";
-.sop-wb.sop-blueprint-table.sop-blueprint-table{--wb-overview:number;--nt-table:1;--wb-action-column-width:100;--wb-bg:#dce5e4;--wb-surface:#eaf0eb;--wb-ink:#273b3e;--wb-muted:#586f70;--wb-accent:#678a8c;--wb-line:#829d9b55;--wb-font:Arial,"Yu Gothic",sans-serif;width:100%;min-width:0;color:var(--wb-ink);background:var(--wb-bg);border-radius:12px;color-scheme:light;container-type:inline-size;overflow-wrap:anywhere}
+.sop-wb.sop-blueprint-table.sop-blueprint-table{--wb-reading:calibration;--wb-overview:number;--nt-table:1;--wb-action-column-width:100;--wb-bg:#dce5e4;--wb-surface:#eaf0eb;--wb-ink:#273b3e;--wb-muted:#586f70;--wb-accent:#678a8c;--wb-line:#829d9b55;--wb-font:Arial,"Yu Gothic",sans-serif;width:100%;min-width:0;color:var(--wb-ink);background:var(--wb-bg);border-radius:12px;color-scheme:light;container-type:inline-size;overflow-wrap:anywhere}
 .sop-wb.sop-blueprint-table.sop-blueprint-table *,.sop-wb.sop-blueprint-table.sop-blueprint-table *::before,.sop-wb.sop-blueprint-table.sop-blueprint-table *::after{box-sizing:border-box}
 .sop-wb.sop-blueprint-table.sop-blueprint-table .wb-art{display:none}
 .sop-wb.sop-blueprint-table.sop-blueprint-table .wb-data-frame{border:1px solid var(--wb-line);border-radius:12px;background:var(--wb-bg);box-shadow:none;min-width:0;max-width:100%;overflow:hidden;isolation:isolate}
@@ -114,4 +114,12 @@
 .sop-wb.sop-blueprint-table.sop-blueprint-table td{background:var(--wb-surface);border-inline-end:1px solid #718b9b18}
 @container(min-width:670px) and (max-width:880px){
  .sop-wb.sop-blueprint-table .wb-data-frame .wb-column-controls{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+
+.sop-wb.sop-blueprint-table .wb-data-frame[data-reading=calibration] {
+ & .wb-column-controls{background:var(--wb-surface);gap:10px}
+ & .wb-column-controls label{padding-block:5px;border-top:1px solid var(--wb-line);font-size:12px}
+ & .wb-column-controls input{font:14px ui-monospace,monospace;border:1px solid var(--wb-line);color:var(--wb-ink);text-align:end}
+ & .wb-column-controls label:focus-within{border-color:var(--wb-mark)}
+ & .wb-plot i{background:repeating-linear-gradient(90deg,var(--wb-line) 0 1px,transparent 1px 8px)}
 }

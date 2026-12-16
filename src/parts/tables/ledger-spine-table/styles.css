@@ -1,5 +1,5 @@
 @import "../../../shared/workbench/base.css";
-.sop-wb.sop-ledger-spine-table.sop-ledger-spine-table{--wb-overview:folio;--nt-table:1;--wb-action-column-width:100;--wb-bg:#eeece4;--wb-surface:#e4e6dc;--wb-ink:#303833;--wb-muted:#67756c;--wb-accent:#6c8878;--wb-line:#929d8c55;--wb-font:Arial,"Yu Gothic",sans-serif;width:100%;min-width:0;color:var(--wb-ink);background:var(--wb-bg);border-radius:12px;color-scheme:light;container-type:inline-size;overflow-wrap:anywhere}
+.sop-wb.sop-ledger-spine-table.sop-ledger-spine-table{--wb-reading:spine;--wb-overview:folio;--nt-table:1;--wb-action-column-width:100;--wb-bg:#eeece4;--wb-surface:#e4e6dc;--wb-ink:#303833;--wb-muted:#67756c;--wb-accent:#6c8878;--wb-line:#929d8c55;--wb-font:Arial,"Yu Gothic",sans-serif;width:100%;min-width:0;color:var(--wb-ink);background:var(--wb-bg);border-radius:12px;color-scheme:light;container-type:inline-size;overflow-wrap:anywhere}
 .sop-wb.sop-ledger-spine-table.sop-ledger-spine-table *,.sop-wb.sop-ledger-spine-table.sop-ledger-spine-table *::before,.sop-wb.sop-ledger-spine-table.sop-ledger-spine-table *::after{box-sizing:border-box}
 .sop-wb.sop-ledger-spine-table.sop-ledger-spine-table .wb-art{display:none}
 .sop-wb.sop-ledger-spine-table.sop-ledger-spine-table .wb-data-frame{border:1px solid var(--wb-line);border-radius:12px;background:var(--wb-bg);box-shadow:none;min-width:0;max-width:100%;overflow:hidden;isolation:isolate}
@@ -102,3 +102,12 @@
 .sop-wb.sop-ledger-spine-table.sop-ledger-spine-table .wb-cell-text,.sop-wb.sop-ledger-spine-table.sop-ledger-spine-table td[data-order-source] .wb-cell-text,.sop-wb.sop-ledger-spine-table.sop-ledger-spine-table tr[data-selected=true] .wb-cell-text{font-size:inherit;letter-spacing:inherit}
 .sop-wb.sop-ledger-spine-table.sop-ledger-spine-table td[data-first-column],.sop-wb.sop-ledger-spine-table.sop-ledger-spine-table tr[data-selected=true] td[data-first-column]{font-size:15px}
 .sop-wb.sop-ledger-spine-table.sop-ledger-spine-table .wb-select-cell,.sop-wb.sop-ledger-spine-table.sop-ledger-spine-table tr[data-selected=true] .wb-select-cell{padding-block:6px}
+
+.sop-wb.sop-ledger-spine-table .wb-data-frame[data-reading=spine] {
+ & .wb-data-heading{padding-inline-start:22px}
+ & .wb-leaves{display:none}
+ & td[data-ordinal]{border-inline-start:2px solid var(--wb-line)}
+ & td[data-ordinal]::before{font-weight:600}
+ & tr[data-selected=true] td[data-ordinal]{border-inline-start-color:var(--wb-ink)}
+ & .wb-select-cell{background:var(--wb-surface)}
+}

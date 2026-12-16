@@ -1,5 +1,5 @@
 @import "../../../shared/workbench/base.css";
-.sop-wb.sop-border-weave-table.sop-border-weave-table{--wb-overview:badge;--nt-table:1;--wb-action-column-width:100;--wb-bg:#27262c;--wb-surface:#33323c;--wb-ink:#e7e4e7;--wb-muted:#b8b0bc;--wb-accent:#c3b8cd;--wb-line:#91849955;--wb-font:Arial,"Yu Gothic",sans-serif;width:100%;min-width:0;color:var(--wb-ink);background:var(--wb-bg);border-radius:12px;color-scheme:light;container-type:inline-size;overflow-wrap:anywhere}
+.sop-wb.sop-border-weave-table.sop-border-weave-table{--wb-reading:weave;--wb-overview:badge;--nt-table:1;--wb-action-column-width:100;--wb-bg:#27262c;--wb-surface:#33323c;--wb-ink:#e7e4e7;--wb-muted:#b8b0bc;--wb-accent:#c3b8cd;--wb-line:#91849955;--wb-font:Arial,"Yu Gothic",sans-serif;width:100%;min-width:0;color:var(--wb-ink);background:var(--wb-bg);border-radius:12px;color-scheme:light;container-type:inline-size;overflow-wrap:anywhere}
 .sop-wb.sop-border-weave-table.sop-border-weave-table *,.sop-wb.sop-border-weave-table.sop-border-weave-table *::before,.sop-wb.sop-border-weave-table.sop-border-weave-table *::after{box-sizing:border-box}
 .sop-wb.sop-border-weave-table.sop-border-weave-table .wb-art{display:none}
 .sop-wb.sop-border-weave-table.sop-border-weave-table .wb-data-frame{border:1px solid var(--wb-line);border-radius:12px;background:var(--wb-bg);box-shadow:none;min-width:0;max-width:100%;overflow:hidden;isolation:isolate}
@@ -91,3 +91,11 @@
 .sop-wb.sop-border-weave-table.sop-border-weave-table .wb-data-toolbar{align-items:center}
 .sop-wb.sop-border-weave-table.sop-border-weave-table .wb-data-selection[hidden]{display:none}
 .sop-wb.sop-border-weave-table.sop-border-weave-table .wb-status-badge{white-space:nowrap}
+
+.sop-wb.sop-border-weave-table .wb-data-frame[data-reading=weave] {
+ & .wb-tally{border:0;padding:0}
+ & tr[data-selected=true] td{background-color:color-mix(in srgb,var(--wb-mark) 17%,var(--wb-bg));border-bottom-color:transparent}
+ & tr[data-selected=true]+tr[data-selected=true] td{box-shadow:0 -8px color-mix(in srgb,var(--wb-mark) 17%,var(--wb-bg))}
+ & .wb-cell-badge{border-radius:3px 11px}
+ & .wb-cell-progress>span{height:6px;mask:repeating-linear-gradient(115deg,black 0 6px,transparent 6px 8px)}
+}

@@ -1,5 +1,5 @@
 @import "../../../shared/workbench/base.css";
-.sop-wb.sop-slotted-record-table.sop-slotted-record-table{--wb-overview:progress;--nt-table:1;--wb-action-column-width:100;--wb-bg:#222627;--wb-surface:#303734;--wb-ink:#e6e7df;--wb-muted:#b0b8ac;--wb-accent:#c3ccad;--wb-line:#88977d55;--wb-font:Arial,"Yu Gothic",sans-serif;width:100%;min-width:0;color:var(--wb-ink);background:var(--wb-bg);border-radius:12px;color-scheme:light;container-type:inline-size;overflow-wrap:anywhere}
+.sop-wb.sop-slotted-record-table.sop-slotted-record-table{--wb-reading:slots;--wb-overview:progress;--nt-table:1;--wb-action-column-width:100;--wb-bg:#222627;--wb-surface:#303734;--wb-ink:#e6e7df;--wb-muted:#b0b8ac;--wb-accent:#c3ccad;--wb-line:#88977d55;--wb-font:Arial,"Yu Gothic",sans-serif;width:100%;min-width:0;color:var(--wb-ink);background:var(--wb-bg);border-radius:12px;color-scheme:light;container-type:inline-size;overflow-wrap:anywhere}
 .sop-wb.sop-slotted-record-table.sop-slotted-record-table *,.sop-wb.sop-slotted-record-table.sop-slotted-record-table *::before,.sop-wb.sop-slotted-record-table.sop-slotted-record-table *::after{box-sizing:border-box}
 .sop-wb.sop-slotted-record-table.sop-slotted-record-table .wb-art{display:none}
 .sop-wb.sop-slotted-record-table.sop-slotted-record-table .wb-data-frame{border:1px solid var(--wb-line);border-radius:12px;background:var(--wb-bg);box-shadow:none;min-width:0;max-width:100%;overflow:hidden;isolation:isolate}
@@ -111,3 +111,12 @@
  mask:radial-gradient(closest-side,transparent 70%,black 75%)
 }
 .sop-wb.sop-slotted-record-table .wb-data-frame .wb-cell-progress i{visibility:hidden}
+
+.sop-wb.sop-slotted-record-table .wb-data-frame[data-reading=slots] {
+ & .wb-plot i{border-radius:0;transform:skewX(-10deg)}
+ & table{border-spacing:3px 0}
+ & th{border-radius:6px 6px 0 0}
+ & tbody tr:last-child td{border-radius:0 0 6px 6px}
+ & .wb-cell-progress>span{width:24px;flex-basis:24px;height:24px;border-radius:5px;mask:none;background:var(--wb-line)}
+ & .wb-cell-progress i{visibility:visible;inset:auto 0 0;width:100%;height:var(--wb-cell-progress);border-radius:2px}
+}

@@ -23,11 +23,15 @@ export function createDataTable(root:HTMLElement,provided:TableOptions={}):Workb
  const life=lifecycle(root),host=owned(root),uid=identity('wb-table');host.innerHTML=tableMarkup(options,uid);
  const table=host.querySelector<HTMLTableElement>('table')!,thead=table.tHead!,tbody=table.tBodies[0],colgroup=table.querySelector('colgroup')!,input=host.querySelector<HTMLInputElement>('input[type=search]')!;
  const overview=host.querySelector<HTMLElement>('.wb-overview')!;
- const requestedMode=getComputedStyle(root).getPropertyValue('--wb-overview').trim();
+ const skin=getComputedStyle(root);
+ const requestedMode=skin.getPropertyValue('--wb-overview').trim();
+ const layout=skin.getPropertyValue('--wb-reading').trim();
  const mode=['badge','progress','number','folio'].includes(requestedMode)?requestedMode:'';
  let markForRow:number[]=[];
  const frame=host.querySelector<HTMLElement>('.wb-data-frame')!;
  frame.dataset.overview=mode||'plain';
+ frame.dataset.reading=layout;
+ const canMove=()=>!life.reduced&&!document.hidden&&root.dataset.wbPaused!=='true'&&root.dataset.wbVisible!=='false';
  const totalLabel=host.querySelector<HTMLElement>('.wb-data-total')!;
  const description=host.querySelector<HTMLElement>('.wb-data-title p')!;
  // Summaries describe the visible page, including when paging is server-side.
@@ -40,7 +44,9 @@ export function createDataTable(root:HTMLElement,provided:TableOptions={}):Workb
   overview.replaceChildren();
   if(!mode||options.loading||options.error||!visible.length)return;
   if(mode==='folio'){
-   overview.innerHTML=`<span>PAGE</span><strong>${String(page).padStart(2,'0')}</strong><span>/ ${pages}</span>`;
+   const ticks=pages<=12?Array.from({length:pages},(_,i)=>
+    `<i${i+1===page?' data-current':''}></i>`).join(''):'';
+   overview.innerHTML=`<span class="wb-folio"><span>PAGE</span><strong>${String(page).padStart(2,'0')}</strong><span>/ ${pages}</span></span><span aria-hidden="true" class="wb-leaves">${ticks}</span>`;
   }else{
    const field=columns.find(c=>c.kind===mode&&!c.format);
    if(!field)return;
@@ -55,7 +61,7 @@ export function createDataTable(root:HTMLElement,provided:TableOptions={}):Workb
     }
     const keys=[...counts.keys()];
     markForRow=values.map(v=>keys.indexOf(String(v??'—')));
-    overview.innerHTML=[...counts].map(([label,n],i)=>`<span class="wb-tally" data-mark="${i}"><strong>${n}</strong>${h(label)}</span>`).join('');
+    overview.innerHTML=[...counts].map(([label,n],i)=>`<span class="wb-tally" style="--share:${n/visible.length*100}%" data-mark="${i}"><strong>${n}</strong>${h(label)}</span>`).join('');
    }else{
     if(values.some(v=>typeof v!=='number'||!Number.isFinite(v)))return;
     const numbers=values as number[];
@@ -65,11 +71,24 @@ export function createDataTable(root:HTMLElement,provided:TableOptions={}):Workb
     const summary=progress?Math.round(numbers.reduce((sum,n)=>sum+clamp(n,0,100),0)/numbers.length)+'%':range;
     const max=progress?100:Math.max(0,high);
     const min=progress?0:Math.min(0,low);
+    const average=progress?Number.parseInt(summary,10):0;
+    const levels=numbers.map(n=>clamp((n-min)/(max-min||1)*100,0,100));
     const bars=numbers.length<=(progress?16:8)?numbers.map((n,i)=>{
-     const height=clamp((n-min)/(max-min||1)*100,0,100);
+     const height=levels[i];
      return `<i style="--level:${height}%" data-mark="${i}" data-picked="${selected.has(visible[i].id)}"></i>`;
     }).join(''):'';
-    overview.innerHTML=`<span class="wb-readout">${h(field.label)} · ${progress?'平均':'範囲'}<strong>${summary}</strong></span><span class="wb-plot" aria-hidden="true">${bars}</span>`;
+    let plot=`<span class="wb-plot" aria-hidden="true">${bars}</span>`;
+    if(progress&&layout==='dial'){
+     plot=`<span class="wb-dial" aria-hidden="true" style="--mean:${average}%"></span>`;
+    }else if(progress&&layout==='profile'&&numbers.length<=16){
+     // One point per displayed record, in table order. Never interpolate data.
+     const points=levels.map((level,i)=>[levels.length===1?68:6+i*124/(levels.length-1),44-level*.38]);
+     plot=`<svg class="wb-profile" viewBox="0 0 136 50" aria-hidden="true">
+      <polyline points="${points.map(pair=>pair.join(',')).join(' ')}" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      ${points.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="3" data-mark="${i}" data-picked="${selected.has(visible[i].id)}"/>`).join('')}
+     </svg>`;
+    }
+    overview.innerHTML=`<span class="wb-readout">${h(field.label)} · ${progress?'平均':'範囲'}<strong>${summary}</strong></span>${plot}`;
    }
   }
   overview.hidden=false;
@@ -86,12 +105,70 @@ export function createDataTable(root:HTMLElement,provided:TableOptions={}):Workb
   };
   for(const event of ['pointerover','pointerleave','focusin','focusout'])tbody.addEventListener(event,highlight,{signal:life.signal});
  }
+ // Keep the original table, native scrollbar and keyboard resize handles.
+ // The compact navigator targets actual column boundaries after sort/resize.
+ const jumps=document.createElement('div');
+ jumps.className='wb-column-jumps';
+ jumps.hidden=true;
+ jumps.innerHTML=`<button type="button" aria-label="前の列へ">${icon('chevron')}</button><span aria-hidden="true"><i></i></span><button type="button" aria-label="次の列へ">${icon('chevron')}</button>`;
+ host.querySelector('.wb-data-toolbar')!.append(jumps);
+ const [back,forward]=jumps.querySelectorAll('button');
+ const thumb=jumps.querySelector('i')!;
  const expression=createTableMotion(root,table,life);
  const columnControls=document.createElement('fieldset');columnControls.className='wb-column-controls';columnControls.setAttribute('aria-label','列幅の調整');columnControls.hidden=true;host.querySelector('.wb-data-frame')!.append(columnControls);
  const scroll=host.querySelector<HTMLElement>('.wb-table-scroll')!;
  let controlObserver:ResizeObserver|undefined;
  const scrollControl=host.querySelector<HTMLElement>('.wb-table-scroll-control')!,columnRange=scrollControl.querySelector<HTMLInputElement>('input')!,columnOutput=scrollControl.querySelector<HTMLOutputElement>('output')!,pageIndex=host.querySelector<HTMLElement>('.wb-table-page-index')!;
- function syncColumnScroll(){if(life.dead)return;const ownedFocus=document.activeElement===columnRange;scrollControl.hidden=!options.scrollControl;if(!options.scrollControl){controlObserver?.disconnect();controlObserver=undefined;columnRange.disabled=true;if(ownedFocus)scroll.focus({preventScroll:true});return;}if(!controlObserver&&typeof ResizeObserver!=='undefined'){controlObserver=new ResizeObserver(syncColumnScroll);controlObserver.observe(scroll);controlObserver.observe(table);}const first=thead.querySelector<HTMLElement>('[data-first-column]'),selection=thead.querySelector<HTMLElement>('.wb-select-cell'),fixed=(options.stickyFirst!==false&&first?first.getBoundingClientRect().width:0)+(selection?.getBoundingClientRect().width??0);root.dataset.wbPinFirst=String(fixed+88<scroll.clientWidth);root.style.setProperty('--wb-fixed-columns-width',fixed+'px');const maximum=Math.max(0,scroll.scrollWidth-scroll.clientWidth),value=maximum?Math.min(100,Math.abs(scroll.scrollLeft)/maximum*100):0;columnRange.disabled=!maximum||!!options.disabled||!!options.loading;if(columnRange.disabled&&ownedFocus)scroll.focus({preventScroll:true});columnRange.value=String(value);columnOutput.textContent=Math.round(value)+'%';columnRange.setAttribute('aria-valuetext',value<.1?'先頭の列':value>99.9?'末尾の列':`横の表示位置 ${Math.round(value)}%`);}
+ function syncColumnScroll(){
+  if(life.dead)return;
+  const maximum=Math.max(0,scroll.scrollWidth-scroll.clientWidth);
+  const position=Math.abs(scroll.scrollLeft);
+  const value=maximum?Math.min(100,position/maximum*100):0;
+  const inactive=!!options.disabled||!!options.loading;
+  const useRange=!!options.scrollControl;
+  jumps.hidden=useRange||maximum<2;
+  if(!jumps.hidden){
+   back.disabled=inactive||position<1;
+   forward.disabled=inactive||position>=maximum-1;
+   thumb.style.width=scroll.clientWidth/scroll.scrollWidth*100+'%';
+   thumb.style.insetInlineStart=position/scroll.scrollWidth*100+'%';
+  }
+  scrollControl.hidden=!useRange;
+  columnRange.disabled=!useRange||!maximum||inactive;
+  if(columnRange.disabled&&document.activeElement===columnRange)scroll.focus({preventScroll:true});
+  if(!useRange)return;
+  const first=thead.querySelector<HTMLElement>('[data-first-column]'),selection=thead.querySelector<HTMLElement>('.wb-select-cell');
+  const fixed=(options.stickyFirst!==false&&first?first.getBoundingClientRect().width:0)+(selection?.getBoundingClientRect().width??0);
+  root.dataset.wbPinFirst=String(fixed+88<scroll.clientWidth);
+  root.style.setProperty('--wb-fixed-columns-width',fixed+'px');
+  columnRange.value=String(value);
+  columnOutput.textContent=Math.round(value)+'%';
+  columnRange.setAttribute('aria-valuetext',value<.1?'先頭の列':value>99.9?'末尾の列':`横の表示位置 ${Math.round(value)}%`);
+ }
+ function jump(next:boolean){
+  const rtl=getComputedStyle(scroll).direction==='rtl';
+  const limit=scroll.scrollWidth-scroll.clientWidth;
+  const at=Math.abs(scroll.scrollLeft);
+  const bounds=table.getBoundingClientRect();
+  const scale=bounds.width/table.offsetWidth||1;
+  let pinned=0;
+  const stops=[0];
+  for(const cell of thead.rows[0].cells){
+   const style=getComputedStyle(cell),box=cell.getBoundingClientRect();
+   if(style.position==='sticky'&&style.insetInlineStart!=='auto'){pinned+=box.width;continue;}
+   stops.push(clamp(((rtl?bounds.right-box.right:box.left-bounds.left)-pinned)/scale,0,limit));
+  }
+  stops.push(limit);
+  const target=next?stops.find(n=>n>at+1):stops.reverse().find(n=>n<at-1);
+  if(target!==undefined)scroll.scrollTo({left:rtl?-target:target,behavior:canMove()?'smooth':'instant'});
+ }
+ back.addEventListener('click',()=>jump(false),{signal:life.signal});
+ forward.addEventListener('click',()=>jump(true),{signal:life.signal});
+ if(typeof ResizeObserver!=='undefined'){
+  controlObserver=new ResizeObserver(syncColumnScroll);
+  controlObserver.observe(scroll);
+  controlObserver.observe(table);
+ }
  scroll.addEventListener('scroll',syncColumnScroll,{signal:life.signal,passive:true});columnRange.addEventListener('input',()=>{if(life.dead||columnRange.disabled)return;const maximum=Math.max(0,scroll.scrollWidth-scroll.clientWidth),next=maximum*Number(columnRange.value)/100;scroll.scrollLeft=getComputedStyle(root).direction==='rtl'?-next:next;syncColumnScroll();},{signal:life.signal});
  life.cleanup(()=>controlObserver?.disconnect());
 
@@ -123,7 +200,10 @@ export function createDataTable(root:HTMLElement,provided:TableOptions={}):Workb
  function cell(column:DataColumn,row:DataRow){const value=row[column.id];if(column.format)return h(column.format(value,row));
   if(column.kind==='badge')return `<span class="wb-cell-badge" data-value="${h(String(value??'').toLowerCase())}"><i></i>${h(value??'—')}</span>`;
   if(column.kind==='progress'){const n=clamp(Number(value),0,100);return `<span class="wb-cell-progress"><span style="--wb-cell-progress:${n}%"><i></i></span><b>${Math.round(n)}%</b></span>`;}
-  return `<span class="wb-cell-text">${h(value??'—')}</span>`;
+  const text=String(value??'—'),term=query.trim();
+  const offset=term&&!options.manual?text.toLowerCase().indexOf(term.toLowerCase()):-1;
+  const content=offset<0?h(text):h(text.slice(0,offset))+'<mark>'+h(text.slice(offset,offset+term.length))+'</mark>'+h(text.slice(offset+term.length));
+  return `<span class="wb-cell-text">${content}</span>`;
  }
  function applyWidths(){table.querySelectorAll<HTMLElement>('col[data-col]').forEach(col=>{const id=col.dataset.col!,width=columnWidth(id);col.style.width=width+'px';});table.querySelectorAll<HTMLElement>('[data-resize]').forEach(el=>el.setAttribute('aria-valuenow',String(columnWidth(el.dataset.resize!))));root.style.setProperty('--wb-configured-table-width',String(Array.from(colgroup.querySelectorAll<HTMLElement>('col')).reduce((sum,col)=>sum+(Number.parseFloat(col.style.width)||0),0))+'px');for(const field of columnControls.querySelectorAll<HTMLInputElement>('[data-table-width]'))if(document.activeElement!==field)field.value=String(columnWidth(field.dataset.tableWidth!));scheduleClipping();syncColumnScroll();}
  function paint(){
@@ -150,6 +230,12 @@ export function createDataTable(root:HTMLElement,provided:TableOptions={}):Workb
   columnControls.hidden=!options.columnControls;
   if(options.columnControls)columnControls.innerHTML='<legend>列幅 / PX</legend>'+columns.map(c=>`<label><span>${h(c.label)}</span><input type="number" min="88" max="520" step="1" data-table-width="${h(c.id)}" data-focus-key="width-${h(c.id)}" aria-label="${h(c.label)}の列幅 px" ${options.disabled||options.resizable===false?'disabled':''}></label>`).join('');else columnControls.replaceChildren();
   applyWidths();if(columnOrderChanged&&options.comparisonFirst){scroll.scrollLeft=0;syncColumnScroll();}table.setAttribute('aria-busy',String(!!options.loading));
+  if(layout==='index'||layout==='ticket'||layout==='spine'){
+   for(const row of tbody.rows){
+    const cell=row.querySelector<HTMLElement>('[data-first-column]');
+    if(cell)cell.dataset.ordinal=String((page-1)*pageSize+row.sectionRowIndex+1).padStart(2,'0');
+   }
+  }
   const selectedUI=host.querySelector<HTMLElement>('.wb-data-selection')!;selectedUI.hidden=!selected.size;selectedUI.querySelector<HTMLButtonElement>('[data-table-clear]')!.disabled=!!options.disabled;selectedUI.querySelector('span')!.textContent=`${selected.size} 件選択`;
   renderOverview();
   totalLabel.textContent=!overview.hidden&&mode!=='folio'?`全${total}件中 ${visible.length}件表示`:`${total} 件`;

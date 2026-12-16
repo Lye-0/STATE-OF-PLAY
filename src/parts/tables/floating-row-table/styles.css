@@ -1,5 +1,5 @@
 @import "../../../shared/workbench/base.css";
-.sop-wb.sop-floating-row-table.sop-floating-row-table{--wb-overview:progress;--nt-table:1;--wb-action-column-width:100;--wb-bg:#182328;--wb-surface:#233238;--wb-ink:#e2e9e5;--wb-muted:#a8b8b8;--wb-accent:#b7cec7;--wb-line:#718e8d55;--wb-font:Arial,"Yu Gothic",sans-serif;width:100%;min-width:0;color:var(--wb-ink);background:var(--wb-bg);border-radius:12px;color-scheme:light;container-type:inline-size;overflow-wrap:anywhere}
+.sop-wb.sop-floating-row-table.sop-floating-row-table{--wb-reading:profile;--wb-overview:progress;--nt-table:1;--wb-action-column-width:100;--wb-bg:#182328;--wb-surface:#233238;--wb-ink:#e2e9e5;--wb-muted:#a8b8b8;--wb-accent:#b7cec7;--wb-line:#718e8d55;--wb-font:Arial,"Yu Gothic",sans-serif;width:100%;min-width:0;color:var(--wb-ink);background:var(--wb-bg);border-radius:12px;color-scheme:light;container-type:inline-size;overflow-wrap:anywhere}
 .sop-wb.sop-floating-row-table.sop-floating-row-table *,.sop-wb.sop-floating-row-table.sop-floating-row-table *::before,.sop-wb.sop-floating-row-table.sop-floating-row-table *::after{box-sizing:border-box}
 .sop-wb.sop-floating-row-table.sop-floating-row-table .wb-art{display:none}
 .sop-wb.sop-floating-row-table.sop-floating-row-table .wb-data-frame{border:1px solid var(--wb-line);border-radius:12px;background:var(--wb-bg);box-shadow:none;min-width:0;max-width:100%;overflow:hidden;isolation:isolate}
@@ -109,3 +109,12 @@
  mask:radial-gradient(closest-side,transparent 70%,black 75%)
 }
 .sop-wb.sop-floating-row-table .wb-data-frame .wb-cell-progress i{visibility:hidden}
+
+.sop-wb.sop-floating-row-table .wb-data-frame[data-reading=profile] {
+ & table{border-spacing:0 7px}
+ & td{padding-block:8px;border-block:1px solid var(--wb-line)}
+ & tr[data-selected=true] td{background-color:color-mix(in srgb,var(--wb-mark) 18%,var(--wb-bg));border-color:var(--wb-mark)}
+ & td:first-child{border-radius:24px 0 0 24px}
+ & td:last-child{border-radius:0 24px 24px 0}
+ & .wb-table-search{border-radius:24px}
+}

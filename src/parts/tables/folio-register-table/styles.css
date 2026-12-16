@@ -1,5 +1,5 @@
 @import "../../../shared/workbench/base.css";
-.sop-wb.sop-folio-register-table.sop-folio-register-table{--wb-overview:folio;--nt-table:1;--wb-action-column-width:100;--wb-bg:#182328;--wb-surface:#233238;--wb-ink:#e2e9e5;--wb-muted:#a8b8b8;--wb-accent:#b7cec7;--wb-line:#718e8d55;--wb-font:Arial,"Yu Gothic",sans-serif;width:100%;min-width:0;color:var(--wb-ink);background:var(--wb-bg);border-radius:12px;color-scheme:light;container-type:inline-size;overflow-wrap:anywhere}
+.sop-wb.sop-folio-register-table.sop-folio-register-table{--wb-reading:chapter;--wb-overview:folio;--nt-table:1;--wb-action-column-width:100;--wb-bg:#182328;--wb-surface:#233238;--wb-ink:#e2e9e5;--wb-muted:#a8b8b8;--wb-accent:#b7cec7;--wb-line:#718e8d55;--wb-font:Arial,"Yu Gothic",sans-serif;width:100%;min-width:0;color:var(--wb-ink);background:var(--wb-bg);border-radius:12px;color-scheme:light;container-type:inline-size;overflow-wrap:anywhere}
 .sop-wb.sop-folio-register-table.sop-folio-register-table *,.sop-wb.sop-folio-register-table.sop-folio-register-table *::before,.sop-wb.sop-folio-register-table.sop-folio-register-table *::after{box-sizing:border-box}
 .sop-wb.sop-folio-register-table.sop-folio-register-table .wb-art{display:none}
 .sop-wb.sop-folio-register-table.sop-folio-register-table .wb-data-frame{border:1px solid var(--wb-line);border-radius:12px;background:var(--wb-bg);box-shadow:none;min-width:0;max-width:100%;overflow:hidden;isolation:isolate}
@@ -102,3 +102,13 @@
 .sop-wb.sop-folio-register-table.sop-folio-register-table th{padding-top:0}
 .sop-wb.sop-folio-register-table.sop-folio-register-table .wb-th-content button{padding-block:12px}
 .sop-wb.sop-folio-register-table.sop-folio-register-table .wb-column-resizer::before{inset-block:14px}
+
+.sop-wb.sop-folio-register-table .wb-data-frame[data-reading=chapter] {
+ & .wb-data-heading{border-bottom:1px solid var(--wb-line);margin-bottom:10px}
+ & .wb-folio strong{font:44px/1 Georgia,serif}
+ & .wb-leaves{flex-direction:column}
+ & .wb-leaves i{width:15px;height:2px}
+ & .wb-leaves [data-current]{width:24px}
+ & td[data-first-column]{font:16px/1.5 Georgia,serif}
+ & td[data-order-source]{border-inline-start:2px solid var(--wb-mark)}
+}
