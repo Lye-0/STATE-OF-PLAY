@@ -42,3 +42,21 @@
 @media(max-width:400px){.sop-textfield>.sop-field-shell{gap:7px}.sop-textfield .sop-field-caption{letter-spacing:1px;font-size:7px}.sop-textfield .sop-field-prefix,.sop-textfield .sop-field-suffix{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.sop-textfield,.sop-textfield *,.sop-textfield *::before,.sop-textfield *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media(forced-colors:active){.sop-textfield{color:CanvasText}.sop-textfield>.sop-field-shell{background:Canvas!important;color:CanvasText!important;border:1px solid ButtonText!important;box-shadow:none!important;clip-path:none!important}.sop-textfield>.sop-field-shell:focus-within{outline:2px solid Highlight;outline-offset:3px}.sop-textfield .sop-field-control{color:CanvasText!important;-webkit-text-fill-color:CanvasText;caret-color:CanvasText}.sop-textfield .sop-field-label,.sop-textfield .sop-field-help,.sop-textfield .sop-field-counter,.sop-textfield>.sop-field-validation{color:CanvasText!important}.sop-textfield .sop-field-fx,.sop-textfield>.sop-field-baseline{display:none!important}.sop-textfield .sop-field-clear,.sop-textfield .sop-field-reveal{color:ButtonText!important}.sop-textfield[data-invalid="true"]>.sop-field-shell{border:2px dashed LinkText!important}}
+
+/* Keep the writing measure constant through the first keystroke, including IME. */
+.sop-textfield[data-clearable=true] .sop-field-clear[hidden] {
+  display:grid!important; visibility:hidden; pointer-events:none;
+}
+.sop-textfield > .sop-field-heading {flex-wrap:wrap;gap:5px 12px}
+.sop-textfield .sop-field-label {font-size:13px;overflow-wrap:anywhere}
+.sop-textfield .sop-field-caption {font-size:10px;letter-spacing:.09em;white-space:normal;overflow-wrap:anywhere}
+.sop-textfield .sop-field-help {font-size:12px;line-height:1.6;text-wrap:pretty}
+.sop-textfield .sop-field-counter {font-size:11px;opacity:1}
+.sop-textfield .sop-field-control::placeholder {opacity:.9}
+.sop-textfield textarea {scrollbar-width:thin;scrollbar-color:color-mix(in srgb,currentColor 40%,transparent) transparent}
+.sop-textfield :is(.sop-field-clear,.sop-field-reveal) svg {transition:transform .24s cubic-bezier(.2,.75,.22,1)}
+.sop-textfield .sop-field-clear:enabled:hover svg {transform:rotate(90deg)}
+.sop-textfield .sop-field-clear:enabled:active svg {transform:rotate(90deg) scale(.75)}
+.sop-textfield .sop-field-reveal[aria-pressed=true] svg {transform:scale(1.12)}
+.sop-textfield .sop-field-reveal[aria-pressed=true] circle {fill:currentColor}
+.sop-textfield:is([data-paused=true],[data-sop-paused],[data-wb-paused=true]) * {transition:none!important}

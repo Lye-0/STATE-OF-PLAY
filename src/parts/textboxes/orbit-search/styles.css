@@ -12,3 +12,7 @@
 .sop-textfield.sop-orbit-search>.sop-field-shell>.sop-field-fx>i:nth-child(4){inset:-2px;border:1px solid #c3f4d8;border-radius:inherit;transform:scale(calc(1 + var(--field-energy)*.045),calc(1 + var(--field-energy)*.22));opacity:calc(var(--field-energy)*.5)}
 
 .sop-textfield.sop-orbit-search[data-invalid="true"]>.sop-field-shell{border:1px solid var(--field-error,#df7479);box-shadow:0 0 0 2px color-mix(in srgb,var(--field-error,#df7479) 22%,transparent)}
+
+/* Reserve breathing room for the orbital ring without widening its host. */
+.sop-textfield.sop-orbit-search {padding-inline:12px}
+.sop-textfield.sop-orbit-search>.sop-field-shell {padding-inline-start:16px}

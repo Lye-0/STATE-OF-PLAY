@@ -2,3 +2,8 @@
 @import "../../../shared/foundation/base.css";
 @import "../../../shared/foundation/resonance/style.css";
 .sop-foundation.sop-botanical-finder { --rs-edition: 470; }
+
+.sop-foundation.sop-botanical-finder[data-foundation=comboboxes][data-variant] .ff-combo-list [data-results] .ff-option .rs-option-copy strong {font:20px Georgia,serif}
+.sop-foundation.sop-botanical-finder[data-foundation=comboboxes][data-variant] .ff-combo-list [data-results] .ff-option .ff-option-badge {display:none}
+.sop-foundation.sop-botanical-finder[data-foundation=comboboxes][data-variant] .ff-combo-list [data-results] .ff-option:before {content:"";height:20px;width:11px;border-radius:100% 0;border:1px solid var(--rs-muted);rotate:-24deg;transition:rotate .4s,background .4s}
+.sop-foundation.sop-botanical-finder[data-foundation=comboboxes][data-variant] .ff-combo-list [data-results] .ff-option[data-active=true]:before {rotate:12deg;background:var(--rs-accent)}

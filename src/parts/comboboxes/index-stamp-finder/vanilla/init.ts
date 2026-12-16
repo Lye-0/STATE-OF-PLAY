@@ -4,44 +4,44 @@ const config: FoundationConfig = {
   "id": "index-stamp-finder",
   "kind": "comboboxes",
   "variant": "essential",
-  "label": "次の素材を見つける",
+  "label": "配送方法",
   "description": "",
   "defaultValue": "",
   "multiple": false,
-  "placeholder": "名前や素材を入力…",
+  "placeholder": "サービスや日数で検索",
   "items": [
     {
       "value": "aurora",
-      "label": "Aurora",
-      "description": "光と透明感のコレクション",
-      "badge": "GLASS",
+      "label": "普通郵便",
+      "description": "お届けまで 2〜4 日",
+      "badge": "通常",
       "icon": "spark"
     },
     {
       "value": "folio",
-      "label": "Folio",
-      "description": "紙と余白のコレクション",
-      "badge": "PAPER",
+      "label": "速達",
+      "description": "翌日から翌々日",
+      "badge": "優先",
       "icon": "file"
     },
     {
       "value": "mercury",
-      "label": "Mercury",
-      "description": "金属と精密さのコレクション",
-      "badge": "METAL",
+      "label": "簡易書留",
+      "description": "追跡と補償あり",
+      "badge": "対面",
       "icon": "clock"
     },
     {
       "value": "quiet",
-      "label": "Quiet",
-      "description": "落ち着いた日常のデザイン",
-      "badge": "ESSENTIAL",
+      "label": "ゆうパック",
+      "description": "日時指定が可能",
+      "badge": "荷物",
       "icon": "info"
     },
     {
       "value": "archive",
-      "label": "Archive",
-      "description": "近日公開",
+      "label": "国際郵便",
+      "description": "現在は選択できません",
       "badge": "SOON",
       "disabled": true,
       "icon": "file"

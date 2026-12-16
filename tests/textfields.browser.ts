@@ -20,11 +20,11 @@ let page:Page;
 const run=async(name:string,fn:()=>Promise<void>)=>{await fn();results.push(name);console.log('PASS '+name);};
 const write=(name:string,code:string)=>{const f=path.join(ROOT,name);fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,code);};
 try{
- if(!offline){const {createServer}=await import('vite');const s=await createServer({root:ROOT,server:{host:'127.0.0.1',port:0}});shutdown=()=>s.close();await s.listen();url=requireLocalServerUrl(s,'Text-field test server');}
+ if(!offline){const {createGalleryTestServer}=await import('./gallery-server.ts');const s=await createGalleryTestServer('textfields');shutdown=()=>s.close();await s.listen();url=requireLocalServerUrl(s,'Text-field test server');}
  browser=await chromium.launch({headless:true,args:['--no-sandbox'],...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{})});
  const context=await browser.newContext({viewport:{width:1440,height:1000},acceptDownloads:true});
  page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));
- if(offline){const files=offlineFiles();await page.setContent(files.get('/index.html')!.replace(/<script[^>]*>[\s\S]*?<\/script>/g,'').replace(/<link[^>]*>/g,''));await page.addStyleTag({content:files.get('/test-styles.css')!});for(const v of ['prism','jszip'])await page.addScriptTag({content:fs.readFileSync(path.join(ROOT,'public/vendor',v+'.js'),'utf8')});await page.addScriptTag({content:files.get('/test-app.js')!});}else{await page.goto(url,{waitUntil:'commit',timeout:120000});await page.waitForFunction(()=>document.documentElement.classList.contains('site-ready'),undefined,{timeout:120000});}
+ if(offline){const files=offlineFiles({...data,parts,bases:data.bases.filter(b=>parts.some(p=>b.endsWith("/"+p.id)))});await page.setContent(files.get('/index.html')!.replace(/<script[^>]*>[\s\S]*?<\/script>/g,'').replace(/<link[^>]*>/g,''));await page.addStyleTag({content:files.get('/test-styles.css')!});for(const v of ['prism','jszip'])await page.addScriptTag({content:fs.readFileSync(path.join(ROOT,'public/vendor',v+'.js'),'utf8')});await page.addScriptTag({content:files.get('/test-app.js')!});}else{await page.goto(url,{waitUntil:'commit',timeout:120000});await page.waitForFunction(()=>document.documentElement.classList.contains('site-ready'),undefined,{timeout:120000});}
  await run('Gallery: 24 native editable fields, labels focus the input, typing never opens details',async()=>{
  await page.locator('[data-category="textboxes"]').click();await galleryReady(page,true);assert.equal(await page.locator('[data-part]').count(),await galleryCount(page,offline?data.parts:undefined));
   for(const p of parts){const r=page.locator(`[data-part="${p.id}"] .sop-textfield`),f=r.locator('.sop-field-control');await r.locator('label').click();assert.ok(await f.evaluate(e=>e===document.activeElement));await f.fill(p.id==='contact-field'?'hello@example.com':'日本語入力 + text');assert.ok((await f.inputValue()).length>0);assert.equal(await r.getAttribute('data-filled'),'true');assert.equal(await page.locator('dialog[open]').count(),0);}
@@ -62,7 +62,17 @@ try{
   for(const p of parts.filter(p=>p.markup.includes('<textarea'))){const f=page.locator(`[data-part="${p.id}"] textarea`);await f.fill('Short note');const before=(await f.boundingBox())!.height;const text=Array(30).fill('日本語メモ。Note.').join('\n');await f.fill(text);const after=(await f.boundingBox())!.height;assert.ok(after>before&&after<=282,p.id);assert.equal(await f.inputValue(),text);assert.ok(await f.evaluate(e=>e.scrollHeight>e.clientHeight));await f.fill('');assert.ok((await f.boundingBox())!.height<after,p.id);}
  });
  await run('24 fields at 320/390/768: no horizontal overflow, 16px native text and usable detail controls',async()=>{
-  for(const width of [320,390,768]){await page.setViewportSize({width,height:900});for(const p of parts){const r=page.locator(`[data-part="${p.id}"] .sop-textfield`),f=r.locator('.sop-field-control');const b=(await r.boundingBox())!;assert.ok(b.x>=-1&&b.x+b.width<=width+1,p.id+' '+width);assert.ok(await f.evaluate(e=>parseFloat(getComputedStyle(e).fontSize)>=16));}
+  for(const width of [320,390,768]){await page.setViewportSize({width,height:900});
+   // Read all fields from the same frame, even while responsive artwork is moving.
+   const measurements=await page.evaluate(ids=>ids.map(id=>{
+    const root=document.querySelector(`[data-part="${id}"] .sop-textfield`)!;
+    const box=root.getBoundingClientRect();
+    return {id,left:box.left,right:box.right,size:parseFloat(getComputedStyle(root.querySelector('.sop-field-control')!).fontSize)};
+   }),parts.map(p=>p.id));
+   for(const m of measurements){
+    assert.ok(m.left>=-1&&m.right<=width+1,m.id+' '+width);
+    assert.ok(m.size>=16,m.id+' font '+m.size);
+   }
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
    if(width===390){await page.locator('[data-open="letterpress-note"]').click();await galleryReady(page,true);await page.locator('[data-field-sample]').click();await page.screenshot({path:path.join(out,'mobile-390.png')});assert.ok(await page.locator('.download-file').isVisible());await page.locator('.close-detail').click();}
   }await page.setViewportSize({width:1440,height:1000});

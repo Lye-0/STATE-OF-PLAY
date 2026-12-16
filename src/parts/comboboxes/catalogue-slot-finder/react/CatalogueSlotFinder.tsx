@@ -8,44 +8,44 @@ const config: FoundationConfig = {
   "id": "catalogue-slot-finder",
   "kind": "comboboxes",
   "variant": "essential",
-  "label": "次の素材を見つける",
+  "label": "所蔵品を探す",
   "description": "",
   "defaultValue": "",
   "multiple": false,
-  "placeholder": "名前や素材を入力…",
+  "placeholder": "作品名や年代で検索",
   "items": [
     {
       "value": "aurora",
-      "label": "Aurora",
-      "description": "光と透明感のコレクション",
-      "badge": "GLASS",
+      "label": "朝の水面",
+      "description": "ゼラチンシルバープリント",
+      "badge": "1978",
       "icon": "spark"
     },
     {
       "value": "folio",
-      "label": "Folio",
-      "description": "紙と余白のコレクション",
-      "badge": "PAPER",
+      "label": "雨の街",
+      "description": "リトグラフ",
+      "badge": "1982",
       "icon": "file"
     },
     {
       "value": "mercury",
-      "label": "Mercury",
-      "description": "金属と精密さのコレクション",
-      "badge": "METAL",
+      "label": "庭の記憶",
+      "description": "油彩・麻布",
+      "badge": "1996",
       "icon": "clock"
     },
     {
       "value": "quiet",
-      "label": "Quiet",
-      "description": "落ち着いた日常のデザイン",
-      "badge": "ESSENTIAL",
+      "label": "余白",
+      "description": "磁器",
+      "badge": "2004",
       "icon": "info"
     },
     {
       "value": "archive",
-      "label": "Archive",
-      "description": "近日公開",
+      "label": "寄贈作品",
+      "description": "現在は選択できません",
       "badge": "SOON",
       "disabled": true,
       "icon": "file"

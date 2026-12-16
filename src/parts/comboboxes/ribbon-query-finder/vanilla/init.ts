@@ -4,44 +4,44 @@ const config: FoundationConfig = {
   "id": "ribbon-query-finder",
   "kind": "comboboxes",
   "variant": "essential",
-  "label": "次の素材を見つける",
+  "label": "ギフトの用途",
   "description": "",
   "defaultValue": "",
   "multiple": false,
-  "placeholder": "名前や素材を入力…",
+  "placeholder": "贈る場面で検索",
   "items": [
     {
       "value": "aurora",
-      "label": "Aurora",
-      "description": "光と透明感のコレクション",
-      "badge": "GLASS",
+      "label": "誕生日",
+      "description": "特別な一年の始まりに",
+      "badge": "BIRTH",
       "icon": "spark"
     },
     {
       "value": "folio",
-      "label": "Folio",
-      "description": "紙と余白のコレクション",
-      "badge": "PAPER",
+      "label": "お礼",
+      "description": "感謝の気持ちを添えて",
+      "badge": "THANKS",
       "icon": "file"
     },
     {
       "value": "mercury",
-      "label": "Mercury",
-      "description": "金属と精密さのコレクション",
-      "badge": "METAL",
+      "label": "結婚祝い",
+      "description": "新しい門出に",
+      "badge": "WEDDING",
       "icon": "clock"
     },
     {
       "value": "quiet",
-      "label": "Quiet",
-      "description": "落ち着いた日常のデザイン",
-      "badge": "ESSENTIAL",
+      "label": "季節の挨拶",
+      "description": "遠くのあの人へ",
+      "badge": "SEASON",
       "icon": "info"
     },
     {
       "value": "archive",
-      "label": "Archive",
-      "description": "近日公開",
+      "label": "記念日",
+      "description": "現在は選択できません",
       "badge": "SOON",
       "disabled": true,
       "icon": "file"

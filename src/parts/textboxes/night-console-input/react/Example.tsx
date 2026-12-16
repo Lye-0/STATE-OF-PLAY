@@ -4,5 +4,5 @@ import NightConsoleInput from './NightConsoleInput';
 /** Native input value belongs to this component. No API or storage is required. */
 export default function Example(){
  const [value,setValue]=useState('');
- return <NightConsoleInput label="表示名" placeholder="例：lye" description="文字を入力して、質感の変化を試してください。" caption="" name="night-console-input" value={value} onValueChange={setValue} maxLength={120}/>;
+ return <NightConsoleInput label="ホスト名" placeholder="例：studio-local" description="接続先を識別する名前" caption="" name="night-console-input" value={value} onValueChange={setValue} maxLength={120}/>;
 }

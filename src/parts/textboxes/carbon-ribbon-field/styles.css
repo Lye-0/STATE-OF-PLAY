@@ -1,15 +1,10 @@
 @import "../../../shared/text-field-base.css";
-/* 細い両端の巻取り軸と水平なリボン面に再構成。入力文字の傾きと二重フォーカス枠を解消。 */
 
-.sop-textfield.sop-carbon-ribbon-field{--field-bg:#222a27;--field-ink:#e4e7dc;--field-accent:#c3d2a3;--field-radius:0}
-.sop-textfield.sop-carbon-ribbon-field .sop-field-shell{position:relative;border:1px solid #7a896555;border-block-color:#879570;border-radius:2px;background:linear-gradient(90deg,#9db47a18,transparent 14%,transparent 86%,#9db47a18),#222a27;padding-inline:12px;transform:none;box-shadow:inset 0 3px 6px #0003}
-.sop-textfield.sop-carbon-ribbon-field .sop-field-shell::before,.sop-textfield.sop-carbon-ribbon-field .sop-field-shell::after{content:"";position:absolute;top:5px;bottom:5px;width:4px;background:linear-gradient(90deg,#5f7052,#abb991,#5f7052);border-radius:2px;pointer-events:none}
-.sop-textfield.sop-carbon-ribbon-field .sop-field-shell::before{left:4px}.sop-textfield.sop-carbon-ribbon-field .sop-field-shell::after{right:4px}
-.sop-textfield.sop-carbon-ribbon-field .sop-field-control{transform:none;background:transparent;filter:none}
-.sop-textfield.sop-carbon-ribbon-field .sop-field-shell:focus-within{outline:2px solid #c3d2a3;outline-offset:0;border-color:transparent;box-shadow:inset 0 3px 6px #0003}
-.sop-textfield.sop-carbon-ribbon-field .sop-field-shell .sop-field-control:focus-visible{outline:0}
-
-.sop-textfield.sop-carbon-ribbon-field:focus-visible,.sop-textfield.sop-carbon-ribbon-field :is(button,a,input,textarea,select):focus-visible{outline:2px solid var(--sop-focus,#b8dacb);outline-offset:3px}
-@media(prefers-reduced-motion:reduce){.sop-textfield.sop-carbon-ribbon-field,.sop-textfield.sop-carbon-ribbon-field *,.sop-textfield.sop-carbon-ribbon-field::before,.sop-textfield.sop-carbon-ribbon-field::after,.sop-textfield.sop-carbon-ribbon-field *::before,.sop-textfield.sop-carbon-ribbon-field *::after{transition:none!important;animation:none!important}}
-.sop-textfield.sop-carbon-ribbon-field[data-sop-paused] *,.sop-textfield.sop-carbon-ribbon-field[data-paused=true] *,.sop-textfield.sop-carbon-ribbon-field[data-wb-paused=true] *{animation-play-state:paused!important;transition:none!important}
-@media(forced-colors:active){.sop-textfield.sop-carbon-ribbon-field{color:CanvasText;background:Canvas;border:1px solid CanvasText;box-shadow:none}.sop-textfield.sop-carbon-ribbon-field :is(button,input,a):focus-visible{outline:2px solid Highlight}.sop-textfield.sop-carbon-ribbon-field::before,.sop-textfield.sop-carbon-ribbon-field::after{forced-color-adjust:auto}}
+.sop-textfield.sop-carbon-ribbon-field.sop-carbon-ribbon-field {--field-bg:#192320;--field-edge:#45574f;--field-accent:#c3d2a3;--field-muted:#afbcaf;--field-ink:#eff1e7;--field-radius:4px;padding:18px 18px 14px;background:linear-gradient(110deg,#25332e,#17201f);border-radius:13px}
+.sop-textfield.sop-carbon-ribbon-field.sop-carbon-ribbon-field .sop-field-heading {justify-content:center;gap:12px}
+.sop-textfield.sop-carbon-ribbon-field.sop-carbon-ribbon-field .sop-field-heading:before,.sop-textfield.sop-carbon-ribbon-field.sop-carbon-ribbon-field .sop-field-heading:after {content:"";width:26px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#151d19 14%,transparent 16% 34%,#17211d 36% 54%,#72816e 56% 60%,#1a231e 62%),repeating-conic-gradient(#b1bc99 0 30deg,#414c3f 31deg 90deg);transform:rotate(calc(var(--feed,0)*34deg));transition:transform .4s cubic-bezier(.18,.88,.35,1)}
+.sop-textfield.sop-carbon-ribbon-field.sop-carbon-ribbon-field .sop-field-heading:after {transform:rotate(calc(var(--feed,0)*-25deg))}
+.sop-textfield.sop-carbon-ribbon-field.sop-carbon-ribbon-field .sop-field-control {font:19px/1.45 Georgia,"Yu Mincho",serif;text-align:center}
+.sop-textfield.sop-carbon-ribbon-field.sop-carbon-ribbon-field .sop-field-shell {padding-left:55px;border-width:0 0 1px;background:#10191580}
+.sop-textfield.sop-carbon-ribbon-field.sop-carbon-ribbon-field .sop-field-fx:before {content:"";position:absolute;bottom:0;left:0;width:100%;height:3px;background:var(--field-accent);transform:scaleX(var(--travel,0));transition:transform .32s}
+.sop-textfield.sop-carbon-ribbon-field.sop-carbon-ribbon-field .sop-field-meta {justify-content:center}

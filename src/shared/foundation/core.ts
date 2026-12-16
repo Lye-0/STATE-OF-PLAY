@@ -93,6 +93,10 @@ export function makeOverlay(c:Core, panel:HTMLElement, trigger:HTMLElement, plac
   function position(){if(!opened)return;if(!overlayAnchorVisible(anchor)){(onAnchorHidden??onOutsideScroll??hide)();return;} const r=anchor.getBoundingClientRect(),v=window.visualViewport;
     const vw=v?.width??window.innerWidth, vh=v?.height??window.innerHeight,offsetX=v?.offsetLeft??0,offsetY=v?.offsetTop??0;
     panel.style.width=Math.min(Math.max(r.width,240),vw-24)+'px';panel.style.maxHeight=Math.max(96,vh-32)+'px';panel.style.setProperty('--ff-overlay-max-height',panel.style.maxHeight);
+    if (panel.hasAttribute('data-combo-panel')) {
+      const room = Math.max(r.top - offsetY, offsetY + vh - r.bottom) - 20;
+      panel.style.setProperty('--ff-overlay-max-height', Math.max(96, room) + 'px');
+    }
     // Read the layout height; the opening animation may temporarily scale its visual rect.
     const h=panel.offsetHeight, spaceBelow=offsetY+vh-r.bottom-12;
     const above=placement==='top'?r.top-offsetY>=h+10:spaceBelow<h&&r.top-offsetY>spaceBelow;
@@ -112,4 +116,18 @@ export function prepareHintPanel(panel:HTMLElement):HTMLElement {
  content=document.createElement('div');content.className='ff-hint-content';
  for(const child of [...panel.children])if(!child.matches('.rs-hint-pointer,.rs-scene,.rs-hint-art'))content.append(child);
  panel.append(content);return content;
+}
+
+/** Reveal only inside the listbox. scrollIntoView can also scroll the host page. */
+export function revealOption(results: HTMLElement, row: HTMLElement) {
+  const box = results.getBoundingClientRect(), item = row.getBoundingClientRect();
+  if (item.top < box.top || item.height > box.height) results.scrollTop += item.top - box.top;
+  else if (item.bottom > box.bottom) results.scrollTop += item.bottom - box.bottom;
+}
+
+/** Visual index follows the filtered list, including disabled entries. */
+export function comboIndex(root: HTMLElement, items: number, total: number, message: string) {
+  const foot = q(root,'[data-result-count]');
+  foot.textContent = message || (items ? items + ' 件　 ↑ ↓ 選択　 Enter 決定' : '検索語を変更してください');
+  root.style.setProperty('--matches', String(total && !message ? items / total : 0));
 }

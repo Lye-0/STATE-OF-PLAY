@@ -36,3 +36,7 @@
 .sop-textfield.sop-suspended-baseline-field.sop-suspended-baseline-field .sop-field-shell:focus-within .sop-field-fx i:nth-child(4){transform:translateY(-9px)}
 .sop-textfield.sop-suspended-baseline-field.sop-suspended-baseline-field .sop-field-meta{margin-top:33px}
 .sop-textfield.sop-suspended-baseline-field.sop-suspended-baseline-field[data-invalid=true] .sop-field-shell{border:0;outline:2px dashed var(--field-error);outline-offset:3px}
+
+.sop-textfield.sop-suspended-baseline-field.sop-suspended-baseline-field .sop-field-shell:focus-within .sop-field-fx i:first-child {transform:scaleY(calc(.3 + var(--travel,0)*.7));transition:transform .48s cubic-bezier(.24,1.4,.4,1)}
+.sop-textfield.sop-suspended-baseline-field.sop-suspended-baseline-field .sop-field-shell:focus-within .sop-field-fx i:nth-child(4) {transform:translateY(calc(-9px + var(--travel,0)*9px));transition:transform .48s cubic-bezier(.24,1.4,.4,1)}
+.sop-textfield.sop-suspended-baseline-field.sop-suspended-baseline-field .sop-field-control {font:18px/1.5 Georgia,"Yu Mincho",serif}

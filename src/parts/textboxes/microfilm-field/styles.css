@@ -1,43 +1,10 @@
 @import "../../../shared/text-field-base.css";
-/* 上下の送り孔を持つフィルムへ、淡い一つの読取り窓を切り出す入力。フォーカス時は孔の列だけが短く進み、送りの位相を示す。フィルムの縁は文字を囲む固定した窓の外へ置く。 */
 
-.sop-textfield.sop-microfilm-field.sop-microfilm-field{--field-bg:#f5efdf;--field-ink:#443b30;--field-muted:#6c6253;--field-accent:#97633e;--field-edge:#b9a888;--field-radius:0;--field-error:#b83c34;max-width:380px;width:100%;padding:0 9px;color:inherit;background:transparent;color-scheme:light}
-.sop-textfield.sop-microfilm-field.sop-microfilm-field .sop-field-label,.sop-textfield.sop-microfilm-field.sop-microfilm-field .sop-field-meta,.sop-textfield.sop-microfilm-field.sop-microfilm-field .sop-field-caption{color:inherit}
-.sop-textfield.sop-microfilm-field.sop-microfilm-field .sop-field-heading{flex-wrap:wrap;gap:6px 14px}
-.sop-textfield.sop-microfilm-field.sop-microfilm-field .sop-field-label,.sop-textfield.sop-microfilm-field.sop-microfilm-field .sop-field-caption{overflow-wrap:anywhere;white-space:normal}
-.sop-textfield.sop-microfilm-field.sop-microfilm-field .sop-field-shell{position:relative;min-height:64px;padding:7px 50px 7px 17px;border:1px solid var(--field-edge);background:var(--field-bg);box-shadow:none;isolation:isolate}
-.sop-textfield.sop-microfilm-field.sop-microfilm-field .sop-field-shell:focus-within{border-color:var(--field-edge);outline:2px solid var(--field-accent);outline-offset:3px;box-shadow:none}
-.sop-textfield.sop-microfilm-field.sop-microfilm-field .sop-field-control{padding:12px 0;color:var(--field-ink);font-size:16px;transform:none;transition:none;outline:none!important;box-shadow:none}
-.sop-textfield.sop-microfilm-field.sop-microfilm-field .sop-field-control::placeholder{color:var(--field-muted);opacity:1}
-.sop-textfield.sop-microfilm-field.sop-microfilm-field .sop-field-clear{position:absolute;right:8px;top:calc(50% - 19px);background:var(--field-bg);z-index:3}
-.sop-textfield.sop-microfilm-field.sop-microfilm-field .sop-field-shell:has(.sop-field-reveal) .sop-field-clear{right:46px}
-.sop-textfield.sop-microfilm-field.sop-microfilm-field .sop-field-shell:has(.sop-field-reveal){padding-right:88px}
-.sop-textfield.sop-microfilm-field.sop-microfilm-field .sop-field-reveal{position:absolute;right:8px;top:calc(50% - 19px);background:var(--field-bg);z-index:3}
-.sop-textfield.sop-microfilm-field.sop-microfilm-field .sop-field-fx{overflow:visible}
-.sop-textfield.sop-microfilm-field.sop-microfilm-field .sop-field-fx i{transition:transform .35s cubic-bezier(.2,.8,.2,1),background .2s;box-sizing:border-box}
-.sop-textfield.sop-microfilm-field.sop-microfilm-field .sop-field-symbol,.sop-textfield.sop-microfilm-field.sop-microfilm-field .sop-field-baseline{display:none}
-.sop-textfield.sop-microfilm-field.sop-microfilm-field .sop-field-prefix,.sop-textfield.sop-microfilm-field.sop-microfilm-field .sop-field-suffix{max-width:25%;overflow-wrap:anywhere}
-.sop-textfield.sop-microfilm-field.sop-microfilm-field .sop-field-meta{gap:8px;margin-top:16px}
-.sop-textfield.sop-microfilm-field.sop-microfilm-field [hidden]{display:none!important}
-.sop-textfield.sop-microfilm-field.sop-microfilm-field[data-invalid=true] .sop-field-shell{border:1px dashed var(--field-error);box-shadow:none}
-.sop-textfield.sop-microfilm-field.sop-microfilm-field[data-invalid=true] .sop-field-shell:focus-within{outline-color:var(--field-error)}
-.sop-textfield.sop-microfilm-field.sop-microfilm-field[data-readonly=true] .sop-field-shell{border-style:dashed}
-@media(prefers-reduced-motion:reduce){.sop-textfield.sop-microfilm-field.sop-microfilm-field,.sop-textfield.sop-microfilm-field.sop-microfilm-field *,.sop-textfield.sop-microfilm-field.sop-microfilm-field *::before,.sop-textfield.sop-microfilm-field.sop-microfilm-field *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-@media(forced-colors:active){.sop-textfield.sop-microfilm-field.sop-microfilm-field{color:CanvasText;--field-accent:Highlight;--field-bg:Canvas;--field-ink:CanvasText;--field-edge:ButtonText}.sop-textfield.sop-microfilm-field.sop-microfilm-field .sop-field-shell::before,.sop-textfield.sop-microfilm-field.sop-microfilm-field .sop-field-shell::after{display:none}.sop-textfield.sop-microfilm-field.sop-microfilm-field .sop-field-shell:focus-within{outline-color:Highlight}.sop-textfield.sop-microfilm-field.sop-microfilm-field .sop-field-control{outline:none!important}}
-
-.sop-textfield.sop-microfilm-field.sop-microfilm-field{--field-bg:#eee9dc;--field-ink:#413d32;--field-muted:#716957;--field-accent:#8f703c;--field-edge:#938970;padding-inline:10px}
-.sop-textfield.sop-microfilm-field.sop-microfilm-field .sop-field-shell{border:0;border-radius:0;margin-top:9px;margin-bottom:10px;min-height:68px;padding:7px 50px 7px 20px;outline-offset:12px}
-.sop-textfield.sop-microfilm-field.sop-microfilm-field .sop-field-shell:focus-within{border:0;outline-offset:12px}
-.sop-textfield.sop-microfilm-field.sop-microfilm-field .sop-field-fx i:nth-child(1){inset:-10px -2px;background:#595443;border:1px solid #9c957e}
-.sop-textfield.sop-microfilm-field.sop-microfilm-field .sop-field-fx i:nth-child(2),.sop-textfield.sop-microfilm-field.sop-microfilm-field .sop-field-fx i:nth-child(3){left:7px;right:7px;height:6px;background:repeating-linear-gradient(90deg,#f0e5c9 0 6px,transparent 6px 15px)}
-.sop-textfield.sop-microfilm-field.sop-microfilm-field .sop-field-fx i:nth-child(2){top:-7px}.sop-textfield.sop-microfilm-field.sop-microfilm-field .sop-field-fx i:nth-child(3){bottom:-7px}
-.sop-textfield.sop-microfilm-field.sop-microfilm-field .sop-field-fx i:nth-child(4){inset:0;background:#eee9dc;border-inline:8px solid #8c8267}
-.sop-textfield.sop-microfilm-field.sop-microfilm-field .sop-field-shell:focus-within .sop-field-fx i:nth-child(2),.sop-textfield.sop-microfilm-field.sop-microfilm-field .sop-field-shell:focus-within .sop-field-fx i:nth-child(3){transform:translateX(3px)}
-.sop-textfield.sop-microfilm-field.sop-microfilm-field .sop-field-meta{margin-top:22px}
-@media(forced-colors:active){.sop-textfield.sop-microfilm-field.sop-microfilm-field .sop-field-shell:focus-within{outline-offset:3px}}
-
-.sop-textfield.sop-microfilm-field.sop-microfilm-field[data-invalid=true] .sop-field-shell{border:0;outline:2px dashed var(--field-error);outline-offset:12px}
-
-.sop-textfield.sop-microfilm-field.sop-microfilm-field .sop-field-fx i:first-child{mask-image:linear-gradient(#000,#000),repeating-linear-gradient(90deg,#000 0 6px,transparent 6px 15px),repeating-linear-gradient(90deg,#000 0 6px,transparent 6px 15px);mask-size:100% 100%,calc(100% - 14px) 6px,calc(100% - 14px) 6px;mask-position:0 0,7px 3px,7px calc(100% - 3px);mask-repeat:no-repeat;mask-composite:exclude;transition:mask-position .35s}
-.sop-textfield.sop-microfilm-field.sop-microfilm-field .sop-field-fx i:nth-child(2),.sop-textfield.sop-microfilm-field.sop-microfilm-field .sop-field-fx i:nth-child(3){display:none}
-.sop-textfield.sop-microfilm-field.sop-microfilm-field .sop-field-shell:focus-within .sop-field-fx i:first-child{mask-position:0 0,10px 3px,10px calc(100% - 3px)}
+.sop-textfield.sop-microfilm-field.sop-microfilm-field {--field-ink:#f8efda;--field-bg:#201e19;--field-accent:#f4c786;--field-muted:#ccc1a8;--field-edge:#514939;--field-radius:3px;background:#191815;padding:17px 14px;border:1px solid #484238;border-radius:9px}
+.sop-textfield.sop-microfilm-field.sop-microfilm-field .sop-field-heading {padding-inline:5px}
+.sop-textfield.sop-microfilm-field.sop-microfilm-field .sop-field-heading:after {content:"";width:26px;height:26px;border-radius:50%;border:3px double #b9ab91;background:repeating-conic-gradient(#b9ab91 0 25deg,transparent 26deg 60deg);mask:radial-gradient(circle,#000 9%,transparent 11% 23%,#000 25%);transform:rotate(calc(var(--feed,0)*27deg));transition:transform .48s cubic-bezier(.22,.86,.26,1)}
+.sop-textfield.sop-microfilm-field.sop-microfilm-field .sop-field-shell {padding-block:15px;border-inline:0;background:linear-gradient(#343026 0 13px,#211f1a 13px calc(100% - 13px),#343026 0)}
+.sop-textfield.sop-microfilm-field.sop-microfilm-field .sop-field-fx:before,.sop-textfield.sop-microfilm-field.sop-microfilm-field .sop-field-fx:after {content:"";position:absolute;inset:4px 0 auto;height:5px;background:repeating-linear-gradient(90deg,#bea880 0 7px,transparent 7px 14px) calc(var(--feed,0)*-14px) 0/14px 100%;transition:background-position .34s cubic-bezier(.18,.8,.3,1)}
+.sop-textfield.sop-microfilm-field.sop-microfilm-field .sop-field-fx:after {top:auto;bottom:4px}
+.sop-textfield.sop-microfilm-field.sop-microfilm-field .sop-field-control {font:17px/1.5 Consolas,monospace;letter-spacing:.07em}
+.sop-textfield.sop-microfilm-field.sop-microfilm-field .sop-field-meta {padding-inline:5px}

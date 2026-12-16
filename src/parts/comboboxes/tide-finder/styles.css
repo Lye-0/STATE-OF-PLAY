@@ -2,3 +2,10 @@
 @import "../../../shared/foundation/base.css";
 @import "../../../shared/foundation/resonance/style.css";
 .sop-foundation.sop-tide-finder { --rs-edition: 470; }
+
+.sop-foundation.sop-tide-finder[data-foundation=comboboxes][data-variant] .ff-combo-list [data-results] .ff-option .rs-option-copy strong {font-size:18px}
+.sop-foundation.sop-tide-finder[data-foundation=comboboxes][data-variant] .ff-combo-list [data-results] .ff-option .rs-option-copy {transition:translate .4s cubic-bezier(.22,.8,.26,1)}
+.sop-foundation.sop-tide-finder[data-foundation=comboboxes][data-variant] .ff-combo-list [data-results] .ff-option[data-active=true] .rs-option-copy {translate:4px 0}
+.sop-foundation.sop-tide-finder[data-foundation=comboboxes][data-variant] .ff-combo-list [data-results] .ff-option .ff-option-badge {padding-block-end:4px;border-block-end:1px solid currentColor}
+
+.sop-foundation.sop-tide-finder[data-foundation=comboboxes][data-variant] .ff-heading:after {content:"";flex:none;height:12px;width:58px;opacity:.8;background:radial-gradient(ellipse at bottom,currentColor 45%,transparent 49%) 0 0 / 10px 100%;transform-origin:bottom;transform:scaleY(calc(.15 + var(--matches,1)*.85));transition:transform .42s cubic-bezier(.22,.8,.2,1)}

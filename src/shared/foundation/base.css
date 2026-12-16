@@ -102,3 +102,45 @@
 /* The collapsed ancestor control remains usable on touch screens; collection artwork stays local. */
 .sop-foundation.sop-foundation[data-foundation=breadcrumbs]:not(.lgc-root) .ff-crumb-more{min-width:40px;min-height:40px}
 .sop-foundation[data-foundation=breadcrumbs]:not(.lgc-root) .ff-breadcrumb :is(a,[aria-current=page]){min-width:0;max-width:100%;overflow-wrap:anywhere}
+
+/* Editable lists have one scroll owner, including short viewports and top-layer popovers. */
+.sop-foundation[data-foundation=comboboxes] .ff-eyebrow,
+.sop-foundation[data-foundation=comboboxes] .ff-chips:empty {display:none}
+.sop-foundation[data-foundation=comboboxes] .ff-heading {font-size:13px;letter-spacing:.025em;overflow-wrap:anywhere}
+.sop-foundation[data-foundation=comboboxes] [data-combo-toggle] {flex:none;min-width:36px;min-height:36px}
+.sop-foundation[data-foundation=comboboxes] [data-combo-toggle] svg {transition:transform .32s cubic-bezier(.2,.8,.24,1)}
+.sop-foundation[data-foundation=comboboxes] [data-combo][aria-expanded=true] ~ [data-combo-toggle] svg {transform:rotate(180deg)}
+.sop-foundation[data-foundation=comboboxes] .ff-chip {max-width:100%;overflow-wrap:anywhere;font-size:12px}
+.sop-foundation[data-foundation=comboboxes] .ff-chip button {flex:none;width:28px;height:28px;border-radius:50%}
+.sop-foundation[data-foundation=comboboxes] .ff-chip button:hover {background:color-mix(in srgb,currentColor 10%,transparent)}
+.sop-foundation[data-foundation=comboboxes] .ff-chip svg {transition:transform .24s}
+.sop-foundation[data-foundation=comboboxes] .ff-chip button:hover svg {transform:rotate(90deg)}
+.sop-foundation[data-foundation=comboboxes][data-variant] .ff-floating.ff-combo-list[data-combo-panel] {
+  max-height:min(420px,var(--ff-overlay-max-height,420px))!important;
+  flex-direction:column;overflow:hidden;container-type:inline-size;
+}
+.sop-foundation[data-foundation=comboboxes][data-variant] .ff-floating.ff-combo-list[data-combo-panel]:not([hidden]) {display:flex}
+.sop-foundation[data-foundation=comboboxes] [data-combo-panel] > [data-results] {
+  flex:0 1 auto;min-height:0;max-height:345px;scrollbar-width:thin;
+  scrollbar-color:color-mix(in srgb,currentColor 36%,transparent) transparent;
+}
+.sop-foundation[data-foundation=comboboxes][data-variant] .ff-combo-list [data-result-count].ff-menu-foot {
+  flex:none;font:11px/1.5 Arial,"Yu Gothic",sans-serif;letter-spacing:.02em;padding:9px 0 3px;margin:6px 6px 0;
+}
+.sop-foundation[data-foundation=comboboxes] .ff-option :is(strong,small) {overflow-wrap:anywhere;text-wrap:pretty}
+.sop-foundation[data-foundation=comboboxes]:not(.sop-resonance) .ff-option strong {font-size:14px;line-height:1.4}
+.sop-foundation[data-foundation=comboboxes]:not(.sop-resonance) .ff-option small {font-size:11px;line-height:1.55}
+.sop-foundation[data-foundation=comboboxes] .ff-option-badge {font-size:9px;letter-spacing:.04em;max-width:64px;overflow-wrap:anywhere}
+.sop-foundation[data-foundation=comboboxes] .ff-option-check {flex:none;transition:opacity .2s,scale .3s cubic-bezier(.2,1.4,.34,1);scale:.65}
+.sop-foundation[data-foundation=comboboxes] .ff-option[aria-selected=true] .ff-option-check {scale:1}
+@container (max-width:255px) {
+  .sop-foundation[data-foundation=comboboxes][data-variant] .ff-combo-list .ff-option .ff-option-badge {display:none}
+}
+@media(prefers-reduced-motion:reduce) {
+  .sop-foundation[data-foundation=comboboxes] *,
+  .sop-foundation[data-foundation=comboboxes] *::before,
+  .sop-foundation[data-foundation=comboboxes] *::after {transition:none!important}
+}
+@media(forced-colors:active) {
+  .sop-foundation[data-foundation=comboboxes] .ff-option[data-active=true] {outline:2px solid Highlight!important;outline-offset:-3px}
+}
