@@ -1,17 +1,20 @@
 @import "../../../shared/workbench/base.css";
-/* Beam Search: 入力面の両端が開き、一本の光が検索結果へ通り抜ける。 */
-.sop-wb.sop-beam-search {--wb-bg:#172538;--wb-surface:#2b3c50;--wb-ink:#e5ebee;--wb-muted:#adbfcf;--wb-accent:#bad2e2;--wb-line:#879fb86e;}
-.sop-wb.sop-beam-search .wb-search-shell {background:#131922;border:1px solid #64839866;border-radius:12px;padding:24px;overflow:hidden;}
-.sop-wb.sop-beam-search .wb-search-field {border:0;background:#0b111b;border-radius:2px;min-height:65px;box-shadow:inset 0 -2px #52718d;}
-.sop-wb.sop-beam-search .wb-art-search::before {content:"";position:absolute;left:-30%;top:79px;height:1px;width:70%;background:linear-gradient(90deg,transparent,#bde0ec,transparent);transform:translateX(0);transition:transform .9s cubic-bezier(.15,1,.3,1);box-shadow:0 0 13px #8db7dc80;}
-.sop-wb.sop-beam-search[data-wb-focused=true] .wb-art-search::before {transform:translateX(100%);}
-.sop-wb.sop-beam-search .wb-search-emblem {width:31px;}
-.sop-wb.sop-beam-search .wb-search-emblem::before, .sop-wb.sop-beam-search .wb-search-emblem::after {content:"";position:absolute;top:-8px;bottom:-8px;width:3px;background:#9bbbd180;transition:transform .5s;}
-.sop-wb.sop-beam-search .wb-search-emblem::before {left:-9px;}
-.sop-wb.sop-beam-search .wb-search-emblem::after {right:-4px;}
-.sop-wb.sop-beam-search[data-wb-focused=true] .wb-search-emblem::before {transform:translateX(-4px);}
-.sop-wb.sop-beam-search[data-wb-focused=true] .wb-search-emblem::after {transform:translateX(4px);}
-.sop-wb.sop-beam-search .wb-search-submit {background:#9bbcd0;color:#172735;border-radius:2px;}
-.sop-wb.sop-beam-search .wb-search-submit span {display:none;}
-.sop-wb.sop-beam-search .wb-results-list [aria-selected=true] {border-radius:2px;background:linear-gradient(90deg,#82b9d326,transparent);border-color:transparent;box-shadow:inset 2px 0 #b4d5e7;}
-@media(prefers-reduced-motion:reduce){.sop-wb.sop-beam-search *,.sop-wb.sop-beam-search *::before,.sop-wb.sop-beam-search *::after{animation:none!important;transition:none!important;}}
+.sop-wb.sop-beam-search {--wb-bg:#151f24;--wb-surface:#10191d;--wb-ink:#eaf3ef;--wb-muted:#abc0bf;--wb-accent:#9bd3c7;--wb-line:color-mix(in srgb,var(--wb-ink) 21%,transparent);color-scheme:dark}
+.sop-wb.sop-beam-search .wb-search-field {background:var(--wb-surface)}
+
+.sop-wb.sop-beam-search .wb-search-shell {border-radius:18px;padding:22px;background:linear-gradient(140deg,#233037,#11191f)}
+.sop-wb.sop-beam-search .wb-label {font-weight:600;color:var(--wb-ink);padding-inline-end:118px;margin-bottom:20px}
+.sop-wb.sop-beam-search .wb-art-search {inset:17px 24px auto auto;display:flex;align-items:center;gap:5px;height:29px}
+.sop-wb.sop-beam-search .wb-art-search i {position:relative;width:12px;height:100%;background:repeating-linear-gradient(90deg,var(--wb-accent) 0 2px,transparent 2px 4px);scale:1 calc(.15 + var(--gain,.4)*var(--density,1));transition:scale .45s cubic-bezier(.18,.82,.24,1)}
+.sop-wb.sop-beam-search .wb-art-search i:nth-child(2n) {--gain:calc(.7 - var(--seek,0)*.6)}
+.sop-wb.sop-beam-search .wb-art-search i:nth-child(3n) {--gain:calc(.2 + var(--seek,0)*.62)}
+.sop-wb.sop-beam-search .wb-art-search i:nth-child(4) {--gain:calc(.8 - var(--typed,0)*.7)}
+.sop-wb.sop-beam-search .wb-search-field {border:0;border-radius:4px 4px 0 0;border-bottom:1px solid var(--wb-line)}
+.sop-wb.sop-beam-search .wb-search-field:after {content:"";position:absolute;bottom:-1px;left:0;width:100%;height:2px;background:var(--wb-accent);transform-origin:left;scale:var(--density,1) 1;transition:scale .42s}
+.sop-wb.sop-beam-search .wb-search-submit {background:var(--wb-accent);color:#102021;border-radius:50%;width:40px;padding:0}
+.sop-wb.sop-beam-search .wb-search-submit span {display:none}
+.sop-wb.sop-beam-search .wb-results-list [data-result] {border-block-end:1px solid var(--wb-line);border-radius:0}
+.sop-wb.sop-beam-search .wb-results-list [data-result]:before {content:"";flex:none;width:15px;height:19px;background:repeating-linear-gradient(90deg,currentColor 0 2px,transparent 2px 5px);clip-path:polygon(0 32%,26% 32%,26% 0,61% 0,61% 21%,100% 21%,100% 79%,61% 79%,61% 100%,26% 100%,26% 68%,0 68%);scale:1 .25;transition:scale .32s}
+.sop-wb.sop-beam-search .wb-results-list [data-result][aria-selected=true]:before {scale:1;color:var(--wb-accent)}
+
+@media(prefers-reduced-motion:reduce){.sop-wb.sop-beam-search *,.sop-wb.sop-beam-search *::before,.sop-wb.sop-beam-search *::after {transition:none!important;animation:none!important}}

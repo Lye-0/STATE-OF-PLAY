@@ -12,3 +12,12 @@
 .sop-wb.sop-parallax-search .wb-search-submit span {display:none;}
 .sop-wb.sop-parallax-search .wb-art-search {background:conic-gradient(from 35deg at 20% 10%,transparent,#6bbdc510,transparent 40%,#b4ddd812,transparent 80%);transition:filter .5s;}
 @media(prefers-reduced-motion:reduce){.sop-wb.sop-parallax-search *,.sop-wb.sop-parallax-search *::before,.sop-wb.sop-parallax-search *::after{animation:none!important;transition:none!important;}}
+
+.sop-wb.sop-parallax-search .wb-search-emblem i:first-child {rotate:calc(var(--typed,0)*235deg);transition:rotate .4s}
+.sop-wb.sop-parallax-search[data-wb-focused=true] .wb-search-emblem i:last-child {transform:rotate(calc(115deg + var(--seek,0)*215deg))}
+.sop-wb.sop-parallax-search .wb-label {color:var(--wb-ink);font-size:15px}
+.sop-wb.sop-parallax-search .wb-results-list [data-result] {border-radius:14px}
+.sop-wb.sop-parallax-search .wb-result-meta {padding:3px 6px;border:1px solid var(--wb-line);border-radius:12px}
+@container(max-width:337px){.sop-wb.sop-parallax-search .wb-search-field {padding-inline-start:48px;min-height:60px} .sop-wb.sop-parallax-search .wb-search-emblem {width:32px;height:32px;top:13px}}
+
+@container(max-width:300px){.sop-wb.sop-parallax-search .wb-search-shell .wb-search-field {padding-inline-start:42px} .sop-wb.sop-parallax-search .wb-search-shell .wb-search-emblem {left:5px}}

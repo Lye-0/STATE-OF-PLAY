@@ -1,16 +1,18 @@
 @import "../../../shared/workbench/base.css";
-/* Finder Lip Search — 上の薄い庇と下の広い入力面を分け、検索の入口を読みやすくする。 */
-.sop-wb.sop-finder-lip-search{--wb-bg:#273f50;--wb-accent:#b5d0d5;--wb-line:#789dae;--wb-muted:#a4beca}.sop-wb.sop-finder-lip-search .wb-search-shell{background:#28495a;border-top:10px solid #7797a3;border-radius:2px;padding:19px}.sop-wb.sop-finder-lip-search .wb-search-field{border:0;border-bottom:3px solid #89b0b9;border-radius:0;background:#18384b;min-height:62px;padding:10px 8px 10px 14px}.sop-wb.sop-finder-lip-search .wb-search-emblem{border-right:1px solid #93b2ba;padding-right:9px;width:32px}.sop-wb.sop-finder-lip-search .wb-search-submit{border-radius:1px;background:#547f91;border:1px solid #9bbbc1}.sop-wb.sop-finder-lip-search .wb-search-filters{border-bottom:1px solid #7098a9;padding-bottom:13px}.sop-wb.sop-finder-lip-search .wb-results-list [role=option]{border-left:2px solid #8bb4b9;border-radius:0}
-@media(prefers-reduced-motion:reduce){.sop-wb.sop-finder-lip-search,.sop-wb.sop-finder-lip-search *,.sop-wb.sop-finder-lip-search::before,.sop-wb.sop-finder-lip-search::after{animation:none!important;transition:none!important}}
-@media(forced-colors:active){.sop-wb.sop-finder-lip-search{color:CanvasText;background:Canvas;border:1px solid CanvasText;box-shadow:none}.sop-wb.sop-finder-lip-search :is(button,input,a):focus-visible{outline:2px solid Highlight}}
-.sop-wb.sop-finder-lip-search:focus-visible,.sop-wb.sop-finder-lip-search :is(button,input,a):focus-visible{outline:2px solid var(--sop-focus,#b8dacb);outline-offset:4px}
+.sop-wb.sop-finder-lip-search {--wb-bg:#d6e2eb;--wb-surface:#f4f7fa;--wb-ink:#213844;--wb-muted:#425a69;--wb-accent:#375670;--wb-line:color-mix(in srgb,var(--wb-ink) 21%,transparent);color-scheme:light}
+.sop-wb.sop-finder-lip-search .wb-search-field {background:var(--wb-surface)}
 
-.sop-wb.sop-finder-lip-search[data-sop-paused] *,.sop-wb.sop-finder-lip-search[data-paused=true] *,.sop-wb.sop-finder-lip-search[data-wb-paused=true] *{animation-play-state:paused!important;transition:none!important}
+.sop-wb.sop-finder-lip-search .wb-search-shell {border:0;border-radius:0 16px 16px 16px;background:var(--wb-bg);margin-top:32px;padding:15px;box-shadow:inset 0 1px #ffffff45}
+.sop-wb.sop-finder-lip-search .wb-label {position:relative;margin:-47px auto 15px -15px;width:fit-content;max-width:100%;background:var(--wb-bg);color:var(--wb-ink);border-radius:10px 16px 0 0;padding:8px 25px 4px 15px;clip-path:polygon(0 0,calc(100% - 21px) 0,100% 100%,0 100%)}
+.sop-wb.sop-finder-lip-search .wb-search-field {border:none;border-radius:7px}
+.sop-wb.sop-finder-lip-search .wb-search-submit {background:#344f64;color:white}
+.sop-wb.sop-finder-lip-search .wb-results-list {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.sop-wb.sop-finder-lip-search .wb-results-list [data-result] {display:grid;grid-template-columns:minmax(0,1fr) 18px;gap:9px;padding:14px;background:var(--wb-surface);align-content:start}
+.sop-wb.sop-finder-lip-search .wb-result-copy {grid-column:1/-1;grid-row:2}
+.sop-wb.sop-finder-lip-search .wb-result-meta {grid-row:1;max-width:100%;text-align:start;font-weight:600}
+.sop-wb.sop-finder-lip-search .wb-results-list [data-result]:before {content:"";position:absolute;right:0;top:0;border-top:12px solid var(--wb-bg);border-left:12px solid #8da9bd;scale:.45;transform-origin:top right;transition:scale .32s}
+.sop-wb.sop-finder-lip-search .wb-results-list [data-result][aria-selected=true]:before {scale:1}
+.sop-wb.sop-finder-lip-search .wb-results-list [data-result][aria-selected=true] {background:#fff}
+@container(max-width:340px){.sop-wb.sop-finder-lip-search .wb-search-shell {padding-inline:15px} .sop-wb.sop-finder-lip-search .wb-results-list {grid-template-columns:1fr}}
 
-/* Review adjustment: preserve the design and improve the reading surface. */
-.sop-wb.sop-finder-lip-search.sop-finder-lip-search.sop-finder-lip-search .wb-search-input:focus-visible,.sop-wb.sop-finder-lip-search.sop-finder-lip-search.sop-finder-lip-search .wb-search-input:focus{outline:0;box-shadow:none}
-.sop-wb.sop-finder-lip-search.sop-finder-lip-search.sop-finder-lip-search .wb-search-field:focus-within{outline:2px solid var(--wb-accent);outline-offset:3px}
-.sop-wb.sop-finder-lip-search.sop-finder-lip-search.sop-finder-lip-search .wb-search-input{font-size:16px;min-width:0}
-.sop-wb.sop-finder-lip-search.sop-finder-lip-search.sop-finder-lip-search .wb-search-clear,.sop-wb.sop-finder-lip-search.sop-finder-lip-search.sop-finder-lip-search .wb-search-submit{transform:none!important}
-@media(forced-colors:active){.sop-wb.sop-finder-lip-search.sop-finder-lip-search.sop-finder-lip-search .wb-search-field:focus-within{outline-color:Highlight}}
-@media(forced-colors:active){.sop-wb.sop-finder-lip-search.sop-finder-lip-search.sop-finder-lip-search .wb-search-input::placeholder{color:CanvasText!important;opacity:1}}
+@media(prefers-reduced-motion:reduce){.sop-wb.sop-finder-lip-search *,.sop-wb.sop-finder-lip-search *::before,.sop-wb.sop-finder-lip-search *::after {transition:none!important;animation:none!important}}

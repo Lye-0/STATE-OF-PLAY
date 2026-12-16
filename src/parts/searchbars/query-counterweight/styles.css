@@ -1,18 +1,17 @@
 @import "../../../shared/workbench/base.css";
-/* Query Counterweight — 片側の重い検索印と、軽い文字の領域で入力と実行を釣り合わせる。 */
-.sop-wb.sop-query-counterweight{--wb-bg:#43342c;--wb-accent:#d8be9d;--wb-line:#a78f6c;--wb-muted:#c0aa88}.sop-wb.sop-query-counterweight .wb-search-shell{background:#493a29;border:0;border-left:8px solid #ab8d66;border-radius:0;padding:21px}.sop-wb.sop-query-counterweight .wb-search-field{border:1px solid #b69773;border-radius:3px;background:#2e3025;padding:8px;gap:12px}.sop-wb.sop-query-counterweight .wb-search-emblem{width:36px;height:36px;border:2px solid #baa07c;border-radius:50%;background:#7c694b;padding:7px;color:#ede0c2}.sop-wb.sop-query-counterweight .wb-search-submit{background:#947950;border:1px solid #d5b989;border-radius:2px}.sop-wb.sop-query-counterweight .wb-search-filters button{border-radius:0;border-bottom:1px solid #a4896255}.sop-wb.sop-query-counterweight .wb-search-results{border-top:2px solid #b1946b}
-@media(prefers-reduced-motion:reduce){.sop-wb.sop-query-counterweight,.sop-wb.sop-query-counterweight *,.sop-wb.sop-query-counterweight::before,.sop-wb.sop-query-counterweight::after{animation:none!important;transition:none!important}}
-@media(forced-colors:active){.sop-wb.sop-query-counterweight{color:CanvasText;background:Canvas;border:1px solid CanvasText;box-shadow:none}.sop-wb.sop-query-counterweight :is(button,input,a):focus-visible{outline:2px solid Highlight}}
-.sop-wb.sop-query-counterweight:focus-visible,.sop-wb.sop-query-counterweight :is(button,input,a):focus-visible{outline:2px solid var(--sop-focus,#b8dacb);outline-offset:4px}
+.sop-wb.sop-query-counterweight {--wb-bg:#eee8dc;--wb-surface:#faf7ef;--wb-ink:#40392d;--wb-muted:#62584a;--wb-accent:#765638;--wb-line:color-mix(in srgb,var(--wb-ink) 21%,transparent);color-scheme:light}
+.sop-wb.sop-query-counterweight .wb-search-field {background:var(--wb-surface)}
 
-.sop-wb.sop-query-counterweight[data-sop-paused] *,.sop-wb.sop-query-counterweight[data-paused=true] *,.sop-wb.sop-query-counterweight[data-wb-paused=true] *{animation-play-state:paused!important;transition:none!important}
+.sop-wb.sop-query-counterweight .wb-search-shell {background:var(--wb-bg);border-radius:3px;padding:20px}
+.sop-wb.sop-query-counterweight .wb-label {font:17px/1.5 Georgia,"Yu Mincho",serif;color:var(--wb-ink);margin-block-end:24px}
+.sop-wb.sop-query-counterweight .wb-label {position:relative}
+.sop-wb.sop-query-counterweight .wb-art-search {display:none}
+.sop-wb.sop-query-counterweight .wb-label:before {content:"";position:absolute;bottom:-12px;left:0;width:100%;height:1px;background:var(--wb-accent)}
+.sop-wb.sop-query-counterweight .wb-label:after {content:"";position:absolute;bottom:-17px;width:11px;height:11px;border-radius:50%;background:var(--wb-accent);left:calc((100% - 12px)*var(--density,1));transition:left .45s cubic-bezier(.15,.85,.25,1)}
+.sop-wb.sop-query-counterweight .wb-search-field {border-radius:0;border:0}
+.sop-wb.sop-query-counterweight .wb-search-submit {border-radius:2px;background:var(--wb-accent);color:var(--wb-bg)}
+.sop-wb.sop-query-counterweight .wb-results-list [data-result] {border-radius:0;border-bottom:1px dotted var(--wb-muted)}
+.sop-wb.sop-query-counterweight .wb-result-meta {font:17px Georgia,serif;color:var(--wb-ink)}
+.sop-wb.sop-query-counterweight .wb-results-list [data-result] .wb-result-enter {display:none}
 
-/* Review adjustment: preserve the design and improve the reading surface. */
-.sop-wb.sop-query-counterweight.sop-query-counterweight.sop-query-counterweight .wb-search-input:focus-visible,.sop-wb.sop-query-counterweight.sop-query-counterweight.sop-query-counterweight .wb-search-input:focus{outline:0;box-shadow:none}
-.sop-wb.sop-query-counterweight.sop-query-counterweight.sop-query-counterweight .wb-search-field:focus-within{outline:2px solid var(--wb-accent);outline-offset:3px}
-.sop-wb.sop-query-counterweight.sop-query-counterweight.sop-query-counterweight .wb-search-input{font-size:16px;min-width:0}
-.sop-wb.sop-query-counterweight.sop-query-counterweight.sop-query-counterweight .wb-search-clear,.sop-wb.sop-query-counterweight.sop-query-counterweight.sop-query-counterweight .wb-search-submit{transform:none!important}
-.sop-wb.sop-query-counterweight.sop-query-counterweight.sop-query-counterweight .wb-search-field{box-shadow:none;border-bottom-width:1px}
-.sop-wb.sop-query-counterweight.sop-query-counterweight.sop-query-counterweight .wb-search-results{border-top-width:1px}
-@media(forced-colors:active){.sop-wb.sop-query-counterweight.sop-query-counterweight.sop-query-counterweight .wb-search-field:focus-within{outline-color:Highlight}}
-@media(forced-colors:active){.sop-wb.sop-query-counterweight.sop-query-counterweight.sop-query-counterweight .wb-search-input::placeholder{color:CanvasText!important;opacity:1}}
+@media(prefers-reduced-motion:reduce){.sop-wb.sop-query-counterweight *,.sop-wb.sop-query-counterweight *::before,.sop-wb.sop-query-counterweight *::after {transition:none!important;animation:none!important}}

@@ -13,6 +13,27 @@ try{
  const state=()=>p.evaluate(()=>(window as any).api.getState());
  await run('88 actual skins mount independently with public API and without page errors',async()=>{for(const r of f.records){await mount(r.id);assert.equal(await p.locator('#host .sop-wb').count(),1,r.id);assert.ok(await state());}});
  await run('Search query, filter, keyboard, submit, clear and native form reset',async()=>{await mount('parallax-search',{name:'query'});const input=p.locator('.wb-search-input');await input.fill('design');assert.equal((await state()).results,1);await input.press('ArrowDown');assert.ok(await input.getAttribute('aria-activedescendant'));await input.press('Enter');assert.equal((await state()).open,false);await input.fill('');await p.locator('[data-filter=settings]').click();assert.equal((await state()).results,2);await input.fill('workspace');assert.equal((await state()).results,1);await p.locator('.wb-search-clear').click();assert.equal(await input.inputValue(),'');await input.fill('sample');assert.equal(await p.evaluate(()=>new FormData(document.querySelector('form')!).get('query')),'sample');await p.locator('#reset').click();assert.equal((await state()).query,'');});
+ await run('Search keeps option identity, scrolls locally and separates submit from selection',async()=>{
+  const items=Array.from({length:16},(_,i)=>({id:String(i),label:'Design '+i,disabled:i===15}));
+  await mount('beam-search',{items});
+  const input=p.locator('.wb-search-input'),first=p.locator('[data-result="0"]');
+  await input.fill('Ｄｅｓｉｇｎ');
+  assert.equal(await first.locator('mark').textContent(),'Design');
+  const node=await first.elementHandle(),before=await p.evaluate(()=>scrollY);
+  await input.press('ArrowUp');
+  assert.equal(await first.evaluate((e,old)=>e===old,node),true);
+  assert.equal(await p.locator('[aria-selected=true]').getAttribute('data-result'),'14');
+  assert.ok(await p.locator('.wb-results-list').evaluate(e=>e.scrollTop>0));
+  assert.equal(await p.evaluate(()=>scrollY),before);
+  await p.locator('.wb-search-submit').click();
+  assert.match(await p.locator('.wb-search-status').innerText(),/検索しました/);
+  await input.press('Escape');
+  await input.click();
+  assert.equal(await input.getAttribute('aria-expanded'),'true');
+  await input.press('ArrowDown');
+  await input.press('Enter');
+  assert.equal((await state()).open,false);
+ });
  await run('Search async aborts older requests and ignores stale success and failure',async()=>{await mount('lagoon-search',{debounceMs:0});await p.evaluate(()=>{(window as any).jobs=[];(window as any).api.update({search:(q:string,_f:string,signal:AbortSignal)=>new Promise((resolve,reject)=>(window as any).jobs.push({q,signal,resolve,reject}))});});const input=p.locator('.wb-search-input');await input.fill('first');await p.waitForFunction(()=>(window as any).jobs.some((x:any)=>x.q==='first'));await input.fill('second');await p.waitForFunction(()=>(window as any).jobs.some((x:any)=>x.q==='second'));assert.equal(await p.evaluate(()=>(window as any).jobs.find((j:any)=>j.q==='first').signal.aborted),true);await p.evaluate(()=>{(window as any).jobs.find((j:any)=>j.q==='second').resolve([{id:'second',label:'second'}]);});await p.waitForTimeout(30);await p.evaluate(()=>(window as any).jobs.find((j:any)=>j.q==='first').resolve([{id:'first',label:'first'}]));assert.equal(await p.locator('[data-result]').getAttribute('data-result'),'second');});
  await run('Search composition does not execute, unsafe URLs do not navigate, custom content stays literal',async()=>{await mount('essential-searchbar',{items:[{id:'literal',label:'<b>日本語</b>',href:'javascript:alert(1)'},{id:'off',label:'無効',disabled:true}],filters:[]});const input=p.locator('.wb-search-input');await input.focus();assert.equal(await p.locator('[data-result=literal]').evaluate(e=>e.tagName),'BUTTON');assert.equal(await p.locator('[data-result=literal] strong').innerText(),'<b>日本語</b>');await p.evaluate(()=>{(window as any).submitted=0;(window as any).api.update({onSubmit:()=>{(window as any).submitted++}});document.querySelector('input')!.dispatchEvent(new CompositionEvent('compositionstart',{bubbles:true}));});await input.press('Enter');assert.equal(await p.evaluate(()=>(window as any).submitted),0);await input.dispatchEvent('compositionend');await p.evaluate(()=>(window as any).api.update({query:'fixed'}));await input.fill('declined');assert.equal((await state()).query,'fixed');});
  await run('Search schema updates preserve native editing, owned focus and semantic keyboard selection',async()=>{

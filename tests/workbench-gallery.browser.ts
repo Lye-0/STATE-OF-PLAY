@@ -78,6 +78,20 @@ try{
   }
   assert.ok(activated>=16,`Activated ${activated} navigation cards`);
  });
+ await run('Search examples use the actual catalogue and remain editable',async()=>{
+  await open('beam-search');
+  const input=d.locator('.wb-search-input');
+  await d.locator('[data-wb-demo=query]').click();
+  assert.equal(await input.inputValue(),'Tidal');
+  assert.equal(await d.locator('[data-result]').count(),1);
+  await input.fill('Blue');
+  assert.equal(await input.inputValue(),'Blue');
+  await d.locator('[data-wb-demo=no-match]').click();
+  assert.ok(await d.locator('.wb-search-message').isVisible());
+  await d.locator('.wb-search-clear').click();
+  assert.equal(await input.inputValue(),'');
+  await shut();
+ });
  await run('Other workbench feedback stays below the card without narrowing it',async()=>{
   await selectCategory(p,'searchbars');
   const card=p.locator('[data-part="parallax-search"]'),root=card.locator('.sop-wb');

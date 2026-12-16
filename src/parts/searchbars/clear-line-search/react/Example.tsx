@@ -1,8 +1,8 @@
 import React, {useState} from 'react';
 import ClearLineSearch, {type ClearLineSearchProps} from './ClearLineSearch';
 const initial: ClearLineSearchProps = {
-  "label": "Find your next idea.",
-  "placeholder": "キーワードを入力",
+  "label": "ヘルプを検索",
+  "placeholder": "知りたいこと",
   "filters": [
     {
       "id": "all",
@@ -10,7 +10,7 @@ const initial: ClearLineSearchProps = {
     },
     {
       "id": "docs",
-      "label": "ドキュメント"
+      "label": "使い方"
     },
     {
       "id": "settings",
@@ -20,42 +20,54 @@ const initial: ClearLineSearchProps = {
   "items": [
     {
       "id": "design",
-      "label": "Design system",
-      "description": "部品とトークンの設計資料",
+      "label": "デザインを共有する",
+      "description": "リンクを発行する手順",
       "group": "docs",
-      "meta": "DOC",
+      "meta": "共有",
       "keywords": [
-        "設計",
-        "デザイン"
+        "共有",
+        "design"
       ]
     },
     {
       "id": "research",
-      "label": "Research notes",
-      "description": "検討した内容と決定事項",
+      "label": "資料を保存する",
+      "description": "保存形式について",
       "group": "docs",
-      "meta": "NOTE"
+      "meta": "保存",
+      "keywords": [
+        "保存"
+      ]
     },
     {
       "id": "workspace",
-      "label": "Workspace settings",
-      "description": "表示や通知の設定",
+      "label": "通知を変更する",
+      "description": "受け取るメールの種類",
       "group": "settings",
-      "meta": "SETUP"
+      "meta": "通知",
+      "keywords": [
+        "通知"
+      ]
     },
     {
       "id": "prototype",
-      "label": "Prototype review",
-      "description": "動きと操作の確認",
+      "label": "共同編集を始める",
+      "description": "メンバーの招待",
       "group": "docs",
-      "meta": "DRAFT"
+      "meta": "共有",
+      "keywords": [
+        "共有"
+      ]
     },
     {
       "id": "team",
-      "label": "Team directory",
-      "description": "一緒に作るメンバー",
+      "label": "名前を変更する",
+      "description": "プロフィールを編集",
       "group": "settings",
-      "meta": "TEAM"
+      "meta": "個人",
+      "keywords": [
+        "個人"
+      ]
     }
   ]
 };

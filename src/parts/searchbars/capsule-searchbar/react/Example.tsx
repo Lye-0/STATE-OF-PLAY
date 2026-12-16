@@ -1,8 +1,8 @@
 import React, {useState} from 'react';
 import CapsuleSearchbar, {type CapsuleSearchbarProps} from './CapsuleSearchbar';
 const initial: CapsuleSearchbarProps = {
-  "label": "Find your next idea.",
-  "placeholder": "キーワードを入力",
+  "label": "サイト内検索",
+  "placeholder": "キーワード",
   "filters": [
     {
       "id": "all",

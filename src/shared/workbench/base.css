@@ -662,3 +662,59 @@
   & .wb-table-search{background:none;border-radius:0;border-width:0 0 1px;padding-inline:0}
  }
 }
+/* The editor and hit areas stay put. Only the inner glyphs react to a press. */
+.sop-wb[data-wb-kind=searchbars] .wb-label {font-size:13px;line-height:1.55;overflow-wrap:anywhere;text-wrap:pretty;cursor:text}
+.sop-wb[data-wb-kind=searchbars] .wb-search-field {min-width:0;position:relative;gap:6px}
+.sop-wb[data-wb-kind=searchbars] .wb-search-input {font-size:16px;line-height:1.5;caret-color:var(--wb-accent);appearance:none}
+.sop-wb[data-wb-kind=searchbars] .wb-search-input::placeholder {color:var(--wb-muted);opacity:.95}
+.sop-wb[data-wb-kind=searchbars] .wb-search-clear {display:grid;place-items:center;flex:0 0 36px;width:36px;height:38px;border-radius:50%;padding:6px;color:inherit}
+.sop-wb[data-wb-kind=searchbars] .wb-search-clear[hidden] {display:grid!important;visibility:hidden;pointer-events:none}
+.sop-wb[data-wb-kind=searchbars] .wb-search-clear svg {width:17px;transition:rotate .28s,scale .22s}
+.sop-wb[data-wb-kind=searchbars] .wb-search-clear:hover svg {rotate:90deg}
+.sop-wb[data-wb-kind=searchbars] .wb-search-clear:active svg {scale:.78}
+.sop-wb[data-wb-kind=searchbars] .wb-search-submit svg {transition:translate .32s cubic-bezier(.2,.8,.3,1),scale .2s}
+.sop-wb[data-wb-kind=searchbars] .wb-search-submit:enabled:hover svg {translate:2px 0}
+.sop-wb[data-wb-kind=searchbars] .wb-search-submit:active svg {scale:.83}
+.sop-wb[data-wb-kind=searchbars] .wb-search-submit span {font-size:12px}
+.sop-wb[data-wb-kind=searchbars] .wb-search-filters button {min-width:0;min-height:34px;max-width:100%;font-size:12px;overflow-wrap:anywhere;text-wrap:balance}
+.sop-wb[data-wb-kind=searchbars] .wb-search-filters button:hover {color:var(--wb-ink)}
+.sop-wb[data-wb-kind=searchbars] .wb-search-results {min-width:0;animation:wb-search-in .27s ease-out}
+@keyframes wb-search-in {from{opacity:0;translate:0 -3px}}
+.sop-wb[data-wb-kind=searchbars] .wb-results-caption {font-size:11px;letter-spacing:.08em;align-items:center;gap:8px}
+.sop-wb[data-wb-kind=searchbars] .wb-search-count {font-variant-numeric:tabular-nums;letter-spacing:0}
+.sop-wb[data-wb-kind=searchbars] .wb-results-list {overflow-x:hidden;max-height:min(320px,48vh);scrollbar-color:color-mix(in srgb,var(--wb-muted) 55%,transparent) transparent}
+.sop-wb[data-wb-kind=searchbars] [data-result] {min-width:0;gap:10px;padding:10px;position:relative}
+.sop-wb[data-wb-kind=searchbars] [data-result][aria-disabled=true] {opacity:.55;cursor:not-allowed}
+.sop-wb[data-wb-kind=searchbars] .wb-result-copy strong {font-size:14px;line-height:1.45}
+.sop-wb[data-wb-kind=searchbars] .wb-result-copy small {font-size:12px;line-height:1.5;text-wrap:pretty}
+.sop-wb[data-wb-kind=searchbars] .wb-result-copy mark {color:inherit;background:color-mix(in srgb,currentColor 12%,transparent);box-shadow:inset 0 -1px currentColor;border-radius:2px}
+.sop-wb[data-wb-kind=searchbars] .wb-result-meta {font-size:11px;line-height:1.5;white-space:normal;overflow-wrap:anywhere;max-width:29%;text-align:end;min-width:0}
+.sop-wb[data-wb-kind=searchbars] .wb-result-enter {translate:-4px 0;transition:translate .28s,opacity .2s}
+.sop-wb[data-wb-kind=searchbars] [aria-selected=true] .wb-result-enter {translate:0}
+.sop-wb[data-wb-kind=searchbars] .wb-search-message {overflow-wrap:anywhere;text-wrap:pretty;font-size:13px}
+.sop-wb[data-wb-kind=searchbars] [data-phase=loading] .wb-search-message:before {content:"";display:inline-block;width:.85em;height:.85em;margin-inline-end:9px;border:1.5px solid currentColor;border-inline-end-color:transparent;border-radius:50%;animation:wb-search-wait .9s linear infinite}
+@keyframes wb-search-wait {to{rotate:1turn}}
+.sop-wb[data-wb-kind=searchbars] .wb-retry {padding:8px 14px;color:inherit;border:1px solid currentColor;background:transparent;border-radius:7px}
+.sop-wb[data-wb-kind=searchbars] .wb-search-field:focus-within {outline:2px solid color-mix(in srgb,var(--wb-accent) 70%,transparent);outline-offset:2px}
+.sop-wb[data-wb-kind=searchbars][data-wb-paused=true] *,
+.sop-wb[data-wb-kind=searchbars][data-wb-paused=true] *::before,
+.sop-wb[data-wb-kind=searchbars][data-wb-paused=true] *::after {transition:none!important;animation-play-state:paused!important}
+@container(max-width:340px) {
+ .sop-wb[data-wb-kind=searchbars] .wb-search-shell {padding-inline:12px}
+ .sop-wb[data-wb-kind=searchbars] .wb-search-field {gap:3px}
+ .sop-wb[data-wb-kind=searchbars] .wb-search-filters button {padding-inline:8px}
+ .sop-wb[data-wb-kind=searchbars] [data-result] {gap:6px;padding-inline:6px}
+}
+@media(forced-colors:active){
+ .sop-wb[data-wb-kind=searchbars] :is(.wb-search-field,[aria-selected=true],[aria-pressed=true]) {outline:2px solid Highlight!important;outline-offset:-2px}
+ .sop-wb[data-wb-kind=searchbars] .wb-art-search {display:none}
+}
+@container(max-width:300px){
+ .sop-wb[data-wb-kind=searchbars] .wb-search-shell .wb-search-field {
+   grid-template-columns:16px minmax(0,1fr) 36px 40px;
+   gap:3px;padding-inline-end:5px;
+ }
+ .sop-wb[data-wb-kind=searchbars] .wb-search-shell :is(.wb-search-clear,.wb-search-submit) {min-width:36px;width:36px;padding-inline:4px}
+ .sop-wb[data-wb-kind=searchbars] .wb-search-shell .wb-search-clear {flex-basis:36px}
+ .sop-wb[data-wb-kind=searchbars] .wb-search-shell .wb-search-submit span {display:none}
+}

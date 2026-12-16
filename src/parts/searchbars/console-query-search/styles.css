@@ -65,3 +65,8 @@
 
 /* Semantic text and its own reading surface follow the chosen system palette together. */
 @media(forced-colors:active){.sop-wb.sop-console-query-search.sop-console-query-search :is(.wb-label,.wb-search-input,.wb-search-count,.wb-results-caption,.wb-search-message,.wb-result-copy,.wb-result-copy strong,.wb-result-copy small,.wb-result-meta,.wb-result-enter,.wb-search-filters button){color:CanvasText!important;background:Canvas!important;border-color:ButtonText!important;box-shadow:none!important}.sop-wb.sop-console-query-search.sop-console-query-search .wb-search-input::placeholder{color:CanvasText!important;opacity:1}.sop-wb.sop-console-query-search.sop-console-query-search .wb-result-meta::before,.sop-wb.sop-console-query-search.sop-console-query-search .wb-result-meta::after{display:none!important}}
+
+.sop-wb.sop-console-query-search .wb-search-shell .wb-label {font:15px/1.6 monospace;letter-spacing:.05em}
+.sop-wb.sop-console-query-search .wb-search-shell .wb-label:before {content:"> " / "";color:var(--accent)}
+.sop-wb.sop-console-query-search .wb-search-shell .wb-result-meta {transition:box-shadow .24s,background .24s}
+.sop-wb.sop-console-query-search .wb-results-list [data-result][aria-selected=true] .wb-result-meta {box-shadow:inset 0 -3px #af6d30}

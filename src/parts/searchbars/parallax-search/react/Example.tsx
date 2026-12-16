@@ -1,8 +1,8 @@
 import React, {useState} from 'react';
 import ParallaxSearch, {type ParallaxSearchProps} from './ParallaxSearch';
 const initial: ParallaxSearchProps = {
-  "label": "Find your next idea.",
-  "placeholder": "キーワードを入力",
+  "label": "プロジェクト内を検索",
+  "placeholder": "資料名・設定",
   "filters": [
     {
       "id": "all",

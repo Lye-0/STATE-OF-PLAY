@@ -64,3 +64,9 @@
 
 /* Semantic text and its own reading surface follow the chosen system palette together. */
 @media(forced-colors:active){.sop-wb.sop-open-shelf-search.sop-open-shelf-search :is(.wb-label,.wb-search-input,.wb-search-count,.wb-results-caption,.wb-search-message,.wb-result-copy,.wb-result-copy strong,.wb-result-copy small,.wb-result-meta,.wb-result-enter,.wb-search-filters button){color:CanvasText!important;background:Canvas!important;border-color:ButtonText!important;box-shadow:none!important}.sop-wb.sop-open-shelf-search.sop-open-shelf-search .wb-search-input::placeholder{color:CanvasText!important;opacity:1}.sop-wb.sop-open-shelf-search.sop-open-shelf-search .wb-result-meta::before,.sop-wb.sop-open-shelf-search.sop-open-shelf-search .wb-result-meta::after{display:none!important}}
+
+.sop-wb.sop-open-shelf-search .wb-search-shell .wb-search-filters {grid-row:3;align-items:stretch}
+.sop-wb.sop-open-shelf-search .wb-search-shell .wb-search-results {grid-row:4}
+.sop-wb.sop-open-shelf-search .wb-search-shell .wb-search-filters button {transition:background .25s,color .25s}
+.sop-wb.sop-open-shelf-search .wb-search-shell .wb-search-filters button[data-hits]:after {content:attr(data-hits);font:12px monospace;margin-inline-start:6px}
+.sop-wb.sop-open-shelf-search .wb-results-list [data-result] .wb-result-meta {font:13px/1.4 Georgia,serif}

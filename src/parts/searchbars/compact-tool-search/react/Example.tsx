@@ -1,8 +1,8 @@
 import React, {useState} from 'react';
 import CompactToolSearch, {type CompactToolSearchProps} from './CompactToolSearch';
 const initial: CompactToolSearchProps = {
-  "label": "Find your next idea.",
-  "placeholder": "キーワードを入力",
+  "label": "ツールを検索",
+  "placeholder": "操作名",
   "filters": [
     {
       "id": "all",
@@ -10,52 +10,64 @@ const initial: CompactToolSearchProps = {
     },
     {
       "id": "docs",
-      "label": "ドキュメント"
+      "label": "作成"
     },
     {
       "id": "settings",
-      "label": "設定"
+      "label": "表示"
     }
   ],
   "items": [
     {
       "id": "design",
-      "label": "Design system",
-      "description": "部品とトークンの設計資料",
+      "label": "デザインを複製",
+      "description": "選択した要素のコピー",
       "group": "docs",
-      "meta": "DOC",
+      "meta": "⌘ D",
       "keywords": [
-        "設計",
-        "デザイン"
+        "⌘ D",
+        "design"
       ]
     },
     {
       "id": "research",
-      "label": "Research notes",
-      "description": "検討した内容と決定事項",
+      "label": "新規ファイル",
+      "description": "空の書類を作成",
       "group": "docs",
-      "meta": "NOTE"
+      "meta": "⌘ N",
+      "keywords": [
+        "⌘ N"
+      ]
     },
     {
       "id": "workspace",
-      "label": "Workspace settings",
-      "description": "表示や通知の設定",
+      "label": "グリッド",
+      "description": "補助線の表示切替",
       "group": "settings",
-      "meta": "SETUP"
+      "meta": "⇧ G",
+      "keywords": [
+        "⇧ G"
+      ]
     },
     {
       "id": "prototype",
-      "label": "Prototype review",
-      "description": "動きと操作の確認",
+      "label": "グループ化",
+      "description": "選択した要素をまとめる",
       "group": "docs",
-      "meta": "DRAFT"
+      "meta": "⌘ G",
+      "keywords": [
+        "⌘ G"
+      ]
     },
     {
       "id": "team",
-      "label": "Team directory",
-      "description": "一緒に作るメンバー",
+      "label": "全体を表示",
+      "description": "画面に合わせる",
       "group": "settings",
-      "meta": "TEAM"
+      "meta": "⇧ 1",
+      "keywords": [
+        "⇧ 1"
+      ]
     }
   ]
 };

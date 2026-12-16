@@ -1,8 +1,8 @@
 import React, {useState} from 'react';
 import EssentialSearchbar, {type EssentialSearchbarProps} from './EssentialSearchbar';
 const initial: EssentialSearchbarProps = {
-  "label": "Find your next idea.",
-  "placeholder": "キーワードを入力",
+  "label": "ワークスペースを検索",
+  "placeholder": "名前・キーワード",
   "filters": [
     {
       "id": "all",
