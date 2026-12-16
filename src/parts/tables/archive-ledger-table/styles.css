@@ -1,5 +1,5 @@
 @import "../../../shared/workbench/base.css";
-.sop-wb.sop-archive-ledger-table.sop-archive-ledger-table{--nt-table:1;--wb-action-column-width:100;--wb-bg:#eeece4;--wb-surface:#e4e6dc;--wb-ink:#303833;--wb-muted:#67756c;--wb-accent:#6c8878;--wb-line:#929d8c55;--wb-font:Arial,"Yu Gothic",sans-serif;width:100%;min-width:0;color:var(--wb-ink);background:var(--wb-bg);border-radius:12px;color-scheme:light;container-type:inline-size;overflow-wrap:anywhere}
+.sop-wb.sop-archive-ledger-table.sop-archive-ledger-table{--wb-overview:folio;--nt-table:1;--wb-action-column-width:100;--wb-bg:#eeece4;--wb-surface:#e4e6dc;--wb-ink:#303833;--wb-muted:#67756c;--wb-accent:#6c8878;--wb-line:#929d8c55;--wb-font:Arial,"Yu Gothic",sans-serif;width:100%;min-width:0;color:var(--wb-ink);background:var(--wb-bg);border-radius:12px;color-scheme:light;container-type:inline-size;overflow-wrap:anywhere}
 .sop-wb.sop-archive-ledger-table.sop-archive-ledger-table *,.sop-wb.sop-archive-ledger-table.sop-archive-ledger-table *::before,.sop-wb.sop-archive-ledger-table.sop-archive-ledger-table *::after{box-sizing:border-box}
 .sop-wb.sop-archive-ledger-table.sop-archive-ledger-table .wb-art{display:none}
 .sop-wb.sop-archive-ledger-table.sop-archive-ledger-table .wb-data-frame{border:1px solid var(--wb-line);border-radius:12px;background:var(--wb-bg);box-shadow:none;min-width:0;max-width:100%;overflow:hidden;isolation:isolate}
@@ -97,3 +97,8 @@
 .sop-wb.sop-archive-ledger-table.sop-archive-ledger-table .wb-data-toolbar{align-items:center}
 .sop-wb.sop-archive-ledger-table.sop-archive-ledger-table .wb-data-selection[hidden]{display:none}
 .sop-wb.sop-archive-ledger-table.sop-archive-ledger-table .wb-status-badge{white-space:nowrap}
+@container(max-width:750px){
+ .sop-wb.sop-archive-ledger-table .wb-data-frame[data-overview]{display:block}
+ .sop-wb.sop-archive-ledger-table .wb-data-frame .wb-table-page-index{flex-flow:row wrap;align-items:center;justify-content:center;padding:10px;border-inline:0;border-bottom:1px solid var(--wb-line)}
+}
+.sop-wb.sop-archive-ledger-table .wb-data-frame[data-overview] :is(.wb-data-heading,.wb-data-toolbar,.wb-data-footer,.nt-selection-records){padding-inline:16px}

@@ -1,5 +1,5 @@
 @import "../../../shared/workbench/base.css";
-.sop-wb.sop-slotted-record-table.sop-slotted-record-table{--nt-table:1;--wb-action-column-width:100;--wb-bg:#222627;--wb-surface:#303734;--wb-ink:#e6e7df;--wb-muted:#b0b8ac;--wb-accent:#c3ccad;--wb-line:#88977d55;--wb-font:Arial,"Yu Gothic",sans-serif;width:100%;min-width:0;color:var(--wb-ink);background:var(--wb-bg);border-radius:12px;color-scheme:light;container-type:inline-size;overflow-wrap:anywhere}
+.sop-wb.sop-slotted-record-table.sop-slotted-record-table{--wb-overview:progress;--nt-table:1;--wb-action-column-width:100;--wb-bg:#222627;--wb-surface:#303734;--wb-ink:#e6e7df;--wb-muted:#b0b8ac;--wb-accent:#c3ccad;--wb-line:#88977d55;--wb-font:Arial,"Yu Gothic",sans-serif;width:100%;min-width:0;color:var(--wb-ink);background:var(--wb-bg);border-radius:12px;color-scheme:light;container-type:inline-size;overflow-wrap:anywhere}
 .sop-wb.sop-slotted-record-table.sop-slotted-record-table *,.sop-wb.sop-slotted-record-table.sop-slotted-record-table *::before,.sop-wb.sop-slotted-record-table.sop-slotted-record-table *::after{box-sizing:border-box}
 .sop-wb.sop-slotted-record-table.sop-slotted-record-table .wb-art{display:none}
 .sop-wb.sop-slotted-record-table.sop-slotted-record-table .wb-data-frame{border:1px solid var(--wb-line);border-radius:12px;background:var(--wb-bg);box-shadow:none;min-width:0;max-width:100%;overflow:hidden;isolation:isolate}
@@ -103,3 +103,11 @@
 .sop-wb.sop-slotted-record-table.sop-slotted-record-table td[data-order-source],.sop-wb.sop-slotted-record-table.sop-slotted-record-table th[aria-sort]{background:#3d4b45}
 .sop-wb.sop-slotted-record-table.sop-slotted-record-table tbody tr:last-child td{border-radius:0 0 3px 3px}
 .sop-wb.sop-slotted-record-table.sop-slotted-record-table .wb-select-cell{background:var(--wb-bg);border:0}
+
+/* A compact dial keeps the percentage legible even in a compressed column. */
+.sop-wb.sop-slotted-record-table .wb-data-frame .wb-cell-progress{justify-content:center;gap:9px}
+.sop-wb.sop-slotted-record-table .wb-data-frame .wb-cell-progress>span{
+ flex:0 0 26px;height:26px;border-radius:50%;background:conic-gradient(var(--wb-mark) var(--wb-cell-progress),var(--wb-line) 0);
+ mask:radial-gradient(closest-side,transparent 70%,black 75%)
+}
+.sop-wb.sop-slotted-record-table .wb-data-frame .wb-cell-progress i{visibility:hidden}

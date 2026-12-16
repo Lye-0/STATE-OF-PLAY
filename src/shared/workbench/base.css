@@ -418,3 +418,108 @@
 .sop-wb.sop-wb.sop-wb.sop-wb.sop-wb .wb-nav-dialog>nav>.wb-nav-list>li:has(>details[open]){height:auto;min-height:0;flex:0 0 auto;align-self:stretch}
 .sop-wb.sop-wb.sop-wb.sop-wb.sop-wb .wb-nav-mobile-group[open]{height:auto;max-height:none}
 .sop-wb.sop-wb.sop-wb.sop-wb.sop-wb .wb-nav-mobile-group[open]>summary{height:auto;min-height:44px}
+
+/* The header describes the current page. Keep the table's native scrollport,
+   sort buttons and resize targets independent of this visual layer. */
+.sop-wb[data-wb-kind=tables] .wb-data-frame[data-overview] {
+  --wb-detail:color-mix(in srgb,var(--wb-muted) 76%,var(--wb-ink));
+  --wb-mark:color-mix(in srgb,var(--wb-accent) 70%,var(--wb-ink));
+  & .wb-data-heading {align-items:center;flex-direction:row;gap:16px;justify-content:space-between;padding-block:18px 12px}
+  & .wb-data-title {display:flex;flex-wrap:wrap;align-items:center;min-width:0;gap:4px 12px}
+  & .wb-data-title h3 {margin:0;line-height:1.3;overflow-wrap:anywhere}
+  & .wb-data-title p {margin:0;flex-basis:100%;font-size:12px;line-height:1.55;color:var(--wb-detail)}
+  & .wb-data-total {display:inline;font:12px/1.5 var(--wb-font);font-variant-numeric:tabular-nums;letter-spacing:0;color:var(--wb-detail)}
+  & .wb-overview:not([hidden]) {display:flex;align-items:center;gap:12px;font:11px/1.4 var(--wb-font);color:var(--wb-detail);font-variant-numeric:tabular-nums;min-width:0;flex-wrap:wrap;justify-content:end;overflow-wrap:anywhere}
+  & .wb-overview strong {display:block;color:var(--wb-ink);font:500 21px/1.25 var(--wb-font);letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+  & .wb-readout {text-align:end}
+  & .wb-plot:not(:empty) {display:flex;gap:3px;height:38px;align-items:end}
+  & .wb-plot i {height:100%;width:9px;border-radius:2px;background:color-mix(in srgb,var(--wb-mark) 13%,transparent);display:flex;align-items:end}
+  & .wb-plot i::before {content:"";width:100%;height:var(--level);background:var(--wb-mark);border-radius:inherit}
+  & .wb-plot [data-picked]::before {background:var(--wb-ink)}
+  & .wb-plot [data-active]::before {background:var(--wb-ink);translate:0 -3px}
+  &[data-overview=number] .wb-plot {flex-direction:column;justify-content:space-evenly;align-items:start;width:74px;height:auto;gap:4px}
+  &[data-overview=number] .wb-plot i {width:100%;height:5px}
+  &[data-overview=number] .wb-plot i::before {width:var(--level);height:100%}
+  &[data-overview=number] .wb-plot [data-active]::before {translate:3px 0}
+  & .wb-tally[data-active] {border-color:var(--wb-mark);color:var(--wb-ink)}
+  & .wb-tally[data-active] strong {translate:0 -2px}
+  & .wb-tally {border-inline-start:1px solid var(--wb-line);padding-inline-start:14px;min-width:58px}
+  &[data-overview=folio] .wb-overview strong {font:italic 38px/1 Georgia,serif;letter-spacing:-.05em}
+  &[data-overview=folio] .wb-overview {gap:9px;font:11px/1.4 ui-monospace,monospace}
+  & .wb-data-toolbar {display:flex;flex-flow:row nowrap;align-items:center;gap:10px;padding-block:4px 16px;min-width:0}
+  & .wb-table-search {height:42px;flex:1 1 0;min-width:0;min-height:40px;max-width:340px;padding-inline:12px}
+  & .wb-table-search input {font-size:13px;min-width:0}
+  & .wb-table-search input::placeholder {color:var(--wb-detail);opacity:1}
+  & .wb-data-selection:not([hidden]) {display:flex;align-items:center;gap:8px;flex:none;flex-wrap:nowrap;color:var(--wb-ink);font-size:12px}
+  & [data-table-clear] {font-size:12px;min-width:44px;min-height:34px;color:var(--wb-ink)}
+  & .wb-data-status {position:absolute;clip-path:inset(50%);width:1px;height:1px;padding:0;overflow:hidden}
+  & .wb-data-footer, & .wb-data-footer output {font-size:12px;color:var(--wb-detail)}
+  & .wb-data-footer nav button {min-width:36px;min-height:36px}
+  & .wb-table-scroll {max-height:440px;scrollbar-color:var(--wb-mark) transparent;scrollbar-width:thin}
+  & .wb-row-number {padding-inline:4px;text-align:center;font-variant-numeric:tabular-nums}
+  & .wb-row-position {font-size:clamp(12px,calc(23px - var(--nt-position-digits,1)*1.5px),20px)}
+  & th {color:var(--wb-detail);font-size:12px;letter-spacing:0}
+  & th .wb-th-content button {font-size:12px;min-height:44px;height:auto;gap:3px;padding:10px;padding-inline-end:14px;line-height:1.45;overflow-wrap:anywhere;text-wrap:balance}
+  & th[data-align=end] button {justify-content:flex-end}
+  & th .wb-sort-glyph {font:15px/1 var(--wb-font);opacity:.72;color:inherit;flex:none;width:12px}
+  & th:is([aria-sort],:hover,:focus-within) .wb-sort-glyph {opacity:1;color:var(--wb-ink)}
+  & th[aria-sort] button {color:var(--wb-ink)}
+  & .wb-row-actions-heading {text-align:center;padding-inline:4px}
+  & td.wb-row-actions {padding-inline:2px}
+  & .wb-row-actions>div {justify-content:center;flex-wrap:wrap}
+  & td.wb-row-actions button {min-width:36px;min-height:36px;padding:6px}
+  & .wb-row-actions button svg {width:17px;height:17px}
+  & .wb-select-cell {padding-inline:2px;text-align:center}
+  & .wb-select-cell input {width:16px;height:16px;margin:0;accent-color:var(--wb-mark);vertical-align:middle}
+  & .wb-cell-badge {font-size:12px;line-height:1.45;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+  & .wb-cell-badge i {flex:none}
+  & .wb-cell-progress {background:none;gap:7px}
+  & .wb-cell-progress>span {min-width:12px}
+  & .wb-cell-progress b {font-size:11px;min-width:4ch;text-align:end;color:var(--wb-detail);font-variant-numeric:tabular-nums}
+  & tbody tr[data-selected=true] td.wb-select-cell {box-shadow:inset 3px 0 var(--wb-mark)}
+  & tbody tr[data-selected=true] td[data-first-column] {color:var(--wb-ink);background-color:color-mix(in srgb,var(--wb-mark) 15%,var(--wb-bg))}
+}
+@container(max-width:560px){
+ .sop-wb[data-wb-kind=tables] .wb-data-frame[data-overview] {
+   & .wb-data-heading {flex-direction:column;align-items:start;gap:12px;padding-block:14px 10px}
+   & .wb-overview:not([hidden]) {justify-content:start;max-width:100%}
+   & .wb-readout {text-align:start}
+   & .wb-tally {padding-inline-start:10px}
+   & .wb-data-toolbar {padding-block:4px 12px}
+   & .wb-table-search {padding-inline:8px;gap:6px;max-width:none}
+   & .wb-table-search input {font-size:16px}
+   & .wb-table-search input::placeholder {font-size:12px}
+   & .wb-data-selection:not([hidden]) {gap:4px}
+ }
+}
+@media(prefers-reduced-motion:no-preference){
+ .sop-wb[data-wb-kind=tables]:not([data-wb-paused=true],[data-wb-reduced=true]) .wb-data-frame[data-overview] {
+   & .wb-plot i::before, & .wb-tally strong, & .wb-row-actions svg {transition:translate .23s cubic-bezier(.2,.7,.3,1),background-color .2s}
+   & .wb-row-actions button:hover svg {translate:0 -2px}
+   & .wb-row-actions button:active svg {translate:0 1px}
+ }
+}
+@container(max-width:430px){
+ .sop-wb[data-wb-kind=tables][data-wb-sticky=true] .wb-data-frame[data-overview] [data-first-column]{inset-inline-start:auto}
+}
+@container(min-width:660px){
+ .sop-wb[data-wb-kind=tables]:not(.lgc-root) .wb-data-frame[data-overview=plain] {
+   display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,46%);
+   & .wb-data-heading {padding-block:18px}
+   & .wb-data-toolbar {padding-block:14px;padding-inline-start:0}
+   & :is(.wb-table-scroll,.wb-table-page-index,.wb-data-footer,.wb-table-scroll-control,.wb-column-controls) {grid-column:1/-1}
+ }
+}
+/* Retain the native control in forced colors. The same mark works on light
+   and dark paper, including the partially selected page state. */
+@media(forced-colors:none){
+ .sop-wb[data-wb-kind=tables] .wb-data-frame[data-overview] .wb-select-cell input[type=checkbox] {
+   appearance:none;display:inline-grid;place-items:center;border-radius:4px;
+   border:1px solid var(--wb-muted);background:transparent;
+   &:is(:checked,:indeterminate){background:var(--wb-ink);border-color:var(--wb-ink)}
+   &:checked::before{content:"";width:9px;height:5px;border:solid var(--wb-bg);border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg)}
+   &:indeterminate::before{content:"";width:8px;height:2px;background:var(--wb-bg);border:0;transform:none}
+   &:focus-visible{outline:2px solid var(--wb-mark);outline-offset:3px}
+   &:disabled{opacity:.5;cursor:default}
+ }
+}

@@ -15,13 +15,77 @@ export interface TableOptions {
 }
 export interface TableState {query:string;sort:TableSort|null;selected:string[];page:number;pageSize:number;total:number;pages:number;widths:Record<string,number>;}
 export function tableMarkup(options:TableOptions={},prefix='wb-table'){
- return `<div class="wb-data-frame">${art('table')}<header class="wb-data-heading"><div><span class="wb-eyebrow">DATA / COLLECTION</span><h3 id="${prefix}-heading">${h(options.label??'データ一覧')}</h3>${options.description?`<p>${h(options.description)}</p>`:''}</div><span class="wb-data-total">0 RECORDS</span></header><div class="wb-data-toolbar"><label class="wb-table-search">${icon('search')}<input type="search" placeholder="一覧を検索" aria-label="一覧を検索" value="${h(options.query??options.defaultQuery??'')}" autocomplete="off"></label><div class="wb-data-selection" hidden><span></span><button type="button" data-table-clear>解除</button></div></div><div class="wb-table-scroll" tabindex="0" aria-label="横スクロールできる表"><table aria-labelledby="${prefix}-heading"><caption class="wb-sr">${h(options.label??'データ一覧')}。列見出しのボタンで並べ替えできます。</caption><colgroup></colgroup><thead></thead><tbody></tbody></table></div><div class="wb-table-scroll-control" hidden><span>列の表示位置</span><input type="range" min="0" max="100" step="0.1" value="0" aria-label="列の表示位置"><output>0%</output></div><nav class="wb-table-page-index" aria-label="ページ索引" hidden></nav><p class="wb-data-status" role="status"></p><footer class="wb-data-footer"><span class="wb-page-summary"></span><nav aria-label="一覧のページ送り"><button type="button" data-table-page="prev" aria-label="前のページ">${icon('chevron')}</button><output></output><button type="button" data-table-page="next" aria-label="次のページ">${icon('chevron')}</button></nav></footer></div>`;
+ return `<div class="wb-data-frame">${art('table')}<header class="wb-data-heading"><div class="wb-data-title"><h3 id="${prefix}-heading">${h(options.label??'データ一覧')}</h3><span class="wb-data-total"></span><p${options.description?'':' hidden'}>${h(options.description??'')}</p></div><div class="wb-overview" role="group" aria-label="このページの集計" hidden></div></header><div class="wb-data-toolbar"><label class="wb-table-search">${icon('search')}<input type="search" placeholder="一覧を検索" aria-label="一覧を検索" value="${h(options.query??options.defaultQuery??'')}" autocomplete="off"></label><div class="wb-data-selection" hidden><span></span><button type="button" data-table-clear>解除</button></div></div><div class="wb-table-scroll" tabindex="0" aria-label="横スクロールできる表"><table aria-labelledby="${prefix}-heading"><caption class="wb-sr">${h(options.label??'データ一覧')}。列見出しのボタンで並べ替えできます。</caption><colgroup></colgroup><thead></thead><tbody></tbody></table></div><div class="wb-table-scroll-control" hidden><span>列の表示位置</span><input type="range" min="0" max="100" step="0.1" value="0" aria-label="列の表示位置"><output>0%</output></div><nav class="wb-table-page-index" aria-label="ページ索引" hidden></nav><p class="wb-data-status" role="status"></p><footer class="wb-data-footer"><span class="wb-page-summary"></span><nav aria-label="一覧のページ送り"><button type="button" data-table-page="prev" aria-label="前のページ">${icon('chevron')}</button><output></output><button type="button" data-table-page="next" aria-label="次のページ">${icon('chevron')}</button></nav></footer></div>`;
 }
 export function createDataTable(root:HTMLElement,provided:TableOptions={}):WorkbenchAPI<TableOptions,TableState>{
  let options=seed(root,provided),rows=unique(options.rows??[]),columns=unique(options.columns??[]),query=options.query??options.defaultQuery??'',sort=options.sort!==undefined?options.sort:options.defaultSort??null;
  let selected=new Set(options.selected??options.defaultSelected??[]),page=options.page??options.defaultPage??1,widths:Record<string,number>={},visible:DataRow[]=[],total=rows.length,pages=1,composing=false;
  const life=lifecycle(root),host=owned(root),uid=identity('wb-table');host.innerHTML=tableMarkup(options,uid);
  const table=host.querySelector<HTMLTableElement>('table')!,thead=table.tHead!,tbody=table.tBodies[0],colgroup=table.querySelector('colgroup')!,input=host.querySelector<HTMLInputElement>('input[type=search]')!;
+ const overview=host.querySelector<HTMLElement>('.wb-overview')!;
+ const requestedMode=getComputedStyle(root).getPropertyValue('--wb-overview').trim();
+ const mode=['badge','progress','number','folio'].includes(requestedMode)?requestedMode:'';
+ let markForRow:number[]=[];
+ const frame=host.querySelector<HTMLElement>('.wb-data-frame')!;
+ frame.dataset.overview=mode||'plain';
+ const totalLabel=host.querySelector<HTMLElement>('.wb-data-total')!;
+ const description=host.querySelector<HTMLElement>('.wb-data-title p')!;
+ // Summaries describe the visible page, including when paging is server-side.
+ // Never infer units or aggregations from custom-formatted fields.
+ function renderOverview(){
+  description.textContent=options.description??'';
+  description.hidden=!options.description;
+  markForRow=[];
+  overview.hidden=true;
+  overview.replaceChildren();
+  if(!mode||options.loading||options.error||!visible.length)return;
+  if(mode==='folio'){
+   overview.innerHTML=`<span>PAGE</span><strong>${String(page).padStart(2,'0')}</strong><span>/ ${pages}</span>`;
+  }else{
+   const field=columns.find(c=>c.kind===mode&&!c.format);
+   if(!field)return;
+   const values=visible.map(row=>row[field.id]);
+   if(mode==='badge'){
+    const counts=new Map<string,number>();
+    for(const value of values){
+     const label=String(value??'—');
+     if(label.length>12)return;
+     counts.set(label,(counts.get(label)??0)+1);
+     if(counts.size>3)return;
+    }
+    const keys=[...counts.keys()];
+    markForRow=values.map(v=>keys.indexOf(String(v??'—')));
+    overview.innerHTML=[...counts].map(([label,n],i)=>`<span class="wb-tally" data-mark="${i}"><strong>${n}</strong>${h(label)}</span>`).join('');
+   }else{
+    if(values.some(v=>typeof v!=='number'||!Number.isFinite(v)))return;
+    const numbers=values as number[];
+    const progress=mode==='progress';
+    const low=Math.min(...numbers),high=Math.max(...numbers);
+    const range=low===high?String(low):low+'–'+high;
+    const summary=progress?Math.round(numbers.reduce((sum,n)=>sum+clamp(n,0,100),0)/numbers.length)+'%':range;
+    const max=progress?100:Math.max(0,high);
+    const min=progress?0:Math.min(0,low);
+    const bars=numbers.length<=(progress?16:8)?numbers.map((n,i)=>{
+     const height=clamp((n-min)/(max-min||1)*100,0,100);
+     return `<i style="--level:${height}%" data-mark="${i}" data-picked="${selected.has(visible[i].id)}"></i>`;
+    }).join(''):'';
+    overview.innerHTML=`<span class="wb-readout">${h(field.label)} · ${progress?'平均':'範囲'}<strong>${summary}</strong></span><span class="wb-plot" aria-hidden="true">${bars}</span>`;
+   }
+  }
+  overview.hidden=false;
+ }
+ if(mode==='progress'||mode==='number'||mode==='badge'){
+  const highlight=(event:Event)=>{
+   const row=tbody.querySelector<HTMLTableRowElement>('tr:hover')??(event.type==='focusout'?null:tbody.querySelector<HTMLTableRowElement>('tr:focus-within'));
+   const index=row?.sectionRowIndex??-1;
+   const current=overview.querySelector('[data-active]');
+   const next=row?overview.querySelector(`[data-mark="${markForRow[index]??index}"]`):null;
+   if(current===next)return;
+   current?.removeAttribute('data-active');
+   next?.setAttribute('data-active','');
+  };
+  for(const event of ['pointerover','pointerleave','focusin','focusout'])tbody.addEventListener(event,highlight,{signal:life.signal});
+ }
  const expression=createTableMotion(root,table,life);
  const columnControls=document.createElement('fieldset');columnControls.className='wb-column-controls';columnControls.setAttribute('aria-label','列幅の調整');columnControls.hidden=true;host.querySelector('.wb-data-frame')!.append(columnControls);
  const scroll=host.querySelector<HTMLElement>('.wb-table-scroll')!;
@@ -77,9 +141,9 @@ export function createDataTable(root:HTMLElement,provided:TableOptions={}):Workb
   // The author's control size determines the default action column; callers may override it.
   const authoredActionWidth=Number.parseFloat(getComputedStyle(root).getPropertyValue('--wb-action-column-width'));
   const selectionWidth=clamp(options.selectionColumnWidth??42,32,160),actionWidth=clamp(options.actionColumnWidth??(Number.isFinite(authoredActionWidth)?authoredActionWidth:92),44,640);const fullCols=(hasSelect?1:0)+(options.rowNumbers?1:0)+columns.length+(actions.length?1:0);root.dataset.wbRowNumbers=String(!!options.rowNumbers);root.style.setProperty('--wb-selection-column-width',selectionWidth+'px');
-  colgroup.innerHTML=(hasSelect?`<col style="width:${selectionWidth}px">`:'')+(options.rowNumbers?`<col style="width:${Math.max(80,String(options.manual?options.rowCount??rows.length:rows.length).length*9+40)}px">`:'')+viewColumns.map(c=>`<col data-col="${h(c.id)}">`).join('')+(actions.length?`<col style="width:${actionWidth}px">`:'');
+  colgroup.innerHTML=(hasSelect?`<col style="width:${selectionWidth}px">`:'')+(options.rowNumbers?`<col style="width:${Math.max(42,String(Math.max(total,(page-1)*pageSize+visible.length)).length*10+20)}px">`:'')+viewColumns.map(c=>`<col data-col="${h(c.id)}">`).join('')+(actions.length?`<col style="width:${actionWidth}px">`:'');
   const enabled=visible.filter(selectable),count=enabled.filter(r=>selected.has(r.id)).length;
-  thead.innerHTML=`<tr>${hasSelect?`<th class="wb-select-cell"><input type="checkbox" data-table-all data-focus-key="select-all" aria-label="このページの選択可能な行をすべて選択" ${count===enabled.length&&count>0?'checked':''} ${!enabled.length||options.loading?'disabled':''}></th>`:''}${options.rowNumbers?'<th scope="col" class="wb-row-number">表示位置</th>':''}${viewColumns.map((c,i)=>`<th scope="col" data-column="${h(c.id)}" ${i===0?'data-first-column':''} data-align="${c.align??(c.kind==='number'?'end':'start')}" ${sort?.key===c.id?`aria-sort="${sort.direction}"`:''}><div class="wb-th-content">${c.sortable!==false?`<button type="button" data-sort="${h(c.id)}" data-focus-key="sort-${h(c.id)}" ${options.disabled||options.loading?'disabled':''}><span>${h(c.label)}</span><span class="wb-sort-glyph" aria-hidden="true">${sort?.key===c.id?sort.direction==='ascending'?'↑':'↓':'↕'}</span></button>`:`<span>${h(c.label)}</span>`}${options.resizable!==false?`<span role="separator" tabindex="${options.disabled?-1:0}" aria-orientation="vertical" aria-label="${h(c.label)}の列幅" aria-valuemin="88" aria-valuemax="520" aria-valuenow="160" data-resize="${h(c.id)}" data-focus-key="resize-${h(c.id)}" class="wb-column-resizer"></span>`:''}</div></th>`).join('')}${actions.length?'<th scope="col" class="wb-row-actions-heading">操作</th>':''}</tr>`;
+  thead.innerHTML=`<tr>${hasSelect?`<th class="wb-select-cell"><input type="checkbox" data-table-all data-focus-key="select-all" aria-label="このページの選択可能な行をすべて選択" ${count===enabled.length&&count>0?'checked':''} ${!enabled.length||options.loading?'disabled':''}></th>`:''}${options.rowNumbers?'<th scope="col" class="wb-row-number" aria-label="表示位置">#</th>':''}${viewColumns.map((c,i)=>`<th scope="col" data-column="${h(c.id)}" ${i===0?'data-first-column':''} data-align="${c.align??(c.kind==='number'?'end':'start')}" ${sort?.key===c.id?`aria-sort="${sort.direction}"`:''}><div class="wb-th-content">${c.sortable!==false?`<button type="button" data-sort="${h(c.id)}" data-focus-key="sort-${h(c.id)}" ${options.disabled||options.loading?'disabled':''}><span>${h(c.label)}</span><span class="wb-sort-glyph" aria-hidden="true">${sort?.key===c.id?sort.direction==='ascending'?'↑':'↓':'↕'}</span></button>`:`<span>${h(c.label)}</span>`}${options.resizable!==false?`<span role="separator" tabindex="${options.disabled?-1:0}" aria-orientation="vertical" aria-label="${h(c.label)}の列幅" aria-valuemin="88" aria-valuemax="520" aria-valuenow="160" data-resize="${h(c.id)}" data-focus-key="resize-${h(c.id)}" class="wb-column-resizer"></span>`:''}</div></th>`).join('')}${actions.length?'<th scope="col" class="wb-row-actions-heading">操作</th>':''}</tr>`;
   const all=thead.querySelector<HTMLInputElement>('[data-table-all]');if(all)all.indeterminate=count>0&&count<enabled.length;
   const unavailable=options.loading||options.error;
   tbody.innerHTML=unavailable?`<tr><td colspan="${Math.max(1,fullCols)}" class="wb-data-empty">${options.error?h(options.error):'読み込み中…'}</td></tr>`:!visible.length?`<tr><td colspan="${Math.max(1,fullCols)}" class="wb-data-empty"><span>∅</span>該当するデータがありません。</td></tr>`:visible.map((row,i)=>`<tr data-row="${h(row.id)}" data-selected="${selected.has(row.id)}" style="--wb-row:${i}">${hasSelect?`<td class="wb-select-cell"><input type="checkbox" data-row-check="${h(row.id)}" data-focus-key="row-${h(row.id)}" aria-label="${h(String(row[columns[0]?.id]??row.id))} を選択" ${selected.has(row.id)?'checked':''} ${!selectable(row)?'disabled':''}></td>`:''}${options.rowNumbers?`<td class="wb-row-number"><span class="wb-row-position">${(page-1)*pageSize+i+1}</span></td>`:''}${viewColumns.map((c,n)=>`<td data-column="${h(c.id)}" ${n===0?'data-first-column':''} data-align="${c.align??(c.kind==='number'?'end':'start')}">${cell(c,row)}</td>`).join('')}${actions.length?`<td class="wb-row-actions"><div>${actions.map(a=>`<button type="button" data-action="${h(a.id)}" data-action-row="${h(row.id)}" data-focus-key="action-${h(row.id)}-${h(a.id)}" aria-label="${h(String(row[columns[0]?.id]??row.id))}：${h(a.label)}" title="${h(a.label)}" ${a.danger?'data-danger="true"':''} ${options.disabled?'disabled':''}>${icon(a.icon??'more')}</button>`).join('')}</div></td>`:''}</tr>`).join('');
@@ -87,7 +151,8 @@ export function createDataTable(root:HTMLElement,provided:TableOptions={}):Workb
   if(options.columnControls)columnControls.innerHTML='<legend>列幅 / PX</legend>'+columns.map(c=>`<label><span>${h(c.label)}</span><input type="number" min="88" max="520" step="1" data-table-width="${h(c.id)}" data-focus-key="width-${h(c.id)}" aria-label="${h(c.label)}の列幅 px" ${options.disabled||options.resizable===false?'disabled':''}></label>`).join('');else columnControls.replaceChildren();
   applyWidths();if(columnOrderChanged&&options.comparisonFirst){scroll.scrollLeft=0;syncColumnScroll();}table.setAttribute('aria-busy',String(!!options.loading));
   const selectedUI=host.querySelector<HTMLElement>('.wb-data-selection')!;selectedUI.hidden=!selected.size;selectedUI.querySelector<HTMLButtonElement>('[data-table-clear]')!.disabled=!!options.disabled;selectedUI.querySelector('span')!.textContent=`${selected.size} 件選択`;
-  host.querySelector<HTMLElement>('.wb-data-total')!.textContent=`${total} RECORDS`;
+  renderOverview();
+  totalLabel.textContent=!overview.hidden&&mode!=='folio'?`全${total}件中 ${visible.length}件表示`:`${total} 件`;
   root.style.setProperty('--wb-page-digits',String(String(pages).length));pageIndex.hidden=!options.pageIndex;root.dataset.wbPageIndex=String(!!options.pageIndex);root.dataset.wbScrollControl=String(!!options.scrollControl);
   if(options.pageIndex){const entries=[...new Set([1,...Array.from({length:5},(_,i)=>Math.max(1,Math.min(pages,page-2+i))),pages])].sort((a,b)=>a-b);pageIndex.innerHTML=entries.map((n,i)=>`${i&&n-entries[i-1]>1?'<span class="wb-page-index-gap" aria-hidden="true">…</span>':''}<button type="button" data-table-page-index="${n}" data-focus-key="page-index-${n}" aria-label="ページ ${n}" ${n===page?'aria-current="page"':''} ${!total||options.disabled||options.loading?'disabled':''}><span>${n}</span><small>ページ</small></button>`).join('');}else pageIndex.replaceChildren();syncColumnScroll();
 
