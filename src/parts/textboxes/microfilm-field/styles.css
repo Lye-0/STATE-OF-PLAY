@@ -8,3 +8,14 @@
 .sop-textfield.sop-microfilm-field.sop-microfilm-field .sop-field-fx:after {top:auto;bottom:4px}
 .sop-textfield.sop-microfilm-field.sop-microfilm-field .sop-field-control {font:17px/1.5 Consolas,monospace;letter-spacing:.07em}
 .sop-textfield.sop-microfilm-field.sop-microfilm-field .sop-field-meta {padding-inline:5px}
+
+@media (prefers-reduced-motion:reduce) {
+  .sop-textfield.sop-microfilm-field.sop-microfilm-field .sop-field-heading::after,
+  .sop-textfield.sop-microfilm-field.sop-microfilm-field .sop-field-fx::before,
+  .sop-textfield.sop-microfilm-field.sop-microfilm-field .sop-field-fx::after {transition:none;transform:none}
+}
+@media (forced-colors:active) {
+  .sop-textfield.sop-microfilm-field .sop-field-heading::after,
+  .sop-textfield.sop-microfilm-field .sop-field-fx {display:none}
+  .sop-textfield.sop-microfilm-field .sop-field-shell:focus-within {outline:2px solid Highlight}
+}
