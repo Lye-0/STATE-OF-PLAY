@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "appointment-card-calendar",
   "kind": "datepickers",
   "variant": "essential",
-  "label": "次の時間を、予約する。",
+  "label": "来店日時",
   "description": "",
   "defaultValue": "2026-10-06T14:30",
   "mode": "datetime"

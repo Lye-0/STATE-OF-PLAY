@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "stepped-date-calendar",
   "kind": "datepickers",
   "variant": "essential",
-  "label": "次の時間を、予約する。",
+  "label": "集計期間",
   "description": "",
   "defaultValue": [
     "2026-10-06",

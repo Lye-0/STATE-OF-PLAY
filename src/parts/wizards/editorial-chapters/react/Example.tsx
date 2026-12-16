@@ -1,30 +1,30 @@
-import React, {useState} from 'react';
+import React from 'react';
 import EditorialChapters, {type EditorialChaptersProps} from './EditorialChapters';
 const initial: EditorialChaptersProps = {
-  "label": "ワークスペースの準備 / デモ",
+  "label": "連載 / デモ",
   "steps": [
     {
       "id": "name",
-      "title": "名前",
-      "description": "新しいワークスペースに、名前を付けましょう。",
+      "title": "連載",
+      "description": "各回を束ねるタイトルを決めます。",
       "fields": [
         {
           "name": "workspace",
-          "label": "ワークスペース名",
-          "placeholder": "例：Design studio",
+          "label": "連載名",
+          "placeholder": "例：都市の余白",
           "required": true
         }
       ]
     },
     {
       "id": "note",
-      "title": "内容",
-      "description": "取り組むことを、ひとこと残す。",
+      "title": "概要",
+      "description": "連載のテーマを記入できます。",
       "fields": [
         {
           "name": "note",
-          "label": "メモ",
-          "placeholder": "どんなものを作りますか？",
+          "label": "概要メモ",
+          "placeholder": "任意",
           "type": "textarea"
         }
       ]
@@ -32,11 +32,11 @@ const initial: EditorialChaptersProps = {
     {
       "id": "review",
       "title": "確認",
-      "description": "入力内容はデモ内だけで扱います。完了しても保存・送信はしません。"
+      "description": "項目名から修正できます。保存・送信はしません。",
+      "review": true
     }
   ]
 };
 export default function Example() {
- const [result,setResult]=useState('');
- return <><EditorialChapters {...initial} onComplete={values=>setResult(JSON.stringify(values))} /><output>{result ? 'デモ完了：'+result : ''}</output></>;
+ return <EditorialChapters {...initial} />;
 }

@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "nixie-calendar",
   "kind": "datepickers",
   "variant": "nixie",
-  "label": "次の時間を、予約する。",
+  "label": "稼働日",
   "description": "",
   "defaultValue": "2026-09-23",
   "mode": "date"

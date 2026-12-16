@@ -1,30 +1,30 @@
-import React, {useState} from 'react';
+import React from 'react';
 import StageWorkflow, {type StageWorkflowProps} from './StageWorkflow';
 const initial: StageWorkflowProps = {
-  "label": "ワークスペースの準備 / デモ",
+  "label": "舞台 / デモ",
   "steps": [
     {
       "id": "name",
-      "title": "名前",
-      "description": "新しいワークスペースに、名前を付けましょう。",
+      "title": "舞台",
+      "description": "舞台にかける作品を選びます。",
       "fields": [
         {
           "name": "workspace",
-          "label": "ワークスペース名",
-          "placeholder": "例：Design studio",
+          "label": "演目名",
+          "placeholder": "例：青い鳥",
           "required": true
         }
       ]
     },
     {
       "id": "note",
-      "title": "内容",
-      "description": "取り組むことを、ひとこと残す。",
+      "title": "照明",
+      "description": "場面ごとの明るさを記入できます。",
       "fields": [
         {
           "name": "note",
-          "label": "メモ",
-          "placeholder": "どんなものを作りますか？",
+          "label": "照明メモ",
+          "placeholder": "任意",
           "type": "textarea"
         }
       ]
@@ -32,11 +32,11 @@ const initial: StageWorkflowProps = {
     {
       "id": "review",
       "title": "確認",
-      "description": "入力内容はデモ内だけで扱います。完了しても保存・送信はしません。"
+      "description": "項目名から修正できます。保存・送信はしません。",
+      "review": true
     }
   ]
 };
 export default function Example() {
- const [result,setResult]=useState('');
- return <><StageWorkflow {...initial} onComplete={values=>setResult(JSON.stringify(values))} /><output>{result ? 'デモ完了：'+result : ''}</output></>;
+ return <StageWorkflow {...initial} />;
 }

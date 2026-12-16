@@ -1,30 +1,30 @@
-import React, {useState} from 'react';
+import React from 'react';
 import ControlSequenceWizard, {type ControlSequenceWizardProps} from './ControlSequenceWizard';
 const initial: ControlSequenceWizardProps = {
-  "label": "ワークスペースの準備 / デモ",
+  "label": "接続 / デモ",
   "steps": [
     {
       "id": "name",
-      "title": "名前",
-      "description": "新しいワークスペースに、名前を付けましょう。",
+      "title": "接続",
+      "description": "機器を識別できる名前を付けます。",
       "fields": [
         {
           "name": "workspace",
-          "label": "ワークスペース名",
-          "placeholder": "例：Design studio",
+          "label": "接続先",
+          "placeholder": "例：Lab01",
           "required": true
         }
       ]
     },
     {
       "id": "note",
-      "title": "内容",
-      "description": "取り組むことを、ひとこと残す。",
+      "title": "条件",
+      "description": "接続に必要な条件を記入できます。",
       "fields": [
         {
           "name": "note",
-          "label": "メモ",
-          "placeholder": "どんなものを作りますか？",
+          "label": "条件メモ",
+          "placeholder": "任意",
           "type": "textarea"
         }
       ]
@@ -32,11 +32,11 @@ const initial: ControlSequenceWizardProps = {
     {
       "id": "review",
       "title": "確認",
-      "description": "入力内容はデモ内だけで扱います。完了しても保存・送信はしません。"
+      "description": "項目名から修正できます。保存・送信はしません。",
+      "review": true
     }
   ]
 };
 export default function Example() {
- const [result,setResult]=useState('');
- return <><ControlSequenceWizard {...initial} onComplete={values=>setResult(JSON.stringify(values))} /><output>{result ? 'デモ完了：'+result : ''}</output></>;
+ return <ControlSequenceWizard {...initial} />;
 }

@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "botanical-calendar",
   "kind": "datepickers",
   "variant": "botanical",
-  "label": "次の時間を、予約する。",
+  "label": "水やりの時刻",
   "description": "",
   "defaultValue": "14:30",
   "mode": "time"

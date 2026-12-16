@@ -1,30 +1,30 @@
-import React, {useState} from 'react';
+import React from 'react';
 import BlueprintStageWizard, {type BlueprintStageWizardProps} from './BlueprintStageWizard';
 const initial: BlueprintStageWizardProps = {
-  "label": "ワークスペースの準備 / デモ",
+  "label": "設計 / デモ",
   "steps": [
     {
       "id": "name",
-      "title": "名前",
-      "description": "新しいワークスペースに、名前を付けましょう。",
+      "title": "設計",
+      "description": "図面の表題欄に載せる名称です。",
       "fields": [
         {
           "name": "workspace",
-          "label": "ワークスペース名",
-          "placeholder": "例：Design studio",
+          "label": "施設名",
+          "placeholder": "例：水辺の図書室",
           "required": true
         }
       ]
     },
     {
       "id": "note",
-      "title": "内容",
-      "description": "取り組むことを、ひとこと残す。",
+      "title": "用途",
+      "description": "主な利用者を記入できます。",
       "fields": [
         {
           "name": "note",
-          "label": "メモ",
-          "placeholder": "どんなものを作りますか？",
+          "label": "用途メモ",
+          "placeholder": "任意",
           "type": "textarea"
         }
       ]
@@ -32,11 +32,11 @@ const initial: BlueprintStageWizardProps = {
     {
       "id": "review",
       "title": "確認",
-      "description": "入力内容はデモ内だけで扱います。完了しても保存・送信はしません。"
+      "description": "項目名から修正できます。保存・送信はしません。",
+      "review": true
     }
   ]
 };
 export default function Example() {
- const [result,setResult]=useState('');
- return <><BlueprintStageWizard {...initial} onComplete={values=>setResult(JSON.stringify(values))} /><output>{result ? 'デモ完了：'+result : ''}</output></>;
+ return <BlueprintStageWizard {...initial} />;
 }

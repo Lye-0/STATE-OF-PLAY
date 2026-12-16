@@ -88,6 +88,82 @@ export interface DatePresentation {
 }
 
 /** Shared value and interaction engine for the standard and CONTINUUM calendar skins. */
+const weekdays = '月火水木金土日';
+const weekIndex = (date: Date) => (date.getDay() + 6) % 7;
+// ISO date-only strings represent UTC midnight. Count calendar days even across DST.
+function spanLabel(a: string, b: string) {
+  return `${Math.abs(Date.parse(b) - Date.parse(a)) / 86400000 + 1}日間`;
+}
+
+function dateReadout(controller: Core, id: string, fields: HTMLElement) {
+  const face = document.createElement('div');
+  face.className = 'ff-readout';
+  fields.before(face);
+  controller.cleanup(() => face.remove());
+  const style = id.replace(/-calendar$/, '');
+  const week = ['open-week','stone-grid','folded-month','rail-date','stamp-grid','calendar-placket','index-month'].includes(style);
+  const leaf = ['perpetual-desk','letterpress-month','desk-blotter','folio-date','receipt-date','petal-month','lunette','ceramic','velvet'].includes(style);
+  const orbit = ['orbit-date','aperture','mercury','instrument-date','aurora','copper','prism','tide','signal-box'].includes(style);
+  const adjust = ['nixie','recessed-date','folio','stitched-planner','lgc-datepickers-lens'].includes(style);
+  let previous = '';
+  function sync(values: string[]) {
+    const { mode, disabled, readOnly } = controller.options;
+    const iso = values[0]?.slice(0,10) ?? '';
+    const date = parseDate(iso);
+    const design = mode === 'range' ? 'span' : mode === 'time' ?
+      (['botanical','slotted-time'].includes(style) ? 'clock' : '') :
+      week ? 'week' : leaf ? 'leaf' : orbit ? 'orbit' : adjust ? 'adjust' : '';
+    face.hidden = !design || (design === 'clock' ? !parseTime(iso) : !date);
+    const weekday = date ? weekdays[weekIndex(date)] + '曜日' : '';
+    const eyebrow = controller.root.querySelector<HTMLElement>('.ff-heading .ff-eyebrow');
+    if (eyebrow) eyebrow.textContent = face.hidden ? weekday : '';
+    if (face.hidden) { face.replaceChildren(); previous = ''; return; }
+    if (previous !== design) {
+      face.dataset.face = design;
+      face.innerHTML = design === 'week' ?
+        Array.from(weekdays, day => `<button type="button" data-pick><small>${day}</small><b></b></button>`).join('') :
+        design === 'adjust' ? '<button type="button" data-pick aria-label="前日">−</button><strong></strong><button type="button" data-pick aria-label="翌日">＋</button>' :
+        '<strong></strong><small></small><i aria-hidden="true"></i>';
+      previous = design;
+    }
+    if (design === 'clock') {
+      const [hour,minute] = iso.split(':').map(Number);
+      face.style.setProperty('--hour', (hour % 12 * 30 + minute / 2) + 'deg');
+      face.style.setProperty('--minute', minute * 6 + 'deg');
+      q(face,'strong').textContent = hour < 12 ? '午前' : '午後';
+      return;
+    }
+    if (!date) return;
+    const day = date.getDate(), month = date.getMonth()+1;
+    const last = new Date(date);
+    last.setMonth(month,0);
+    face.style.setProperty('--portion', String(day / last.getDate()));
+    if (design === 'span') {
+      const end = parseDate(values[1] ?? '');
+      q(face,'strong').textContent = end ? spanLabel(iso,values[1]) : '終了日を選択';
+      q(face,'small').textContent = end ? weekday + ' → ' + weekdays[weekIndex(end)] + '曜日' : weekday + 'から';
+    } else if (design === 'leaf' || design === 'orbit') {
+      q(face,'strong').textContent = design === 'leaf' ? pad(day) : weekday;
+      q(face,'small').textContent = design === 'leaf' ? month + '月  /  ' + weekday : month + '月  ' + day + '日';
+    } else {
+      if (design === 'adjust') q(face,'strong').textContent = weekday;
+      face.querySelectorAll<HTMLButtonElement>('[data-pick]').forEach((button,i) => {
+        const target = new Date(date);
+        target.setDate(day + (design === 'week' ? i - weekIndex(date) : i ? 1 : -1));
+        const key = dateText(target);
+        button.dataset.pick = key;
+        button.disabled = !!disabled || !!readOnly || !validDate(key,controller.options);
+        if (design === 'week') {
+          button.setAttribute('aria-pressed',String(key === iso));
+          button.setAttribute('aria-label',key + ' ' + weekdays[i] + '曜日');
+          q(button,'b').textContent = String(target.getDate());
+        }
+      });
+    }
+  }
+  return {face,sync};
+}
+
 export function mountDate(
   root: HTMLElement, config: FoundationConfig, options: FoundationOptions = {}, presentation: DatePresentation = {},
 ): FoundationController {
@@ -107,6 +183,25 @@ export function mountDate(
 
   const motion = presentation.motion?.(root, panel, controller);
   if (motion) controller.cleanup(() => motion.destroy());
+  const readout = dateReadout(controller, config.id, q(root,'.ff-date-fields'));
+  controller.on(readout.face, 'click', event => {
+    const button = (event.target as Element).closest<HTMLButtonElement>('[data-pick]');
+    if (!button?.dataset.pick || button.disabled) return;
+    returnFocus = button;
+    chooseDate(button.dataset.pick);
+    if (!overlay.open && button.disabled) toggle.focus({preventScroll:true});
+  });
+  controller.on(readout.face, 'keydown', event => {
+    const key = event as KeyboardEvent;
+    if (readout.face.dataset.face !== 'week' || key.altKey || key.ctrlKey || key.metaKey) return;
+    const buttons = [...readout.face.querySelectorAll<HTMLButtonElement>('[data-pick]:enabled')];
+    const index = buttons.indexOf(key.target as HTMLButtonElement);
+    if (index < 0) return;
+    const positions: Record<string,number> = {ArrowLeft:index-1,ArrowRight:index+1,Home:0,End:buttons.length-1};
+    if (typeof positions[key.key] !== 'number') return;
+    key.preventDefault();
+    buttons[positions[key.key]]?.focus({preventScroll:true});
+  });
   const first = asStrings(controller.data)[0];
   let cursor = parseDate(first?.slice(0, 10) ?? '') ?? new Date();
   let view = new Date(cursor.getFullYear(), cursor.getMonth(), 1, 12);
@@ -175,11 +270,13 @@ export function mountDate(
         return `<span role="gridcell" aria-selected="${selected}"><button type="button" data-day="${text}" tabindex="${text === dateText(cursor) ? 0 : -1}" aria-label="${text}" ${text === today ? 'aria-current="date"' : ''} ${enabled ? '' : 'disabled'} data-outside="${day.getMonth() !== view.getMonth()}" data-selected="${selected}" data-between="${between}">${day.getDate()}</button></span>`;
       }).join('')}</div>`).join('');
     if (!grid.querySelector('button[tabindex="0"]:not(:disabled)')) grid.querySelector<HTMLButtonElement>('button:not(:disabled)')?.setAttribute('tabindex', '0');
+    if (controller.options.mode === 'range') previewRange();
     if (restore && overlay.open) grid.querySelector<HTMLElement>('button[tabindex="0"]:not(:disabled)')?.focus();
   }
 
   function paint(): void {
     const mode = controller.options.mode ?? 'date';
+    q<HTMLButtonElement>(panel,'[data-today]').disabled = mode !== 'time' && !validDate(dateText(new Date()),controller.options);
     dateFace.hidden = mode === 'time';
     timeFace.hidden = mode !== 'time' && mode !== 'datetime';
     paintCalendar();
@@ -232,7 +329,7 @@ export function mountDate(
       controller.send(`${text}T${timeValue()}`);
       message();
       paint();
-      hours.focus();
+      if (overlay.open) hours.focus();
       return;
     }
     draftIndex = null;
@@ -318,6 +415,7 @@ export function mountDate(
       const selected = parseDate(values[0]?.slice(0, 10) ?? '');
       if (selected) { cursor = selected; view = new Date(selected.getFullYear(), selected.getMonth(), 1, 12); }
     }
+    readout.sync(values);
     motion?.sync(options, values);
     syncExpanded();
     paint();
@@ -335,6 +433,24 @@ export function mountDate(
   });
 
   controller.on(toggle, 'click', () => overlay.open ? hide() : show(0, true, 'sequence'));
+  // A preview never writes to the inputs or emits a selection.
+  function previewRange(target?: Element | null) {
+    const dates = asStrings(controller.data);
+    const anchor = dates.length === 1 || rangeTarget === 'end' ? dates[0] : rangeTarget === 'start' ? dates[1] : '';
+    const hover = target?.closest<HTMLElement>('[data-day]:enabled')?.dataset.day;
+    const bounds = anchor && hover ? [anchor, hover].sort() : null;
+    grid.querySelectorAll<HTMLElement>('[data-day]').forEach(day => {
+      const key = day.dataset.day!;
+      day.toggleAttribute('data-preview', !!bounds && key >= bounds[0] && key <= bounds[1]);
+    });
+    q(panel,'footer span').textContent = bounds ? spanLabel(bounds[0],bounds[1]) :
+      dates.length === 1 ? '終了日を選択' : dates.length === 2 ? spanLabel(dates[0],dates[1]) : '開始日を選択';
+  }
+  for (const type of ['pointerover','focusin','pointerleave','focusout']) {
+    controller.on(grid,type,event => {
+      if (controller.options.mode === 'range') previewRange(type === 'pointerleave' || type === 'focusout' ? null : event.target as Element);
+    });
+  }
   controller.on(grid, 'click', event => {
     const day = (event.target as Element).closest<HTMLElement>('[data-day]');
     if (day) chooseDate(day.dataset.day!);

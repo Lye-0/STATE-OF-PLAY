@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "index-month-calendar",
   "kind": "datepickers",
   "variant": "essential",
-  "label": "次の時間を、予約する。",
+  "label": "公開日",
   "description": "",
   "defaultValue": "2026-09-23",
   "mode": "date"

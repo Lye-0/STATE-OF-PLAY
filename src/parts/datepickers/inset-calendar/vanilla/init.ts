@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "inset-calendar",
   "kind": "datepickers",
   "variant": "inset",
-  "label": "次の時間を、予約する。",
+  "label": "開始日時",
   "description": "",
   "defaultValue": "2026-09-23T14:30",
   "mode": "datetime"

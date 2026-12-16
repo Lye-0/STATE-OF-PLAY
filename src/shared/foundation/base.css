@@ -144,3 +144,48 @@
 @media(forced-colors:active) {
   .sop-foundation[data-foundation=comboboxes] .ff-option[data-active=true] {outline:2px solid Highlight!important;outline-offset:-3px}
 }
+
+/* Calendar readouts are driven by the committed local value. */
+.sop-foundation[data-foundation=datepickers] .ff-heading{font-size:14px;gap:10px;overflow-wrap:anywhere}
+.sop-foundation[data-foundation=datepickers] .ff-eyebrow{font:12px/1.5 Arial,sans-serif;letter-spacing:.04em;white-space:nowrap}
+.sop-foundation[data-foundation=datepickers] .ff-eyebrow:empty{display:none}
+.sop-foundation .ff-readout:not([hidden]){display:flex;position:relative;align-items:center;gap:12px;min-width:0;margin:0 0 14px;color:var(--ff-ink);font-variant-numeric:tabular-nums}
+.sop-foundation .ff-readout strong{font:400 23px/1.3 Georgia,"Yu Mincho",serif}
+.sop-foundation .ff-readout small{font:12px/1.5 Arial,sans-serif}
+.sop-foundation .ff-readout button{flex:1;min-width:0;min-height:44px;border:0;color:inherit;background:transparent;padding:4px 0;transition:background-color .24s,color .24s,box-shadow .24s}
+.sop-foundation .ff-readout button:not([aria-pressed=true]):enabled:hover{background-color:color-mix(in srgb,currentColor 10%,transparent)}
+.sop-foundation .ff-readout button:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
+.sop-foundation .ff-readout button:disabled{opacity:.5}
+.sop-foundation .ff-readout[data-face=week]{gap:2px}
+.sop-foundation .ff-readout[data-face=week] button{display:grid;gap:5px;place-items:center;border-radius:4px;min-height:60px}
+.sop-foundation .ff-readout[data-face=week] b{font:500 16px/1.2 var(--ff-mono);transition:translate .28s cubic-bezier(.18,.84,.2,1)}
+.sop-foundation .ff-readout[data-face=week] button:enabled:hover b{translate:0 -2px}
+.sop-foundation .ff-readout button[data-pick][aria-pressed=true]{background:var(--ff-ink);color:var(--ff-base)}
+.sop-foundation .ff-readout[data-face=adjust]{justify-content:space-between}
+.sop-foundation .ff-readout[data-face=adjust] button{flex:0 0 44px;font-size:20px;border:1px solid var(--ff-line);border-radius:50%}
+.sop-foundation .ff-readout[data-face=adjust] button:enabled:active{box-shadow:inset 0 2px 7px #0003}
+.sop-foundation .ff-readout[data-face=leaf] strong{font-size:54px;line-height:1;letter-spacing:-.045em}
+.sop-foundation .ff-readout[data-face=leaf] i{flex:1;border-top:1px solid var(--ff-line)}
+.sop-foundation .ff-readout[data-face=span]{justify-content:space-between;flex-wrap:wrap;gap:4px 12px}
+.sop-foundation .ff-readout[data-face=span] i{display:none}
+.sop-foundation .ff-readout[data-face=orbit]{display:grid;grid-template-columns:1fr 64px;gap:2px}
+.sop-foundation .ff-readout[data-face=orbit] small{grid-area:2/1;align-self:start}
+.sop-foundation .ff-readout[data-face=orbit] i{grid-area:1/2/3/3;display:grid;justify-self:center;place-items:center;border:1px solid var(--ff-line);border-radius:50%;width:56px;height:56px;rotate:calc(360deg * var(--portion));transition:rotate .6s cubic-bezier(.22,.8,.24,1)}
+.sop-foundation .ff-readout[data-face=orbit] i::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor;translate:0 -27px;box-shadow:0 0 9px var(--ff-accent)}
+.sop-foundation .ff-readout[data-face=clock] i{position:relative;margin-left:auto;width:58px;height:58px;border-radius:50%;border:1px solid currentColor}
+.sop-foundation .ff-readout[data-face=clock] i::before,.sop-foundation .ff-readout[data-face=clock] i::after{content:"";position:absolute;bottom:50%;left:50%;width:2px;height:32%;background:currentColor;transform-origin:bottom;rotate:var(--hour);transition:rotate .38s}
+.sop-foundation .ff-readout[data-face=clock] i::after{height:43%;width:1px;rotate:var(--minute)}
+.sop-foundation[data-foundation=datepickers] .ff-calendar-grid button{font-size:13px;transition:background-color .18s,box-shadow .2s}
+.sop-foundation[data-foundation=datepickers] .ff-calendar-grid button:enabled:hover{box-shadow:inset 0 0 0 1px currentColor}
+.sop-foundation[data-foundation=datepickers] .ff-calendar-grid button[data-preview]:enabled:not([data-selected=true]){background:color-mix(in srgb,var(--ff-ink) 16%,var(--ff-panel));color:var(--ff-ink);opacity:1}
+.sop-foundation[data-foundation=datepickers] .ff-calendar footer button{font-size:12px;min-height:36px}
+.sop-foundation[data-foundation=datepickers] .ff-calendar footer span{font-size:10px;letter-spacing:.02em}
+.sop-foundation[data-foundation=datepickers] .ff-date-fields:focus-within{outline:1px solid var(--ff-ink);outline-offset:2px}
+.sop-foundation[data-foundation=datepickers] .ff-date-fields input{font-size:14px}
+.sop-foundation[data-foundation=datepickers] .ff-time-column button{min-height:40px;font-size:14px}
+@media(prefers-reduced-motion:reduce){.sop-foundation .ff-readout *,.sop-foundation .ff-readout i::before,.sop-foundation .ff-readout i::after{transition:none!important}}
+@media(forced-colors:active){.sop-foundation .ff-readout button[aria-pressed=true],.sop-foundation .ff-calendar button[data-preview]{outline:2px solid Highlight;outline-offset:-2px}}
+.sop-foundation .ff-readout button[data-pick][aria-pressed=true]:enabled:hover{box-shadow:inset 0 0 0 2px var(--ff-line)}
+.sop-foundation[data-foundation=datepickers] .ff-readout[data-face=week] button[aria-pressed=false]:enabled:hover{background-color:color-mix(in srgb,var(--ff-ink) 12%,var(--ff-base))}
+.sop-foundation[data-foundation=datepickers] .ff-readout button[data-pick]:enabled:active b{translate:0 1px}
+.sop-foundation[data-foundation=datepickers][data-paused=true] .ff-readout :is(i,button,b),.sop-foundation[data-foundation=datepickers][data-paused=true] .ff-readout i::before,.sop-foundation[data-foundation=datepickers][data-paused=true] .ff-readout i::after{transition:none}

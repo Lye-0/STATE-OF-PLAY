@@ -1,30 +1,30 @@
-import React, {useState} from 'react';
+import React from 'react';
 import HingeRailWorkflow, {type HingeRailWorkflowProps} from './HingeRailWorkflow';
 const initial: HingeRailWorkflowProps = {
-  "label": "ワークスペースの準備 / デモ",
+  "label": "展示 / デモ",
   "steps": [
     {
       "id": "name",
-      "title": "名前",
-      "description": "新しいワークスペースに、名前を付けましょう。",
+      "title": "展示",
+      "description": "入口に掲げるタイトルを決めます。",
       "fields": [
         {
           "name": "workspace",
-          "label": "ワークスペース名",
-          "placeholder": "例：Design studio",
+          "label": "展示名",
+          "placeholder": "例：木と暮らす",
           "required": true
         }
       ]
     },
     {
       "id": "note",
-      "title": "内容",
-      "description": "取り組むことを、ひとこと残す。",
+      "title": "構成",
+      "description": "作品の配置を記入できます。",
       "fields": [
         {
           "name": "note",
-          "label": "メモ",
-          "placeholder": "どんなものを作りますか？",
+          "label": "構成メモ",
+          "placeholder": "任意",
           "type": "textarea"
         }
       ]
@@ -32,11 +32,11 @@ const initial: HingeRailWorkflowProps = {
     {
       "id": "review",
       "title": "確認",
-      "description": "入力内容はデモ内だけで扱います。完了しても保存・送信はしません。"
+      "description": "項目名から修正できます。保存・送信はしません。",
+      "review": true
     }
   ]
 };
 export default function Example() {
- const [result,setResult]=useState('');
- return <><HingeRailWorkflow {...initial} onComplete={values=>setResult(JSON.stringify(values))} /><output>{result ? 'デモ完了：'+result : ''}</output></>;
+ return <HingeRailWorkflow {...initial} />;
 }

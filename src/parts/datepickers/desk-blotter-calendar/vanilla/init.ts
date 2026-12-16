@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "desk-blotter-calendar",
   "kind": "datepickers",
   "variant": "essential",
-  "label": "次の時間を、予約する。",
+  "label": "記録日",
   "description": "",
   "defaultValue": "2026-09-23",
   "mode": "date"

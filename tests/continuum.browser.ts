@@ -60,7 +60,12 @@ try{
   await p.locator('[data-calendar-toggle]').click();await p.locator('[data-month="-1"]').click();await p.waitForTimeout(25);assert.ok(await p.locator('.ct-calendar-sheet').evaluate(e=>e.getAnimations().length>0));await p.keyboard.press('Escape');assert.ok(await p.locator('[data-calendar]').isHidden());
  });
  await run('calendar ranges paint committed spans across rows and local months without UTC conversion',async()=>{
-  await mount('prism-calendar',{mode:'range',value:[],defaultValue:[],name:'period'});await p.evaluate(()=>(window as any).api.setData(['2026-09-07']));await p.locator('[data-calendar-toggle]').click();await p.locator('[data-day="2026-09-18"]').click();assert.deepEqual(await data(),['2026-09-07','2026-09-18']);await p.locator('[data-calendar-toggle]').click();assert.ok(await p.locator('.ct-range-band').count()>=2);assert.equal(await p.locator('[data-ct-date-number]').innerText(),'07 — 18');assert.deepEqual(await p.evaluate(()=>[new FormData(document.querySelector('form')!).get('period[0]'),new FormData(document.querySelector('form')!).get('period[1]')]),['2026-09-07','2026-09-18']);
+  await mount('prism-calendar',{mode:'range',value:[],defaultValue:[],name:'period'});await p.evaluate(()=>(window as any).api.setData(['2026-09-07']));await p.locator('[data-calendar-toggle]').click();const end=p.locator('[data-day="2026-09-18"]');
+  await end.hover();
+  assert.equal(await p.locator('[data-day][data-preview]').count(),12);
+  assert.equal(await p.locator('[data-calendar] footer span').innerText(),'12日間');
+  assert.deepEqual(await data(),['2026-09-07']);
+  await end.click();assert.deepEqual(await data(),['2026-09-07','2026-09-18']);await p.locator('[data-calendar-toggle]').click();assert.ok(await p.locator('.ct-range-band').count()>=2);assert.equal(await p.locator('[data-ct-date-number]').innerText(),'07 — 18');assert.deepEqual(await p.evaluate(()=>[new FormData(document.querySelector('form')!).get('period[0]'),new FormData(document.querySelector('form')!).get('period[1]')]),['2026-09-07','2026-09-18']);
   await p.evaluate(()=>(window as any).api.setData(['2026-09-28','2026-10-04']));assert.deepEqual(await data(),['2026-09-28','2026-10-04']);await p.locator('[data-month="1"]').click();assert.ok(await p.locator('[data-day="2026-10-04"]').getAttribute('data-selected')==='true');
  });
  await run('authored datetime/time panels, empty state, reset, mode changes and readOnly remain functional',async()=>{

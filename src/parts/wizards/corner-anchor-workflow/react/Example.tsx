@@ -1,30 +1,30 @@
-import React, {useState} from 'react';
+import React from 'react';
 import CornerAnchorWorkflow, {type CornerAnchorWorkflowProps} from './CornerAnchorWorkflow';
 const initial: CornerAnchorWorkflowProps = {
-  "label": "ワークスペースの準備 / デモ",
+  "label": "会場 / デモ",
   "steps": [
     {
       "id": "name",
-      "title": "名前",
-      "description": "新しいワークスペースに、名前を付けましょう。",
+      "title": "会場",
+      "description": "案内状に記載する正式名称です。",
       "fields": [
         {
           "name": "workspace",
-          "label": "ワークスペース名",
-          "placeholder": "例：Design studio",
+          "label": "会場名",
+          "placeholder": "例：西館ホール",
           "required": true
         }
       ]
     },
     {
       "id": "note",
-      "title": "内容",
-      "description": "取り組むことを、ひとこと残す。",
+      "title": "案内",
+      "description": "入口までの道順を記入できます。",
       "fields": [
         {
           "name": "note",
-          "label": "メモ",
-          "placeholder": "どんなものを作りますか？",
+          "label": "案内メモ",
+          "placeholder": "任意",
           "type": "textarea"
         }
       ]
@@ -32,11 +32,11 @@ const initial: CornerAnchorWorkflowProps = {
     {
       "id": "review",
       "title": "確認",
-      "description": "入力内容はデモ内だけで扱います。完了しても保存・送信はしません。"
+      "description": "項目名から修正できます。保存・送信はしません。",
+      "review": true
     }
   ]
 };
 export default function Example() {
- const [result,setResult]=useState('');
- return <><CornerAnchorWorkflow {...initial} onComplete={values=>setResult(JSON.stringify(values))} /><output>{result ? 'デモ完了：'+result : ''}</output></>;
+ return <CornerAnchorWorkflow {...initial} />;
 }

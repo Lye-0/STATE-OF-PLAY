@@ -12,10 +12,18 @@ for(const width of (process.env.CT_WIDTHS??'440,320').split(',').map(Number)){aw
  await p.evaluate(i=>(window as any).mount(i),i);await p.mouse.move(0,0);const h=p.locator('#host'),checks:string[]=[];
  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,r.id+' initial overflow');
  if(r.category==='wizards'){
+ const initialY=await h.locator('[data-wizard-next]').evaluate(e=>e.getBoundingClientRect().top);
  const actions=await h.locator('[data-wizard-prev],[data-wizard-next]').evaluateAll(es=>es.map(e=>({width:e.getBoundingClientRect().width,height:e.getBoundingClientRect().height,transform:getComputedStyle(e).transform})));assert.ok(actions.every(b=>b.width>=44&&b.height>=44&&b.transform==='none'),r.id+' stable touch targets');
  if(['folio-wizard','swing-board-workflow','swept-chapter-workflow'].includes(r.id)){assert.ok((await h.locator('.sg-wizard-nav button').evaluateAll(es=>es.map(e=>getComputedStyle(e).transform))).every(t=>t==='none'),r.id+' native chapter keys stay flat');}
  const next=h.locator('[data-wizard-next]'),back=h.locator('[data-wizard-prev]'),field=h.locator('[data-step-panel]:not([hidden]) input');
  await next.click();assert.equal((await get()).index,0,r.id+' required');await field.fill('Studio 2026');await field.press('Enter');await p.waitForFunction(()=>(window as any).api.getState().index===1);const area=h.locator('[data-step-panel]:not([hidden]) textarea');await area.fill('素材と操作の関係を確認');await back.click();assert.equal(await field.inputValue(),'Studio 2026');await next.click();await area.waitFor();assert.equal(await area.inputValue(),'素材と操作の関係を確認');await next.click();await p.waitForFunction(()=>(window as any).api.getState().index===2);
+ assert.equal(await h.locator('[data-review-field="workspace"]').textContent(),'Studio 2026');
+ assert.equal(await next.evaluate(e=>e.getBoundingClientRect().top),initialY,r.id+' stationary review action');
+ await h.locator('[data-edit-step="note"]').click();
+ assert.equal(await area.inputValue(),'素材と操作の関係を確認');
+ await area.fill('修正したメモ');
+ await next.click();
+ assert.equal(await h.locator('[data-review-field="note"]').textContent(),'修正したメモ');
  await p.evaluate(()=>{(window as any).completed=0;(window as any).api.update({onComplete:()=>{(window as any).completed++}})});await next.click();assert.equal((await get()).complete,true);assert.equal(await p.evaluate(()=>(window as any).completed),1);await p.evaluate(()=>(window as any).api.reset());assert.equal((await get()).index,0);assert.equal((await get()).complete,false);
  await field.fill('Validation');await p.evaluate(()=>(window as any).api.update({beforeNext:()=>new Promise(resolve=>(window as any).resolve=resolve)}));await next.click();assert.equal((await get()).busy,true);assert.ok(await next.isDisabled());await p.evaluate(()=>(window as any).resolve('入力内容をもう一度確認してください。'));await p.waitForFunction(()=>!(window as any).api.getState().busy);assert.match(await h.locator('[data-wizard-error]').innerText(),/確認/);assert.equal((await get()).index,0);await p.evaluate(()=>(window as any).api.update({beforeNext:()=>true}));await next.click();await area.waitFor();
  await update({disabled:true});assert.ok(await area.isDisabled());await update({disabled:false});

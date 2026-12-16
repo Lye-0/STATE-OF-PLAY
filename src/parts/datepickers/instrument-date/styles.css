@@ -87,3 +87,6 @@
 
 /* Rod reflections stay behind the dates as soft light, not opaque rules. */
 .sop-foundation.sop-instrument-date.sop-instrument-date .ff-calendar-grid{background:linear-gradient(90deg,transparent calc(50% - 5px),#dce8e766 50%,transparent calc(50% + 5px)) -1px 0 / calc((100% + 2px) / 7) 100% repeat-x}
+
+.sop-foundation.sop-instrument-date .ff-readout:not([hidden]) i{border-radius:0;border:0;width:55px;height:32px;rotate:none;background:repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 6px);align-items:end;justify-items:start}
+.sop-foundation.sop-instrument-date .ff-readout:not([hidden]) i::before{border-radius:0;width:3px;height:40px;translate:calc(52px * var(--portion)) 4px;transition:translate .38s;background:#164455}

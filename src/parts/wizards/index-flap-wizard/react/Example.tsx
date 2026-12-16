@@ -1,30 +1,30 @@
-import React, {useState} from 'react';
+import React from 'react';
 import IndexFlapWizard, {type IndexFlapWizardProps} from './IndexFlapWizard';
 const initial: IndexFlapWizardProps = {
-  "label": "ワークスペースの準備 / デモ",
+  "label": "索引 / デモ",
   "steps": [
     {
       "id": "name",
-      "title": "名前",
-      "description": "新しいワークスペースに、名前を付けましょう。",
+      "title": "索引",
+      "description": "索引に載せる言葉を一つ選びます。",
       "fields": [
         {
           "name": "workspace",
-          "label": "ワークスペース名",
-          "placeholder": "例：Design studio",
+          "label": "見出し",
+          "placeholder": "例：ガラス",
           "required": true
         }
       ]
     },
     {
       "id": "note",
-      "title": "内容",
-      "description": "取り組むことを、ひとこと残す。",
+      "title": "関連",
+      "description": "関連する用語を記入できます。",
       "fields": [
         {
           "name": "note",
-          "label": "メモ",
-          "placeholder": "どんなものを作りますか？",
+          "label": "関連メモ",
+          "placeholder": "任意",
           "type": "textarea"
         }
       ]
@@ -32,11 +32,11 @@ const initial: IndexFlapWizardProps = {
     {
       "id": "review",
       "title": "確認",
-      "description": "入力内容はデモ内だけで扱います。完了しても保存・送信はしません。"
+      "description": "項目名から修正できます。保存・送信はしません。",
+      "review": true
     }
   ]
 };
 export default function Example() {
- const [result,setResult]=useState('');
- return <><IndexFlapWizard {...initial} onComplete={values=>setResult(JSON.stringify(values))} /><output>{result ? 'デモ完了：'+result : ''}</output></>;
+ return <IndexFlapWizard {...initial} />;
 }

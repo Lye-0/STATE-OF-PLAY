@@ -1,30 +1,30 @@
-import React, {useState} from 'react';
+import React from 'react';
 import ExpeditionWizard, {type ExpeditionWizardProps} from './ExpeditionWizard';
 const initial: ExpeditionWizardProps = {
-  "label": "ワークスペースの準備 / デモ",
+  "label": "行先 / デモ",
   "steps": [
     {
       "id": "name",
-      "title": "名前",
-      "description": "新しいワークスペースに、名前を付けましょう。",
+      "title": "行先",
+      "description": "今回の旅で目指す場所を決めます。",
       "fields": [
         {
           "name": "workspace",
-          "label": "ワークスペース名",
-          "placeholder": "例：Design studio",
+          "label": "目的地",
+          "placeholder": "例：八ヶ岳",
           "required": true
         }
       ]
     },
     {
       "id": "note",
-      "title": "内容",
-      "description": "取り組むことを、ひとこと残す。",
+      "title": "装備",
+      "description": "持っていくものを記入できます。",
       "fields": [
         {
           "name": "note",
-          "label": "メモ",
-          "placeholder": "どんなものを作りますか？",
+          "label": "装備メモ",
+          "placeholder": "任意",
           "type": "textarea"
         }
       ]
@@ -32,11 +32,11 @@ const initial: ExpeditionWizardProps = {
     {
       "id": "review",
       "title": "確認",
-      "description": "入力内容はデモ内だけで扱います。完了しても保存・送信はしません。"
+      "description": "項目名から修正できます。保存・送信はしません。",
+      "review": true
     }
   ]
 };
 export default function Example() {
- const [result,setResult]=useState('');
- return <><ExpeditionWizard {...initial} onComplete={values=>setResult(JSON.stringify(values))} /><output>{result ? 'デモ完了：'+result : ''}</output></>;
+ return <ExpeditionWizard {...initial} />;
 }
