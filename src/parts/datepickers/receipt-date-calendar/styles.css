@@ -63,6 +63,7 @@
 .sop-foundation.sop-receipt-date-calendar.sop-receipt-date-calendar .ff-calendar-header strong{font-size:19px}
 .sop-foundation.sop-receipt-date-calendar.sop-receipt-date-calendar .ff-calendar::before{inset:6px 9px 12px}
 
-.sop-foundation.sop-receipt-date-calendar .ff-readout:not([hidden]){border-block:1px dashed currentColor;padding:9px 0}
-.sop-foundation.sop-receipt-date-calendar .ff-readout:not([hidden]) i{height:34px;margin-left:auto;max-width:90px;border:0;background:repeating-linear-gradient(90deg,currentColor 0 2px,transparent 2px 4px,currentColor 4px 5px,transparent 5px 8px)}
-.sop-foundation.sop-receipt-date-calendar .ff-readout:not([hidden]) strong{font:32px var(--ff-mono)}
+
+.sop-foundation.sop-receipt-date-calendar[data-foundation=datepickers]{--cover-paper:#fff4e2;--cover-ink:#603a29;--cover-radius:0px;--art-hover:scaleY(1.26)}
+.sop-foundation.sop-receipt-date-calendar[data-foundation=datepickers] .ff-readout[data-face=cover] button[data-open-face]{border-block:1px dashed currentColor;flex-direction:row-reverse}
+.sop-foundation.sop-receipt-date-calendar[data-foundation=datepickers] .ff-readout[data-face=cover] button[data-open-face] .ff-admit{border:0;padding-left:0}

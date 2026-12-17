@@ -29,6 +29,8 @@
 .sop-foundation.sop-signal-box-calendar.sop-signal-box-calendar .ff-calendar-grid button[data-selected=true]::after{content:"";position:absolute;top:3px;right:3px;width:4px;height:4px;border-radius:50%;background:#30203d;pointer-events:none}
 @media(forced-colors:active){.sop-foundation.sop-signal-box-calendar.sop-signal-box-calendar .ff-calendar [data-calendar-date],.sop-foundation.sop-signal-box-calendar.sop-signal-box-calendar .ff-time-picker{background:Canvas;color:CanvasText;border-color:ButtonText}.sop-foundation.sop-signal-box-calendar.sop-signal-box-calendar .ff-calendar-grid button[data-selected=true]::after{display:none}}
 
-.sop-foundation.sop-signal-box-calendar .ff-readout:not([hidden]) i{width:55px;height:26px;border-radius:3px;rotate:none;justify-items:start;background:repeating-linear-gradient(90deg,#af93bd52 0 9px,transparent 9px 11px)}
-.sop-foundation.sop-signal-box-calendar .ff-readout:not([hidden]) i::before{translate:calc(var(--portion) * 44px) 0;border-radius:2px;background:#e6c2ff;height:24px;transition:translate .42s}
-.sop-foundation.sop-signal-box-calendar .ff-readout:not([hidden]) strong{font:19px var(--ff-mono)}
+
+.sop-foundation.sop-signal-box-calendar[data-foundation=datepickers]{--cover-paper:#191922;--cover-ink:#ffe0a9;--cover-art:#be9dc8;--cover-type:500 21cqi/1 var(--ff-mono);--cover-radius:4px;--art-hover:scaleX(.94)}
+.sop-foundation.sop-signal-box-calendar[data-foundation=datepickers] .ff-readout[data-face=cover] button[data-open-face]{border-top:5px solid #ab82bd}
+
+.sop-foundation.sop-signal-box-calendar[data-foundation=datepickers][data-date-mode] .ff-readout[data-face=cover] button[data-open-face] b{font-size:17cqi}

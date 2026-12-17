@@ -96,6 +96,93 @@ function spanLabel(a: string, b: string) {
   return `${spanDays(a,b)}日間`;
 }
 
+// Only formatted date parts and numeric geometry enter the artwork. The input
+// remains native and the entire illustrated face is a second calendar trigger.
+const covers = new Set([
+  'aperture','aurora','copper','lunette','orbit-date','prism','mercury','tide','instrument-date','signal-box',
+  'ceramic','desk-blotter','folio-date','letterpress-month','perpetual-desk','petal-month','receipt-date','velvet','appointment-card',
+]);
+const clocks = new Set(['botanical','dial-caption','slotted-time']);
+const monthNames = 'JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC'.split(' ');
+function calendarCover(style:string,date:Date|null,time:string) {
+  const day = date?.getDate() ?? 1, month = date?.getMonth() ?? 0;
+  const count = date ? new Date(date.getFullYear(),month+1,0).getDate() : 31;
+  const [h,m] = time.split(':').map(Number);
+  const fraction = date ? (day-1)/count : (h*60+m)/1440;
+  const angle = fraction*360;
+  const weekday = date ? weekdays[weekIndex(date)]+'曜日' : '';
+  const title = date ? `${monthNames[month]}  /  ${date.getFullYear()}` : h<12 ? 'AM' : 'PM';
+  const ticks = (n:number,r:number,major:number) => Array.from({length:n},(_,i)=>
+    `<path transform="rotate(${i*360/n})" d="M0 -${r}v${i%major?3:8}" opacity="${i%major?.45:1}"/>`).join('');
+  const svg = (body:string,box='-60 -60 120 120') =>
+    `<svg aria-hidden="true" viewBox="${box}" fill="none" stroke="currentColor" stroke-width="1">${body}</svg>`;
+  const repeat = (n:number,fn:(i:number)=>string) => Array.from({length:n},(_,i)=>fn(i)).join('');
+  const numeral = `<b>${date?pad(day):time}</b>`;
+  const label = `<span>${title}</span>`;
+  const caption = `<small>${weekday}${date && time && !['appointment-card','prism','signal-box'].includes(style)?' · '+time:''}</small>`;
+  const type = `<span class="ff-imprint">${label}${numeral}${caption}</span>`;
+  switch(style) {
+    case 'aperture':
+      return type+svg(`<circle r="56"/>${ticks(48,52,4)}<g transform="rotate(${angle})">${repeat(8,i=>`<path transform="rotate(${45*i})" d="M-15 -13L-34 18A39 39 0 0 1-37 -11L0 -20Z" fill="currentColor" fill-opacity="${.08+i*.048}"/>`)}<circle cy="-48" r="3" fill="currentColor"/></g>`);
+    case 'copper':
+      return svg(`${repeat(12,i=>`<ellipse rx="51" ry="23" transform="rotate(${15*i+angle/4})" opacity=".58"/>`)}<circle r="55"/><circle r="17"/><circle cy="-55" r="3" fill="currentColor" transform="rotate(${angle})"/>`)+type;
+    case 'orbit-date':
+      return svg(`<g transform="rotate(-26)">${repeat(4,i=>`<ellipse rx="${37+i*15}" ry="${12+i*7}" opacity="${.35+i*.17}"/>`)}<circle r="14" fill="currentColor"/><circle cx="${82*Math.cos(angle*Math.PI/180)}" cy="${33*Math.sin(angle*Math.PI/180)}" r="5" fill="currentColor"/></g>`,'-90 -65 180 130')+type;
+    case 'aurora':
+    case 'tide': {
+      const tide = style==='tide';
+      if (tide) return type + svg(repeat(13,i=>
+        `<path d="M0 ${74+i*3} Q77 ${22+i*6} 162 ${68+i*3} T332 ${38+i*5}" opacity="${1-i*.064}"/>`)+
+        `<path transform="translate(${163+fraction*116} 16)" d="M-18 28H18L10 35H-11Z M0 0V25H-13Z M4 8V25H14Z" fill="currentColor"/>`,'0 0 320 105');
+      const waves = repeat(16,i=>{
+        const y= 24+i*3;
+        return `<path d="M-8 ${y} Q55 ${y-30+18*Math.sin(i*.14+angle/50)} 112 ${y} T232 ${y} T352 ${y}" opacity="${.8-i*.036}"/>`;
+      });
+      return type+svg(`<circle cx="${142+fraction*145}" cy="38" r="16" fill="currentColor" opacity=".88"/>${waves}`,'0 0 320 105');
+    }
+    case 'lunette': {
+      const phase = ((Date.UTC(date!.getFullYear(),month,day)-Date.UTC(2000,0,6))/86400000/29.53059%1+1)%1;
+      const width = 36*Math.cos(phase*Math.PI*2);
+      return svg(`<circle r="47" stroke-dasharray="1 4"/><circle r="36" opacity=".4"/><path d="M0 -36A36 36 0 0 ${phase<.5?1:0} 0 36A${Math.abs(width)} 36 0 0 ${(width>0)===(phase>=.5)?1:0} 0 -36" fill="currentColor"/>`)+type;
+    }
+    case 'mercury':
+    case 'instrument-date':
+      return `<span class="ff-instrument">${label}${numeral}${caption}</span>`+svg(repeat(count,i=>{
+        const x=5+i*290/(count-1);
+        const size=style==='mercury'?6+24*Math.exp(-((i-day+1)**2)/13):i%5===0?21:9;
+        return `<path d="M${x} 36v-${i===day-1?35:size}" stroke-width="${i===day-1?4:1.5}" opacity="${i===day-1?1:.5}"/>`;
+      }),'0 0 300 40');
+    case 'botanical':
+      return type+svg(`<path d="M-42 55Q-18 -29 41 -49"/>${repeat(7,i=>`<path transform="translate(${-37+i*10} ${42-i*14}) rotate(${i%2?-46:63})" d="M0 0Q-19 -21 0 -38Q17 -16 0 0" fill="currentColor" opacity="${.2+((i+h)%7)/10}"/>`)}`);
+    case 'dial-caption':
+      return svg(`<circle r="57"/>${ticks(60,52,5)}<path d="M0 0V-25" transform="rotate(${h*30+m/2})" stroke-width="4"/><path d="M0 5V-43" transform="rotate(${m*6})" stroke-width="2"/><circle r="3" fill="currentColor"/>`)+type;
+    case 'slotted-time':
+      return `<span class="ff-drums">${time.split('').map(c=>c===':'?':':`<b>${c}</b>`).join('')}</span>`;
+    case 'prism':
+      return svg(repeat(8,i=>`<path d="M0 -54L48 33H-48Z" transform="rotate(${angle*.12+i*4}) scale(${1-i*.08})" opacity="${1-i*.08}"/>`))+
+        `<span class="ff-imprint">${label}<b>${time}</b><small>${month+1}月${day}日　${weekday}</small></span>`;
+    case 'signal-box':
+      return `<span class="ff-imprint">${label}<b>${time}</b><small>${month+1}月${day}日　${weekday}</small></span>`+
+        svg(`<rect x="-22" y="-55" width="44" height="110" rx="21"/>${repeat(3,i=>`<circle cy="${i*33-33}" r="12" fill="currentColor" opacity="${Math.floor(h/8)===i?1:.16}"/>`)}`);
+    case 'appointment-card':
+      return `<span class="ff-imprint">${label}<b>${month+1} / ${day}</b>${caption}</span><span class="ff-admit">${h<12?'AM':'PM'}<b>${time}</b></span>`;
+    case 'velvet':
+    case 'receipt-date':
+      return `<span class="ff-stub">${label}${numeral}</span><span class="ff-admit">${caption}${time?`<b>${time}</b>`:''}${svg(repeat(32,i=>`<path d="M${i*4+2} 0v22" stroke-width="${1+(i*day%7)%3}"/>`),'0 0 128 22')}</span>`;
+    case 'petal-month':
+    case 'ceramic':
+      return type+svg(repeat(style==='ceramic'?9:12,i=>style==='ceramic'?
+        `<ellipse rx="${9+5*i}" ry="${6+4*i}" transform="rotate(${angle/2+i*7})" opacity=".65"/>`:
+        `<ellipse cx="0" cy="-26" rx="13" ry="27" transform="rotate(${angle+30*i})" fill="currentColor" fill-opacity=".09"/>`));
+    case 'desk-blotter':
+      return type+svg(repeat(count,i=>`<rect x="${(i%7)*14}" y="${Math.floor(i/7)*14}" width="10" height="10" rx="1" fill="currentColor" opacity="${i===day-1?1:i<day?.45:.14}"/>`),'0 0 96 68');
+    case 'perpetual-desk':
+      return `<span class="ff-drums"><b>${pad(day)[0]}</b><b>${pad(day)[1]}</b></span><span>${label}${caption}</span>`;
+    default:
+      return `${numeral}<span class="ff-colophon">${label}${caption}</span>`;
+  }
+}
+
 function dateReadout(controller: Core, id: string, fields: HTMLElement) {
   const face = document.createElement('div');
   face.className = 'ff-readout';
@@ -103,8 +190,6 @@ function dateReadout(controller: Core, id: string, fields: HTMLElement) {
   controller.cleanup(() => face.remove());
   const style = id.replace(/-calendar$/, '');
   const week = ['open-week','stone-grid','folded-month','rail-date','stamp-grid','calendar-placket','index-month'].includes(style);
-  const leaf = ['perpetual-desk','letterpress-month','desk-blotter','folio-date','receipt-date','petal-month','lunette','ceramic','velvet'].includes(style);
-  const orbit = ['orbit-date','aperture','mercury','instrument-date','aurora','copper','prism','tide','signal-box'].includes(style);
   const adjust = ['nixie','recessed-date','folio','stitched-planner','lgc-datepickers-lens'].includes(style);
   const ruler = ['instrument-date','signal-box','mercury','tide','rail-date'].includes(style);
   const period = ['blueprint','obsidian','stepped-date','two-leaf'].includes(style);
@@ -177,10 +262,28 @@ function dateReadout(controller: Core, id: string, fields: HTMLElement) {
     const iso = values[0]?.slice(0,10) ?? '';
     const date = parseDate(iso);
     shortcuts(values,date);
-    const design = mode === 'range' ? 'span' : mode === 'time' ?
-      (['botanical','slotted-time'].includes(style) ? 'clock' : '') :
-      week ? 'week' : leaf ? 'leaf' : orbit ? 'orbit' : adjust ? 'adjust' : '';
-    face.hidden = !design || (design === 'clock' ? !parseTime(iso) : !date);
+    const cover = mode === 'time' ? clocks.has(style) && !!parseTime(iso) :
+      mode !== 'range' && !!date && covers.has(style);
+    if (cover) {
+      face.hidden = false;
+      face.dataset.face = 'cover';
+      if (previous !== 'cover') face.innerHTML = '<button type="button" data-open-face></button>';
+      const button = q<HTMLButtonElement>(face,'button');
+      const time = parseTime(mode === 'datetime' ? values[0].slice(11) : mode === 'time' ? iso : '') ?? '';
+      const key = values[0];
+      if (button.dataset.value !== key) {
+        button.dataset.value = key;
+        button.innerHTML = calendarCover(style,date,time);
+        button.setAttribute('aria-label',key + ' を変更');
+      }
+      button.disabled = !!disabled || !!readOnly;
+      const eyebrow = controller.root.querySelector<HTMLElement>('.ff-heading .ff-eyebrow');
+      if (eyebrow) eyebrow.textContent = '';
+      previous = 'cover';
+      return;
+    }
+    const design = mode === 'range' ? 'span' : mode === 'time' ? '' : week ? 'week' : adjust ? 'adjust' : '';
+    face.hidden = !design || !date;
     const weekday = date ? weekdays[weekIndex(date)] + '曜日' : '';
     const eyebrow = controller.root.querySelector<HTMLElement>('.ff-heading .ff-eyebrow');
     if (eyebrow) eyebrow.textContent = face.hidden ? weekday : '';
@@ -190,30 +293,38 @@ function dateReadout(controller: Core, id: string, fields: HTMLElement) {
       face.innerHTML = design === 'week' ?
         Array.from(weekdays, day => `<button type="button" data-pick><small>${day}</small><b></b></button>`).join('') :
         design === 'adjust' ? '<button type="button" data-pick aria-label="前日">−</button><strong></strong><button type="button" data-pick aria-label="翌日">＋</button>' :
-        '<strong></strong><small></small><i aria-hidden="true"></i>';
+        period ? '<button type="button" data-edge="0"></button><strong></strong><button type="button" data-edge="1"></button>' :
+        '<strong></strong><small></small>';
+      if (design === 'week') {
+        const mast = document.createElement('div');
+        mast.className = 'ff-week-mast';
+        face.prepend(mast);
+      }
       previous = design;
-    }
-    if (design === 'clock') {
-      const [hour,minute] = iso.split(':').map(Number);
-      face.style.setProperty('--hour', (hour % 12 * 30 + minute / 2) + 'deg');
-      face.style.setProperty('--minute', minute * 6 + 'deg');
-      q(face,'strong').textContent = hour < 12 ? '午前' : '午後';
-      return;
     }
     if (!date) return;
     const day = date.getDate(), month = date.getMonth()+1;
-    const last = new Date(date);
-    last.setMonth(month,0);
-    face.style.setProperty('--portion', String(day / last.getDate()));
     if (design === 'span') {
       const end = parseDate(values[1] ?? '');
       q(face,'strong').textContent = end ? spanLabel(iso,values[1]) : '終了日を選択';
-      q(face,'small').textContent = end ? weekday + ' → ' + weekdays[weekIndex(end)] + '曜日' : weekday + 'から';
-    } else if (design === 'leaf' || design === 'orbit') {
-      q(face,'strong').textContent = design === 'leaf' ? pad(day) : weekday;
-      q(face,'small').textContent = design === 'leaf' ? month + '月  /  ' + weekday : month + '月  ' + day + '日';
+      if (!period) {
+        q(face,'small').textContent = end ? weekday + ' → ' + weekdays[weekIndex(end)] + '曜日' : weekday + 'から';
+        return;
+      }
+      face.querySelectorAll<HTMLButtonElement>('[data-edge]').forEach((button,i)=>{
+        const value = i ? end : date;
+        button.disabled = !!disabled || !!readOnly;
+        button.setAttribute('aria-label',(i?'終了日':'開始日') + (value ? dateText(value) : 'を選択'));
+        button.innerHTML = value ?
+          `<span>${monthNames[value.getMonth()]}</span><b>${pad(value.getDate())}</b><small>${weekdays[weekIndex(value)]}曜日</small>` : '＋';
+      });
     } else {
-      if (design === 'adjust') q(face,'strong').textContent = weekday;
+      if (design === 'week') {
+        const mast = q(face,'.ff-week-mast');
+        mast.innerHTML = `<b>${monthNames[month-1]}</b><span>${date.getFullYear()}</span><strong>${month}月${day}日</strong>`;
+      } else {
+        q(face,'strong').innerHTML = `<b>${pad(month)}.${pad(day)}</b><small>${weekday}</small>`;
+      }
       face.querySelectorAll<HTMLButtonElement>('[data-pick]').forEach((button,i) => {
         const target = new Date(date);
         target.setDate(day + (design === 'week' ? i - weekIndex(date) : i ? 1 : -1));
@@ -252,6 +363,18 @@ export function mountDate(
   if (motion) controller.cleanup(() => motion.destroy());
   const readout = dateReadout(controller, config.id, q(root,'.ff-date-fields'));
   controller.on(readout.face, 'click', event => {
+    const edge = (event.target as Element).closest<HTMLButtonElement>('[data-edge]');
+    if (edge) {
+      const end = edge.dataset.edge === '1';
+      show(end ? 1 : 0,true,end ? 'end' : 'start');
+      returnFocus = edge;
+      return;
+    }
+    const cover = (event.target as Element).closest<HTMLButtonElement>('[data-open-face]');
+    if (cover) {
+      if (overlay.open) hide(); else { show(); returnFocus = cover; }
+      return;
+    }
     const button = (event.target as Element).closest<HTMLButtonElement>('[data-pick]');
     if (!button?.dataset.pick || button.disabled) return;
     returnFocus = button;
@@ -319,8 +442,83 @@ export function mountDate(
   let rangeTarget: 'start' | 'end' | 'sequence' = 'sequence';
   let returnFocus: HTMLElement = toggle;
   let draftIndex: number | null = null;
-  const overlay = makeOverlay(controller, panel, toggle, 'bottom', q<HTMLElement>(root, '.ff-date-fields'), undefined, () => hide());
+  const overlay = makeOverlay(controller, panel, toggle, 'bottom', q<HTMLElement>(root, '.ff-date-fields'), undefined, () => hide(), readout.tools);
   let lastMode = controller.options.mode ?? 'date';
+
+  // Keep the month index in the same footprint as the six weeks. Browsing
+  // never commits a value, including when a range selection is half finished.
+  const heading = q<HTMLElement>(dateFace,'[data-month-title]');
+  const switcher = document.createElement('button');
+  switcher.type = 'button';
+  switcher.className = 'ff-month-switch';
+  switcher.setAttribute('aria-expanded','false');
+  heading.replaceChildren(switcher);
+  const months = document.createElement('div');
+  months.className = 'ff-month-index';
+  months.id = panel.id + '-months';
+  months.hidden = true;
+  switcher.setAttribute('aria-controls',months.id);
+  dateFace.append(months);
+  controller.cleanup(() => {months.remove(); switcher.remove();});
+  let year = view.getFullYear();
+  function monthHeading() {
+    const expanded = !months.hidden;
+    dateFace.toggleAttribute('data-browsing',expanded);
+    switcher.setAttribute('aria-expanded',String(expanded));
+    switcher.textContent = expanded ? year + '年' : `${view.getFullYear()} / ${pad(view.getMonth()+1)}`;
+    switcher.setAttribute('aria-label',switcher.textContent + (expanded ? ' 日付に戻る' : ' 年月を選択'));
+    for (const arrow of dateFace.querySelectorAll<HTMLButtonElement>('[data-month]')) {
+      arrow.setAttribute('aria-label',(arrow.dataset.month === '1' ? '次の' : '前の') + (expanded ? '年' : '月'));
+    }
+  }
+  function paintMonths() {
+    monthHeading();
+    const selected = asStrings(controller.data).map(value=>value.slice(0,7));
+    months.innerHTML = Array.from({length:12},(_,i)=>{
+      const key = String(year).padStart(4,'0') + '-' + pad(i+1);
+      const current = view.getFullYear() === year && view.getMonth() === i;
+      const blocked = (controller.options.minDate ?? '').slice(0,7) > key ||
+        !!controller.options.maxDate && controller.options.maxDate.slice(0,7) < key;
+      return `<button type="button" data-jump="${i}" aria-label="${year}年${i+1}月" aria-pressed="${current}" ${blocked?'disabled':''}><b>${pad(i+1)}</b><small>${['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'][i]}</small>${selected.includes(key)?'<i></i>':''}</button>`;
+    }).join('');
+  }
+  function closeMonths() {
+    if (months.hidden) return;
+    months.hidden = true;
+    monthHeading();
+  }
+  controller.on(switcher,'click',()=>{
+    if (!months.hidden) { closeMonths(); return; }
+    months.hidden = false;
+    year = view.getFullYear();
+    paintMonths();
+    months.querySelector<HTMLElement>('[aria-pressed=true]:enabled')?.focus({preventScroll:true});
+  });
+  controller.on(months,'click',event=>{
+    const button = (event.target as Element).closest<HTMLButtonElement>('[data-jump]:enabled');
+    if (!button) return;
+    const target = new Date(year,Number(button.dataset.jump),1,12);
+    const direction = target < view ? -1 : 1;
+    const day = cursor.getDate();
+    cursor = new Date(target);
+    cursor.setDate(Math.min(day,new Date(year,target.getMonth()+1,0).getDate()));
+    view = target;
+    closeMonths();
+    paint();
+    motion?.turn(direction);
+    (grid.querySelector<HTMLElement>('[tabindex="0"]:enabled') ?? switcher).focus({preventScroll:true});
+  });
+  controller.on(months,'keydown',event=>{
+    const key = event as KeyboardEvent;
+    const deltas:Record<string,number> = {ArrowLeft:-1,ArrowRight:1,ArrowUp:-3,ArrowDown:3};
+    const delta = deltas[key.key];
+    if (!delta) return;
+    key.preventDefault();
+    for (let index = Number((key.target as HTMLElement).dataset.jump)+delta; index>=0 && index<12; index+=delta) {
+      const button = months.querySelector<HTMLButtonElement>(`[data-jump="${index}"]:enabled`);
+      if (button) {button.focus();break;}
+    }
+  });
 
   function message(text = '', index?: number): void {
     status.textContent = text;
@@ -335,8 +533,9 @@ export function mountDate(
   }
 
   function hide(restoreFocus = false): void {
+    closeMonths();
     overlay.hide(); motion?.hide(); syncExpanded();
-    if (restoreFocus) returnFocus.focus();
+    if (restoreFocus) (returnFocus.isConnected && !returnFocus.closest('[hidden]') ? returnFocus : toggle).focus({preventScroll:true});
   }
 
   function timeValue(): string {
@@ -348,8 +547,13 @@ export function mountDate(
     const [selectedHour, selectedMinute] = timeValue().split(':').map(Number);
     const make = (kind: 'hour' | 'minute', count: number, selected: number) =>
       Array.from({ length: count }, (_, number) => `<button type="button" role="option" tabindex="-1" id="${panel.id}-${kind}-${number}" data-time-${kind}="${number}" aria-selected="${number === selected}">${pad(number)}</button>`).join('');
-    hours.innerHTML = make('hour', 24, selectedHour);
-    minutes.innerHTML = make('minute', 60, selectedMinute);
+    for (const [list,kind,count,selected] of [[hours,'hour',24,selectedHour],[minutes,'minute',60,selectedMinute]] as const) {
+      if (!list.childElementCount) list.innerHTML = make(kind,count,selected);
+      else if (list.children[selected].getAttribute('aria-selected') !== 'true') {
+        list.querySelector('[aria-selected=true]')?.setAttribute('aria-selected','false');
+        list.children[selected].setAttribute('aria-selected','true');
+      }
+    }
     hours.setAttribute('aria-activedescendant', `${panel.id}-hour-${selectedHour}`);
     minutes.setAttribute('aria-activedescendant', `${panel.id}-minute-${selectedMinute}`);
     q(panel, '[data-time-reading]').textContent = `${pad(selectedHour)}:${pad(selectedMinute)}`;
@@ -371,7 +575,7 @@ export function mountDate(
     const offset = (start.getDay() + 6) % 7;
     const values = asStrings(controller.data).map(value => value.slice(0, 10));
     const today = dateText(new Date());
-    q(panel, '[data-month-title]').textContent = `${view.getFullYear()} / ${pad(view.getMonth() + 1)}`;
+    monthHeading();
     grid.innerHTML = Array.from({ length: 6 }, (_, row) =>
       `<div role="row">${Array.from({ length: 7 }, (_, column) => {
         const day = new Date(start);
@@ -561,7 +765,14 @@ export function mountDate(
   }
   for (const type of ['pointerover','focusin','pointerleave','focusout']) {
     controller.on(grid,type,event => {
-      if (controller.options.mode === 'range') previewRange(type === 'pointerleave' || type === 'focusout' ? null : event.target as Element);
+      if (controller.options.mode !== 'range') {
+        const day = type === 'pointerleave' || type === 'focusout' ? null :
+          parseDate((event.target as Element).closest<HTMLElement>('[data-day]:enabled')?.dataset.day ?? '');
+        const label = q(panel,'footer span');
+        label.textContent = day ? `${day.getMonth()+1}月${day.getDate()}日 (${weekdays[weekIndex(day)]})` : '日付を選択';
+        return;
+      }
+      previewRange(type === 'pointerleave' || type === 'focusout' ? null : event.target as Element);
     });
   }
   controller.on(grid, 'click', event => {
@@ -570,6 +781,11 @@ export function mountDate(
   });
   panel.querySelectorAll<HTMLButtonElement>('[data-month]').forEach(button => controller.on(button, 'click', () => {
     const direction = Number(button.dataset.month);
+    if (!months.hidden) {
+      year = Math.min(9999,Math.max(100,year + direction));
+      paintMonths();
+      return;
+    }
     view = new Date(view.getFullYear(), view.getMonth() + direction, 1, 12);
     cursor = new Date(view);
     paint();
@@ -643,7 +859,11 @@ export function mountDate(
   });
   controller.on(document, 'keydown', event => {
     const key = event as KeyboardEvent;
-    if (key.key === 'Escape' && overlay.open) { key.preventDefault(); key.stopPropagation(); hide(true); }
+    if (key.key === 'Escape' && overlay.open) {
+      key.preventDefault();
+      key.stopPropagation();
+      if (!months.hidden) {closeMonths(); switcher.focus();} else hide(true);
+    }
   }, { capture: true });
 
   controller.show = () => show(0, true, 'sequence');

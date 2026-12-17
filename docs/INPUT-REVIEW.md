@@ -59,58 +59,60 @@
 
 ## 日時選択
 
+[一覧 1〜25](dates-01.webp) ・ [一覧 26〜50](dates-02.webp)（表と同じ順、幅386pxの検査用画面）
+
 | ID | 分類 | 判断 | 着眼点 |
 | --- | --- | --- | --- |
-| `aperture-calendar` | A | 微調整 | 絞りと曜日を残し矢印操作で日付セルを保つ |
-| `appointment-card-calendar` | A | 維持 | 日時の一行入力と直接編集を優先 |
-| `aurora-calendar` | A | 微調整 | 光の弧と曜日を残し月内のフォーカスを安定させる |
-| `blueprint-calendar` | A | 部分再設計 | 設計期間を同じ日数ずつ前後に移す |
-| `botanical-calendar` | A | 部分再設計 | 時計に当該時の15分刻みの候補を添える |
-| `calendar-placket` | A | 維持 | 前立て状の七曜を直接使えるため追加列を避ける |
-| `ceramic-calendar` | A | 維持 | 大きな日と余白の釣り合いを維持 |
-| `clear-date-calendar` | B | 微調整 | 日付だけを入力する最短の構成を保つ |
-| `compact-schedule-calendar` | B | 微調整 | 小型の会議日欄ではカレンダー内の移動だけ改善 |
-| `copper-calendar` | A | 微調整 | 金属の輪と日付の読み順を維持 |
-| `desk-blotter-calendar` | A | 部分再設計 | 記録を月初・月末へ送る |
-| `dial-caption-calendar` | A | 部分再設計 | 文字盤で現在の時を保ち分だけ選び直す |
-| `essential-calendar` | B | 維持 | 日付の基本フォームの簡潔さを保持 |
-| `folded-month-calendar` | A | 部分再設計 | 折り畳んだ一週間ごとに移動 |
-| `folio-calendar` | A | 維持 | 前後一日をめくる手帳の操作を維持 |
-| `folio-date-calendar` | A | 維持 | 左右に分けた年月と日をそのまま読む |
-| `form-date-calendar` | B | 維持 | 生年月日は短期移動より直接入力を優先 |
-| `index-month-calendar` | A | 部分再設計 | 索引の曜日を保ったまま週を送る |
-| `inset-calendar` | B | 維持 | 時刻まで一行で読める窓を維持 |
-| `instrument-date` | A | 部分再設計 | 計器の針と日付をスライダーで連動 |
-| `letterpress-month` | A | 部分再設計 | 発行日を月の端に揃える |
-| `lgc-datepickers-lens` | A | 維持 | レンズ両端の前日・翌日操作を活かす |
-| `lgc-datepickers-mist` | B | 維持 | 暗い予約面は一行に保つ |
-| `lunette-calendar` | A | 維持 | 半月の中央に大きく日を置く構図を維持 |
-| `mercury-calendar` | A | 部分再設計 | 球体の位置を月内の目盛りで操作 |
-| `nixie-calendar` | A | 維持 | 数値管の左右キーで微調整できるので維持 |
-| `obsidian-calendar` | A | 部分再設計 | 比較期間を年越しでも同じ長さで送る |
-| `open-week-calendar` | A | 部分再設計 | 曜日を保ち前週・翌週に移る |
-| `orbit-date-calendar` | A | 維持 | 公転する一点の見やすさを優先 |
-| `paper-calendar` | B | 維持 | 開始時刻の直接入力を優先 |
-| `perpetual-desk-calendar` | A | 部分再設計 | 卓上の札を月の両端に切り替える |
-| `petal-month-calendar` | A | 維持 | 日付を包む花びらの非対称性を残す |
-| `plain-booking-calendar` | B | 維持 | 予約日の入力と展開の二択を保つ |
-| `prism-calendar` | A | 維持 | 上映時刻と立体表示を一緒に読める幅を維持 |
-| `rail-date-calendar` | A | 部分再設計 | 乗車日の七曜と一か月の目盛りを使い分ける |
-| `receipt-date-calendar` | A | 部分再設計 | 利用日を締め日に揃える月末操作を追加 |
-| `recessed-date-calendar` | A | 維持 | 凹面両端の前日・翌日を保持 |
-| `signal-box-calendar` | A | 部分再設計 | 信号の位置と出発日が連動し時刻は保持 |
-| `slate-calendar` | B | 維持 | 対象期間の二つの入力を優先 |
-| `slotted-time-calendar` | A | 部分再設計 | 集合時刻を同じ時間内で15分刻みに選ぶ |
-| `soft-calendar` | B | 維持 | 利用日数と両端の日付を一緒に読む構成を保持 |
-| `soft-event-calendar` | B | 維持 | 柔らかい一行の入力面を維持 |
-| `stamp-grid-calendar` | A | 維持 | スタンプを直接押せる一週間の構成を維持 |
-| `stepped-date-calendar` | A | 部分再設計 | 集計期間を長さを変えず移動 |
-| `stitched-planner` | A | 部分再設計 | 手帳の一日送りと一週間送りを併用 |
-| `stone-grid-calendar` | A | 維持 | 石の七曜を直接押す操作を維持 |
-| `tide-calendar` | A | 部分再設計 | 出航時刻を保ったまま日付と水位を調整 |
-| `two-leaf-calendar` | A | 部分再設計 | 左右の期間を一組で前後へ送る |
-| `velvet-calendar` | A | 維持 | 布の反射と大きな日付を優先 |
-| `warm-journal-calendar` | B | 維持 | 日記の日付は題名を邪魔しない一行を維持 |
+| `aperture-calendar` | A | 全面再設計 | 日付と連動する絞り羽根と回転目盛りを撮影日の操作面に |
+| `appointment-card-calendar` | A | 全面再設計 | 来店日と時刻を左右に分けた予約票に変更 |
+| `aurora-calendar` | A | 全面再設計 | 出発日に合わせて光点が移動する空と波状の光を一面に配置 |
+| `blueprint-calendar` | A | 全面再設計 | 図面上の寸法線に見立てた期間。両端からそれぞれ編集できる |
+| `botanical-calendar` | A | 全面再設計 | 水やり時刻を大きく、葉の濃淡を時に連動させた |
+| `calendar-placket` | A | 部分再設計 | 締切を左から追う罫線の一週間と月見出し |
+| `ceramic-calendar` | A | 全面再設計 | 焼成日を丸い器と重なる釉薬の線で表現 |
+| `clear-date-calendar` | B | 微調整 | 白い記入欄と濃い緑の展開キーで操作位置を分離 |
+| `compact-schedule-calendar` | B | 微調整 | 短い会議欄に曜日と左の目印を添える |
+| `copper-calendar` | A | 全面再設計 | 銅の刻印を左に置き、日付を右揃えにする |
+| `desk-blotter-calendar` | A | 全面再設計 | 月内の経過を原稿用紙状の升目に表示 |
+| `dial-caption-calendar` | A | 全面再設計 | 大きなアナログ時計とデジタル時刻を並べ、直接編集は下に集約 |
+| `essential-calendar` | B | 微調整 | 小型フォームの入力と展開を細い仕切りで区別 |
+| `folded-month-calendar` | A | 部分再設計 | 折ったカードを週単位で並べて発行日を選ぶ |
+| `folio-calendar` | A | 部分再設計 | 読了日を本の扉のような二重罫で囲み、左右から送る |
+| `folio-date-calendar` | A | 全面再設計 | 日を斜体で右に大きく組んだ取材記録 |
+| `form-date-calendar` | B | 微調整 | 生年月日は長距離の年月移動と直接入力を重視 |
+| `index-month-calendar` | A | 部分再設計 | 月の見出し帯と押せる索引の一週間 |
+| `inset-calendar` | B | 微調整 | 日付と時刻の長い値に一行を確保 |
+| `instrument-date` | A | 全面再設計 | 月の日数に合わせた定規の目盛りと選択日を対応させる |
+| `letterpress-month` | A | 全面再設計 | 赤い小見出しと大きな日付を縦罫で対比 |
+| `lgc-datepickers-lens` | A | 部分再設計 | 光沢のあるカプセルに日付と曜日を入れ前後に送る |
+| `lgc-datepickers-mist` | B | 微調整 | 曇りガラスの丸い操作部を維持し月移動を短縮 |
+| `lunette-calendar` | A | 全面再設計 | 観測日の月相の概算を半円の夜空に表示 |
+| `mercury-calendar` | A | 全面再設計 | 当日の近くで膨らむ目盛りを縦置きに |
+| `nixie-calendar` | A | 部分再設計 | 稼働日の数字を光らせた計器と前後キー |
+| `obsidian-calendar` | A | 全面再設計 | 展示初日と最終日を斜めに分けて直接指定 |
+| `open-week-calendar` | A | 部分再設計 | 余白のある週の中で訪問日を円で囲む |
+| `orbit-date-calendar` | A | 全面再設計 | 公転する点と打ち上げ日を左右に配置 |
+| `paper-calendar` | B | 微調整 | 時刻入力の数字を主役にした紙面 |
+| `perpetual-desk-calendar` | A | 全面再設計 | 卓上の二桁のフリップ表示に月と曜日を併記 |
+| `petal-month-calendar` | A | 全面再設計 | 花びらの角度と日を連動させる |
+| `plain-booking-calendar` | B | 微調整 | 曜日が分かる予約用の一行に整理 |
+| `prism-calendar` | A | 全面再設計 | 上映時刻を主役に重なる三角形と日付を配置 |
+| `rail-date-calendar` | A | 部分再設計 | 乗車週を時刻表のような罫で整理し、月内の移動も可能に |
+| `receipt-date-calendar` | A | 全面再設計 | 利用日とバーコードを左右に置く領収票 |
+| `recessed-date-calendar` | A | 部分再設計 | 点検日と曜日を凹面に刻み左右に前後キーを置く |
+| `signal-box-calendar` | A | 全面再設計 | 出発時刻を一番大きくし、時間帯を縦の信号で表示 |
+| `slate-calendar` | B | 微調整 | 対象期間の長さと日付の編集欄を分離 |
+| `slotted-time-calendar` | A | 全面再設計 | 時刻を四つの回転板に分け、分の候補を下に配置 |
+| `soft-calendar` | B | 微調整 | 利用日数を濃色の小さなラベルに集約 |
+| `soft-event-calendar` | B | 微調整 | 開催曜日と開く位置が明確な丸い入力欄 |
+| `stamp-grid-calendar` | A | 部分再設計 | 月の消印と一週間の切手状の選択肢 |
+| `stepped-date-calendar` | A | 全面再設計 | 集計の開始と終了を段違いの二面で指定 |
+| `stitched-planner` | A | 部分再設計 | 納品日を縫い目で囲み、一日送りと週送りを分離 |
+| `stone-grid-calendar` | A | 部分再設計 | 月見出しと交互に角が異なる七つの石で作業日を選択 |
+| `tide-calendar` | A | 全面再設計 | 出航日に合わせて帆船の位置が変わる海面 |
+| `two-leaf-calendar` | A | 全面再設計 | 掲載開始・終了を左右の別々のページとして操作 |
+| `velvet-calendar` | A | 全面再設計 | 公演日と切り取り線を一つにした半券 |
+| `warm-journal-calendar` | B | 微調整 | 日記の背表紙と下線を活かし入力日を読みやすく |
 
 ## テキストボックス
 
@@ -173,4 +175,9 @@
 - ウィザードの短い題名と2行のメモは、幅320pxで変更前に7点が内部スクロールを必要とした。変更後は幅280・320・386・620pxで各0点。長文では操作部を動かさず確認欄をスクロールできるようにした。
 - 日時選択では20点の短縮操作で値の変化を検査した。範囲は両端を含む日数で移動する。時刻の候補は入力済みの時を保つ。月内の目盛りは選択不可の日を矢印で飛ばし、直接入力欄も残した。
 - テキストの目盛りは文字列中の相対位置を示す。行表示は明示的な改行で数える。パスワード入力には編集位置の装飾を追加しない。
-- 配布物は追加分の各20点をネイティブJavaScriptとReactの両方で検査。全150点の全出力形式、全OS、実機タッチ、実IME、負荷の定量比較は未確認。
+- テキストボックスとウィザードの配布物は追加分の各20点をネイティブJavaScriptとReactの両方で検査。全150点の全出力形式、全OS、実機タッチ、実IME、負荷の定量比較は未確認。
+
+### 日時選択の再設計後の追加検査
+
+- 全50点で幅280・320・386pxの初期表示を比較。幅280pxで4モードの横幅と、年月一覧から12月に移動して23日を選ぶ操作を検査した。幅320px、画面高915pxで展開した際、短縮操作にパネルが重なる作品は20点から0点になった。高さが足りない日時パネルでは内部スクロールを許容する。
+- 出力は50点 × JS・TS・JSX・TSX × portable・original の400通り。Chromiumで読み込み、操作面と年月ボタンの重複、画面幅、破棄を確認した。絞りの操作面から年月一覧を開き、取り消しとフォーカス復帰を試す操作は各形式・配置の代表例。400通りすべての全操作を目視したものではない。
