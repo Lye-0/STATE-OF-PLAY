@@ -14,6 +14,7 @@ export function createWizard(root:HTMLElement,provided:WizardOptions={}):Signatu
  const host=owned(root),life=lifecycle(root);const prefix=identity('sg-wizard');let pendingFocus:{owner:HTMLElement;context:HTMLElement;step:string;temporary:boolean}|null=null;
  function values(){return Object.fromEntries([...host.querySelectorAll<HTMLInputElement|HTMLTextAreaElement>('[data-field]')].map(f=>[f.dataset.field!,f.value]));}
  function index(){return Math.max(0,steps.findIndex(s=>s.id===current));}
+ const editorial = root.matches('.sop-folio-chapter-wizard,.sop-editorial-chapters,.sop-bookend-stage-wizard,.sop-letterpress-stage-wizard,.sop-ledger-procedure-wizard,.sop-index-flap-wizard,.sop-ticket-workflow');
  let previousStep=current,previousIndex=index();
  function paint(){
   const n=index();
@@ -24,8 +25,13 @@ export function createWizard(root:HTMLElement,provided:WizardOptions={}):Signatu
   }
   previousIndex=n;
   host.querySelector('[data-wizard]')?.setAttribute('aria-busy',String(busy));
+  const note = host.querySelector<HTMLElement>('[data-step-panel="note"] h3');
+  const title = host.querySelector<HTMLInputElement>('[data-step-panel="name"] input[data-field="workspace"]');
+  if (note && title && editorial) note.dataset.subject = title.value.trim();
   if(steps[n]?.review){
    const entries=values();
+   const review = host.querySelector('.sg-review');
+   if (review && review.closest('[hidden]')) review.scrollTop = 0;
    host.querySelectorAll<HTMLElement>('[data-review-field]').forEach(el=>{
     el.textContent=entries[el.dataset.reviewField!] || '未入力';
    });

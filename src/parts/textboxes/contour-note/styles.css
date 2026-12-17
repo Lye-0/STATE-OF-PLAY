@@ -9,3 +9,7 @@
 .sop-textfield.sop-contour-note .sop-field-control{line-height:1.85;font-size:16px}
 
 .sop-textfield.sop-contour-note[data-invalid="true"]>.sop-field-shell{border:1px solid var(--field-error,#df7479);box-shadow:0 0 0 2px color-mix(in srgb,var(--field-error,#df7479) 22%,transparent)}
+
+.sop-textfield.sop-contour-note>.sop-field-shell::after{content:"";position:absolute;pointer-events:none;inset-inline-start:1px;top:calc(12px + (100% - 24px)*var(--note-line,.5));translate:0 -50%;color:var(--field-accent);background:currentColor;opacity:0;width:6px;height:6px;border-radius:50%;box-shadow:0 0 6px}
+.sop-textfield.sop-contour-note>.sop-field-shell:focus-within::after{opacity:1}
+@media(prefers-reduced-motion:no-preference){.sop-textfield.sop-contour-note>.sop-field-shell::after{transition:top .26s cubic-bezier(.2,.8,.2,1),opacity .22s}}

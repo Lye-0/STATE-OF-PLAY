@@ -60,3 +60,11 @@
 .sop-textfield .sop-field-reveal[aria-pressed=true] svg {transform:scale(1.12)}
 .sop-textfield .sop-field-reveal[aria-pressed=true] circle {fill:currentColor}
 .sop-textfield:is([data-paused=true],[data-sop-paused],[data-wb-paused=true]) * {transition:none!important}
+.sop-textfield .sop-field-counter[data-near-limit]{color:var(--field-ink);text-decoration:underline;text-underline-offset:3px}
+.sop-textfield .sop-field-counter[data-at-limit]{background:var(--field-ink);color:var(--field-bg);border-radius:3px;text-decoration:none}
+.sop-textfield .sop-field-control::selection{background:color-mix(in srgb,var(--field-ink) 20%,var(--field-bg));color:var(--field-ink)}
+.sop-textfield{
+ --selection-center:calc(10px + (100% - 20px) * (var(--edit-from,0) + var(--edit-size,0) / 2));
+ --selection-span:calc((100% - 20px) * var(--edit-size,0))
+}
+.sop-textfield .sop-field-counter[data-line]::before{content:attr(data-line) "行目";display:block;text-align:end}

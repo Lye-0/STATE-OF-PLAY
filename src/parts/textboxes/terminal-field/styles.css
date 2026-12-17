@@ -12,3 +12,8 @@
 .sop-textfield.sop-terminal-field>.sop-field-baseline span{flex:1;margin-left:5px;background:repeating-linear-gradient(90deg,#83977640 0 1px,transparent 1px 7px)}
 
 .sop-textfield.sop-terminal-field[data-invalid="true"]>.sop-field-shell{border-color:var(--field-error,#df7479);box-shadow:0 0 0 2px color-mix(in srgb,var(--field-error,#df7479) 22%,transparent)}
+
+.sop-textfield.sop-terminal-field>.sop-field-baseline span{position:relative}
+.sop-textfield.sop-terminal-field>.sop-field-baseline span::after{content:"";position:absolute;top:50%;left:var(--selection-center);translate:-50% -50%;color:var(--field-accent);background:currentColor;opacity:0;height:9px;width:3px;background:#bcf797;box-shadow:0 0 7px #bafb78;min-width:var(--selection-span)}
+.sop-textfield.sop-terminal-field:focus-within>.sop-field-baseline span::after{opacity:1}
+@media(prefers-reduced-motion:no-preference){.sop-textfield.sop-terminal-field>.sop-field-baseline span::after{transition:left .16s ease-out,min-width .15s,opacity .22s}}

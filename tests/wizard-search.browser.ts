@@ -17,6 +17,7 @@ for(const width of (process.env.CT_WIDTHS??'440,320').split(',').map(Number)){aw
  if(['folio-wizard','swing-board-workflow','swept-chapter-workflow'].includes(r.id)){assert.ok((await h.locator('.sg-wizard-nav button').evaluateAll(es=>es.map(e=>getComputedStyle(e).transform))).every(t=>t==='none'),r.id+' native chapter keys stay flat');}
  const next=h.locator('[data-wizard-next]'),back=h.locator('[data-wizard-prev]'),field=h.locator('[data-step-panel]:not([hidden]) input');
  await next.click();assert.equal((await get()).index,0,r.id+' required');await field.fill('Studio 2026');await field.press('Enter');await p.waitForFunction(()=>(window as any).api.getState().index===1);const area=h.locator('[data-step-panel]:not([hidden]) textarea');await area.fill('素材と操作の関係を確認');await back.click();assert.equal(await field.inputValue(),'Studio 2026');await next.click();await area.waitFor();assert.equal(await area.inputValue(),'素材と操作の関係を確認');await next.click();await p.waitForFunction(()=>(window as any).api.getState().index===2);
+ assert.ok(await h.locator('.sg-review').evaluate(e=>e.scrollHeight<=e.clientHeight+1),r.id+' short review fits without scrolling');
  assert.equal(await h.locator('[data-review-field="workspace"]').textContent(),'Studio 2026');
  assert.equal(await next.evaluate(e=>e.getBoundingClientRect().top),initialY,r.id+' stationary review action');
  await h.locator('[data-edit-step="note"]').click();

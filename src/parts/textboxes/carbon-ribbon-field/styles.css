@@ -8,3 +8,9 @@
 .sop-textfield.sop-carbon-ribbon-field.sop-carbon-ribbon-field .sop-field-shell {padding-left:55px;border-width:0 0 1px;background:#10191580}
 .sop-textfield.sop-carbon-ribbon-field.sop-carbon-ribbon-field .sop-field-fx:before {content:"";position:absolute;bottom:0;left:0;width:100%;height:3px;background:var(--field-accent);transform:scaleX(var(--travel,0));transition:transform .32s}
 .sop-textfield.sop-carbon-ribbon-field.sop-carbon-ribbon-field .sop-field-meta {justify-content:center}
+
+.sop-textfield.sop-carbon-ribbon-field>.sop-field-baseline{display:block;height:2px;margin-top:10px;background:var(--field-edge)}
+.sop-textfield.sop-carbon-ribbon-field>.sop-field-baseline{position:relative}
+.sop-textfield.sop-carbon-ribbon-field>.sop-field-baseline::after{content:"";position:absolute;top:50%;left:var(--selection-center);translate:-50% -50%;color:var(--field-accent);background:currentColor;opacity:0;height:7px;width:7px;rotate:45deg;min-width:var(--selection-span)}
+.sop-textfield.sop-carbon-ribbon-field:focus-within>.sop-field-baseline::after{opacity:1}
+@media(prefers-reduced-motion:no-preference){.sop-textfield.sop-carbon-ribbon-field>.sop-field-baseline::after{transition:left .16s ease-out,min-width .15s,opacity .22s}}

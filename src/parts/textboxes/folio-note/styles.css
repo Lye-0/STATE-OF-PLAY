@@ -13,3 +13,7 @@
 
 .sop-textfield.sop-folio-note.sop-folio-note .sop-field-control {font:17px/28px Georgia,"Yu Mincho",serif;background:repeating-linear-gradient(transparent 0 27px,#8e79552e 27px 28px) 0 12px local}
 .sop-textfield.sop-folio-note.sop-folio-note .sop-field-label {font:18px/1.5 Georgia,"Yu Mincho",serif}
+
+.sop-textfield.sop-folio-note>.sop-field-shell::after{content:"";position:absolute;pointer-events:none;inset-inline-start:1px;top:calc(12px + (100% - 24px)*var(--note-line,.5));translate:0 -50%;color:var(--field-accent);background:currentColor;opacity:0;width:8px;height:16px;clip-path:polygon(0 0,100% 0,100% 100%,50% 75%,0 100%)}
+.sop-textfield.sop-folio-note>.sop-field-shell:focus-within::after{opacity:1}
+@media(prefers-reduced-motion:no-preference){.sop-textfield.sop-folio-note>.sop-field-shell::after{transition:top .26s cubic-bezier(.2,.8,.2,1),opacity .22s}}

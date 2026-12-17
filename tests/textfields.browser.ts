@@ -36,6 +36,20 @@ try{
   await r.locator('.sop-field-clear').click();assert.equal(await f.inputValue(),'');assert.ok(await f.evaluate(e=>e===document.activeElement));
   await f.fill('<img src=x onerror=alert(1)>');assert.equal(await r.locator('img').count(),0);
  });
+ await run('Selection ruler and manuscript follow edits and cursor movement',async()=>{
+  const field=page.locator('[data-part="terminal-field"] .sop-field-control');
+  await field.fill('12345678');
+  await field.evaluate(e=>(e as HTMLInputElement).setSelectionRange(2,6));
+  await page.waitForFunction(()=>document.querySelector<HTMLElement>('.sop-terminal-field')?.style.getPropertyValue('--edit-size')==='0.5');
+  await field.press('Home');
+  await page.waitForFunction(()=>document.querySelector<HTMLElement>('.sop-terminal-field')?.style.getPropertyValue('--edit-size')==='0');
+  const note=page.locator('[data-part="folio-note"] textarea');
+  await note.fill('一行目\n二行目');
+  await note.press('Control+End');
+  assert.equal(await page.locator('[data-part="folio-note"] .sop-field-counter').getAttribute('data-line'),'2');
+  await note.press('Control+Home');
+  assert.equal(await page.locator('[data-part="folio-note"] .sop-field-counter').getAttribute('data-line'),'1');
+ });
  await run('Detail controls: value survives format/layout changes; error, success, readOnly, disabled and reset',async()=>{
   await page.locator('[data-open="aurora-field"]').click();await galleryReady(page,true);const d=page.locator('#part-details'),f=d.locator('.sop-field-control');await f.fill('Keep this draft');
   await d.locator('[data-format="js"]').click();await selectSetting(d.locator('#export-layout'),'original');assert.equal(await f.inputValue(),'Keep this draft');

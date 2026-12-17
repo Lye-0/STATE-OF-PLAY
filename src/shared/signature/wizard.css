@@ -40,11 +40,11 @@
 .sop-sig[data-sg-kind=wizards] .sg-wizard-panels:has(.sg-review){display:grid;grid-template-columns:minmax(0,1fr)}
 .sop-sig[data-sg-kind=wizards] .sg-wizard-panels:has(.sg-review) > .sg-wizard-panel{grid-area:1/1}
 .sop-sig[data-sg-kind=wizards] .sg-wizard-panels:has(.sg-review) > .sg-wizard-panel[hidden]{display:block!important;visibility:hidden;pointer-events:none}
-.sop-sig .sg-review{grid-column:1/-1;margin:0;min-width:0;height:100px;overflow:auto;scrollbar-width:thin;scrollbar-color:currentColor transparent}
-.sop-sig .sg-review div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:8px;align-items:baseline;border-top:1px solid color-mix(in srgb,currentColor 23%,transparent)}
+.sop-sig .sg-review{grid-column:1/-1;margin:0;min-width:0;height:124px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:currentColor transparent}
+.sop-sig .sg-review div{display:grid;grid-template-columns:minmax(0,32%) minmax(0,1fr);gap:8px;align-items:baseline;border-top:1px solid color-mix(in srgb,currentColor 23%,transparent)}
 .sop-sig .sg-review button{width:100%;text-align:start;color:inherit;padding:8px 0;background:none;border:0;min-height:38px;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
 .sop-sig .sg-review button:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:3px}
-.sop-sig .sg-review dd{margin:0;padding:7px 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}
+.sop-sig .sg-review dd{margin:0;padding:7px 0;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}
 .sop-sig .sg-review button:focus-visible{outline-offset:-2px}
 .sop-sig .sg-wizard-panel p{text-wrap:pretty}
 .sop-sig .sg-wizard-fields label{min-width:0;overflow-wrap:anywhere}
@@ -59,7 +59,7 @@
 .sop-sig[data-sg-complete=true] .sg-wizard-next::after{content:"✓"}
 .sop-sig[data-sg-direction=back]{--sg-in:-1}
 @media(prefers-reduced-motion:no-preference){
- .sop-sig[data-sg-direction] .sg-wizard-panel:not([hidden]) :is(h3,p,.sg-wizard-fields){animation:sg-page-arrival .34s cubic-bezier(.18,.72,.22,1) backwards}
+ .sop-sig[data-sg-direction] .sg-wizard-panel:not([hidden]) :is(h3,p,.sg-wizard-fields){animation:var(--sg-arrival,sg-page-arrival) .34s cubic-bezier(.18,.72,.22,1) backwards}
  .sop-sig[data-sg-direction] .sg-wizard-panel:not([hidden]) .sg-wizard-fields{animation-delay:35ms}
 }
 @keyframes sg-page-arrival{from{opacity:.36;translate:calc(var(--sg-in,1)*var(--sg-travel,7px)) var(--sg-lift,0px)}}
@@ -69,3 +69,23 @@
 .sop-sig[data-sg-kind=wizards][data-sg-busy=true] [data-wizard-next] svg{display:none}
 .sop-sig[data-sg-kind=wizards][data-sg-busy=true] [data-wizard-next]::after{content:"";width:12px;height:12px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sg-checking .8s linear infinite;animation-play-state:var(--sg-play)}
 @keyframes sg-checking{to{rotate:360deg}}
+
+/* Keep the action line stationary even before the summary has values. */
+.sop-sig .sg-wizard-panels{container-type:inline-size}
+@container (max-width:245px){
+ .sop-sig .sg-review{height:156px}
+ .sop-sig .sg-review div{grid-template-columns:minmax(0,1fr);gap:0}
+ .sop-sig .sg-review button{min-height:32px;padding:4px 0}
+ .sop-sig .sg-review dd{padding:0 0 5px}
+}
+.sop-sig .sg-review div:focus-within{background:color-mix(in srgb,currentColor 6%,transparent)}
+.sop-sig .sg-wizard-panel h3[data-subject]::before{
+ content:attr(data-subject);display:block;width:0;min-width:100%;height:1.7em;white-space:nowrap;
+ text-overflow:ellipsis;overflow:hidden;font:var(--sg-byline,500 13px/1.7 system-ui,sans-serif);
+ letter-spacing:.04em;color:var(--sg-muted);text-transform:none
+}
+@keyframes sg-bind{from{opacity:.25;transform:rotateY(calc(var(--sg-in,1)*18deg));transform-origin:left}}
+@keyframes sg-lower{from{opacity:.3;translate:0 calc(var(--sg-in,1)*-10px)}}
+@keyframes sg-stamp{from{opacity:.2;scale:1.045}65%{scale:.995}}
+@keyframes sg-plot{from{opacity:.35;transform:scaleX(.96);transform-origin:left}to{transform:scaleX(1);transform-origin:left}}
+@keyframes sg-track{from{opacity:.25;translate:calc(var(--sg-in,1)*12px) 4px;rotate:calc(var(--sg-in,1)*1deg)}}

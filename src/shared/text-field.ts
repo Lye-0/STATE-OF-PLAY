@@ -87,6 +87,31 @@ export function createTextField(root: HTMLElement, options: TextFieldOptions = {
       refresh();
     });
   }
+  // Native selection offsets, never a mirror of the text. Leave IME preedit alone.
+  const timeline = root.matches('.sop-terminal-field,.sop-signal-field,.sop-nixie-field,.sop-microfilm-field,.sop-punched-field,.sop-carbon-ribbon-field,.sop-aurora-field,.sop-prism-field');
+  const manuscript = field instanceof HTMLTextAreaElement && root.matches('.sop-folio-note,.sop-blueprint-note,.sop-contour-note,.sop-letterpress-note,.sop-copper-note');
+  function markSelection() {
+    if (dead || composing || (!timeline && !manuscript)) return;
+    const start = field.selectionStart, end = field.selectionEnd;
+    if (start == null || end == null) return;
+    const head = field.selectionDirection === 'backward' ? start : end;
+    if (timeline) {
+      const size = Math.max(1,field.value.length);
+      root.style.setProperty('--edit-from',String(start/size));
+      root.style.setProperty('--edit-size',String((end-start)/size));
+      if (root.classList.contains('sop-microfilm-field')) root.style.setProperty('--feed',String(head));
+    } else {
+      const lines = field.value.split('\n').length;
+      const line = field.value.slice(0,head).split('\n').length;
+      root.style.setProperty('--note-line',String((line-.5)/lines));
+      if (count) count.dataset.line = String(line);
+    }
+  }
+  if (timeline || manuscript) {
+    for (const type of ['selectionchange','select','focus','keyup','pointerup']) {
+      field.addEventListener(type, markSelection, {signal: life.signal});
+    }
+  }
   function refresh() {
     if (dead) return;
     root.dataset.filled = String(field.value.length > 0);
@@ -100,6 +125,11 @@ export function createTextField(root: HTMLElement, options: TextFieldOptions = {
       root.style.setProperty('--feed', String(length));
       // Damped travel: even short edits are visible without crossing the end stop.
       root.style.setProperty('--travel', String(length / (length + 12)));
+    }
+    markSelection();
+    if (count && root.dataset.showCount === 'true') {
+      count.toggleAttribute('data-near-limit', max > 0 && length >= max * .9);
+      count.toggleAttribute('data-at-limit', max > 0 && length >= max);
     }
     if (count) {
       const text = max >= 0 ? `${length} / ${max}` : String(length);
@@ -163,6 +193,12 @@ export function createTextField(root: HTMLElement, options: TextFieldOptions = {
     destroy() {
       if (dead) return;
       dead = true; life.abort(); observer.disconnect(); resize?.disconnect(); clearTimeout(resizeTask); form?.removeEventListener('reset', onReset);
+      if (timeline || manuscript) {
+        for (const key of ['--edit-from','--edit-size','--note-line']) root.style.removeProperty(key);
+        if (count) delete count.dataset.line;
+      }
+      count?.removeAttribute('data-near-limit');
+      count?.removeAttribute('data-at-limit');
       if (drive) {
         root.style.removeProperty('--feed');
         root.style.removeProperty('--travel');

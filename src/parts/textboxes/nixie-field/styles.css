@@ -10,3 +10,8 @@
 .sop-textfield.sop-nixie-field>.sop-field-baseline{display:block;width:60%;height:4px;margin:12px auto 0;background:repeating-linear-gradient(90deg,#b18f514a 0 2px,transparent 2px 9px)}
 
 .sop-textfield.sop-nixie-field[data-invalid="true"]>.sop-field-shell{border-color:var(--field-error,#df7479);box-shadow:0 0 0 2px color-mix(in srgb,var(--field-error,#df7479) 22%,transparent)}
+
+.sop-textfield.sop-nixie-field>.sop-field-baseline{position:relative}
+.sop-textfield.sop-nixie-field>.sop-field-baseline::after{content:"";position:absolute;top:50%;left:var(--selection-center);translate:-50% -50%;color:var(--field-accent);background:currentColor;opacity:0;height:8px;width:5px;box-shadow:0 0 9px #ffa349;border-radius:2px;min-width:var(--selection-span)}
+.sop-textfield.sop-nixie-field:focus-within>.sop-field-baseline::after{opacity:1}
+@media(prefers-reduced-motion:no-preference){.sop-textfield.sop-nixie-field>.sop-field-baseline::after{transition:left .16s ease-out,min-width .15s,opacity .22s}}

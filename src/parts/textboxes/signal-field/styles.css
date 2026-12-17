@@ -10,3 +10,8 @@
 .sop-textfield.sop-signal-field>.sop-field-baseline{display:flex;gap:4px;margin-top:12px;height:3px}.sop-textfield.sop-signal-field>.sop-field-baseline i{width:20px;background:#6b7958}.sop-textfield.sop-signal-field>.sop-field-baseline span{flex:1;background:repeating-linear-gradient(90deg,#6c7c5438 0 4px,transparent 4px 8px)}
 
 .sop-textfield.sop-signal-field[data-invalid="true"]>.sop-field-shell{border-color:var(--field-error,#df7479);box-shadow:0 0 0 2px color-mix(in srgb,var(--field-error,#df7479) 22%,transparent)}
+
+.sop-textfield.sop-signal-field>.sop-field-baseline span{position:relative}
+.sop-textfield.sop-signal-field>.sop-field-baseline span::after{content:"";position:absolute;top:50%;left:var(--selection-center);translate:-50% -50%;color:var(--field-accent);background:currentColor;opacity:0;height:11px;width:2px;box-shadow:-4px 2px,-8px -1px,4px 1px,8px -1px;min-width:var(--selection-span)}
+.sop-textfield.sop-signal-field:focus-within>.sop-field-baseline span::after{opacity:1}
+@media(prefers-reduced-motion:no-preference){.sop-textfield.sop-signal-field>.sop-field-baseline span::after{transition:left .16s ease-out,min-width .15s,opacity .22s}}

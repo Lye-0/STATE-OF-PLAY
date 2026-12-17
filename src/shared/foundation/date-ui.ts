@@ -91,8 +91,9 @@ export interface DatePresentation {
 const weekdays = '月火水木金土日';
 const weekIndex = (date: Date) => (date.getDay() + 6) % 7;
 // ISO date-only strings represent UTC midnight. Count calendar days even across DST.
+const spanDays = (a: string,b: string) => Math.abs(Date.parse(b) - Date.parse(a)) / 86400000 + 1;
 function spanLabel(a: string, b: string) {
-  return `${Math.abs(Date.parse(b) - Date.parse(a)) / 86400000 + 1}日間`;
+  return `${spanDays(a,b)}日間`;
 }
 
 function dateReadout(controller: Core, id: string, fields: HTMLElement) {
@@ -105,11 +106,77 @@ function dateReadout(controller: Core, id: string, fields: HTMLElement) {
   const leaf = ['perpetual-desk','letterpress-month','desk-blotter','folio-date','receipt-date','petal-month','lunette','ceramic','velvet'].includes(style);
   const orbit = ['orbit-date','aperture','mercury','instrument-date','aurora','copper','prism','tide','signal-box'].includes(style);
   const adjust = ['nixie','recessed-date','folio','stitched-planner','lgc-datepickers-lens'].includes(style);
+  const ruler = ['instrument-date','signal-box','mercury','tide','rail-date'].includes(style);
+  const period = ['blueprint','obsidian','stepped-date','two-leaf'].includes(style);
+  const edges = ['receipt-date','perpetual-desk','desk-blotter','letterpress-month'].includes(style);
+  const shuttle = ['folded-month','open-week','index-month','stitched-planner'].includes(style);
+  const quarters = ['slotted-time','botanical','dial-caption'].includes(style);
+  const tools = document.createElement('div');
+  tools.className = 'ff-quick-date';
+  fields.after(tools);
+  controller.cleanup(() => tools.remove());
+  let previousTools = '';
+  function shortcuts(values: string[], date: Date | null) {
+    const {mode,disabled,readOnly} = controller.options;
+    const kind = mode === 'time' ? quarters && parseTime(values[0] ?? '') ? 'minutes' : ''
+      : mode === 'range' ? period && values.length === 2 ? 'period' : ''
+      : !date ? '' : ruler ? 'ruler' : edges ? 'edges' : shuttle ? 'week' : '';
+    tools.hidden = !kind;
+    if (kind !== previousTools) {
+      previousTools = kind;
+      tools.dataset.quick = kind;
+      tools.replaceChildren();
+      if (kind === 'ruler') {
+        tools.innerHTML = '<span>01</span><input type="range" min="1" aria-label="月内の日付"><span></span>';
+      } else if (kind) {
+        const labels = kind === 'minutes' ? ['00','15','30','45'] : kind === 'period' ? ['← 前の期間','次の期間 →']
+          : kind === 'edges' ? ['月初','月末'] : ['← 前週','翌週 →'];
+        tools.innerHTML = labels.map(label => `<button type="button">${label}</button>`).join('');
+      }
+    }
+    if (!kind) return;
+    const locked = !!disabled || !!readOnly;
+    if (kind === 'ruler' && date) {
+      const track = q<HTMLInputElement>(tools,'input');
+      const last = new Date(date);
+      last.setMonth(last.getMonth()+1,0);
+      track.max = String(last.getDate());
+      track.value = String(date.getDate());
+      track.style.setProperty('--day-position', ((date.getDate()-1)/(last.getDate()-1)*100)+'%');
+      track.disabled = locked;
+      track.setAttribute('aria-valuetext', dateText(date));
+      q(tools,'span:last-child').textContent = track.max;
+      return;
+    }
+    tools.querySelectorAll('button').forEach((button,i) => {
+      if (kind === 'minutes') {
+        const time = values[0].slice(0,3) + pad(i*15);
+        button.dataset.time = time;
+        button.textContent = time;
+        button.disabled = locked;
+        button.setAttribute('aria-pressed',String(time === values[0]));
+      } else if (date) {
+        const target = new Date(date);
+        if (kind === 'edges') target.setMonth(date.getMonth()+i,i ? 0 : 1);
+        else target.setDate(date.getDate() + (i ? 1 : -1) * (kind === 'week' ? 7 : spanDays(values[0],values[1])));
+        const keys = [dateText(target)];
+        if (kind === 'period') {
+          const end = parseDate(values[1])!;
+          end.setDate(end.getDate() + (i ? 1 : -1) * spanDays(values[0],values[1]));
+          keys.push(dateText(end));
+        }
+        button.dataset.dates = keys.join(',');
+        button.disabled = locked || keys.some(key => !validDate(key,controller.options));
+        button.title = keys.join(' 〜 ');
+      }
+    });
+  }
   let previous = '';
   function sync(values: string[]) {
     const { mode, disabled, readOnly } = controller.options;
     const iso = values[0]?.slice(0,10) ?? '';
     const date = parseDate(iso);
+    shortcuts(values,date);
     const design = mode === 'range' ? 'span' : mode === 'time' ?
       (['botanical','slotted-time'].includes(style) ? 'clock' : '') :
       week ? 'week' : leaf ? 'leaf' : orbit ? 'orbit' : adjust ? 'adjust' : '';
@@ -161,7 +228,7 @@ function dateReadout(controller: Core, id: string, fields: HTMLElement) {
       });
     }
   }
-  return {face,sync};
+  return {face,tools,sync};
 }
 
 export function mountDate(
@@ -201,6 +268,50 @@ export function mountDate(
     if (typeof positions[key.key] !== 'number') return;
     key.preventDefault();
     buttons[positions[key.key]]?.focus({preventScroll:true});
+  });
+  function quickSet(value: string | string[]) {
+    if (controller.options.disabled || controller.options.readOnly) return;
+    draftIndex = null;
+    if (overlay.open) hide();
+    controller.send(value);
+    message();
+  }
+  controller.on(readout.tools,'click',event => {
+    const button = (event.target as Element).closest<HTMLButtonElement>('button:enabled');
+    if (button?.dataset.time) quickSet(button.dataset.time);
+    const keys = button?.dataset.dates?.split(',');
+    if (!keys?.every(key => validDate(key,controller.options))) return;
+    quickSet(keys.length > 1 ? keys : keys[0] + (asStrings(controller.data)[0]?.slice(10) ?? ''));
+  });
+  // Keyboard steps skip unavailable days without changing the calendar month.
+  controller.on(readout.tools,'keydown',event => {
+    const key = event as KeyboardEvent;
+    const track = key.target as HTMLInputElement;
+    if (track.type !== 'range' || track.disabled || key.altKey || key.metaKey || key.ctrlKey) return;
+    const backwards = ['ArrowLeft','ArrowDown','End'].includes(key.key);
+    if (!backwards && !['ArrowRight','ArrowUp','Home'].includes(key.key)) return;
+    key.preventDefault();
+    const value = asStrings(controller.data)[0];
+    const step = backwards ? -1 : 1;
+    const first = key.key === 'Home' ? 1 : key.key === 'End' ? Number(track.max) : track.valueAsNumber + step;
+    for (let day = first; day >= 1 && day <= Number(track.max); day += step) {
+      const iso = value.slice(0,8) + pad(day);
+      if (validDate(iso,controller.options)) {
+        quickSet(iso + value.slice(10));
+        break;
+      }
+    }
+  });
+  controller.on(readout.tools,'input',event => {
+    const track = event.target as HTMLInputElement;
+    const value = asStrings(controller.data)[0];
+    if (!value) return;
+    const day = value.slice(0,8) + pad(track.valueAsNumber);
+    if (!validDate(day,controller.options)) {
+      readout.sync(asStrings(controller.data));
+      return;
+    }
+    quickSet(day + value.slice(10));
   });
   const first = asStrings(controller.data)[0];
   let cursor = parseDate(first?.slice(0, 10) ?? '') ?? new Date();
@@ -279,8 +390,8 @@ export function mountDate(
     q<HTMLButtonElement>(panel,'[data-today]').disabled = mode !== 'time' && !validDate(dateText(new Date()),controller.options);
     dateFace.hidden = mode === 'time';
     timeFace.hidden = mode !== 'time' && mode !== 'datetime';
-    paintCalendar();
-    paintTime();
+    if (!dateFace.hidden) paintCalendar();
+    if (!timeFace.hidden) paintTime();
     overlay.position();
     if (overlay.open && !timeFace.hidden) alignTimeLists();
     motion?.layout();
@@ -418,7 +529,9 @@ export function mountDate(
     readout.sync(values);
     motion?.sync(options, values);
     syncExpanded();
-    paint();
+    // show() paints before opening. Scrubbing a closed date control should
+    // never rebuild 42 dates and 84 time options per pointer update.
+    if (overlay.open || reason !== 'value') paint();
   };
 
   inputs.forEach((input, index) => {
@@ -478,8 +591,15 @@ export function mountDate(
     const previousMonth = view.getMonth();
     cursor = day;
     view = new Date(day.getFullYear(), day.getMonth(), 1, 12);
-    paint();
-    if (view.getMonth() !== previousMonth) motion?.turn(direction);
+    if (view.getMonth() !== previousMonth) {
+      paint();
+      motion?.turn(direction);
+    } else {
+      // Preserve the focus target and uninterrupted hover/preview transitions.
+      grid.querySelectorAll<HTMLElement>('[data-day]').forEach(button => {
+        button.tabIndex = button.dataset.day === dateText(cursor) ? 0 : -1;
+      });
+    }
     grid.querySelector<HTMLElement>(`[data-day="${dateText(cursor)}"]`)?.focus();
   });
   controller.on(timeFace, 'click', event => {
