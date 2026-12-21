@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "specimen-dropzone",
   "kind": "uploads",
   "variant": "essential",
-  "label": "アイデアの素材を、ここに。",
+  "label": "標本を記録",
   "description": "",
   "defaultValue": [],
   "multiple": true,

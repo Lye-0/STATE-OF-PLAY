@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "horizontal-file-dropzone",
   "kind": "uploads",
   "variant": "essential",
-  "label": "アイデアの素材を、ここに。",
+  "label": "添付する資料",
   "description": "",
   "defaultValue": [],
   "multiple": true,

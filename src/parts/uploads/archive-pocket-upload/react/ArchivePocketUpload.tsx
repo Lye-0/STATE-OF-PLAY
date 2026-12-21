@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "archive-pocket-upload",
   "kind": "uploads",
   "variant": "essential",
-  "label": "アイデアの素材を、ここに。",
+  "label": "資料をまとめる",
   "description": "",
   "defaultValue": [],
   "multiple": true,

@@ -9,13 +9,13 @@ const config: FoundationConfig = {
   "id": "stitched-count-number",
   "kind": "numbers",
   "variant": "essential",
-  "label": "必要な量を、ちょうどよく。",
+  "label": "縫い幅",
   "description": "",
   "defaultValue": 3,
   "min": 0,
   "max": 24,
   "step": 1,
-  "unit": "UNITS"
+  "unit": "mm"
 };
 export type StitchedCountNumberProps = FoundationProps;
 /** 短い布帯の中央に数値、両端に増減操作を置く数量入力。狭幅でも三つを同じ軸へ保ち、腰が伸び過ぎない比率にする。 */

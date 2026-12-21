@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "outline-dropzone",
   "kind": "uploads",
   "variant": "outline",
-  "label": "アイデアの素材を、ここに。",
+  "label": "資料を添付",
   "description": "",
   "defaultValue": [],
   "multiple": true,

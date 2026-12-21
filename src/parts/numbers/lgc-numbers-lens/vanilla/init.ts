@@ -4,12 +4,12 @@ const config: FoundationConfig = {
   "id": "lgc-numbers-lens",
   "kind": "numbers",
   "variant": "essential",
-  "label": "必要な量を、ちょうどよく。",
+  "label": "ぼかし",
   "description": "",
   "defaultValue": 3,
   "min": 0,
   "max": 24,
   "step": 1,
-  "unit": "UNITS"
+  "unit": "px"
 };
 export function init(element: HTMLElement, options: FoundationOptions = {}) { return mountNumber(element, config, options); }

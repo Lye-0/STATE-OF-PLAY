@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "plain-file-upload",
   "kind": "uploads",
   "variant": "essential",
-  "label": "アイデアの素材を、ここに。",
+  "label": "ファイル",
   "description": "",
   "defaultValue": [],
   "multiple": true,

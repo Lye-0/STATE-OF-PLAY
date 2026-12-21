@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "aurora-dropzone",
   "kind": "uploads",
   "variant": "aurora",
-  "label": "アイデアの素材を、ここに。",
+  "label": "イメージを追加",
   "description": "",
   "defaultValue": [],
   "multiple": true,

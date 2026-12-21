@@ -9,13 +9,13 @@ const config: FoundationConfig = {
   "id": "counter-drum-number",
   "kind": "numbers",
   "variant": "essential",
-  "label": "必要な量を、ちょうどよく。",
+  "label": "印刷部数",
   "description": "",
   "defaultValue": 3,
   "min": 0,
   "max": 24,
   "step": 1,
-  "unit": "UNITS"
+  "unit": "部"
 };
 export type CounterDrumNumberProps = FoundationProps;
 /** 回転ドラムの円筒と上下の数字窓を分ける。確定値に応じて背面の罫線が送り出され、入力窓は固定。 */

@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "folded-envelope-upload",
   "kind": "uploads",
   "variant": "essential",
-  "label": "アイデアの素材を、ここに。",
+  "label": "手紙に添える",
   "description": "",
   "defaultValue": [],
   "multiple": true,

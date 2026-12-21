@@ -8,13 +8,13 @@ const config: FoundationConfig = {
   "id": "aperture-stepper",
   "kind": "numbers",
   "variant": "aperture",
-  "label": "必要な量を、ちょうどよく。",
+  "label": "撮影枚数",
   "description": "",
   "defaultValue": 3,
   "min": 0,
   "max": 24,
   "step": 1,
-  "unit": "UNITS"
+  "unit": "枚"
 };
 export type ApertureStepperProps = FoundationProps;
 /** Aperture Stepper: Aタイプ。元の外観と、ネイティブ操作を保つ独立したDOM領域。 */

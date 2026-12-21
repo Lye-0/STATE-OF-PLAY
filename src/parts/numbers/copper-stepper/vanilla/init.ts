@@ -4,12 +4,12 @@ const config: FoundationConfig = {
   "id": "copper-stepper",
   "kind": "numbers",
   "variant": "copper",
-  "label": "必要な量を、ちょうどよく。",
+  "label": "加熱時間",
   "description": "",
   "defaultValue": 3,
   "min": 0,
   "max": 24,
   "step": 1,
-  "unit": "UNITS"
+  "unit": "分"
 };
 export function init(element: HTMLElement, options: FoundationOptions = {}) { return mountNumber(element, config, options); }

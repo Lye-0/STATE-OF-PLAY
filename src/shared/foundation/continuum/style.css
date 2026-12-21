@@ -135,3 +135,17 @@
 .sop-foundation.sop-continuum[data-variant=copper] .ct-calendar-envelope>i:first-child{background:linear-gradient(110deg,#a6705633,#ebc6a40f 38%,transparent 43%);transform:rotateY(calc((1 - var(--ct-opening,1))*70deg));transform-origin:0 50%}
 @media(prefers-reduced-motion:reduce){.sop-foundation.sop-continuum .ct-calendar-envelope>i{transform:none!important}}
 @media(forced-colors:active){.sop-foundation.sop-continuum .ct-calendar-envelope{display:none}}
+
+/* The painted mechanism and the invitation form a single native target. */
+.sop-foundation.sop-continuum[data-foundation=uploads]{background:var(--ct-bg);border-radius:var(--ct-radius);color:var(--ct-ink);overflow-wrap:anywhere}
+.sop-foundation.sop-continuum[data-foundation=uploads]>.ff-heading{margin:0;background:none;color:inherit;padding:16px 20px 12px;font:550 14px/1.5 system-ui;letter-spacing:.02em}
+.sop-foundation.sop-continuum[data-foundation=uploads] .ff-eyebrow,
+.sop-foundation.sop-continuum[data-foundation=uploads] .ff-description:empty,
+.sop-foundation.sop-continuum[data-foundation=uploads][data-has-files=false] .ct-file-summary,
+.sop-foundation.sop-continuum[data-foundation=uploads] .ff-upload-files:empty{display:none}
+.sop-foundation.sop-continuum[data-foundation=uploads] .ct-intake-copy strong{font:550 16px/1.5 system-ui;letter-spacing:.015em}
+.sop-foundation.sop-continuum[data-foundation=uploads] .ct-intake-copy span{font-size:12px}
+.sop-foundation.sop-continuum[data-foundation=uploads] [data-upload-limits]{font:500 11px/1.6 system-ui;text-align:center;text-wrap:balance;background:var(--ct-bg);border-radius:6px;padding:4px 8px}
+.sop-foundation.sop-continuum[data-foundation=uploads] .ct-file-summary{margin:0;font-size:11px;padding:14px 16px;gap:8px;flex-wrap:wrap}
+.sop-foundation.sop-continuum[data-foundation=uploads] .ff-upload-files:not(:empty){padding:0 10px 10px;margin:0}
+.sop-foundation.sop-continuum[data-foundation=uploads]>.ff-heading [data-ff-label]{background:none;font:inherit;padding:0}

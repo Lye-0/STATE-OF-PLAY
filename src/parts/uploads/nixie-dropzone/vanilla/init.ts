@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "nixie-dropzone",
   "kind": "uploads",
   "variant": "nixie",
-  "label": "アイデアの素材を、ここに。",
+  "label": "データの取り込み",
   "description": "",
   "defaultValue": [],
   "multiple": true,

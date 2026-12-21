@@ -4,12 +4,12 @@ const config: FoundationConfig = {
   "id": "console-counter-number",
   "kind": "numbers",
   "variant": "essential",
-  "label": "必要な量を、ちょうどよく。",
+  "label": "出力レベル",
   "description": "",
   "defaultValue": 3,
   "min": 0,
   "max": 24,
   "step": 1,
-  "unit": "UNITS"
+  "unit": "dB"
 };
 export function init(element: HTMLElement, options: FoundationOptions = {}) { return mountNumber(element, config, options); }

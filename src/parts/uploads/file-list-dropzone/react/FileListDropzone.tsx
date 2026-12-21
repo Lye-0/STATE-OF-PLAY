@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "file-list-dropzone",
   "kind": "uploads",
   "variant": "essential",
-  "label": "アイデアの素材を、ここに。",
+  "label": "添付リスト",
   "description": "",
   "defaultValue": [],
   "multiple": true,

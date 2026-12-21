@@ -1,31 +1,19 @@
 @import "../../../shared/foundation/base.css";
-@media(prefers-reduced-motion:reduce){.sop-cargo-bay-upload *{transition:none!important}}
-@media(forced-colors:active){.sop-cargo-bay-upload button{border:1px solid ButtonText}}
-
-.sop-foundation.sop-cargo-bay-upload{--ff-base:#193039;--ff-ink:#f0faff;--ff-accent:#f5ab61;--ff-muted:color-mix(in srgb,#f0faff 80%,#193039);--ff-panel:color-mix(in srgb,#f0faff 6%,#193039);--ff-line:color-mix(in srgb,#f0faff 25%,#193039);--stock:#79b7be;--mark:#f5ab61;container-type:inline-size}
-.sop-foundation.sop-cargo-bay-upload .ff-dropzone{background:var(--ff-base);color:var(--ff-ink);border:1px solid var(--ff-line);border-radius:2px;padding:24px 18px;align-items:center;text-align:center;gap:5px}
-.sop-foundation.sop-cargo-bay-upload .ff-dropzone strong{font:500 19px/1.5 system-ui;letter-spacing:.025em}
-.sop-foundation.sop-cargo-bay-upload .ff-dropzone>span:not(.ff-upload-symbol){font:12px/1.6 system-ui}
-.sop-foundation.sop-cargo-bay-upload .ff-upload-symbol{position:relative;inset:auto;width:100px;height:76px;display:grid;place-items:center;padding:0;isolation:isolate;margin-bottom:9px;border:0;box-shadow:none}
-.sop-foundation.sop-cargo-bay-upload .ff-upload-symbol:before,.sop-foundation.sop-cargo-bay-upload .ff-upload-symbol:after{content:"";position:absolute;z-index:-1;transition:transform .42s cubic-bezier(.16,.8,.2,1)}
-.sop-foundation.sop-cargo-bay-upload .ff-upload-symbol:before{background:var(--stock);inset:20%;transform:rotate(45deg);border-radius:6px}
-.sop-foundation.sop-cargo-bay-upload .ff-upload-symbol:after{background:var(--mark);inset:86% 0 0;background:repeating-linear-gradient(125deg,var(--mark) 0 5px,transparent 5px 10px)}
-.sop-foundation.sop-cargo-bay-upload .ff-upload-symbol svg{width:30px;height:30px;padding:5px;background:var(--ff-base);color:var(--ff-ink);border-radius:50%}
-.sop-foundation.sop-cargo-bay-upload [data-drop]:is(:hover,:focus-within,[data-dragging=true]):has(input:enabled) .ff-upload-symbol:before{transform:rotate(135deg) scale(.8)}
-.sop-foundation.sop-cargo-bay-upload [data-drop][data-filled=true] .ff-upload-symbol:after{transform:translateY(-4px)}
-.sop-foundation.sop-cargo-bay-upload [data-drop][data-dragging=true]{box-shadow:inset 0 0 0 3px var(--mark)}
-.sop-foundation.sop-cargo-bay-upload :is(.ff-heading,.ff-footnote,.ff-receipt:not(:empty),.ff-upload-errors:not(:empty),.ff-upload-files:not(:empty)){color:var(--ff-ink);background:var(--ff-base);padding:9px 14px;margin:0;border-radius:4px}
-.sop-foundation.sop-cargo-bay-upload .ff-heading{width:fit-content;max-width:100%;font-size:13px}
-.sop-foundation.sop-cargo-bay-upload .ff-eyebrow,.sop-foundation.sop-cargo-bay-upload .ff-description:empty,.sop-foundation.sop-cargo-bay-upload .ff-footnote,.sop-foundation.sop-cargo-bay-upload .ff-upload-files:empty{display:none}
-.sop-foundation.sop-cargo-bay-upload .ff-upload-files li{border:none;border-bottom:1px solid var(--ff-line);border-radius:0}
-.sop-foundation.sop-cargo-bay-upload [data-upload-limits]{margin-top:9px}
-@media(prefers-reduced-motion:reduce){.sop-foundation.sop-cargo-bay-upload .ff-upload-symbol:before,.sop-foundation.sop-cargo-bay-upload .ff-upload-symbol:after{transition:none}}
-@container(min-width:300px){
-.sop-foundation.sop-cargo-bay-upload .ff-dropzone{display:grid;grid-template-columns:minmax(0,1fr) 100px;gap:4px 14px;text-align:left;align-content:center}
-.sop-foundation.sop-cargo-bay-upload .ff-upload-symbol{grid-area:1/2/3;margin:0}
-.sop-foundation.sop-cargo-bay-upload [data-upload-limits]{grid-column:1/-1;padding-top:10px;border-top:1px solid var(--ff-line)}
-}.sop-foundation.sop-cargo-bay-upload .ff-dropzone{border-bottom:6px solid var(--mark)}
-
-.sop-foundation.sop-cargo-bay-upload .ff-dropzone[data-dragging=true]{background:color-mix(in srgb,var(--ff-base) 90%,var(--mark))}
-.sop-foundation.sop-cargo-bay-upload .ff-dropzone:focus-within{background:var(--ff-panel)}
-.sop-foundation.sop-cargo-bay-upload .ff-dropzone[data-filled=true] .ff-upload-symbol svg{border:1px solid var(--mark)}
+@import "../../../shared/foundation/intake.css";
+.sop-foundation.sop-cargo-bay-upload{--paper:#191b1b;--ink:#f6f5ef;--tone:#ffc531}
+.sop-foundation.sop-cargo-bay-upload{--corners:4px;--button:var(--tone);--text:#181815;--pill:4px;--pad:16px}
+.sop-foundation.sop-cargo-bay-upload .ff-heading{font:bold 18px/1.4 system-ui;letter-spacing:.12em}
+.sop-foundation.sop-cargo-bay-upload .intake-scene{height:136px;background:repeating-linear-gradient(120deg,#353737 0 7px,#191b1b 7px 14px);overflow:hidden;border-block:2px solid #50514b}
+.sop-foundation.sop-cargo-bay-upload .intake-scene i{top:0;bottom:0;width:34%;background:repeating-linear-gradient(90deg,#2c2e2e 0 7px,#353737 7px 8px);box-shadow:0 0 15px #000a;z-index:1}
+.sop-foundation.sop-cargo-bay-upload .intake-scene i:nth-child(1){left:0;border-right:4px solid var(--tone);translate:calc(var(--open,0) * -70%) 0}
+.sop-foundation.sop-cargo-bay-upload .intake-scene i:nth-child(2){right:0;border-left:4px solid var(--tone);translate:calc(var(--open,0) * 70%) 0}
+.sop-foundation.sop-cargo-bay-upload .intake-scene i:nth-child(3){display:none}
+.sop-foundation.sop-cargo-bay-upload .intake-scene b{inset:15px 34%;background:linear-gradient(var(--tone),var(--tone)) center / 30px 2px no-repeat,linear-gradient(var(--tone),var(--tone)) center / 2px 30px no-repeat,#141617;border-radius:4px}
+.sop-foundation.sop-cargo-bay-upload .ff-dropzone.intake{grid-template-columns:minmax(144px,1fr) auto;text-align:left}
+.sop-foundation.sop-cargo-bay-upload .intake-scene{grid-column:1/-1}
+.sop-foundation.sop-cargo-bay-upload [data-upload-limits]{grid-column:1/-1}
+.sop-foundation.sop-cargo-bay-upload [data-invite]{word-break:keep-all}
+.sop-foundation.sop-cargo-bay-upload .intake-action{padding-inline:10px}
+@media(prefers-reduced-motion:reduce){.sop-foundation.sop-cargo-bay-upload .intake *{transition:none!important}}
+@media(forced-colors:active){.sop-foundation.sop-cargo-bay-upload .intake-action{outline:1px solid ButtonText}}
+@container(max-width:245px){.sop-foundation.sop-cargo-bay-upload .ff-dropzone.intake{grid-template-columns:minmax(0,1fr);justify-items:center;gap:8px;text-align:center}}

@@ -8,13 +8,13 @@ const config: FoundationConfig = {
   "id": "nixie-stepper",
   "kind": "numbers",
   "variant": "nixie",
-  "label": "必要な量を、ちょうどよく。",
+  "label": "通電時間",
   "description": "",
   "defaultValue": 3,
   "min": 0,
   "max": 24,
   "step": 1,
-  "unit": "UNITS"
+  "unit": "時間"
 };
 export type NixieStepperProps = FoundationProps;
 /** Nixie Stepper: Aタイプ。元の外観と、ネイティブ操作を保つ独立したDOM領域。 */

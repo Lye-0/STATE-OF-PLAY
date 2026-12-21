@@ -9,13 +9,13 @@ const config: FoundationConfig = {
   "id": "rail-stop-number",
   "kind": "numbers",
   "variant": "essential",
-  "label": "必要な量を、ちょうどよく。",
+  "label": "移動距離",
   "description": "",
   "defaultValue": 3,
   "min": 0,
   "max": 24,
   "step": 1,
-  "unit": "UNITS"
+  "unit": "cm"
 };
 export type RailStopNumberProps = FoundationProps;
 /** 水平の目盛りと小さい現在指標を持つ数量入力。増減キーはホバー中も暗い面と白い記号のコントラストを保つ。 */

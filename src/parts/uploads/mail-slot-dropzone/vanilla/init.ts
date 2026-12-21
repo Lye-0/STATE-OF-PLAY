@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "mail-slot-dropzone",
   "kind": "uploads",
   "variant": "essential",
-  "label": "アイデアの素材を、ここに。",
+  "label": "添付ファイル",
   "description": "",
   "defaultValue": [],
   "multiple": true,

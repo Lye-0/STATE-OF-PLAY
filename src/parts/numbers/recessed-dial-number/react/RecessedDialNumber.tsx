@@ -9,13 +9,13 @@ const config: FoundationConfig = {
   "id": "recessed-dial-number",
   "kind": "numbers",
   "variant": "essential",
-  "label": "必要な量を、ちょうどよく。",
+  "label": "タイマー",
   "description": "",
   "defaultValue": 3,
   "min": 0,
   "max": 24,
   "step": 1,
-  "unit": "UNITS"
+  "unit": "分"
 };
 export type RecessedDialNumberProps = FoundationProps;
 /** 正円の読み取り面を持つダイヤル型数量入力。狭幅では円の縦横比を固定したまま、増減操作を下へ分ける。 */

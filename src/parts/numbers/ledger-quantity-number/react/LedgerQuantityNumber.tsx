@@ -9,13 +9,13 @@ const config: FoundationConfig = {
   "id": "ledger-quantity-number",
   "kind": "numbers",
   "variant": "essential",
-  "label": "必要な量を、ちょうどよく。",
+  "label": "発行部数",
   "description": "",
   "defaultValue": 3,
   "min": 0,
   "max": 24,
   "step": 1,
-  "unit": "UNITS"
+  "unit": "部"
 };
 export type LedgerQuantityNumberProps = FoundationProps;
 /** 縦の計量柱と数字の読み取り窓を並べ、赤い指標が上下の範囲内を移動する。 */

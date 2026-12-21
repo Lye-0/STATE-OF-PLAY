@@ -9,13 +9,13 @@ const config: FoundationConfig = {
   "id": "bookend-counter",
   "kind": "numbers",
   "variant": "essential",
-  "label": "必要な量を、ちょうどよく。",
+  "label": "冊数",
   "description": "",
   "defaultValue": 3,
   "min": 0,
   "max": 24,
   "step": 1,
-  "unit": "UNITS"
+  "unit": "冊"
 };
 export type BookendCounterProps = FoundationProps;
 /** 左右のブックエンドで数値面を支える数量入力。狭幅でも両端を下段へ移さず、同じ軸へ保つ。 */

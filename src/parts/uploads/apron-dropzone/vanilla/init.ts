@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "apron-dropzone",
   "kind": "uploads",
   "variant": "essential",
-  "label": "アイデアの素材を、ここに。",
+  "label": "布見本を添付",
   "description": "",
   "defaultValue": [],
   "multiple": true,

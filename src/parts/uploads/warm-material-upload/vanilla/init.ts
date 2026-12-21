@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "warm-material-upload",
   "kind": "uploads",
   "variant": "essential",
-  "label": "資料を追加する",
+  "label": "提出用ファイル",
   "description": "",
   "defaultValue": [],
   "multiple": true,

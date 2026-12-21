@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "inspection-pad-upload",
   "kind": "uploads",
   "variant": "essential",
-  "label": "アイデアの素材を、ここに。",
+  "label": "原稿を確認",
   "description": "",
   "defaultValue": [],
   "multiple": true,

@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "ceramic-tray-upload",
   "kind": "uploads",
   "variant": "essential",
-  "label": "アイデアの素材を、ここに。",
+  "label": "写真と書類",
   "description": "",
   "defaultValue": [],
   "multiple": true,

@@ -1,50 +1,10 @@
 @import "../../../shared/foundation/base.css";
-/* 開いた布袋の楕円の口を、横の引き紐で締めるファイル選択。紫の角丸面と細かい縫い目を廃止し、68pxの実開口、9pxの返し布と、左右へ抜ける紐を通す横面へ組み直す。袋本体は口の下14pxに重なり、文字とnative選択は袋の読む面へ固定する。 */
-
-.sop-foundation.sop-stitched-pouch-upload.sop-stitched-pouch-upload{--paper:#faf0dd;--ink:#735b40;--muted:#897258;--accent:#a88553;--edge:#d1bb95;--ff-base:var(--paper);--ff-panel:var(--paper);--ff-ink:var(--ink);--ff-muted:var(--muted);--ff-accent:var(--accent);--ff-accent2:var(--accent);--ff-line:var(--edge);--ff-radius:0;color:var(--ink);color-scheme:light;max-width:min(100%,380px);width:100%;min-width:0;padding:18px;background:var(--paper);overflow-wrap:anywhere;container-type:inline-size}
-.sop-foundation.sop-stitched-pouch-upload.sop-stitched-pouch-upload,.sop-foundation.sop-stitched-pouch-upload.sop-stitched-pouch-upload *,.sop-foundation.sop-stitched-pouch-upload.sop-stitched-pouch-upload *::before,.sop-foundation.sop-stitched-pouch-upload.sop-stitched-pouch-upload *::after{box-sizing:border-box}
-.sop-foundation.sop-stitched-pouch-upload.sop-stitched-pouch-upload .ff-eyebrow{display:none}
-.sop-foundation.sop-stitched-pouch-upload.sop-stitched-pouch-upload .ff-heading{font:600 13px/1.6 Arial,"Yu Gothic",sans-serif;min-width:0}
-.sop-foundation.sop-stitched-pouch-upload.sop-stitched-pouch-upload .ff-description{font:12px/1.8 Arial,"Yu Gothic",sans-serif;color:var(--muted)}
-.sop-foundation.sop-stitched-pouch-upload.sop-stitched-pouch-upload .ff-dropzone{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:240px;gap:9px;padding:28px 24px;text-align:center;border:0;border-radius:0;background:transparent;overflow:visible;color:var(--ink);box-shadow:none;transform:none}
-.sop-foundation.sop-stitched-pouch-upload.sop-stitched-pouch-upload .ff-dropzone::before,.sop-foundation.sop-stitched-pouch-upload.sop-stitched-pouch-upload .ff-dropzone::after{content:"";position:absolute;pointer-events:none;z-index:-1;display:none;transition:background-color .25s}
-.sop-foundation.sop-stitched-pouch-upload.sop-stitched-pouch-upload .ff-dropzone>input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;z-index:5}
-.sop-foundation.sop-stitched-pouch-upload.sop-stitched-pouch-upload .ff-dropzone>input:disabled{cursor:default}
-.sop-foundation.sop-stitched-pouch-upload.sop-stitched-pouch-upload .ff-dropzone:has(input:focus-visible){outline:2px solid #2878c7;outline-offset:3px}
-.sop-foundation.sop-stitched-pouch-upload.sop-stitched-pouch-upload .ff-upload-symbol{position:relative;inset:auto;display:grid;place-items:center;width:50px;height:50px;padding:10px;margin:0 0 4px;flex:none;color:var(--accent);border:0;border-radius:0;box-shadow:none;background:none;transform:none!important}
-.sop-foundation.sop-stitched-pouch-upload.sop-stitched-pouch-upload .ff-upload-symbol svg{display:block;width:28px;height:28px;flex:none}
-.sop-foundation.sop-stitched-pouch-upload.sop-stitched-pouch-upload .ff-dropzone strong{position:relative;font:600 16px/1.6 Arial,"Yu Gothic",sans-serif;max-width:100%;min-width:0;overflow-wrap:anywhere;transform:none!important}
-.sop-foundation.sop-stitched-pouch-upload.sop-stitched-pouch-upload .ff-dropzone>span:not(.ff-upload-symbol){font:12px/1.7 Arial,"Yu Gothic",sans-serif;color:var(--muted);max-width:100%;overflow-wrap:anywhere}
-.sop-foundation.sop-stitched-pouch-upload.sop-stitched-pouch-upload .ff-dropzone small{font:10px/1.6 Arial,"Yu Gothic",sans-serif;letter-spacing:0;color:var(--muted);max-width:100%;overflow-wrap:anywhere;margin-top:5px}
-.sop-foundation.sop-stitched-pouch-upload.sop-stitched-pouch-upload .ff-upload-files{position:relative;min-width:0;padding:0;margin:18px 0 0;list-style:none;display:grid;gap:8px}
-.sop-foundation.sop-stitched-pouch-upload.sop-stitched-pouch-upload .ff-upload-files:empty{margin:0}
-.sop-foundation.sop-stitched-pouch-upload.sop-stitched-pouch-upload .ff-upload-files li{display:flex;align-items:center;gap:10px;min-width:0;padding:12px;border:1px solid var(--edge);border-radius:0;background:var(--paper);box-shadow:none}
-.sop-foundation.sop-stitched-pouch-upload.sop-stitched-pouch-upload .ff-upload-files li>span:nth-child(2){flex:1;min-width:0}
-.sop-foundation.sop-stitched-pouch-upload.sop-stitched-pouch-upload .ff-upload-files strong{display:block;font:600 12px/1.6 Arial,"Yu Gothic",sans-serif;min-width:0;overflow-wrap:anywhere}
-.sop-foundation.sop-stitched-pouch-upload.sop-stitched-pouch-upload .ff-upload-files small{display:block;font:10px/1.7 Arial,"Yu Gothic",sans-serif;color:var(--muted)}
-.sop-foundation.sop-stitched-pouch-upload.sop-stitched-pouch-upload .ff-file-preview{width:34px;height:38px;flex:none;border:0;border-radius:0;background:color-mix(in srgb,var(--paper) 70%,var(--edge));display:grid;place-items:center;overflow:hidden;color:var(--accent)}
-.sop-foundation.sop-stitched-pouch-upload.sop-stitched-pouch-upload .ff-file-preview svg{width:22px;height:22px}
-.sop-foundation.sop-stitched-pouch-upload.sop-stitched-pouch-upload .ff-file-preview img{width:100%;height:100%;object-fit:cover}
-.sop-foundation.sop-stitched-pouch-upload.sop-stitched-pouch-upload .ff-upload-files button{width:34px;height:34px;flex:none;border:1px solid var(--edge);border-radius:0;background:var(--paper);color:var(--ink);box-shadow:none}
-.sop-foundation.sop-stitched-pouch-upload.sop-stitched-pouch-upload .ff-upload-files button svg{width:18px;height:18px}
-.sop-foundation.sop-stitched-pouch-upload.sop-stitched-pouch-upload .ff-upload-errors{font:12px/1.7 Arial,"Yu Gothic",sans-serif;color:#a14335;overflow-wrap:anywhere}
-.sop-foundation.sop-stitched-pouch-upload.sop-stitched-pouch-upload .ff-upload-errors:empty{display:none}
-.sop-foundation.sop-stitched-pouch-upload.sop-stitched-pouch-upload .ff-footnote{font:10px/1.8 Arial,"Yu Gothic",sans-serif;color:var(--muted);margin:16px 0 0}
-.sop-foundation.sop-stitched-pouch-upload.sop-stitched-pouch-upload [hidden]{display:none!important}
-.sop-foundation.sop-stitched-pouch-upload.sop-stitched-pouch-upload :is(button,input,[tabindex]):focus-visible{outline:2px solid #2878c7;outline-offset:3px}
-@media(prefers-reduced-motion:reduce){.sop-foundation.sop-stitched-pouch-upload.sop-stitched-pouch-upload,.sop-foundation.sop-stitched-pouch-upload.sop-stitched-pouch-upload *,.sop-foundation.sop-stitched-pouch-upload.sop-stitched-pouch-upload *::before,.sop-foundation.sop-stitched-pouch-upload.sop-stitched-pouch-upload *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-@media(forced-colors:active){.sop-foundation.sop-stitched-pouch-upload.sop-stitched-pouch-upload{--paper:Canvas;--ink:CanvasText;--muted:CanvasText;--accent:Highlight;--edge:ButtonText;--ff-base:Canvas;--ff-panel:Canvas;--ff-ink:CanvasText;--ff-muted:CanvasText;color:CanvasText!important;background:Canvas!important;border:1px solid ButtonText}.sop-foundation.sop-stitched-pouch-upload.sop-stitched-pouch-upload .ff-dropzone{color:CanvasText!important;background:Canvas!important;border:1px solid ButtonText!important;box-shadow:none!important;clip-path:none!important}.sop-foundation.sop-stitched-pouch-upload.sop-stitched-pouch-upload .ff-dropzone::before,.sop-foundation.sop-stitched-pouch-upload.sop-stitched-pouch-upload .ff-dropzone::after{display:none!important}.sop-foundation.sop-stitched-pouch-upload.sop-stitched-pouch-upload .ff-upload-files li,.sop-foundation.sop-stitched-pouch-upload.sop-stitched-pouch-upload .ff-upload-files button,.sop-foundation.sop-stitched-pouch-upload.sop-stitched-pouch-upload .ff-file-preview{color:CanvasText!important;background:Canvas!important;border-color:ButtonText!important;box-shadow:none!important}.sop-foundation.sop-stitched-pouch-upload.sop-stitched-pouch-upload .ff-upload-errors{color:CanvasText!important}.sop-foundation.sop-stitched-pouch-upload.sop-stitched-pouch-upload .ff-dropzone:has(input:focus-visible){outline-color:Highlight}}
-
-.sop-foundation.sop-stitched-pouch-upload.sop-stitched-pouch-upload .ff-upload-files strong{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
-.sop-foundation.sop-stitched-pouch-upload.sop-stitched-pouch-upload .ff-upload-files small{white-space:normal;overflow-wrap:anywhere}
-@container(max-width:240px){.sop-foundation.sop-stitched-pouch-upload.sop-stitched-pouch-upload .ff-upload-files li{display:grid;grid-template-columns:minmax(0,1fr) 34px;gap:6px 8px;padding:10px 8px}.sop-foundation.sop-stitched-pouch-upload.sop-stitched-pouch-upload .ff-upload-files .ff-file-preview{display:none}.sop-foundation.sop-stitched-pouch-upload.sop-stitched-pouch-upload .ff-upload-files li>span:nth-child(2){grid-column:1 / -1;grid-row:1}.sop-foundation.sop-stitched-pouch-upload.sop-stitched-pouch-upload .ff-upload-files button{grid-column:2;grid-row:2;justify-self:end}}
-
-.sop-foundation.sop-stitched-pouch-upload.sop-stitched-pouch-upload{--paper:#f8eff3;--ink:#7c5f74;--muted:#937c8b;--accent:#ac859f;--edge:#d5bdcc}
-.sop-foundation.sop-stitched-pouch-upload.sop-stitched-pouch-upload .ff-dropzone{min-height:300px;padding:82px 30px 34px;background:linear-gradient(transparent 0 54px,#eedee8 54px);border-radius:28px 28px 42px 42px}
-.sop-foundation.sop-stitched-pouch-upload.sop-stitched-pouch-upload .ff-dropzone::before{display:block;inset-inline:4px;top:0;height:68px;border:9px solid #cfafc5;border-radius:50%;background:none;box-shadow:inset 0 5px #f6eaf1;z-index:0}
-.sop-foundation.sop-stitched-pouch-upload.sop-stitched-pouch-upload .ff-dropzone::after{display:block;top:30px;inset-inline:-5px;height:18px;background:linear-gradient(90deg,#b28ca7 0 22px,transparent 22px calc(100% - 22px),#b28ca7 calc(100% - 22px)),repeating-linear-gradient(90deg,transparent 0 22px,#f4e6ef 22px 32px,transparent 32px 42px);border-top:4px solid #b792ad;z-index:1}
-.sop-foundation.sop-stitched-pouch-upload.sop-stitched-pouch-upload .ff-upload-symbol{border-bottom:4px solid #cfafc5;background:#f8edf4}
-.sop-foundation.sop-stitched-pouch-upload.sop-stitched-pouch-upload .ff-upload-files li{border:0;border-bottom:3px solid #d2b8ca;border-radius:0 0 12px 12px;background:#f5e8f0}
-.sop-foundation.sop-stitched-pouch-upload.sop-stitched-pouch-upload .ff-dropzone[data-dragging=true]::before{border-color:#b992ad}
-
-.sop-foundation.sop-stitched-pouch-upload.sop-stitched-pouch-upload .ff-dropzone>:is(strong,span,small){position:relative;z-index:1}
+@import "../../../shared/foundation/intake.css";
+.sop-foundation.sop-stitched-pouch-upload{--paper:#f7e7ec;--ink:#442a43;--tone:#b63860}
+.sop-foundation.sop-stitched-pouch-upload{--corners:32px;--button:var(--tone);--text:white}
+.sop-foundation.sop-stitched-pouch-upload .intake-scene{height:145px}
+.sop-foundation.sop-stitched-pouch-upload .intake-scene i:nth-child(1){inset:22% 15% 0;background:#772142;border-radius:60% 60% 30px 30px;scale:1 calc(.8 + var(--open,0) * .2)}
+.sop-foundation.sop-stitched-pouch-upload .intake-scene b{inset:25% 30% 14%;border-radius:10px;background:linear-gradient(124deg,#ffb189,#f7686d);rotate:calc(8deg + var(--open,0) * 4deg);translate:0 calc(var(--open,0) * -26px)}
+.sop-foundation.sop-stitched-pouch-upload .intake-scene em{inset:52% 15% 0;border-radius:5px 5px 32px 32px;background:linear-gradient(120deg,#d95678,#9e2a55);outline:1px dashed #ffd1dc;outline-offset:-7px;box-shadow:0 9px 12px -6px #64143270;transform-origin:bottom;transform:rotateX(calc(-12deg * var(--open,0)))}
+@media(prefers-reduced-motion:reduce){.sop-foundation.sop-stitched-pouch-upload .intake *{transition:none!important}}
+@media(forced-colors:active){.sop-foundation.sop-stitched-pouch-upload .intake-action{outline:1px solid ButtonText}}

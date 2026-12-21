@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "soft-dropzone",
   "kind": "uploads",
   "variant": "soft",
-  "label": "アイデアの素材を、ここに。",
+  "label": "写真や資料",
   "description": "",
   "defaultValue": [],
   "multiple": true,

@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "folio-band-upload",
   "kind": "uploads",
   "variant": "essential",
-  "label": "アイデアの素材を、ここに。",
+  "label": "綴じ込み資料",
   "description": "",
   "defaultValue": [],
   "multiple": true,

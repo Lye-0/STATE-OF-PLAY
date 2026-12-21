@@ -4,12 +4,12 @@ const config: FoundationConfig = {
   "id": "botanical-stepper",
   "kind": "numbers",
   "variant": "botanical",
-  "label": "必要な量を、ちょうどよく。",
+  "label": "苗の数",
   "description": "",
   "defaultValue": 3,
   "min": 0,
   "max": 24,
   "step": 1,
-  "unit": "UNITS"
+  "unit": "株"
 };
 export function init(element: HTMLElement, options: FoundationOptions = {}) { return mountNumber(element, config, options); }

@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "bordered-receive-dropzone",
   "kind": "uploads",
   "variant": "essential",
-  "label": "アイデアの素材を、ここに。",
+  "label": "提出書類",
   "description": "",
   "defaultValue": [],
   "multiple": true,

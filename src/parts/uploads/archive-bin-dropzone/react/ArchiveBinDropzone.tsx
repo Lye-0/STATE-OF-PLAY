@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "archive-bin-dropzone",
   "kind": "uploads",
   "variant": "essential",
-  "label": "アイデアの素材を、ここに。",
+  "label": "アーカイブに追加",
   "description": "",
   "defaultValue": [],
   "multiple": true,

@@ -15,4 +15,6 @@
 .sop-foundation.sop-split-digit-stepper:focus-within .ff-heading{color:var(--ff-accent)}
 .sop-foundation.sop-split-digit-stepper .ff-stepper>button{border-radius:6px;height:72px}
 .sop-foundation.sop-split-digit-stepper{display:flex;flex-direction:column}.sop-foundation.sop-split-digit-stepper .ff-scale{order:-1;margin-bottom:8px}
-.sop-foundation.sop-split-digit-stepper .ff-scale i{width:3.3%;height:32px;transform:scaleY(calc(.3 + .75*var(--near)));background:linear-gradient(currentColor 47%,transparent 47% 53%,currentColor 53%)}
+.sop-foundation.sop-split-digit-stepper .ff-scale[data-instrument=matrix]{order:0;margin-block:16px}
+.sop-foundation.sop-split-digit-stepper .ff-scale[data-instrument=matrix] i{color:#eed8fb;opacity:1;background:linear-gradient(#47394f 48%,#34283e 48%);border-radius:6px;box-shadow:0 2px #1a1321}
+.sop-foundation.sop-split-digit-stepper .ff-scale[data-instrument=matrix] i.needle{color:#31153e;background:#edc1fe;transform:translateY(2px);box-shadow:none}

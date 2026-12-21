@@ -8,13 +8,13 @@ const config: FoundationConfig = {
   "id": "wedged-stepper",
   "kind": "numbers",
   "variant": "essential",
-  "label": "必要な量を、ちょうどよく。",
+  "label": "傾斜",
   "description": "",
   "defaultValue": 3,
   "min": 0,
   "max": 24,
   "step": 1,
-  "unit": "UNITS"
+  "unit": "°"
 };
 export type WedgedStepperProps = FoundationProps;
 /** Wedged Stepper: Aタイプ。元の外観と、ネイティブ操作を保つ独立したDOM領域。 */

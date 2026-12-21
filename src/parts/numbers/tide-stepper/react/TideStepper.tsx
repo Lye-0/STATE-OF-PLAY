@@ -8,13 +8,13 @@ const config: FoundationConfig = {
   "id": "tide-stepper",
   "kind": "numbers",
   "variant": "tide",
-  "label": "必要な量を、ちょうどよく。",
+  "label": "水量",
   "description": "",
   "defaultValue": 3,
   "min": 0,
   "max": 24,
   "step": 1,
-  "unit": "UNITS"
+  "unit": "L"
 };
 export type TideStepperProps = FoundationProps;
 /** Tide Stepper: Aタイプ。元の外観と、ネイティブ操作を保つ独立したDOM領域。 */

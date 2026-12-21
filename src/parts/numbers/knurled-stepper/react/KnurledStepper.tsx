@@ -8,13 +8,13 @@ const config: FoundationConfig = {
   "id": "knurled-stepper",
   "kind": "numbers",
   "variant": "essential",
-  "label": "必要な量を、ちょうどよく。",
+  "label": "送り幅",
   "description": "",
   "defaultValue": 3,
   "min": 0,
   "max": 24,
   "step": 1,
-  "unit": "UNITS"
+  "unit": "mm"
 };
 export type KnurledStepperProps = FoundationProps;
 /** Knurled Stepper: Aタイプ。元の外観と、ネイティブ操作を保つ独立したDOM領域。 */

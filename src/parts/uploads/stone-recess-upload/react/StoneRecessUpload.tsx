@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "stone-recess-upload",
   "kind": "uploads",
   "variant": "essential",
-  "label": "アイデアの素材を、ここに。",
+  "label": "資料を置く",
   "description": "",
   "defaultValue": [],
   "multiple": true,

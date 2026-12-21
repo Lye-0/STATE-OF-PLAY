@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "file-berth-dropzone",
   "kind": "uploads",
   "variant": "essential",
-  "label": "アイデアの素材を、ここに。",
+  "label": "受け取るファイル",
   "description": "",
   "defaultValue": [],
   "multiple": true,

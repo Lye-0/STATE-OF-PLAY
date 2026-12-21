@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "velvet-dropzone",
   "kind": "uploads",
   "variant": "velvet",
-  "label": "アイデアの素材を、ここに。",
+  "label": "ポートフォリオ",
   "description": "",
   "defaultValue": [],
   "multiple": true,

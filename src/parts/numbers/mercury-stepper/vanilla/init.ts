@@ -4,12 +4,12 @@ const config: FoundationConfig = {
   "id": "mercury-stepper",
   "kind": "numbers",
   "variant": "mercury",
-  "label": "必要な量を、ちょうどよく。",
+  "label": "温度",
   "description": "",
   "defaultValue": 3,
   "min": 0,
   "max": 24,
   "step": 1,
-  "unit": "UNITS"
+  "unit": "°C"
 };
 export function init(element: HTMLElement, options: FoundationOptions = {}) { return mountNumber(element, config, options); }

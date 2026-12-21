@@ -8,13 +8,13 @@ const config: FoundationConfig = {
   "id": "slate-stepper",
   "kind": "numbers",
   "variant": "slate",
-  "label": "必要な量を、ちょうどよく。",
+  "label": "余白",
   "description": "",
   "defaultValue": 3,
   "min": 0,
   "max": 10,
   "step": 0.25,
-  "unit": "REM"
+  "unit": "rem"
 };
 export type SlateStepperProps = FoundationProps;
 /** Slate Stepper: Bタイプ。元の外観と、ネイティブ操作を保つ独立したDOM領域。 */

@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "folio-dropzone",
   "kind": "uploads",
   "variant": "folio",
-  "label": "アイデアの素材を、ここに。",
+  "label": "原稿と参考資料",
   "description": "",
   "defaultValue": [],
   "multiple": true,

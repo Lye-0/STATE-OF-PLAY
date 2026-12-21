@@ -4,12 +4,12 @@ const config: FoundationConfig = {
   "id": "obsidian-stepper",
   "kind": "numbers",
   "variant": "obsidian",
-  "label": "必要な量を、ちょうどよく。",
+  "label": "字下げ",
   "description": "",
   "defaultValue": 3,
   "min": 0,
   "max": 10,
   "step": 0.25,
-  "unit": "REM"
+  "unit": "rem"
 };
 export function init(element: HTMLElement, options: FoundationOptions = {}) { return mountNumber(element, config, options); }

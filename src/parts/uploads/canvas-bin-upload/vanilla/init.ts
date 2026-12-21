@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "canvas-bin-upload",
   "kind": "uploads",
   "variant": "essential",
-  "label": "アイデアの素材を、ここに。",
+  "label": "作品を追加",
   "description": "",
   "defaultValue": [],
   "multiple": true,

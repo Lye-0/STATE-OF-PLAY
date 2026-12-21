@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "stepped-dock-upload",
   "kind": "uploads",
   "variant": "essential",
-  "label": "アイデアの素材を、ここに。",
+  "label": "資料を重ねる",
   "description": "",
   "defaultValue": [],
   "multiple": true,

@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "obsidian-dropzone",
   "kind": "uploads",
   "variant": "obsidian",
-  "label": "アイデアの素材を、ここに。",
+  "label": "プロジェクト資料",
   "description": "",
   "defaultValue": [],
   "multiple": true,

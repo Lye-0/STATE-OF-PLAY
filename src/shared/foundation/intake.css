@@ -1,0 +1,51 @@
+/* Native file input covers the entire surface. Art is outside the hit and reading order. */
+.sop-foundation[data-foundation=uploads]:has(.intake){
+ --ff-base:var(--paper);--ff-ink:var(--ink);--ff-accent:var(--ink);
+ --ff-panel:color-mix(in srgb,var(--paper),var(--ink) 6%);
+ --ff-line:color-mix(in srgb,var(--paper),var(--ink) 19%);
+ --ff-muted:color-mix(in srgb,var(--ink) 78%,var(--paper));
+ background:var(--paper);color:var(--ink);container-type:inline-size;
+ padding:var(--pad,20px);border-radius:var(--corners,20px);
+ border:1px solid var(--ff-line);overflow-wrap:anywhere;
+ font:14px/1.55 system-ui,sans-serif
+}
+.sop-foundation:has(.intake) .ff-heading{font:550 15px/1.5 system-ui;letter-spacing:.01em;margin:0 0 16px;gap:8px;color:inherit}
+.sop-foundation:has(.intake) [data-batch]{font:500 11px/1.5 ui-monospace,monospace;letter-spacing:.07em;color:var(--ff-muted);white-space:nowrap}
+.sop-foundation:has(.intake) .ff-description:empty{display:none}
+.sop-foundation .ff-dropzone.intake{
+ border:none;isolation:isolate;position:relative;padding:0;min-height:0;overflow:visible;
+ background:none;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;
+ gap:10px;text-align:center;transition:background-color .24s
+}
+.sop-foundation .intake [data-upload]{z-index:5;cursor:pointer;inset:0;margin:0}
+.sop-foundation .intake-action{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--button,var(--ink));color:var(--text,var(--paper));min-height:42px;border-radius:var(--pill,32px);padding:9px 18px;max-width:100%;transition:box-shadow .25s,filter .25s}
+.sop-foundation .intake-action .ff-upload-symbol{display:grid;place-items:center;padding:0;position:static;color:inherit;border:none;box-shadow:none;flex:none}
+.sop-foundation .intake-action .ff-upload-symbol svg{width:18px;height:18px;stroke-width:1.7}
+.sop-foundation .intake-action strong{font:600 14px/1.5 system-ui;letter-spacing:.015em}
+.sop-foundation .intake [data-invite]{color:var(--ff-muted);font:12px/1.5 system-ui}
+.sop-foundation[data-foundation=uploads] .intake [data-upload-limits]{margin:0;font:500 11px/1.7 system-ui,sans-serif;letter-spacing:.025em;word-spacing:2px;color:var(--ff-muted);text-wrap:balance}
+.sop-foundation .intake-scene{position:relative;width:100%;height:144px;isolation:isolate;pointer-events:none;perspective:600px}
+.sop-foundation .intake-scene>*{position:absolute;display:block;transition:transform .5s cubic-bezier(.16,.83,.21,1),opacity .32s,rotate .45s,translate .45s,scale .45s}
+.sop-foundation .intake-scene b{display:grid;place-items:center;font:600 12px/1 ui-monospace,monospace;letter-spacing:.04em;background-size:cover;background-position:center}
+.sop-foundation .intake-scene[data-preview=type] b{background:#faf8ef;color:#242631;text-shadow:none}
+.sop-foundation .intake-scene[data-preview=image] b{background-size:cover;background-position:center}
+.sop-foundation .intake:has(input:enabled):is(:hover,:focus-within,[data-dragging=true]){--open:1}
+.sop-foundation .intake[data-dragging=true]{--open:1.35;outline:2px solid currentColor;outline-offset:5px}
+.sop-foundation .intake[data-dragging=true] [data-invite]{font-weight:700;color:inherit}
+.sop-foundation .intake:active .intake-action{filter:brightness(.84)}
+.sop-foundation .intake:has(input:disabled){opacity:.6}
+.sop-foundation:has(.intake) .ff-upload-files{margin:0;gap:0}
+.sop-foundation:has(.intake) .ff-upload-files li{padding:11px 0;border:0;border-top:1px solid var(--ff-line);background:none;border-radius:0}
+.sop-foundation:has(.intake) .ff-upload-files strong{font:520 13px/1.5 system-ui}
+.sop-foundation:has(.intake) .ff-file-preview{width:38px;height:42px;border-radius:7px;background:var(--ff-panel)}
+.sop-foundation:has(.intake) .ff-file-preview img{border-radius:7px}
+.sop-foundation:has(.intake) [data-file-remove]{width:36px;height:36px}
+.sop-foundation:has(.intake) .ff-receipt{font-size:12px;color:var(--ff-muted)}
+@media(prefers-reduced-motion:reduce){.sop-foundation .intake-scene>*{transition:none}}
+@media(forced-colors:active){.sop-foundation .intake-action{border:1px solid ButtonText}.sop-foundation .intake-scene{display:none}}
+@container (max-width:295px){
+ .sop-foundation[data-foundation=uploads] .ff-dropzone.intake .intake-action{padding-inline:6px;gap:5px}
+ .sop-foundation[data-foundation=uploads] .ff-dropzone.intake .intake-action strong{font-size:13px}
+}
+.sop-foundation:has(.intake) .ff-upload-files [data-inspect]{padding:0;overflow:hidden}
+.sop-foundation:has(.intake) [data-inspect]:is(:focus-visible,[aria-pressed=true]){outline:2px solid currentColor;outline-offset:2px}

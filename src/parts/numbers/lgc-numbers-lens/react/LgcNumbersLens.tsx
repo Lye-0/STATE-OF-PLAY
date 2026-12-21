@@ -8,13 +8,13 @@ const config: FoundationConfig = {
   "id": "lgc-numbers-lens",
   "kind": "numbers",
   "variant": "essential",
-  "label": "必要な量を、ちょうどよく。",
+  "label": "ぼかし",
   "description": "",
   "defaultValue": 3,
   "min": 0,
   "max": 24,
   "step": 1,
-  "unit": "UNITS"
+  "unit": "px"
 };
 export type LgcNumbersLensProps = FoundationProps;
 /** Lens Stepper: Bタイプ。元の外観と、ネイティブ操作を保つ独立したDOM領域。 */

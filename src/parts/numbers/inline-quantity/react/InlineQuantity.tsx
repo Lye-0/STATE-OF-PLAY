@@ -8,13 +8,13 @@ const config: FoundationConfig = {
   "id": "inline-quantity",
   "kind": "numbers",
   "variant": "essential",
-  "label": "必要な量を、ちょうどよく。",
+  "label": "数量",
   "description": "",
   "defaultValue": 3,
   "min": 0,
   "max": 24,
   "step": 1,
-  "unit": "UNITS"
+  "unit": "点"
 };
 export type InlineQuantityProps = FoundationProps;
 /** Inline Quantity: Bタイプ。元の外観と、ネイティブ操作を保つ独立したDOM領域。 */

@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "copper-dropzone",
   "kind": "uploads",
   "variant": "copper",
-  "label": "アイデアの素材を、ここに。",
+  "label": "素材ライブラリ",
   "description": "",
   "defaultValue": [],
   "multiple": true,
