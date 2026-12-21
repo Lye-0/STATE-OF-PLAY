@@ -39,6 +39,12 @@ jobs:
         run: npm test
       - name: Vite production build
         run: npm run build
+      # The runner image's Microsoft apt repository can return 403, which makes
+      # apt-get update (run by playwright install --with-deps) fail before any
+      # browser dependency is installed. Chromium does not need that repository.
+      - name: Disable Microsoft apt repository
+        if: matrix.suite != 'preflight' && runner.os == 'Linux'
+        run: sudo grep -rl 'packages.microsoft.com' /etc/apt/sources.list.d/ | xargs -r sudo rm -f
       - name: Install Chromium and Linux system dependencies
         if: matrix.suite != 'preflight' && runner.os == 'Linux'
         run: npx playwright install --with-deps chromium
