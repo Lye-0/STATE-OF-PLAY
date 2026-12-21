@@ -44,3 +44,8 @@
 @media(forced-colors:active){.lgc-root.sop-lgc-comboboxes-mist .ff-combo-list>[data-results]{scrollbar-color:auto;}}
 @media(forced-colors:active){.lgc-root.sop-lgc-comboboxes-mist .ff-combo-shell,
 .lgc-root.sop-lgc-comboboxes-mist .ff-floating{background:Canvas;color:CanvasText;border:1px solid CanvasText;box-shadow:none;backdrop-filter:none;}}
+
+/* Five options at their authored height fit inside the shared 345px cap, so
+   the styled scrollbar would never engage. Cap the results below the full
+   list height to keep the list genuinely scrollable. */
+.lgc-root.sop-lgc-comboboxes-mist .ff-combo-list>[data-results]{max-height:240px;}

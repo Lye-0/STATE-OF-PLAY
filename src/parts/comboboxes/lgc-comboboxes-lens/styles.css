@@ -53,3 +53,8 @@
 
 /* Clear template: preserve optical edges while admitting more of the background. */
 .sop-lgc-comboboxes-lens{--lg-density:.82;}
+
+/* Five options at their authored height fit inside the shared 345px cap, so
+   the styled scrollbar would never engage. Cap the results below the full
+   list height to keep the list genuinely scrollable. */
+.lgc-root.sop-lgc-comboboxes-lens .ff-combo-list>[data-results]{max-height:240px;}

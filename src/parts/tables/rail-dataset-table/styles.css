@@ -102,3 +102,11 @@
  & .wb-table-scroll-control input{accent-color:var(--wb-mark);cursor:ew-resize}
  & .wb-table-scroll-control output{font:14px ui-monospace,monospace}
 }
+
+/* Selection tools keep a reserved row below the search field. Reserving the
+   row before anything is selected keeps both the search input width and the
+   frame height unchanged when the selection bar appears. The repeated part
+   class outranks the shared flex-row toolbar rules. */
+.sop-wb.sop-rail-dataset-table.sop-rail-dataset-table[data-wb-kind=tables] .wb-data-frame[data-overview] .wb-data-toolbar{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 40px;row-gap:10px;align-items:center}
+.sop-wb.sop-rail-dataset-table.sop-rail-dataset-table[data-wb-kind=tables] .wb-data-frame[data-overview] .wb-table-search{width:100%;max-width:360px;flex:none;box-sizing:border-box}
+.sop-wb.sop-rail-dataset-table.sop-rail-dataset-table[data-wb-kind=tables] .wb-data-frame[data-overview] .wb-data-selection:not([hidden]){flex:none;flex-wrap:nowrap;justify-self:start;max-width:none}

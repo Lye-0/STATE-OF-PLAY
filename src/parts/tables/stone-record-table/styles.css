@@ -108,3 +108,11 @@
  & td[data-numeric] .wb-cell-text::after{content:"";display:block;height:3px;margin-top:3px;background:linear-gradient(to left,var(--wb-mark) var(--nt-value-ratio),var(--wb-line) 0)}
  & tr:is(:hover,:focus-within,[data-selected=true]) td[data-numeric]{color:var(--wb-ink);background-color:var(--wb-surface)}
 }
+
+/* Selection tools keep a reserved row below the search field. Reserving the
+   row before anything is selected keeps both the search input width and the
+   frame height unchanged when the selection bar appears. The repeated part
+   class outranks the shared flex-row toolbar rules. */
+.sop-wb.sop-stone-record-table.sop-stone-record-table[data-wb-kind=tables] .wb-data-frame[data-overview] .wb-data-toolbar{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 40px;row-gap:10px;align-items:center}
+.sop-wb.sop-stone-record-table.sop-stone-record-table[data-wb-kind=tables] .wb-data-frame[data-overview] .wb-table-search{width:100%;max-width:360px;flex:none;box-sizing:border-box}
+.sop-wb.sop-stone-record-table.sop-stone-record-table[data-wb-kind=tables] .wb-data-frame[data-overview] .wb-data-selection:not([hidden]){flex:none;flex-wrap:nowrap;justify-self:start;max-width:none}
