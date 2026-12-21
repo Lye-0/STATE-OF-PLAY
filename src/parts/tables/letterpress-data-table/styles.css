@@ -119,3 +119,13 @@
 .sop-wb.sop-letterpress-data-table.sop-letterpress-data-table[data-wb-kind=tables] .wb-data-frame[data-overview] .wb-data-toolbar{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 40px;row-gap:10px;align-items:center}
 .sop-wb.sop-letterpress-data-table.sop-letterpress-data-table[data-wb-kind=tables] .wb-data-frame[data-overview] .wb-table-search{width:100%;max-width:360px;flex:none;box-sizing:border-box}
 .sop-wb.sop-letterpress-data-table.sop-letterpress-data-table[data-wb-kind=tables] .wb-data-frame[data-overview] .wb-data-selection:not([hidden]){flex:none;flex-wrap:nowrap;justify-self:start;max-width:none}
+
+/* The selection bar shares the column-jump row instead of adding a third
+   toolbar row: the reserved second row already holds the jumps at narrow
+   widths, so placing the selection tools in that same cell keeps the frame
+   height and the search input width unchanged when a row is selected. The
+   jumps shift right to stay reachable beside the selection tools. */
+.sop-wb.sop-letterpress-data-table.sop-letterpress-data-table[data-wb-kind=tables] .wb-data-frame[data-overview] .wb-table-search{grid-area:1/1}
+.sop-wb.sop-letterpress-data-table.sop-letterpress-data-table[data-wb-kind=tables] .wb-data-frame[data-overview] .wb-data-selection:not([hidden]){grid-area:2/1;z-index:1;align-self:center;padding-inline-end:8px;background:var(--wb-bg)}
+.sop-wb.sop-letterpress-data-table.sop-letterpress-data-table[data-wb-kind=tables] .wb-data-frame[data-overview] .wb-column-jumps:not([hidden]){grid-area:2/1;align-self:center;box-sizing:border-box}
+.sop-wb.sop-letterpress-data-table.sop-letterpress-data-table[data-wb-kind=tables] .wb-data-frame[data-overview] .wb-data-toolbar:has(.wb-data-selection:not([hidden])) .wb-column-jumps:not([hidden]){padding-inline-start:124px}
