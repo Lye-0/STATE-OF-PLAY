@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "recessed-date-calendar",
   "kind": "datepickers",
   "variant": "essential",
-  "label": "次の時間を、予約する。",
+  "label": "点検日",
   "description": "",
   "defaultValue": "2026-09-23",
   "mode": "date"

@@ -8,44 +8,44 @@ const config: FoundationConfig = {
   "id": "bookmark-query-finder",
   "kind": "comboboxes",
   "variant": "essential",
-  "label": "次の素材を見つける",
+  "label": "読書を再開",
   "description": "",
   "defaultValue": "",
   "multiple": false,
-  "placeholder": "名前や素材を入力…",
+  "placeholder": "章やページで検索",
   "items": [
     {
       "value": "aurora",
-      "label": "Aurora",
-      "description": "光と透明感のコレクション",
-      "badge": "GLASS",
+      "label": "序章",
+      "description": "旅の支度",
+      "badge": "008",
       "icon": "spark"
     },
     {
       "value": "folio",
-      "label": "Folio",
-      "description": "紙と余白のコレクション",
-      "badge": "PAPER",
+      "label": "第一章",
+      "description": "海の見える道",
+      "badge": "026",
       "icon": "file"
     },
     {
       "value": "mercury",
-      "label": "Mercury",
-      "description": "金属と精密さのコレクション",
-      "badge": "METAL",
+      "label": "第二章",
+      "description": "灯台の午後",
+      "badge": "064",
       "icon": "clock"
     },
     {
       "value": "quiet",
-      "label": "Quiet",
-      "description": "落ち着いた日常のデザイン",
-      "badge": "ESSENTIAL",
+      "label": "あとがき",
+      "description": "次の季節へ",
+      "badge": "118",
       "icon": "info"
     },
     {
       "value": "archive",
-      "label": "Archive",
-      "description": "近日公開",
+      "label": "資料編",
+      "description": "現在は選択できません",
       "badge": "SOON",
       "disabled": true,
       "icon": "file"

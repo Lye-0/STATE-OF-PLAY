@@ -1,30 +1,30 @@
-import React, {useState} from 'react';
+import React from 'react';
 import FabricationWorkflow, {type FabricationWorkflowProps} from './FabricationWorkflow';
 const initial: FabricationWorkflowProps = {
-  "label": "ワークスペースの準備 / デモ",
+  "label": "工法 / デモ",
   "steps": [
     {
       "id": "name",
-      "title": "名前",
-      "description": "新しいワークスペースに、名前を付けましょう。",
+      "title": "工法",
+      "description": "作業の順序に沿って工程を登録します。",
       "fields": [
         {
           "name": "workspace",
-          "label": "ワークスペース名",
-          "placeholder": "例：Design studio",
+          "label": "工程名",
+          "placeholder": "例：切削",
           "required": true
         }
       ]
     },
     {
       "id": "note",
-      "title": "内容",
-      "description": "取り組むことを、ひとこと残す。",
+      "title": "材料",
+      "description": "必要な資材を記入できます。",
       "fields": [
         {
           "name": "note",
-          "label": "メモ",
-          "placeholder": "どんなものを作りますか？",
+          "label": "材料メモ",
+          "placeholder": "任意",
           "type": "textarea"
         }
       ]
@@ -32,11 +32,11 @@ const initial: FabricationWorkflowProps = {
     {
       "id": "review",
       "title": "確認",
-      "description": "入力内容はデモ内だけで扱います。完了しても保存・送信はしません。"
+      "description": "項目名から修正できます。保存・送信はしません。",
+      "review": true
     }
   ]
 };
 export default function Example() {
- const [result,setResult]=useState('');
- return <><FabricationWorkflow {...initial} onComplete={values=>setResult(JSON.stringify(values))} /><output>{result ? 'デモ完了：'+result : ''}</output></>;
+ return <FabricationWorkflow {...initial} />;
 }

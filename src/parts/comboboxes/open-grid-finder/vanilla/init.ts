@@ -4,44 +4,44 @@ const config: FoundationConfig = {
   "id": "open-grid-finder",
   "kind": "comboboxes",
   "variant": "essential",
-  "label": "次の素材を見つける",
+  "label": "印刷サイズ",
   "description": "",
   "defaultValue": "",
   "multiple": false,
-  "placeholder": "名前や素材を入力…",
+  "placeholder": "用紙名や寸法で検索",
   "items": [
     {
       "value": "aurora",
-      "label": "Aurora",
-      "description": "光と透明感のコレクション",
-      "badge": "GLASS",
+      "label": "はがき",
+      "description": "100 × 148 mm",
+      "badge": "POST",
       "icon": "spark"
     },
     {
       "value": "folio",
-      "label": "Folio",
-      "description": "紙と余白のコレクション",
-      "badge": "PAPER",
+      "label": "文庫本",
+      "description": "105 × 148 mm",
+      "badge": "A6",
       "icon": "file"
     },
     {
       "value": "mercury",
-      "label": "Mercury",
-      "description": "金属と精密さのコレクション",
-      "badge": "METAL",
+      "label": "手帳",
+      "description": "148 × 210 mm",
+      "badge": "A5",
       "icon": "clock"
     },
     {
       "value": "quiet",
-      "label": "Quiet",
-      "description": "落ち着いた日常のデザイン",
-      "badge": "ESSENTIAL",
+      "label": "雑誌",
+      "description": "210 × 297 mm",
+      "badge": "A4",
       "icon": "info"
     },
     {
       "value": "archive",
-      "label": "Archive",
-      "description": "近日公開",
+      "label": "ポスター",
+      "description": "現在は選択できません",
       "badge": "SOON",
       "disabled": true,
       "icon": "file"

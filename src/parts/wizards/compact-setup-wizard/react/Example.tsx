@@ -1,30 +1,30 @@
-import React, {useState} from 'react';
+import React from 'react';
 import CompactSetupWizard, {type CompactSetupWizardProps} from './CompactSetupWizard';
 const initial: CompactSetupWizardProps = {
-  "label": "ワークスペースの準備 / デモ",
+  "label": "会議 / デモ",
   "steps": [
     {
       "id": "name",
-      "title": "名前",
-      "description": "新しいワークスペースに、名前を付けましょう。",
+      "title": "会議",
+      "description": "招待状に表示する会議の名前です。",
       "fields": [
         {
           "name": "workspace",
-          "label": "ワークスペース名",
-          "placeholder": "例：Design studio",
+          "label": "会議名",
+          "placeholder": "例：週次レビュー",
           "required": true
         }
       ]
     },
     {
       "id": "note",
-      "title": "内容",
-      "description": "取り組むことを、ひとこと残す。",
+      "title": "議題",
+      "description": "話し合いたいことを記入できます。",
       "fields": [
         {
           "name": "note",
-          "label": "メモ",
-          "placeholder": "どんなものを作りますか？",
+          "label": "議題メモ",
+          "placeholder": "任意",
           "type": "textarea"
         }
       ]
@@ -32,11 +32,11 @@ const initial: CompactSetupWizardProps = {
     {
       "id": "review",
       "title": "確認",
-      "description": "入力内容はデモ内だけで扱います。完了しても保存・送信はしません。"
+      "description": "項目名から修正できます。保存・送信はしません。",
+      "review": true
     }
   ]
 };
 export default function Example() {
- const [result,setResult]=useState('');
- return <><CompactSetupWizard {...initial} onComplete={values=>setResult(JSON.stringify(values))} /><output>{result ? 'デモ完了：'+result : ''}</output></>;
+ return <CompactSetupWizard {...initial} />;
 }

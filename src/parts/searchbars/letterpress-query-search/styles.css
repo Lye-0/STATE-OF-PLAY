@@ -90,3 +90,9 @@
 
 /* Semantic text and its own reading surface follow the chosen system palette together. */
 @media(forced-colors:active){.sop-wb.sop-letterpress-query-search.sop-letterpress-query-search :is(.wb-label,.wb-search-input,.wb-search-count,.wb-results-caption,.wb-search-message,.wb-result-copy,.wb-result-copy strong,.wb-result-copy small,.wb-result-meta,.wb-result-enter,.wb-search-filters button){color:CanvasText!important;background:Canvas!important;border-color:ButtonText!important;box-shadow:none!important}.sop-wb.sop-letterpress-query-search.sop-letterpress-query-search .wb-search-input::placeholder{color:CanvasText!important;opacity:1}.sop-wb.sop-letterpress-query-search.sop-letterpress-query-search .wb-result-meta::before,.sop-wb.sop-letterpress-query-search.sop-letterpress-query-search .wb-result-meta::after{display:none!important}}
+
+@container(max-width:300px){.sop-wb.sop-letterpress-query-search[data-wb-kind=searchbars] .wb-search-shell .wb-search-field {grid-template-columns:minmax(0,1fr) 36px 40px}}
+.sop-wb.sop-letterpress-query-search .wb-search-shell .wb-label {font:20px/1.55 Georgia,"Yu Mincho",serif;letter-spacing:.15em}
+.sop-wb.sop-letterpress-query-search .wb-results-list [data-result] {transition:box-shadow .3s,border-color .28s,background .32s}
+.sop-wb.sop-letterpress-query-search .wb-results-list [data-result][aria-selected=true] {box-shadow:inset 0 3px 6px #64233f12;border-top-color:#81274e}
+.sop-wb.sop-letterpress-query-search .wb-results-list [data-result] .wb-result-copy strong {font-family:"Yu Mincho",serif;letter-spacing:.04em}

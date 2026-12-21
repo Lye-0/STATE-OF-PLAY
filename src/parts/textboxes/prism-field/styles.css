@@ -10,3 +10,9 @@
 .sop-textfield.sop-prism-field>.sop-field-shell>.sop-field-fx>i:nth-child(4){left:10%;right:10%;height:1px;bottom:6px;background:linear-gradient(90deg,transparent,#adc9ed,#d7b4e4,#d2d4aa,#a1e5d7,transparent);opacity:calc(.2 + var(--field-focus)*.7);transform:scaleX(calc(.45 + var(--field-focus)*.55 + var(--field-energy)*.07))}
 
 .sop-textfield.sop-prism-field[data-invalid="true"]>.sop-field-shell{border:1px solid var(--field-error,#df7479);box-shadow:0 0 0 2px color-mix(in srgb,var(--field-error,#df7479) 22%,transparent)}
+
+.sop-textfield.sop-prism-field>.sop-field-baseline{display:block;height:2px;margin-top:10px;background:var(--field-edge)}
+.sop-textfield.sop-prism-field>.sop-field-baseline{position:relative}
+.sop-textfield.sop-prism-field>.sop-field-baseline::after{content:"";position:absolute;top:50%;left:var(--selection-center);translate:-50% -50%;color:var(--field-accent);background:currentColor;opacity:0;height:8px;width:8px;clip-path:polygon(50% 0,100% 100%,0 100%);min-width:var(--selection-span)}
+.sop-textfield.sop-prism-field:focus-within>.sop-field-baseline::after{opacity:1}
+@media(prefers-reduced-motion:no-preference){.sop-textfield.sop-prism-field>.sop-field-baseline::after{transition:left .16s ease-out,min-width .15s,opacity .22s}}

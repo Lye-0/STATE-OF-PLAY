@@ -1,8 +1,31 @@
 @import "../../../shared/foundation/base.css";
-/* Mail Slot Dropzone — 広い投函口と薄い上蓋が、ファイルを受け取る場所を示す。 */
-.sop-foundation.sop-mail-slot-dropzone{--ff-accent:#c6bd9e;--ff-panel:#49422e;--ff-base:#322f22;--ff-line:#a39a6e}.sop-foundation.sop-mail-slot-dropzone .ff-dropzone{min-height:139px;border:2px solid #9e986e;border-top:12px solid #848460;border-radius:3px;padding:24px;background:linear-gradient(#263727 0 9px,#4b5034 10px);box-shadow:inset 0 8px 9px #13251677}.sop-foundation.sop-mail-slot-dropzone .ff-upload-symbol{border:0;border-radius:1px;background:#838d5e;padding:8px;top:25px;right:19px}.sop-foundation.sop-mail-slot-dropzone .ff-upload-files li{border-radius:1px;border-left:4px solid #8fa96f;background:#334a31}.sop-foundation.sop-mail-slot-dropzone .ff-dropzone[data-dragging=true]{box-shadow:inset 0 11px 15px #b1d48733}
-@media(prefers-reduced-motion:reduce){.sop-foundation.sop-mail-slot-dropzone,.sop-foundation.sop-mail-slot-dropzone *,.sop-foundation.sop-mail-slot-dropzone::before,.sop-foundation.sop-mail-slot-dropzone::after{animation:none!important;transition:none!important}}
-@media(forced-colors:active){.sop-foundation.sop-mail-slot-dropzone{color:CanvasText;background:Canvas;border:1px solid CanvasText;box-shadow:none}.sop-foundation.sop-mail-slot-dropzone :is(button,input,a):focus-visible{outline:2px solid Highlight}}
-.sop-foundation.sop-mail-slot-dropzone:focus-visible,.sop-foundation.sop-mail-slot-dropzone :is(button,input,a):focus-visible{outline:2px solid var(--sop-focus,#b8dacb);outline-offset:4px}
+@media(prefers-reduced-motion:reduce){.sop-mail-slot-dropzone *{transition:none!important}}
+@media(forced-colors:active){.sop-mail-slot-dropzone button{border:1px solid ButtonText}}
 
-.sop-foundation.sop-mail-slot-dropzone[data-sop-paused] *,.sop-foundation.sop-mail-slot-dropzone[data-paused=true] *,.sop-foundation.sop-mail-slot-dropzone[data-wb-paused=true] *{animation-play-state:paused!important;transition:none!important}
+.sop-foundation.sop-mail-slot-dropzone{--ff-base:#262c1e;--ff-ink:#f7f1dc;--ff-accent:#f7dc7e;--ff-muted:color-mix(in srgb,#f7f1dc 80%,#262c1e);--ff-panel:color-mix(in srgb,#f7f1dc 6%,#262c1e);--ff-line:color-mix(in srgb,#f7f1dc 25%,#262c1e);--stock:#b0c08c;--mark:#f7dc7e;container-type:inline-size}
+.sop-foundation.sop-mail-slot-dropzone .ff-dropzone{background:var(--ff-base);color:var(--ff-ink);border:1px solid var(--ff-line);border-radius:5px;padding:24px 18px;align-items:center;text-align:center;gap:5px}
+.sop-foundation.sop-mail-slot-dropzone .ff-dropzone strong{font:500 19px/1.5 system-ui;letter-spacing:.025em}
+.sop-foundation.sop-mail-slot-dropzone .ff-dropzone>span:not(.ff-upload-symbol){font:12px/1.6 system-ui}
+.sop-foundation.sop-mail-slot-dropzone .ff-upload-symbol{position:relative;inset:auto;width:100px;height:76px;display:grid;place-items:center;padding:0;isolation:isolate;margin-bottom:9px;border:0;box-shadow:none}
+.sop-foundation.sop-mail-slot-dropzone .ff-upload-symbol:before,.sop-foundation.sop-mail-slot-dropzone .ff-upload-symbol:after{content:"";position:absolute;z-index:-1;transition:transform .42s cubic-bezier(.16,.8,.2,1)}
+.sop-foundation.sop-mail-slot-dropzone .ff-upload-symbol:before{background:var(--stock);inset:22% 10% 16%;clip-path:polygon(0 0,50% 53%,100% 0,100% 100%,0 100%)}
+.sop-foundation.sop-mail-slot-dropzone .ff-upload-symbol:after{background:var(--mark);inset:76% 0 15%;border-radius:12px}
+.sop-foundation.sop-mail-slot-dropzone .ff-upload-symbol svg{width:30px;height:30px;padding:5px;background:var(--ff-base);color:var(--ff-ink);border-radius:50%}
+.sop-foundation.sop-mail-slot-dropzone [data-drop]:is(:hover,:focus-within,[data-dragging=true]):has(input:enabled) .ff-upload-symbol:before{transform:translateY(-9px) rotate(9deg)}
+.sop-foundation.sop-mail-slot-dropzone [data-drop][data-filled=true] .ff-upload-symbol:after{transform:translateY(-4px)}
+.sop-foundation.sop-mail-slot-dropzone [data-drop][data-dragging=true]{box-shadow:inset 0 0 0 3px var(--mark)}
+.sop-foundation.sop-mail-slot-dropzone :is(.ff-heading,.ff-footnote,.ff-receipt:not(:empty),.ff-upload-errors:not(:empty),.ff-upload-files:not(:empty)){color:var(--ff-ink);background:var(--ff-base);padding:9px 14px;margin:0;border-radius:4px}
+.sop-foundation.sop-mail-slot-dropzone .ff-heading{width:fit-content;max-width:100%;font-size:13px}
+.sop-foundation.sop-mail-slot-dropzone .ff-eyebrow,.sop-foundation.sop-mail-slot-dropzone .ff-description:empty,.sop-foundation.sop-mail-slot-dropzone .ff-footnote,.sop-foundation.sop-mail-slot-dropzone .ff-upload-files:empty{display:none}
+.sop-foundation.sop-mail-slot-dropzone .ff-upload-files li{border:none;border-bottom:1px solid var(--ff-line);border-radius:0}
+.sop-foundation.sop-mail-slot-dropzone [data-upload-limits]{margin-top:9px}
+@media(prefers-reduced-motion:reduce){.sop-foundation.sop-mail-slot-dropzone .ff-upload-symbol:before,.sop-foundation.sop-mail-slot-dropzone .ff-upload-symbol:after{transition:none}}
+@container(min-width:300px){
+.sop-foundation.sop-mail-slot-dropzone .ff-dropzone{display:grid;grid-template-columns:100px minmax(0,1fr);gap:4px 14px;text-align:left;align-content:center}
+.sop-foundation.sop-mail-slot-dropzone .ff-upload-symbol{grid-area:1/1/3;margin:0}
+.sop-foundation.sop-mail-slot-dropzone [data-upload-limits]{grid-column:1/-1;padding-top:10px;border-top:1px solid var(--ff-line)}
+}
+
+.sop-foundation.sop-mail-slot-dropzone .ff-dropzone[data-dragging=true]{background:color-mix(in srgb,var(--ff-base) 90%,var(--mark))}
+.sop-foundation.sop-mail-slot-dropzone .ff-dropzone:focus-within{background:var(--ff-panel)}
+.sop-foundation.sop-mail-slot-dropzone .ff-dropzone[data-filled=true] .ff-upload-symbol svg{border:1px solid var(--mark)}

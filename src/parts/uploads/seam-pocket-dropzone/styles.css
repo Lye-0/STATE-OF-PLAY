@@ -1,12 +1,27 @@
 @import "../../../shared/foundation/base.css";
-/* Seam Pocket Dropzone — 布の深いポケットの口と、縫い付けた小印がファイルを預かる。 */
-.sop-foundation.sop-seam-pocket-dropzone{--ff-accent:#d8c199;--ff-panel:#514536;--ff-base:#352e27;--ff-line:#ac9677}.sop-foundation.sop-seam-pocket-dropzone .ff-dropzone{border:1px dashed #c0a982;border-top:8px solid #8e795a;border-radius:7px 7px 25% 25%;outline:1px solid #776347;outline-offset:4px;background:repeating-linear-gradient(0deg,#514335 0 1px,#4c3d30 1px 3px);min-height:174px;padding:27px 20px}.sop-foundation.sop-seam-pocket-dropzone .ff-upload-symbol{background:#8a7053;border-radius:2px;border:1px dashed #c8ae87;box-shadow:none;transform:rotate(-5deg)}.sop-foundation.sop-seam-pocket-dropzone .ff-dropzone[data-dragging=true]{border-color:#e2cba0;border-top-color:#bda078}
-@media(prefers-reduced-motion:reduce){.sop-foundation.sop-seam-pocket-dropzone,.sop-foundation.sop-seam-pocket-dropzone *,.sop-foundation.sop-seam-pocket-dropzone::before,.sop-foundation.sop-seam-pocket-dropzone::after{animation:none!important;transition:none!important}}
-@media(forced-colors:active){.sop-foundation.sop-seam-pocket-dropzone{color:CanvasText;background:Canvas;border:1px solid CanvasText;box-shadow:none}.sop-foundation.sop-seam-pocket-dropzone :is(button,input,a):focus-visible{outline:2px solid Highlight}}
-.sop-foundation.sop-seam-pocket-dropzone:focus-visible,.sop-foundation.sop-seam-pocket-dropzone :is(button,input,a):focus-visible{outline:2px solid var(--sop-focus,#b8dacb);outline-offset:4px}
+@media(prefers-reduced-motion:reduce){.sop-seam-pocket-dropzone *{transition:none!important}}
+@media(forced-colors:active){.sop-seam-pocket-dropzone button{border:1px solid ButtonText}}
 
-.sop-foundation.sop-seam-pocket-dropzone[data-sop-paused] *,.sop-foundation.sop-seam-pocket-dropzone[data-paused=true] *,.sop-foundation.sop-seam-pocket-dropzone[data-wb-paused=true] *{animation-play-state:paused!important;transition:none!important}
+.sop-foundation.sop-seam-pocket-dropzone{--ff-base:#422f28;--ff-ink:#feeacb;--ff-accent:#f6d49d;--ff-muted:color-mix(in srgb,#feeacb 80%,#422f28);--ff-panel:color-mix(in srgb,#feeacb 6%,#422f28);--ff-line:color-mix(in srgb,#feeacb 25%,#422f28);--stock:#ce9676;--mark:#f6d49d;container-type:inline-size}
+.sop-foundation.sop-seam-pocket-dropzone .ff-dropzone{background:var(--ff-base);color:var(--ff-ink);border:1px solid var(--ff-line);border-radius:4px 4px 48px 48px;padding:24px 18px;align-items:center;text-align:center;gap:5px}
+.sop-foundation.sop-seam-pocket-dropzone .ff-dropzone strong{font:500 19px/1.5 system-ui;letter-spacing:.025em}
+.sop-foundation.sop-seam-pocket-dropzone .ff-dropzone>span:not(.ff-upload-symbol){font:12px/1.6 system-ui}
+.sop-foundation.sop-seam-pocket-dropzone .ff-upload-symbol{position:relative;inset:auto;width:100px;height:76px;display:grid;place-items:center;padding:0;isolation:isolate;margin-bottom:9px;border:0;box-shadow:none}
+.sop-foundation.sop-seam-pocket-dropzone .ff-upload-symbol:before,.sop-foundation.sop-seam-pocket-dropzone .ff-upload-symbol:after{content:"";position:absolute;z-index:-1;transition:transform .42s cubic-bezier(.16,.8,.2,1)}
+.sop-foundation.sop-seam-pocket-dropzone .ff-upload-symbol:before{background:var(--stock);inset:0 20% 12%;rotate:8deg;border-radius:10px}
+.sop-foundation.sop-seam-pocket-dropzone .ff-upload-symbol:after{background:var(--mark);inset:50% 0 0;border-radius:0 0 50% 50%;border:2px dashed var(--ff-base);outline:4px solid var(--mark)}
+.sop-foundation.sop-seam-pocket-dropzone .ff-upload-symbol svg{width:30px;height:30px;padding:5px;background:var(--ff-base);color:var(--ff-ink);border-radius:50%}
+.sop-foundation.sop-seam-pocket-dropzone [data-drop]:is(:hover,:focus-within,[data-dragging=true]):has(input:enabled) .ff-upload-symbol:before{transform:rotate(-16deg) translateY(-9px)}
+.sop-foundation.sop-seam-pocket-dropzone [data-drop][data-filled=true] .ff-upload-symbol:after{transform:translateY(-4px)}
+.sop-foundation.sop-seam-pocket-dropzone [data-drop][data-dragging=true]{box-shadow:inset 0 0 0 3px var(--mark)}
+.sop-foundation.sop-seam-pocket-dropzone :is(.ff-heading,.ff-footnote,.ff-receipt:not(:empty),.ff-upload-errors:not(:empty),.ff-upload-files:not(:empty)){color:var(--ff-ink);background:var(--ff-base);padding:9px 14px;margin:0;border-radius:4px}
+.sop-foundation.sop-seam-pocket-dropzone .ff-heading{width:fit-content;max-width:100%;font-size:13px}
+.sop-foundation.sop-seam-pocket-dropzone .ff-eyebrow,.sop-foundation.sop-seam-pocket-dropzone .ff-description:empty,.sop-foundation.sop-seam-pocket-dropzone .ff-footnote,.sop-foundation.sop-seam-pocket-dropzone .ff-upload-files:empty{display:none}
+.sop-foundation.sop-seam-pocket-dropzone .ff-upload-files li{border:none;border-bottom:1px solid var(--ff-line);border-radius:0}
+.sop-foundation.sop-seam-pocket-dropzone [data-upload-limits]{margin-top:9px}
+@media(prefers-reduced-motion:reduce){.sop-foundation.sop-seam-pocket-dropzone .ff-upload-symbol:before,.sop-foundation.sop-seam-pocket-dropzone .ff-upload-symbol:after{transition:none}}
+.sop-foundation.sop-seam-pocket-dropzone .ff-dropzone{padding-block:36px}.sop-foundation.sop-seam-pocket-dropzone .ff-upload-symbol{scale:1.2;margin-block:10px 18px}
 
-
-/* Visual review: composition and state separation. */
-.sop-foundation.sop-seam-pocket-dropzone .ff-dropzone{min-height:172px;padding:32px 23px 42px;border-radius:5px 5px 52px 52px;border:1px dashed var(--ff-line);border-top:12px solid var(--ff-line);background:radial-gradient(ellipse at bottom,#8b745b55,transparent 80%),#493d31}.sop-foundation.sop-seam-pocket-dropzone .ff-upload-symbol{right:18px;top:22px;transform:rotate(7deg)}.sop-foundation.sop-seam-pocket-dropzone .ff-dropzone strong{font:20px Georgia}.sop-foundation.sop-seam-pocket-dropzone [data-upload-limits]{border-bottom:1px dashed var(--ff-line);padding-bottom:12px}
+.sop-foundation.sop-seam-pocket-dropzone .ff-dropzone[data-dragging=true]{background:color-mix(in srgb,var(--ff-base) 90%,var(--mark))}
+.sop-foundation.sop-seam-pocket-dropzone .ff-dropzone:focus-within{background:var(--ff-panel)}
+.sop-foundation.sop-seam-pocket-dropzone .ff-dropzone[data-filled=true] .ff-upload-symbol svg{border:1px solid var(--mark)}

@@ -6,3 +6,11 @@
 .sop-foundation.sop-stepped-finder:focus-visible,.sop-foundation.sop-stepped-finder :is(button,input,a):focus-visible{outline:2px solid var(--sop-focus,#b8dacb);outline-offset:4px}
 
 .sop-foundation.sop-stepped-finder[data-sop-paused] *,.sop-foundation.sop-stepped-finder[data-paused=true] *,.sop-foundation.sop-stepped-finder[data-wb-paused=true] *{animation-play-state:paused!important;transition:none!important}
+
+.sop-foundation.sop-stepped-finder[data-foundation=comboboxes][data-variant] .ff-combo-list [data-results] {counter-reset:step}
+.sop-foundation.sop-stepped-finder[data-foundation=comboboxes][data-variant] .ff-combo-list [data-results] .ff-option {counter-increment:step;background:#393449;transition:background .25s,border-color .25s}
+.sop-foundation.sop-stepped-finder[data-foundation=comboboxes][data-variant] .ff-combo-list [data-results] .ff-option:before {content:counter(step,decimal-leading-zero) / "";font:18px Georgia,serif;color:#c7bbdc;align-self:baseline;transition:translate .32s}
+.sop-foundation.sop-stepped-finder[data-foundation=comboboxes][data-variant] .ff-combo-list [data-results] .ff-option[data-active=true] {transform:none;background:#504862}
+.sop-foundation.sop-stepped-finder[data-foundation=comboboxes][data-variant] .ff-combo-list [data-results] .ff-option[data-active=true]:before {translate:0 4px}
+.sop-foundation.sop-stepped-finder[data-foundation=comboboxes][data-variant] .ff-combo-list [data-results] .ff-option .ff-option-icon {display:none}
+.sop-foundation.sop-stepped-finder[data-foundation=comboboxes][data-variant] .ff-combo-list [data-results] .ff-option .ff-option-badge {align-self:end}

@@ -1,18 +1,17 @@
 @import "../../../shared/workbench/base.css";
-/* Switch Register Search — 検索語と実行ボタンを分け、対象の選択を短い登録列にまとめる。 */
-.sop-wb.sop-switch-register-search{--wb-bg:#293649;--wb-accent:#c1c9de;--wb-line:#7e93ac;--wb-muted:#aebbd0}.sop-wb.sop-switch-register-search .wb-search-shell{background:#2d4058;border:2px solid #7a91aa;border-radius:3px;padding:19px}.sop-wb.sop-switch-register-search .wb-search-field{background:#20354b;border:0;border-bottom:1px solid #90aac0;border-radius:0;gap:16px;min-height:60px}.sop-wb.sop-switch-register-search .wb-search-submit{border:2px solid #9cafc6;border-radius:3px;background:#627894;box-shadow:0 3px #192c3f88}.sop-wb.sop-switch-register-search .wb-search-filters{gap:4px;border:1px solid #8096af;padding:4px;background:#20344b}.sop-wb.sop-switch-register-search .wb-search-filters button{border-radius:1px;flex:1;padding:9px;background:#354f6c}.sop-wb.sop-switch-register-search .wb-search-filters button[aria-pressed=true]{background:#8a9ebb;color:#253c54}.sop-wb.sop-switch-register-search .wb-search-emblem{border:1px solid #799ab0;border-radius:1px;padding:4px}
-@media(prefers-reduced-motion:reduce){.sop-wb.sop-switch-register-search,.sop-wb.sop-switch-register-search *,.sop-wb.sop-switch-register-search::before,.sop-wb.sop-switch-register-search::after{animation:none!important;transition:none!important}}
-@media(forced-colors:active){.sop-wb.sop-switch-register-search{color:CanvasText;background:Canvas;border:1px solid CanvasText;box-shadow:none}.sop-wb.sop-switch-register-search :is(button,input,a):focus-visible{outline:2px solid Highlight}}
-.sop-wb.sop-switch-register-search:focus-visible,.sop-wb.sop-switch-register-search :is(button,input,a):focus-visible{outline:2px solid var(--sop-focus,#b8dacb);outline-offset:4px}
+.sop-wb.sop-switch-register-search {--wb-bg:#272a30;--wb-surface:#16191d;--wb-ink:#e9e9eb;--wb-muted:#bec3ca;--wb-accent:#bbd4d0;--wb-line:color-mix(in srgb,var(--wb-ink) 21%,transparent);color-scheme:dark}
+.sop-wb.sop-switch-register-search .wb-search-field {background:var(--wb-surface)}
 
-.sop-wb.sop-switch-register-search[data-sop-paused] *,.sop-wb.sop-switch-register-search[data-paused=true] *,.sop-wb.sop-switch-register-search[data-wb-paused=true] *{animation-play-state:paused!important;transition:none!important}
+.sop-wb.sop-switch-register-search .wb-search-shell {background:var(--wb-bg);border-radius:9px;padding:18px}
+.sop-wb.sop-switch-register-search .wb-label {font-weight:600;color:var(--wb-ink)}
+.sop-wb.sop-switch-register-search .wb-search-field {border:1px solid var(--wb-line);box-shadow:inset 0 2px 5px #12172060;border-radius:5px}
+.sop-wb.sop-switch-register-search .wb-search-submit {background:#e4e4db;color:#212427;border-radius:4px;box-shadow:0 3px #8d908b;margin-bottom:3px}
+.sop-wb.sop-switch-register-search .wb-search-submit:active {box-shadow:0 1px #8d908b;translate:0 1px}
+.sop-wb.sop-switch-register-search .wb-search-filters {gap:5px}
+.sop-wb.sop-switch-register-search .wb-search-filters button {flex:1;border-radius:4px;background:#41454c;box-shadow:0 3px #15171a;color:#e9e9ea}
+.sop-wb.sop-switch-register-search .wb-search-filters button[aria-pressed=true] {color:#132125;background:#c3d7d2;box-shadow:0 1px #15171a}
+.sop-wb.sop-switch-register-search .wb-result-meta {text-align:center;min-width:42px;padding:3px 5px;font:13px/1.5 monospace;border:1px solid var(--wb-line);border-radius:5px;box-shadow:0 3px #101215;transition:translate .24s,box-shadow .24s}
+.sop-wb.sop-switch-register-search .wb-results-list [data-result][aria-selected=true] .wb-result-meta {translate:0 2px;box-shadow:0 1px #101215;color:var(--wb-ink)}
+.sop-wb.sop-switch-register-search .wb-results-list [data-result] .wb-result-enter {display:none}
 
-/* Review adjustment: preserve the design and improve the reading surface. */
-.sop-wb.sop-switch-register-search.sop-switch-register-search.sop-switch-register-search .wb-search-input:focus-visible,.sop-wb.sop-switch-register-search.sop-switch-register-search.sop-switch-register-search .wb-search-input:focus{outline:0;box-shadow:none}
-.sop-wb.sop-switch-register-search.sop-switch-register-search.sop-switch-register-search .wb-search-field:focus-within{outline:2px solid var(--wb-accent);outline-offset:3px}
-.sop-wb.sop-switch-register-search.sop-switch-register-search.sop-switch-register-search .wb-search-input{font-size:16px;min-width:0}
-.sop-wb.sop-switch-register-search.sop-switch-register-search.sop-switch-register-search .wb-search-clear,.sop-wb.sop-switch-register-search.sop-switch-register-search.sop-switch-register-search .wb-search-submit{transform:none!important}
-.sop-wb.sop-switch-register-search.sop-switch-register-search.sop-switch-register-search .wb-search-filters{display:flex;flex-wrap:wrap;gap:5px}
-.sop-wb.sop-switch-register-search.sop-switch-register-search.sop-switch-register-search .wb-search-filters button{flex:0 1 auto;min-width:0;padding:8px 10px;min-height:40px;font-size:12px;white-space:nowrap}
-@media(forced-colors:active){.sop-wb.sop-switch-register-search.sop-switch-register-search.sop-switch-register-search .wb-search-field:focus-within{outline-color:Highlight}}
-@media(forced-colors:active){.sop-wb.sop-switch-register-search.sop-switch-register-search.sop-switch-register-search .wb-search-input::placeholder{color:CanvasText!important;opacity:1}}
+@media(prefers-reduced-motion:reduce){.sop-wb.sop-switch-register-search *,.sop-wb.sop-switch-register-search *::before,.sop-wb.sop-switch-register-search *::after {transition:none!important;animation:none!important}}

@@ -1,8 +1,8 @@
 import React, {useState} from 'react';
 import SatelliteSearch, {type SatelliteSearchProps} from './SatelliteSearch';
 const initial: SatelliteSearchProps = {
-  "label": "Find your next idea.",
-  "placeholder": "キーワードを入力",
+  "label": "観測局の検索",
+  "placeholder": "地点名・地域",
   "filters": [
     {
       "id": "all",
@@ -10,52 +10,64 @@ const initial: SatelliteSearchProps = {
     },
     {
       "id": "docs",
-      "label": "ドキュメント"
+      "label": "山岳"
     },
     {
       "id": "settings",
-      "label": "設定"
+      "label": "海岸"
     }
   ],
   "items": [
     {
       "id": "design",
-      "label": "Design system",
-      "description": "部品とトークンの設計資料",
+      "label": "北岳",
+      "description": "山梨県 · 南アルプス",
       "group": "docs",
-      "meta": "DOC",
+      "meta": "3193 m",
       "keywords": [
-        "設計",
-        "デザイン"
+        "3193 m",
+        "design"
       ]
     },
     {
       "id": "research",
-      "label": "Research notes",
-      "description": "検討した内容と決定事項",
+      "label": "白山",
+      "description": "石川県 · 両白山地",
       "group": "docs",
-      "meta": "NOTE"
+      "meta": "2702 m",
+      "keywords": [
+        "2702 m"
+      ]
     },
     {
       "id": "workspace",
-      "label": "Workspace settings",
-      "description": "表示や通知の設定",
+      "label": "室戸岬",
+      "description": "高知県 · 太平洋",
       "group": "settings",
-      "meta": "SETUP"
+      "meta": "19 m",
+      "keywords": [
+        "19 m"
+      ]
     },
     {
       "id": "prototype",
-      "label": "Prototype review",
-      "description": "動きと操作の確認",
+      "label": "大山",
+      "description": "鳥取県 · 伯耆",
       "group": "docs",
-      "meta": "DRAFT"
+      "meta": "1729 m",
+      "keywords": [
+        "1729 m"
+      ]
     },
     {
       "id": "team",
-      "label": "Team directory",
-      "description": "一緒に作るメンバー",
+      "label": "襟裳岬",
+      "description": "北海道 · 日高",
       "group": "settings",
-      "meta": "TEAM"
+      "meta": "63 m",
+      "keywords": [
+        "63 m"
+      ]
     }
   ]
 };

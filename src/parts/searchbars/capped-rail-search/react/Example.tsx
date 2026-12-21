@@ -1,8 +1,8 @@
 import React, {useState} from 'react';
 import CappedRailSearch, {type CappedRailSearchProps} from './CappedRailSearch';
 const initial: CappedRailSearchProps = {
-  "label": "Find your next idea.",
-  "placeholder": "キーワードを入力",
+  "label": "停車駅を探す",
+  "placeholder": "駅名・路線名",
   "filters": [
     {
       "id": "all",
@@ -10,52 +10,64 @@ const initial: CappedRailSearchProps = {
     },
     {
       "id": "docs",
-      "label": "ドキュメント"
+      "label": "本線"
     },
     {
       "id": "settings",
-      "label": "設定"
+      "label": "支線"
     }
   ],
   "items": [
     {
       "id": "design",
-      "label": "Design system",
-      "description": "部品とトークンの設計資料",
+      "label": "美術館前",
+      "description": "本線 · 北口",
       "group": "docs",
-      "meta": "DOC",
+      "meta": "M01",
       "keywords": [
-        "設計",
-        "デザイン"
+        "M01",
+        "design"
       ]
     },
     {
       "id": "research",
-      "label": "Research notes",
-      "description": "検討した内容と決定事項",
+      "label": "中央広場",
+      "description": "本線 · 支線乗換",
       "group": "docs",
-      "meta": "NOTE"
+      "meta": "M02",
+      "keywords": [
+        "M02"
+      ]
     },
     {
       "id": "workspace",
-      "label": "Workspace settings",
-      "description": "表示や通知の設定",
+      "label": "西公園",
+      "description": "公園支線",
       "group": "settings",
-      "meta": "SETUP"
+      "meta": "P01",
+      "keywords": [
+        "P01"
+      ]
     },
     {
       "id": "prototype",
-      "label": "Prototype review",
-      "description": "動きと操作の確認",
+      "label": "図書館前",
+      "description": "本線 · 南口",
       "group": "docs",
-      "meta": "DRAFT"
+      "meta": "M03",
+      "keywords": [
+        "M03"
+      ]
     },
     {
       "id": "team",
-      "label": "Team directory",
-      "description": "一緒に作るメンバー",
+      "label": "植物園",
+      "description": "公園支線 · 終点",
       "group": "settings",
-      "meta": "TEAM"
+      "meta": "P02",
+      "keywords": [
+        "P02"
+      ]
     }
   ]
 };

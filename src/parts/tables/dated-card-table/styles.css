@@ -1,5 +1,5 @@
 @import "../../../shared/workbench/base.css";
-.sop-wb.sop-dated-card-table.sop-dated-card-table{--nt-table:1;--wb-action-column-width:100;--wb-bg:#27262c;--wb-surface:#33323c;--wb-ink:#e7e4e7;--wb-muted:#b8b0bc;--wb-accent:#c3b8cd;--wb-line:#91849955;--wb-font:Arial,"Yu Gothic",sans-serif;width:100%;min-width:0;color:var(--wb-ink);background:var(--wb-bg);border-radius:12px;color-scheme:light;container-type:inline-size;overflow-wrap:anywhere}
+.sop-wb.sop-dated-card-table.sop-dated-card-table{--wb-reading:ticket;--nt-table:1;--wb-action-column-width:100;--wb-bg:#27262c;--wb-surface:#33323c;--wb-ink:#e7e4e7;--wb-muted:#b8b0bc;--wb-accent:#c3b8cd;--wb-line:#91849955;--wb-font:Arial,"Yu Gothic",sans-serif;width:100%;min-width:0;color:var(--wb-ink);background:var(--wb-bg);border-radius:12px;color-scheme:light;container-type:inline-size;overflow-wrap:anywhere}
 .sop-wb.sop-dated-card-table.sop-dated-card-table *,.sop-wb.sop-dated-card-table.sop-dated-card-table *::before,.sop-wb.sop-dated-card-table.sop-dated-card-table *::after{box-sizing:border-box}
 .sop-wb.sop-dated-card-table.sop-dated-card-table .wb-art{display:none}
 .sop-wb.sop-dated-card-table.sop-dated-card-table .wb-data-frame{border:1px solid var(--wb-line);border-radius:12px;background:var(--wb-bg);box-shadow:none;min-width:0;max-width:100%;overflow:hidden;isolation:isolate}
@@ -100,3 +100,11 @@
 .sop-wb.sop-dated-card-table.sop-dated-card-table .wb-cell-text,.sop-wb.sop-dated-card-table.sop-dated-card-table td[data-order-source] .wb-cell-text,.sop-wb.sop-dated-card-table.sop-dated-card-table tr[data-selected=true] .wb-cell-text{font-size:inherit;letter-spacing:inherit}
 .sop-wb.sop-dated-card-table.sop-dated-card-table td[data-first-column],.sop-wb.sop-dated-card-table.sop-dated-card-table tr[data-selected=true] td[data-first-column]{font-size:15px}
 .sop-wb.sop-dated-card-table.sop-dated-card-table .wb-select-cell,.sop-wb.sop-dated-card-table.sop-dated-card-table tr[data-selected=true] .wb-select-cell{padding-block:6px}
+
+.sop-wb.sop-dated-card-table .wb-data-frame[data-reading=ticket] {
+ & td[data-ordinal]{display:table-cell;font-weight:500}
+ & td[data-ordinal]::before{letter-spacing:.12em}
+ & :is(td,th).wb-select-cell{border-inline-end:1px dashed var(--wb-line)}
+ & table{border-spacing:0 5px}
+ & td:last-child{border-radius:0 10px 10px 0}
+}

@@ -1,8 +1,8 @@
 import React, {useState} from 'react';
 import OpenShelfSearch, {type OpenShelfSearchProps} from './OpenShelfSearch';
 const initial: OpenShelfSearchProps = {
-  "label": "Find your next idea.",
-  "placeholder": "キーワードを入力",
+  "label": "ライブラリ",
+  "placeholder": "作品名・会場",
   "filters": [
     {
       "id": "all",
@@ -10,52 +10,64 @@ const initial: OpenShelfSearchProps = {
     },
     {
       "id": "docs",
-      "label": "ドキュメント"
+      "label": "展示"
     },
     {
       "id": "settings",
-      "label": "設定"
+      "label": "イベント"
     }
   ],
   "items": [
     {
       "id": "design",
-      "label": "Design system",
-      "description": "部品とトークンの設計資料",
+      "label": "形の設計",
+      "description": "市立美術館 · 本館",
       "group": "docs",
-      "meta": "DOC",
+      "meta": "01",
       "keywords": [
-        "設計",
-        "デザイン"
+        "01",
+        "design"
       ]
     },
     {
       "id": "research",
-      "label": "Research notes",
-      "description": "検討した内容と決定事項",
+      "label": "窓からの風景",
+      "description": "北ギャラリー",
       "group": "docs",
-      "meta": "NOTE"
+      "meta": "02",
+      "keywords": [
+        "02"
+      ]
     },
     {
       "id": "workspace",
-      "label": "Workspace settings",
-      "description": "表示や通知の設定",
+      "label": "夜の鑑賞会",
+      "description": "市立美術館 · 中庭",
       "group": "settings",
-      "meta": "SETUP"
+      "meta": "18:00",
+      "keywords": [
+        "18:00"
+      ]
     },
     {
       "id": "prototype",
-      "label": "Prototype review",
-      "description": "動きと操作の確認",
+      "label": "光の標本",
+      "description": "写真美術館",
       "group": "docs",
-      "meta": "DRAFT"
+      "meta": "03",
+      "keywords": [
+        "03"
+      ]
     },
     {
       "id": "team",
-      "label": "Team directory",
-      "description": "一緒に作るメンバー",
+      "label": "作家と歩く",
+      "description": "北ギャラリー",
       "group": "settings",
-      "meta": "TEAM"
+      "meta": "14:30",
+      "keywords": [
+        "14:30"
+      ]
     }
   ]
 };

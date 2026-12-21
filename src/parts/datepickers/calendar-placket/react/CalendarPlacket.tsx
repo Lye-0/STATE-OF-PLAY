@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "calendar-placket",
   "kind": "datepickers",
   "variant": "essential",
-  "label": "次の時間を、予約する。",
+  "label": "提出期限",
   "description": "",
   "defaultValue": "2026-09-23",
   "mode": "date"

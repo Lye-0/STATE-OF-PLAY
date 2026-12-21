@@ -11,3 +11,9 @@
 
 /* Visual review: composition and state separation. */
 .sop-sig.sop-corner-anchor-workflow .sg-wizard{background:transparent;border:0;padding:22px;border-left:2px solid var(--sg-line);border-bottom:2px solid var(--sg-line)}.sop-sig.sop-corner-anchor-workflow .sg-wizard-nav{display:flex;justify-content:start;align-items:start;gap:18px;margin-bottom:25px;border:0;padding:0}.sop-sig.sop-corner-anchor-workflow .sg-wizard-nav button{background:transparent;border:0;padding:4px 0;min-height:60px;display:flex;flex-direction:column;align-items:start;gap:7px}.sop-sig.sop-corner-anchor-workflow .sg-step-index{font:22px Georgia;width:36px;height:36px;border-radius:0;border-left:1px solid var(--sg-line);border-bottom:1px solid var(--sg-line)}.sop-sig.sop-corner-anchor-workflow .sg-wizard-panel h3{font:33px Georgia}.sop-sig.sop-corner-anchor-workflow .sg-wizard-fields input{border:0;border-left:3px solid var(--sg-line);border-bottom:1px solid var(--sg-line);border-radius:0;padding:13px;background:transparent}.sop-sig.sop-corner-anchor-workflow .sg-wizard-next{border-radius:0;box-shadow:3px 3px var(--sg-bg),4px 4px var(--sg-line)}
+
+.sop-sig.sop-corner-anchor-workflow [data-wizard] .sg-wizard-panel h3{font-size:34px;letter-spacing:.08em}
+.sop-sig.sop-corner-anchor-workflow [data-wizard] .sg-wizard-nav .sg-step-index{transition:rotate .55s,border-radius .45s}
+.sop-sig.sop-corner-anchor-workflow [data-wizard] .sg-wizard-nav [data-step-state=current] .sg-step-index{rotate:45deg;border-radius:2px}
+.sop-sig.sop-corner-anchor-workflow [data-wizard] .sg-wizard-nav .sg-step-index b{transition:rotate .55s}
+.sop-sig.sop-corner-anchor-workflow [data-wizard] .sg-wizard-nav [data-step-state=current] .sg-step-index b{rotate:-45deg}

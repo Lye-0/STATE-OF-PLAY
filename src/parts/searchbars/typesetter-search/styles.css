@@ -18,3 +18,12 @@
 .sop-wb.sop-typesetter-search .wb-result-copy strong {font:17px Georgia,serif;}
 .sop-wb.sop-typesetter-search .wb-results-list [aria-selected=true] {background:none;border-color:transparent;box-shadow:0 1px #988572;}
 @media(prefers-reduced-motion:reduce){.sop-wb.sop-typesetter-search *,.sop-wb.sop-typesetter-search *::before,.sop-wb.sop-typesetter-search *::after{animation:none!important;transition:none!important;}}
+
+.sop-wb.sop-typesetter-search .wb-label {font:24px/1.45 "Yu Mincho",Georgia,serif;letter-spacing:.1em;color:var(--wb-ink)}
+.sop-wb.sop-typesetter-search .wb-search-input {font-family:"Yu Mincho",Georgia,serif}
+.sop-wb.sop-typesetter-search .wb-results-list {counter-reset:page}
+.sop-wb.sop-typesetter-search .wb-results-list [data-result] {counter-increment:page;gap:12px}
+.sop-wb.sop-typesetter-search .wb-results-list [data-result]:before {content:counter(page,decimal-leading-zero) / "";font:italic 16px Georgia,serif;transition:translate .35s}
+.sop-wb.sop-typesetter-search .wb-results-list [data-result][aria-selected=true]:before {translate:0 -5px}
+.sop-wb.sop-typesetter-search .wb-results-list [data-result]:first-child .wb-result-copy strong {font:21px/1.55 Georgia,"Yu Mincho",serif}
+.sop-wb.sop-typesetter-search .wb-results-list [data-result]:first-child {border-bottom:1px solid var(--wb-line);padding-block:15px}

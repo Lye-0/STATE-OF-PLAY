@@ -1,8 +1,8 @@
 import React, {useState} from 'react';
 import CompactSearchbar, {type CompactSearchbarProps} from './CompactSearchbar';
 const initial: CompactSearchbarProps = {
-  "label": "Find your next idea.",
-  "placeholder": "キーワードを入力",
+  "label": "クイック検索",
+  "placeholder": "検索",
   "filters": [],
   "items": [
     {

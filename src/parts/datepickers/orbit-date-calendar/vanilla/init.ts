@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "orbit-date-calendar",
   "kind": "datepickers",
   "variant": "essential",
-  "label": "次の時間を、予約する。",
+  "label": "打ち上げ日",
   "description": "",
   "defaultValue": "2026-09-23",
   "mode": "date"

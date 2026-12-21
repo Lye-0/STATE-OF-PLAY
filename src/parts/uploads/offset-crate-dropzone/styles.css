@@ -1,12 +1,31 @@
 @import "../../../shared/foundation/base.css";
-/* Offset Crate Dropzone — 角をずらした外箱と内箱が、ファイルの受取場所に奥行きを作る。 */
-.sop-foundation.sop-offset-crate-dropzone{--ff-accent:#d3baa1;--ff-panel:#554235;--ff-base:#3a2f2a;--ff-line:#a78a6d}.sop-foundation.sop-offset-crate-dropzone .ff-dropzone{border:1px solid #ad9478;border-radius:1px;background:#4f4031;box-shadow:7px 7px 0 #8d755644,-5px -5px 0 #c6a98422;min-height:154px;padding:28px}.sop-foundation.sop-offset-crate-dropzone .ff-upload-symbol{border:1px solid #c1a27f;border-radius:2px;background:#755d43;transform:rotate(8deg)}.sop-foundation.sop-offset-crate-dropzone .ff-dropzone[data-dragging=true]{box-shadow:9px 9px 0 #c1a07c44,-7px -7px 0 #d7bd9222}
-@media(prefers-reduced-motion:reduce){.sop-foundation.sop-offset-crate-dropzone,.sop-foundation.sop-offset-crate-dropzone *,.sop-foundation.sop-offset-crate-dropzone::before,.sop-foundation.sop-offset-crate-dropzone::after{animation:none!important;transition:none!important}}
-@media(forced-colors:active){.sop-foundation.sop-offset-crate-dropzone{color:CanvasText;background:Canvas;border:1px solid CanvasText;box-shadow:none}.sop-foundation.sop-offset-crate-dropzone :is(button,input,a):focus-visible{outline:2px solid Highlight}}
-.sop-foundation.sop-offset-crate-dropzone:focus-visible,.sop-foundation.sop-offset-crate-dropzone :is(button,input,a):focus-visible{outline:2px solid var(--sop-focus,#b8dacb);outline-offset:4px}
+@media(prefers-reduced-motion:reduce){.sop-offset-crate-dropzone *{transition:none!important}}
+@media(forced-colors:active){.sop-offset-crate-dropzone button{border:1px solid ButtonText}}
 
-.sop-foundation.sop-offset-crate-dropzone[data-sop-paused] *,.sop-foundation.sop-offset-crate-dropzone[data-paused=true] *,.sop-foundation.sop-offset-crate-dropzone[data-wb-paused=true] *{animation-play-state:paused!important;transition:none!important}
+.sop-foundation.sop-offset-crate-dropzone{--ff-base:#1b2328;--ff-ink:#f3ede8;--ff-accent:#ffc190;--ff-muted:color-mix(in srgb,#f3ede8 80%,#1b2328);--ff-panel:color-mix(in srgb,#f3ede8 6%,#1b2328);--ff-line:color-mix(in srgb,#f3ede8 25%,#1b2328);--stock:#a4674c;--mark:#ffc190;container-type:inline-size}
+.sop-foundation.sop-offset-crate-dropzone .ff-dropzone{background:var(--ff-base);color:var(--ff-ink);border:1px solid var(--ff-line);border-radius:0;padding:24px 18px;align-items:center;text-align:center;gap:5px}
+.sop-foundation.sop-offset-crate-dropzone .ff-dropzone strong{font:500 19px/1.5 system-ui;letter-spacing:.025em}
+.sop-foundation.sop-offset-crate-dropzone .ff-dropzone>span:not(.ff-upload-symbol){font:12px/1.6 system-ui}
+.sop-foundation.sop-offset-crate-dropzone .ff-upload-symbol{position:relative;inset:auto;width:100px;height:76px;display:grid;place-items:center;padding:0;isolation:isolate;margin-bottom:9px;border:0;box-shadow:none}
+.sop-foundation.sop-offset-crate-dropzone .ff-upload-symbol:before,.sop-foundation.sop-offset-crate-dropzone .ff-upload-symbol:after{content:"";position:absolute;z-index:-1;transition:transform .42s cubic-bezier(.16,.8,.2,1)}
+.sop-foundation.sop-offset-crate-dropzone .ff-upload-symbol:before{background:var(--stock);inset:10% 15%;box-shadow:6px 6px var(--ff-base),8px 8px var(--stock),14px 14px var(--ff-base),16px 16px var(--stock)}
+.sop-foundation.sop-offset-crate-dropzone .ff-upload-symbol:after{background:var(--mark);inset:0 24% 12% 0;background:none;border:2px solid var(--mark)}
+.sop-foundation.sop-offset-crate-dropzone .ff-upload-symbol svg{width:30px;height:30px;padding:5px;background:var(--ff-base);color:var(--ff-ink);border-radius:50%}
+.sop-foundation.sop-offset-crate-dropzone [data-drop]:is(:hover,:focus-within,[data-dragging=true]):has(input:enabled) .ff-upload-symbol:before{transform:translate(10px,8px)}
+.sop-foundation.sop-offset-crate-dropzone [data-drop][data-filled=true] .ff-upload-symbol:after{transform:translateY(-4px)}
+.sop-foundation.sop-offset-crate-dropzone [data-drop][data-dragging=true]{box-shadow:inset 0 0 0 3px var(--mark)}
+.sop-foundation.sop-offset-crate-dropzone :is(.ff-heading,.ff-footnote,.ff-receipt:not(:empty),.ff-upload-errors:not(:empty),.ff-upload-files:not(:empty)){color:var(--ff-ink);background:var(--ff-base);padding:9px 14px;margin:0;border-radius:4px}
+.sop-foundation.sop-offset-crate-dropzone .ff-heading{width:fit-content;max-width:100%;font-size:13px}
+.sop-foundation.sop-offset-crate-dropzone .ff-eyebrow,.sop-foundation.sop-offset-crate-dropzone .ff-description:empty,.sop-foundation.sop-offset-crate-dropzone .ff-footnote,.sop-foundation.sop-offset-crate-dropzone .ff-upload-files:empty{display:none}
+.sop-foundation.sop-offset-crate-dropzone .ff-upload-files li{border:none;border-bottom:1px solid var(--ff-line);border-radius:0}
+.sop-foundation.sop-offset-crate-dropzone [data-upload-limits]{margin-top:9px}
+@media(prefers-reduced-motion:reduce){.sop-foundation.sop-offset-crate-dropzone .ff-upload-symbol:before,.sop-foundation.sop-offset-crate-dropzone .ff-upload-symbol:after{transition:none}}
+@container(min-width:300px){
+.sop-foundation.sop-offset-crate-dropzone .ff-dropzone{display:grid;grid-template-columns:minmax(0,1fr) 100px;gap:4px 14px;text-align:left;align-content:center}
+.sop-foundation.sop-offset-crate-dropzone .ff-upload-symbol{grid-area:1/2/3;margin:0}
+.sop-foundation.sop-offset-crate-dropzone [data-upload-limits]{grid-column:1/-1;padding-top:10px;border-top:1px solid var(--ff-line)}
+}
 
-
-/* Visual review: composition and state separation. */
-.sop-foundation.sop-offset-crate-dropzone .ff-dropzone{display:grid;grid-template-columns:minmax(0,1fr) 45px;gap:12px;min-height:140px;box-shadow:8px 8px var(--ff-base),9px 9px var(--ff-line);border:1px solid var(--ff-line);padding:22px;background:transparent}.sop-foundation.sop-offset-crate-dropzone .ff-dropzone strong{font:25px Georgia;grid-column:1;grid-row:1}.sop-foundation.sop-offset-crate-dropzone .ff-upload-symbol{position:relative;inset:auto;grid-column:2;grid-row:1 / 3;transform:none;height:60px;width:40px}.sop-foundation.sop-offset-crate-dropzone .ff-dropzone>span:not(.ff-upload-symbol){grid-column:1;grid-row:2}.sop-foundation.sop-offset-crate-dropzone [data-upload-limits]{grid-column:1 / -1;border-top:1px dashed var(--ff-line);padding-top:10px}
+.sop-foundation.sop-offset-crate-dropzone .ff-dropzone[data-dragging=true]{background:color-mix(in srgb,var(--ff-base) 90%,var(--mark))}
+.sop-foundation.sop-offset-crate-dropzone .ff-dropzone:focus-within{background:var(--ff-panel)}
+.sop-foundation.sop-offset-crate-dropzone .ff-dropzone[data-filled=true] .ff-upload-symbol svg{border:1px solid var(--mark)}

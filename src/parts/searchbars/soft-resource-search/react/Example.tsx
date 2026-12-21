@@ -1,8 +1,8 @@
 import React, {useState} from 'react';
 import SoftResourceSearch, {type SoftResourceSearchProps} from './SoftResourceSearch';
 const initial: SoftResourceSearchProps = {
-  "label": "Find your next idea.",
-  "placeholder": "キーワードを入力",
+  "label": "資料と設定",
+  "placeholder": "名前・キーワード",
   "filters": [
     {
       "id": "all",

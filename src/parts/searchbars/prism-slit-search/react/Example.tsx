@@ -1,8 +1,8 @@
 import React, {useState} from 'react';
 import PrismSlitSearch, {type PrismSlitSearchProps} from './PrismSlitSearch';
 const initial: PrismSlitSearchProps = {
-  "label": "Find your next idea.",
-  "placeholder": "キーワードを入力",
+  "label": "フィルムアーカイブ",
+  "placeholder": "撮影地・月",
   "filters": [
     {
       "id": "all",
@@ -10,52 +10,64 @@ const initial: PrismSlitSearchProps = {
     },
     {
       "id": "docs",
-      "label": "ドキュメント"
+      "label": "風景"
     },
     {
       "id": "settings",
-      "label": "設定"
+      "label": "街並み"
     }
   ],
   "items": [
     {
       "id": "design",
-      "label": "Design system",
-      "description": "部品とトークンの設計資料",
+      "label": "霧の稜線",
+      "description": "長野 · 10月",
       "group": "docs",
-      "meta": "DOC",
+      "meta": "06:20",
       "keywords": [
-        "設計",
-        "デザイン"
+        "06:20",
+        "design"
       ]
     },
     {
       "id": "research",
-      "label": "Research notes",
-      "description": "検討した内容と決定事項",
+      "label": "潮だまり",
+      "description": "神奈川 · 5月",
       "group": "docs",
-      "meta": "NOTE"
+      "meta": "13:04",
+      "keywords": [
+        "13:04"
+      ]
     },
     {
       "id": "workspace",
-      "label": "Workspace settings",
-      "description": "表示や通知の設定",
+      "label": "窓辺の影",
+      "description": "京都 · 2月",
       "group": "settings",
-      "meta": "SETUP"
+      "meta": "16:40",
+      "keywords": [
+        "16:40"
+      ]
     },
     {
       "id": "prototype",
-      "label": "Prototype review",
-      "description": "動きと操作の確認",
+      "label": "雪を待つ森",
+      "description": "北海道 · 11月",
       "group": "docs",
-      "meta": "DRAFT"
+      "meta": "15:12",
+      "keywords": [
+        "15:12"
+      ]
     },
     {
       "id": "team",
-      "label": "Team directory",
-      "description": "一緒に作るメンバー",
+      "label": "雨の路地",
+      "description": "金沢 · 6月",
       "group": "settings",
-      "meta": "TEAM"
+      "meta": "18:30",
+      "keywords": [
+        "18:30"
+      ]
     }
   ]
 };

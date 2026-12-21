@@ -1,60 +1,27 @@
 @import "../../../shared/foundation/base.css";
-/* 段差のある受け台へファイルを置くドロップ領域。本文を載せる面と、下へ張り出した二段の台を組み合わせる。 */
+@media(prefers-reduced-motion:reduce){.sop-stepped-dock-upload *{transition:none!important}}
+@media(forced-colors:active){.sop-stepped-dock-upload button{border:1px solid ButtonText}}
 
-.sop-foundation.sop-stepped-dock-upload.sop-stepped-dock-upload{--paper:#faf0dd;--ink:#735b40;--muted:#897258;--accent:#a88553;--edge:#d1bb95;--ff-base:var(--paper);--ff-panel:var(--paper);--ff-ink:var(--ink);--ff-muted:var(--muted);--ff-accent:var(--accent);--ff-accent2:var(--accent);--ff-line:var(--edge);--ff-radius:0;color:var(--ink);color-scheme:light;max-width:min(100%,380px);width:100%;min-width:0;padding:18px;background:var(--paper);overflow-wrap:anywhere;container-type:inline-size}
-.sop-foundation.sop-stepped-dock-upload.sop-stepped-dock-upload,.sop-foundation.sop-stepped-dock-upload.sop-stepped-dock-upload *,.sop-foundation.sop-stepped-dock-upload.sop-stepped-dock-upload *::before,.sop-foundation.sop-stepped-dock-upload.sop-stepped-dock-upload *::after{box-sizing:border-box}
-.sop-foundation.sop-stepped-dock-upload.sop-stepped-dock-upload .ff-eyebrow{display:none}
-.sop-foundation.sop-stepped-dock-upload.sop-stepped-dock-upload .ff-heading{font:600 13px/1.6 Arial,"Yu Gothic",sans-serif;min-width:0}
-.sop-foundation.sop-stepped-dock-upload.sop-stepped-dock-upload .ff-description{font:12px/1.8 Arial,"Yu Gothic",sans-serif;color:var(--muted)}
-.sop-foundation.sop-stepped-dock-upload.sop-stepped-dock-upload .ff-dropzone{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:240px;gap:9px;padding:28px 24px;text-align:center;border:0;border-radius:0;background:transparent;overflow:visible;color:var(--ink);box-shadow:none;transform:none}
-.sop-foundation.sop-stepped-dock-upload.sop-stepped-dock-upload .ff-dropzone::before,.sop-foundation.sop-stepped-dock-upload.sop-stepped-dock-upload .ff-dropzone::after{content:"";position:absolute;pointer-events:none;z-index:-1;display:none;transition:background-color .25s}
-.sop-foundation.sop-stepped-dock-upload.sop-stepped-dock-upload .ff-dropzone>input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;z-index:5}
-.sop-foundation.sop-stepped-dock-upload.sop-stepped-dock-upload .ff-dropzone>input:disabled{cursor:default}
-.sop-foundation.sop-stepped-dock-upload.sop-stepped-dock-upload .ff-dropzone:has(input:focus-visible){outline:2px solid #2878c7;outline-offset:3px}
-.sop-foundation.sop-stepped-dock-upload.sop-stepped-dock-upload .ff-upload-symbol{position:relative;inset:auto;display:grid;place-items:center;width:50px;height:50px;padding:10px;margin:0 0 4px;flex:none;color:var(--accent);border:0;border-radius:0;box-shadow:none;background:none;transform:none!important}
-.sop-foundation.sop-stepped-dock-upload.sop-stepped-dock-upload .ff-upload-symbol svg{display:block;width:28px;height:28px;flex:none}
-.sop-foundation.sop-stepped-dock-upload.sop-stepped-dock-upload .ff-dropzone strong{position:relative;font:600 16px/1.6 Arial,"Yu Gothic",sans-serif;max-width:100%;min-width:0;overflow-wrap:anywhere;transform:none!important}
-.sop-foundation.sop-stepped-dock-upload.sop-stepped-dock-upload .ff-dropzone>span:not(.ff-upload-symbol){font:12px/1.7 Arial,"Yu Gothic",sans-serif;color:var(--muted);max-width:100%;overflow-wrap:anywhere}
-.sop-foundation.sop-stepped-dock-upload.sop-stepped-dock-upload .ff-dropzone small{font:10px/1.6 Arial,"Yu Gothic",sans-serif;letter-spacing:0;color:var(--muted);max-width:100%;overflow-wrap:anywhere;margin-top:5px}
-.sop-foundation.sop-stepped-dock-upload.sop-stepped-dock-upload .ff-upload-files{position:relative;min-width:0;padding:0;margin:18px 0 0;list-style:none;display:grid;gap:8px}
-.sop-foundation.sop-stepped-dock-upload.sop-stepped-dock-upload .ff-upload-files:empty{margin:0}
-.sop-foundation.sop-stepped-dock-upload.sop-stepped-dock-upload .ff-upload-files li{display:flex;align-items:center;gap:10px;min-width:0;padding:12px;border:1px solid var(--edge);border-radius:0;background:var(--paper);box-shadow:none}
-.sop-foundation.sop-stepped-dock-upload.sop-stepped-dock-upload .ff-upload-files li>span:nth-child(2){flex:1;min-width:0}
-.sop-foundation.sop-stepped-dock-upload.sop-stepped-dock-upload .ff-upload-files strong{display:block;font:600 12px/1.6 Arial,"Yu Gothic",sans-serif;min-width:0;overflow-wrap:anywhere}
-.sop-foundation.sop-stepped-dock-upload.sop-stepped-dock-upload .ff-upload-files small{display:block;font:10px/1.7 Arial,"Yu Gothic",sans-serif;color:var(--muted)}
-.sop-foundation.sop-stepped-dock-upload.sop-stepped-dock-upload .ff-file-preview{width:34px;height:38px;flex:none;border:0;border-radius:0;background:color-mix(in srgb,var(--paper) 70%,var(--edge));display:grid;place-items:center;overflow:hidden;color:var(--accent)}
-.sop-foundation.sop-stepped-dock-upload.sop-stepped-dock-upload .ff-file-preview svg{width:22px;height:22px}
-.sop-foundation.sop-stepped-dock-upload.sop-stepped-dock-upload .ff-file-preview img{width:100%;height:100%;object-fit:cover}
-.sop-foundation.sop-stepped-dock-upload.sop-stepped-dock-upload .ff-upload-files button{width:34px;height:34px;flex:none;border:1px solid var(--edge);border-radius:0;background:var(--paper);color:var(--ink);box-shadow:none}
-.sop-foundation.sop-stepped-dock-upload.sop-stepped-dock-upload .ff-upload-files button svg{width:18px;height:18px}
-.sop-foundation.sop-stepped-dock-upload.sop-stepped-dock-upload .ff-upload-errors{font:12px/1.7 Arial,"Yu Gothic",sans-serif;color:#a14335;overflow-wrap:anywhere}
-.sop-foundation.sop-stepped-dock-upload.sop-stepped-dock-upload .ff-upload-errors:empty{display:none}
-.sop-foundation.sop-stepped-dock-upload.sop-stepped-dock-upload .ff-footnote{font:10px/1.8 Arial,"Yu Gothic",sans-serif;color:var(--muted);margin:16px 0 0}
-.sop-foundation.sop-stepped-dock-upload.sop-stepped-dock-upload [hidden]{display:none!important}
-.sop-foundation.sop-stepped-dock-upload.sop-stepped-dock-upload :is(button,input,[tabindex]):focus-visible{outline:2px solid #2878c7;outline-offset:3px}
-@media(prefers-reduced-motion:reduce){.sop-foundation.sop-stepped-dock-upload.sop-stepped-dock-upload,.sop-foundation.sop-stepped-dock-upload.sop-stepped-dock-upload *,.sop-foundation.sop-stepped-dock-upload.sop-stepped-dock-upload *::before,.sop-foundation.sop-stepped-dock-upload.sop-stepped-dock-upload *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-@media(forced-colors:active){.sop-foundation.sop-stepped-dock-upload.sop-stepped-dock-upload{--paper:Canvas;--ink:CanvasText;--muted:CanvasText;--accent:Highlight;--edge:ButtonText;--ff-base:Canvas;--ff-panel:Canvas;--ff-ink:CanvasText;--ff-muted:CanvasText;color:CanvasText!important;background:Canvas!important;border:1px solid ButtonText}.sop-foundation.sop-stepped-dock-upload.sop-stepped-dock-upload .ff-dropzone{color:CanvasText!important;background:Canvas!important;border:1px solid ButtonText!important;box-shadow:none!important;clip-path:none!important}.sop-foundation.sop-stepped-dock-upload.sop-stepped-dock-upload .ff-dropzone::before,.sop-foundation.sop-stepped-dock-upload.sop-stepped-dock-upload .ff-dropzone::after{display:none!important}.sop-foundation.sop-stepped-dock-upload.sop-stepped-dock-upload .ff-upload-files li,.sop-foundation.sop-stepped-dock-upload.sop-stepped-dock-upload .ff-upload-files button,.sop-foundation.sop-stepped-dock-upload.sop-stepped-dock-upload .ff-file-preview{color:CanvasText!important;background:Canvas!important;border-color:ButtonText!important;box-shadow:none!important}.sop-foundation.sop-stepped-dock-upload.sop-stepped-dock-upload .ff-upload-errors{color:CanvasText!important}.sop-foundation.sop-stepped-dock-upload.sop-stepped-dock-upload .ff-dropzone:has(input:focus-visible){outline-color:Highlight}}
+.sop-foundation.sop-stepped-dock-upload{--ff-base:#d8e8eb;--ff-ink:#243649;--ff-accent:#244860;--ff-muted:color-mix(in srgb,#243649 80%,#d8e8eb);--ff-panel:color-mix(in srgb,#243649 6%,#d8e8eb);--ff-line:color-mix(in srgb,#243649 25%,#d8e8eb);--stock:#61899a;--mark:#244860;container-type:inline-size}
+.sop-foundation.sop-stepped-dock-upload .ff-dropzone{background:var(--ff-base);color:var(--ff-ink);border:1px solid var(--ff-line);border-radius:12px;padding:24px 18px;align-items:center;text-align:center;gap:5px}
+.sop-foundation.sop-stepped-dock-upload .ff-dropzone strong{font:500 19px/1.5 system-ui;letter-spacing:.025em}
+.sop-foundation.sop-stepped-dock-upload .ff-dropzone>span:not(.ff-upload-symbol){font:12px/1.6 system-ui}
+.sop-foundation.sop-stepped-dock-upload .ff-upload-symbol{position:relative;inset:auto;width:100px;height:76px;display:grid;place-items:center;padding:0;isolation:isolate;margin-bottom:9px;border:0;box-shadow:none}
+.sop-foundation.sop-stepped-dock-upload .ff-upload-symbol:before,.sop-foundation.sop-stepped-dock-upload .ff-upload-symbol:after{content:"";position:absolute;z-index:-1;transition:transform .42s cubic-bezier(.16,.8,.2,1)}
+.sop-foundation.sop-stepped-dock-upload .ff-upload-symbol:before{background:var(--stock);inset:10% 28%;border-radius:8px;box-shadow:10px 8px color-mix(in srgb,var(--stock) 55%,transparent),20px 16px color-mix(in srgb,var(--stock) 28%,transparent)}
+.sop-foundation.sop-stepped-dock-upload .ff-upload-symbol:after{background:var(--mark);inset:90% 0 6%}
+.sop-foundation.sop-stepped-dock-upload .ff-upload-symbol svg{width:30px;height:30px;padding:5px;background:var(--ff-base);color:var(--ff-ink);border-radius:50%}
+.sop-foundation.sop-stepped-dock-upload [data-drop]:is(:hover,:focus-within,[data-dragging=true]):has(input:enabled) .ff-upload-symbol:before{transform:translate(-7px,-7px)}
+.sop-foundation.sop-stepped-dock-upload [data-drop][data-filled=true] .ff-upload-symbol:after{transform:translateY(-4px)}
+.sop-foundation.sop-stepped-dock-upload [data-drop][data-dragging=true]{box-shadow:inset 0 0 0 3px var(--mark)}
+.sop-foundation.sop-stepped-dock-upload :is(.ff-heading,.ff-footnote,.ff-receipt:not(:empty),.ff-upload-errors:not(:empty),.ff-upload-files:not(:empty)){color:var(--ff-ink);background:var(--ff-base);padding:9px 14px;margin:0;border-radius:4px}
+.sop-foundation.sop-stepped-dock-upload .ff-heading{width:fit-content;max-width:100%;font-size:13px}
+.sop-foundation.sop-stepped-dock-upload .ff-eyebrow,.sop-foundation.sop-stepped-dock-upload .ff-description:empty,.sop-foundation.sop-stepped-dock-upload .ff-footnote,.sop-foundation.sop-stepped-dock-upload .ff-upload-files:empty{display:none}
+.sop-foundation.sop-stepped-dock-upload .ff-upload-files li{border:none;border-bottom:1px solid var(--ff-line);border-radius:0}
+.sop-foundation.sop-stepped-dock-upload [data-upload-limits]{margin-top:9px}
+@media(prefers-reduced-motion:reduce){.sop-foundation.sop-stepped-dock-upload .ff-upload-symbol:before,.sop-foundation.sop-stepped-dock-upload .ff-upload-symbol:after{transition:none}}
 
-.sop-foundation.sop-stepped-dock-upload.sop-stepped-dock-upload .ff-upload-files strong{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
-.sop-foundation.sop-stepped-dock-upload.sop-stepped-dock-upload .ff-upload-files small{white-space:normal;overflow-wrap:anywhere}
-@container(max-width:240px){.sop-foundation.sop-stepped-dock-upload.sop-stepped-dock-upload .ff-upload-files li{display:grid;grid-template-columns:minmax(0,1fr) 34px;gap:6px 8px;padding:10px 8px}.sop-foundation.sop-stepped-dock-upload.sop-stepped-dock-upload .ff-upload-files .ff-file-preview{display:none}.sop-foundation.sop-stepped-dock-upload.sop-stepped-dock-upload .ff-upload-files li>span:nth-child(2){grid-column:1 / -1;grid-row:1}.sop-foundation.sop-stepped-dock-upload.sop-stepped-dock-upload .ff-upload-files button{grid-column:2;grid-row:2;justify-self:end}}
 
-.sop-foundation.sop-stepped-dock-upload.sop-stepped-dock-upload{--paper:#eef4f5;--ink:#4f7481;--muted:#6f8a94;--accent:#81a9b9;--edge:#bcd4dc}
-.sop-foundation.sop-stepped-dock-upload.sop-stepped-dock-upload .ff-dropzone{min-height:248px;padding:32px 28px 48px;background:#f5faf9;border-bottom:4px solid #9ebfcb;box-shadow:0 8px #d0e3e6;margin-bottom:8px}
-.sop-foundation.sop-stepped-dock-upload.sop-stepped-dock-upload .ff-dropzone::before{display:block;inset-inline:16px;bottom:18px;height:66px;border-inline:3px solid #b0cbd5;background:none}
-.sop-foundation.sop-stepped-dock-upload.sop-stepped-dock-upload .ff-dropzone::after{display:block;inset-inline:16px;bottom:12px;height:6px;background:#a5c6d0}
-.sop-foundation.sop-stepped-dock-upload.sop-stepped-dock-upload .ff-upload-symbol{border-bottom:4px solid #adccd5;background:#e4f1f1}
-.sop-foundation.sop-stepped-dock-upload.sop-stepped-dock-upload .ff-upload-files li{border:0;border-inline-start:4px solid #accbd5;border-bottom:2px solid #ccdee3;background:#f5faf9}
-
-.sop-foundation.sop-stepped-dock-upload.sop-stepped-dock-upload .ff-dropzone>:is(strong,span,small){position:relative;z-index:1}
-
-@media(forced-colors:none){
-
-.sop-foundation.sop-stepped-dock-upload.sop-stepped-dock-upload{--paper:#edf3f3;--ink:#3c535e;--muted:#5a707a;--accent:#557f92;--edge:#abc4cc}
-.sop-foundation.sop-stepped-dock-upload.sop-stepped-dock-upload .ff-dropzone{min-height:260px;padding:30px 22px 58px;background:none;border:0;box-shadow:none;margin:0;isolation:isolate}
-.sop-foundation.sop-stepped-dock-upload.sop-stepped-dock-upload .ff-dropzone::before{inset:0 0 28px;height:auto;border:0;background:#f7faf5;clip-path:polygon(0 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) calc(100% - 18px),calc(100% - 18px) 100%,18px 100%,18px calc(100% - 18px),0 calc(100% - 18px));z-index:-2}
-.sop-foundation.sop-stepped-dock-upload.sop-stepped-dock-upload .ff-dropzone::after{inset:auto 0 0;height:54px;background:linear-gradient(#a4c0ca 0 14px,#d0e0e2 14px 29px,#779ba9 29px 35px,#b7cfd6 35px);clip-path:polygon(0 0,18px 0,18px 14px,calc(100% - 18px) 14px,calc(100% - 18px) 0,100% 0,100% 35px,calc(100% - 12px) 35px,calc(100% - 12px) 100%,12px 100%,12px 35px,0 35px);border:0;z-index:-1}
-.sop-foundation.sop-stepped-dock-upload.sop-stepped-dock-upload .ff-upload-symbol{border:0;border-bottom:3px solid #89abb7;background:#e2eceb;border-radius:3px}
-.sop-foundation.sop-stepped-dock-upload.sop-stepped-dock-upload .ff-dropzone[data-dragging=true]::after{filter:brightness(.93)}
-
-}
+.sop-foundation.sop-stepped-dock-upload .ff-dropzone[data-dragging=true]{background:color-mix(in srgb,var(--ff-base) 90%,var(--mark))}
+.sop-foundation.sop-stepped-dock-upload .ff-dropzone:focus-within{background:var(--ff-panel)}
+.sop-foundation.sop-stepped-dock-upload .ff-dropzone[data-filled=true] .ff-upload-symbol svg{border:1px solid var(--mark)}

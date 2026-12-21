@@ -50,3 +50,8 @@
 .sop-foundation.sop-open-grid-finder.sop-open-grid-finder .ff-option[data-active=true]::before{border-color:#4d8294}
 .sop-foundation.sop-open-grid-finder.sop-open-grid-finder .ff-option[data-active=true]::after{background:linear-gradient(#4d8294 0 4px,transparent 4px) right top/32px 30px no-repeat,linear-gradient(90deg,transparent calc(100% - 4px),#4d8294 calc(100% - 4px)) right top/32px 30px no-repeat}
 @container(max-width:300px){.sop-foundation.sop-open-grid-finder.sop-open-grid-finder [data-results]{grid-template-columns:minmax(0,1fr)}.sop-foundation.sop-open-grid-finder.sop-open-grid-finder .ff-option{min-height:126px}.sop-foundation.sop-open-grid-finder.sop-open-grid-finder .ff-option-icon,.sop-foundation.sop-open-grid-finder.sop-open-grid-finder .ff-option-badge{display:block}}
+
+.sop-foundation.sop-open-grid-finder[data-foundation=comboboxes][data-variant] .ff-combo-list [data-results] .ff-option .ff-option-icon {transition:translate .27s}
+.sop-foundation.sop-open-grid-finder[data-foundation=comboboxes][data-variant] .ff-combo-list [data-results] .ff-option[data-active=true] .ff-option-icon {translate:5px 0}
+.sop-foundation.sop-open-grid-finder[data-foundation=comboboxes][data-variant] .ff-combo-list [data-results] .ff-option strong {font-size:16px}
+@container(max-width:280px){.sop-foundation.sop-open-grid-finder[data-foundation=comboboxes][data-variant] .ff-combo-list [data-results] {grid-template-columns:1fr}}

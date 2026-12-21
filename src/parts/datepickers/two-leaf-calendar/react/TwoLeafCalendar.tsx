@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "two-leaf-calendar",
   "kind": "datepickers",
   "variant": "essential",
-  "label": "次の時間を、予約する。",
+  "label": "掲載期間",
   "description": "",
   "defaultValue": [
     "2026-10-06",

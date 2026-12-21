@@ -1,5 +1,5 @@
 @import "../../../shared/workbench/base.css";
-.sop-wb.sop-glass-ledger.sop-glass-ledger{--nt-table:1;--wb-action-column-width:100;--wb-bg:#182328;--wb-surface:#233238;--wb-ink:#e2e9e5;--wb-muted:#a8b8b8;--wb-accent:#b7cec7;--wb-line:#718e8d55;--wb-font:Arial,"Yu Gothic",sans-serif;width:100%;min-width:0;color:var(--wb-ink);background:var(--wb-bg);border-radius:12px;color-scheme:light;container-type:inline-size;overflow-wrap:anywhere}
+.sop-wb.sop-glass-ledger.sop-glass-ledger{--wb-reading:prism;--nt-table:1;--wb-action-column-width:100;--wb-bg:#182328;--wb-surface:#233238;--wb-ink:#e2e9e5;--wb-muted:#a8b8b8;--wb-accent:#b7cec7;--wb-line:#718e8d55;--wb-font:Arial,"Yu Gothic",sans-serif;width:100%;min-width:0;color:var(--wb-ink);background:var(--wb-bg);border-radius:12px;color-scheme:light;container-type:inline-size;overflow-wrap:anywhere}
 .sop-wb.sop-glass-ledger.sop-glass-ledger *,.sop-wb.sop-glass-ledger.sop-glass-ledger *::before,.sop-wb.sop-glass-ledger.sop-glass-ledger *::after{box-sizing:border-box}
 .sop-wb.sop-glass-ledger.sop-glass-ledger .wb-art{display:none}
 .sop-wb.sop-glass-ledger.sop-glass-ledger .wb-data-frame{border:1px solid var(--wb-line);border-radius:12px;background:var(--wb-bg);box-shadow:none;min-width:0;max-width:100%;overflow:hidden;isolation:isolate}
@@ -63,7 +63,7 @@
 @media(prefers-reduced-motion:reduce){.sop-wb.sop-glass-ledger.sop-glass-ledger *,.sop-wb.sop-glass-ledger.sop-glass-ledger *::before,.sop-wb.sop-glass-ledger.sop-glass-ledger *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media(forced-colors:active){.sop-wb.sop-glass-ledger.sop-glass-ledger{--wb-bg:Canvas!important;--wb-surface:Canvas!important;--wb-ink:CanvasText!important;--wb-muted:CanvasText!important;--wb-accent:Highlight!important;--wb-line:ButtonText!important}}
 
-.sop-wb.sop-glass-ledger.sop-glass-ledger .wb-data-frame{border:0;border-radius:16px;background:linear-gradient(130deg,#5c777b66,#182328)}.sop-wb.sop-glass-ledger.sop-glass-ledger .wb-table-scroll{border-block:1px solid #a6cac533;padding-inline-end:10px}.sop-wb.sop-glass-ledger.sop-glass-ledger table{border-spacing:5px 0;background:none}.sop-wb.sop-glass-ledger.sop-glass-ledger td{background:#24383d;border:0;border-bottom:1px solid #9ab5b322;padding-block:16px}.sop-wb.sop-glass-ledger.sop-glass-ledger th{background:linear-gradient(#3a5257,#2a4046);border:0;border-top:1px solid #b4d0c555}.sop-wb.sop-glass-ledger.sop-glass-ledger th[data-column-focus],.sop-wb.sop-glass-ledger.sop-glass-ledger td[data-order-source]{background:#3b565a}.sop-wb.sop-glass-ledger.sop-glass-ledger th .wb-th-content{border-radius:10px 10px 0 0}.sop-wb.sop-glass-ledger.sop-glass-ledger .wb-data-heading h3{font-size:24px;font-weight:300}
+.sop-wb.sop-glass-ledger.sop-glass-ledger .wb-data-frame{border:0;border-radius:16px;background:linear-gradient(130deg,#5c777b66,#182328)}.sop-wb.sop-glass-ledger.sop-glass-ledger .wb-table-scroll{border-block:1px solid #a6cac533;padding-inline-end:2px}.sop-wb.sop-glass-ledger.sop-glass-ledger table{border-spacing:4px 0;background:none}.sop-wb.sop-glass-ledger.sop-glass-ledger td{background:#24383d;border:0;border-bottom:1px solid #9ab5b322;padding-block:16px}.sop-wb.sop-glass-ledger.sop-glass-ledger th{background:linear-gradient(#3a5257,#2a4046);border:0;border-top:1px solid #b4d0c555}.sop-wb.sop-glass-ledger.sop-glass-ledger th[data-column-focus],.sop-wb.sop-glass-ledger.sop-glass-ledger td[data-order-source]{background:#3b565a}.sop-wb.sop-glass-ledger.sop-glass-ledger th .wb-th-content{border-radius:10px 10px 0 0}.sop-wb.sop-glass-ledger.sop-glass-ledger .wb-data-heading h3{font-size:24px;font-weight:300}
 
 /* Horizontal reading leaves native selection controls above the moving record surface. */
 .sop-wb.sop-glass-ledger.sop-glass-ledger td.wb-select-cell{z-index:12}.sop-wb.sop-glass-ledger.sop-glass-ledger th.wb-select-cell{z-index:16}.sop-wb.sop-glass-ledger.sop-glass-ledger[data-wb-sticky=true][data-nt-pin-first=false] td[data-first-column]{z-index:auto}.sop-wb.sop-glass-ledger.sop-glass-ledger[data-wb-sticky=true][data-nt-pin-first=false] th[data-first-column]{z-index:3}
@@ -91,3 +91,9 @@
 .sop-wb.sop-glass-ledger.sop-glass-ledger .wb-data-toolbar{align-items:center}
 .sop-wb.sop-glass-ledger.sop-glass-ledger .wb-data-selection[hidden]{display:none}
 .sop-wb.sop-glass-ledger.sop-glass-ledger .wb-status-badge{white-space:nowrap}
+
+.sop-wb.sop-glass-ledger .wb-data-frame[data-reading=prism] {
+ & .wb-table-search{border-radius:20px}
+ & th[data-column]{border-top:1px solid var(--wb-line);border-radius:10px 10px 0 0}
+ & tbody tr:last-child td{border-radius:0 0 10px 10px}
+}

@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "aperture-calendar",
   "kind": "datepickers",
   "variant": "aperture",
-  "label": "次の時間を、予約する。",
+  "label": "撮影日",
   "description": "",
   "defaultValue": "2026-09-23",
   "mode": "date"

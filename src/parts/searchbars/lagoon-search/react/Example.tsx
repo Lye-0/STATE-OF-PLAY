@@ -1,8 +1,8 @@
 import React, {useState} from 'react';
 import LagoonSearch, {type LagoonSearchProps} from './LagoonSearch';
 const initial: LagoonSearchProps = {
-  "label": "Find your next idea.",
-  "placeholder": "キーワードを入力",
+  "label": "海辺の音を探す",
+  "placeholder": "曲名・作者",
   "filters": [
     {
       "id": "all",
@@ -10,52 +10,64 @@ const initial: LagoonSearchProps = {
     },
     {
       "id": "docs",
-      "label": "ドキュメント"
+      "label": "楽曲"
     },
     {
       "id": "settings",
-      "label": "設定"
+      "label": "環境音"
     }
   ],
   "items": [
     {
       "id": "design",
-      "label": "Design system",
-      "description": "部品とトークンの設計資料",
+      "label": "Tidal Forms",
+      "description": "音響設計　伊藤 澪",
       "group": "docs",
-      "meta": "DOC",
+      "meta": "03:42",
       "keywords": [
-        "設計",
-        "デザイン"
+        "03:42",
+        "design"
       ]
     },
     {
       "id": "research",
-      "label": "Research notes",
-      "description": "検討した内容と決定事項",
+      "label": "Blue Hour",
+      "description": "岡田 凪",
       "group": "docs",
-      "meta": "NOTE"
+      "meta": "04:18",
+      "keywords": [
+        "04:18"
+      ]
     },
     {
       "id": "workspace",
-      "label": "Workspace settings",
-      "description": "表示や通知の設定",
+      "label": "波打ち際",
+      "description": "鎌倉 · 早朝",
       "group": "settings",
-      "meta": "SETUP"
+      "meta": "12:00",
+      "keywords": [
+        "12:00"
+      ]
     },
     {
       "id": "prototype",
-      "label": "Prototype review",
-      "description": "動きと操作の確認",
+      "label": "Slow Current",
+      "description": "小野 澄",
       "group": "docs",
-      "meta": "DRAFT"
+      "meta": "02:56",
+      "keywords": [
+        "02:56"
+      ]
     },
     {
       "id": "team",
-      "label": "Team directory",
-      "description": "一緒に作るメンバー",
+      "label": "海辺の風",
+      "description": "能登 · 夕暮れ",
       "group": "settings",
-      "meta": "TEAM"
+      "meta": "08:30",
+      "keywords": [
+        "08:30"
+      ]
     }
   ]
 };

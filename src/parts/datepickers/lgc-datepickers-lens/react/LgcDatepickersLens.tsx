@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "lgc-datepickers-lens",
   "kind": "datepickers",
   "variant": "essential",
-  "label": "次の時間を、予約する。",
+  "label": "撮影予定日",
   "description": "",
   "defaultValue": "2026-09-23",
   "mode": "date"

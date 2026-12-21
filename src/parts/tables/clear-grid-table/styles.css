@@ -1,6 +1,6 @@
 @import "../../../shared/workbench/base.css";
 /* Clear Grid Table — 列境界を明確にした密度の高いデータ表。細い縦罫とコンパクトな行で値を照合し、選択と操作は44pxの領域を維持する。 */
-.sop-wb.sop-clear-grid-table {--wb-bg:#f4f5ef;--wb-surface:#e1e4df;--wb-ink:#343e3d;--wb-muted:#455b4f;--wb-accent:#496559;--wb-line:#adbab2;--wb-radius:6px;color-scheme:light}.sop-wb.sop-clear-grid-table .wb-art{pointer-events:none}.sop-wb.sop-clear-grid-table :is(.wb-search-results,.wb-command-dialog,.wb-context-panel,.wb-nav-flyout,.wb-nav-dialog){color:var(--wb-ink);background:var(--wb-bg)}.sop-wb.sop-clear-grid-table .wb-data-frame{border-radius:3px;border-color:#a9c2b2}.sop-wb.sop-clear-grid-table th{border-bottom:2px solid #b6cebe}.sop-wb.sop-clear-grid-table td{border-right:1px solid #d3e3d8}.sop-wb.sop-clear-grid-table .wb-cell-badge{border-radius:3px}
+.sop-wb.sop-clear-grid-table {--wb-reading:utility;--wb-bg:#f4f5ef;--wb-surface:#e1e4df;--wb-ink:#343e3d;--wb-muted:#455b4f;--wb-accent:#496559;--wb-line:#adbab2;--wb-radius:6px;color-scheme:light}.sop-wb.sop-clear-grid-table .wb-art{pointer-events:none}.sop-wb.sop-clear-grid-table :is(.wb-search-results,.wb-command-dialog,.wb-context-panel,.wb-nav-flyout,.wb-nav-dialog){color:var(--wb-ink);background:var(--wb-bg)}.sop-wb.sop-clear-grid-table .wb-data-frame{border-radius:3px;border-color:#a9c2b2}.sop-wb.sop-clear-grid-table th{border-bottom:2px solid #b6cebe}.sop-wb.sop-clear-grid-table td{border-right:1px solid #d3e3d8}.sop-wb.sop-clear-grid-table .wb-cell-badge{border-radius:3px}
 .sop-wb.sop-clear-grid-table{max-width:100%}.sop-wb.sop-clear-grid-table,.sop-wb.sop-clear-grid-table *{box-sizing:border-box}.sop-wb.sop-clear-grid-table :is(button,input,textarea,a){min-width:0}
 .sop-wb.sop-clear-grid-table:focus-visible,.sop-wb.sop-clear-grid-table :is(button,input,textarea,a,[tabindex]):focus-visible{outline:2px solid var(--sop-focus,#719ad4);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.sop-wb.sop-clear-grid-table,.sop-wb.sop-clear-grid-table *,.sop-wb.sop-clear-grid-table::before,.sop-wb.sop-clear-grid-table::after,.sop-wb.sop-clear-grid-table *::before,.sop-wb.sop-clear-grid-table *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
@@ -40,3 +40,8 @@
 /* Operational supporting text remains readable at real display size. */
 .sop-wb.sop-clear-grid-table.sop-clear-grid-table .wb-data-heading p,.sop-wb.sop-clear-grid-table.sop-clear-grid-table .wb-data-total,.sop-wb.sop-clear-grid-table.sop-clear-grid-table .wb-data-selection,.sop-wb.sop-clear-grid-table.sop-clear-grid-table .wb-data-selection button,.sop-wb.sop-clear-grid-table.sop-clear-grid-table .wb-cell-progress b,.sop-wb.sop-clear-grid-table.sop-clear-grid-table .wb-data-status{font-size:12px;line-height:1.6}
 .sop-wb.sop-clear-grid-table.sop-clear-grid-table .wb-data-total{white-space:normal}
+
+.sop-wb.sop-clear-grid-table .wb-data-frame[data-reading=utility] {
+ & :is(td,th)[data-column]{border-inline-end:1px solid var(--wb-line)}
+ & .wb-cell-text{font-size:13px}
+}

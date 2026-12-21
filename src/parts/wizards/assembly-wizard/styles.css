@@ -1,3 +1,12 @@
 /* Assembly Line — 斜めのパネルがつながり、現在の工程が一段浮き上がる。 */
 @import "../../../shared/signature/wizard.css";
 .sop-sig.sop-assembly-wizard{--sg-bg:#18252c;--sg-a:#b5d0c5;--sg-line:#617c7d}.sop-sig.sop-assembly-wizard > [data-sg-owned] .sg-wizard{background:linear-gradient(150deg,#2e3f43,#18242d);border-radius:8px;border:1px solid #75898688;box-shadow:inset 0 1px 2px #d4ead72c}.sop-sig.sop-assembly-wizard > [data-sg-owned] .sg-wizard-nav{gap:1px}.sop-sig.sop-assembly-wizard > [data-sg-owned] .sg-wizard-nav button{min-height:68px;background:linear-gradient(135deg,#4c6768,#2b4249 75%);border-top:1px solid #9bbaa8;clip-path:polygon(0 0,88% 0,100% 50%,88% 100%,0 100%,11% 50%);padding:9px 5px 9px 12px;transition:background .4s,transform .5s}.sop-sig.sop-assembly-wizard > [data-sg-owned] .sg-wizard-nav li:first-child button{clip-path:polygon(0 0,88% 0,100% 50%,88% 100%,0 100%)}.sop-sig.sop-assembly-wizard > [data-sg-owned] .sg-step-index{width:24px;height:24px;border-radius:3px;border:0;background:#173138}.sop-sig.sop-assembly-wizard > [data-sg-owned] .sg-step-title{font:9px Consolas}.sop-sig.sop-assembly-wizard > [data-sg-owned] [data-step-state=current] button{transform:translateY(-4px);background:linear-gradient(135deg,#c0d4bf,#809b91);color:#183339}.sop-sig.sop-assembly-wizard > [data-sg-owned] [data-step-state=current] .sg-step-title{color:#183339}.sop-sig.sop-assembly-wizard > [data-sg-owned] .sg-wizard-panel{border-top:1px solid #90a99d33}.sop-sig.sop-assembly-wizard > [data-sg-owned] .sg-wizard-page-art{background:repeating-linear-gradient(90deg,#c8e2d403 0 1px,transparent 1px 7px)}
+
+.sop-sig.sop-assembly-wizard [data-wizard] .sg-wizard-nav button:disabled{opacity:.85}
+.sop-sig.sop-assembly-wizard [data-wizard] .sg-wizard-nav .sg-step-index{color:#d0e7dc}
+.sop-sig.sop-assembly-wizard [data-wizard] .sg-wizard-nav button{transform:none}
+.sop-sig.sop-assembly-wizard [data-wizard] .sg-wizard-nav [data-step-state=current] button{transform:none}
+.sop-sig.sop-assembly-wizard [data-wizard] .sg-wizard-nav [data-step-state=current] .sg-step-index{box-shadow:0 0 0 3px #334e4833}
+.sop-sig.sop-assembly-wizard [data-wizard] .sg-wizard-nav::after{content:"";position:absolute;bottom:-9px;width:calc(100% / var(--sg-step-rows));height:4px;background:repeating-linear-gradient(115deg,var(--sg-a) 0 5px,transparent 5px 8px);transform:translateX(calc(100% * var(--sg-step-index)));transition:transform .48s cubic-bezier(.3,.05,.15,1)}
+
+.sop-sig.sop-assembly-wizard{--sg-arrival:sg-stamp}

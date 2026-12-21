@@ -2,3 +2,9 @@
 @import "../../../shared/foundation/base.css";
 @import "../../../shared/foundation/resonance/style.css";
 .sop-foundation.sop-contour-finder { --rs-edition: 470; }
+
+.sop-foundation.sop-contour-finder[data-foundation=comboboxes][data-variant] .ff-combo-list [data-results] .ff-option {border-inline-start:1px solid var(--rs-edge);border-radius:0}
+.sop-foundation.sop-contour-finder[data-foundation=comboboxes][data-variant] .ff-combo-list [data-results] .ff-option .ff-option-badge {display:none}
+.sop-foundation.sop-contour-finder[data-foundation=comboboxes][data-variant] .ff-combo-list [data-results] .ff-option .rs-option-copy strong {font-size:18px}
+.sop-foundation.sop-contour-finder[data-foundation=comboboxes][data-variant] .ff-combo-list [data-results] .ff-option:before {content:"";height:1px;width:18px;background:currentColor;transform-origin:left;transform:scaleX(.4);transition:transform .28s}
+.sop-foundation.sop-contour-finder[data-foundation=comboboxes][data-variant] .ff-combo-list [data-results] .ff-option[data-active=true]:before {transform:scaleX(1)}

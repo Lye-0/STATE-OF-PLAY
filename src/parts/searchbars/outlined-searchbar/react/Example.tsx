@@ -1,8 +1,8 @@
 import React, {useState} from 'react';
 import OutlinedSearchbar, {type OutlinedSearchbarProps} from './OutlinedSearchbar';
 const initial: OutlinedSearchbarProps = {
-  "label": "Find your next idea.",
-  "placeholder": "キーワードを入力",
+  "label": "リソースを検索",
+  "placeholder": "資料名・設定",
   "filters": [
     {
       "id": "all",

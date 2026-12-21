@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "paper-calendar",
   "kind": "datepickers",
   "variant": "paper",
-  "label": "次の時間を、予約する。",
+  "label": "開始時刻",
   "description": "",
   "defaultValue": "14:30",
   "mode": "time"

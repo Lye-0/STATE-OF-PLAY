@@ -1,16 +1,19 @@
 @import "../../../shared/workbench/base.css";
-/* Capped Rail Search — 検索語を横のレールへ載せ、左右の端で範囲を明確にする。 */
-.sop-wb.sop-capped-rail-search{--wb-bg:#372b3e;--wb-accent:#d4bacf;--wb-line:#9d819e;--wb-muted:#bfa6bf}.sop-wb.sop-capped-rail-search .wb-search-shell{background:none;border:0;padding:0;border-radius:0}.sop-wb.sop-capped-rail-search .wb-search-field{background:#4f3653;border:0;border-left:6px solid #aa83a9;border-right:6px solid #aa83a9;border-radius:0;padding:12px;min-height:62px;box-shadow:0 6px 0 #21192c77}.sop-wb.sop-capped-rail-search .wb-search-submit{border-radius:0;border:1px solid #c3a0c2;background:#77517a}.sop-wb.sop-capped-rail-search .wb-search-filters{margin-top:20px;gap:10px}.sop-wb.sop-capped-rail-search .wb-search-filters button{border-radius:3px;border:1px solid #99719b;padding:7px 12px}.sop-wb.sop-capped-rail-search .wb-results-list [role=option]{border-left:1px solid #b58aaf;border-radius:0}
-@media(prefers-reduced-motion:reduce){.sop-wb.sop-capped-rail-search,.sop-wb.sop-capped-rail-search *,.sop-wb.sop-capped-rail-search::before,.sop-wb.sop-capped-rail-search::after{animation:none!important;transition:none!important}}
-@media(forced-colors:active){.sop-wb.sop-capped-rail-search{color:CanvasText;background:Canvas;border:1px solid CanvasText;box-shadow:none}.sop-wb.sop-capped-rail-search :is(button,input,a):focus-visible{outline:2px solid Highlight}}
-.sop-wb.sop-capped-rail-search:focus-visible,.sop-wb.sop-capped-rail-search :is(button,input,a):focus-visible{outline:2px solid var(--sop-focus,#b8dacb);outline-offset:4px}
+.sop-wb.sop-capped-rail-search {--wb-bg:#192627;--wb-surface:#263636;--wb-ink:#e9f2ea;--wb-muted:#b3c6c2;--wb-accent:#acd3bc;--wb-line:color-mix(in srgb,var(--wb-ink) 21%,transparent);color-scheme:dark}
+.sop-wb.sop-capped-rail-search .wb-search-field {background:var(--wb-surface)}
 
-.sop-wb.sop-capped-rail-search[data-sop-paused] *,.sop-wb.sop-capped-rail-search[data-paused=true] *,.sop-wb.sop-capped-rail-search[data-wb-paused=true] *{animation-play-state:paused!important;transition:none!important}
+.sop-wb.sop-capped-rail-search .wb-search-shell {padding:18px 20px;border-radius:10px}
+.sop-wb.sop-capped-rail-search .wb-label {font-size:15px;font-weight:600;color:var(--wb-ink)}
+.sop-wb.sop-capped-rail-search .wb-search-field {border:0;border-radius:6px;border-inline:4px solid var(--wb-accent)}
+.sop-wb.sop-capped-rail-search .wb-search-submit {border-radius:3px}
+.sop-wb.sop-capped-rail-search .wb-search-filters {padding-bottom:8px;border-bottom:3px double var(--wb-line);position:relative}
+.sop-wb.sop-capped-rail-search .wb-search-filters button {border-radius:4px}
+.sop-wb.sop-capped-rail-search .wb-search-filters button[data-hits]:after {content:attr(data-hits);margin-inline-start:6px;font:11px monospace}
+.sop-wb.sop-capped-rail-search .wb-results-list {padding-inline-start:3px}
+.sop-wb.sop-capped-rail-search .wb-results-list [data-result] {border:0;padding-left:8px;border-radius:0}
+.sop-wb.sop-capped-rail-search .wb-results-list [data-result]:before {content:"";flex:none;width:11px;height:11px;border:2px solid var(--wb-muted);border-radius:50%;transition:background .3s,box-shadow .3s}
+.sop-wb.sop-capped-rail-search .wb-results-list [data-result]:not(:last-child):after {content:"";position:absolute;inset-inline-start:12.5px;top:calc(50% + 6px);height:calc(100% - 12px);width:2px;background:var(--wb-line)}
+.sop-wb.sop-capped-rail-search .wb-results-list [data-result][aria-selected=true]:before {background:var(--wb-accent);box-shadow:0 0 0 4px #95d9ac24}
+.sop-wb.sop-capped-rail-search .wb-result-meta {border:1px solid var(--wb-line);border-radius:5px;padding:2px 5px}
 
-/* Review adjustment: preserve the design and improve the reading surface. */
-.sop-wb.sop-capped-rail-search.sop-capped-rail-search.sop-capped-rail-search .wb-search-input:focus-visible,.sop-wb.sop-capped-rail-search.sop-capped-rail-search.sop-capped-rail-search .wb-search-input:focus{outline:0;box-shadow:none}
-.sop-wb.sop-capped-rail-search.sop-capped-rail-search.sop-capped-rail-search .wb-search-field:focus-within{outline:2px solid var(--wb-accent);outline-offset:3px}
-.sop-wb.sop-capped-rail-search.sop-capped-rail-search.sop-capped-rail-search .wb-search-input{font-size:16px;min-width:0}
-.sop-wb.sop-capped-rail-search.sop-capped-rail-search.sop-capped-rail-search .wb-search-clear,.sop-wb.sop-capped-rail-search.sop-capped-rail-search.sop-capped-rail-search .wb-search-submit{transform:none!important}
-@media(forced-colors:active){.sop-wb.sop-capped-rail-search.sop-capped-rail-search.sop-capped-rail-search .wb-search-field:focus-within{outline-color:Highlight}}
-@media(forced-colors:active){.sop-wb.sop-capped-rail-search.sop-capped-rail-search.sop-capped-rail-search .wb-search-input::placeholder{color:CanvasText!important;opacity:1}}
+@media(prefers-reduced-motion:reduce){.sop-wb.sop-capped-rail-search *,.sop-wb.sop-capped-rail-search *::before,.sop-wb.sop-capped-rail-search *::after {transition:none!important;animation:none!important}}

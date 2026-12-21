@@ -1,30 +1,30 @@
-import React, {useState} from 'react';
+import React from 'react';
 import LedgerProcedureWizard, {type LedgerProcedureWizardProps} from './LedgerProcedureWizard';
 const initial: LedgerProcedureWizardProps = {
-  "label": "ワークスペースの準備 / デモ",
+  "label": "取引 / デモ",
   "steps": [
     {
       "id": "name",
-      "title": "名前",
-      "description": "新しいワークスペースに、名前を付けましょう。",
+      "title": "取引",
+      "description": "帳簿に記す相手先の名称です。",
       "fields": [
         {
           "name": "workspace",
-          "label": "ワークスペース名",
-          "placeholder": "例：Design studio",
+          "label": "取引先",
+          "placeholder": "例：北野商会",
           "required": true
         }
       ]
     },
     {
       "id": "note",
-      "title": "内容",
-      "description": "取り組むことを、ひとこと残す。",
+      "title": "摘要",
+      "description": "取引の内訳を記入できます。",
       "fields": [
         {
           "name": "note",
-          "label": "メモ",
-          "placeholder": "どんなものを作りますか？",
+          "label": "摘要メモ",
+          "placeholder": "任意",
           "type": "textarea"
         }
       ]
@@ -32,11 +32,11 @@ const initial: LedgerProcedureWizardProps = {
     {
       "id": "review",
       "title": "確認",
-      "description": "入力内容はデモ内だけで扱います。完了しても保存・送信はしません。"
+      "description": "項目名から修正できます。保存・送信はしません。",
+      "review": true
     }
   ]
 };
 export default function Example() {
- const [result,setResult]=useState('');
- return <><LedgerProcedureWizard {...initial} onComplete={values=>setResult(JSON.stringify(values))} /><output>{result ? 'デモ完了：'+result : ''}</output></>;
+ return <LedgerProcedureWizard {...initial} />;
 }

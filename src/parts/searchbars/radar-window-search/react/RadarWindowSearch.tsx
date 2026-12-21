@@ -3,7 +3,7 @@ import React from 'react';
 import {SearchView,type SearchProps} from '../../../../shared/workbench/search-view';
 import '../styles.css';
 export type { SearchProps as RadarWindowSearchProps };
-/** 白と深紅の絞込み列を候補の横へ配し、検索する範囲と見つかった情報を並行して読む検索バー。 */
+/** 山岳と海岸の件数を見比べ、横幅に応じて観測点の横に絞り込み列が開く。 */
 export default function RadarWindowSearch(props:SearchProps) {
  return <SearchView {...props} skin="radar-window-search" />;
 }

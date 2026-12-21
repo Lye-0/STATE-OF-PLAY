@@ -48,23 +48,69 @@ export function createNavigationMotion(root:HTMLElement,life:Life){
 }
 export function createTableMotion(root:HTMLElement,table:HTMLTableElement,life:Life){
  const owner=motionOwner(root,life,'--nt-table'),style=getComputedStyle(root),flow=style.getPropertyValue('--nt-reflow').trim()==='1',relay=style.getPropertyValue('--nt-column-transfer').trim()==='1',measure=owner.enabled&&style.getPropertyValue('--nt-measure').trim()==='1',columns=owner.enabled&&style.getPropertyValue('--nt-column-focus').trim()==='1';
- const rows=()=>[...table.querySelectorAll<HTMLElement>('tbody [data-row]')];let column:string|undefined,row:string|undefined,lastPage:number|undefined;
+ const rows=()=>[...table.querySelectorAll<HTMLTableRowElement>('tbody [data-row]')];let column:string|undefined,row:string|undefined,lastPage:number|undefined;
  const shelf=style.getPropertyValue('--nt-selection-shelf').trim()==='1',flap=style.getPropertyValue('--nt-sort-flap').trim()==='1',elastic=style.getPropertyValue('--nt-elastic').trim()==='1';let previousSort='',baselines=new Map<string,number>();
  const values=style.getPropertyValue('--nt-value-field').trim()==='1',pageTurn=style.getPropertyValue('--nt-page-turn').trim()==='1',cellFocus=style.getPropertyValue('--nt-cell-focus').trim()==='1';
- function capture(){const frame:Frame=new Map(),columns:Frame=new Map();if(owner.enabled){for(const e of rows())frame.set(e.dataset.row!,e.getBoundingClientRect());if(relay)for(const head of table.querySelectorAll<HTMLElement>('thead [data-column]'))columns.set(head.dataset.column!,head.getBoundingClientRect());owner.stop();}return{rows:frame,columns};}
+ const reading=style.getPropertyValue('--wb-reading').trim();
+ let previousSelection=new Set<string>();
+ function capture(){
+  const frame:Frame=new Map(),columns:Frame=new Map();
+  if(owner.enabled){
+   if(flow&&owner.moving())for(const e of rows())frame.set(e.dataset.row!,e.getBoundingClientRect());
+   if(relay&&owner.moving())for(const head of table.querySelectorAll<HTMLElement>('thead [data-column]'))columns.set(head.dataset.column!,head.getBoundingClientRect());
+   owner.stop();
+  }
+  return{rows:frame,columns};
+ }
  function paint(snapshot:{rows:Frame;columns:Frame},data:{rows:Record<string,unknown>[];columns:{id:string;label?:string;kind?:string;format?:unknown;width?:number}[];page:number;selected:string[];disabled:boolean}){
   const before=snapshot.rows;baselines=new Map(data.columns.map(c=>[c.id,c.width??(c.kind==='number'?110:160)]));
   if(!owner.enabled)return;const current=rows();root.style.setProperty('--nt-position-digits',String(Math.max(1,...[...table.querySelectorAll('.wb-row-position')].map(e=>(e.textContent??'').length))));const prior=[...before.keys()].join('|'),next=current.map(e=>e.dataset.row).join('|');
-  current.forEach((e,i)=>{e.dataset.recordPosition=String(i);if(!flow||!before.size)return;const old=before.get(e.dataset.row!),now=e.getBoundingClientRect();if(old&&Math.abs(old.y-now.y)>1)owner.animate(e,[{translate:`0px ${old.y-now.y}px`},{translate:'0px 0px'}],480);else if(!old&&prior!==next)owner.animate(e,[{translate:'18px 0px',opacity:0},{translate:'0px 0px',opacity:1}],380);});
+  const picked=new Set(data.selected);
+  const turning=lastPage!==undefined&&lastPage!==data.page;
+  const scale=before.size?table.getBoundingClientRect().height/table.offsetHeight||1:1;
+  current.forEach((e,i)=>{
+   const id=e.dataset.row!;
+   e.dataset.recordPosition=String(i);
+   if(lastPage!==undefined&&previousSelection.has(id)!==picked.has(id)){
+    const check=e.querySelector<HTMLElement>('[data-row-check]');
+    if(check)owner.animate(check,[{opacity:.55},{opacity:1}],220);
+    const label=e.querySelector<HTMLElement>('.wb-cell-text');
+    if(label&&['spine','margin','drawer','shelf','ticket'].includes(reading)){
+     owner.animate(label,[{translate:picked.has(id)?'-4px 0':'4px 0'},{translate:'0 0'}],300);
+    }
+   }
+   if(!flow||!before.size||turning||prior===next)return;
+   const old=before.get(id),now=e.getBoundingClientRect();
+   if(old&&Math.abs(old.y-now.y)>1)owner.animate(e,[{translate:`0px ${(old.y-now.y)/scale}px`},{translate:'0px 0px'}],380);
+   else if(!old)owner.animate(e,[{opacity:.35},{opacity:1}],260);
+  });
+  previousSelection=picked;
   if(values)for(const c of data.columns.filter(c=>c.kind==='number'&&!c.format)){
    const finite=data.rows.map(r=>Number(r[c.id])).filter(Number.isFinite),max=Math.max(1,...finite.map(Math.abs));
    for(const tr of current){const value=Number(data.rows.find(r=>String(r.id)===tr.dataset.row)?.[c.id]);for(const td of tr.querySelectorAll<HTMLElement>('[data-column]'))if(td.dataset.column===c.id&&Number.isFinite(value)){td.dataset.numeric='true';td.style.setProperty('--nt-value-ratio',Math.min(100,Math.abs(value)/max*100)+'%');}}
   }
-  if(pageTurn&&lastPage!==undefined&&lastPage!==data.page&&before.size)owner.animate(table.tBodies[0],[{translate:`${data.page>lastPage?24:-24}px 0`,opacity:.35},{translate:'0px 0px',opacity:1}],520);
+  if(pageTurn&&turning){
+   // Keep scroll bounds and action targets fixed during a page change.
+   const direction=(data.page>lastPage! ? 1:-1)*(getComputedStyle(table).direction==='rtl'?-1:1);
+   for(const [i,tr] of current.slice(0,12).entries()){
+    const label=tr.querySelector<HTMLElement>('.wb-cell-text');
+    if(label)owner.animate(label,[{translate:reading==='receipt'?'0 5px':`${direction*8}px 0`,opacity:.3},{translate:'0 0',opacity:1}],280,i*16);
+   }
+  }
   lastPage=data.page;
   const sortHead=table.querySelector<HTMLElement>('thead [aria-sort]'),sortKey=(sortHead?.dataset.column??'')+':'+(sortHead?.getAttribute('aria-sort')??'');
-  if(flap&&previousSort&&sortKey!==previousSort){const view=table.closest('.wb-table-scroll')!.getBoundingClientRect();current.forEach((tr,i)=>{const box=tr.getBoundingClientRect();if(box.bottom<view.top||box.top>view.bottom)return;for(const td of tr.querySelectorAll<HTMLElement>('td'))owner.animate(td,[{transform:'perspective(700px) rotateX(-28deg)'},{transform:'perspective(700px) rotateX(0deg)'}],460,Math.min(i,6)*28);});}previousSort=sortKey;
-  if(shelf){const parent=root.querySelector<HTMLElement>('.wb-data-selection')!;let list=parent.querySelector<HTMLElement>('.nt-selection-records');if(!list){list=document.createElement('div');list.className='nt-selection-records';parent.append(list);}const sorted=table.querySelector<HTMLElement>('thead [aria-sort]')?.dataset.column,field=data.columns.find(c=>c.id===sorted)??data.columns.find(c=>c.kind==='number');const fragment=document.createDocumentFragment();for(const id of data.selected){const record=data.rows.find(r=>String(r.id)===id);if(!record)continue;const name=String(record[data.columns[0]?.id]??id),button=document.createElement('button');button.type='button';button.disabled=data.disabled;button.dataset.tableDeselect=id;button.dataset.focusKey='deselect-'+id;button.setAttribute('aria-label',name+'の選択を解除');const label=document.createElement('strong');label.textContent=name;button.append(label);if(field){const value=document.createElement('small');value.textContent=(field.label??field.id)+' / '+String(record[field.id]??'—');button.append(value);}fragment.append(button);}list.replaceChildren(fragment);}
+  if(previousSort&&sortKey!==previousSort&&owner.moving()&&!relay){
+   const field=sortHead?.dataset.column;
+   current.slice(0,12).forEach((tr,i)=>{
+    const target=field?[...tr.cells].find(c=>c.dataset.column===field):tr.querySelector('[data-first-column]');
+    const value=target?.firstElementChild;
+    if(!(value instanceof HTMLElement))return;
+    const start=flap?{transform:'perspective(300px) rotateX(-35deg)',opacity:.5}:{opacity:.45};
+    owner.animate(value,[start,{transform:'none',opacity:1}],flap?340:240,i*14);
+   });
+  }
+  previousSort=sortKey;
+  if(shelf){const parent=root.querySelector<HTMLElement>('.wb-data-frame')!;let list=parent.querySelector<HTMLElement>('.nt-selection-records');if(!list){list=document.createElement('div');list.className='nt-selection-records';parent.querySelector('.wb-data-footer')!.before(list);}list.hidden=root.dataset.wbHasSelection==='false';const sorted=table.querySelector<HTMLElement>('thead [aria-sort]')?.dataset.column,field=data.columns.find(c=>c.id===sorted)??data.columns.find(c=>c.kind==='number');const fragment=document.createDocumentFragment();for(const id of data.selected){const record=data.rows.find(r=>String(r.id)===id);if(!record)continue;const name=String(record[data.columns[0]?.id]??id),button=document.createElement('button');button.type='button';button.disabled=data.disabled;button.dataset.tableDeselect=id;button.dataset.focusKey='deselect-'+id;button.setAttribute('aria-label',name+'の選択を解除');const label=document.createElement('strong');label.textContent=name;button.append(label);if(field){const value=document.createElement('small');value.textContent=(field.label??field.id)+' / '+String(record[field.id]??'—');button.append(value);}fragment.append(button);}list.replaceChildren(fragment);}
   if(relay&&snapshot.columns.size){const box=root.getBoundingClientRect(),scale=root.offsetWidth?box.width/root.offsetWidth:1;
    for(const head of table.querySelectorAll<HTMLElement>('thead [data-column]')){const old=snapshot.columns.get(head.dataset.column!);if(!old)continue;const dx=(old.x-head.getBoundingClientRect().x)/(scale||1);if(Math.abs(dx)<1)continue;
     for(const cell of table.querySelectorAll<HTMLElement>('[data-column]'))if(cell.dataset.column===head.dataset.column)owner.animate(cell,[{translate:`${dx}px 0px`},{translate:'0px 0px'}],560);
@@ -83,7 +129,7 @@ export function createTableMotion(root:HTMLElement,table:HTMLTableElement,life:L
   const heads=(elastic||measure)?[...table.querySelectorAll<HTMLElement>('thead [data-column]')].map(head=>({head,width:head.offsetWidth})):[];
   const property=(node:HTMLElement,name:string,value:string)=>{if(node.style.getPropertyValue(name)!==value)node.style.setProperty(name,value);};
   property(root,'--nt-selection-offset',selection+'px');if(root.dataset.ntPinFirst!==pinFirst)root.dataset.ntPinFirst=pinFirst;
-  if(elastic)property(root,'--nt-measured-table-width',width+'px');
+  if(elastic&&width>0)property(root,'--nt-measured-table-width',width+'px');
   if(measure)property(table,'--nt-table-height',height+'px');
   const sorted=table.querySelector<HTMLElement>('thead [aria-sort]')?.dataset.column;
   for(const cell of table.querySelectorAll<HTMLElement>('[data-column]'))cell.toggleAttribute('data-order-source',!!sorted&&cell.dataset.column===sorted);
@@ -93,7 +139,22 @@ export function createTableMotion(root:HTMLElement,table:HTMLTableElement,life:L
   if(columns||cellFocus)for(const cell of table.querySelectorAll<HTMLElement>('[data-column]'))cell.toggleAttribute('data-column-focus',!!column&&cell.dataset.column===column);
  }
 
- if(columns||cellFocus){const focus=(event:Event)=>{const target=event.target as Element,cell=target.closest<HTMLElement>('[data-column]'),record=target.closest<HTMLElement>('[data-row]');if((cell||record)&&table.contains(target)){column=cell?.dataset.column??column??table.querySelector<HTMLElement>('thead [data-column]')?.dataset.column;row=record?.dataset.row;sync();}};table.addEventListener('pointermove',focus,{passive:true,signal:life.signal});table.addEventListener('focusin',focus,{signal:life.signal});table.addEventListener('pointerleave',()=>{if(!table.contains(document.activeElement)){column=undefined;row=undefined;sync();}},{signal:life.signal});}
+ if(columns||cellFocus){
+  function focus(event:Event){
+   const target=event.target as Element;
+   const nextColumn=target.closest<HTMLElement>('[data-column]')?.dataset.column;
+   const nextRow=target.closest<HTMLElement>('[data-row]')?.dataset.row;
+   if(column===nextColumn&&row===nextRow)return;
+   column=nextColumn;row=nextRow;sync();
+  }
+  function leave(){
+   if(!table.matches(':hover,:focus-within')){column=undefined;row=undefined;sync();}
+  }
+  table.addEventListener('pointerover',focus,{passive:true,signal:life.signal});
+  table.addEventListener('focusin',focus,{signal:life.signal});
+  table.addEventListener('pointerleave',leave,{signal:life.signal});
+  table.addEventListener('focusout',()=>queueMicrotask(leave),{signal:life.signal});
+ }
  const resize=owner.enabled&&typeof ResizeObserver!=='undefined'?new ResizeObserver(sync):undefined;resize?.observe(table);const scroll=table.closest('.wb-table-scroll');if(scroll)resize?.observe(scroll);life.cleanup(()=>resize?.disconnect());
  return{capture,paint};
 }

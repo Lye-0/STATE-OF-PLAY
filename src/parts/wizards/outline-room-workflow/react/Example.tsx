@@ -1,30 +1,30 @@
-import React, {useState} from 'react';
+import React from 'react';
 import OutlineRoomWorkflow, {type OutlineRoomWorkflowProps} from './OutlineRoomWorkflow';
 const initial: OutlineRoomWorkflowProps = {
-  "label": "ワークスペースの準備 / デモ",
+  "label": "空間 / デモ",
   "steps": [
     {
       "id": "name",
-      "title": "名前",
-      "description": "新しいワークスペースに、名前を付けましょう。",
+      "title": "空間",
+      "description": "間取り図に表示する部屋の名前です。",
       "fields": [
         {
           "name": "workspace",
-          "label": "ワークスペース名",
-          "placeholder": "例：Design studio",
+          "label": "部屋名",
+          "placeholder": "例：アトリエ",
           "required": true
         }
       ]
     },
     {
       "id": "note",
-      "title": "内容",
-      "description": "取り組むことを、ひとこと残す。",
+      "title": "家具",
+      "description": "配置する家具を記入できます。",
       "fields": [
         {
           "name": "note",
-          "label": "メモ",
-          "placeholder": "どんなものを作りますか？",
+          "label": "家具メモ",
+          "placeholder": "任意",
           "type": "textarea"
         }
       ]
@@ -32,11 +32,11 @@ const initial: OutlineRoomWorkflowProps = {
     {
       "id": "review",
       "title": "確認",
-      "description": "入力内容はデモ内だけで扱います。完了しても保存・送信はしません。"
+      "description": "項目名から修正できます。保存・送信はしません。",
+      "review": true
     }
   ]
 };
 export default function Example() {
- const [result,setResult]=useState('');
- return <><OutlineRoomWorkflow {...initial} onComplete={values=>setResult(JSON.stringify(values))} /><output>{result ? 'デモ完了：'+result : ''}</output></>;
+ return <OutlineRoomWorkflow {...initial} />;
 }

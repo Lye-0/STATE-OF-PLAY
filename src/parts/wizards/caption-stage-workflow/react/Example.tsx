@@ -1,30 +1,30 @@
-import React, {useState} from 'react';
+import React from 'react';
 import CaptionStageWorkflow, {type CaptionStageWorkflowProps} from './CaptionStageWorkflow';
 const initial: CaptionStageWorkflowProps = {
-  "label": "ワークスペースの準備 / デモ",
+  "label": "写真 / デモ",
   "steps": [
     {
       "id": "name",
-      "title": "名前",
-      "description": "新しいワークスペースに、名前を付けましょう。",
+      "title": "写真",
+      "description": "写真に短い題を添えましょう。",
       "fields": [
         {
           "name": "workspace",
-          "label": "ワークスペース名",
-          "placeholder": "例：Design studio",
+          "label": "作品名",
+          "placeholder": "例：白い午後",
           "required": true
         }
       ]
     },
     {
       "id": "note",
-      "title": "内容",
-      "description": "取り組むことを、ひとこと残す。",
+      "title": "解説",
+      "description": "撮影の背景を記入できます。",
       "fields": [
         {
           "name": "note",
-          "label": "メモ",
-          "placeholder": "どんなものを作りますか？",
+          "label": "解説メモ",
+          "placeholder": "任意",
           "type": "textarea"
         }
       ]
@@ -32,11 +32,11 @@ const initial: CaptionStageWorkflowProps = {
     {
       "id": "review",
       "title": "確認",
-      "description": "入力内容はデモ内だけで扱います。完了しても保存・送信はしません。"
+      "description": "項目名から修正できます。保存・送信はしません。",
+      "review": true
     }
   ]
 };
 export default function Example() {
- const [result,setResult]=useState('');
- return <><CaptionStageWorkflow {...initial} onComplete={values=>setResult(JSON.stringify(values))} /><output>{result ? 'デモ完了：'+result : ''}</output></>;
+ return <CaptionStageWorkflow {...initial} />;
 }

@@ -1,30 +1,30 @@
-import React, {useState} from 'react';
+import React from 'react';
 import FoldedStepWizard, {type FoldedStepWizardProps} from './FoldedStepWizard';
 const initial: FoldedStepWizardProps = {
-  "label": "ワークスペースの準備 / デモ",
+  "label": "手紙 / デモ",
   "steps": [
     {
       "id": "name",
-      "title": "名前",
-      "description": "新しいワークスペースに、名前を付けましょう。",
+      "title": "手紙",
+      "description": "手紙を届けたい相手を教えてください。",
       "fields": [
         {
           "name": "workspace",
-          "label": "ワークスペース名",
-          "placeholder": "例：Design studio",
+          "label": "宛名",
+          "placeholder": "例：青木様",
           "required": true
         }
       ]
     },
     {
       "id": "note",
-      "title": "内容",
-      "description": "取り組むことを、ひとこと残す。",
+      "title": "本文",
+      "description": "伝えたいことを記入できます。",
       "fields": [
         {
           "name": "note",
-          "label": "メモ",
-          "placeholder": "どんなものを作りますか？",
+          "label": "本文メモ",
+          "placeholder": "任意",
           "type": "textarea"
         }
       ]
@@ -32,11 +32,11 @@ const initial: FoldedStepWizardProps = {
     {
       "id": "review",
       "title": "確認",
-      "description": "入力内容はデモ内だけで扱います。完了しても保存・送信はしません。"
+      "description": "項目名から修正できます。保存・送信はしません。",
+      "review": true
     }
   ]
 };
 export default function Example() {
- const [result,setResult]=useState('');
- return <><FoldedStepWizard {...initial} onComplete={values=>setResult(JSON.stringify(values))} /><output>{result ? 'デモ完了：'+result : ''}</output></>;
+ return <FoldedStepWizard {...initial} />;
 }

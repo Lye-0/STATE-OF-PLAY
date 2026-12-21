@@ -4,5 +4,5 @@ import BankedField from './BankedField';
 /** Native input value belongs to this component. No API or storage is required. */
 export default function Example(){
  const [value,setValue]=useState('');
- return <BankedField label="表示名" placeholder="例：lye" description="文字を入力して、質感の変化を試してください。" caption="" name="banked-field" value={value} onValueChange={setValue} maxLength={120}/>;
+ return <BankedField label="口座の別名" placeholder="例：生活費" description="明細に表示する名前" caption="" name="banked-field" value={value} onValueChange={setValue} maxLength={120}/>;
 }

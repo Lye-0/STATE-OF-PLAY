@@ -4,5 +4,5 @@ import CompactTextEntry from './CompactTextEntry';
 /** Native input value belongs to this component. No API or storage is required. */
 export default function Example(){
  const [value,setValue]=useState('');
- return <CompactTextEntry label="表示名" placeholder="例：lye" description="文字を入力して、質感の変化を試してください。" caption="" name="compact-text-entry" value={value} onValueChange={setValue} maxLength={120}/>;
+ return <CompactTextEntry label="管理番号" placeholder="例：A-042" description="番号の先頭にある英字も入力" caption="" name="compact-text-entry" value={value} onValueChange={setValue} maxLength={120}/>;
 }

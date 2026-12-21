@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "obsidian-calendar",
   "kind": "datepickers",
   "variant": "obsidian",
-  "label": "次の時間を、予約する。",
+  "label": "展示期間",
   "description": "",
   "defaultValue": [
     "2026-09-23",

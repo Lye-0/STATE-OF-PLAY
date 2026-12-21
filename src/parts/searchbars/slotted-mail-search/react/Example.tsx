@@ -1,8 +1,8 @@
 import React, {useState} from 'react';
 import SlottedMailSearch, {type SlottedMailSearchProps} from './SlottedMailSearch';
 const initial: SlottedMailSearchProps = {
-  "label": "Find your next idea.",
-  "placeholder": "キーワードを入力",
+  "label": "受信トレイ",
+  "placeholder": "件名・差出人",
   "filters": [
     {
       "id": "all",
@@ -10,52 +10,64 @@ const initial: SlottedMailSearchProps = {
     },
     {
       "id": "docs",
-      "label": "ドキュメント"
+      "label": "未読"
     },
     {
       "id": "settings",
-      "label": "設定"
+      "label": "既読"
     }
   ],
   "items": [
     {
       "id": "design",
-      "label": "Design system",
-      "description": "部品とトークンの設計資料",
+      "label": "デザイン案の確認",
+      "description": "高橋 凛 · 制作室",
       "group": "docs",
-      "meta": "DOC",
+      "meta": "10:32",
       "keywords": [
-        "設計",
-        "デザイン"
+        "10:32",
+        "design"
       ]
     },
     {
       "id": "research",
-      "label": "Research notes",
-      "description": "検討した内容と決定事項",
+      "label": "撮影日のご相談",
+      "description": "小川 遥",
       "group": "docs",
-      "meta": "NOTE"
+      "meta": "09:15",
+      "keywords": [
+        "09:15"
+      ]
     },
     {
       "id": "workspace",
-      "label": "Workspace settings",
-      "description": "表示や通知の設定",
+      "label": "見積書を送付します",
+      "description": "北印刷",
       "group": "settings",
-      "meta": "SETUP"
+      "meta": "昨日",
+      "keywords": [
+        "昨日"
+      ]
     },
     {
       "id": "prototype",
-      "label": "Prototype review",
-      "description": "動きと操作の確認",
+      "label": "校正のお願い",
+      "description": "編集部",
       "group": "docs",
-      "meta": "DRAFT"
+      "meta": "昨日",
+      "keywords": [
+        "昨日"
+      ]
     },
     {
       "id": "team",
-      "label": "Team directory",
-      "description": "一緒に作るメンバー",
+      "label": "定例会の資料",
+      "description": "木村 澪",
       "group": "settings",
-      "meta": "TEAM"
+      "meta": "火曜",
+      "keywords": [
+        "火曜"
+      ]
     }
   ]
 };

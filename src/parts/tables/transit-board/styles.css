@@ -1,5 +1,5 @@
 @import "../../../shared/workbench/base.css";
-.sop-wb.sop-transit-board.sop-transit-board{--nt-table:1;--wb-action-column-width:100;--wb-bg:#182328;--wb-surface:#233238;--wb-ink:#e2e9e5;--wb-muted:#a8b8b8;--wb-accent:#b7cec7;--wb-line:#718e8d55;--wb-font:Arial,"Yu Gothic",sans-serif;width:100%;min-width:0;color:var(--wb-ink);background:var(--wb-bg);border-radius:12px;color-scheme:light;container-type:inline-size;overflow-wrap:anywhere}
+.sop-wb.sop-transit-board.sop-transit-board{--wb-reading:board;--nt-table:1;--wb-action-column-width:100;--wb-bg:#182328;--wb-surface:#233238;--wb-ink:#e2e9e5;--wb-muted:#a8b8b8;--wb-accent:#b7cec7;--wb-line:#718e8d55;--wb-font:Arial,"Yu Gothic",sans-serif;width:100%;min-width:0;color:var(--wb-ink);background:var(--wb-bg);border-radius:12px;color-scheme:light;container-type:inline-size;overflow-wrap:anywhere}
 .sop-wb.sop-transit-board.sop-transit-board *,.sop-wb.sop-transit-board.sop-transit-board *::before,.sop-wb.sop-transit-board.sop-transit-board *::after{box-sizing:border-box}
 .sop-wb.sop-transit-board.sop-transit-board .wb-art{display:none}
 .sop-wb.sop-transit-board.sop-transit-board .wb-data-frame{border:1px solid var(--wb-line);border-radius:12px;background:var(--wb-bg);box-shadow:none;min-width:0;max-width:100%;overflow:hidden;isolation:isolate}
@@ -95,3 +95,14 @@
 .sop-wb.sop-transit-board.sop-transit-board .wb-data-toolbar{align-items:center}
 .sop-wb.sop-transit-board.sop-transit-board .wb-data-selection[hidden]{display:none}
 .sop-wb.sop-transit-board.sop-transit-board .wb-status-badge{white-space:nowrap}
+
+.sop-wb.sop-transit-board .wb-data-frame[data-reading=board] {
+ & td[data-first-column]{font:13px/1.5 ui-monospace,monospace}
+ & .wb-cell-badge{border-radius:2px;font:12px ui-monospace,monospace}
+ & .wb-data-footer output{background:var(--wb-surface);padding:6px 10px;font:14px ui-monospace,monospace}
+}
+.sop-wb.sop-transit-board .wb-data-frame[data-reading=board] {
+ & .wb-data-title h3{font:500 20px/1.35 ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase}
+ & td[data-align=end] .wb-cell-text{font:17px/1.6 ui-monospace,monospace;letter-spacing:.11em;padding-inline:6px;background:var(--wb-surface);border-radius:3px}
+ & .wb-cell-progress>span{height:10px;border-radius:1px;mask:repeating-linear-gradient(90deg,black 0 6px,transparent 6px 8px)}
+}

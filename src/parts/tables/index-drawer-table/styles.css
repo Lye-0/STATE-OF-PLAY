@@ -1,5 +1,5 @@
 @import "../../../shared/workbench/base.css";
-.sop-wb.sop-index-drawer-table.sop-index-drawer-table{--nt-table:1;--wb-action-column-width:100;--wb-bg:#eeece4;--wb-surface:#e4e6dc;--wb-ink:#303833;--wb-muted:#67756c;--wb-accent:#6c8878;--wb-line:#929d8c55;--wb-font:Arial,"Yu Gothic",sans-serif;width:100%;min-width:0;color:var(--wb-ink);background:var(--wb-bg);border-radius:12px;color-scheme:light;container-type:inline-size;overflow-wrap:anywhere}
+.sop-wb.sop-index-drawer-table.sop-index-drawer-table{--wb-reading:drawer;--nt-table:1;--wb-action-column-width:100;--wb-bg:#eeece4;--wb-surface:#e4e6dc;--wb-ink:#303833;--wb-muted:#67756c;--wb-accent:#6c8878;--wb-line:#929d8c55;--wb-font:Arial,"Yu Gothic",sans-serif;width:100%;min-width:0;color:var(--wb-ink);background:var(--wb-bg);border-radius:12px;color-scheme:light;container-type:inline-size;overflow-wrap:anywhere}
 .sop-wb.sop-index-drawer-table.sop-index-drawer-table *,.sop-wb.sop-index-drawer-table.sop-index-drawer-table *::before,.sop-wb.sop-index-drawer-table.sop-index-drawer-table *::after{box-sizing:border-box}
 .sop-wb.sop-index-drawer-table.sop-index-drawer-table .wb-art{display:none}
 .sop-wb.sop-index-drawer-table.sop-index-drawer-table .wb-data-frame{border:1px solid var(--wb-line);border-radius:12px;background:var(--wb-bg);box-shadow:none;min-width:0;max-width:100%;overflow:hidden;isolation:isolate}
@@ -95,3 +95,8 @@
 .sop-wb.sop-index-drawer-table.sop-index-drawer-table .wb-data-toolbar{align-items:center}
 .sop-wb.sop-index-drawer-table.sop-index-drawer-table .wb-data-selection[hidden]{display:none}
 .sop-wb.sop-index-drawer-table.sop-index-drawer-table .wb-status-badge{white-space:nowrap}
+
+.sop-wb.sop-index-drawer-table .wb-data-frame[data-reading=drawer] {
+ & td[data-first-column]{font:16px/1.4 Georgia,serif;border-inline-end:1px solid var(--wb-line)}
+ & tr[data-selected=true] td[data-first-column]{box-shadow:inset 0 -3px var(--wb-mark)}
+}

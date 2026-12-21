@@ -1,5 +1,5 @@
 @import "../../../shared/workbench/base.css";
-.sop-wb.sop-letterpress-data-table.sop-letterpress-data-table{--nt-table:1;--wb-action-column-width:100;--wb-bg:#27262c;--wb-surface:#33323c;--wb-ink:#e7e4e7;--wb-muted:#b8b0bc;--wb-accent:#c3b8cd;--wb-line:#91849955;--wb-font:Arial,"Yu Gothic",sans-serif;width:100%;min-width:0;color:var(--wb-ink);background:var(--wb-bg);border-radius:12px;color-scheme:light;container-type:inline-size;overflow-wrap:anywhere}
+.sop-wb.sop-letterpress-data-table.sop-letterpress-data-table{--wb-reading:press;--nt-table:1;--wb-action-column-width:100;--wb-bg:#27262c;--wb-surface:#33323c;--wb-ink:#e7e4e7;--wb-muted:#b8b0bc;--wb-accent:#c3b8cd;--wb-line:#91849955;--wb-font:Arial,"Yu Gothic",sans-serif;width:100%;min-width:0;color:var(--wb-ink);background:var(--wb-bg);border-radius:12px;color-scheme:light;container-type:inline-size;overflow-wrap:anywhere}
 .sop-wb.sop-letterpress-data-table.sop-letterpress-data-table *,.sop-wb.sop-letterpress-data-table.sop-letterpress-data-table *::before,.sop-wb.sop-letterpress-data-table.sop-letterpress-data-table *::after{box-sizing:border-box}
 .sop-wb.sop-letterpress-data-table.sop-letterpress-data-table .wb-art{display:none}
 .sop-wb.sop-letterpress-data-table.sop-letterpress-data-table .wb-data-frame{border:1px solid var(--wb-line);border-radius:12px;background:var(--wb-bg);box-shadow:none;min-width:0;max-width:100%;overflow:hidden;isolation:isolate}
@@ -95,3 +95,19 @@
 .sop-wb.sop-letterpress-data-table.sop-letterpress-data-table .wb-data-toolbar{align-items:center}
 .sop-wb.sop-letterpress-data-table.sop-letterpress-data-table .wb-data-selection[hidden]{display:none}
 .sop-wb.sop-letterpress-data-table.sop-letterpress-data-table .wb-status-badge{white-space:nowrap}
+
+.sop-wb.sop-letterpress-data-table .wb-data-frame[data-reading=press] {
+ & .wb-data-title h3{font:italic 29px/1.15 Georgia,serif}
+ & td[data-first-column]{font:17px Georgia,serif}
+ & td[data-column-focus]{background-color:color-mix(in srgb,var(--wb-mark) 11%,var(--wb-bg))}
+}
+/* Typeset status as a marginal note rather than a filled chip. */
+.sop-wb.sop-letterpress-data-table .wb-data-frame[data-reading=press] {
+ & .wb-data-heading{border-bottom:3px double var(--wb-mark)}
+ & .wb-cell-badge[data-value]{font:italic 16px/1.4 Georgia,serif;color:var(--wb-ink);padding:0;border:0;background:none}
+ & .wb-cell-badge i{display:none}
+ & .wb-cell-progress{justify-content:end}
+ & .wb-cell-progress b{font:16px/1.4 Georgia,serif;font-variant-numeric:tabular-nums}
+ & .wb-cell-progress>span{height:1px;border-radius:0}
+ & td[data-align=end]{font:17px/1.4 Georgia,serif;font-variant-numeric:tabular-nums}
+}

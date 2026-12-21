@@ -1,5 +1,5 @@
 @import "../../../shared/workbench/base.css";
-.sop-wb.sop-inspection-grid-table.sop-inspection-grid-table{--nt-table:1;--wb-action-column-width:100;--wb-bg:#dde3e3;--wb-surface:#eef1ef;--wb-ink:#27373c;--wb-muted:#596b70;--wb-accent:#668087;--wb-line:#89999a66;--wb-font:Arial,"Yu Gothic",sans-serif;width:100%;min-width:0;color:var(--wb-ink);background:var(--wb-bg);border-radius:12px;color-scheme:light;container-type:inline-size;overflow-wrap:anywhere}
+.sop-wb.sop-inspection-grid-table.sop-inspection-grid-table{--wb-reading:scope;--nt-table:1;--wb-action-column-width:100;--wb-bg:#dde3e3;--wb-surface:#eef1ef;--wb-ink:#27373c;--wb-muted:#596b70;--wb-accent:#668087;--wb-line:#89999a66;--wb-font:Arial,"Yu Gothic",sans-serif;width:100%;min-width:0;color:var(--wb-ink);background:var(--wb-bg);border-radius:12px;color-scheme:light;container-type:inline-size;overflow-wrap:anywhere}
 .sop-wb.sop-inspection-grid-table.sop-inspection-grid-table *,.sop-wb.sop-inspection-grid-table.sop-inspection-grid-table *::before,.sop-wb.sop-inspection-grid-table.sop-inspection-grid-table *::after{box-sizing:border-box}
 .sop-wb.sop-inspection-grid-table.sop-inspection-grid-table .wb-art{display:none}
 .sop-wb.sop-inspection-grid-table.sop-inspection-grid-table .wb-data-frame{border:1px solid var(--wb-line);border-radius:12px;background:var(--wb-bg);box-shadow:none;min-width:0;max-width:100%;overflow:hidden;isolation:isolate}
@@ -128,3 +128,9 @@
 .sop-wb.sop-inspection-grid-table.sop-inspection-grid-table td{background:var(--wb-surface);padding-block:12px}
 .sop-wb.sop-inspection-grid-table.sop-inspection-grid-table .wb-column-controls{background:#e3e6e3;border-inline-start:1px solid var(--wb-line);padding:16px}
 .sop-wb.sop-inspection-grid-table.sop-inspection-grid-table .wb-column-controls input{background:var(--wb-surface);border-color:var(--wb-line);color:var(--wb-ink)}
+.sop-wb.sop-inspection-grid-table .wb-data-frame .wb-th-content{min-height:56px}
+
+.sop-wb.sop-inspection-grid-table .wb-data-frame[data-reading=scope] {
+ & .wb-column-resizer:is(:hover,:focus-visible,:active)::before{background:var(--wb-ink);width:2px}
+ & td[data-column-focus]{box-shadow:inset 1px 0 var(--wb-line),inset -1px 0 var(--wb-line)}
+}

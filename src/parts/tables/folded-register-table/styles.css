@@ -1,5 +1,5 @@
 @import "../../../shared/workbench/base.css";
-.sop-wb.sop-folded-register-table.sop-folded-register-table{--nt-table:1;--wb-action-column-width:100;--wb-bg:#1e2327;--wb-surface:#293338;--wb-ink:#e0e6e3;--wb-muted:#a5afad;--wb-accent:#b8c6c3;--wb-line:#69797866;--wb-font:Arial,"Yu Gothic",sans-serif;width:100%;min-width:0;color:var(--wb-ink);background:var(--wb-bg);border-radius:12px;color-scheme:dark;container-type:inline-size;overflow-wrap:anywhere}
+.sop-wb.sop-folded-register-table.sop-folded-register-table{--wb-reading:fold;--nt-table:1;--wb-action-column-width:88;--wb-bg:#1e2327;--wb-surface:#293338;--wb-ink:#e0e6e3;--wb-muted:#a5afad;--wb-accent:#b8c6c3;--wb-line:#69797866;--wb-font:Arial,"Yu Gothic",sans-serif;width:100%;min-width:0;color:var(--wb-ink);background:var(--wb-bg);border-radius:12px;color-scheme:dark;container-type:inline-size;overflow-wrap:anywhere}
 .sop-wb.sop-folded-register-table.sop-folded-register-table *,.sop-wb.sop-folded-register-table.sop-folded-register-table *::before,.sop-wb.sop-folded-register-table.sop-folded-register-table *::after{box-sizing:border-box}
 .sop-wb.sop-folded-register-table.sop-folded-register-table .wb-art{display:none}
 .sop-wb.sop-folded-register-table.sop-folded-register-table .wb-data-frame{border:1px solid var(--wb-line);border-radius:12px;background:var(--wb-bg);box-shadow:none;min-width:0;max-width:100%;overflow:hidden;isolation:isolate}
@@ -65,7 +65,7 @@
 
 /* Transit Rows: the same actual records travel to their sorted positions. */
 .sop-wb.sop-folded-register-table.sop-folded-register-table{--nt-column-transfer:1}
-.sop-wb.sop-folded-register-table.sop-folded-register-table .wb-data-frame{display:grid;grid-template-columns:minmax(0,1fr) auto;border:0;background:none;overflow:visible}
+.sop-wb.sop-folded-register-table.sop-folded-register-table .wb-data-frame{display:grid;grid-template-columns:minmax(0,1fr) 320px;border:0;background:none;overflow:visible}
 .sop-wb.sop-folded-register-table.sop-folded-register-table .wb-data-heading{padding:10px 0 16px;align-items:center}
 .sop-wb.sop-folded-register-table.sop-folded-register-table .wb-eyebrow{display:none}
 .sop-wb.sop-folded-register-table.sop-folded-register-table .wb-data-heading h3{font:400 22px/1.45 Arial,sans-serif;letter-spacing:-.04em}
@@ -85,7 +85,7 @@
 .sop-wb.sop-folded-register-table.sop-folded-register-table .wb-row-actions button:hover{background:#b8c6c3;color:#1e2327}
 .sop-wb.sop-folded-register-table.sop-folded-register-table .wb-data-footer{padding-inline:0}
 .sop-wb.sop-folded-register-table.sop-folded-register-table .wb-cell-badge{border-radius:4px;background:none}
-@container(max-width:560px){.sop-wb.sop-folded-register-table.sop-folded-register-table .wb-data-frame{grid-template-columns:minmax(0,1fr)}.sop-wb.sop-folded-register-table.sop-folded-register-table .wb-data-toolbar{grid-column:1;max-width:none;padding-top:0;justify-content:start}.sop-wb.sop-folded-register-table.sop-folded-register-table .wb-table-search{max-width:none}.sop-wb.sop-folded-register-table.sop-folded-register-table .wb-data-heading{padding-bottom:10px}}
+@container(max-width:870px){.sop-wb.sop-folded-register-table.sop-folded-register-table .wb-data-frame{grid-template-columns:minmax(0,1fr)}.sop-wb.sop-folded-register-table.sop-folded-register-table .wb-data-toolbar{grid-column:1;max-width:none;padding-top:0;justify-content:start}.sop-wb.sop-folded-register-table.sop-folded-register-table .wb-table-search{max-width:none}.sop-wb.sop-folded-register-table.sop-folded-register-table .wb-data-heading{padding-bottom:10px}}
 
 /* Horizontal reading leaves native selection controls above the moving record surface. */
 .sop-wb.sop-folded-register-table.sop-folded-register-table td.wb-select-cell{z-index:12}.sop-wb.sop-folded-register-table.sop-folded-register-table th.wb-select-cell{z-index:16}.sop-wb.sop-folded-register-table.sop-folded-register-table[data-wb-sticky=true][data-nt-pin-first=false] td[data-first-column]{z-index:auto}.sop-wb.sop-folded-register-table.sop-folded-register-table[data-wb-sticky=true][data-nt-pin-first=false] th[data-first-column]{z-index:3}
@@ -117,3 +117,12 @@
 .sop-wb.sop-folded-register-table.sop-folded-register-table .wb-data-toolbar{align-items:center}
 .sop-wb.sop-folded-register-table.sop-folded-register-table .wb-data-selection[hidden]{display:none}
 .sop-wb.sop-folded-register-table.sop-folded-register-table .wb-status-badge{white-space:nowrap}
+.sop-wb.sop-folded-register-table .wb-data-frame[data-overview] :is(.wb-data-heading,.wb-data-toolbar,.wb-data-footer,.nt-selection-records){padding-inline:16px}
+
+.sop-wb.sop-folded-register-table .wb-data-frame[data-reading=fold] {
+ & .wb-data-title h3{font:500 24px/1.25 var(--wb-font)}
+ & th[aria-sort]{background:var(--wb-mark);color:var(--wb-bg);border-radius:9px 9px 0 0}
+ & th[aria-sort] :is(button,.wb-sort-glyph){color:var(--wb-bg)}
+ & td[data-order-source]{background-color:color-mix(in srgb,var(--wb-mark) 16%,var(--wb-bg))}
+ & .wb-row-number{font:14px ui-monospace,monospace}
+}

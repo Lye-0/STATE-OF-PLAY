@@ -1,30 +1,30 @@
-import React, {useState} from 'react';
+import React from 'react';
 import LetterpressStageWizard, {type LetterpressStageWizardProps} from './LetterpressStageWizard';
 const initial: LetterpressStageWizardProps = {
-  "label": "ワークスペースの準備 / デモ",
+  "label": "印刷 / デモ",
   "steps": [
     {
       "id": "name",
-      "title": "名前",
-      "description": "新しいワークスペースに、名前を付けましょう。",
+      "title": "印刷",
+      "description": "印刷するものを一つ指定します。",
       "fields": [
         {
           "name": "workspace",
-          "label": "ワークスペース名",
-          "placeholder": "例：Design studio",
+          "label": "印刷物名",
+          "placeholder": "例：招待状",
           "required": true
         }
       ]
     },
     {
       "id": "note",
-      "title": "内容",
-      "description": "取り組むことを、ひとこと残す。",
+      "title": "用紙",
+      "description": "紙の色と厚みを記入できます。",
       "fields": [
         {
           "name": "note",
-          "label": "メモ",
-          "placeholder": "どんなものを作りますか？",
+          "label": "用紙メモ",
+          "placeholder": "任意",
           "type": "textarea"
         }
       ]
@@ -32,11 +32,11 @@ const initial: LetterpressStageWizardProps = {
     {
       "id": "review",
       "title": "確認",
-      "description": "入力内容はデモ内だけで扱います。完了しても保存・送信はしません。"
+      "description": "項目名から修正できます。保存・送信はしません。",
+      "review": true
     }
   ]
 };
 export default function Example() {
- const [result,setResult]=useState('');
- return <><LetterpressStageWizard {...initial} onComplete={values=>setResult(JSON.stringify(values))} /><output>{result ? 'デモ完了：'+result : ''}</output></>;
+ return <LetterpressStageWizard {...initial} />;
 }

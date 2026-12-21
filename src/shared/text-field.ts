@@ -35,6 +35,9 @@ export function createTextField(root: HTMLElement, options: TextFieldOptions = {
   const count = root.querySelector<HTMLElement>('.sop-field-counter');
   const clear = root.querySelector<HTMLButtonElement>('.sop-field-clear');
   const reveal = root.querySelector<HTMLButtonElement>('.sop-field-reveal');
+  // Only mechanical faces consume these values. No copy of the entered text.
+  const drive = root.matches('.sop-microfilm-field,.sop-counterweight-field,.sop-carbon-ribbon-field,.sop-punched-field,.sop-suspended-baseline-field,.sop-corner-scribe-field,.sop-rail-clamp-input,.sop-interleaf-entry,.sop-banked-field,.sop-drafting-tray-field,.sop-engraved-label-field');
+  let lastLength = -1;
   const life = new AbortController();
   const originalHeight = field.style.height, originalOverflow = field.style.overflowY;
   const originalCustomError = field.validity.customError ? field.validationMessage : '';
@@ -84,6 +87,31 @@ export function createTextField(root: HTMLElement, options: TextFieldOptions = {
       refresh();
     });
   }
+  // Native selection offsets, never a mirror of the text. Leave IME preedit alone.
+  const timeline = root.matches('.sop-terminal-field,.sop-signal-field,.sop-nixie-field,.sop-microfilm-field,.sop-punched-field,.sop-carbon-ribbon-field,.sop-aurora-field,.sop-prism-field');
+  const manuscript = field instanceof HTMLTextAreaElement && root.matches('.sop-folio-note,.sop-blueprint-note,.sop-contour-note,.sop-letterpress-note,.sop-copper-note');
+  function markSelection() {
+    if (dead || composing || (!timeline && !manuscript)) return;
+    const start = field.selectionStart, end = field.selectionEnd;
+    if (start == null || end == null) return;
+    const head = field.selectionDirection === 'backward' ? start : end;
+    if (timeline) {
+      const size = Math.max(1,field.value.length);
+      root.style.setProperty('--edit-from',String(start/size));
+      root.style.setProperty('--edit-size',String((end-start)/size));
+      if (root.classList.contains('sop-microfilm-field')) root.style.setProperty('--feed',String(head));
+    } else {
+      const lines = field.value.split('\n').length;
+      const line = field.value.slice(0,head).split('\n').length;
+      root.style.setProperty('--note-line',String((line-.5)/lines));
+      if (count) count.dataset.line = String(line);
+    }
+  }
+  if (timeline || manuscript) {
+    for (const type of ['selectionchange','select','focus','keyup','pointerup']) {
+      field.addEventListener(type, markSelection, {signal: life.signal});
+    }
+  }
   function refresh() {
     if (dead) return;
     root.dataset.filled = String(field.value.length > 0);
@@ -92,6 +120,17 @@ export function createTextField(root: HTMLElement, options: TextFieldOptions = {
     root.dataset.composing = String(composing);
     root.dataset.multiline = String(field instanceof HTMLTextAreaElement);
     const length = field.value.length, max = field.maxLength;
+    if (drive && !composing && length !== lastLength) {
+      lastLength = length;
+      root.style.setProperty('--feed', String(length));
+      // Damped travel: even short edits are visible without crossing the end stop.
+      root.style.setProperty('--travel', String(length / (length + 12)));
+    }
+    markSelection();
+    if (count && root.dataset.showCount === 'true') {
+      count.toggleAttribute('data-near-limit', max > 0 && length >= max * .9);
+      count.toggleAttribute('data-at-limit', max > 0 && length >= max);
+    }
     if (count) {
       const text = max >= 0 ? `${length} / ${max}` : String(length);
       if (count.textContent !== text) count.textContent = text;
@@ -131,9 +170,15 @@ export function createTextField(root: HTMLElement, options: TextFieldOptions = {
   }
   const observer = new MutationObserver(later);
   observer.observe(field, {attributes: true, attributeFilter: ['disabled','readonly','type','maxlength','required','pattern','minlength','form']});
-  const resize = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(entries => {
+  // ResizeObserver runs after layout. Growing a textarea in its microtask would
+  // change the observed box again in the same frame (an undelivered notification).
+  let resizeTask: ReturnType<typeof setTimeout> | undefined;
+  const resize = typeof ResizeObserver === 'undefined' || !(field instanceof HTMLTextAreaElement) ? null : new ResizeObserver(entries => {
     const width = entries[0]?.contentRect.width ?? 0;
-    if (width !== lastWidth) { lastWidth = width; later(); }
+    if (width === lastWidth) return;
+    lastWidth = width;
+    clearTimeout(resizeTask);
+    if (width > 0) resizeTask = setTimeout(() => { if (!dead) grow(); }, 0);
   });
   resize?.observe(root);
   if (customError) field.setCustomValidity(customError);
@@ -147,7 +192,17 @@ export function createTextField(root: HTMLElement, options: TextFieldOptions = {
     refresh,
     destroy() {
       if (dead) return;
-      dead = true; life.abort(); observer.disconnect(); resize?.disconnect(); form?.removeEventListener('reset', onReset);
+      dead = true; life.abort(); observer.disconnect(); resize?.disconnect(); clearTimeout(resizeTask); form?.removeEventListener('reset', onReset);
+      if (timeline || manuscript) {
+        for (const key of ['--edit-from','--edit-size','--note-line']) root.style.removeProperty(key);
+        if (count) delete count.dataset.line;
+      }
+      count?.removeAttribute('data-near-limit');
+      count?.removeAttribute('data-at-limit');
+      if (drive) {
+        root.style.removeProperty('--feed');
+        root.style.removeProperty('--travel');
+      }
       field.style.height = originalHeight; field.style.overflowY = originalOverflow;
       field.setCustomValidity(originalCustomError);
       if (originalAriaInvalid === null) field.removeAttribute('aria-invalid'); else field.setAttribute('aria-invalid', originalAriaInvalid);

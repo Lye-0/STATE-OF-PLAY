@@ -2,3 +2,11 @@
 @import "../../../shared/foundation/base.css";
 @import "../../../shared/foundation/resonance/style.css";
 .sop-foundation.sop-nixie-finder { --rs-edition: 470; }
+
+.sop-foundation.sop-nixie-finder[data-foundation=comboboxes][data-variant] .ff-combo-list [data-results] {counter-reset:choice}
+.sop-foundation.sop-nixie-finder[data-foundation=comboboxes][data-variant] .ff-combo-list [data-results] .ff-option {counter-increment:choice}
+.sop-foundation.sop-nixie-finder[data-foundation=comboboxes][data-variant] .ff-combo-list [data-results] .ff-option:before {content:counter(choice,decimal-leading-zero) / "";flex:none;font:12px/1.2 var(--ff-mono);font-variant-numeric:tabular-nums;font:16px/1.3 var(--ff-mono);color:var(--rs-accent);background:#1e1611;padding:6px;border-radius:4px;box-shadow:inset 0 2px 6px #0005}
+
+.sop-foundation.sop-nixie-finder[data-foundation=comboboxes][data-variant] .ff-combo-list [data-results] .ff-option .ff-option-badge {display:none}
+.sop-foundation.sop-nixie-finder[data-foundation=comboboxes][data-variant] .ff-combo-list [data-results] .ff-option[data-active=true]:before {text-shadow:0 0 8px currentColor}
+.sop-foundation.sop-nixie-finder[data-foundation=comboboxes][data-variant] .ff-combo-list [data-results] .ff-option .rs-option-copy strong {letter-spacing:.08em;text-transform:uppercase;font-size:14px}

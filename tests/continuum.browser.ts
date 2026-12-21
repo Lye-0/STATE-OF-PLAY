@@ -52,6 +52,27 @@ try{
   const image={name:'pixel.png',mimeType:'image/png',buffer:Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aUeEAAAAASUVORK5CYII=','base64')};
   for(const op of ['remove','reset','destroy']){await mount('prism-dropzone',{accept:'image/*',multiple:true,defaultValue:[]});await p.locator('[data-upload]').setInputFiles(image);assert.equal(await p.evaluate(()=>(window as any).objectURLs.size),1);if(op==='remove')await p.locator('[data-file-remove]').click();if(op==='reset')await p.locator('#reset').click();if(op==='destroy')await p.evaluate(()=>(window as any).unmount());await p.waitForTimeout(25);assert.equal(await p.evaluate(()=>(window as any).objectURLs.size),0,op);}
  });
+ await run('calendar shortcuts respect disabled days, month boundaries, time and read-only state',async()=>{
+  await mount('tide-calendar',{mode:'datetime',value:'2028-02-27T17:35'});
+  await p.evaluate(()=>(window as any).api.updateFoundation({isDateDisabled:(iso:string)=>iso==='2028-02-28'}));
+  const ruler=p.locator('.ff-quick-date input');
+  await ruler.press('ArrowRight');
+  assert.equal(await data(),'2028-02-29T17:35');
+  await ruler.press('Home');
+  assert.equal(await data(),'2028-02-01T17:35');
+  await update({readOnly:true});
+  assert.ok(await ruler.isDisabled());
+  await mount('blueprint-calendar',{mode:'range',value:['2026-12-30','2027-01-01'],minDate:'2026-12-30'});
+  const keys=p.locator('.ff-quick-date button');
+  assert.ok(await keys.first().isDisabled());
+  await keys.last().click();
+  assert.deepEqual(await data(),['2027-01-02','2027-01-04']);
+  await mount('botanical-calendar',{mode:'time',value:'10:24'});
+  await keys.nth(1).click();
+  assert.equal(await data(),'10:15');
+  await update({mode:'date',value:'2026-04-22'});
+  assert.equal(await keys.count(),0);
+ });
  await run('13 calendar skins open actual grids, accept dates, and restore trigger focus',async()=>{
   for(const part of changed.filter(r=>r.category==='datepickers')){await mount(part.id,{mode:'date',value:'2026-09-07'});await p.locator('[data-calendar-toggle]').click();assert.ok(await p.locator('[data-calendar]').evaluate(e=>e.matches(':popover-open')),part.id);assert.equal(await p.locator('[role=row]').count(),6);assert.equal(await p.locator('[data-day]').count(),42);await p.locator('[data-day="2026-09-12"]').click();assert.equal(await data(),'2026-09-12');assert.equal(await p.locator('[data-date="0"]').inputValue(),'2026-09-12');assert.ok(await p.locator('[data-calendar]').isHidden());assert.ok(await p.locator('[data-calendar-toggle]').evaluate(e=>e===document.activeElement));}
  });
@@ -60,7 +81,12 @@ try{
   await p.locator('[data-calendar-toggle]').click();await p.locator('[data-month="-1"]').click();await p.waitForTimeout(25);assert.ok(await p.locator('.ct-calendar-sheet').evaluate(e=>e.getAnimations().length>0));await p.keyboard.press('Escape');assert.ok(await p.locator('[data-calendar]').isHidden());
  });
  await run('calendar ranges paint committed spans across rows and local months without UTC conversion',async()=>{
-  await mount('prism-calendar',{mode:'range',value:[],defaultValue:[],name:'period'});await p.evaluate(()=>(window as any).api.setData(['2026-09-07']));await p.locator('[data-calendar-toggle]').click();await p.locator('[data-day="2026-09-18"]').click();assert.deepEqual(await data(),['2026-09-07','2026-09-18']);await p.locator('[data-calendar-toggle]').click();assert.ok(await p.locator('.ct-range-band').count()>=2);assert.equal(await p.locator('[data-ct-date-number]').innerText(),'07 — 18');assert.deepEqual(await p.evaluate(()=>[new FormData(document.querySelector('form')!).get('period[0]'),new FormData(document.querySelector('form')!).get('period[1]')]),['2026-09-07','2026-09-18']);
+  await mount('prism-calendar',{mode:'range',value:[],defaultValue:[],name:'period'});await p.evaluate(()=>(window as any).api.setData(['2026-09-07']));await p.locator('[data-calendar-toggle]').click();const end=p.locator('[data-day="2026-09-18"]');
+  await end.hover();
+  assert.equal(await p.locator('[data-day][data-preview]').count(),12);
+  assert.equal(await p.locator('[data-calendar] footer span').innerText(),'12日間');
+  assert.deepEqual(await data(),['2026-09-07']);
+  await end.click();assert.deepEqual(await data(),['2026-09-07','2026-09-18']);await p.locator('[data-calendar-toggle]').click();assert.ok(await p.locator('.ct-range-band').count()>=2);assert.equal(await p.locator('[data-ct-date-number]').innerText(),'07 — 18');assert.deepEqual(await p.evaluate(()=>[new FormData(document.querySelector('form')!).get('period[0]'),new FormData(document.querySelector('form')!).get('period[1]')]),['2026-09-07','2026-09-18']);
   await p.evaluate(()=>(window as any).api.setData(['2026-09-28','2026-10-04']));assert.deepEqual(await data(),['2026-09-28','2026-10-04']);await p.locator('[data-month="1"]').click();assert.ok(await p.locator('[data-day="2026-10-04"]').getAttribute('data-selected')==='true');
  });
  await run('authored datetime/time panels, empty state, reset, mode changes and readOnly remain functional',async()=>{

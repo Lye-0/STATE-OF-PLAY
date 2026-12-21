@@ -1,8 +1,8 @@
 import React, {useState} from 'react';
 import CardCatalogSearch, {type CardCatalogSearchProps} from './CardCatalogSearch';
 const initial: CardCatalogSearchProps = {
-  "label": "Find your next idea.",
-  "placeholder": "キーワードを入力",
+  "label": "資料カード",
+  "placeholder": "書名・著者名",
   "filters": [
     {
       "id": "all",
@@ -10,52 +10,64 @@ const initial: CardCatalogSearchProps = {
     },
     {
       "id": "docs",
-      "label": "ドキュメント"
+      "label": "書籍"
     },
     {
       "id": "settings",
-      "label": "設定"
+      "label": "雑誌"
     }
   ],
   "items": [
     {
       "id": "design",
-      "label": "Design system",
-      "description": "部品とトークンの設計資料",
+      "label": "余白の設計",
+      "description": "森 遥 · 造形社",
       "group": "docs",
-      "meta": "DOC",
+      "meta": "2024",
       "keywords": [
-        "設計",
-        "デザイン"
+        "2024",
+        "design"
       ]
     },
     {
       "id": "research",
-      "label": "Research notes",
-      "description": "検討した内容と決定事項",
+      "label": "窓辺の植物",
+      "description": "深谷 澪 · 木立出版",
       "group": "docs",
-      "meta": "NOTE"
+      "meta": "2021",
+      "keywords": [
+        "2021"
+      ]
     },
     {
       "id": "workspace",
-      "label": "Workspace settings",
-      "description": "表示や通知の設定",
+      "label": "紙と活字",
+      "description": "特集　美しい製本",
       "group": "settings",
-      "meta": "SETUP"
+      "meta": "vol.8",
+      "keywords": [
+        "vol.8"
+      ]
     },
     {
       "id": "prototype",
-      "label": "Prototype review",
-      "description": "動きと操作の確認",
+      "label": "色の記憶",
+      "description": "石田 凛 · 朝日文庫",
       "group": "docs",
-      "meta": "DRAFT"
+      "meta": "2023",
+      "keywords": [
+        "2023"
+      ]
     },
     {
       "id": "team",
-      "label": "Team directory",
-      "description": "一緒に作るメンバー",
+      "label": "生活のかたち",
+      "description": "特集　小さな工房",
       "group": "settings",
-      "meta": "TEAM"
+      "meta": "vol.4",
+      "keywords": [
+        "vol.4"
+      ]
     }
   ]
 };

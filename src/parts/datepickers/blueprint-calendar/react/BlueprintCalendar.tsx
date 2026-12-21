@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "blueprint-calendar",
   "kind": "datepickers",
   "variant": "blueprint",
-  "label": "次の時間を、予約する。",
+  "label": "設計期間",
   "description": "",
   "defaultValue": [
     "2026-09-23",

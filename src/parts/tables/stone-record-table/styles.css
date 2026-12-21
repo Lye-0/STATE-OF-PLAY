@@ -1,5 +1,5 @@
 @import "../../../shared/workbench/base.css";
-.sop-wb.sop-stone-record-table.sop-stone-record-table{--nt-table:1;--wb-action-column-width:100;--wb-bg:#dce5e4;--wb-surface:#eaf0eb;--wb-ink:#273b3e;--wb-muted:#586f70;--wb-accent:#678a8c;--wb-line:#829d9b55;--wb-font:Arial,"Yu Gothic",sans-serif;width:100%;min-width:0;color:var(--wb-ink);background:var(--wb-bg);border-radius:12px;color-scheme:light;container-type:inline-size;overflow-wrap:anywhere}
+.sop-wb.sop-stone-record-table.sop-stone-record-table{--wb-reading:stone;--nt-table:1;--wb-action-column-width:100;--wb-bg:#dce5e4;--wb-surface:#eaf0eb;--wb-ink:#273b3e;--wb-muted:#586f70;--wb-accent:#678a8c;--wb-line:#829d9b55;--wb-font:Arial,"Yu Gothic",sans-serif;width:100%;min-width:0;color:var(--wb-ink);background:var(--wb-bg);border-radius:12px;color-scheme:light;container-type:inline-size;overflow-wrap:anywhere}
 .sop-wb.sop-stone-record-table.sop-stone-record-table *,.sop-wb.sop-stone-record-table.sop-stone-record-table *::before,.sop-wb.sop-stone-record-table.sop-stone-record-table *::after{box-sizing:border-box}
 .sop-wb.sop-stone-record-table.sop-stone-record-table .wb-art{display:none}
 .sop-wb.sop-stone-record-table.sop-stone-record-table .wb-data-frame{border:1px solid var(--wb-line);border-radius:12px;background:var(--wb-bg);box-shadow:none;min-width:0;max-width:100%;overflow:hidden;isolation:isolate}
@@ -63,7 +63,7 @@
 @media(prefers-reduced-motion:reduce){.sop-wb.sop-stone-record-table.sop-stone-record-table *,.sop-wb.sop-stone-record-table.sop-stone-record-table *::before,.sop-wb.sop-stone-record-table.sop-stone-record-table *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media(forced-colors:active){.sop-wb.sop-stone-record-table.sop-stone-record-table{--wb-bg:Canvas!important;--wb-surface:Canvas!important;--wb-ink:CanvasText!important;--wb-muted:CanvasText!important;--wb-accent:Highlight!important;--wb-line:ButtonText!important}}
 
-.sop-wb.sop-stone-record-table.sop-stone-record-table{--nt-value-field:1}.sop-wb.sop-stone-record-table.sop-stone-record-table .wb-data-frame{border:0;border-radius:2px;background:none}.sop-wb.sop-stone-record-table.sop-stone-record-table .wb-data-heading{padding-inline:0}.sop-wb.sop-stone-record-table.sop-stone-record-table .wb-data-heading h3{font:400 25px/1.4 Georgia,serif}.sop-wb.sop-stone-record-table.sop-stone-record-table .wb-data-toolbar{padding-inline:0}.sop-wb.sop-stone-record-table.sop-stone-record-table td{padding-block:18px}.sop-wb.sop-stone-record-table.sop-stone-record-table td[data-numeric]{background:linear-gradient(0deg,#678a8c35 0 5px,transparent 5px);background-size:var(--nt-value-ratio) 100%;background-repeat:no-repeat;font:400 24px/1.5 ui-monospace,monospace;font-variant-numeric:tabular-nums}.sop-wb.sop-stone-record-table.sop-stone-record-table .wb-cell-progress>span{height:3px}.sop-wb.sop-stone-record-table.sop-stone-record-table .wb-cell-progress b{font-size:14px}.sop-wb.sop-stone-record-table.sop-stone-record-table th{background:#bdd0cd;color:#314b4c}.sop-wb.sop-stone-record-table.sop-stone-record-table td[data-first-column]{font-size:15px}.sop-wb.sop-stone-record-table.sop-stone-record-table .wb-cell-badge{border-radius:30px;background:none}
+.sop-wb.sop-stone-record-table.sop-stone-record-table{--nt-value-field:1}.sop-wb.sop-stone-record-table.sop-stone-record-table .wb-data-frame{border:0;border-radius:2px;background:none}.sop-wb.sop-stone-record-table.sop-stone-record-table .wb-data-heading{padding-inline:18px}.sop-wb.sop-stone-record-table.sop-stone-record-table .wb-data-heading h3{font:400 25px/1.4 Georgia,serif}.sop-wb.sop-stone-record-table.sop-stone-record-table .wb-data-toolbar{padding-inline:18px}.sop-wb.sop-stone-record-table.sop-stone-record-table td{padding-block:18px}.sop-wb.sop-stone-record-table.sop-stone-record-table td[data-numeric]{background:linear-gradient(0deg,#678a8c35 0 5px,transparent 5px);background-size:var(--nt-value-ratio) 100%;background-repeat:no-repeat;font:400 24px/1.5 ui-monospace,monospace;font-variant-numeric:tabular-nums}.sop-wb.sop-stone-record-table.sop-stone-record-table .wb-cell-progress>span{height:3px}.sop-wb.sop-stone-record-table.sop-stone-record-table .wb-cell-progress b{font-size:14px}.sop-wb.sop-stone-record-table.sop-stone-record-table th{background:#bdd0cd;color:#314b4c}.sop-wb.sop-stone-record-table.sop-stone-record-table td[data-first-column]{font-size:15px}.sop-wb.sop-stone-record-table.sop-stone-record-table .wb-cell-badge{border-radius:30px;background:none}
 
 /* Horizontal reading leaves native selection controls above the moving record surface. */
 .sop-wb.sop-stone-record-table.sop-stone-record-table td.wb-select-cell{z-index:12}.sop-wb.sop-stone-record-table.sop-stone-record-table th.wb-select-cell{z-index:16}.sop-wb.sop-stone-record-table.sop-stone-record-table[data-wb-sticky=true][data-nt-pin-first=false] td[data-first-column]{z-index:auto}.sop-wb.sop-stone-record-table.sop-stone-record-table[data-wb-sticky=true][data-nt-pin-first=false] th[data-first-column]{z-index:3}
@@ -95,3 +95,16 @@
 .sop-wb.sop-stone-record-table.sop-stone-record-table .wb-data-toolbar{align-items:center}
 .sop-wb.sop-stone-record-table.sop-stone-record-table .wb-data-selection[hidden]{display:none}
 .sop-wb.sop-stone-record-table.sop-stone-record-table .wb-status-badge{white-space:nowrap}
+
+.sop-wb.sop-stone-record-table .wb-data-frame[data-reading=stone] {
+ & td[data-numeric]{font-variant-numeric:tabular-nums}
+ & .wb-cell-progress>span{border-radius:0;height:2px}
+}
+/* The measure belongs to the number itself. The two ends of the track stay inside the cell. */
+.sop-wb.sop-stone-record-table .wb-data-frame[data-reading=stone] {
+ & .wb-data-title h3{font:normal 27px/1.25 Georgia,serif}
+ & tbody td[data-numeric]{background-image:none;padding-inline:14px}
+ & td[data-numeric] .wb-cell-text{display:block;font:24px/1.4 Georgia,serif;font-variant-numeric:tabular-nums}
+ & td[data-numeric] .wb-cell-text::after{content:"";display:block;height:3px;margin-top:3px;background:linear-gradient(to left,var(--wb-mark) var(--nt-value-ratio),var(--wb-line) 0)}
+ & tr:is(:hover,:focus-within,[data-selected=true]) td[data-numeric]{color:var(--wb-ink);background-color:var(--wb-surface)}
+}

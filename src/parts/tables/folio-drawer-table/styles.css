@@ -1,5 +1,5 @@
 @import "../../../shared/workbench/base.css";
-.sop-wb.sop-folio-drawer-table.sop-folio-drawer-table{--nt-table:1;--wb-action-column-width:100;--wb-bg:#dce5e4;--wb-surface:#eaf0eb;--wb-ink:#273b3e;--wb-muted:#586f70;--wb-accent:#678a8c;--wb-line:#829d9b55;--wb-font:Arial,"Yu Gothic",sans-serif;width:100%;min-width:0;color:var(--wb-ink);background:var(--wb-bg);border-radius:12px;color-scheme:light;container-type:inline-size;overflow-wrap:anywhere}
+.sop-wb.sop-folio-drawer-table.sop-folio-drawer-table{--wb-reading:index;--nt-table:1;--wb-action-column-width:100;--wb-bg:#dce5e4;--wb-surface:#eaf0eb;--wb-ink:#273b3e;--wb-muted:#586f70;--wb-accent:#678a8c;--wb-line:#829d9b55;--wb-font:Arial,"Yu Gothic",sans-serif;width:100%;min-width:0;color:var(--wb-ink);background:var(--wb-bg);border-radius:12px;color-scheme:light;container-type:inline-size;overflow-wrap:anywhere}
 .sop-wb.sop-folio-drawer-table.sop-folio-drawer-table *,.sop-wb.sop-folio-drawer-table.sop-folio-drawer-table *::before,.sop-wb.sop-folio-drawer-table.sop-folio-drawer-table *::after{box-sizing:border-box}
 .sop-wb.sop-folio-drawer-table.sop-folio-drawer-table .wb-art{display:none}
 .sop-wb.sop-folio-drawer-table.sop-folio-drawer-table .wb-data-frame{border:1px solid var(--wb-line);border-radius:12px;background:var(--wb-bg);box-shadow:none;min-width:0;max-width:100%;overflow:hidden;isolation:isolate}
@@ -100,3 +100,19 @@
 .sop-wb.sop-folio-drawer-table.sop-folio-drawer-table .wb-th-content{min-height:46px}
 .sop-wb.sop-folio-drawer-table.sop-folio-drawer-table td{padding-block:12px}
 .sop-wb.sop-folio-drawer-table.sop-folio-drawer-table th[aria-sort]{box-shadow:inset 0 3px var(--wb-accent)}
+
+.sop-wb.sop-folio-drawer-table .wb-data-frame[data-reading=index] {
+ & .wb-data-title h3{font:26px/1.2 Georgia,serif}
+ & td[data-ordinal]::before{display:inline-block;min-width:23px;margin-inline-end:6px;border-inline-end:1px solid var(--wb-line)}
+ & td[data-ordinal]{padding-inline:6px;font-size:12px}
+ & td[data-first-column]{box-shadow:inset -1px 0 var(--wb-line)}
+}
+.sop-wb.sop-folio-drawer-table .wb-data-frame[data-reading=index] {
+ & table{border-spacing:0 6px}
+ & td[data-ordinal]{background:var(--wb-surface);border-radius:0 9px 9px 0;padding-inline:10px}
+ & td[data-ordinal]::before{font:12px/1.6 ui-monospace,monospace;vertical-align:middle}
+ & td[data-ordinal] .wb-cell-text{max-width:calc(100% - 30px);vertical-align:middle}
+ & .wb-cell-badge[data-value]{border:0;background:none;color:var(--wb-ink);padding-inline:4px}
+ & .wb-cell-badge i{width:3px;height:14px;rotate:0deg;border-radius:2px}
+ & tr[data-selected=true] td[data-ordinal]::before{color:var(--wb-ink);border-color:currentColor}
+}

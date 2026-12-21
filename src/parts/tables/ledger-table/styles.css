@@ -1,6 +1,6 @@
 @import "../../../shared/workbench/base.css";
 /* Ledger Table: 罫線と活版の文字を使い、並べ替えた列に細いインク線が伸びる帳簿。 */
-.sop-wb.sop-ledger-table {--wb-bg:#e9dfca;--wb-surface:#dfd2b8;--wb-ink:#3c3d31;--wb-muted:#6e7260;--wb-accent:#7b7860;--wb-line:#8e8a6d66;color-scheme:light;}
+.sop-wb.sop-ledger-table {--wb-reading:ledger;--wb-bg:#e9dfca;--wb-surface:#dfd2b8;--wb-ink:#3c3d31;--wb-muted:#6e7260;--wb-accent:#7b7860;--wb-line:#8e8a6d66;color-scheme:light;}
 .sop-wb.sop-ledger-table .wb-data-frame {background:#eee7da;border-radius:2px;border:0;border-block:2px solid #77705d;box-shadow:0 5px 0 #b6a88e,0 18px 30px #0003;}
 .sop-wb.sop-ledger-table .wb-data-heading {padding:28px 26px 18px;}
 .sop-wb.sop-ledger-table .wb-data-heading h3 {font:italic 30px Georgia,serif;}
@@ -35,3 +35,10 @@
 .sop-wb.sop-ledger-table.sop-ledger-table .wb-data-toolbar{align-items:center}
 .sop-wb.sop-ledger-table.sop-ledger-table .wb-data-selection[hidden]{display:none}
 .sop-wb.sop-ledger-table.sop-ledger-table .wb-status-badge{white-space:nowrap}
+
+.sop-wb.sop-ledger-table .wb-data-frame[data-reading=ledger] {
+ & .wb-data-title h3{font:30px/1.2 Georgia,serif}
+ & .wb-data-heading{padding-block-end:18px}
+ & :is(td,th)[data-align=end]{font-family:ui-monospace,monospace;border-inline-start:1px solid var(--wb-line)}
+ & td[data-first-column]{font:16px Georgia,serif}
+}

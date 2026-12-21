@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "stone-grid-calendar",
   "kind": "datepickers",
   "variant": "essential",
-  "label": "次の時間を、予約する。",
+  "label": "作業日",
   "description": "",
   "defaultValue": "2026-09-23",
   "mode": "date"

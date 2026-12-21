@@ -1,5 +1,5 @@
 @import "../../../shared/workbench/base.css";
-.sop-wb.sop-gallery-table.sop-gallery-table{--nt-table:1;--wb-action-column-width:100;--wb-bg:#27262c;--wb-surface:#33323c;--wb-ink:#e7e4e7;--wb-muted:#b8b0bc;--wb-accent:#c3b8cd;--wb-line:#91849955;--wb-font:Arial,"Yu Gothic",sans-serif;width:100%;min-width:0;color:var(--wb-ink);background:var(--wb-bg);border-radius:12px;color-scheme:light;container-type:inline-size;overflow-wrap:anywhere}
+.sop-wb.sop-gallery-table.sop-gallery-table{--wb-reading:shelf;--nt-table:1;--wb-action-column-width:100;--wb-bg:#27262c;--wb-surface:#33323c;--wb-ink:#e7e4e7;--wb-muted:#b8b0bc;--wb-accent:#c3b8cd;--wb-line:#91849955;--wb-font:Arial,"Yu Gothic",sans-serif;width:100%;min-width:0;color:var(--wb-ink);background:var(--wb-bg);border-radius:12px;color-scheme:light;container-type:inline-size;overflow-wrap:anywhere}
 .sop-wb.sop-gallery-table.sop-gallery-table *,.sop-wb.sop-gallery-table.sop-gallery-table *::before,.sop-wb.sop-gallery-table.sop-gallery-table *::after{box-sizing:border-box}
 .sop-wb.sop-gallery-table.sop-gallery-table .wb-art{display:none}
 .sop-wb.sop-gallery-table.sop-gallery-table .wb-data-frame{border:1px solid var(--wb-line);border-radius:12px;background:var(--wb-bg);box-shadow:none;min-width:0;max-width:100%;overflow:hidden;isolation:isolate}
@@ -95,3 +95,17 @@
 .sop-wb.sop-gallery-table.sop-gallery-table .wb-data-toolbar{align-items:center}
 .sop-wb.sop-gallery-table.sop-gallery-table .wb-data-selection[hidden]{display:none}
 .sop-wb.sop-gallery-table.sop-gallery-table .wb-status-badge{white-space:nowrap}
+/* Keep the selected records in a fixed-height, horizontally scrollable shelf. */
+.sop-wb.sop-gallery-table .wb-data-frame[data-overview] .nt-selection-records{
+ display:flex;align-items:center;flex-flow:row nowrap;justify-content:start;min-width:0;height:76px;overflow:auto;scrollbar-width:thin;scrollbar-color:var(--wb-accent) transparent;border-top:1px solid var(--wb-line)
+}
+.sop-wb.sop-gallery-table .wb-data-frame .nt-selection-records:empty::before{content:"選択した行をここで比較できます";color:var(--wb-muted);font-size:12px}
+.sop-wb.sop-gallery-table .wb-data-frame .nt-selection-records button{flex:none;max-width:100%;padding:6px 12px}
+.sop-wb.sop-gallery-table .wb-data-frame .nt-selection-records :is(strong,small){max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sop-wb.sop-gallery-table .wb-data-frame[data-overview] :is(.wb-data-heading,.wb-data-toolbar,.wb-data-footer,.nt-selection-records){padding-inline:16px}
+
+.sop-wb.sop-gallery-table .wb-data-frame[data-reading=shelf] {
+ & .nt-selection-records{background:color-mix(in srgb,var(--wb-mark) 6%,transparent);border-block:1px solid var(--wb-line)}
+ & .nt-selection-records button{padding-inline-end:28px;position:relative}
+ & .nt-selection-records button::after{content:"×";position:absolute;inset-inline-end:9px;top:7px;color:var(--wb-detail)}
+}

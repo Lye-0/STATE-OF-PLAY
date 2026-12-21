@@ -1,4 +1,4 @@
-import {escape as h,icon,art,unique,identity,seed,owned,lifecycle,emit,listenReset,safeHref,type WorkbenchAPI} from './core.ts';
+import {escape as h,normalize,icon,art,unique,identity,seed,owned,lifecycle,emit,listenReset,safeHref,type WorkbenchAPI} from './core.ts';
 import {matchItems,type Searchable} from './model.ts';
 export interface SearchResult extends Searchable {href?:string;meta?:string;}
 export interface SearchFilter {id:string;label:string;}
@@ -24,7 +24,29 @@ export function createSearch(root:HTMLElement,provided:SearchOptions={}):Workben
  const status=host.querySelector<HTMLElement>('.wb-search-status')!;
  input.setAttribute('aria-controls',uid+'-options');list.id=uid+'-options';
  const state=():SearchState=>({query,filter,open,loading:loading||!!options.loading,results:visible.length,error:options.error??error});
- const updateActive=()=>{list.querySelectorAll<HTMLElement>('[role=option]').forEach((e,i)=>{e.setAttribute('aria-selected',String(i===active));e.dataset.active=String(i===active);});const el=list.children[active] as HTMLElement|undefined;if(el){input.setAttribute('aria-activedescendant',el.id);el.scrollIntoView({block:'nearest'});}else input.removeAttribute('aria-activedescendant');};
+ const shell=host.querySelector<HTMLElement>('.wb-search-shell')!;
+ let highlighted:HTMLElement|undefined, rendered='', previousQuery='', previousFilter='';
+ // Keep pointer tracking local. Keyboard navigation alone may move the results viewport.
+ function updateActive(reveal=false){
+  const row=list.children[active] as HTMLElement|undefined;
+  if(highlighted!==row){
+   if(highlighted){highlighted.setAttribute('aria-selected','false');highlighted.dataset.active='false';}
+   if(row){row.setAttribute('aria-selected','true');row.dataset.active='true';}
+   highlighted=row;
+  }
+  if(!row){
+   input.removeAttribute('aria-activedescendant');
+   shell.style.removeProperty('--seek');
+   return;
+  }
+  input.setAttribute('aria-activedescendant',row.id);
+  shell.style.setProperty('--seek',String(active/Math.max(1,visible.length-1)));
+  if(reveal){
+   const box=list.getBoundingClientRect(),item=row.getBoundingClientRect();
+   if(item.top<box.top||item.height>box.height)list.scrollTop+=item.top-box.top;
+   else if(item.bottom>box.bottom)list.scrollTop+=item.bottom-box.bottom;
+  }
+ }
  function paint(){
   const focused=document.activeElement instanceof HTMLElement?document.activeElement:undefined;
   const focusedResult=focused&&list.contains(focused)?focused.closest<HTMLElement>('[data-result]')?.dataset.result:undefined;
@@ -37,12 +59,46 @@ export function createSearch(root:HTMLElement,provided:SearchOptions={}):Workben
   root.dataset.wbFocused=String(open);root.dataset.wbFilled=String(!!query);
   host.querySelectorAll<HTMLButtonElement>('[data-filter]').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.filter===filter));b.disabled=!!options.disabled;});
   results.hidden=!open||options.showResults===false;
-  visible=options.search?[...items]:matchItems(items.filter(item=>!filter||filter==='all'||item.group===filter),query);
-  list.innerHTML=visible.map((item,i)=>{const href=safeHref(item.href);const tag=href&&!item.disabled?'a':'button';return `<${tag} ${tag==='a'?`href="${h(href)}"`:'type="button"'} role="option" tabindex="-1" id="${uid}-option-${i}" data-result="${h(item.id)}" aria-selected="false" ${item.disabled?'aria-disabled="true"':''}><span class="wb-result-copy"><strong>${h(item.label)}</strong>${item.description?`<small>${h(item.description)}</small>`:''}</span>${item.meta?`<span class="wb-result-meta">${h(item.meta)}</span>`:''}<span class="wb-result-enter">${icon('arrow')}</span></${tag}>`;}).join('');
+  const matches=options.search?items:matchItems(items,query);
+  visible=options.search||!filter||filter==='all'?matches:matches.filter(item=>item.group===filter);
+  const terms=normalize(query).split(/\s+/).filter(Boolean);
+  // Never interpolate HTML from the data source. Mark only exact display ranges.
+  function highlight(text:string) {
+   if(!terms.length)return h(text);
+   const normalized=text.normalize('NFKC').toLocaleLowerCase();
+   if(normalized.length!==text.length)return h(text);
+   let from=0,markup='';
+   while(from<text.length){
+    let at=text.length,length=0;
+    for(const term of terms){
+     const i=normalized.indexOf(term,from);
+     if(i>=0&&(i<at||(i===at&&term.length>length))){at=i;length=term.length;}
+    }
+    markup+=h(text.slice(from,at));
+    if(!length)break;
+    markup+='<mark>'+h(text.slice(at,at+length))+'</mark>';
+    from=at+length;
+   }
+   return markup;
+  }
+  const markup=visible.map((item,i)=>{const href=safeHref(item.href);const tag=href&&!item.disabled?'a':'button';return `<${tag} ${tag==='a'?`href="${h(href)}"`:'type="button"'} role="option" tabindex="-1" id="${uid}-option-${i}" data-result="${h(item.id)}" aria-selected="false" ${item.disabled?'aria-disabled="true"':''}><span class="wb-result-copy"><strong>${highlight(item.label)}</strong>${item.description?`<small>${highlight(item.description)}</small>`:''}</span>${item.meta?`<span class="wb-result-meta">${h(item.meta)}</span>`:''}<span class="wb-result-enter">${icon('arrow')}</span></${tag}>`;}).join('');
+  if(markup!==rendered){list.innerHTML=markup;rendered=markup;highlighted=undefined;}
+  if(previousQuery!==query||previousFilter!==filter)list.scrollTop=0;
+  previousQuery=query;previousFilter=filter;
   const message=host.querySelector<HTMLElement>('.wb-search-message')!,count=host.querySelector<HTMLElement>('.wb-search-count')!;
   const busy=loading||options.loading,failed=options.error??error;
+  shell.dataset.phase=failed?'error':busy?'loading':!visible.length?'empty':'ready';
+  shell.style.setProperty('--density',String(busy||failed?0:visible.length/Math.max(1,items.length)));
+  shell.style.setProperty('--typed',String(query.length/(query.length+6)));
+  const groups=new Map<string,number>();
+  for(const item of matches)if(item.group)groups.set(item.group,(groups.get(item.group)??0)+1);
+  for(const button of host.querySelectorAll<HTMLElement>('[data-filter]')){
+   const key=button.dataset.filter!;
+   if(options.search||busy||failed)delete button.dataset.hits;
+   else button.dataset.hits=String(key==='all'?matches.length:groups.get(key)??0);
+  }
   message.textContent=failed|| (busy?'検索中…':!visible.length?'一致する候補がありません。':'');message.hidden=!message.textContent;
-  list.hidden=!!busy||!!failed;count.textContent=busy?'…':`${visible.length} 件`;
+  list.hidden=!!busy||!!failed;count.textContent=failed?'—':busy?'…':`${visible.length} 件`;
   host.querySelector<HTMLButtonElement>('.wb-retry')!.hidden=!failed||!options.search;
   active=activeId===undefined?-1:visible.findIndex(item=>item.id===activeId&&!item.disabled);
   if(results.hidden||list.hidden||options.disabled)active=-1;
@@ -59,30 +115,39 @@ export function createSearch(root:HTMLElement,provided:SearchOptions={}):Workben
   timer=window.setTimeout(async()=>{pending=new AbortController();try{const data=await options.search!(query,filter,pending.signal);if(life.dead||current!==request)return;items=unique(data);loading=false;paint();emit(root,state());}catch(e){if(life.dead||current!==request)return;if((e as Error).name==='AbortError')return;error=e instanceof Error?e.message:'検索に失敗しました。';loading=false;paint();}},Math.max(0,options.debounceMs??180));
  }
  function changeQuery(next:string){if(options.disabled)return;query=options.query===undefined?next:options.query;options.onQueryChange?.(next);active=-1;open=true;schedule();life.pulse('search');emit(root,{...state(),requestedQuery:next});}
- function close(){if(life.dead)return;open=false;active=-1;paint();}
- function show(){if(life.dead||options.disabled)return;open=true;paint();}
- function select(index:number){const item=visible[index];if(!item||item.disabled||loading||options.loading)return;options.onResult?.(item);status.textContent=`${item.label} を選択しました。`;emit(root,{...state(),selected:item.id});close();}
- function submit(){if(options.disabled||composing)return;if(active>=0){const e=list.children[active] as HTMLElement;e?.click();return;}options.onSubmit?.(query,filter);status.textContent=`「${query||'すべて'}」を検索しました。`;emit(root,{...state(),submitted:true});life.pulse('submit');}
+ function close(){
+  if(life.dead||!open)return;
+  open=false;active=-1;updateActive();
+  list.scrollTop=0;results.hidden=true;
+  input.setAttribute('aria-expanded','false');root.dataset.wbFocused='false';
+ }
+ function show(){if(life.dead||options.disabled||open)return;open=true;list.scrollTop=0;paint();}
+ function select(index:number){const item=visible[index];if(!item||item.disabled||options.disabled||list.hidden||results.hidden)return;options.onResult?.(item);status.textContent=`${item.label} を選択しました。`;emit(root,{...state(),selected:item.id});close();}
+ function submit(selectActive=false){if(options.disabled||composing)return;if(selectActive&&active>=0){const e=list.children[active] as HTMLElement;e?.click();return;}options.onSubmit?.(query,filter);status.textContent=`「${query||'すべて'}」を検索しました。`;emit(root,{...state(),submitted:true});life.pulse('submit');}
+ input.addEventListener('click',show,{signal:life.signal});
  input.addEventListener('focus',show,{signal:life.signal});
  input.addEventListener('input',()=>{if(!composing)changeQuery(input.value);},{signal:life.signal});
  input.addEventListener('compositionstart',()=>{composing=true;paint();},{signal:life.signal});
  input.addEventListener('compositionend',()=>{composing=false;changeQuery(input.value);},{signal:life.signal});
  input.addEventListener('keydown',e=>{
-  if(e.isComposing||composing){if(e.key==='Enter')e.preventDefault();return;}
+  if(e.isComposing||composing||e.keyCode===229){if(e.key==='Enter')e.preventDefault();return;}
   if(e.key==='Escape'&&open){e.preventDefault();e.stopPropagation();close();}
-  else if(['ArrowDown','ArrowUp'].includes(e.key)){e.preventDefault();show();const step=e.key==='ArrowDown'?1:-1;let i=active;for(let n=0;n<visible.length;n++){i=(i+step+visible.length)%visible.length;if(!visible[i].disabled){active=i;break;}}updateActive();}
-  else if(e.key==='Enter'){e.preventDefault();submit();}
+  else if(['ArrowDown','ArrowUp'].includes(e.key)){e.preventDefault();show();if(list.hidden||results.hidden)return;const step=e.key==='ArrowDown'?1:-1;let i=active<0&&step<0?0:active;for(let n=0;n<visible.length;n++){i=(i+step+visible.length)%visible.length;if(!visible[i].disabled){active=i;break;}}updateActive(true);}
+  else if(e.key==='Enter'){e.preventDefault();submit(true);}
  },{signal:life.signal});
  host.addEventListener('click',e=>{const el=e.target as Element;
   if(el.closest('.wb-search-clear')){changeQuery('');input.focus();}
   if(el.closest('.wb-search-submit'))submit();
-  if(el.closest('.wb-retry'))schedule();
+  if(el.closest('.wb-retry')){input.focus({preventScroll:true});schedule();}
   const f=el.closest<HTMLElement>('[data-filter]');if(f&&!options.disabled){const next=f.dataset.filter!;filter=options.filter===undefined?next:options.filter;options.onFilterChange?.(next);open=true;active=-1;schedule();life.pulse('filter');emit(root,{...state(),requestedFilter:next});}
   const r=el.closest<HTMLElement>('[data-result]');if(r){const i=visible.findIndex(x=>x.id===r.dataset.result);if(visible[i]?.disabled){e.preventDefault();return;}if((e as MouseEvent).metaKey||(e as MouseEvent).ctrlKey)return;select(i);}
  },{signal:life.signal});
- host.addEventListener('pointermove',e=>{const r=(e.target as Element).closest<HTMLElement>('[data-result]');if(r){active=visible.findIndex(x=>x.id===r.dataset.result);updateActive();}},{signal:life.signal,passive:true});
+ host.addEventListener('pointermove',e=>{const r=(e.target as Element).closest<HTMLElement>('[data-result]');if(r&&r!==highlighted&&r.getAttribute('aria-disabled')!=='true'&&e.pointerType!=='touch'){
+   active=visible.findIndex(x=>x.id===r.dataset.result);updateActive();
+  }},{signal:life.signal,passive:true});
  document.addEventListener('pointerdown',e=>{pointerOutside=!root.contains(e.target as Node);},{signal:life.signal});
- document.addEventListener('click',e=>{if(!root.contains(e.target as Node))close();pointerOutside=false;},{signal:life.signal});
+ // Dismiss before an external shortcut can focus the editor and open a new query.
+ document.addEventListener('click',e=>{if(!root.contains(e.target as Node))close();pointerOutside=false;},{capture:true,signal:life.signal});
  document.addEventListener('pointercancel',()=>{pointerOutside=false;},{signal:life.signal});
  root.addEventListener('focusout',event=>{
   // Native blur can checkpoint microtasks before focusin. Keep internal controls

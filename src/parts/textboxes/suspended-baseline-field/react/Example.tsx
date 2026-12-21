@@ -4,5 +4,5 @@ import SuspendedBaselineField from './SuspendedBaselineField';
 /** Native input value belongs to this component. No API or storage is required. */
 export default function Example(){
  const [value,setValue]=useState('');
- return <SuspendedBaselineField label="表示名" placeholder="例：lye" description="文字を入力して、質感の変化を試してください。" caption="" name="suspended-baseline-field" value={value} onValueChange={setValue} maxLength={120}/>;
+ return <SuspendedBaselineField label="副題" placeholder="例：時間と光の記録" description="タイトルの下に表示されます" caption="" name="suspended-baseline-field" value={value} onValueChange={setValue} maxLength={120}/>;
 }

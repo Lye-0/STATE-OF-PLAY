@@ -1,5 +1,7 @@
 # ドキュメント
 
+パーツの制作・修正・レビューは [品質向上計画・改訂版](UI-DIRECTION.md) を基準にします。
+
 ## 保管している修正結果報告
 
 最新の2件を、比較画像・動画・検証記録を含む一式で保管しています。
@@ -11,9 +13,11 @@
 
 ## 開発資料
 
-- [UIの方針](UI-DIRECTION.md)
 - [内部構成](ARCHITECTURE.md)
 - [パーツの追加](ADDING-PARTS.md)
 - [組み込みガイド](INTEGRATION.md)
-- [開発引継ぎ](DEVELOPMENT-HANDOFF-2026-12-02.md)
 - [50種類への拡張と検証方法](EXPANSION-50.md)
+
+## 過去の記録
+
+- [2026-12-02 開発引継ぎとその後の追記](DEVELOPMENT-HANDOFF-2026-12-02.md)

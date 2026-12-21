@@ -2,3 +2,11 @@
 @import "../../../shared/foundation/base.css";
 @import "../../../shared/foundation/resonance/style.css";
 .sop-foundation.sop-blueprint-finder { --rs-edition: 470; }
+
+.sop-foundation.sop-blueprint-finder[data-foundation=comboboxes][data-variant] .ff-combo-list [data-results] {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.sop-foundation.sop-blueprint-finder[data-foundation=comboboxes][data-variant] .ff-combo-list [data-results] :is(.rs-option-group,.ff-list-message) {grid-column:1/-1}
+.sop-foundation.sop-blueprint-finder[data-foundation=comboboxes][data-variant] .ff-combo-list [data-results] .ff-option {display:flex;flex-direction:column;align-items:start;gap:8px;padding:12px;border:1px solid var(--rs-edge);border-radius:0}
+.sop-foundation.sop-blueprint-finder[data-foundation=comboboxes][data-variant] .ff-combo-list [data-results] .ff-option .rs-option-copy {width:100%}
+.sop-foundation.sop-blueprint-finder[data-foundation=comboboxes][data-variant] .ff-combo-list [data-results] .ff-option .ff-option-badge {order:-1;max-width:calc(100% - 24px);padding-bottom:4px;border-bottom:1px solid currentColor}
+.sop-foundation.sop-blueprint-finder[data-foundation=comboboxes][data-variant] .ff-combo-list [data-results] .ff-option .ff-option-check {position:absolute;inset-inline-end:9px;top:8px}
+@container(max-width:270px){.sop-foundation.sop-blueprint-finder[data-foundation=comboboxes][data-variant] .ff-combo-list [data-results] {grid-template-columns:1fr}}

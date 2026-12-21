@@ -66,3 +66,8 @@
 
 /* Semantic text and its own reading surface follow the chosen system palette together. */
 @media(forced-colors:active){.sop-wb.sop-receipt-query-search.sop-receipt-query-search :is(.wb-label,.wb-search-input,.wb-search-count,.wb-results-caption,.wb-search-message,.wb-result-copy,.wb-result-copy strong,.wb-result-copy small,.wb-result-meta,.wb-result-enter,.wb-search-filters button){color:CanvasText!important;background:Canvas!important;border-color:ButtonText!important;box-shadow:none!important}.sop-wb.sop-receipt-query-search.sop-receipt-query-search .wb-search-input::placeholder{color:CanvasText!important;opacity:1}.sop-wb.sop-receipt-query-search.sop-receipt-query-search .wb-result-meta::before,.sop-wb.sop-receipt-query-search.sop-receipt-query-search .wb-result-meta::after{display:none!important}}
+
+.sop-wb.sop-receipt-query-search .wb-results-list [data-result] {grid-template-columns:66px minmax(0,1fr) 14px;gap:10px;min-height:68px}
+.sop-wb.sop-receipt-query-search .wb-results-list .wb-result-meta {font:12px/1.45 var(--wb-font);font-variant-numeric:tabular-nums;letter-spacing:0;max-width:none;padding:8px 5px;color:#3c2235;background:#e8d7e0;transition:background .28s,color .28s}
+.sop-wb.sop-receipt-query-search .wb-results-list [data-result][aria-selected=true] .wb-result-meta {background:#67495b;color:#fff}
+.sop-wb.sop-receipt-query-search .wb-search-shell .wb-label {font:19px/1.5 Georgia,"Yu Mincho",serif}

@@ -37,3 +37,7 @@
 .sop-textfield.sop-counterweight-field.sop-counterweight-field .sop-field-fx i:nth-child(4)::before{left:9px}.sop-textfield.sop-counterweight-field.sop-counterweight-field .sop-field-fx i:nth-child(4)::after{right:30px}
 .sop-textfield.sop-counterweight-field.sop-counterweight-field .sop-field-shell:focus-within .sop-field-fx i:nth-child(2){bottom:-14px}
 .sop-textfield.sop-counterweight-field.sop-counterweight-field .sop-field-shell:focus-within .sop-field-fx i:nth-child(3){transform:translateY(-5px)}
+
+.sop-textfield.sop-counterweight-field.sop-counterweight-field .sop-field-fx i:first-child {background:conic-gradient(#c3ccca,#627983,#d0d9d5,#64757a,#c3ccca);rotate:calc(var(--travel,0)*-180deg);transition:rotate .45s}
+.sop-textfield.sop-counterweight-field.sop-counterweight-field .sop-field-fx i:nth-child(3) {translate:0 calc(var(--travel,0)*-46px);transition:translate .45s,transform .35s}
+.sop-textfield.sop-counterweight-field.sop-counterweight-field .sop-field-fx i:nth-child(2) {scale:1 calc(1 - var(--travel,0)*.5);transform-origin:top;transition:scale .45s,bottom .35s}
