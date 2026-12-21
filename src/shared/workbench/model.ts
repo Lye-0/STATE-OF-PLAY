@@ -4,7 +4,7 @@ export interface Searchable {id:string;label:string;description?:string;keywords
 export function matchItems<T extends Searchable>(items: readonly T[], query:string):T[]{
  const terms=normalize(query).split(/\s+/).filter(Boolean);
  if(!terms.length)return [...items];
- return items.map((item,index)=>{const label=normalize(item.label),all=normalize([item.label,item.description,...(item.keywords??[]),item.group].join(' '));
+ return items.map((item,index)=>{const label=normalize(item.label),all=normalize([item.id,item.label,item.description,...(item.keywords??[]),item.group].join(' '));
   const matches=terms.every(t=>all.includes(t));const score=terms.reduce((n,t)=>n+(label===t?12:label.startsWith(t)?6:label.includes(t)?3:1),0);
   return {item,index,score:matches?score:-1};}).filter(x=>x.score>=0).sort((a,b)=>b.score-a.score||a.index-b.index).map(x=>x.item);
 }

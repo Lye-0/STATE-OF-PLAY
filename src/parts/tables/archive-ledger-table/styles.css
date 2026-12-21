@@ -118,10 +118,13 @@
   & .wb-data-toolbar,& .wb-table-scroll,& .wb-data-footer{grid-column:1/-1}
  }
 }
-/* Selection tools wrap below the search field on narrow panels so the
-   search input keeps its width. Selectors mirror the shared table rules
-   plus the part class to outrank their nowrap / flex:none declarations. */
-@container(max-width:560px){
- .sop-wb[data-wb-kind=tables].sop-archive-ledger-table .wb-data-frame[data-overview] .wb-data-toolbar{flex-wrap:wrap}
- .sop-wb[data-wb-kind=tables].sop-archive-ledger-table .wb-data-frame[data-overview] .wb-data-selection:not([hidden]){flex:0 0 100%}
-}
+/* Selection tools occupy their own row below the search field so the search
+   input keeps its width when a row is selected. The toolbar is a one-column
+   grid (not a wrapping flex row): with flex, the selection bar's basis and
+   the search field's shrink competed for the same line and compressed the
+   input. Selectors mirror the shared table rules plus the repeated part
+   class to outrank their flex-flow:row nowrap / flex declarations. */
+.sop-wb.sop-archive-ledger-table.sop-archive-ledger-table[data-wb-kind=tables] .wb-data-frame[data-overview] .wb-data-toolbar{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;row-gap:0}
+.sop-wb.sop-archive-ledger-table.sop-archive-ledger-table[data-wb-kind=tables] .wb-data-frame[data-overview] .wb-data-toolbar:has(.wb-data-selection:not([hidden])){row-gap:10px}
+.sop-wb.sop-archive-ledger-table.sop-archive-ledger-table[data-wb-kind=tables] .wb-data-frame[data-overview] .wb-table-search{width:100%;max-width:360px;flex:none}
+.sop-wb.sop-archive-ledger-table.sop-archive-ledger-table[data-wb-kind=tables] .wb-data-frame[data-overview] .wb-data-selection:not([hidden]){flex:none;justify-self:start}
