@@ -75,3 +75,7 @@
 .sop-wb.sop-lgc-searchbars-mist .wb-search-field .wb-search-input {font-size:16px}
 .sop-wb.sop-lgc-searchbars-mist .wb-results-list [data-result] .wb-result-copy small {font-size:12px}
 .sop-wb.sop-lgc-searchbars-mist .wb-results-list [data-result] .wb-result-meta {letter-spacing:.05em}
+
+/* Narrow panels shrink the input so the placeholder fits. This must follow
+   the 16px rule above and match its specificity to take effect. */
+@container(max-width:250px){.sop-wb.sop-lgc-searchbars-mist .wb-search-field .wb-search-input{font-size:13px}}

@@ -118,4 +118,10 @@
   & .wb-data-toolbar,& .wb-table-scroll,& .wb-data-footer{grid-column:1/-1}
  }
 }
-.sop-wb.sop-archive-ledger-table.sop-archive-ledger-table .wb-data-selection:not([hidden]){flex-basis:100%}
+/* Selection tools wrap below the search field on narrow panels so the
+   search input keeps its width. Selectors mirror the shared table rules
+   plus the part class to outrank their nowrap / flex:none declarations. */
+@container(max-width:560px){
+ .sop-wb[data-wb-kind=tables].sop-archive-ledger-table .wb-data-frame[data-overview] .wb-data-toolbar{flex-wrap:wrap}
+ .sop-wb[data-wb-kind=tables].sop-archive-ledger-table .wb-data-frame[data-overview] .wb-data-selection:not([hidden]){flex:0 0 100%}
+}

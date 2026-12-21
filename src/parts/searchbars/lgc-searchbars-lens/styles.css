@@ -80,3 +80,7 @@
 .sop-wb.sop-lgc-searchbars-lens .wb-search-shell .wb-label {font-size:14px}
 .sop-wb.sop-lgc-searchbars-lens .wb-results-list [data-result] .wb-result-meta {font-variant-numeric:tabular-nums;border:1px solid var(--wb-line);border-radius:15px;padding:2px 6px}
 @container(max-width:300px){.sop-wb.sop-lgc-searchbars-lens .wb-search-shell .wb-search-field {padding-inline-start:6px}}
+
+/* Narrow panels shrink the input so the placeholder fits. This must follow
+   the 16px rule above and match its specificity to take effect. */
+@container(max-width:250px){.sop-wb.sop-lgc-searchbars-lens .wb-search-field .wb-search-input{font-size:13px}}
