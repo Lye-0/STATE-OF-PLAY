@@ -1,7 +1,8 @@
+import {checkInputDelivery} from './input-delivery.ts';
 import {checkCalendarDelivery} from './calendar-delivery.ts';
 import assert from 'node:assert/strict';import fs from 'node:fs';import path from 'node:path';import {chromium} from 'playwright';import {createComponentServer,openRenderedFixture} from './component-server.ts';
 import {buildCatalog,ROOT} from '../scripts/catalog.ts';import {getDelivery} from '../src/catalog/delivery.ts';import {currentParts} from './gallery-counts.ts';import {lightSelectedContrast} from './light-selected-contrast.ts';
-const specs=currentParts().filter(p=>p.category==='datepickers'||p.tags.includes('EXPANSION-50'));const categories=[...new Set(specs.map(p=>p.category))];const chosen=process.env.SOP_EXPANSION_CATEGORIES?.split(',');
+const specs=currentParts().filter(p=>['datepickers','uploads','numbers'].includes(p.category)||p.tags.includes('EXPANSION-50'));const categories=[...new Set(specs.map(p=>p.category))];const chosen=process.env.SOP_EXPANSION_CATEGORIES?.split(',');
 const contrastFailures:{id:string;text:string;ratio:number;category:string;format:string;layout:string}[]=[];
 const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{})});const errors:string[]=[];
 const server=await createComponentServer('expansion-50-react');await server.listen();
@@ -47,6 +48,7 @@ try{
     if(category==='ratings'){await root.locator('input[type=radio]').nth(3).check();assert.match(await root.locator('output').innerText(),/4 \/ 5/);}
     if(category==='sliders'){await root.locator('input[type=range]').first().fill('73');assert.match(await root.locator('[data-reading]').innerText(),/73/);}
    }
+   await checkInputDelivery(page,category,parts.length);
    if(category==='datepickers') await checkCalendarDelivery(page,parts.length);
    const contrast=await lightSelectedContrast(page,parts.filter(p=>!['tabs','segments'].includes(p.category)).map(p=>p.id));layoutFailures.push(...contrast.failures);
    contrastFailures.push(...layoutFailures.map(failure=>({...failure,category,format,layout})));

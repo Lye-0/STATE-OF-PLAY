@@ -2,3 +2,11 @@
 @import "../../../shared/foundation/base.css";
 @import "../../../shared/foundation/continuum/style.css";
 .sop-foundation.sop-continuum.sop-ceramic-dropzone { --ct-edition: 1; }
+.sop-foundation.sop-continuum.sop-ceramic-dropzone{container-type:inline-size}
+@container(min-width:300px){
+.sop-foundation.sop-continuum.sop-ceramic-dropzone .ff-dropzone.ct-intake{display:grid;grid-template-columns:minmax(0,1fr) 37%;gap:10px;min-height:170px}
+.sop-foundation.sop-continuum.sop-ceramic-dropzone .ct-intake-scene{grid-area:1/2;margin:0;scale:1.45}
+.sop-foundation.sop-continuum.sop-ceramic-dropzone .ct-intake-copy{text-align:left}
+.sop-foundation.sop-continuum.sop-ceramic-dropzone .ct-intake-copy strong{font-size:17px}
+.sop-foundation.sop-continuum.sop-ceramic-dropzone [data-upload-limits]{grid-column:1/-1}
+}

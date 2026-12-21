@@ -1,20 +1,27 @@
 @import "../../../shared/foundation/base.css";
-/* 二つの小さな金属クリップが受取面を支える構成にし、ファイル行も同じ紙面へ揃える。 */
+@media(prefers-reduced-motion:reduce){.sop-clip-frame-dropzone *{transition:none!important}}
+@media(forced-colors:active){.sop-clip-frame-dropzone button{border:1px solid ButtonText}}
 
-.sop-foundation.sop-clip-frame-dropzone{--ff-accent:#cbbccc;--ff-panel:#322b37;--ff-base:#241f2b;--ff-line:#8e7e97;--ff-muted:#c0b2c7}
-.sop-foundation.sop-clip-frame-dropzone .ff-dropzone{position:relative;border:1px solid #89799366;outline:0;border-radius:4px;background:#302b35;padding:40px 22px 26px;min-height:175px;box-shadow:0 5px 10px #0002;text-align:left}
-.sop-foundation.sop-clip-frame-dropzone .ff-dropzone::before,.sop-foundation.sop-clip-frame-dropzone .ff-dropzone::after{content:"";position:absolute;top:-7px;width:29px;height:18px;border-radius:3px;background:linear-gradient(#d1c5cf,#8e8093 55%,#baacba);border:1px solid #b9aaba;box-shadow:0 3px 4px #0004;pointer-events:none;transition:transform .25s}
-.sop-foundation.sop-clip-frame-dropzone .ff-dropzone::before{left:22px}.sop-foundation.sop-clip-frame-dropzone .ff-dropzone::after{right:22px}
-.sop-foundation.sop-clip-frame-dropzone .ff-upload-symbol{position:relative;inset:auto;margin:0 0 12px;width:24px;height:24px;padding:0;display:grid;place-items:center;background:none;border:0;border-radius:0;box-shadow:none;transform:none;color:#d8c6dd}
-.sop-foundation.sop-clip-frame-dropzone .ff-dropzone strong{font:600 16px/1.6 system-ui}
-.sop-foundation.sop-clip-frame-dropzone [data-upload-limits]{margin-top:14px;border:0;padding:0}
-.sop-foundation.sop-clip-frame-dropzone .ff-dropzone[data-dragging=true]{background:#403749;border-color:#d4c0de}
-.sop-foundation.sop-clip-frame-dropzone .ff-dropzone[data-dragging=true]::before,.sop-foundation.sop-clip-frame-dropzone .ff-dropzone[data-dragging=true]::after{transform:translateY(-3px)}
-.sop-foundation.sop-clip-frame-dropzone .ff-upload-files li{background:#302b35;border:0;border-left:2px solid #b3a2be;border-radius:2px;box-shadow:none}
+.sop-foundation.sop-clip-frame-dropzone{--ff-base:#241f2c;--ff-ink:#e5e2ff;--ff-accent:#cbc2ff;--ff-muted:color-mix(in srgb,#e5e2ff 80%,#241f2c);--ff-panel:color-mix(in srgb,#e5e2ff 6%,#241f2c);--ff-line:color-mix(in srgb,#e5e2ff 25%,#241f2c);--stock:#9791ce;--mark:#cbc2ff;container-type:inline-size}
+.sop-foundation.sop-clip-frame-dropzone .ff-dropzone{background:var(--ff-base);color:var(--ff-ink);border:1px solid var(--ff-line);border-radius:18px;padding:24px 18px;align-items:center;text-align:center;gap:5px}
+.sop-foundation.sop-clip-frame-dropzone .ff-dropzone strong{font:500 19px/1.5 system-ui;letter-spacing:.025em}
+.sop-foundation.sop-clip-frame-dropzone .ff-dropzone>span:not(.ff-upload-symbol){font:12px/1.6 system-ui}
+.sop-foundation.sop-clip-frame-dropzone .ff-upload-symbol{position:relative;inset:auto;width:100px;height:76px;display:grid;place-items:center;padding:0;isolation:isolate;margin-bottom:9px;border:0;box-shadow:none}
+.sop-foundation.sop-clip-frame-dropzone .ff-upload-symbol:before,.sop-foundation.sop-clip-frame-dropzone .ff-upload-symbol:after{content:"";position:absolute;z-index:-1;transition:transform .42s cubic-bezier(.16,.8,.2,1)}
+.sop-foundation.sop-clip-frame-dropzone .ff-upload-symbol:before{background:var(--stock);inset:0 14%;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 4px,var(--stock) 5px 6px)}
+.sop-foundation.sop-clip-frame-dropzone .ff-upload-symbol:after{background:var(--mark);inset:0;border:2px solid var(--mark);background:none;clip-path:polygon(0 0,24% 0,24% 100%,0 100%,0 82%,100% 82%,100% 100%,76% 100%,76% 0,100% 0,100% 18%,0 18%)}
+.sop-foundation.sop-clip-frame-dropzone .ff-upload-symbol svg{width:30px;height:30px;padding:5px;background:var(--ff-base);color:var(--ff-ink);border-radius:50%}
+.sop-foundation.sop-clip-frame-dropzone [data-drop]:is(:hover,:focus-within,[data-dragging=true]):has(input:enabled) .ff-upload-symbol:before{transform:scale(1.26)}
+.sop-foundation.sop-clip-frame-dropzone [data-drop][data-filled=true] .ff-upload-symbol:after{transform:translateY(-4px)}
+.sop-foundation.sop-clip-frame-dropzone [data-drop][data-dragging=true]{box-shadow:inset 0 0 0 3px var(--mark)}
+.sop-foundation.sop-clip-frame-dropzone :is(.ff-heading,.ff-footnote,.ff-receipt:not(:empty),.ff-upload-errors:not(:empty),.ff-upload-files:not(:empty)){color:var(--ff-ink);background:var(--ff-base);padding:9px 14px;margin:0;border-radius:4px}
+.sop-foundation.sop-clip-frame-dropzone .ff-heading{width:fit-content;max-width:100%;font-size:13px}
+.sop-foundation.sop-clip-frame-dropzone .ff-eyebrow,.sop-foundation.sop-clip-frame-dropzone .ff-description:empty,.sop-foundation.sop-clip-frame-dropzone .ff-footnote,.sop-foundation.sop-clip-frame-dropzone .ff-upload-files:empty{display:none}
+.sop-foundation.sop-clip-frame-dropzone .ff-upload-files li{border:none;border-bottom:1px solid var(--ff-line);border-radius:0}
+.sop-foundation.sop-clip-frame-dropzone [data-upload-limits]{margin-top:9px}
+@media(prefers-reduced-motion:reduce){.sop-foundation.sop-clip-frame-dropzone .ff-upload-symbol:before,.sop-foundation.sop-clip-frame-dropzone .ff-upload-symbol:after{transition:none}}
 
-.sop-foundation.sop-clip-frame-dropzone:focus-visible,.sop-foundation.sop-clip-frame-dropzone :is(button,a,input,textarea,select):focus-visible{outline:2px solid var(--sop-focus,#b8dacb);outline-offset:3px}
-@media(prefers-reduced-motion:reduce){.sop-foundation.sop-clip-frame-dropzone,.sop-foundation.sop-clip-frame-dropzone *,.sop-foundation.sop-clip-frame-dropzone::before,.sop-foundation.sop-clip-frame-dropzone::after,.sop-foundation.sop-clip-frame-dropzone *::before,.sop-foundation.sop-clip-frame-dropzone *::after{transition:none!important;animation:none!important}}
-.sop-foundation.sop-clip-frame-dropzone[data-sop-paused] *,.sop-foundation.sop-clip-frame-dropzone[data-paused=true] *,.sop-foundation.sop-clip-frame-dropzone[data-wb-paused=true] *{animation-play-state:paused!important;transition:none!important}
-@media(forced-colors:active){.sop-foundation.sop-clip-frame-dropzone{color:CanvasText;background:Canvas;border:1px solid CanvasText;box-shadow:none}.sop-foundation.sop-clip-frame-dropzone :is(button,input,a):focus-visible{outline:2px solid Highlight}.sop-foundation.sop-clip-frame-dropzone::before,.sop-foundation.sop-clip-frame-dropzone::after{forced-color-adjust:auto}}
 
-.sop-foundation.sop-clip-frame-dropzone .ff-upload-symbol>svg{width:24px;height:24px}
+.sop-foundation.sop-clip-frame-dropzone .ff-dropzone[data-dragging=true]{background:color-mix(in srgb,var(--ff-base) 90%,var(--mark))}
+.sop-foundation.sop-clip-frame-dropzone .ff-dropzone:focus-within{background:var(--ff-panel)}
+.sop-foundation.sop-clip-frame-dropzone .ff-dropzone[data-filled=true] .ff-upload-symbol svg{border:1px solid var(--mark)}

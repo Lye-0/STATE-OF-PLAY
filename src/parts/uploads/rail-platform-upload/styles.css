@@ -1,50 +1,31 @@
 @import "../../../shared/foundation/base.css";
-/* 二本の縦レールから、下の搬送床とファイル一覧へ接続するファイル選択。元のレールを保持し、5pxのレール端を30pxの床へ接地させ、下の選択済み一覧の側へ幅を揃える。無関係な長い線を減らし、床・レール・実ファイルの関係を一つの搬送面として読めるようにする。 */
+@media(prefers-reduced-motion:reduce){.sop-rail-platform-upload *{transition:none!important}}
+@media(forced-colors:active){.sop-rail-platform-upload button{border:1px solid ButtonText}}
 
-.sop-foundation.sop-rail-platform-upload.sop-rail-platform-upload{--paper:#faf0dd;--ink:#735b40;--muted:#897258;--accent:#a88553;--edge:#d1bb95;--ff-base:var(--paper);--ff-panel:var(--paper);--ff-ink:var(--ink);--ff-muted:var(--muted);--ff-accent:var(--accent);--ff-accent2:var(--accent);--ff-line:var(--edge);--ff-radius:0;color:var(--ink);color-scheme:light;max-width:min(100%,380px);width:100%;min-width:0;padding:18px;background:var(--paper);overflow-wrap:anywhere;container-type:inline-size}
-.sop-foundation.sop-rail-platform-upload.sop-rail-platform-upload,.sop-foundation.sop-rail-platform-upload.sop-rail-platform-upload *,.sop-foundation.sop-rail-platform-upload.sop-rail-platform-upload *::before,.sop-foundation.sop-rail-platform-upload.sop-rail-platform-upload *::after{box-sizing:border-box}
-.sop-foundation.sop-rail-platform-upload.sop-rail-platform-upload .ff-eyebrow{display:none}
-.sop-foundation.sop-rail-platform-upload.sop-rail-platform-upload .ff-heading{font:600 13px/1.6 Arial,"Yu Gothic",sans-serif;min-width:0}
-.sop-foundation.sop-rail-platform-upload.sop-rail-platform-upload .ff-description{font:12px/1.8 Arial,"Yu Gothic",sans-serif;color:var(--muted)}
-.sop-foundation.sop-rail-platform-upload.sop-rail-platform-upload .ff-dropzone{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:240px;gap:9px;padding:28px 24px;text-align:center;border:0;border-radius:0;background:transparent;overflow:visible;color:var(--ink);box-shadow:none;transform:none}
-.sop-foundation.sop-rail-platform-upload.sop-rail-platform-upload .ff-dropzone::before,.sop-foundation.sop-rail-platform-upload.sop-rail-platform-upload .ff-dropzone::after{content:"";position:absolute;pointer-events:none;z-index:-1;display:none;transition:background-color .25s}
-.sop-foundation.sop-rail-platform-upload.sop-rail-platform-upload .ff-dropzone>input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;z-index:5}
-.sop-foundation.sop-rail-platform-upload.sop-rail-platform-upload .ff-dropzone>input:disabled{cursor:default}
-.sop-foundation.sop-rail-platform-upload.sop-rail-platform-upload .ff-dropzone:has(input:focus-visible){outline:2px solid #2878c7;outline-offset:3px}
-.sop-foundation.sop-rail-platform-upload.sop-rail-platform-upload .ff-upload-symbol{position:relative;inset:auto;display:grid;place-items:center;width:50px;height:50px;padding:10px;margin:0 0 4px;flex:none;color:var(--accent);border:0;border-radius:0;box-shadow:none;background:none;transform:none!important}
-.sop-foundation.sop-rail-platform-upload.sop-rail-platform-upload .ff-upload-symbol svg{display:block;width:28px;height:28px;flex:none}
-.sop-foundation.sop-rail-platform-upload.sop-rail-platform-upload .ff-dropzone strong{position:relative;font:600 16px/1.6 Arial,"Yu Gothic",sans-serif;max-width:100%;min-width:0;overflow-wrap:anywhere;transform:none!important}
-.sop-foundation.sop-rail-platform-upload.sop-rail-platform-upload .ff-dropzone>span:not(.ff-upload-symbol){font:12px/1.7 Arial,"Yu Gothic",sans-serif;color:var(--muted);max-width:100%;overflow-wrap:anywhere}
-.sop-foundation.sop-rail-platform-upload.sop-rail-platform-upload .ff-dropzone small{font:10px/1.6 Arial,"Yu Gothic",sans-serif;letter-spacing:0;color:var(--muted);max-width:100%;overflow-wrap:anywhere;margin-top:5px}
-.sop-foundation.sop-rail-platform-upload.sop-rail-platform-upload .ff-upload-files{position:relative;min-width:0;padding:0;margin:18px 0 0;list-style:none;display:grid;gap:8px}
-.sop-foundation.sop-rail-platform-upload.sop-rail-platform-upload .ff-upload-files:empty{margin:0}
-.sop-foundation.sop-rail-platform-upload.sop-rail-platform-upload .ff-upload-files li{display:flex;align-items:center;gap:10px;min-width:0;padding:12px;border:1px solid var(--edge);border-radius:0;background:var(--paper);box-shadow:none}
-.sop-foundation.sop-rail-platform-upload.sop-rail-platform-upload .ff-upload-files li>span:nth-child(2){flex:1;min-width:0}
-.sop-foundation.sop-rail-platform-upload.sop-rail-platform-upload .ff-upload-files strong{display:block;font:600 12px/1.6 Arial,"Yu Gothic",sans-serif;min-width:0;overflow-wrap:anywhere}
-.sop-foundation.sop-rail-platform-upload.sop-rail-platform-upload .ff-upload-files small{display:block;font:10px/1.7 Arial,"Yu Gothic",sans-serif;color:var(--muted)}
-.sop-foundation.sop-rail-platform-upload.sop-rail-platform-upload .ff-file-preview{width:34px;height:38px;flex:none;border:0;border-radius:0;background:color-mix(in srgb,var(--paper) 70%,var(--edge));display:grid;place-items:center;overflow:hidden;color:var(--accent)}
-.sop-foundation.sop-rail-platform-upload.sop-rail-platform-upload .ff-file-preview svg{width:22px;height:22px}
-.sop-foundation.sop-rail-platform-upload.sop-rail-platform-upload .ff-file-preview img{width:100%;height:100%;object-fit:cover}
-.sop-foundation.sop-rail-platform-upload.sop-rail-platform-upload .ff-upload-files button{width:34px;height:34px;flex:none;border:1px solid var(--edge);border-radius:0;background:var(--paper);color:var(--ink);box-shadow:none}
-.sop-foundation.sop-rail-platform-upload.sop-rail-platform-upload .ff-upload-files button svg{width:18px;height:18px}
-.sop-foundation.sop-rail-platform-upload.sop-rail-platform-upload .ff-upload-errors{font:12px/1.7 Arial,"Yu Gothic",sans-serif;color:#a14335;overflow-wrap:anywhere}
-.sop-foundation.sop-rail-platform-upload.sop-rail-platform-upload .ff-upload-errors:empty{display:none}
-.sop-foundation.sop-rail-platform-upload.sop-rail-platform-upload .ff-footnote{font:10px/1.8 Arial,"Yu Gothic",sans-serif;color:var(--muted);margin:16px 0 0}
-.sop-foundation.sop-rail-platform-upload.sop-rail-platform-upload [hidden]{display:none!important}
-.sop-foundation.sop-rail-platform-upload.sop-rail-platform-upload :is(button,input,[tabindex]):focus-visible{outline:2px solid #2878c7;outline-offset:3px}
-@media(prefers-reduced-motion:reduce){.sop-foundation.sop-rail-platform-upload.sop-rail-platform-upload,.sop-foundation.sop-rail-platform-upload.sop-rail-platform-upload *,.sop-foundation.sop-rail-platform-upload.sop-rail-platform-upload *::before,.sop-foundation.sop-rail-platform-upload.sop-rail-platform-upload *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-@media(forced-colors:active){.sop-foundation.sop-rail-platform-upload.sop-rail-platform-upload{--paper:Canvas;--ink:CanvasText;--muted:CanvasText;--accent:Highlight;--edge:ButtonText;--ff-base:Canvas;--ff-panel:Canvas;--ff-ink:CanvasText;--ff-muted:CanvasText;color:CanvasText!important;background:Canvas!important;border:1px solid ButtonText}.sop-foundation.sop-rail-platform-upload.sop-rail-platform-upload .ff-dropzone{color:CanvasText!important;background:Canvas!important;border:1px solid ButtonText!important;box-shadow:none!important;clip-path:none!important}.sop-foundation.sop-rail-platform-upload.sop-rail-platform-upload .ff-dropzone::before,.sop-foundation.sop-rail-platform-upload.sop-rail-platform-upload .ff-dropzone::after{display:none!important}.sop-foundation.sop-rail-platform-upload.sop-rail-platform-upload .ff-upload-files li,.sop-foundation.sop-rail-platform-upload.sop-rail-platform-upload .ff-upload-files button,.sop-foundation.sop-rail-platform-upload.sop-rail-platform-upload .ff-file-preview{color:CanvasText!important;background:Canvas!important;border-color:ButtonText!important;box-shadow:none!important}.sop-foundation.sop-rail-platform-upload.sop-rail-platform-upload .ff-upload-errors{color:CanvasText!important}.sop-foundation.sop-rail-platform-upload.sop-rail-platform-upload .ff-dropzone:has(input:focus-visible){outline-color:Highlight}}
+.sop-foundation.sop-rail-platform-upload{--ff-base:#e2e9ec;--ff-ink:#1a2939;--ff-accent:#184b60;--ff-muted:color-mix(in srgb,#1a2939 80%,#e2e9ec);--ff-panel:color-mix(in srgb,#1a2939 6%,#e2e9ec);--ff-line:color-mix(in srgb,#1a2939 25%,#e2e9ec);--stock:#6d9aa5;--mark:#184b60;container-type:inline-size}
+.sop-foundation.sop-rail-platform-upload .ff-dropzone{background:var(--ff-base);color:var(--ff-ink);border:1px solid var(--ff-line);border-radius:0;padding:24px 18px;align-items:center;text-align:center;gap:5px}
+.sop-foundation.sop-rail-platform-upload .ff-dropzone strong{font:500 19px/1.5 system-ui;letter-spacing:.025em}
+.sop-foundation.sop-rail-platform-upload .ff-dropzone>span:not(.ff-upload-symbol){font:12px/1.6 system-ui}
+.sop-foundation.sop-rail-platform-upload .ff-upload-symbol{position:relative;inset:auto;width:100px;height:76px;display:grid;place-items:center;padding:0;isolation:isolate;margin-bottom:9px;border:0;box-shadow:none}
+.sop-foundation.sop-rail-platform-upload .ff-upload-symbol:before,.sop-foundation.sop-rail-platform-upload .ff-upload-symbol:after{content:"";position:absolute;z-index:-1;transition:transform .42s cubic-bezier(.16,.8,.2,1)}
+.sop-foundation.sop-rail-platform-upload .ff-upload-symbol:before{background:var(--stock);inset:22% 4%;border-radius:28px 28px 4px 4px}
+.sop-foundation.sop-rail-platform-upload .ff-upload-symbol:after{background:var(--mark);inset:82% 0 14%;box-shadow:0 6px var(--mark)}
+.sop-foundation.sop-rail-platform-upload .ff-upload-symbol svg{width:30px;height:30px;padding:5px;background:var(--ff-base);color:var(--ff-ink);border-radius:50%}
+.sop-foundation.sop-rail-platform-upload [data-drop]:is(:hover,:focus-within,[data-dragging=true]):has(input:enabled) .ff-upload-symbol:before{transform:translateX(10px)}
+.sop-foundation.sop-rail-platform-upload [data-drop][data-filled=true] .ff-upload-symbol:after{transform:translateY(-4px)}
+.sop-foundation.sop-rail-platform-upload [data-drop][data-dragging=true]{box-shadow:inset 0 0 0 3px var(--mark)}
+.sop-foundation.sop-rail-platform-upload :is(.ff-heading,.ff-footnote,.ff-receipt:not(:empty),.ff-upload-errors:not(:empty),.ff-upload-files:not(:empty)){color:var(--ff-ink);background:var(--ff-base);padding:9px 14px;margin:0;border-radius:4px}
+.sop-foundation.sop-rail-platform-upload .ff-heading{width:fit-content;max-width:100%;font-size:13px}
+.sop-foundation.sop-rail-platform-upload .ff-eyebrow,.sop-foundation.sop-rail-platform-upload .ff-description:empty,.sop-foundation.sop-rail-platform-upload .ff-footnote,.sop-foundation.sop-rail-platform-upload .ff-upload-files:empty{display:none}
+.sop-foundation.sop-rail-platform-upload .ff-upload-files li{border:none;border-bottom:1px solid var(--ff-line);border-radius:0}
+.sop-foundation.sop-rail-platform-upload [data-upload-limits]{margin-top:9px}
+@media(prefers-reduced-motion:reduce){.sop-foundation.sop-rail-platform-upload .ff-upload-symbol:before,.sop-foundation.sop-rail-platform-upload .ff-upload-symbol:after{transition:none}}
+@container(min-width:300px){
+.sop-foundation.sop-rail-platform-upload .ff-dropzone{display:grid;grid-template-columns:minmax(0,1fr) 100px;gap:4px 14px;text-align:left;align-content:center}
+.sop-foundation.sop-rail-platform-upload .ff-upload-symbol{grid-area:1/2/3;margin:0}
+.sop-foundation.sop-rail-platform-upload [data-upload-limits]{grid-column:1/-1;padding-top:10px;border-top:1px solid var(--ff-line)}
+}
 
-.sop-foundation.sop-rail-platform-upload.sop-rail-platform-upload{--paper:#eef4f4;--ink:#4c707d;--muted:#6a8590;--accent:#7da3b4;--edge:#b9cfd7}
-.sop-foundation.sop-rail-platform-upload.sop-rail-platform-upload .ff-dropzone{min-height:262px;padding:30px 32px 44px;background:linear-gradient(transparent 0 calc(100% - 30px),#dcebef calc(100% - 30px));border-bottom:8px solid #96b7c4}
-.sop-foundation.sop-rail-platform-upload.sop-rail-platform-upload .ff-dropzone::before,.sop-foundation.sop-rail-platform-upload.sop-rail-platform-upload .ff-dropzone::after{display:block;inset-block:12px 0;width:5px;background:linear-gradient(#d8e8eb 0 8px,#a8c5d0 8px calc(100% - 8px),#7fa6b6 calc(100% - 8px));border-radius:3px 3px 0 0}
-.sop-foundation.sop-rail-platform-upload.sop-rail-platform-upload .ff-dropzone::before{inset-inline-start:14px;inset-inline-end:auto}
-.sop-foundation.sop-rail-platform-upload.sop-rail-platform-upload .ff-dropzone::after{inset-inline-end:14px;inset-inline-start:auto}
-.sop-foundation.sop-rail-platform-upload.sop-rail-platform-upload .ff-upload-symbol{border-inline:3px solid #b8d0d9;border-bottom:5px solid #a0becb;background:#f6faf8}
-.sop-foundation.sop-rail-platform-upload.sop-rail-platform-upload .ff-upload-files{margin-top:0;border-inline:5px solid #b2cdd7;margin-inline:14px;gap:0}
-.sop-foundation.sop-rail-platform-upload.sop-rail-platform-upload .ff-upload-files li{border:0;border-bottom:1px solid #bfd5dd;background:#e5f0f1}
-.sop-foundation.sop-rail-platform-upload.sop-rail-platform-upload .ff-dropzone[data-dragging=true]::before,.sop-foundation.sop-rail-platform-upload.sop-rail-platform-upload .ff-dropzone[data-dragging=true]::after{background:#739caf}
-
-.sop-foundation.sop-rail-platform-upload.sop-rail-platform-upload .ff-upload-files strong{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
-.sop-foundation.sop-rail-platform-upload.sop-rail-platform-upload .ff-upload-files small{white-space:normal;overflow-wrap:anywhere}
-@container(max-width:240px){.sop-foundation.sop-rail-platform-upload.sop-rail-platform-upload .ff-upload-files li{display:grid;grid-template-columns:minmax(0,1fr) 34px;gap:6px 8px;padding:10px 8px}.sop-foundation.sop-rail-platform-upload.sop-rail-platform-upload .ff-upload-files .ff-file-preview{display:none}.sop-foundation.sop-rail-platform-upload.sop-rail-platform-upload .ff-upload-files li>span:nth-child(2){grid-column:1 / -1;grid-row:1}.sop-foundation.sop-rail-platform-upload.sop-rail-platform-upload .ff-upload-files button{grid-column:2;grid-row:2;justify-self:end}.sop-foundation.sop-rail-platform-upload.sop-rail-platform-upload .ff-upload-files strong{font-size:12px}.sop-foundation.sop-rail-platform-upload.sop-rail-platform-upload .ff-upload-files small{font-size:10px}}
+.sop-foundation.sop-rail-platform-upload .ff-dropzone[data-dragging=true]{background:color-mix(in srgb,var(--ff-base) 90%,var(--mark))}
+.sop-foundation.sop-rail-platform-upload .ff-dropzone:focus-within{background:var(--ff-panel)}
+.sop-foundation.sop-rail-platform-upload .ff-dropzone[data-filled=true] .ff-upload-symbol svg{border:1px solid var(--mark)}

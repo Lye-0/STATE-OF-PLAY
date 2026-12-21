@@ -1,8 +1,18 @@
 @import "../../../shared/foundation/base.css";
-/* Knurled Stepper — 数値の左右に細かな刻みを持つ金属の操作部を置く。 */
-.sop-foundation.sop-knurled-stepper{--ff-accent:#bed0dc;--ff-base:#26323b;--ff-line:#8ea3b3}.sop-foundation.sop-knurled-stepper .ff-stepper{border:1px solid #9fb0b8;border-radius:12px;background:linear-gradient(#526672,#26353f);padding:5px;gap:5px;box-shadow:inset 0 1px #dcebe844}.sop-foundation.sop-knurled-stepper .ff-stepper>button{border:1px solid #9baeb2;border-radius:5px;background:repeating-linear-gradient(90deg,#a7b8b9 0 1px,#536b78 1px 4px);color:#142d3c;min-height:52px;width:36px}.sop-foundation.sop-knurled-stepper .ff-number-face{background:#122532;border:1px solid #718d9c;border-radius:5px;padding:9px}.sop-foundation.sop-knurled-stepper [data-number]{font:27px Consolas;color:#d7e4e4}
-@media(prefers-reduced-motion:reduce){.sop-foundation.sop-knurled-stepper,.sop-foundation.sop-knurled-stepper *,.sop-foundation.sop-knurled-stepper::before,.sop-foundation.sop-knurled-stepper::after{animation:none!important;transition:none!important}}
-@media(forced-colors:active){.sop-foundation.sop-knurled-stepper{color:CanvasText;background:Canvas;border:1px solid CanvasText;box-shadow:none}.sop-foundation.sop-knurled-stepper :is(button,input,a):focus-visible{outline:2px solid Highlight}}
-.sop-foundation.sop-knurled-stepper:focus-visible,.sop-foundation.sop-knurled-stepper :is(button,input,a):focus-visible{outline:2px solid var(--sop-focus,#b8dacb);outline-offset:4px}
+@media(prefers-reduced-motion:reduce){.sop-knurled-stepper *{transition:none!important}}
+@media(forced-colors:active){.sop-knurled-stepper button{border:1px solid ButtonText}}
 
-.sop-foundation.sop-knurled-stepper[data-sop-paused] *,.sop-foundation.sop-knurled-stepper[data-paused=true] *,.sop-foundation.sop-knurled-stepper[data-wb-paused=true] *{animation-play-state:paused!important;transition:none!important}
+.sop-foundation.sop-knurled-stepper{--ff-base:#272927;--ff-ink:#f0f1eb;--ff-muted:color-mix(in srgb,#f0f1eb 76%,#272927);--ff-accent:#ffbb71;--ff-line:color-mix(in srgb,#f0f1eb 24%,#272927);--ff-panel:color-mix(in srgb,#f0f1eb 8%,#272927);background:var(--ff-base);padding:18px;border-radius:16px;overflow-wrap:anywhere}
+.sop-foundation.sop-knurled-stepper .ff-eyebrow,.sop-foundation.sop-knurled-stepper .ff-description:empty{display:none}
+.sop-foundation.sop-knurled-stepper .ff-stepper{align-items:center;border:0;border-radius:0;box-shadow:none;gap:6px}
+.sop-foundation.sop-knurled-stepper .ff-stepper>button{border-radius:50%;height:46px;width:46px;color:var(--ff-ink);border:1px solid var(--ff-line)}
+.sop-foundation.sop-knurled-stepper .ff-stepper>button:hover:enabled{background:var(--ff-accent);color:var(--ff-base)}
+.sop-foundation.sop-knurled-stepper .ff-number-face{border:0}
+.sop-foundation.sop-knurled-stepper [data-number]{font:500 46px/1.05 Arial,sans-serif;letter-spacing:-.045em;color:var(--ff-ink);font-variant-numeric:tabular-nums}
+.sop-foundation.sop-knurled-stepper [data-unit]{font-size:10px}
+.sop-foundation.sop-knurled-stepper .ff-scale i.needle{background:var(--ff-ink);opacity:1}
+.sop-foundation.sop-knurled-stepper [data-number-hint]{margin:6px 0 0}
+.sop-foundation.sop-knurled-stepper:focus-within .ff-heading{color:var(--ff-accent)}
+.sop-foundation.sop-knurled-stepper .ff-stepper>button{border-radius:6px;height:72px}
+.sop-foundation.sop-knurled-stepper .ff-number-face{order:-1;align-items:flex-start;padding-inline:2px}.sop-foundation.sop-knurled-stepper [data-number]{text-align:left}
+.sop-foundation.sop-knurled-stepper .ff-scale i{height:42px;width:2px;transform:scaleY(calc(.35 + var(--near)*.65));border-radius:1px}

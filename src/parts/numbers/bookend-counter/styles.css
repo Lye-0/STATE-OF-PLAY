@@ -1,52 +1,19 @@
 @import "../../../shared/foundation/base.css";
-/* 左右のブックエンドで数値面を支える数量入力。狭幅でも両端を下段へ移さず、同じ軸へ保つ。 */
+@media(prefers-reduced-motion:reduce){.sop-bookend-counter *{transition:none!important}}
+@media(forced-colors:active){.sop-bookend-counter button{border:1px solid ButtonText}}
 
-.sop-foundation.sop-bookend-counter.sop-bookend-counter{--paper:#1c2937;--ink:#f4eddf;--muted:#b9c9d9;--accent:#d6b582;--edge:#718a9e;--ff-base:var(--paper);--ff-panel:var(--paper);--ff-ink:var(--ink);--ff-muted:var(--muted);--ff-accent:var(--accent);--ff-line:var(--edge);color:var(--ink);width:100%;max-width:min(100%,400px);min-width:0;padding:18px;background:var(--paper);container-type:inline-size;overflow-wrap:anywhere}
-.sop-foundation.sop-bookend-counter.sop-bookend-counter,.sop-foundation.sop-bookend-counter.sop-bookend-counter *,.sop-foundation.sop-bookend-counter.sop-bookend-counter *::before,.sop-foundation.sop-bookend-counter.sop-bookend-counter *::after{box-sizing:border-box}
-.sop-foundation.sop-bookend-counter.sop-bookend-counter .ff-eyebrow{display:none}
-.sop-foundation.sop-bookend-counter.sop-bookend-counter .ff-heading{font:600 13px/1.6 Arial,"Yu Gothic",sans-serif;min-width:0}
-.sop-foundation.sop-bookend-counter.sop-bookend-counter .ff-description,.sop-foundation.sop-bookend-counter.sop-bookend-counter .ff-footnote{font:12px/1.8 Arial,"Yu Gothic",sans-serif;color:var(--muted)}
-.sop-foundation.sop-bookend-counter.sop-bookend-counter .ff-stepper{position:relative;isolation:isolate;display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:12px;padding:24px 0;background:none;border:0;border-radius:0;min-width:0}
-.sop-foundation.sop-bookend-counter.sop-bookend-counter .ff-stepper>button{position:relative;z-index:1;width:44px;height:48px;min-width:44px;border:0;border:0;border-radius:3px;background:var(--accent);color:white;font:24px/1 Arial,sans-serif;box-shadow:none;transform:none;padding:4px}
-.sop-foundation.sop-bookend-counter.sop-bookend-counter .ff-stepper>button:disabled{opacity:.4}
-.sop-foundation.sop-bookend-counter.sop-bookend-counter .ff-number-face{position:relative;isolation:isolate;display:grid;align-content:center;min-width:0;max-width:180px;width:100%;margin:0 auto;min-height:130px;height:auto;padding:18px 8px;background:none;border:0;border-radius:0;box-shadow:none}
-.sop-foundation.sop-bookend-counter.sop-bookend-counter [data-number]{position:relative;min-width:0;width:100%;height:52px;padding:0;border:0;border-radius:0;background:none;color:var(--ink);font:500 clamp(13px,8cqi,28px)/52px ui-monospace,monospace;text-align:center;box-shadow:none;transform:none}
-.sop-foundation.sop-bookend-counter.sop-bookend-counter .ff-unit{position:relative;font:11px/1.7 Arial,"Yu Gothic",sans-serif;text-align:center;color:var(--muted);overflow-wrap:anywhere;min-width:0;max-width:100%}
-.sop-foundation.sop-bookend-counter.sop-bookend-counter :is(button,input):focus-visible{outline:2px solid #62a5ef;outline-offset:3px}
-.sop-foundation.sop-bookend-counter.sop-bookend-counter [hidden]{display:none!important}
-@container(max-width:280px){.sop-foundation.sop-bookend-counter.sop-bookend-counter .ff-number-face{grid-column:1/-1;grid-row:1}.sop-foundation.sop-bookend-counter.sop-bookend-counter .ff-stepper>button[data-adjust="-1"]{grid-column:1;grid-row:2}.sop-foundation.sop-bookend-counter.sop-bookend-counter .ff-stepper>button[data-adjust="1"]{grid-column:3;grid-row:2}}
-@media(prefers-reduced-motion:reduce){.sop-foundation.sop-bookend-counter.sop-bookend-counter,.sop-foundation.sop-bookend-counter.sop-bookend-counter *,.sop-foundation.sop-bookend-counter.sop-bookend-counter *::before,.sop-foundation.sop-bookend-counter.sop-bookend-counter *::after{animation:none!important;transition:none!important}}
-@media(forced-colors:active){.sop-foundation.sop-bookend-counter.sop-bookend-counter{--paper:Canvas;--ink:CanvasText;--muted:CanvasText;--accent:Highlight;--ff-base:Canvas;--ff-panel:Canvas;--ff-ink:CanvasText;--ff-muted:CanvasText;background:Canvas!important;color:CanvasText!important}.sop-foundation.sop-bookend-counter.sop-bookend-counter .ff-stepper,.sop-foundation.sop-bookend-counter.sop-bookend-counter .ff-number-face,.sop-foundation.sop-bookend-counter.sop-bookend-counter :is(input,button){background:Canvas!important;color:ButtonText!important;border-color:ButtonText!important;box-shadow:none!important}.sop-foundation.sop-bookend-counter.sop-bookend-counter .ff-stepper>button{border:1px solid ButtonText!important}.sop-foundation.sop-bookend-counter.sop-bookend-counter .ff-stepper::before,.sop-foundation.sop-bookend-counter.sop-bookend-counter .ff-stepper::after,.sop-foundation.sop-bookend-counter.sop-bookend-counter .ff-number-face::before,.sop-foundation.sop-bookend-counter.sop-bookend-counter .ff-number-face::after{display:none!important}}
-
-.sop-foundation.sop-bookend-counter.sop-bookend-counter{color-scheme:light}
-.sop-foundation.sop-bookend-counter.sop-bookend-counter .ff-stepper{box-shadow:none;overflow:visible}
-.sop-foundation.sop-bookend-counter.sop-bookend-counter [data-number],.sop-foundation.sop-bookend-counter.sop-bookend-counter [data-number-hint]{direction:ltr;unicode-bidi:isolate}
-.sop-foundation.sop-bookend-counter.sop-bookend-counter .ff-stepper::before,.sop-foundation.sop-bookend-counter.sop-bookend-counter .ff-stepper::after,.sop-foundation.sop-bookend-counter.sop-bookend-counter .ff-number-face::before,.sop-foundation.sop-bookend-counter.sop-bookend-counter .ff-number-face::after,.sop-foundation.sop-bookend-counter.sop-bookend-counter .ff-stepper>button::before,.sop-foundation.sop-bookend-counter.sop-bookend-counter .ff-stepper>button::after{content:"";position:absolute;z-index:-1;pointer-events:none;display:none}
-.sop-foundation.sop-bookend-counter.sop-bookend-counter .ff-number-face{max-width:none}
-@media(forced-colors:active){.sop-foundation.sop-bookend-counter.sop-bookend-counter .ff-stepper>button::before,.sop-foundation.sop-bookend-counter.sop-bookend-counter .ff-stepper>button::after{display:none!important}.sop-foundation.sop-bookend-counter.sop-bookend-counter .ff-number-face{clip-path:none!important;mask:none!important}}
-
-.sop-foundation.sop-bookend-counter.sop-bookend-counter{--paper:#f3ecdf;--ink:#735538;--muted:#987e61;--accent:#a78356;--edge:#d6bd97}
-.sop-foundation.sop-bookend-counter.sop-bookend-counter .ff-stepper{gap:0;padding:18px 0}
-.sop-foundation.sop-bookend-counter.sop-bookend-counter .ff-stepper>button{height:142px;border-radius:8px 0 0 8px;background:#c49d6c;color:#fff8e9;border-top:6px solid #e5c9a0;border-bottom:8px solid #997444;border-inline-end:6px solid #a67e4c}
-.sop-foundation.sop-bookend-counter.sop-bookend-counter .ff-stepper>button:last-child{border-radius:0 8px 8px 0;border-inline-end:0;border-inline-start:6px solid #a67e4c}
-.sop-foundation.sop-bookend-counter.sop-bookend-counter .ff-number-face{min-height:126px;background:#fff8e8;border-top:6px solid #eedfc6;border-bottom:8px solid #ceb996;padding:20px 12px;margin:0}
-@container(max-width:280px){.sop-foundation.sop-bookend-counter.sop-bookend-counter .ff-number-face{margin-bottom:10px}.sop-foundation.sop-bookend-counter.sop-bookend-counter .ff-stepper>button{height:58px}}
-
-/* 主担当の実像接点/読字確認2 */
-.sop-foundation.sop-bookend-counter.sop-bookend-counter .ff-unit{letter-spacing:.03em}
-
-/* 明るい木のnative増減記号は白文字にせず、素材上で読み取る。 */
-.sop-foundation.sop-bookend-counter.sop-bookend-counter .ff-stepper>button{color:#392716}
-
-/* 第三者3への接合/主形調整4 */
-
-@container(max-width:280px){.sop-foundation.sop-bookend-counter.sop-bookend-counter .ff-number-face{margin-bottom:0}}
-
-.sop-foundation.sop-bookend-counter.sop-bookend-counter .ff-stepper{grid-template-columns:44px minmax(0,1fr) 44px;gap:0;align-items:center}
-.sop-foundation.sop-bookend-counter.sop-bookend-counter .ff-number-face{grid-column:2;grid-row:1;width:100%;margin:0;padding:18px 3px;min-height:120px}
-.sop-foundation.sop-bookend-counter.sop-bookend-counter .ff-stepper>button[data-adjust="-1"]{grid-column:1;grid-row:1}.sop-foundation.sop-bookend-counter.sop-bookend-counter .ff-stepper>button[data-adjust="1"]{grid-column:3;grid-row:1}
-.sop-foundation.sop-bookend-counter.sop-bookend-counter .ff-stepper>button{height:136px}.sop-foundation.sop-bookend-counter.sop-bookend-counter [data-number]{font-size:clamp(22px,8cqi,34px)}.sop-foundation.sop-bookend-counter.sop-bookend-counter .ff-unit{font-size:10px;letter-spacing:0}
-
-@media(forced-colors:none){
-.sop-foundation.sop-bookend-counter.sop-bookend-counter{--ink:#60472d;--muted:#725c42}
-}
+.sop-foundation.sop-bookend-counter{--ff-base:#f6efdf;--ff-ink:#342927;--ff-muted:color-mix(in srgb,#342927 76%,#f6efdf);--ff-accent:#ad4327;--ff-line:color-mix(in srgb,#342927 24%,#f6efdf);--ff-panel:color-mix(in srgb,#342927 8%,#f6efdf);background:var(--ff-base);padding:18px;border-radius:16px;overflow-wrap:anywhere}
+.sop-foundation.sop-bookend-counter .ff-eyebrow,.sop-foundation.sop-bookend-counter .ff-description:empty{display:none}
+.sop-foundation.sop-bookend-counter .ff-stepper{align-items:center;border:0;border-radius:0;box-shadow:none;gap:6px}
+.sop-foundation.sop-bookend-counter .ff-stepper>button{border-radius:50%;height:46px;width:46px;color:var(--ff-ink);border:1px solid var(--ff-line)}
+.sop-foundation.sop-bookend-counter .ff-stepper>button:hover:enabled{background:var(--ff-accent);color:var(--ff-base)}
+.sop-foundation.sop-bookend-counter .ff-number-face{border:0}
+.sop-foundation.sop-bookend-counter [data-number]{font:500 46px/1.05 Arial,sans-serif;letter-spacing:-.045em;color:var(--ff-ink);font-variant-numeric:tabular-nums}
+.sop-foundation.sop-bookend-counter [data-unit]{font-size:10px}
+.sop-foundation.sop-bookend-counter .ff-scale i.needle{background:var(--ff-ink);opacity:1}
+.sop-foundation.sop-bookend-counter [data-number-hint]{margin:6px 0 0}
+.sop-foundation.sop-bookend-counter:focus-within .ff-heading{color:var(--ff-accent)}
+.sop-foundation.sop-bookend-counter .ff-stepper>button{border-radius:6px;height:72px}
+.sop-foundation.sop-bookend-counter [data-number]{font:italic 52px Georgia,serif}
+.sop-foundation.sop-bookend-counter .ff-scale{border-bottom:1px solid var(--ff-line);align-items:flex-end;padding-bottom:6px}
+.sop-foundation.sop-bookend-counter .ff-scale i{height:40px;width:3%;transform:translateY(calc(-9px*var(--near))) rotate(calc((1 - var(--near))*9deg));border-radius:1px 4px 1px 1px}

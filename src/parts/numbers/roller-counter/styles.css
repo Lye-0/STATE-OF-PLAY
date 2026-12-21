@@ -1,14 +1,17 @@
 @import "../../../shared/foundation/base.css";
-/* 円筒の曲率を一つの陰影で見せ、輪郭を薄くしたローラーカウンター。 */
+@media(prefers-reduced-motion:reduce){.sop-roller-counter *{transition:none!important}}
+@media(forced-colors:active){.sop-roller-counter button{border:1px solid ButtonText}}
 
-.sop-foundation.sop-roller-counter{--ff-accent:#d5dbca;--ff-ink:#e7ebe2;--ff-base:#1d2926;--ff-line:#6a7c70;--ff-muted:#b3c0b3}
-.sop-foundation.sop-roller-counter .ff-stepper{border:1px solid #687c6d;border-radius:32px;background:#1a2823;padding:7px;gap:8px;box-shadow:inset 0 1px #d9e6d322,0 6px 14px #0002}
-.sop-foundation.sop-roller-counter .ff-stepper>button{width:40px;min-height:58px;border:0;border-radius:24px;background:linear-gradient(90deg,#293c30,#4d6250 50%,#293c30);color:#e1e6d6;box-shadow:inset 1px 0 #b8cbaa44}
-.sop-foundation.sop-roller-counter .ff-number-face{border:0;border-radius:16px;background:linear-gradient(#172820,#354b3a 40%,#354b3a 60%,#172820);box-shadow:inset 0 7px 10px #0003;padding:12px}
-.sop-foundation.sop-roller-counter [data-number]{font:32px/1.1 Georgia,serif;color:#eef1e3}
-.sop-foundation.sop-roller-counter .ff-stepper>button:hover{background:linear-gradient(90deg,#354d3c,#65795c 50%,#354d3c)}
-
-.sop-foundation.sop-roller-counter:focus-visible,.sop-foundation.sop-roller-counter :is(button,a,input,textarea,select):focus-visible{outline:2px solid var(--sop-focus,#b8dacb);outline-offset:3px}
-@media(prefers-reduced-motion:reduce){.sop-foundation.sop-roller-counter,.sop-foundation.sop-roller-counter *,.sop-foundation.sop-roller-counter::before,.sop-foundation.sop-roller-counter::after,.sop-foundation.sop-roller-counter *::before,.sop-foundation.sop-roller-counter *::after{transition:none!important;animation:none!important}}
-.sop-foundation.sop-roller-counter[data-sop-paused] *,.sop-foundation.sop-roller-counter[data-paused=true] *,.sop-foundation.sop-roller-counter[data-wb-paused=true] *{animation-play-state:paused!important;transition:none!important}
-@media(forced-colors:active){.sop-foundation.sop-roller-counter{color:CanvasText;background:Canvas;border:1px solid CanvasText;box-shadow:none}.sop-foundation.sop-roller-counter :is(button,input,a):focus-visible{outline:2px solid Highlight}.sop-foundation.sop-roller-counter::before,.sop-foundation.sop-roller-counter::after{forced-color-adjust:auto}}
+.sop-foundation.sop-roller-counter{--ff-base:#152a24;--ff-ink:#f4efd8;--ff-muted:color-mix(in srgb,#f4efd8 76%,#152a24);--ff-accent:#bfd684;--ff-line:color-mix(in srgb,#f4efd8 24%,#152a24);--ff-panel:color-mix(in srgb,#f4efd8 8%,#152a24);background:var(--ff-base);padding:18px;border-radius:16px;overflow-wrap:anywhere}
+.sop-foundation.sop-roller-counter .ff-eyebrow,.sop-foundation.sop-roller-counter .ff-description:empty{display:none}
+.sop-foundation.sop-roller-counter .ff-stepper{align-items:center;border:0;border-radius:0;box-shadow:none;gap:6px}
+.sop-foundation.sop-roller-counter .ff-stepper>button{border-radius:50%;height:46px;width:46px;color:var(--ff-ink);border:1px solid var(--ff-line)}
+.sop-foundation.sop-roller-counter .ff-stepper>button:hover:enabled{background:var(--ff-accent);color:var(--ff-base)}
+.sop-foundation.sop-roller-counter .ff-number-face{border:0}
+.sop-foundation.sop-roller-counter [data-number]{font:500 46px/1.05 Arial,sans-serif;letter-spacing:-.045em;color:var(--ff-ink);font-variant-numeric:tabular-nums}
+.sop-foundation.sop-roller-counter [data-unit]{font-size:10px}
+.sop-foundation.sop-roller-counter .ff-scale i.needle{background:var(--ff-ink);opacity:1}
+.sop-foundation.sop-roller-counter [data-number-hint]{margin:6px 0 0}
+.sop-foundation.sop-roller-counter:focus-within .ff-heading{color:var(--ff-accent)}
+.sop-foundation.sop-roller-counter{display:flex;flex-direction:column}.sop-foundation.sop-roller-counter .ff-scale{order:-1;margin-bottom:8px}
+.sop-foundation.sop-roller-counter .ff-scale i{width:3%;height:38px;background:linear-gradient(#fff1,currentColor 35%,currentColor 65%,#0003);border-radius:100%;transform:scaleY(calc(.55 + .45*var(--near)))}

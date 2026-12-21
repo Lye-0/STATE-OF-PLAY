@@ -1,5 +1,5 @@
 import {createCore,heading,syncHeading,q,escape,svg,uniqueId,type FoundationConfig,type FoundationOptions,type FoundationController} from '../core.ts';
-import {accepted} from '../upload.ts';
+import {accepted,fileSize} from '../upload.ts';
 import {continuumArt} from './art.ts';
 export function renderUpload(o:FoundationOptions):string {
   return heading(o)+`<div class="ff-dropzone ct-intake" data-drop><input type="file" data-upload aria-label="${escape(o.label??'ファイル選択')}"><div class="ct-intake-scene" aria-hidden="true"></div><div class="ct-intake-copy"><strong data-intake-label>${escape(o.placeholder??'ファイルを迎え入れる')}</strong><span>ドロップ、またはクリックして選択</span></div><small data-upload-limits></small><span class="ct-intake-corners" aria-hidden="true"></span></div><div class="ct-file-summary"><span data-file-summary>ファイル未選択</span><span>LOCAL ONLY</span></div><ul class="ff-upload-files" data-upload-files aria-label="選択したファイル"></ul><p class="ff-upload-errors" data-upload-error role="status"></p>`;
@@ -29,13 +29,13 @@ export function mountUpload(root:HTMLElement,config:FoundationConfig,options:Fou
     }
     error.textContent=errors.join(' ');
     // A rejected single-file selection must not erase an already valid selection.
-    if(!o.multiple&&!next.length&&errors.length){c.sync('value');return;}
+    if(!files.length||!o.multiple&&!next.length){c.sync('value');return;}
     c.send(next);art.pulse();
   }
   function newRow(file:File):HTMLElement {
     const row=document.createElement('li');row.className='ct-file-row';
     if(/^image\/(png|jpeg|webp|gif|avif)$/.test(file.type))urls.set(file,URL.createObjectURL(file));
-    row.innerHTML=`<span class="ff-file-preview">${urls.has(file)?`<img src="${escape(urls.get(file))}" alt="">`:svg('file')}</span><span class="ct-file-copy"><strong>${escape(file.name)}</strong><small>${Math.ceil(file.size/1024)} KB · 未送信</small></span><button type="button" data-file-remove aria-label="${escape(file.name)} を削除">${svg('close')}</button>`;
+    row.innerHTML=`<span class="ff-file-preview">${urls.has(file)?`<img src="${escape(urls.get(file))}" alt="">`:svg('file')}</span><span class="ct-file-copy"><strong>${escape(file.name)}</strong><small>${fileSize(file.size)} · 未送信</small></span><button type="button" data-file-remove aria-label="${escape(file.name)} を削除">${svg('close')}</button>`;
     return row;
   }
   c.sync=reason=>{
@@ -44,7 +44,7 @@ export function mountUpload(root:HTMLElement,config:FoundationConfig,options:Fou
     if(o.name)input.name=o.name;else input.removeAttribute('name');
     input.setAttribute('aria-label',o.label??'ファイル選択');
     q(root,'[data-intake-label]').textContent=o.placeholder??'ファイルを迎え入れる';
-    q(root,'[data-upload-limits]').textContent=`${o.accept||'すべての形式'} · 最大 ${Math.round((o.maxBytes??10*1024*1024)/1024/1024*10)/10} MB / FILE`;
+    q(root,'[data-upload-limits]').textContent=`${o.accept||'すべての形式'} · 最大 ${fileSize(o.maxBytes??10*1024*1024)} / FILE`;
     for(const [file,row]of rows)if(!files.includes(file)){row.remove();rows.delete(file);const url=urls.get(file);if(url){URL.revokeObjectURL(url);urls.delete(file);}}
     files.forEach((file,i)=>{
       let row=rows.get(file);if(!row){row=newRow(file);rows.set(file,row);}
@@ -53,14 +53,14 @@ export function mountUpload(root:HTMLElement,config:FoundationConfig,options:Fou
     });
     // Keep the native FormData in sync with removals, API updates and drag/drop.
     try{const transfer=new DataTransfer();files.forEach(file=>transfer.items.add(file));input.files=transfer.files;}catch{/* Consumers can always use getData()/onDataChange. */}
-    q(root,'[data-file-summary]').textContent=files.length?`${files.length} ファイルを選択`:'ファイル未選択';
+    q(root,'[data-file-summary]').textContent=files.length?`${files.length} ファイルを選択 · ${fileSize(files.reduce((sum,f)=>sum+f.size,0))}`:'ファイル未選択';
     root.dataset.hasFiles=String(files.length>0);art.files(files.length);
     if(reason==='reset'){error.textContent='';dragDepth=0;}
     if(files.length!==previousCount&&reason!=='initial')art.pulse();previousCount=files.length;
     if(o.disabled||o.readOnly)dragDepth=0;mood();
   };
   c.on(input,'change',()=>add(Array.from(input.files??[])));
-  c.on(list,'click',event=>{if(c.options.disabled||c.options.readOnly)return;const button=(event.target as Element).closest<HTMLElement>('[data-file-remove]');if(button){const index=Number(button.dataset.fileRemove);c.send(selected().filter((_,i)=>i!==index));input.focus();}});
+  c.on(list,'click',event=>{if(c.options.disabled||c.options.readOnly)return;const button=(event.target as Element).closest<HTMLElement>('[data-file-remove]');if(button){error.textContent='';const index=Number(button.dataset.fileRemove);c.send(selected().filter((_,i)=>i!==index));input.focus();}});
   c.on(zone,'pointerenter',()=>{hover=true;mood();});c.on(zone,'pointerleave',()=>{hover=false;mood();});
   c.on(input,'focus',()=>{focused=true;mood();});c.on(input,'blur',()=>{focused=false;mood();});
   c.on(zone,'dragenter',event=>{event.preventDefault();if(c.options.disabled||c.options.readOnly)return;dragDepth++;mood();});

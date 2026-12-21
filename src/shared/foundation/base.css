@@ -306,3 +306,38 @@
 @media(prefers-reduced-motion:reduce){
  .sop-foundation[data-foundation=datepickers] .ff-month-index,.sop-foundation[data-foundation=datepickers] [data-open-face] *{transition:none;animation:none}
 }
+
+/* Numeric instruments. The hit plane stays fixed while the marks move. */
+.sop-foundation .ff-scale{display:flex;position:relative;align-items:center;justify-content:space-between;height:64px;padding:0 8px;color:var(--ff-accent);isolation:isolate}
+.sop-foundation .ff-scale i{display:block;flex:none;width:2%;height:22px;background:currentColor;opacity:.24;transition:transform .28s cubic-bezier(.2,.75,.2,1),opacity .18s,background-color .2s}
+.sop-foundation .ff-scale i.lit{opacity:.85}
+.sop-foundation .ff-scale i.needle{opacity:1}
+.sop-foundation .ff-scale input[type=range]{position:absolute;margin:0;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:3}
+.sop-foundation .ff-scale:has(input:focus-visible){outline:2px solid currentColor;outline-offset:2px}
+.sop-foundation .ff-scale:has(input:disabled){opacity:.55}
+.sop-foundation .ff-scale input:disabled{cursor:default}
+.sop-foundation .ff-scale:active i{transition-duration:80ms}
+.sop-foundation[data-foundation=numbers] [data-number-hint]{font-size:11px;overflow-wrap:anywhere;line-height:1.6}
+.sop-foundation[data-foundation=numbers] [data-unit]{max-width:100%;overflow-wrap:anywhere}
+.sop-foundation[data-foundation=numbers] [data-adjust]:enabled:active{box-shadow:inset 0 2px 6px #0003}
+@media(forced-colors:active){.sop-foundation .ff-scale i{visibility:hidden}.sop-foundation .ff-scale input[type=range]{opacity:1}}
+@media(prefers-reduced-motion:reduce){.sop-foundation .ff-scale i{transition:none}}
+
+.sop-foundation[data-foundation=uploads] .ff-receipt:not(:empty){margin:16px 0 8px;font:500 12px/1.6 system-ui;font-variant-numeric:tabular-nums}
+.sop-foundation[data-foundation=uploads] [data-drop]:has(input:focus-visible){outline:2px solid currentColor;outline-offset:3px}
+.sop-foundation[data-foundation=uploads] :is([data-upload-limits],[data-upload-error],.ff-heading,.ff-dropzone strong){overflow-wrap:anywhere;min-width:0;max-width:100%}
+.sop-foundation[data-foundation=uploads] [data-upload-limits]{font-size:10px;line-height:1.6}
+.sop-foundation[data-foundation=uploads] [data-upload-files] li{min-width:0}
+.sop-foundation[data-foundation=uploads] [data-upload-files] li strong{font-size:12px;line-height:1.5;white-space:normal;overflow-wrap:anywhere}
+.sop-foundation[data-foundation=uploads] [data-upload-files] li small{font-size:10px;overflow-wrap:anywhere}
+.sop-foundation[data-foundation=uploads] [data-upload-files] button{flex:none;min-width:34px;min-height:34px;display:grid;place-items:center;transition:background-color .2s}
+.sop-foundation[data-foundation=uploads] [data-file-remove]:enabled:is(:hover,:focus-visible){background:color-mix(in srgb,currentColor 12%,transparent);border-radius:50%}
+.sop-foundation[data-foundation=uploads] [data-upload-error]:not(:empty){color:var(--ff-ink);padding:6px 10px;border-inline-start:3px solid #de735b;font-size:12px}
+.sop-foundation[data-foundation=uploads] [data-upload]:disabled{cursor:not-allowed}
+.sop-foundation[data-foundation=uploads] .ff-upload-symbol svg{transition:translate .26s ease-out}
+.sop-foundation[data-foundation=uploads] [data-drop]:is(:hover,:focus-within,[data-dragging=true]):has(input:enabled) .ff-upload-symbol svg{translate:0 -4px}
+.sop-foundation[data-foundation=uploads] [data-drop]:active .ff-upload-symbol svg{translate:0 2px}
+@media(prefers-reduced-motion:reduce){.sop-foundation[data-foundation=uploads] .ff-upload-symbol svg{transition:none;translate:none!important}}
+.sop-foundation[data-foundation=uploads] .ff-dropzone:has(.ff-upload-symbol) [data-upload-limits]{overflow-wrap:anywhere}
+.sop-foundation[data-foundation=uploads] .ff-receipt:empty{display:none}
+.sop-foundation[data-foundation=uploads] .ff-upload-files button svg{pointer-events:none}
