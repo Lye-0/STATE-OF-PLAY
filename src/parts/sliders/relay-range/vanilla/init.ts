@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "relay-range",
   "kind": "sliders",
   "variant": "relay",
-  "label": "値を、ちょうどよく。",
+  "label": "信号強度",
   "description": "",
   "defaultValue": 62,
   "min": 0,

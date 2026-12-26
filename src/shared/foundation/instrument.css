@@ -1,0 +1,241 @@
+.sop-foundation[data-foundation='sliders']:where(:not(.sop-resonance, .lgc-root, .sop-drive-range)) {
+  --handle: 28px;
+  --knob: var(--ff-accent);
+  --round: 50%;
+  --track: 4px;
+  background: var(--ff-panel);
+  color: var(--ff-ink);
+  border: 1px solid var(--ff-line);
+  padding: clamp(15px, 5%, 26px);
+  border-radius: var(--ff-radius);
+  overflow-wrap: anywhere;
+  container-type: inline-size;
+  font-variant-numeric: tabular-nums;
+}
+.sop-foundation[data-foundation='sliders']:where(:not(.sop-resonance, .lgc-root, .sop-drive-range)) .ff-heading {
+  font-size: 14px;
+  letter-spacing: 0.03em;
+}
+.sop-foundation[data-foundation='sliders']:where(:not(.sop-resonance, .lgc-root, .sop-drive-range)) .ff-eyebrow {
+  font-size: 9px;
+  letter-spacing: 0.12em;
+}
+.sop-foundation[data-foundation='sliders']:where(:not(.sop-resonance, .lgc-root, .sop-drive-range)) .ff-reading {
+  margin: 0;
+  letter-spacing: -0.045em;
+  line-height: 1.18;
+  font-size: clamp(26px, 13cqi, 48px);
+  flex-wrap: wrap;
+  color: var(--ff-ink);
+}
+.sop-foundation[data-foundation='sliders']:where(:not(.sop-resonance, .lgc-root, .sop-drive-range))
+  .ff-reading
+  small {
+  font-size: 13px;
+}
+.sop-foundation[data-foundation='sliders']:where(:not(.sop-resonance, .lgc-root, .sop-drive-range)) .ff-slider {
+  margin: 10px 0 4px;
+  direction: ltr;
+  height: var(--depth, 46px);
+}
+.sop-foundation[data-foundation='sliders']:where(:not(.sop-resonance, .lgc-root, .sop-drive-range)) .ff-rail,
+.sop-foundation[data-foundation='sliders']:where(:not(.sop-resonance, .lgc-root, .sop-drive-range)) .ff-score {
+  position: absolute;
+  inset-inline: calc(var(--handle) / 2);
+  top: 50%;
+  height: var(--track);
+  translate: 0 -50%;
+  border: none;
+  background: var(--ff-line);
+  box-shadow: none;
+}
+.sop-foundation[data-foundation='sliders']:where(:not(.sop-resonance, .lgc-root, .sop-drive-range)) .ff-fill {
+  background: var(--ff-accent);
+  box-shadow: none;
+}
+.sop-foundation[data-foundation='sliders']:where(:not(.sop-resonance, .lgc-root, .sop-drive-range)) .ff-ticks {
+  display: none;
+}
+.sop-foundation[data-foundation='sliders']:where(:not(.sop-resonance, .lgc-root, .sop-drive-range)) .ff-score {
+  background: none;
+  height: 0;
+  pointer-events: none;
+}
+.sop-foundation[data-foundation='sliders']:where(:not(.sop-resonance, .lgc-root, .sop-drive-range)) .ff-score i {
+  position: absolute;
+  left: calc(100% * var(--x));
+  width: var(--stroke, 2px);
+  height: var(--length, 40px);
+  translate: -50% -50%;
+  background: var(--ff-line);
+  border-radius: 6px;
+  transition:
+    transform 0.26s cubic-bezier(0.22, 0.8, 0.3, 1),
+    background-color 0.15s;
+  transform-origin: var(--pivot, center);
+}
+.sop-foundation[data-foundation='sliders']:where(:not(.sop-resonance, .lgc-root, .sop-drive-range)) .ff-score .on {
+  background: var(--ff-accent);
+}
+.sop-foundation[data-foundation='sliders']:where(:not(.sop-resonance, .lgc-root, .sop-drive-range))
+  .ff-slider:active
+  i {
+  transition-duration: 90ms;
+}
+.sop-foundation[data-foundation='sliders']:where(:not(.sop-resonance, .lgc-root, .sop-drive-range))
+  .ff-slider
+  input[data-range] {
+  height: 100%;
+  padding: 0;
+}
+.sop-foundation[data-foundation='sliders']:where(:not(.sop-resonance, .lgc-root, .sop-drive-range))
+  [data-range]::-webkit-slider-thumb {
+  appearance: none;
+  background: var(--knob);
+  border-radius: var(--round);
+  border: 2px solid var(--ff-panel);
+  width: var(--handle);
+  height: var(--handle);
+  margin-top: calc(8px - var(--handle) / 2);
+  box-shadow:
+    0 0 0 1px var(--ff-accent),
+    0 3px 7px #0002;
+  transition:
+    scale 0.24s,
+    box-shadow 0.2s;
+}
+.sop-foundation[data-foundation='sliders']:where(:not(.sop-resonance, .lgc-root, .sop-drive-range))
+  [data-range]::-moz-range-thumb {
+  box-sizing: border-box;
+  background: var(--knob);
+  border-radius: var(--round);
+  border: 2px solid var(--ff-panel);
+  width: var(--handle);
+  height: var(--handle);
+  box-shadow: 0 0 0 1px var(--ff-accent);
+  transition: scale 0.24s;
+}
+.sop-foundation[data-foundation='sliders']:where(:not(.sop-resonance, .lgc-root, .sop-drive-range))
+  .ff-slider:hover
+  input:enabled::-webkit-slider-thumb {
+  scale: 1.08;
+}
+.sop-foundation[data-foundation='sliders']:where(:not(.sop-resonance, .lgc-root, .sop-drive-range))
+  .ff-slider:active
+  input:enabled::-webkit-slider-thumb {
+  scale: 0.94;
+}
+.sop-foundation[data-foundation='sliders']:where(:not(.sop-resonance, .lgc-root, .sop-drive-range))
+  .ff-slider:hover
+  input:enabled::-moz-range-thumb {
+  scale: 1.08;
+}
+.sop-foundation[data-foundation='sliders']:where(:not(.sop-resonance, .lgc-root, .sop-drive-range))
+  .ff-slider:active
+  input:enabled::-moz-range-thumb {
+  scale: 0.94;
+}
+.sop-foundation[data-foundation='sliders']:where(:not(.sop-resonance, .lgc-root, .sop-drive-range)) .ff-scale {
+  font-size: 11px;
+  letter-spacing: 0;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.sop-foundation[data-foundation='sliders']:where(:not(.sop-resonance, .lgc-root, .sop-drive-range))
+  .ff-scale
+  [data-step] {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sop-foundation[data-foundation='sliders']:where(:not(.sop-resonance, .lgc-root, .sop-drive-range)) .ff-score i {
+    transition: none;
+  }
+  .sop-foundation[data-foundation='sliders']:where(:not(.sop-resonance, .lgc-root, .sop-drive-range))
+    [data-range]::-webkit-slider-thumb {
+    transition: none;
+  }
+  .sop-foundation[data-foundation='sliders']:where(:not(.sop-resonance, .lgc-root, .sop-drive-range))
+    [data-range]::-moz-range-thumb {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .sop-foundation[data-foundation='sliders']:where(:not(.sop-resonance, .lgc-root, .sop-drive-range)) .ff-score {
+    display: none;
+  }
+  .sop-foundation[data-foundation='sliders']:where(:not(.sop-resonance, .lgc-root, .sop-drive-range)) .ff-rail {
+    outline: 1px solid CanvasText;
+  }
+  .sop-foundation[data-foundation='sliders']:where(:not(.sop-resonance, .lgc-root, .sop-drive-range))
+    [data-range]::-webkit-slider-thumb {
+    background: Highlight;
+    forced-color-adjust: none;
+  }
+}
+/* Side-by-side readouts leave the entire lower edge available for touch. */
+.sop-foundation[data-foundation='sliders']:where(:not(.sop-drive-range, .lgc-root)) .ff-eyebrow {
+  display: none;
+}
+.sop-foundation[data-foundation='sliders']:is(
+    .sop-caliper-jaw-range,
+    .sop-fader-strip-range,
+    .sop-gutter-light-range,
+    .sop-compact-range,
+    .sop-essential-range,
+    .sop-labeled-track-range,
+    .sop-shuttle-range,
+    .sop-tape-measure-range,
+    .sop-vernier-range,
+    .sop-wheel-guide-range
+  ) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, auto);
+  align-items: center;
+  column-gap: 10px;
+}
+.sop-foundation[data-foundation='sliders']:where(:not(.sop-drive-range, .lgc-root))
+  :is(.ff-description, .ff-slider, .ff-scale) {
+  grid-column: 1/-1;
+}
+.sop-foundation[data-foundation='sliders']:where(:not(.sop-drive-range, .lgc-root)) .ff-description:empty {
+  display: none;
+}
+.sop-foundation[data-foundation='sliders']:where(:not(.sop-drive-range, .lgc-root)) .ff-heading {
+  margin-bottom: 5px;
+}
+.sop-foundation[data-foundation='sliders']:where(:not(.sop-drive-range, .lgc-root)) .ff-reading {
+  max-width: 100%;
+  min-width: 0;
+}
+.sop-foundation[data-foundation='sliders']:where(:not(.sop-drive-range, .lgc-root)) .ff-description:not(:empty) {
+  grid-row: 2;
+}
+@container (max-width:260px) {
+  .sop-foundation[data-foundation='sliders']:where(:not(.sop-drive-range, .lgc-root)) .ff-reading[data-reading] {
+    font-size: 23px;
+  }
+}
+/* Local deformation never translates the native hit rectangle. */
+@media (prefers-reduced-motion: no-preference) {
+  .sop-foundation[data-foundation='sliders'] .ff-score i {
+    transition-property: transform, background-color, scale, rotate;
+  }
+  .sop-foundation:is(.sop-caliper-jaw-range, .sop-vernier-range, .sop-tape-measure-range)
+    .ff-slider:is(:hover, :focus-within)
+    i {
+    scale: 1 calc(1 + 0.38 * var(--near));
+  }
+  .sop-foundation:is(
+      .sop-suspension-range,
+      .sop-fader-strip-range,
+      .sop-ribbon-pull-range,
+      .sop-stacked-disc-range
+    )
+    .ff-slider:active
+    i {
+    scale: 1 calc(1 - 0.45 * var(--near));
+  }
+  .sop-foundation:is(.sop-compass-notch-range, .sop-pendulum-seat-range) .ff-slider:active i {
+    rotate: calc(12deg * var(--near));
+  }
+}

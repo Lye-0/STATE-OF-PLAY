@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "stone-inlay-range",
   "kind": "sliders",
   "variant": "essential",
-  "label": "値を、ちょうどよく。",
+  "label": "溝の深さ",
   "description": "",
   "defaultValue": 62,
   "min": 0,

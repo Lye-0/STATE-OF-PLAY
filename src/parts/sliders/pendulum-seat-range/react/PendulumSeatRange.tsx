@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "pendulum-seat-range",
   "kind": "sliders",
   "variant": "essential",
-  "label": "値を、ちょうどよく。",
+  "label": "振り幅",
   "description": "",
   "defaultValue": 62,
   "min": 0,

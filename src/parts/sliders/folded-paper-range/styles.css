@@ -1,36 +1,11 @@
 @import "../../../shared/foundation/base.css";
-/* 二つの折面と中心の折返しが、一本の軌道を跨ぐ紙のスライダー。元の折紙のつまみを残し、左の明るい面と右の厚い影の面を別の折れ方向へ合わせる。中心の細い返しと下端の折れを接点へ置き、文字とnativeの操作を固定する。 */
-
-.sop-foundation.sop-folded-paper-range.sop-folded-paper-range{--ff-base:var(--surface);--ff-panel:var(--paper);--ff-ink:var(--ink);--ff-muted:var(--muted);--ff-accent:var(--accent);--ff-accent2:var(--accent);--ff-line:var(--edge);--ff-radius:0px;color:var(--ink);color-scheme:light;max-width:min(100%,380px);min-width:0;padding:22px;background:var(--surface);border:0;box-shadow:none;box-sizing:border-box;overflow-wrap:anywhere}
-.sop-foundation.sop-folded-paper-range.sop-folded-paper-range,.sop-foundation.sop-folded-paper-range.sop-folded-paper-range *,.sop-foundation.sop-folded-paper-range.sop-folded-paper-range *::before,.sop-foundation.sop-folded-paper-range.sop-folded-paper-range *::after{box-sizing:border-box}
-.sop-foundation.sop-folded-paper-range.sop-folded-paper-range .ff-heading{font:14px/1.5 Arial,"Yu Gothic",sans-serif}
-.sop-foundation.sop-folded-paper-range.sop-folded-paper-range .ff-eyebrow{display:none}
-.sop-foundation.sop-folded-paper-range.sop-folded-paper-range .ff-reading{font:46px/1.3 ui-monospace,monospace;margin:18px 0;color:var(--ink)}
-.sop-foundation.sop-folded-paper-range.sop-folded-paper-range .ff-reading small{font-size:12px}
-.sop-foundation.sop-folded-paper-range.sop-folded-paper-range .ff-slider{height:72px;margin:5px 0 12px}
-.sop-foundation.sop-folded-paper-range.sop-folded-paper-range .ff-rail{left:calc(var(--renewal-thumb-width)/2);right:calc(var(--renewal-thumb-width)/2);top:33px;height:6px;background:var(--edge);border:0;border-radius:0;box-shadow:none;overflow:visible}
-.sop-foundation.sop-folded-paper-range.sop-folded-paper-range .ff-fill{background:var(--accent);border-radius:0;box-shadow:none}
-.sop-foundation.sop-folded-paper-range.sop-folded-paper-range .ff-ticks{display:none}
-.sop-foundation.sop-folded-paper-range.sop-folded-paper-range .ff-rail::before,.sop-foundation.sop-folded-paper-range.sop-folded-paper-range .ff-rail::after{position:absolute;pointer-events:none;content:"";display:none}
-.sop-foundation.sop-folded-paper-range.sop-folded-paper-range [data-range]{height:72px;background:transparent;border:0}
-.sop-foundation.sop-folded-paper-range.sop-folded-paper-range [data-range]::-webkit-slider-thumb{width:var(--renewal-thumb-width);height:44px;margin-top:-14px;border:0;box-shadow:none;background:var(--paper);border-radius:0;transition:none}
-.sop-foundation.sop-folded-paper-range.sop-folded-paper-range [data-range]:active::-webkit-slider-thumb{box-shadow:none}
-.sop-foundation.sop-folded-paper-range.sop-folded-paper-range [data-range]::-moz-range-thumb{width:var(--renewal-thumb-width);height:44px;border:0;box-shadow:none;background:var(--paper);border-radius:0;transition:none}
-.sop-foundation.sop-folded-paper-range.sop-folded-paper-range .ff-scale{font:11px/1.5 Consolas,monospace;color:var(--muted);gap:8px;letter-spacing:0;flex-wrap:wrap}
-.sop-foundation.sop-folded-paper-range.sop-folded-paper-range .ff-scale [data-step]{opacity:1}
-.sop-foundation.sop-folded-paper-range.sop-folded-paper-range:dir(rtl) .ff-fill{left:calc(100% - var(--ff-end,62%));right:var(--ff-start,0%)}
-.sop-foundation.sop-folded-paper-range.sop-folded-paper-range [hidden]{display:none!important}
-.sop-foundation.sop-folded-paper-range.sop-folded-paper-range [data-range]:focus-visible{outline:2px solid #2878c7;outline-offset:4px}
-@media(prefers-reduced-motion:reduce){.sop-foundation.sop-folded-paper-range.sop-folded-paper-range,.sop-foundation.sop-folded-paper-range.sop-folded-paper-range *{transition:none!important;animation:none!important}}
-@media(forced-colors:active){.sop-foundation.sop-folded-paper-range.sop-folded-paper-range{--surface:Canvas;--paper:Canvas;--ink:CanvasText;--muted:CanvasText;--accent:Highlight;--edge:ButtonText;background:Canvas;color:CanvasText}.sop-foundation.sop-folded-paper-range.sop-folded-paper-range .ff-reading,.sop-foundation.sop-folded-paper-range.sop-folded-paper-range .ff-heading,.sop-foundation.sop-folded-paper-range.sop-folded-paper-range .ff-scale{color:CanvasText}.sop-foundation.sop-folded-paper-range.sop-folded-paper-range .ff-rail{background:ButtonText}.sop-foundation.sop-folded-paper-range.sop-folded-paper-range .ff-fill{background:Highlight}.sop-foundation.sop-folded-paper-range.sop-folded-paper-range .ff-rail::before,.sop-foundation.sop-folded-paper-range.sop-folded-paper-range .ff-rail::after{display:none!important}.sop-foundation.sop-folded-paper-range.sop-folded-paper-range [data-range]{appearance:auto;background:transparent}.sop-foundation.sop-folded-paper-range.sop-folded-paper-range [data-range]::-webkit-slider-thumb{clip-path:none}.sop-foundation.sop-folded-paper-range.sop-folded-paper-range [data-range]::-moz-range-thumb{clip-path:none}}
-
-.sop-foundation.sop-folded-paper-range.sop-folded-paper-range{--surface:#f6eadc;--paper:#f4d5a8;--ink:#664d42;--muted:#967d6a;--accent:#b87758;--edge:#d5b49a;--renewal-thumb-width:44px}
-.sop-foundation.sop-folded-paper-range.sop-folded-paper-range .ff-rail{height:3px;top:35px;background:#d8bea2}
-.sop-foundation.sop-folded-paper-range.sop-folded-paper-range .ff-rail::before{display:block;left:0;right:0;top:-1px;height:1px;background:#af8b68}
-
-.sop-foundation.sop-folded-paper-range.sop-folded-paper-range [data-range]::-webkit-slider-thumb{clip-path:polygon(50% 0,100% 25%,75% 100%,25% 100%,0 25%);background:linear-gradient(90deg,transparent 48%,#fff4d7 48% 51%,transparent 51%),conic-gradient(from 160deg at 50% 42%,#ebc08e 0deg 130deg,#f7d9b0 130deg 310deg,#bf8e66 310deg);}
-.sop-foundation.sop-folded-paper-range.sop-folded-paper-range [data-range]::-moz-range-thumb{clip-path:polygon(50% 0,100% 25%,75% 100%,25% 100%,0 25%);background:linear-gradient(90deg,transparent 48%,#fff4d7 48% 51%,transparent 51%),conic-gradient(from 160deg at 50% 42%,#ebc08e 0deg 130deg,#f7d9b0 130deg 310deg,#bf8e66 310deg);}
-
-@media(forced-colors:active){.sop-foundation.sop-folded-paper-range.sop-folded-paper-range [data-range]::-webkit-slider-thumb{clip-path:none;background:ButtonFace;border-color:ButtonText}.sop-foundation.sop-folded-paper-range.sop-folded-paper-range [data-range]::-moz-range-thumb{clip-path:none;background:ButtonFace;border-color:ButtonText}}
-
-@media(forced-colors:active){.sop-foundation.sop-folded-paper-range.sop-folded-paper-range [data-range]::-webkit-slider-thumb{all:revert;margin-top:0}.sop-foundation.sop-folded-paper-range.sop-folded-paper-range [data-range]::-moz-range-thumb{all:revert;margin:0}}
+@import "../../../shared/foundation/instrument.css";
+/* 折りの間隔に沿って明暗の面が交互に開く */
+.sop-foundation[data-foundation=sliders].sop-folded-paper-range{color-scheme:light;--error:#ae1624;--warning:#864600;--ff-panel:#ffdbad;--ff-ink:#392319;--ff-muted:#694330;--ff-accent:#8d300f;--ff-line:color-mix(in srgb,var(--ff-ink) 18%,var(--ff-panel));--ff-radius:2px}
+.sop-foundation[data-foundation=sliders].sop-folded-paper-range{--score:fold;--depth:94px;--track:0px;--stroke:3.1%;--length:50px;--round:3px}
+.sop-foundation[data-foundation=sliders].sop-folded-paper-range .ff-score i{transform:skewY(calc(24deg * var(--wave))) scaleY(calc(.28 + .7 * var(--near)))}
+.sop-foundation[data-foundation=sliders].sop-folded-paper-range .ff-score i{border-radius:0}
+.sop-foundation[data-foundation=sliders].sop-folded-paper-range .ff-score i:nth-child(odd){opacity:.55}
+.sop-foundation[data-foundation=sliders].sop-folded-paper-range .ff-heading{border-bottom:1px solid;padding-bottom:14px}
+@media(prefers-reduced-motion:reduce){.sop-foundation[data-foundation=sliders].sop-folded-paper-range *{transition:none;animation:none}}
+@media(forced-colors:active){.sop-foundation[data-foundation=sliders].sop-folded-paper-range button{border:1px solid ButtonText}}

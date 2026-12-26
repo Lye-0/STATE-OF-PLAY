@@ -1,6 +1,6 @@
 # Essential Notice — 再現仕様
 
-落ち着いた、汎用性のあるBタイプです。迷わない、基本形。
+輪郭だけの状態印と読みやすい本文。
 
 notify({title, description, tone, duration, actionLabel, onAction})から実際の結果を通知します。架空の保存処理はありません。
 

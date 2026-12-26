@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "wheel-guide-range",
   "kind": "sliders",
   "variant": "essential",
-  "label": "値を、ちょうどよく。",
+  "label": "回転量",
   "description": "",
   "defaultValue": 62,
   "min": 0,

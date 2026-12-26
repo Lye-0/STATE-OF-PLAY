@@ -1,6 +1,6 @@
 # Paper Popover
 
-interactive=falseは説明用tooltip、trueは操作できるpopoverです。表示内容はcontentで変更します。
+印刷の補足を用紙のような明朝で組む。
 
 ## 組み込み
 

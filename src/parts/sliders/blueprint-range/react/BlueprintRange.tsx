@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "blueprint-range",
   "kind": "sliders",
   "variant": "blueprint",
-  "label": "値を、ちょうどよく。",
+  "label": "図面の縮尺",
   "description": "",
   "defaultValue": 62,
   "min": 0,

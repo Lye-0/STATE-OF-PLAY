@@ -8,11 +8,11 @@ const config: FoundationConfig = {
   "id": "margin-bracket-hint",
   "kind": "hints",
   "variant": "essential",
-  "label": "詳しく見る",
+  "label": "余白の基準",
   "description": "",
   "defaultValue": null,
   "interactive": true,
-  "content": "必要な情報を、必要な場所に。選択の前に、意図と使い方を確認できます。"
+  "content": "製本する側には、綴じるための余白を追加します。"
 };
 export type MarginBracketHintProps = FoundationProps;
 /** 裏板から差し出した注釈紙をクリップで留めるヒント。折れた紙端と独立した仕様の付箋で前後を作り、本文は平らな明るい列で読む。 */

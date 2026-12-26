@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "gutter-light-range",
   "kind": "sliders",
   "variant": "essential",
-  "label": "値を、ちょうどよく。",
+  "label": "照明強度",
   "description": "",
   "defaultValue": 62,
   "min": 0,

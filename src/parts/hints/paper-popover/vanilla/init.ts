@@ -4,10 +4,10 @@ const config: FoundationConfig = {
   "id": "paper-popover",
   "kind": "hints",
   "variant": "paper",
-  "label": "詳しく見る",
+  "label": "両面印刷",
   "description": "",
   "defaultValue": null,
   "interactive": false,
-  "content": "必要な情報を、必要な場所に。選択の前に、意図と使い方を確認できます。"
+  "content": "縦長の資料を本のように開く場合は長辺綴じを選びます。"
 };
 export function init(element: HTMLElement, options: FoundationOptions = {}) { return mountHint(element, config, options); }

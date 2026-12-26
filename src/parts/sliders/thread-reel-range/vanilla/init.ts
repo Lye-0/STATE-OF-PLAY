@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "thread-reel-range",
   "kind": "sliders",
   "variant": "essential",
-  "label": "値を、ちょうどよく。",
+  "label": "糸の密度",
   "description": "",
   "defaultValue": 62,
   "min": 0,

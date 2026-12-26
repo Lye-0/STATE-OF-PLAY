@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "lgc-sliders-lens",
   "kind": "sliders",
   "variant": "essential",
-  "label": "値を、ちょうどよく。",
+  "label": "屈折率",
   "description": "",
   "defaultValue": 62,
   "min": 0,

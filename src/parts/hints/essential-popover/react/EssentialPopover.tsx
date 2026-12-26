@@ -8,11 +8,11 @@ const config: FoundationConfig = {
   "id": "essential-popover",
   "kind": "hints",
   "variant": "essential",
-  "label": "詳しく見る",
+  "label": "自動保存",
   "description": "",
   "defaultValue": null,
   "interactive": true,
-  "content": "必要な情報を、必要な場所に。選択の前に、意図と使い方を確認できます。"
+  "content": "入力が止まると変更を保存します。履歴から前の版に戻せます。"
 };
 export type EssentialPopoverProps = FoundationProps;
 /** Essential Popover: Bタイプ。元の外観と、ネイティブ操作を保つ独立したDOM領域。 */

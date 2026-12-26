@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "vernier-range",
   "kind": "sliders",
   "variant": "essential",
-  "label": "値を、ちょうどよく。",
+  "label": "微調整",
   "description": "",
   "defaultValue": 62,
   "min": 0,

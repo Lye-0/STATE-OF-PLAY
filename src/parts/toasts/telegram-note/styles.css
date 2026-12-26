@@ -1,46 +1,10 @@
 @import "../../../shared/foundation/base.css";
-/* 切り取った電報用紙に、読む見出しと電信の端列を組む通知。下線だけの通常通知を廃止し、上下の実抜きの紙端・左右8pxの送り余白・左の点と長線の電信列を作る。見出しを固定した等幅の活字へ揃え、本文は自然に折り返す。 */
-
-.sop-foundation.sop-telegram-note.sop-telegram-note{--paper:#faf0da;--ink:#70543c;--muted:#866c54;--accent:#a98352;--ff-ink:var(--ink);--ff-muted:var(--muted);--ff-panel:var(--paper);--ff-line:#c2a580;--ff-accent:var(--accent);--ff-radius:0;color:var(--ink);color-scheme:light;max-width:100%;min-width:0;background:transparent;overflow-wrap:anywhere}
-.sop-foundation.sop-telegram-note.sop-telegram-note,.sop-foundation.sop-telegram-note.sop-telegram-note *,.sop-foundation.sop-telegram-note.sop-telegram-note *::before,.sop-foundation.sop-telegram-note.sop-telegram-note *::after{box-sizing:border-box}
-.sop-foundation.sop-telegram-note.sop-telegram-note .ff-toast-stack{width:min(410px,calc(100vw - 32px));max-height:calc(100vh - 40px);background:transparent;padding:8px;border:0;inset:auto 16px 16px auto;overflow-x:hidden;overflow-y:auto}
-.sop-foundation.sop-telegram-note.sop-telegram-note .ff-notice{position:relative;isolation:isolate;display:flex;align-items:flex-start;gap:12px;padding:28px 16px 30px 16px;margin:0;border:0;border-radius:0;background:transparent;box-shadow:none;min-height:120px;overflow:visible;transform:none;animation:none}
-.sop-foundation.sop-telegram-note.sop-telegram-note .ff-notice::before,.sop-foundation.sop-telegram-note.sop-telegram-note .ff-notice::after{content:"";position:absolute;pointer-events:none;box-sizing:border-box}
-.sop-foundation.sop-telegram-note.sop-telegram-note .ff-notice::before{inset:8px 0 8px 35px;background:var(--paper);border-block:3px solid #d8bf95;clip-path:polygon(0 0,100% 0,calc(100% - 7px) 14px,100% 28px,calc(100% - 7px) 42px,100% 56px,100% 100%,0 100%);z-index:-1}
-.sop-foundation.sop-telegram-note.sop-telegram-note .ff-notice::after{inset-block:0;inset-inline-start:0;width:60px;border-radius:50% / 12px;background:linear-gradient(90deg,#b5966c 0 8px,#e0c49b 16px,#cfaf80 40px,#937047 60px);border-block:9px solid #ae8b5d;z-index:-2}
-.sop-foundation.sop-telegram-note.sop-telegram-note .ff-notice-icon{width:38px;height:38px;display:grid;place-items:center;flex:none;border:3px double #ac8857;border-radius:50%;background:#ead2ab;color:#8d693b;padding:0}
-.sop-foundation.sop-telegram-note.sop-telegram-note .ff-notice strong{font:600 14px/1.5 Arial,"Yu Gothic",sans-serif;color:var(--ink);overflow-wrap:anywhere}
-.sop-foundation.sop-telegram-note.sop-telegram-note .ff-notice p{font:11px/1.7 Arial,"Yu Gothic",sans-serif;color:var(--muted);overflow-wrap:anywhere}
-.sop-foundation.sop-telegram-note.sop-telegram-note .ff-notice-copy{flex:1;min-width:0;text-align:start}
-.sop-foundation.sop-telegram-note.sop-telegram-note .ff-inline-action{font:12px/1.6 Arial,"Yu Gothic",sans-serif;color:#876438;padding:5px 0;border:0;border-bottom:1px solid #a98352;min-height:34px;background:transparent;max-width:100%;overflow-wrap:anywhere}
-.sop-foundation.sop-telegram-note.sop-telegram-note [data-notice-close]{width:34px;height:34px;flex:none;min-width:0;color:var(--ink)}
-.sop-foundation.sop-telegram-note.sop-telegram-note :is(button,a):focus-visible{outline:2px solid #2878c7;outline-offset:3px}
-.sop-foundation.sop-telegram-note.sop-telegram-note .ff-notice[data-tone=error]{--paper:#fbede0;--ink:#8b4c3e}
-.sop-foundation.sop-telegram-note.sop-telegram-note .ff-notice[data-tone=warning]{--paper:#fff1ce;--ink:#806238}
-.sop-foundation.sop-telegram-note.sop-telegram-note .ff-notice[data-tone=success]{--paper:#edf2db;--ink:#647542}
-.sop-foundation.sop-telegram-note.sop-telegram-note [hidden]{display:none!important}
-@media(prefers-reduced-motion:reduce){.sop-foundation.sop-telegram-note.sop-telegram-note,.sop-foundation.sop-telegram-note.sop-telegram-note *,.sop-foundation.sop-telegram-note.sop-telegram-note *::before,.sop-foundation.sop-telegram-note.sop-telegram-note *::after{animation:none!important;transition:none!important}}
-@media(forced-colors:active){.sop-foundation.sop-telegram-note.sop-telegram-note{--ink:CanvasText;--muted:CanvasText;--paper:Canvas;--accent:Highlight;color:CanvasText}.sop-foundation.sop-telegram-note.sop-telegram-note .ff-notice,.sop-foundation.sop-telegram-note.sop-telegram-note .ff-notice[data-tone]{--ink:CanvasText;--muted:CanvasText;color:CanvasText;background:Canvas;border:1px solid ButtonText;padding:18px;clip-path:none}.sop-foundation.sop-telegram-note.sop-telegram-note .ff-notice::before,.sop-foundation.sop-telegram-note.sop-telegram-note .ff-notice::after{display:none!important}.sop-foundation.sop-telegram-note.sop-telegram-note .ff-notice-icon,.sop-foundation.sop-telegram-note.sop-telegram-note .ff-inline-action,.sop-foundation.sop-telegram-note.sop-telegram-note [data-notice-close]{color:ButtonText;background:Canvas;border-color:ButtonText}}
-
-.sop-foundation.sop-telegram-note.sop-telegram-note .ff-notice{padding:26px 20px;min-height:112px}
-.sop-foundation.sop-telegram-note.sop-telegram-note .ff-notice::before{inset:0;background:var(--paper);border:0;clip-path:none;border-radius:0;box-shadow:none}
-.sop-foundation.sop-telegram-note.sop-telegram-note .ff-notice::after{display:none;inset:0;width:auto;height:auto;border:0;border-radius:0;background:none;clip-path:none;box-shadow:none;z-index:-2}
-.sop-foundation.sop-telegram-note.sop-telegram-note .ff-notice-icon{position:relative;width:32px;height:32px;border:0;background:none;box-shadow:none;border-radius:0;z-index:1;color:var(--accent)}
-.sop-foundation.sop-telegram-note.sop-telegram-note [data-notice-close]{position:relative;z-index:2}
-@media(forced-colors:active){.sop-foundation.sop-telegram-note.sop-telegram-note .ff-notice,.sop-foundation.sop-telegram-note.sop-telegram-note .ff-notice[data-tone]{padding:18px!important;color:CanvasText!important;background:Canvas!important;border:1px solid ButtonText!important;box-shadow:none!important;clip-path:none!important}.sop-foundation.sop-telegram-note.sop-telegram-note .ff-notice-icon{position:relative!important;inset:auto!important;transform:none!important;border:0!important;color:CanvasText!important}.sop-foundation.sop-telegram-note.sop-telegram-note .ff-notice-icon::before,.sop-foundation.sop-telegram-note.sop-telegram-note .ff-notice-icon::after{display:none!important}.sop-foundation.sop-telegram-note.sop-telegram-note .ff-notice-copy{color:CanvasText}.sop-foundation.sop-telegram-note.sop-telegram-note [data-notice-close]{position:relative!important;inset:auto!important}}
-
-.sop-foundation.sop-telegram-note.sop-telegram-note{--paper:#fcf0d5;--ink:#6f5837;--muted:#836d4c;--accent:#a58249}
-.sop-foundation.sop-telegram-note.sop-telegram-note .ff-notice{padding:30px 24px 34px;min-height:130px}
-.sop-foundation.sop-telegram-note.sop-telegram-note .ff-notice::before{inset:8px 0;border-inline:8px solid #dcc697;mask:radial-gradient(circle at 50% 0,transparent 3px,#000 3.5px) 0 0/14px 100%,radial-gradient(circle at 50% 100%,transparent 3px,#000 3.5px) 0 0/14px 100%;mask-composite:intersect}
-.sop-foundation.sop-telegram-note.sop-telegram-note .ff-notice::after{display:block;inset-block:18px;inset-inline-start:4px;width:8px;background:repeating-linear-gradient(0deg,#b39460 0 3px,transparent 3px 7px,#b39460 7px 16px,transparent 16px 24px);z-index:0}
-.sop-foundation.sop-telegram-note.sop-telegram-note .ff-notice strong{font-family:"Courier New","Yu Gothic",monospace;font-size:14px;font-weight:700;border-bottom:1px solid #d1b889;padding-bottom:7px}
-.sop-foundation.sop-telegram-note.sop-telegram-note .ff-notice-icon{width:30px;height:30px;border-bottom:3px double #b59661}
-
-.sop-foundation.sop-telegram-note.sop-telegram-note .ff-notice{padding:30px 20px 32px 12px;min-height:140px;gap:14px}
-.sop-foundation.sop-telegram-note.sop-telegram-note .ff-notice::before{inset:8px 0 12px 56px;border:0;mask:none;clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,0 100%);box-shadow:inset 0 3px #e8d5ab,inset 0 -3px #d2b98a}
-.sop-foundation.sop-telegram-note.sop-telegram-note .ff-notice::after{display:block;inset-block:0;inset-inline-start:0;inset-inline-end:auto;width:60px;background:linear-gradient(90deg,#90764f 0 5px,#cdb68d 5px 46px,#9b8056 46px 51px,#6b5435 51px 57px,#cdb68d 57px);border-block:7px solid #b39a6b;z-index:-2;clip-path:none;mask:none}
-.sop-foundation.sop-telegram-note.sop-telegram-note .ff-notice-icon{width:38px;height:38px;border:3px double #a58756;background:#e4cca1;color:#87663b}
-.sop-foundation.sop-telegram-note.sop-telegram-note .ff-notice strong{border-bottom:1px solid #d1b889;padding-bottom:7px}
-.sop-foundation.sop-telegram-note.sop-telegram-note:dir(rtl) .ff-notice{padding-inline:12px 20px}
-.sop-foundation.sop-telegram-note.sop-telegram-note:dir(rtl) .ff-notice::before{left:0;right:56px;transform:scaleX(-1)}
-.sop-foundation.sop-telegram-note.sop-telegram-note:dir(rtl) .ff-notice::after{background:linear-gradient(270deg,#90764f 0 5px,#cdb68d 5px 46px,#9b8056 46px 51px,#6b5435 51px 57px,#cdb68d 57px)}
+@import "../../../shared/foundation/dispatch.css";
+/* 上下の電報罫と活字で緊急度を強調する */
+.sop-foundation[data-foundation=toasts].sop-telegram-note{color-scheme:light;--error:#ae1624;--warning:#864600;--ff-panel:#ffdbad;--ff-ink:#392319;--ff-muted:#694330;--ff-accent:#8d300f;--ff-line:color-mix(in srgb,var(--ff-ink) 18%,var(--ff-panel));--ff-radius:2px}
+.sop-foundation[data-foundation=toasts].sop-telegram-note{--arrival:scaleY(.9)}
+.sop-foundation[data-foundation=toasts].sop-telegram-note .ff-notice{background:repeating-linear-gradient(120deg,var(--tone) 0 6px,transparent 6px 12px) 0 0/100% 6px no-repeat,var(--ff-panel)}
+.sop-foundation[data-foundation=toasts].sop-telegram-note .ff-notice strong{font:700 18px serif}
+.sop-foundation[data-foundation=toasts].sop-telegram-note .ff-notice-icon{border-radius:0;background:transparent;border:2px solid;color:var(--tone)}
+@media(prefers-reduced-motion:reduce){.sop-foundation[data-foundation=toasts].sop-telegram-note *{transition:none;animation:none}}
+@media(forced-colors:active){.sop-foundation[data-foundation=toasts].sop-telegram-note button{border:1px solid ButtonText}}

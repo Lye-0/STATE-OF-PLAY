@@ -8,11 +8,11 @@ const config: FoundationConfig = {
   "id": "pillbox-popover",
   "kind": "hints",
   "variant": "essential",
-  "label": "詳しく見る",
+  "label": "服用の記録",
   "description": "",
   "defaultValue": null,
   "interactive": true,
-  "content": "必要な情報を、必要な場所に。選択の前に、意図と使い方を確認できます。"
+  "content": "記録時刻を変更しても、次のリマインダー時刻は変わりません。"
 };
 export type PillboxPopoverProps = FoundationProps;
 /** Pillbox Popover: Aタイプ。元の外観と、ネイティブ操作を保つ独立したDOM領域。 */

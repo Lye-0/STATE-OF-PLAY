@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "suspension-range",
   "kind": "sliders",
   "variant": "essential",
-  "label": "値を、ちょうどよく。",
+  "label": "張力",
   "description": "",
   "defaultValue": 62,
   "min": 0,

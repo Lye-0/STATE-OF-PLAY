@@ -4,10 +4,10 @@ const config: FoundationConfig = {
   "id": "aurora-popover",
   "kind": "hints",
   "variant": "aurora",
-  "label": "詳しく見る",
+  "label": "色域の確認",
   "description": "",
   "defaultValue": null,
   "interactive": false,
-  "content": "必要な情報を、必要な場所に。選択の前に、意図と使い方を確認できます。"
+  "content": "画面で見える色と印刷できる色には差があります。校正表示で比較できます。"
 };
 export function init(element: HTMLElement, options: FoundationOptions = {}) { return mountHint(element, config, options); }

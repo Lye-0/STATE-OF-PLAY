@@ -1,15 +1,15 @@
 import {createNoticeArtwork} from '../shared/foundation/resonance/notice-art';
 /** Gallery-only examples. None of these controls/canned results are dependencies of an exported part. */
 import {escapeHTML,required} from './utils';
-import {heading,svg,type FoundationController,type FoundationValue,type FoundationOptions} from '../shared/foundation/core';
+import {svg,type FoundationController,type FoundationValue,type FoundationOptions} from '../shared/foundation/core';
 import type {PartPreview,PartController} from '../catalog/types';
 const display=(v:FoundationValue|undefined)=>Array.isArray(v)?v.map(x=>x instanceof File?x.name:String(x)).join(' / '):String(v??'—');
 export function mountFoundationSample(root:HTMLElement,part:PartPreview,controller:PartController):()=>void {
  if(!part.foundation)return ()=>{};const events=new AbortController();const cleanups:(()=>void)[]=[];
  if(part.category==='toasts'){
-  const placeholder=root.querySelector<HTMLElement>('[data-toast-example]');if(placeholder){placeholder.hidden=false;placeholder.innerHTML=heading(part.foundation)+`<div class="ff-notice ff-notice-sample" aria-hidden="true"><span class="ff-notice-icon">${svg('info')}</span><div class="ff-notice-copy"><strong>次の工程を準備しています</strong><p>実際の処理結果を、ここで知らせる。</p></div><span class="ff-notice-meter"></span></div><button type="button" class="ff-action" data-notify>${svg('spark')} 通知を表示</button>`;
+  const placeholder=root.querySelector<HTMLElement>('[data-toast-example]');if(placeholder){placeholder.hidden=false;placeholder.innerHTML=`<div class="ff-notice ff-notice-sample" aria-hidden="true"><span class="ff-notice-icon">${svg('info')}</span><div class="ff-notice-copy"><strong>レビューの依頼が届きました</strong><p>デザイン案にコメントが追加されました。</p></div></div><button type="button" class="ff-action" data-notify>${svg('spark')} 通知を表示</button>`;
    if(part.tags.includes('RESONANCE')) { const sample=placeholder.querySelector<HTMLElement>('.ff-notice-sample'); if(sample)createNoticeArtwork(sample); }
-   placeholder.querySelector('[data-notify]')!.addEventListener('click',()=>controller.notify?.({title:'表示を確認しました',description:'これは操作例です。保存・送信は行っていません。',tone:'success',actionLabel:'閉じる'}),{signal:events.signal});
+   placeholder.querySelector('[data-notify]')!.addEventListener('click',()=>controller.notify?.({title:'通知のプレビュー',description:'ここにカーソルを置くと、表示時間が一時停止します。',tone:'info',actionLabel:'確認しました'}),{signal:events.signal});
   }
  }
  if(part.category==='progress'||part.category==='loaders'){

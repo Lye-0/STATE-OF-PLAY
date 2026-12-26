@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "ribbon-pull-range",
   "kind": "sliders",
   "variant": "essential",
-  "label": "値を、ちょうどよく。",
+  "label": "リボンの長さ",
   "description": "",
   "defaultValue": 62,
   "min": 0,

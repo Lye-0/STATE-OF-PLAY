@@ -8,11 +8,11 @@ const config: FoundationConfig = {
   "id": "obsidian-popover",
   "kind": "hints",
   "variant": "obsidian",
-  "label": "詳しく見る",
+  "label": "暗部の確認",
   "description": "",
   "defaultValue": null,
   "interactive": false,
-  "content": "必要な情報を、必要な場所に。選択の前に、意図と使い方を確認できます。"
+  "content": "黒に近い部分の階調を確認しながら明るさを調整します。"
 };
 export type ObsidianPopoverProps = FoundationProps;
 /** RESONANCE: presentation stays below real, editable input and live content. */

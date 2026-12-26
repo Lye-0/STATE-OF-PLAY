@@ -8,11 +8,11 @@ const config: FoundationConfig = {
   "id": "field-guide-hint",
   "kind": "hints",
   "variant": "essential",
-  "label": "詳しく見る",
+  "label": "観察記録",
   "description": "",
   "defaultValue": null,
   "interactive": true,
-  "content": "必要な情報を、必要な場所に。選択の前に、意図と使い方を確認できます。"
+  "content": "朝と夕方に同じ場所から撮影すると、葉の動きを比較できます。"
 };
 export type FieldGuideHintProps = FoundationProps;
 /** 一枚の固定した案内板から、異なる長さの三つの索引片を出す補足表示。交互の蛇腹を廃止し、見出しの36pxの索引に記号、28px/24pxの索引に品質/設定の実ラベルを配置する。値と本文とnativeチェック・適用は同じ読面で表示する。実情報と索引が対応し、任意の内容や長文でも紙面を折り返さない。 */

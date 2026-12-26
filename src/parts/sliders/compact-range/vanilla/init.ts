@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "compact-range",
   "kind": "sliders",
   "variant": "compact",
-  "label": "値を、ちょうどよく。",
+  "label": "不透明度",
   "description": "",
   "defaultValue": 62,
   "min": 0,

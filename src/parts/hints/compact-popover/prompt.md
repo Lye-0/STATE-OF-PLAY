@@ -1,6 +1,6 @@
 # Compact Popover — 再現仕様
 
-落ち着いた、汎用性のあるBタイプです。小さく、整然と。
+補足を一行から読める小型の札。
 
 interactive=falseは説明用tooltip、trueは操作できるpopoverです。表示内容はcontentで変更します。
 

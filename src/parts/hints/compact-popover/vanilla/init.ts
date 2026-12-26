@@ -4,10 +4,10 @@ const config: FoundationConfig = {
   "id": "compact-popover",
   "kind": "hints",
   "variant": "compact",
-  "label": "詳しく見る",
+  "label": "共有範囲",
   "description": "",
   "defaultValue": null,
   "interactive": false,
-  "content": "必要な情報を、必要な場所に。選択の前に、意図と使い方を確認できます。"
+  "content": "招待を受けたメンバーだけが閲覧できます。"
 };
 export function init(element: HTMLElement, options: FoundationOptions = {}) { return mountHint(element, config, options); }

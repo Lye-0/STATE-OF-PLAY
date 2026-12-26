@@ -106,9 +106,18 @@ export function makeOverlay(c:Core, panel:HTMLElement, trigger:HTMLElement, plac
       const room = Math.max(r.top-offsetY-12,spaceBelow)-8;
       if (room >= 300) panel.style.maxHeight = Math.min(vh-32,room)+'px';
     }
+    const hint=panel.hasAttribute('data-hint-panel');
+    if(hint){
+      const room=Math.max(spaceBelow,r.top-offsetY-12)-8;
+      panel.style.width=Math.min(294,vw-24)+'px';
+      panel.style.maxHeight=Math.max(72,room)+'px';
+      panel.style.setProperty('--ff-overlay-max-height',panel.style.maxHeight);
+    }
     const h=panel.offsetHeight;
-    const above=placement==='top'?r.top-offsetY>=h+10:spaceBelow<h&&r.top-offsetY>spaceBelow;
-    const left=Math.max(offsetX+12,Math.min(r.left,offsetX+vw-panel.offsetWidth-12));
+    const preferred=hint?c.options.placement??'top':placement;
+    const above=preferred==='top'?r.top-offsetY>=h+(hint?20:10):spaceBelow<h+(hint?8:0)&&r.top-offsetY>spaceBelow;
+    const left=Math.max(offsetX+12,Math.min(hint?r.left+(r.width-panel.offsetWidth)/2:r.left,offsetX+vw-panel.offsetWidth-12));
+    if(hint)panel.style.setProperty('--anchor',Math.min(panel.offsetWidth-16,Math.max(16,r.left+r.width/2-left))+'px');
     panel.style.left=left+'px';panel.style.top=(above?Math.max(offsetY+12,r.top-h-8):Math.max(offsetY+12,Math.min(bottom+8,offsetY+vh-h-12)))+'px';panel.dataset.side=above?'top':'bottom';
   }
   const show=()=>{if(c.dead||c.options.disabled||!overlayAnchorVisible(anchor))return;panel.hidden=false;opened=true;const a=anchor.getBoundingClientRect();openingAnchor={left:a.left,top:a.top};try{panel.showPopover();}catch{/* Older browsers render the same positioned panel. */}position();trigger.setAttribute('aria-expanded',String(opened));};

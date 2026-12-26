@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "caliper-jaw-range",
   "kind": "sliders",
   "variant": "essential",
-  "label": "値を、ちょうどよく。",
+  "label": "測定幅",
   "description": "",
   "defaultValue": 62,
   "min": 0,

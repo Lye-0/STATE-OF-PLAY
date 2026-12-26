@@ -4,10 +4,10 @@ const config: FoundationConfig = {
   "id": "index-leaf-popover",
   "kind": "hints",
   "variant": "essential",
-  "label": "詳しく見る",
+  "label": "章の移動",
   "description": "",
   "defaultValue": null,
   "interactive": true,
-  "content": "必要な情報を、必要な場所に。選択の前に、意図と使い方を確認できます。"
+  "content": "見出しを動かすと、その章に含まれる図版も一緒に移動します。"
 };
 export function init(element: HTMLElement, options: FoundationOptions = {}) { return mountHint(element, config, options); }

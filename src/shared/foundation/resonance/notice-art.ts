@@ -52,5 +52,5 @@ export function revealNotice(host:HTMLElement,variant:string,reduced:boolean):An
 
 export function retireNotice(host:HTMLElement,variant:string,reduced:boolean):Animation|null {
  if(reduced)return null;
- return host.animate([{opacity:1,transform:'none'},{opacity:0,transform:'none'}],{duration:170,easing:'ease-in',fill:'forwards'});
+ return host.animate([{opacity:getComputedStyle(host).opacity,transform:'none'},{opacity:0,transform:'none'}],{duration:170,easing:'ease-in',fill:'forwards'});
 }

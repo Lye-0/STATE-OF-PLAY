@@ -4,10 +4,10 @@ const config: FoundationConfig = {
   "id": "warm-reading-hint",
   "kind": "hints",
   "variant": "essential",
-  "label": "詳しく見る",
+  "label": "読書モード",
   "description": "",
   "defaultValue": null,
   "interactive": true,
-  "content": "必要な情報を、必要な場所に。選択の前に、意図と使い方を確認できます。"
+  "content": "背景を暖色にすると、暗い場所で白い紙のまぶしさを抑えられます。"
 };
 export function init(element: HTMLElement, options: FoundationOptions = {}) { return mountHint(element, config, options); }

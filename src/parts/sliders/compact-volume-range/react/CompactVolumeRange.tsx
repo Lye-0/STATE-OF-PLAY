@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "compact-volume-range",
   "kind": "sliders",
   "variant": "essential",
-  "label": "値を、ちょうどよく。",
+  "label": "音量",
   "description": "",
   "defaultValue": 62,
   "min": 0,

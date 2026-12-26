@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "mercury-range",
   "kind": "sliders",
   "variant": "mercury",
-  "label": "値を、ちょうどよく。",
+  "label": "流量",
   "description": "",
   "defaultValue": 62,
   "min": 0,

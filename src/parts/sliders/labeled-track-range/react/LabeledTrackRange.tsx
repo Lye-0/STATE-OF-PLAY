@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "labeled-track-range",
   "kind": "sliders",
   "variant": "essential",
-  "label": "値を、ちょうどよく。",
+  "label": "進捗",
   "description": "",
   "defaultValue": 62,
   "min": 0,

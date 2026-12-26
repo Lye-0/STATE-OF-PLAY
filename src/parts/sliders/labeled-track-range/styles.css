@@ -1,8 +1,9 @@
 @import "../../../shared/foundation/base.css";
-/* Labeled Track Range — 読みやすい現在値と、間隔の広い目盛りを持つ設定用トラック。 */
-.sop-foundation.sop-labeled-track-range{--ff-accent:#bed4bf;--ff-accent2:#bed4bf;--ff-base:#24362c;--ff-panel:#384f3e;--ff-line:#6f8f76}.sop-foundation.sop-labeled-track-range .ff-reading{float:right;font:24px Arial;line-height:1.3}.sop-foundation.sop-labeled-track-range .ff-slider{clear:both;padding-top:8px}.sop-foundation.sop-labeled-track-range .ff-rail{height:6px;top:18px;box-shadow:none;border:0;background:#14271b;border-radius:3px}.sop-foundation.sop-labeled-track-range [data-range]::-webkit-slider-thumb{width:20px;height:20px;border:2px solid #223e2c;border-radius:50%;background:#c9e1c3;margin-top:-3px;box-shadow:0 0 0 1px #8eb28d}.sop-foundation.sop-labeled-track-range .ff-ticks{display:none}.sop-foundation.sop-labeled-track-range .ff-scale{font-size:9px}
-@media(prefers-reduced-motion:reduce){.sop-foundation.sop-labeled-track-range,.sop-foundation.sop-labeled-track-range *,.sop-foundation.sop-labeled-track-range::before,.sop-foundation.sop-labeled-track-range::after{animation:none!important;transition:none!important}}
-@media(forced-colors:active){.sop-foundation.sop-labeled-track-range{color:CanvasText;background:Canvas;border:1px solid CanvasText;box-shadow:none}.sop-foundation.sop-labeled-track-range :is(button,input,a):focus-visible{outline:2px solid Highlight}}
-.sop-foundation.sop-labeled-track-range:focus-visible,.sop-foundation.sop-labeled-track-range :is(button,input,a):focus-visible{outline:2px solid var(--sop-focus,#b8dacb);outline-offset:4px}
-
-.sop-foundation.sop-labeled-track-range[data-sop-paused] *,.sop-foundation.sop-labeled-track-range[data-paused=true] *,.sop-foundation.sop-labeled-track-range[data-wb-paused=true] *{animation-play-state:paused!important;transition:none!important}
+@import "../../../shared/foundation/instrument.css";
+/* 進捗量と目盛りを一段の帯に重ねる */
+.sop-foundation[data-foundation=sliders].sop-labeled-track-range{--ff-panel:#112d30;--ff-ink:#f2fff9;--ff-muted:#b2d6d3;--ff-accent:#7be5bb;--ff-line:color-mix(in srgb,var(--ff-ink) 18%,var(--ff-panel));--ff-radius:20px}
+.sop-foundation[data-foundation=sliders].sop-labeled-track-range{--track:24px;--round:6px}
+.sop-foundation[data-foundation=sliders].sop-labeled-track-range .ff-ticks{display:block}
+.sop-foundation[data-foundation=sliders].sop-labeled-track-range .ff-rail{border-radius:5px}
+@media(prefers-reduced-motion:reduce){.sop-foundation[data-foundation=sliders].sop-labeled-track-range *{transition:none;animation:none}}
+@media(forced-colors:active){.sop-foundation[data-foundation=sliders].sop-labeled-track-range button{border:1px solid ButtonText}}

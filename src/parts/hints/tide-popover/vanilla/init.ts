@@ -4,10 +4,10 @@ const config: FoundationConfig = {
   "id": "tide-popover",
   "kind": "hints",
   "variant": "tide",
-  "label": "詳しく見る",
+  "label": "潮位の読み方",
   "description": "",
   "defaultValue": null,
   "interactive": true,
-  "content": "必要な情報を、必要な場所に。選択の前に、意図と使い方を確認できます。"
+  "content": "基準面を境に、高い位置を正、低い位置を負の値で表示します。"
 };
 export function init(element: HTMLElement, options: FoundationOptions = {}) { return mountHint(element, config, options); }

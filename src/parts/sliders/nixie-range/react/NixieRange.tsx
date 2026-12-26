@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "nixie-range",
   "kind": "sliders",
   "variant": "nixie",
-  "label": "値を、ちょうどよく。",
+  "label": "出力",
   "description": "",
   "defaultValue": 62,
   "min": 0,

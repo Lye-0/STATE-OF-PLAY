@@ -4,10 +4,10 @@ const config: FoundationConfig = {
   "id": "lgc-hints-lens",
   "kind": "hints",
   "variant": "essential",
-  "label": "詳しく見る",
+  "label": "レンズの焦点",
   "description": "",
   "defaultValue": null,
   "interactive": true,
-  "content": "必要な情報を、必要な場所に。選択の前に、意図と使い方を確認できます。"
+  "content": "中央の被写体に合わせてから構図を調整します。"
 };
 export function init(element: HTMLElement, options: FoundationOptions = {}) { return mountHint(element, config, options); }

@@ -1,6 +1,6 @@
 # Soft Popover
 
-interactive=falseは説明用tooltip、trueは操作できるpopoverです。表示内容はcontentで変更します。
+夜間用の静かなトーンに三日月の目印。
 
 ## 組み込み
 

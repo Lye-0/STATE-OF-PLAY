@@ -1,8 +1,11 @@
 @import "../../../shared/foundation/base.css";
-/* Sail Range — 帆のような三角形のつまみが、下辺の水平線に沿って進む。 */
-.sop-foundation.sop-sail-range{--ff-accent:#d6b9a0;--ff-accent2:#a97663;--ff-base:#352b2a;--ff-panel:#543d34;--ff-line:#a88871}.sop-foundation.sop-sail-range .ff-slider{height:60px}.sop-foundation.sop-sail-range .ff-rail{height:3px;top:43px;border-radius:0;border:0}.sop-foundation.sop-sail-range .ff-ticks{display:none}.sop-foundation.sop-sail-range [data-range]{top:15px}.sop-foundation.sop-sail-range [data-range]::-webkit-slider-thumb{width:25px;height:34px;clip-path:polygon(5% 0,95% 100%,5% 100%);border-radius:0;background:linear-gradient(90deg,#d6c3a5,#986b56);border:0;margin-top:-16px;box-shadow:none}.sop-foundation.sop-sail-range .ff-fill{background:#cca684;box-shadow:none}
-@media(prefers-reduced-motion:reduce){.sop-foundation.sop-sail-range,.sop-foundation.sop-sail-range *,.sop-foundation.sop-sail-range::before,.sop-foundation.sop-sail-range::after{animation:none!important;transition:none!important}}
-@media(forced-colors:active){.sop-foundation.sop-sail-range{color:CanvasText;background:Canvas;border:1px solid CanvasText;box-shadow:none}.sop-foundation.sop-sail-range :is(button,input,a):focus-visible{outline:2px solid Highlight}}
-.sop-foundation.sop-sail-range:focus-visible,.sop-foundation.sop-sail-range :is(button,input,a):focus-visible{outline:2px solid var(--sop-focus,#b8dacb);outline-offset:4px}
-
-.sop-foundation.sop-sail-range[data-sop-paused] *,.sop-foundation.sop-sail-range[data-paused=true] *,.sop-foundation.sop-sail-range[data-wb-paused=true] *{animation-play-state:paused!important;transition:none!important}
+@import "../../../shared/foundation/instrument.css";
+/* 風が強いほど帆の輪郭が大きく膨らむ */
+.sop-foundation[data-foundation=sliders].sop-sail-range{--ff-panel:#1b2130;--ff-ink:#f1f5ff;--ff-muted:#b7c4e1;--ff-accent:#95c4ff;--ff-line:color-mix(in srgb,var(--ff-ink) 18%,var(--ff-panel));--ff-radius:22px}
+.sop-foundation[data-foundation=sliders].sop-sail-range{--score:sail;--depth:94px;--track:2px;--length:60px;--pivot:bottom;--stroke:3px}
+.sop-foundation[data-foundation=sliders].sop-sail-range .ff-score i{transform:scaleY(calc(.1 + var(--near)*var(--level)*.85)) skewX(-12deg)}
+.sop-foundation[data-foundation=sliders].sop-sail-range .ff-score{top:20%}
+.sop-foundation[data-foundation=sliders].sop-sail-range .ff-slider{margin-top:28px}
+.sop-foundation[data-foundation=sliders].sop-sail-range .ff-reading{justify-content:flex-end;font-weight:600}
+@media(prefers-reduced-motion:reduce){.sop-foundation[data-foundation=sliders].sop-sail-range *{transition:none;animation:none}}
+@media(forced-colors:active){.sop-foundation[data-foundation=sliders].sop-sail-range button{border:1px solid ButtonText}}

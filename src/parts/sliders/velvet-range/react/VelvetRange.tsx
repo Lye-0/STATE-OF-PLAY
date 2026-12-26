@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "velvet-range",
   "kind": "sliders",
   "variant": "velvet",
-  "label": "値を、ちょうどよく。",
+  "label": "起毛の深さ",
   "description": "",
   "defaultValue": 62,
   "min": 0,

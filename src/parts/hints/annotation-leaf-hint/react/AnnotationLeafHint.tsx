@@ -8,11 +8,11 @@ const config: FoundationConfig = {
   "id": "annotation-leaf-hint",
   "kind": "hints",
   "variant": "essential",
-  "label": "詳しく見る",
+  "label": "校正メモ",
   "description": "",
   "defaultValue": null,
   "interactive": true,
-  "content": "必要な情報を、必要な場所に。選択の前に、意図と使い方を確認できます。"
+  "content": "選択した文章にコメントを添えると、変更後も元の箇所をたどれます。"
 };
 export type AnnotationLeafHintProps = FoundationProps;
 /** 上端を中空に巻いた一枚の注釈用紙を、補足と設定へ展開する表示。細い見出し帯を廃し、全幅60pxの巻き口と実際に抜いた楕円の空隙を作る。読む紙は巻口の下36pxから続き、文字は巻口より下の62pxから固定する。設定と適用は同じ紙の読み順に残す。 */

@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "fine-setting-range",
   "kind": "sliders",
   "variant": "essential",
-  "label": "値を、ちょうどよく。",
+  "label": "文字の太さ",
   "description": "",
   "defaultValue": 62,
   "min": 0,

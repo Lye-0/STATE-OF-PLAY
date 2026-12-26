@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "enamel-peg-range",
   "kind": "sliders",
   "variant": "essential",
-  "label": "値を、ちょうどよく。",
+  "label": "ピンの深さ",
   "description": "",
   "defaultValue": 62,
   "min": 0,

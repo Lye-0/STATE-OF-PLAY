@@ -1,43 +1,10 @@
 @import "../../../shared/foundation/base.css";
-/* 上下の独立したレールへ、四つの短い留め足で説明札を掛ける補足表示。縦の設定積みと細い線だけの案を廃止し、上下12pxの二面レール、四つの12×30pxの足と、間の読む札を作る。レールの両端は露出し、長文の札だけが伸びる。本文とnative操作は札の上へ固定する。 */
-
-.sop-foundation.sop-rail-caption-hint.sop-rail-caption-hint{--paper:#faf1db;--ink:#715739;--muted:#866e50;--accent:#9d7a49;--edge:#d2bd98;--ff-base:var(--paper);--ff-panel:var(--paper);--ff-ink:var(--ink);--ff-muted:var(--muted);--ff-accent:var(--accent);--ff-line:var(--edge);--ff-radius:0;color:var(--ink);color-scheme:light;max-width:100%;min-width:0;background:transparent;overflow-wrap:anywhere}
-.sop-foundation.sop-rail-caption-hint.sop-rail-caption-hint,.sop-foundation.sop-rail-caption-hint.sop-rail-caption-hint *,.sop-foundation.sop-rail-caption-hint.sop-rail-caption-hint *::before,.sop-foundation.sop-rail-caption-hint.sop-rail-caption-hint *::after{box-sizing:border-box}
-.sop-foundation.sop-rail-caption-hint.sop-rail-caption-hint .ff-eyebrow{display:none}
-.sop-foundation.sop-rail-caption-hint.sop-rail-caption-hint .ff-heading{font:600 13px/1.6 Arial,"Yu Gothic",sans-serif}
-.sop-foundation.sop-rail-caption-hint.sop-rail-caption-hint .ff-description{font:12px/1.7 Arial,"Yu Gothic",sans-serif}
-.sop-foundation.sop-rail-caption-hint.sop-rail-caption-hint .ff-hint-trigger{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;gap:12px;min-height:52px;max-width:100%;padding:12px 24px;border:0;border-radius:0;box-shadow:none;background:var(--paper);color:var(--ink);transform:none;font:600 13px/1.5 Arial,"Yu Gothic",sans-serif;overflow-wrap:anywhere}
-.sop-foundation.sop-rail-caption-hint.sop-rail-caption-hint .ff-hint-trigger>span{min-width:0}
-.sop-foundation.sop-rail-caption-hint.sop-rail-caption-hint .ff-hint-trigger>svg{width:20px;height:20px;flex:none;color:var(--accent)}
-.sop-foundation.sop-rail-caption-hint.sop-rail-caption-hint .ff-hint-trigger>svg:last-child{display:none}
-.sop-foundation.sop-rail-caption-hint.sop-rail-caption-hint .ff-floating.ff-hint-panel{position:fixed;isolation:isolate;background:transparent;color:var(--ink);border:0;border-radius:0;box-shadow:none;padding:24px;overflow:hidden!important}
-.sop-foundation.sop-rail-caption-hint.sop-rail-caption-hint .ff-hint-panel::before,.sop-foundation.sop-rail-caption-hint.sop-rail-caption-hint .ff-hint-panel::after{content:"";position:absolute;pointer-events:none;z-index:-1}
-.sop-foundation.sop-rail-caption-hint.sop-rail-caption-hint .ff-hint-panel::before{inset:0;background:var(--paper)}
-.sop-foundation.sop-rail-caption-hint.sop-rail-caption-hint .ff-hint-panel::after{display:none}
-.sop-foundation.sop-rail-caption-hint.sop-rail-caption-hint .ff-hint-panel>.ff-hint-content{position:relative;z-index:1;min-width:0;overflow-x:hidden;overflow-y:auto;max-height:max(0px,calc(var(--ff-overlay-max-height,420px) - 48px));scrollbar-color:var(--accent) transparent}
-.sop-foundation.sop-rail-caption-hint.sop-rail-caption-hint .ff-hint-heading{font:600 15px/1.5 Arial,"Yu Gothic",sans-serif;color:var(--ink);gap:10px;align-items:flex-start}
-.sop-foundation.sop-rail-caption-hint.sop-rail-caption-hint .ff-hint-heading strong{min-width:0;overflow-wrap:anywhere}
-.sop-foundation.sop-rail-caption-hint.sop-rail-caption-hint .ff-hint-heading svg{width:20px;height:20px;flex:none;color:var(--accent)}
-.sop-foundation.sop-rail-caption-hint.sop-rail-caption-hint .ff-hint-panel p{font:12px/1.85 Arial,"Yu Gothic",sans-serif;margin-block:14px;color:var(--muted);overflow-wrap:anywhere}
-.sop-foundation.sop-rail-caption-hint.sop-rail-caption-hint .ff-hint-facts{font:12px/1.7 Arial,"Yu Gothic",sans-serif;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;padding-block:14px;border-color:var(--edge)}
-.sop-foundation.sop-rail-caption-hint.sop-rail-caption-hint .ff-hint-facts strong{text-align:end;font-weight:600;min-width:0;color:var(--ink);overflow-wrap:anywhere}
-.sop-foundation.sop-rail-caption-hint.sop-rail-caption-hint .ff-hint-checkbox{font:12px/1.6 Arial,"Yu Gothic",sans-serif;min-height:34px;gap:8px;overflow-wrap:anywhere}
-.sop-foundation.sop-rail-caption-hint.sop-rail-caption-hint .ff-hint-checkbox input{flex:none;width:18px;height:18px}
-.sop-foundation.sop-rail-caption-hint.sop-rail-caption-hint .ff-hint-panel .ff-action{font:600 13px/1.6 Arial,"Yu Gothic",sans-serif;min-height:44px;padding:9px 14px;border:1px solid var(--accent);border-radius:0;box-shadow:none;background:color-mix(in srgb,var(--paper) 80%,var(--edge));color:var(--ink);transform:none;overflow-wrap:anywhere}
-.sop-foundation.sop-rail-caption-hint.sop-rail-caption-hint :is(button,input,[tabindex]):focus-visible{outline:2px solid #2878c7;outline-offset:3px}
-.sop-foundation.sop-rail-caption-hint.sop-rail-caption-hint [hidden]{display:none!important}
-@media(prefers-reduced-motion:reduce){.sop-foundation.sop-rail-caption-hint.sop-rail-caption-hint,.sop-foundation.sop-rail-caption-hint.sop-rail-caption-hint *,.sop-foundation.sop-rail-caption-hint.sop-rail-caption-hint *::before,.sop-foundation.sop-rail-caption-hint.sop-rail-caption-hint *::after{animation:none!important;transition:none!important}}
-@media(forced-colors:active){.sop-foundation.sop-rail-caption-hint.sop-rail-caption-hint{--paper:Canvas;--ink:CanvasText;--muted:CanvasText;--accent:Highlight;--edge:ButtonText;color:CanvasText}.sop-foundation.sop-rail-caption-hint.sop-rail-caption-hint .ff-floating.ff-hint-panel{padding:20px!important;color:CanvasText!important;background:Canvas!important;border:1px solid ButtonText!important;box-shadow:none!important}.sop-foundation.sop-rail-caption-hint.sop-rail-caption-hint .ff-hint-panel::before,.sop-foundation.sop-rail-caption-hint.sop-rail-caption-hint .ff-hint-panel::after,.sop-foundation.sop-rail-caption-hint.sop-rail-caption-hint .ff-hint-heading::before,.sop-foundation.sop-rail-caption-hint.sop-rail-caption-hint .ff-hint-heading::after,.sop-foundation.sop-rail-caption-hint.sop-rail-caption-hint .ff-hint-panel p::before,.sop-foundation.sop-rail-caption-hint.sop-rail-caption-hint .ff-hint-panel p::after,.sop-foundation.sop-rail-caption-hint.sop-rail-caption-hint .ff-hint-facts::before,.sop-foundation.sop-rail-caption-hint.sop-rail-caption-hint .ff-hint-facts::after,.sop-foundation.sop-rail-caption-hint.sop-rail-caption-hint .ff-hint-trigger::before,.sop-foundation.sop-rail-caption-hint.sop-rail-caption-hint .ff-hint-trigger::after{display:none!important}.sop-foundation.sop-rail-caption-hint.sop-rail-caption-hint .ff-hint-panel>.ff-hint-content{max-height:max(0px,calc(var(--ff-overlay-max-height,420px) - 40px))!important}.sop-foundation.sop-rail-caption-hint.sop-rail-caption-hint .ff-hint-panel :is(.ff-hint-heading,p,.ff-hint-facts){color:CanvasText!important;background:Canvas!important;border-color:ButtonText!important;clip-path:none!important}.sop-foundation.sop-rail-caption-hint.sop-rail-caption-hint .ff-hint-panel :is(button,input),.sop-foundation.sop-rail-caption-hint.sop-rail-caption-hint .ff-hint-trigger{background:Canvas!important;color:ButtonText!important;border:1px solid ButtonText!important;mask:none!important;clip-path:none!important;transform:none!important}}
-
-.sop-foundation.sop-rail-caption-hint.sop-rail-caption-hint .ff-hint-content :is(input:not([type=checkbox]),textarea,select){max-width:100%;min-width:0}
-
-.sop-foundation.sop-rail-caption-hint.sop-rail-caption-hint{--paper:#eef6f3;--ink:#446875;--muted:#64818a;--accent:#6b97a5;--edge:#b2cbd1}
-.sop-foundation.sop-rail-caption-hint.sop-rail-caption-hint .ff-floating.ff-hint-panel{padding:38px 28px}
-.sop-foundation.sop-rail-caption-hint.sop-rail-caption-hint .ff-hint-panel>.ff-hint-content{max-height:max(0px,calc(var(--ff-overlay-max-height,420px) - 76px))}
-.sop-foundation.sop-rail-caption-hint.sop-rail-caption-hint .ff-hint-panel::before{inset:18px 14px;background:var(--paper);border-block:3px solid #c4d8d8}
-.sop-foundation.sop-rail-caption-hint.sop-rail-caption-hint .ff-hint-panel::after{display:block;inset:0;background:linear-gradient(#7c9fac 0 6px,#b8d0d5 6px 12px) center top/100% 12px no-repeat,linear-gradient(#b8d0d5 0 6px,#7c9fac 6px 12px) center bottom/100% 12px no-repeat,linear-gradient(#7195a5 0 0) 20px top/12px 30px no-repeat,linear-gradient(#7195a5 0 0) calc(100% - 20px) top/12px 30px no-repeat,linear-gradient(#7195a5 0 0) 20px bottom/12px 30px no-repeat,linear-gradient(#7195a5 0 0) calc(100% - 20px) bottom/12px 30px no-repeat;border-radius:7px;z-index:0}
-.sop-foundation.sop-rail-caption-hint.sop-rail-caption-hint .ff-hint-heading{border-bottom:1px solid #bed4d7;padding-bottom:14px}
-.sop-foundation.sop-rail-caption-hint.sop-rail-caption-hint .ff-hint-facts{border:0;grid-template-columns:minmax(0,1fr);gap:4px}
-.sop-foundation.sop-rail-caption-hint.sop-rail-caption-hint .ff-hint-facts strong{text-align:start;border-bottom:1px solid #c4d7d9;padding-bottom:10px;margin-bottom:4px}
-.sop-foundation.sop-rail-caption-hint.sop-rail-caption-hint .ff-hint-panel .ff-action{background:#deecee;border:0;border-bottom:4px solid #9ebfc9}
-.sop-foundation.sop-rail-caption-hint.sop-rail-caption-hint .ff-hint-trigger{background:#eaf3f1;border-block:7px solid #a2c2cb}
+@import "../../../shared/foundation/annotations.css";
+/* 乗換案内の経路を二つの駅で結ぶ */
+.sop-foundation[data-foundation=hints].sop-rail-caption-hint{--ff-panel:#442ada;--ff-ink:#fffaff;--ff-muted:#e0daff;--ff-accent:#fff092;--ff-line:color-mix(in srgb,var(--ff-ink) 18%,var(--ff-panel));--ff-radius:4px}
+.sop-foundation[data-foundation=hints].sop-rail-caption-hint .ff-hint-heading svg{display:none}
+.sop-foundation[data-foundation=hints].sop-rail-caption-hint .ff-hint-heading,.sop-foundation[data-foundation=hints].sop-rail-caption-hint .ff-hint-panel p{position:relative;padding-left:24px}
+.sop-foundation[data-foundation=hints].sop-rail-caption-hint .ff-hint-heading:before,.sop-foundation[data-foundation=hints].sop-rail-caption-hint .ff-hint-panel p:before{content:"";position:absolute;left:3px;top:6px;width:12px;height:12px;border:3px solid var(--ff-accent);border-radius:50%}
+.sop-foundation[data-foundation=hints].sop-rail-caption-hint .ff-hint-heading:after{content:"";position:absolute;left:8px;top:18px;width:2px;height:22px;background:var(--ff-accent)}
+@media(prefers-reduced-motion:reduce){.sop-foundation[data-foundation=hints].sop-rail-caption-hint *{transition:none;animation:none}}
+@media(forced-colors:active){.sop-foundation[data-foundation=hints].sop-rail-caption-hint button{border:1px solid ButtonText}}

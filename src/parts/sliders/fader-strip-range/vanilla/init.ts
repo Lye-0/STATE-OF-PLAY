@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "fader-strip-range",
   "kind": "sliders",
   "variant": "essential",
-  "label": "値を、ちょうどよく。",
+  "label": "出力レベル",
   "description": "",
   "defaultValue": 62,
   "min": 0,

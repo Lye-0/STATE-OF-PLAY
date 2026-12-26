@@ -1,6 +1,6 @@
 # Compact Popover
 
-interactive=falseは説明用tooltip、trueは操作できるpopoverです。表示内容はcontentで変更します。
+補足を一行から読める小型の札。
 
 ## 組み込み
 

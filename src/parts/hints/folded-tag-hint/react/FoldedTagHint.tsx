@@ -8,11 +8,11 @@ const config: FoundationConfig = {
   "id": "folded-tag-hint",
   "kind": "hints",
   "variant": "essential",
-  "label": "詳しく見る",
+  "label": "タグの整理",
   "description": "",
   "defaultValue": null,
   "interactive": true,
-  "content": "必要な情報を、必要な場所に。選択の前に、意図と使い方を確認できます。"
+  "content": "同じタグを付けた資料は、保存場所をまたいで探せます。"
 };
 export type FoldedTagHintProps = FoundationProps;
 /** 実際の吊穴と留め輪から、補足用の大きいタグを下げる表示。右の小さい折線を廃し、左右44pxの斜め肩と20pxの実円孔を全輪郭に作る。30×48pxの留め輪は孔へ通り、見出しと詳細と適用をタグの中央へ固定する。タグ全体を回したり文字を揺らしたりしない。 */

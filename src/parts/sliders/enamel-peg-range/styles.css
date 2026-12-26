@@ -1,47 +1,10 @@
 @import "../../../shared/foundation/base.css";
-/* 明るいプレートからはっきり浮かぶ青灰の琺瑯ペグ。握る頭と細い軸を同じ素材で結び、ネイティブ入力の位置を見つけやすくする。 */
-
-.sop-foundation.sop-enamel-peg-range.sop-enamel-peg-range{--ff-base:var(--surface);--ff-panel:var(--paper);--ff-ink:var(--ink);--ff-muted:var(--muted);--ff-accent:var(--accent);--ff-accent2:var(--accent);--ff-line:var(--edge);--ff-radius:0px;color:var(--ink);color-scheme:light;max-width:min(100%,380px);min-width:0;padding:22px;background:var(--surface);border:0;box-shadow:none;box-sizing:border-box;overflow-wrap:anywhere}
-.sop-foundation.sop-enamel-peg-range.sop-enamel-peg-range,.sop-foundation.sop-enamel-peg-range.sop-enamel-peg-range *,.sop-foundation.sop-enamel-peg-range.sop-enamel-peg-range *::before,.sop-foundation.sop-enamel-peg-range.sop-enamel-peg-range *::after{box-sizing:border-box}
-.sop-foundation.sop-enamel-peg-range.sop-enamel-peg-range .ff-heading{font:14px/1.5 Arial,"Yu Gothic",sans-serif}
-.sop-foundation.sop-enamel-peg-range.sop-enamel-peg-range .ff-eyebrow{display:none}
-.sop-foundation.sop-enamel-peg-range.sop-enamel-peg-range .ff-reading{font:46px/1.3 ui-monospace,monospace;margin:18px 0;color:var(--ink)}
-.sop-foundation.sop-enamel-peg-range.sop-enamel-peg-range .ff-reading small{font-size:12px}
-.sop-foundation.sop-enamel-peg-range.sop-enamel-peg-range .ff-slider{height:72px;margin:5px 0 12px}
-.sop-foundation.sop-enamel-peg-range.sop-enamel-peg-range .ff-rail{left:calc(var(--renewal-thumb-width)/2);right:calc(var(--renewal-thumb-width)/2);top:33px;height:6px;background:var(--edge);border:0;border-radius:0;box-shadow:none;overflow:visible}
-.sop-foundation.sop-enamel-peg-range.sop-enamel-peg-range .ff-fill{background:var(--accent);border-radius:0;box-shadow:none}
-.sop-foundation.sop-enamel-peg-range.sop-enamel-peg-range .ff-ticks{display:none}
-.sop-foundation.sop-enamel-peg-range.sop-enamel-peg-range .ff-rail::before,.sop-foundation.sop-enamel-peg-range.sop-enamel-peg-range .ff-rail::after{position:absolute;pointer-events:none;content:"";display:none}
-.sop-foundation.sop-enamel-peg-range.sop-enamel-peg-range [data-range]{height:72px;background:transparent;border:0}
-.sop-foundation.sop-enamel-peg-range.sop-enamel-peg-range [data-range]::-webkit-slider-thumb{width:var(--renewal-thumb-width);height:44px;margin-top:-14px;border:0;box-shadow:none;background:var(--paper);border-radius:0;transition:none}
-.sop-foundation.sop-enamel-peg-range.sop-enamel-peg-range [data-range]:active::-webkit-slider-thumb{box-shadow:none}
-.sop-foundation.sop-enamel-peg-range.sop-enamel-peg-range [data-range]::-moz-range-thumb{width:var(--renewal-thumb-width);height:44px;border:0;box-shadow:none;background:var(--paper);border-radius:0;transition:none}
-.sop-foundation.sop-enamel-peg-range.sop-enamel-peg-range .ff-scale{font:11px/1.5 Consolas,monospace;color:var(--muted);gap:8px;letter-spacing:0;flex-wrap:wrap}
-.sop-foundation.sop-enamel-peg-range.sop-enamel-peg-range .ff-scale [data-step]{opacity:1}
-.sop-foundation.sop-enamel-peg-range.sop-enamel-peg-range:dir(rtl) .ff-fill{left:calc(100% - var(--ff-end,62%));right:var(--ff-start,0%)}
-.sop-foundation.sop-enamel-peg-range.sop-enamel-peg-range [hidden]{display:none!important}
-.sop-foundation.sop-enamel-peg-range.sop-enamel-peg-range [data-range]:focus-visible{outline:2px solid #2878c7;outline-offset:4px}
-@media(prefers-reduced-motion:reduce){.sop-foundation.sop-enamel-peg-range.sop-enamel-peg-range,.sop-foundation.sop-enamel-peg-range.sop-enamel-peg-range *{transition:none!important;animation:none!important}}
-@media(forced-colors:active){.sop-foundation.sop-enamel-peg-range.sop-enamel-peg-range{--surface:Canvas;--paper:Canvas;--ink:CanvasText;--muted:CanvasText;--accent:Highlight;--edge:ButtonText;background:Canvas;color:CanvasText}.sop-foundation.sop-enamel-peg-range.sop-enamel-peg-range .ff-reading,.sop-foundation.sop-enamel-peg-range.sop-enamel-peg-range .ff-heading,.sop-foundation.sop-enamel-peg-range.sop-enamel-peg-range .ff-scale{color:CanvasText}.sop-foundation.sop-enamel-peg-range.sop-enamel-peg-range .ff-rail{background:ButtonText}.sop-foundation.sop-enamel-peg-range.sop-enamel-peg-range .ff-fill{background:Highlight}.sop-foundation.sop-enamel-peg-range.sop-enamel-peg-range .ff-rail::before,.sop-foundation.sop-enamel-peg-range.sop-enamel-peg-range .ff-rail::after{display:none!important}.sop-foundation.sop-enamel-peg-range.sop-enamel-peg-range [data-range]{appearance:auto;background:transparent}.sop-foundation.sop-enamel-peg-range.sop-enamel-peg-range [data-range]::-webkit-slider-thumb{clip-path:none}.sop-foundation.sop-enamel-peg-range.sop-enamel-peg-range [data-range]::-moz-range-thumb{clip-path:none}}
-
-.sop-foundation.sop-enamel-peg-range.sop-enamel-peg-range{--surface:#f2e3bc;--paper:#f6e7bd;--ink:#665534;--muted:#97855e;--accent:#ac854b;--edge:#cdb27e;--renewal-thumb-width:32px}
-.sop-foundation.sop-enamel-peg-range.sop-enamel-peg-range .ff-rail{top:46px;height:3px;background:#ceb887}
-.sop-foundation.sop-enamel-peg-range.sop-enamel-peg-range .ff-fill{background:#ac854b}
-.sop-foundation.sop-enamel-peg-range.sop-enamel-peg-range .ff-rail::after{display:block;left:0;right:0;top:8px;height:5px;background:repeating-linear-gradient(90deg,#b39a64 0 1px,transparent 1px 25%)}
-
-.sop-foundation.sop-enamel-peg-range.sop-enamel-peg-range [data-range]::-webkit-slider-thumb{height:50px;margin-top:-17px;border-radius:16px 16px 5px 5px;clip-path:polygon(0 0,100% 0,100% 25px,20px 30px,20px 100%,12px 100%,12px 30px,0 25px);background:radial-gradient(ellipse 7px 4px at 35% 22%,#fff9de 80%,transparent 95%),linear-gradient(90deg,#bea166 0 3px,#edd7a9 3px 25px,#c2a772 25px);}
-.sop-foundation.sop-enamel-peg-range.sop-enamel-peg-range [data-range]::-moz-range-thumb{height:50px;border-radius:16px 16px 5px 5px;clip-path:polygon(0 0,100% 0,100% 25px,20px 30px,20px 100%,12px 100%,12px 30px,0 25px);background:radial-gradient(ellipse 7px 4px at 35% 22%,#fff9de 80%,transparent 95%),linear-gradient(90deg,#bea166 0 3px,#edd7a9 3px 25px,#c2a772 25px);}
-
-@media(forced-colors:active){.sop-foundation.sop-enamel-peg-range.sop-enamel-peg-range [data-range]::-webkit-slider-thumb{clip-path:none;background:ButtonFace;border-color:ButtonText}.sop-foundation.sop-enamel-peg-range.sop-enamel-peg-range [data-range]::-moz-range-thumb{clip-path:none;background:ButtonFace;border-color:ButtonText}}
-
-@media(forced-colors:active){.sop-foundation.sop-enamel-peg-range.sop-enamel-peg-range [data-range]::-webkit-slider-thumb{all:revert;margin-top:0}.sop-foundation.sop-enamel-peg-range.sop-enamel-peg-range [data-range]::-moz-range-thumb{all:revert;margin:0}}
-
-/* Enamel is distinct from the pale plate, including its stem. */
-@media(forced-colors:none){
-.sop-foundation.sop-enamel-peg-range.sop-enamel-peg-range{--surface:#ede9dc;--paper:#f5f0e2;--ink:#3f4e54;--muted:#5e6b70;--accent:#3f6b7e;--edge:#9caaa9}
-.sop-foundation.sop-enamel-peg-range.sop-enamel-peg-range .ff-rail{background:#9faeae}.sop-foundation.sop-enamel-peg-range.sop-enamel-peg-range .ff-fill{background:#3f6b7e}
-.sop-foundation.sop-enamel-peg-range.sop-enamel-peg-range [data-range]::-webkit-slider-thumb{background:radial-gradient(ellipse 7px 4px at 35% 22%,#e1edf2 80%,transparent 95%),linear-gradient(90deg,#355969 0 3px,#658a9a 3px 25px,#365e70 25px)}.sop-foundation.sop-enamel-peg-range.sop-enamel-peg-range [data-range]::-moz-range-thumb{background:radial-gradient(ellipse 7px 4px at 35% 22%,#e1edf2 80%,transparent 95%),linear-gradient(90deg,#355969 0 3px,#658a9a 3px 25px,#365e70 25px)}
-}
-
-
-@media(forced-colors:active){.sop-foundation.sop-enamel-peg-range.sop-enamel-peg-range .ff-rail{display:none}.sop-foundation.sop-enamel-peg-range.sop-enamel-peg-range .ff-slider{background:Canvas;border:0;box-shadow:none}.sop-foundation.sop-enamel-peg-range.sop-enamel-peg-range [data-range]::-webkit-slider-thumb{all:revert;margin-top:0}.sop-foundation.sop-enamel-peg-range.sop-enamel-peg-range [data-range]::-moz-range-thumb{all:revert;margin:0}}
+@import "../../../shared/foundation/instrument.css";
+/* エナメルの丸いピンが指先で押し上がる */
+.sop-foundation[data-foundation=sliders].sop-enamel-peg-range{--ff-panel:#442ada;--ff-ink:#fffaff;--ff-muted:#e0daff;--ff-accent:#fff092;--ff-line:color-mix(in srgb,var(--ff-ink) 18%,var(--ff-panel));--ff-radius:28px}
+.sop-foundation[data-foundation=sliders].sop-enamel-peg-range{--score:peg;--depth:94px;--length:6px;--stroke:6px;--track:0px;--knob:radial-gradient(circle at 40% 30%,white,var(--ff-accent) 45%)}
+.sop-foundation[data-foundation=sliders].sop-enamel-peg-range .ff-score i{transform:translateY(calc(-28px * var(--near)))}
+.sop-foundation[data-foundation=sliders].sop-enamel-peg-range .ff-score i:nth-child(even){display:none}
+.sop-foundation[data-foundation=sliders].sop-enamel-peg-range .ff-reading{font-size:52px;font-weight:700}
+@media(prefers-reduced-motion:reduce){.sop-foundation[data-foundation=sliders].sop-enamel-peg-range *{transition:none;animation:none}}
+@media(forced-colors:active){.sop-foundation[data-foundation=sliders].sop-enamel-peg-range button{border:1px solid ButtonText}}

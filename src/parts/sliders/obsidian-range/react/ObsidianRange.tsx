@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "obsidian-range",
   "kind": "sliders",
   "variant": "obsidian",
-  "label": "値を、ちょうどよく。",
+  "label": "電圧",
   "description": "",
   "defaultValue": 62,
   "min": 0,

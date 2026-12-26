@@ -1,6 +1,6 @@
 # Soft Notice — 再現仕様
 
-落ち着いた、汎用性のあるBタイプです。主張せず、伝える。
+横長の丸い操作面で返信を促す。
 
 notify({title, description, tone, duration, actionLabel, onAction})から実際の結果を通知します。架空の保存処理はありません。
 

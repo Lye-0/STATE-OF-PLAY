@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "tape-measure-range",
   "kind": "sliders",
   "variant": "essential",
-  "label": "値を、ちょうどよく。",
+  "label": "長さ",
   "description": "",
   "defaultValue": 62,
   "min": 0,

@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "stacked-disc-range",
   "kind": "sliders",
   "variant": "essential",
-  "label": "値を、ちょうどよく。",
+  "label": "積層量",
   "description": "",
   "defaultValue": 62,
   "min": 0,

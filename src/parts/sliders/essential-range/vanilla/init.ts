@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "essential-range",
   "kind": "sliders",
   "variant": "essential",
-  "label": "値を、ちょうどよく。",
+  "label": "拡大率",
   "description": "",
   "defaultValue": 62,
   "min": 0,

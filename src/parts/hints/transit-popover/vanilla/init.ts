@@ -4,10 +4,10 @@ const config: FoundationConfig = {
   "id": "transit-popover",
   "kind": "hints",
   "variant": "transit",
-  "label": "詳しく見る",
+  "label": "途中下車",
   "description": "",
   "defaultValue": null,
   "interactive": true,
-  "content": "必要な情報を、必要な場所に。選択の前に、意図と使い方を確認できます。"
+  "content": "改札を出ると、残りの区間には別の乗車券が必要です。"
 };
 export function init(element: HTMLElement, options: FoundationOptions = {}) { return mountHint(element, config, options); }

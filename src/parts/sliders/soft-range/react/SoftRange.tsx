@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "soft-range",
   "kind": "sliders",
   "variant": "soft",
-  "label": "値を、ちょうどよく。",
+  "label": "コントラスト",
   "description": "",
   "defaultValue": 62,
   "min": 0,

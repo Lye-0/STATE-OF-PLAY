@@ -8,11 +8,11 @@ const config: FoundationConfig = {
   "id": "soft-context-hint",
   "kind": "hints",
   "variant": "essential",
-  "label": "詳しく見る",
+  "label": "下書きの扱い",
   "description": "",
   "defaultValue": null,
   "interactive": true,
-  "content": "必要な情報を、必要な場所に。選択の前に、意図と使い方を確認できます。"
+  "content": "公開するまで、下書きは作成者だけに表示されます。"
 };
 export type SoftContextHintProps = FoundationProps;
 /** Soft Context Hint: Bタイプ。元の外観と、ネイティブ操作を保つ独立したDOM領域。 */

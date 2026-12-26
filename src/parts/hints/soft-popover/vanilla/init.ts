@@ -4,10 +4,10 @@ const config: FoundationConfig = {
   "id": "soft-popover",
   "kind": "hints",
   "variant": "soft",
-  "label": "詳しく見る",
+  "label": "おやすみ時間",
   "description": "",
   "defaultValue": null,
   "interactive": true,
-  "content": "必要な情報を、必要な場所に。選択の前に、意図と使い方を確認できます。"
+  "content": "指定した時間帯の通知は、翌朝まとめて届きます。"
 };
 export function init(element: HTMLElement, options: FoundationOptions = {}) { return mountHint(element, config, options); }

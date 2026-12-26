@@ -1,6 +1,6 @@
 # Outline Popover
 
-interactive=falseは説明用tooltip、trueは操作できるpopoverです。表示内容はcontentで変更します。
+輪郭線で権限の説明をまとめる。
 
 ## 組み込み
 

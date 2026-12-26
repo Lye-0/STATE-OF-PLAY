@@ -1,6 +1,6 @@
 # Soft Popover — 再現仕様
 
-落ち着いた、汎用性のあるBタイプです。主張せず、伝える。
+夜間用の静かなトーンに三日月の目印。
 
 interactive=falseは説明用tooltip、trueは操作できるpopoverです。表示内容はcontentで変更します。
 

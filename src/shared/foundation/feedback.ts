@@ -1,33 +1,27 @@
-import {createCore,heading,syncHeading,q,escape,svg,uniqueId,makeOverlay,prepareHintPanel,type FoundationConfig,type FoundationOptions,type FoundationController,type Notice} from './core.ts';
-export function renderToast(_o:FoundationOptions):string{return `<div data-toast-example hidden></div><div class="ff-toast-stack" data-toast-stack></div>`;}
-export function mountToast(root:HTMLElement,config:FoundationConfig,options:FoundationOptions={}):FoundationController {
- const c=createCore(root,config,options);if(!root.querySelector('[data-toast-stack]'))root.innerHTML=renderToast(c.options);
- const stack=q<HTMLElement>(root,'[data-toast-stack]');stack.setAttribute('popover','manual');stack.hidden=true;
- type Entry={id:string;el:HTMLElement;timer:number;remaining:number;started:number;hover:boolean;focus:boolean;notice:Notice};const entries:Entry[]=[];
- function stop(e:Entry){if(e.timer){clearTimeout(e.timer);e.timer=0;e.remaining=Math.max(0,e.remaining-(performance.now()-e.started));}}
- function start(e:Entry){if(c.dead||e.hover||e.focus||document.hidden||e.remaining<=0||e.notice.duration===0)return;e.started=performance.now();e.timer=window.setTimeout(()=>dismiss(e.id),e.remaining);}
- function dismiss(id?:string){for(const e of [...entries])if(!id||e.id===id){stop(e);const focused=e.el.contains(document.activeElement);e.el.remove();entries.splice(entries.indexOf(e),1);if(focused)root.querySelector<HTMLElement>('[data-notify]')?.focus({preventScroll:true});}if(!entries.length){try{stack.hidePopover();}catch{}stack.hidden=true;}}
- function notify(notice:Notice):string {if(c.dead)return '';const id=uniqueId('sop-notice'),el=document.createElement('div');el.className='ff-notice';el.dataset.tone=notice.tone??'info';el.setAttribute('role',notice.tone==='error'?'alert':'status');el.setAttribute('aria-atomic','true');
-  el.innerHTML=`<span class="ff-notice-icon" aria-hidden="true">${svg(notice.tone==='success'?'check':'info')}</span><div class="ff-notice-copy"><strong>${escape(notice.title)}</strong><p>${escape(notice.description)}</p>${notice.actionLabel?`<button type="button" class="ff-inline-action" data-notice-action>${escape(notice.actionLabel)}</button>`:''}</div><button type="button" data-notice-close class="ff-icon-button" aria-label="通知を閉じる">${svg('close')}</button>`;
-  const duration=notice.duration??c.options.duration??5500;const entry:Entry={id,el,timer:0,remaining:Math.max(0,duration),started:0,hover:false,focus:false,notice:{...notice,duration}};entries.push(entry);stack.append(el);stack.hidden=false;try{stack.showPopover();}catch{}
-  q(el,'[data-notice-close]').addEventListener('click',()=>dismiss(id));el.querySelector('[data-notice-action]')?.addEventListener('click',()=>{notice.onAction?.();dismiss(id);});
-  el.addEventListener('pointerenter',()=>{entry.hover=true;stop(entry);});el.addEventListener('pointerleave',()=>{entry.hover=false;start(entry);});el.addEventListener('focusin',()=>{entry.focus=true;stop(entry);});el.addEventListener('focusout',()=>queueMicrotask(()=>{entry.focus=el.contains(document.activeElement);if(!entry.focus)start(entry);}));
-  while(entries.length>Math.max(1,c.options.maxNotices??3))dismiss(entries[0].id);start(entry);return id;
+import {createCore,heading,syncHeading,q,escape,svg,uniqueId,makeOverlay,prepareHintPanel,type FoundationConfig,type FoundationOptions,type FoundationController} from './core.ts';
+import {createToast} from './notice.ts';
+export {renderToast} from './notice.ts';
+export const mountToast=createToast({
+ createNoticeArtwork:el=>el.classList.add('ff-live'),
+ revealNotice(el,_,reduced){
+  if(reduced)return [];
+  const from=getComputedStyle(el).getPropertyValue('--arrival').trim()||'translateY(6px)';
+  return [el.animate([{opacity:0,transform:from},{opacity:1,transform:'none'}],{duration:340,easing:'cubic-bezier(.18,.85,.25,1)'})];
+ },
+ retireNotice(el){
+  return el.animate([{opacity:getComputedStyle(el).opacity,transform:getComputedStyle(el).transform},{opacity:0,transform:'translateY(4px) scale(.98)'}],{duration:165,fill:'forwards',easing:'ease-in'});
  }
- c.on(document,'visibilitychange',()=>entries.forEach(e=>document.hidden?stop(e):start(e)));
- c.sync=()=>{syncHeading(c);const b=root.querySelector<HTMLButtonElement>('[data-notify]');if(b)b.disabled=!!c.options.disabled;};
- c.cleanup(()=>dismiss());c.notify=notify;c.dismiss=dismiss;c.sync('initial');return c;
-}
-export function renderHint(o:FoundationOptions):string {return heading(o)+`<button type="button" class="ff-action ff-hint-trigger" data-hint-trigger>${svg('info')} <span>${escape(o.interactive?'詳しく見る':'ポインターを重ねる')}</span> ${svg('spark')}</button><div class="ff-floating ff-hint-panel" data-hint-panel><div class="ff-hint-heading">${svg('spark')}<strong>${escape(o.label??'光を、やわらかく。')}</strong></div><p data-hint-content>${escape(o.content??'必要な情報を、必要な場所に。操作の前に、意図と使い方を確認できます。')}</p>${o.interactive?'<div class="ff-hint-facts"><span>品質</span><strong>Standard</strong><span>設定</span><strong>自動調整</strong></div><label class="ff-hint-checkbox"><input type="checkbox">この設定を使う</label><button type="button" class="ff-action" data-hint-action>適用する →</button>':''}</div>`;}
+});
+export function renderHint(o:FoundationOptions):string {return heading(o)+`<button type="button" class="ff-action ff-hint-trigger" data-hint-trigger>${svg('info')} <span>${escape(o.label??'詳しく見る')}</span> ${svg('spark')}</button><div class="ff-floating ff-hint-panel" data-hint-panel><div class="ff-hint-heading">${svg('spark')}<strong>${escape(o.label??'光を、やわらかく。')}</strong></div><p data-hint-content>${escape(o.content??'必要な情報を、必要な場所に。操作の前に、意図と使い方を確認できます。')}</p><div class="ff-hint-actions"><label class="ff-hint-checkbox"><input type="checkbox">次回から非表示</label><button type="button" class="ff-action" data-hint-action>確認</button></div></div>`;}
 export function mountHint(root:HTMLElement,config:FoundationConfig,options:FoundationOptions={}):FoundationController {
  const c=createCore(root,config,options);if(!root.querySelector('[data-hint-trigger]'))root.innerHTML=renderHint(c.options);
  const trigger=q<HTMLButtonElement>(root,'[data-hint-trigger]'),panel=q<HTMLElement>(root,'[data-hint-panel]'),uid=uniqueId('sop-hint');panel.id=uid;prepareHintPanel(panel);
  const overlay=makeOverlay(c,panel,trigger,c.options.placement??'top',trigger,()=>hide());let closeTimer=0,focusTimer=0,escapeDismissed=false;
- function show(){clearTimeout(closeTimer);overlay.show();if(!overlay.open)return;if(c.options.interactive){if(!root.contains(document.activeElement))trigger.focus({preventScroll:true});trigger.setAttribute('aria-expanded','true');}else{trigger.setAttribute('aria-describedby',uid);trigger.removeAttribute('aria-expanded');}}
+ function show(){if(c.dead||c.options.disabled)return;clearTimeout(closeTimer);overlay.show();if(!overlay.open)return;if(c.options.interactive){if(!root.contains(document.activeElement))trigger.focus({preventScroll:true});trigger.setAttribute('aria-expanded','true');}else{trigger.setAttribute('aria-describedby',uid);trigger.removeAttribute('aria-expanded');}}
  function hide(){clearTimeout(closeTimer);overlay.hide();if(c.options.interactive)trigger.setAttribute('aria-expanded','false');else{trigger.removeAttribute('aria-describedby');trigger.removeAttribute('aria-expanded');}}
  const later=()=>{clearTimeout(closeTimer);closeTimer=window.setTimeout(()=>{if(!root.contains(document.activeElement))hide();},160);};
  c.on(trigger,'pointerenter',()=>{if(!c.options.interactive&&!escapeDismissed)show();});c.on(trigger,'pointerleave',()=>{escapeDismissed=false;if(!c.options.interactive)later();});c.on(trigger,'focus',()=>{if(!c.options.interactive&&!escapeDismissed)show();});
- c.on(trigger,'click',()=>overlay.open?hide():show());c.on(panel,'pointerenter',()=>clearTimeout(closeTimer));c.on(panel,'pointerleave',()=>{if(!c.options.interactive)later();});
+ c.on(trigger,'click',()=>c.options.interactive&&overlay.open?hide():show());c.on(panel,'pointerenter',()=>clearTimeout(closeTimer));c.on(panel,'pointerleave',()=>{if(!c.options.interactive)later();});
  c.on(root,'focusout',event=>{
   clearTimeout(focusTimer);const next=(event as FocusEvent).relatedTarget;
   // A trusted pointer focus transfer can run microtasks while activeElement is
@@ -37,8 +31,17 @@ export function mountHint(root:HTMLElement,config:FoundationConfig,options:Found
  });
  c.on(document,'pointerdown',event=>{if(overlay.open&&!root.contains(event.target as Node))hide();},{capture:true});
  c.on(document,'keydown',event=>{const e=event as KeyboardEvent;if(e.key==='Escape'&&overlay.open){e.preventDefault();e.stopPropagation();const inside=panel.contains(document.activeElement);escapeDismissed=true;hide();if(inside)trigger.focus({preventScroll:true});}},{capture:true});
- const action=panel.querySelector('[data-hint-action]');if(action)c.on(action,'click',()=>{c.options.onAction?.();hide();trigger.focus({preventScroll:true});});
- c.sync=()=>{syncHeading(c);trigger.disabled=!!c.options.disabled;panel.setAttribute('role',c.options.interactive?'dialog':'tooltip');panel.setAttribute('aria-label',c.options.label??'補足');if(c.options.interactive){trigger.setAttribute('aria-controls',uid);trigger.setAttribute('aria-haspopup','dialog');trigger.setAttribute('aria-expanded',String(overlay.open));}q(panel,'[data-hint-content]').textContent=c.options.content??'必要な情報を、必要な場所に。操作の前に、意図と使い方を確認できます。';if(c.options.disabled)hide();};
+ const action=panel.querySelector('[data-hint-action]');if(action)c.on(action,'click',()=>{const remember=q<HTMLInputElement>(panel,'input[type=checkbox]');
+ c.options.onAction?.(remember.checked?'hide':'show');hide();trigger.focus({preventScroll:true});});
+ c.sync=()=>{syncHeading(c);trigger.disabled=!!c.options.disabled;panel.setAttribute('role',c.options.interactive?'dialog':'tooltip');panel.setAttribute('aria-label',c.options.label??'補足');q(panel,'.ff-hint-heading strong').textContent=c.options.label??'補足';
+ trigger.querySelector('span')!.textContent=c.options.label??'詳しく見る';const controls=q<HTMLElement>(panel,'.ff-hint-actions');
+ if(!c.options.interactive&&controls.contains(document.activeElement))trigger.focus({preventScroll:true});
+ controls.hidden=!c.options.interactive;
+ if(!c.options.interactive){
+  trigger.removeAttribute('aria-controls');trigger.removeAttribute('aria-haspopup');trigger.removeAttribute('aria-expanded');
+  if(overlay.open)trigger.setAttribute('aria-describedby',uid);
+ }
+ if(c.options.interactive){trigger.removeAttribute('aria-describedby');trigger.setAttribute('aria-controls',uid);trigger.setAttribute('aria-haspopup','dialog');trigger.setAttribute('aria-expanded',String(overlay.open));}q(panel,'[data-hint-content]').textContent=c.options.content??'必要な情報を、必要な場所に。操作の前に、意図と使い方を確認できます。';if(c.options.disabled)hide();else if(overlay.open)overlay.position();};
  c.show=show;c.hide=hide;c.cleanup(()=>{clearTimeout(closeTimer);clearTimeout(focusTimer);});c.sync('initial');return c;
 }
 export function renderProgress(o:FoundationOptions):string {return heading(o)+`<div class="ff-progress-visual"><div class="ff-progress-track" aria-hidden="true"><span class="ff-progress-fill"></span></div><div class="ff-progress-ring" aria-hidden="true"><svg viewBox="0 0 120 120"><circle class="ff-ring-base" cx="60" cy="60" r="51"/><circle class="ff-ring-value" cx="60" cy="60" r="51" pathLength="100"/></svg></div><output class="ff-reading" data-progress-reading>0<small>%</small></output></div><progress data-progress max="100" value="0" class="ff-sr" aria-label="${escape(o.label)}"></progress><div class="ff-process-steps" aria-hidden="true"><span>01 準備</span><span>02 処理</span><span>03 完了</span></div>`;}

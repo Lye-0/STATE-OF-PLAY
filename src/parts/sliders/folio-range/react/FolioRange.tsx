@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "folio-range",
   "kind": "sliders",
   "variant": "folio",
-  "label": "値を、ちょうどよく。",
+  "label": "紙の厚さ",
   "description": "",
   "defaultValue": [
     24,

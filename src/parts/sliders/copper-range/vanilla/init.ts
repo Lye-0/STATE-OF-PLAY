@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "copper-range",
   "kind": "sliders",
   "variant": "copper",
-  "label": "値を、ちょうどよく。",
+  "label": "熱量",
   "description": "",
   "defaultValue": 62,
   "min": 0,

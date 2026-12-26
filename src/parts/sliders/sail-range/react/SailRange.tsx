@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "sail-range",
   "kind": "sliders",
   "variant": "essential",
-  "label": "値を、ちょうどよく。",
+  "label": "風の強さ",
   "description": "",
   "defaultValue": 62,
   "min": 0,

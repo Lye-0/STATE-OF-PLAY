@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "botanical-range",
   "kind": "sliders",
   "variant": "botanical",
-  "label": "値を、ちょうどよく。",
+  "label": "表示範囲",
   "description": "",
   "defaultValue": [
     24,

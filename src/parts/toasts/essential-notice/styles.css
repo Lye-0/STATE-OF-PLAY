@@ -1,17 +1,9 @@
 @import "../../../shared/foundation/base.css";
-.sop-foundation.sop-essential-notice{--ff-accent:#bfd3c6;--ff-accent2:#bfd3c6;--ff-base:#1c2022;--ff-panel:#24292b;--ff-line:color-mix(in srgb,#bfd3c6 30%,#1c2022);--ff-ink:#eeeede;--ff-muted:#939e9a;--ff-radius:13px;}
-.sop-foundation.sop-essential-notice .ff-choice,.sop-foundation.sop-essential-notice .ff-combo-shell,.sop-foundation.sop-essential-notice .ff-stepper,.sop-foundation.sop-essential-notice .ff-progress-visual,.sop-foundation.sop-essential-notice .ff-notice,.sop-foundation.sop-essential-notice .ff-pages,.sop-foundation.sop-essential-notice .ff-dropzone{box-shadow:none;}
-.sop-foundation.sop-essential-notice .ff-eyebrow{display:none;}
-.sop-foundation.sop-essential-notice .ff-choice-icon{display:none;}
-.sop-foundation.sop-essential-notice .ff-choice{min-height:53px;}
-.sop-foundation.sop-essential-notice .ff-choice-copy small{font-size:10px;}
-.sop-foundation.sop-essential-notice .ff-ticks{display:none;}
-.sop-foundation.sop-essential-notice .ff-rail{height:5px;top:18px;border:0;box-shadow:none;}
-.sop-foundation.sop-essential-notice [data-range]::-webkit-slider-thumb{width:21px;height:21px;margin-top:-3px;background:var(--ff-accent);border:3px solid var(--ff-panel);box-shadow:0 0 0 1px var(--ff-accent),0 2px 5px #0003;}
-.sop-foundation.sop-essential-notice .ff-reading{font-size:28px;}
-.sop-foundation.sop-essential-notice .ff-stepper{min-height:53px;}
-.sop-foundation.sop-essential-notice [data-number]{font-size:23px;}
-.sop-foundation.sop-essential-notice .ff-choice:hover{transform:none;}
-.sop-foundation.sop-essential-notice .ff-progress-track{height:7px;border:0;border-radius:8px;}
-.sop-foundation.sop-essential-notice .ff-progress-visual{padding:15px;}
-.sop-foundation.sop-essential-notice .ff-progress-fill{box-shadow:none;}
+@import "../../../shared/foundation/dispatch.css";
+/* 輪郭だけの状態印と読みやすい本文 */
+.sop-foundation[data-foundation=toasts].sop-essential-notice{--ff-panel:#19191c;--ff-ink:#f8f8fa;--ff-muted:#bfbfc5;--ff-accent:#e1d7ff;--ff-line:color-mix(in srgb,var(--ff-ink) 18%,var(--ff-panel));--ff-radius:12px}
+.sop-foundation[data-foundation=toasts].sop-essential-notice{--arrival:scale(.98)}
+.sop-foundation[data-foundation=toasts].sop-essential-notice .ff-notice-icon{background:none;color:var(--tone);border:1px solid}
+.sop-foundation[data-foundation=toasts].sop-essential-notice .ff-inline-action{padding-inline:0;background:none}
+@media(prefers-reduced-motion:reduce){.sop-foundation[data-foundation=toasts].sop-essential-notice *{transition:none;animation:none}}
+@media(forced-colors:active){.sop-foundation[data-foundation=toasts].sop-essential-notice button{border:1px solid ButtonText}}

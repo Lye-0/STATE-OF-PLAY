@@ -1,0 +1,159 @@
+.sop-foundation[data-foundation='toasts']:where(:not(.sop-resonance, .lgc-root, .sop-drive-range)) .ff-heading {
+  font-size: 13px;
+  letter-spacing: 0.02em;
+}
+.sop-foundation[data-foundation='toasts']:where(:not(.sop-resonance, .lgc-root, .sop-drive-range)) .ff-eyebrow {
+  font-size: 9px;
+}
+.sop-foundation[data-foundation='toasts']:where(:not(.sop-resonance, .lgc-root, .sop-drive-range)) .ff-action {
+  font-size: 13px;
+  min-height: 44px;
+}
+.sop-foundation[data-foundation='toasts']:where(:not(.sop-resonance, .lgc-root, .sop-drive-range)) .ff-notice {
+  --tone: var(--ff-accent);
+  color: var(--ff-ink);
+  background: var(--ff-panel);
+  border: 1px solid var(--ff-line);
+  padding: 20px 14px 20px 18px;
+  gap: 14px;
+  border-radius: var(--ff-radius);
+  overflow-wrap: anywhere;
+  isolation: isolate;
+  animation: none;
+}
+.sop-foundation[data-foundation='toasts']:where(:not(.sop-resonance, .lgc-root, .sop-drive-range))
+  .ff-notice[data-tone] {
+  border-left-width: 1px;
+  border-left-color: var(--ff-line);
+}
+.sop-foundation[data-foundation='toasts']:where(:not(.sop-resonance, .lgc-root, .sop-drive-range))
+  .ff-notice[data-tone='warning'] {
+  --tone: var(--warning, #ffca79);
+}
+.sop-foundation[data-foundation='toasts']:where(:not(.sop-resonance, .lgc-root, .sop-drive-range))
+  .ff-notice[data-tone='error'] {
+  --tone: var(--error, #ff988a);
+}
+.sop-foundation[data-foundation='toasts']:where(:not(.sop-resonance, .lgc-root, .sop-drive-range))
+  .ff-notice-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  background: var(--tone);
+  color: var(--ff-panel);
+  border: none;
+}
+.sop-foundation[data-foundation='toasts']:where(:not(.sop-resonance, .lgc-root, .sop-drive-range))
+  .ff-notice-icon
+  svg {
+  width: 20px;
+  height: 20px;
+}
+.sop-foundation[data-foundation='toasts']:where(:not(.sop-resonance, .lgc-root, .sop-drive-range))
+  .ff-notice
+  strong {
+  font-size: 15px;
+  line-height: 1.45;
+  font-weight: 600;
+  letter-spacing: 0.015em;
+}
+.sop-foundation[data-foundation='toasts']:where(:not(.sop-resonance, .lgc-root, .sop-drive-range)) .ff-notice p {
+  font-size: 13px;
+  text-wrap: pretty;
+}
+.sop-foundation[data-foundation='toasts']:where(:not(.sop-resonance, .lgc-root, .sop-drive-range))
+  .ff-inline-action {
+  color: var(--tone);
+  font-weight: 600;
+  font-size: 13px;
+  min-height: 36px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--tone) 10%, transparent);
+  transition: background-color 0.2s;
+}
+.sop-foundation[data-foundation='toasts']:where(:not(.sop-resonance, .lgc-root, .sop-drive-range))
+  .ff-inline-action:hover {
+  background: color-mix(in srgb, var(--tone) 18%, transparent);
+}
+.sop-foundation[data-foundation='toasts']:where(:not(.sop-resonance, .lgc-root, .sop-drive-range))
+  .ff-notice
+  [data-notice-close] {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex: none;
+  border: none;
+  color: var(--ff-muted);
+  border-radius: 50%;
+  background: transparent;
+  transition:
+    background-color 0.2s,
+    rotate 0.25s;
+}
+.sop-foundation[data-foundation='toasts']:where(:not(.sop-resonance, .lgc-root, .sop-drive-range))
+  .ff-notice
+  [data-notice-close]:hover {
+  background: var(--ff-line);
+  rotate: 90deg;
+  color: var(--ff-ink);
+}
+.sop-foundation[data-foundation='toasts']:where(:not(.sop-resonance, .lgc-root, .sop-drive-range))
+  .ff-notice
+  button:focus-visible {
+  outline-offset: -2px;
+}
+.sop-foundation[data-foundation='toasts']:where(:not(.sop-resonance, .lgc-root, .sop-drive-range))
+  .ff-notice
+  button:active {
+  scale: 0.96;
+}
+.sop-foundation[data-foundation='toasts']:where(:not(.sop-resonance, .lgc-root, .sop-drive-range))
+  .ff-notice:before,
+.sop-foundation[data-foundation='toasts']:where(:not(.sop-resonance, .lgc-root, .sop-drive-range))
+  .ff-notice:after {
+  pointer-events: none;
+  position: absolute;
+  z-index: -1;
+}
+@media (max-width: 350px) {
+  .sop-foundation[data-foundation='toasts']:where(:not(.sop-resonance, .lgc-root, .sop-drive-range))
+    .ff-notice[data-tone] {
+    gap: 7px;
+    padding-inline: 10px;
+  }
+  .sop-foundation[data-foundation='toasts']:where(:not(.sop-resonance, .lgc-root, .sop-drive-range))
+    .ff-notice-icon {
+    width: 29px;
+    height: 29px;
+    padding: 2px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sop-foundation[data-foundation='toasts']:where(:not(.sop-resonance, .lgc-root, .sop-drive-range))
+    .ff-notice
+    [data-notice-close]:hover {
+    rotate: none;
+  }
+}
+.sop-foundation[data-foundation='toasts'] .ff-live .ff-notice-copy p {
+  text-wrap: balance;
+}
+.sop-foundation[data-foundation='toasts'] .ff-live .ff-notice-copy .ff-inline-action {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.sop-foundation[data-foundation='toasts'] .ff-live[data-paused='true'] .rs-lifetime {
+  opacity: 0.68;
+}
+.sop-foundation[data-foundation='toasts'] .ff-live[data-tone='error'] .ff-notice-icon svg,
+.sop-foundation[data-foundation='toasts'] .ff-live[data-tone='warning'] .ff-notice-icon svg {
+  rotate: 180deg;
+}
+.sop-foundation[data-foundation=toasts]:is(.sop-bookmark-notice,.sop-stepped-message-notice) .ff-inline-action:hover {
+  background:color-mix(in srgb, var(--tone) 85%, var(--ff-ink));
+}
+.sop-foundation[data-foundation=toasts] .ff-live [data-notice-close]:hover{background:var(--ff-line);color:var(--ff-ink)}

@@ -1,8 +1,11 @@
 @import "../../../shared/foundation/base.css";
-/* Teletype Notice — 細い見出し帯と等幅の本文が、短い電文の受信を示す。 */
-.sop-foundation.sop-teletype-notice{--ff-accent:#c4b7cc;--ff-panel:#3d314b;--ff-base:#271e38;--ff-line:#8c799f}.sop-foundation.sop-teletype-notice .ff-notice{border:1px solid #a28eb7;border-top:9px solid #796288;border-radius:0;background:#33263f;padding:18px 17px;font-family:Consolas}.sop-foundation.sop-teletype-notice .ff-notice-icon{border-radius:1px;background:#6d557d;border:1px solid #b49ac5}.sop-foundation.sop-teletype-notice .ff-notice strong{font:13px Consolas;letter-spacing:.7px}.sop-foundation.sop-teletype-notice .ff-notice-meter{height:4px;background:repeating-linear-gradient(90deg,#a494b9 0 8px,transparent 8px 11px)}
-@media(prefers-reduced-motion:reduce){.sop-foundation.sop-teletype-notice,.sop-foundation.sop-teletype-notice *,.sop-foundation.sop-teletype-notice::before,.sop-foundation.sop-teletype-notice::after{animation:none!important;transition:none!important}}
-@media(forced-colors:active){.sop-foundation.sop-teletype-notice{color:CanvasText;background:Canvas;border:1px solid CanvasText;box-shadow:none}.sop-foundation.sop-teletype-notice :is(button,input,a):focus-visible{outline:2px solid Highlight}}
-.sop-foundation.sop-teletype-notice:focus-visible,.sop-foundation.sop-teletype-notice :is(button,input,a):focus-visible{outline:2px solid var(--sop-focus,#b8dacb);outline-offset:4px}
-
-.sop-foundation.sop-teletype-notice[data-sop-paused] *,.sop-foundation.sop-teletype-notice[data-paused=true] *,.sop-foundation.sop-teletype-notice[data-wb-paused=true] *{animation-play-state:paused!important;transition:none!important}
+@import "../../../shared/foundation/dispatch.css";
+/* 穿孔テープが一行ずつ送り出す短文 */
+.sop-foundation[data-foundation=toasts].sop-teletype-notice{--ff-panel:#19191c;--ff-ink:#f8f8fa;--ff-muted:#bfbfc5;--ff-accent:#e1d7ff;--ff-line:color-mix(in srgb,var(--ff-ink) 18%,var(--ff-panel));--ff-radius:0px}
+.sop-foundation[data-foundation=toasts].sop-teletype-notice{--arrival:translateY(14px)}
+.sop-foundation[data-foundation=toasts].sop-teletype-notice .ff-notice{padding-left:32px;background:radial-gradient(circle,var(--ff-muted) 2px,transparent 2.6px) left/16px 12px repeat-y,var(--ff-panel)}
+.sop-foundation[data-foundation=toasts].sop-teletype-notice .ff-notice-icon{display:none}
+.sop-foundation[data-foundation=toasts].sop-teletype-notice .ff-notice strong{letter-spacing:.12em;color:var(--tone)}
+.sop-foundation[data-foundation=toasts].sop-teletype-notice .ff-inline-action{border-radius:0}
+@media(prefers-reduced-motion:reduce){.sop-foundation[data-foundation=toasts].sop-teletype-notice *{transition:none;animation:none}}
+@media(forced-colors:active){.sop-foundation[data-foundation=toasts].sop-teletype-notice button{border:1px solid ButtonText}}

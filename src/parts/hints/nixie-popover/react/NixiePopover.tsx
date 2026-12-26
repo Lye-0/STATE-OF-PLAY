@@ -8,11 +8,11 @@ const config: FoundationConfig = {
   "id": "nixie-popover",
   "kind": "hints",
   "variant": "nixie",
-  "label": "詳しく見る",
+  "label": "時刻の表示",
   "description": "",
   "defaultValue": null,
   "interactive": true,
-  "content": "必要な情報を、必要な場所に。選択の前に、意図と使い方を確認できます。"
+  "content": "現地の時刻に換算して表示します。日付をまたぐ場合は翌日と記します。"
 };
 export type NixiePopoverProps = FoundationProps;
 /** RESONANCE: presentation stays below real, editable input and live content. */
