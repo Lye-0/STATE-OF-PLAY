@@ -4,23 +4,23 @@ import PortalMenu from './PortalMenu';
 const items=[
   {
     "value": "recent",
-    "label": "最近更新した順",
-    "description": "いま動いているものから"
+    "label": "最近開いた場所",
+    "description": "前の作業に戻る"
   },
   {
     "value": "name",
-    "label": "名前の昇順",
-    "description": "A–Z、五十音順で整える"
+    "label": "サイト名",
+    "description": "ドメインで探す"
   },
   {
     "value": "created",
-    "label": "作成日の新しい順",
-    "description": "新しく加わったものから"
+    "label": "保存日",
+    "description": "新しいリンクから"
   },
   {
     "value": "priority",
-    "label": "優先度の高い順",
-    "description": "大切なものを先頭に"
+    "label": "ピン留め",
+    "description": "よく使う場所を優先"
   }
 ];
-export default function Example(){const [value,setValue]=useState('recent');return <PortalMenu label="並び順" name="sort" items={items} value={value} onValueChange={setValue}/>;}
+export default function Example(){const [value,setValue]=useState('recent');return <PortalMenu label="訪問先の並び順" name="sort" items={items} value={value} onValueChange={setValue}/>;}

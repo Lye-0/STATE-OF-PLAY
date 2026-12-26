@@ -13,7 +13,7 @@
 .sop-select .sop-select-option-copy small{display:block;color:var(--sel-muted);font-size:10px;line-height:1.6;margin-top:3px;overflow-wrap:anywhere}
 .sop-select .sop-select-chevron{width:8px;height:8px;flex:none;border-right:1.5px solid var(--sel-accent);border-bottom:1.5px solid var(--sel-accent);transform:rotate(45deg) translateY(-2px);transition:transform .3s}
 .sop-select[data-open=true] .sop-select-chevron{transform:rotate(225deg) translate(-2px,-2px)}
-.sop-select .sop-select-popup{position:fixed;padding:8px;max-width:calc(100vw - 24px);border:1px solid var(--sel-line);border-radius:var(--sel-radius);box-shadow:0 24px 70px #0007,inset 0 1px 0 #ffffff0d;background:var(--sel-panel);color:var(--sel-ink);font:14px var(--sel-font);overflow-y:auto;overscroll-behavior:contain;z-index:1500;scrollbar-width:thin;scrollbar-color:var(--sel-accent) transparent;animation:sop-select-enter .22s cubic-bezier(.16,1,.3,1);transform-origin:50% 0}
+.sop-select .sop-select-popup{position:fixed;padding:8px;max-width:calc(100vw - 24px);border:1px solid var(--sel-line);border-radius:var(--sel-radius);box-shadow:0 24px 70px #0007,inset 0 1px 0 #ffffff0d;background:var(--sel-panel);color:var(--sel-ink);font:14px var(--sel-font);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;z-index:1500;scrollbar-width:thin;scrollbar-color:var(--sel-accent) transparent;animation:sop-select-enter .22s cubic-bezier(.16,1,.3,1);transform-origin:50% 0}
 .sop-select .sop-select-popup[hidden]{display:none!important}
 .sop-select .sop-select-popup::backdrop{background:transparent}
 .sop-select .sop-select-popup[data-side=top]{transform-origin:50% 100%}

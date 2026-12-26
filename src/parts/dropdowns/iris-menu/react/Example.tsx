@@ -4,23 +4,23 @@ import IrisMenu from './IrisMenu';
 const items=[
   {
     "value": "recent",
-    "label": "最近更新した順",
-    "description": "いま動いているものから"
+    "label": "編集日時",
+    "description": "現像を続ける"
   },
   {
     "value": "name",
-    "label": "名前の昇順",
-    "description": "A–Z、五十音順で整える"
+    "label": "ファイル名",
+    "description": "番号順に確認"
   },
   {
     "value": "created",
-    "label": "作成日の新しい順",
-    "description": "新しく加わったものから"
+    "label": "撮影日時",
+    "description": "新しいカットから"
   },
   {
     "value": "priority",
-    "label": "優先度の高い順",
-    "description": "大切なものを先頭に"
+    "label": "星の数",
+    "description": "厳選した写真から"
   }
 ];
-export default function Example(){const [value,setValue]=useState('recent');return <IrisMenu label="並び順" name="sort" items={items} value={value} onValueChange={setValue}/>;}
+export default function Example(){const [value,setValue]=useState('recent');return <IrisMenu label="撮影リストの並び順" name="sort" items={items} value={value} onValueChange={setValue}/>;}

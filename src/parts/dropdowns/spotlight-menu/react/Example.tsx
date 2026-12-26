@@ -4,23 +4,23 @@ import SpotlightMenu from './SpotlightMenu';
 const items=[
   {
     "value": "recent",
-    "label": "最近更新した順",
-    "description": "いま動いているものから"
+    "label": "最近の出演",
+    "description": "直近の公演から"
   },
   {
     "value": "name",
-    "label": "名前の昇順",
-    "description": "A–Z、五十音順で整える"
+    "label": "氏名",
+    "description": "読みの順で探す"
   },
   {
     "value": "created",
-    "label": "作成日の新しい順",
-    "description": "新しく加わったものから"
+    "label": "登録日",
+    "description": "新しいメンバーから"
   },
   {
     "value": "priority",
-    "label": "優先度の高い順",
-    "description": "大切なものを先頭に"
+    "label": "主役から",
+    "description": "配役順に並べる"
   }
 ];
-export default function Example(){const [value,setValue]=useState('recent');return <SpotlightMenu label="並び順" name="sort" items={items} value={value} onValueChange={setValue}/>;}
+export default function Example(){const [value,setValue]=useState('recent');return <SpotlightMenu label="出演者の並び順" name="sort" items={items} value={value} onValueChange={setValue}/>;}

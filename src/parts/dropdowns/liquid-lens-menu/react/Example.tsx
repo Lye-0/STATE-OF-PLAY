@@ -4,23 +4,23 @@ import LiquidLensMenu from './LiquidLensMenu';
 const items=[
   {
     "value": "recent",
-    "label": "最近更新した順",
-    "description": "いま動いているものから"
+    "label": "再生履歴",
+    "description": "最後に見た映像"
   },
   {
     "value": "name",
-    "label": "名前の昇順",
-    "description": "A–Z、五十音順で整える"
+    "label": "クリップ名",
+    "description": "素材名で探す"
   },
   {
     "value": "created",
-    "label": "作成日の新しい順",
-    "description": "新しく加わったものから"
+    "label": "収録日",
+    "description": "最新テイクから"
   },
   {
     "value": "priority",
-    "label": "優先度の高い順",
-    "description": "大切なものを先頭に"
+    "label": "採用候補",
+    "description": "印のある素材から"
   }
 ];
-export default function Example(){const [value,setValue]=useState('recent');return <LiquidLensMenu label="並び順" name="sort" items={items} value={value} onValueChange={setValue}/>;}
+export default function Example(){const [value,setValue]=useState('recent');return <LiquidLensMenu label="映像素材の並び順" name="sort" items={items} value={value} onValueChange={setValue}/>;}

@@ -4,27 +4,27 @@ import DenseListSelect from './DenseListSelect';
 const items=[
   {
     "value": "draft",
-    "label": "下書き",
-    "description": "編集を続けられます",
-    "icon": "D",
+    "label": "最小",
+    "description": "24px",
+    "icon": "S",
     "badge": ""
   },
   {
     "value": "review",
-    "label": "レビュー待ち",
-    "description": "内容を確認しています",
-    "icon": "R",
+    "label": "標準",
+    "description": "36px",
+    "icon": "M",
     "badge": ""
   },
   {
     "value": "published",
-    "label": "公開済み",
-    "description": "閲覧できる状態です",
-    "icon": "P",
+    "label": "ゆったり",
+    "description": "48px",
+    "icon": "L",
     "badge": ""
   }
 ];
 export default function Example(){
  const [value,setValue]=useState(items[0].value);
- return <DenseListSelect label="STATUS / ステータス" name="choice" items={items} value={value} onValueChange={setValue}/>;
+ return <DenseListSelect label="表示密度" name="choice" items={items} value={value} onValueChange={setValue}/>;
 }

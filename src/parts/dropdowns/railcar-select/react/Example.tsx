@@ -4,27 +4,27 @@ import RailcarSelect from './RailcarSelect';
 const items=[
   {
     "value": "draft",
-    "label": "下書き",
-    "description": "編集を続けられます",
-    "icon": "D",
+    "label": "上野",
+    "description": "08時12分",
+    "icon": "A1",
     "badge": ""
   },
   {
     "value": "review",
-    "label": "レビュー待ち",
-    "description": "内容を確認しています",
-    "icon": "R",
+    "label": "大宮",
+    "description": "08時36分",
+    "icon": "A2",
     "badge": ""
   },
   {
     "value": "published",
-    "label": "公開済み",
-    "description": "閲覧できる状態です",
-    "icon": "P",
+    "label": "高崎",
+    "description": "09時05分",
+    "icon": "A3",
     "badge": ""
   }
 ];
 export default function Example(){
  const [value,setValue]=useState(items[0].value);
- return <RailcarSelect label="STATUS / ステータス" name="choice" items={items} value={value} onValueChange={setValue}/>;
+ return <RailcarSelect label="乗車駅" name="choice" items={items} value={value} onValueChange={setValue}/>;
 }

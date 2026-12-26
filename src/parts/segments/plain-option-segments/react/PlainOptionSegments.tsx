@@ -3,5 +3,5 @@ import React from 'react';
 import {SegmentView,type SegmentProps} from '../../../../shared/segment-view';
 import '../styles.css';
 export type {SegmentProps,SegmentItem} from '../../../../shared/segment-view';
-/** 狭幅でも対等な三択を同じ面積で配置。 */
-export default function PlainOptionSegments({className='',...props}:SegmentProps){return <SegmentView {...props} className={`sop-plain-option-segments ${className}`}/>;}
+/** 一行の薄い罫で並び順を示す。 */
+export default function PlainOptionSegments({className='',...props}:SegmentProps){return <SegmentView {...props} data-edition="plain" className={`sop-plain-option-segments ${className}`}/>;}

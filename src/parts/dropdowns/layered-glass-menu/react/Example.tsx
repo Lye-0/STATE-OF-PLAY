@@ -4,23 +4,23 @@ import LayeredGlassMenu from './LayeredGlassMenu';
 const items=[
   {
     "value": "recent",
-    "label": "最近更新した順",
-    "description": "いま動いているものから"
+    "label": "最終変更",
+    "description": "編集中の要素から"
   },
   {
     "value": "name",
-    "label": "名前の昇順",
-    "description": "A–Z、五十音順で整える"
+    "label": "名前",
+    "description": "昇順で整列"
   },
   {
     "value": "created",
-    "label": "作成日の新しい順",
-    "description": "新しく加わったものから"
+    "label": "作成順",
+    "description": "新規レイヤーから"
   },
   {
     "value": "priority",
-    "label": "優先度の高い順",
-    "description": "大切なものを先頭に"
+    "label": "固定を優先",
+    "description": "保護された要素から"
   }
 ];
-export default function Example(){const [value,setValue]=useState('recent');return <LayeredGlassMenu label="並び順" name="sort" items={items} value={value} onValueChange={setValue}/>;}
+export default function Example(){const [value,setValue]=useState('recent');return <LayeredGlassMenu label="レイヤーの並び順" name="sort" items={items} value={value} onValueChange={setValue}/>;}

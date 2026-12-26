@@ -4,27 +4,27 @@ import EverydaySelect from './EverydaySelect';
 const items=[
   {
     "value": "draft",
-    "label": "下書き",
-    "description": "編集を続けられます",
-    "icon": "D",
+    "label": "すぐに",
+    "description": "更新ごと",
+    "icon": "1",
     "badge": ""
   },
   {
     "value": "review",
-    "label": "レビュー待ち",
-    "description": "内容を確認しています",
-    "icon": "R",
+    "label": "まとめて",
+    "description": "毎日18時",
+    "icon": "2",
     "badge": ""
   },
   {
     "value": "published",
-    "label": "公開済み",
-    "description": "閲覧できる状態です",
-    "icon": "P",
+    "label": "週に一度",
+    "description": "月曜の朝",
+    "icon": "3",
     "badge": ""
   }
 ];
 export default function Example(){
  const [value,setValue]=useState(items[0].value);
- return <EverydaySelect label="STATUS / ステータス" name="choice" items={items} value={value} onValueChange={setValue}/>;
+ return <EverydaySelect label="通知の頻度" name="choice" items={items} value={value} onValueChange={setValue}/>;
 }

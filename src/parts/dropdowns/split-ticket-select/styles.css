@@ -1,48 +1,9 @@
 @import "../../../shared/select-base.css";
-/* 非対称の石の凹みへ候補を収める選択棚。行の下に磨いた切断面を露出し、外周を三段に削る。選択の刻みは左の凹みへ置き、文字面を前後に動かさない。 */
-
-.sop-select.sop-split-ticket-select.sop-split-ticket-select{--sel-bg:#f3f1e9;--sel-panel:#ece9e0;--sel-ink:#29343c;--sel-muted:#53606a;--sel-accent:#8e4d38;--sel-line:#acaea9;--sel-hover:#dce4e8;--sel-radius:0px;--sel-shadow:none;max-width:380px;color-scheme:light}
-.sop-select.sop-split-ticket-select.sop-split-ticket-select .sop-select-caption{color:#dbe1e4;mix-blend-mode:normal;flex-wrap:wrap}
-.sop-select.sop-split-ticket-select.sop-split-ticket-select .sop-select-trigger{min-height:82px;padding:20px;box-shadow:none;border-radius:0;transform:none;transition:border-color .2s;background:var(--sel-bg)}
-.sop-select.sop-split-ticket-select.sop-split-ticket-select .sop-select-value{gap:12px;position:relative;z-index:1}
-.sop-select.sop-split-ticket-select.sop-split-ticket-select .sop-select-chevron{position:relative;z-index:1}
-.sop-select.sop-split-ticket-select.sop-split-ticket-select .sop-select-icon{width:30px;height:30px;background:transparent;border:0;border-radius:0;color:var(--sel-accent);font:11px/1 Consolas,monospace}
-.sop-select.sop-split-ticket-select.sop-split-ticket-select .sop-select-popup{border:0;border-radius:0;padding:14px;background:var(--sel-panel);box-shadow:0 10px 24px #0003;animation:none;transform:none;overflow-x:hidden}
-.sop-select.sop-split-ticket-select.sop-split-ticket-select .sop-select-menu-heading{padding:10px 6px 14px;font-size:10px;letter-spacing:.4px;border-color:var(--sel-line)}
-.sop-select.sop-split-ticket-select.sop-split-ticket-select .sop-select-menu-footer{padding:12px 6px 4px;gap:12px;flex-wrap:wrap;color:var(--sel-muted);border-color:var(--sel-line)}
-.sop-select.sop-split-ticket-select.sop-split-ticket-select .sop-select-option{min-height:72px;padding:15px 12px;gap:10px;margin:0;border-radius:0;isolation:isolate;transform:none;border:1px solid transparent;background:transparent;transition:background .2s,border-color .2s}
-.sop-select.sop-split-ticket-select.sop-split-ticket-select .sop-select-option>*{position:relative;z-index:1;min-width:0}
-.sop-select.sop-split-ticket-select.sop-split-ticket-select .sop-select-option-copy b{font-size:14px;font-weight:500;line-height:1.5;color:var(--sel-ink)}
-.sop-select.sop-split-ticket-select.sop-split-ticket-select .sop-select-option-copy small{font-size:11px;color:var(--sel-muted);opacity:1;line-height:1.6}
-.sop-select.sop-split-ticket-select.sop-split-ticket-select .sop-select-option[data-active=true]{outline:2px solid var(--sel-accent);outline-offset:-2px}
-.sop-select.sop-split-ticket-select.sop-split-ticket-select .sop-select-badge{max-width:25%;white-space:normal;overflow-wrap:anywhere;flex:none}
-.sop-select.sop-split-ticket-select.sop-split-ticket-select .sop-select-check{width:14px;flex:none;color:var(--sel-accent)}
-.sop-select.sop-split-ticket-select.sop-split-ticket-select .sop-select-trigger::before,.sop-select.sop-split-ticket-select.sop-split-ticket-select .sop-select-trigger::after,.sop-select.sop-split-ticket-select.sop-split-ticket-select .sop-select-popup::before,.sop-select.sop-split-ticket-select.sop-split-ticket-select .sop-select-popup::after,.sop-select.sop-split-ticket-select.sop-split-ticket-select .sop-select-option::before,.sop-select.sop-split-ticket-select.sop-split-ticket-select .sop-select-option::after{content:"";position:absolute;pointer-events:none;box-sizing:border-box}
-.sop-select.sop-split-ticket-select.sop-split-ticket-select [hidden]{display:none!important}
-
-.sop-select.sop-split-ticket-select.sop-split-ticket-select{--sel-bg:#d8dcd8;--sel-panel:#4b575c;--sel-ink:#27373d;--sel-muted:#43545d;--sel-accent:#426d7a;--sel-line:#97a5a8}
-.sop-select.sop-split-ticket-select.sop-split-ticket-select .sop-select-trigger{padding:23px 24px;border:0;background:#d6dcdb;border-radius:24px 4px 20px 4px;box-shadow:inset 5px 0 #abb8b9,0 3px #73858a}
-.sop-select.sop-split-ticket-select.sop-split-ticket-select .sop-select-trigger::after{right:5px;top:12px;bottom:12px;width:7px;border-radius:4px;background:#84979c;box-shadow:inset 2px 0 #61777e}
-.sop-select.sop-split-ticket-select.sop-split-ticket-select .sop-select-popup{padding:12px 25px 16px 12px;background:#4b575c;border-radius:22px 2px 17px 2px}
-.sop-select.sop-split-ticket-select.sop-split-ticket-select .sop-select-popup::after{right:0;top:64px;bottom:47px;width:18px;background:#87969a;clip-path:polygon(0 0,100% 0,100% 25%,65% 25%,65% 65%,35% 65%,35% 100%,0 100%)}
-.sop-select.sop-split-ticket-select.sop-split-ticket-select .sop-select-menu-heading,.sop-select.sop-split-ticket-select.sop-split-ticket-select .sop-select-menu-footer{color:#e2e7e7}.sop-select.sop-split-ticket-select.sop-split-ticket-select .sop-select-menu-heading small{color:#c6dfe5}
-.sop-select.sop-split-ticket-select.sop-split-ticket-select .sop-select-option{margin:8px 0;padding:18px 15px;border:0;border-radius:19px 3px 14px 3px;background:#c7d0d0;box-shadow:inset 5px 0 #7c9197,0 4px #2e434c}
-.sop-select.sop-split-ticket-select.sop-split-ticket-select .sop-select-option::before{left:0;top:16px;bottom:16px;width:5px;border-radius:3px;background:#597986;transition:background .2s}
-.sop-select.sop-split-ticket-select.sop-split-ticket-select .sop-select-option::after{left:15px;right:14px;bottom:0;height:3px;background:#e5eaea;border-radius:2px 2px 0 0}
-.sop-select.sop-split-ticket-select.sop-split-ticket-select .sop-select-option[aria-selected=true]::before{background:#253e4d}
-.sop-select.sop-split-ticket-select.sop-split-ticket-select .sop-select-option[data-active=true]{outline-color:#d8ebed}
-
-
-
-@media(prefers-reduced-motion:reduce){.sop-select.sop-split-ticket-select.sop-split-ticket-select,.sop-select.sop-split-ticket-select.sop-split-ticket-select *,.sop-select.sop-split-ticket-select.sop-split-ticket-select *::before,.sop-select.sop-split-ticket-select.sop-split-ticket-select *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-@media(forced-colors:active){.sop-select.sop-split-ticket-select.sop-split-ticket-select{--sel-bg:Canvas;--sel-panel:Canvas;--sel-ink:CanvasText;--sel-muted:CanvasText;--sel-accent:Highlight;--sel-line:ButtonText;--sel-hover:Canvas;color:CanvasText}
-.sop-select.sop-split-ticket-select.sop-split-ticket-select .sop-select-caption{color:CanvasText}.sop-select.sop-split-ticket-select.sop-split-ticket-select .sop-select-trigger,.sop-select.sop-split-ticket-select.sop-split-ticket-select .sop-select-popup{background:Canvas;border:1px solid ButtonText;box-shadow:none}
-.sop-select.sop-split-ticket-select.sop-split-ticket-select .sop-select-trigger::before,.sop-select.sop-split-ticket-select.sop-split-ticket-select .sop-select-trigger::after,.sop-select.sop-split-ticket-select.sop-split-ticket-select .sop-select-popup::before,.sop-select.sop-split-ticket-select.sop-split-ticket-select .sop-select-popup::after,.sop-select.sop-split-ticket-select.sop-split-ticket-select .sop-select-option::before,.sop-select.sop-split-ticket-select.sop-split-ticket-select .sop-select-option::after{display:none!important}
-.sop-select.sop-split-ticket-select.sop-split-ticket-select .sop-select-option{background:Canvas;border-color:ButtonText;box-shadow:none}
-.sop-select.sop-split-ticket-select.sop-split-ticket-select .sop-select-option[aria-selected=true]{background:Canvas;color:CanvasText;outline:3px double Highlight;outline-offset:-4px}
-.sop-select.sop-split-ticket-select.sop-split-ticket-select .sop-select-option[aria-selected=true] :is(.sop-select-option-copy b,.sop-select-option-copy small,.sop-select-icon,.sop-select-check,.sop-select-badge){background:transparent;color:CanvasText}
-.sop-select.sop-split-ticket-select.sop-split-ticket-select .sop-select-option[data-active=true]{outline:2px dashed Highlight;outline-offset:-2px}
-.sop-select.sop-split-ticket-select.sop-split-ticket-select .sop-select-option-copy,.sop-select.sop-split-ticket-select.sop-split-ticket-select .sop-select-check,.sop-select.sop-split-ticket-select.sop-split-ticket-select .sop-select-icon{box-shadow:none;background:transparent;border-color:ButtonText}
-.sop-select.sop-split-ticket-select.sop-split-ticket-select .sop-select-option[aria-selected=true][data-active=true]{outline:3px double Highlight;outline-offset:-4px}
-.sop-select.sop-split-ticket-select.sop-split-ticket-select .sop-select-option-copy::before,.sop-select.sop-split-ticket-select.sop-split-ticket-select .sop-select-option-copy::after,.sop-select.sop-split-ticket-select.sop-split-ticket-select .sop-select-value::before,.sop-select.sop-split-ticket-select.sop-split-ticket-select .sop-select-value::after{display:none!important}
-.sop-select.sop-split-ticket-select.sop-split-ticket-select :focus-visible{outline:2px solid Highlight;outline-offset:3px}}
+@import "../../../shared/select-print.css";
+/* 開演の数字と開場案内を切り離した半券 */
+.sop-select.sop-split-ticket-select{--print-time:320ms;--sel-bg:#ffdbad;--sel-panel:#ffdbad;--sel-accent:#8d300f;--sel-muted:#694330;--sel-ink:#392319;--sel-radius:12px;--sel-line:color-mix(in srgb,var(--sel-ink) 22%,transparent);--sel-hover:color-mix(in srgb,var(--sel-accent) 8%,var(--sel-bg))}
+.sop-select.sop-split-ticket-select .sop-select-icon{font:26px Georgia;background:none;border:0;border-right:1px dashed;border-radius:0;width:52px}
+.sop-select.sop-split-ticket-select .sop-select-option{border:1px solid var(--sel-line);margin:4px 0}
+.sop-select.sop-split-ticket-select .sop-select-option[data-active=true] .sop-select-icon{transform:translateX(-5px) rotate(-5deg)}
+@media(prefers-reduced-motion:reduce){.sop-select.sop-split-ticket-select .sop-select-icon{transition:none}}
+@media(forced-colors:active){.sop-select.sop-split-ticket-select .sop-select-option[data-active=true]{outline:2px solid Highlight}}

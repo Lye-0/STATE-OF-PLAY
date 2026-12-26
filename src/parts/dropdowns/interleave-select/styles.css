@@ -1,49 +1,8 @@
 @import "../../../shared/select-base.css";
-/* 紙の断面をずらして綴じた選択帳。輪が背と各候補の穿孔をまたぎ、選択した紙の綴じ線だけを銅色にする。文字を動かさず、紙の層と接合を見せる。 */
-
-.sop-select.sop-interleave-select.sop-interleave-select{--sel-bg:#f3f1e9;--sel-panel:#ece9e0;--sel-ink:#29343c;--sel-muted:#53606a;--sel-accent:#8e4d38;--sel-line:#acaea9;--sel-hover:#dce4e8;--sel-radius:0px;--sel-shadow:none;max-width:380px;color-scheme:light}
-.sop-select.sop-interleave-select.sop-interleave-select .sop-select-caption{color:#dbe1e4;mix-blend-mode:normal;flex-wrap:wrap}
-.sop-select.sop-interleave-select.sop-interleave-select .sop-select-trigger{min-height:82px;padding:20px;box-shadow:none;border-radius:0;transform:none;transition:border-color .2s;background:var(--sel-bg)}
-.sop-select.sop-interleave-select.sop-interleave-select .sop-select-value{gap:12px;position:relative;z-index:1}
-.sop-select.sop-interleave-select.sop-interleave-select .sop-select-chevron{position:relative;z-index:1}
-.sop-select.sop-interleave-select.sop-interleave-select .sop-select-icon{width:30px;height:30px;background:transparent;border:0;border-radius:0;color:var(--sel-accent);font:11px/1 Consolas,monospace}
-.sop-select.sop-interleave-select.sop-interleave-select .sop-select-popup{border:0;border-radius:0;padding:14px;background:var(--sel-panel);box-shadow:0 10px 24px #0003;animation:none;transform:none;overflow-x:hidden}
-.sop-select.sop-interleave-select.sop-interleave-select .sop-select-menu-heading{padding:10px 6px 14px;font-size:10px;letter-spacing:.4px;border-color:var(--sel-line)}
-.sop-select.sop-interleave-select.sop-interleave-select .sop-select-menu-footer{padding:12px 6px 4px;gap:12px;flex-wrap:wrap;color:var(--sel-muted);border-color:var(--sel-line)}
-.sop-select.sop-interleave-select.sop-interleave-select .sop-select-option{min-height:72px;padding:15px 12px;gap:10px;margin:0;border-radius:0;isolation:isolate;transform:none;border:1px solid transparent;background:transparent;transition:background .2s,border-color .2s}
-.sop-select.sop-interleave-select.sop-interleave-select .sop-select-option>*{position:relative;z-index:1;min-width:0}
-.sop-select.sop-interleave-select.sop-interleave-select .sop-select-option-copy b{font-size:14px;font-weight:500;line-height:1.5;color:var(--sel-ink)}
-.sop-select.sop-interleave-select.sop-interleave-select .sop-select-option-copy small{font-size:11px;color:var(--sel-muted);opacity:1;line-height:1.6}
-.sop-select.sop-interleave-select.sop-interleave-select .sop-select-option[data-active=true]{outline:2px solid var(--sel-accent);outline-offset:-2px}
-.sop-select.sop-interleave-select.sop-interleave-select .sop-select-badge{max-width:25%;white-space:normal;overflow-wrap:anywhere;flex:none}
-.sop-select.sop-interleave-select.sop-interleave-select .sop-select-check{width:14px;flex:none;color:var(--sel-accent)}
-.sop-select.sop-interleave-select.sop-interleave-select .sop-select-trigger::before,.sop-select.sop-interleave-select.sop-interleave-select .sop-select-trigger::after,.sop-select.sop-interleave-select.sop-interleave-select .sop-select-popup::before,.sop-select.sop-interleave-select.sop-interleave-select .sop-select-popup::after,.sop-select.sop-interleave-select.sop-interleave-select .sop-select-option::before,.sop-select.sop-interleave-select.sop-interleave-select .sop-select-option::after{content:"";position:absolute;pointer-events:none;box-sizing:border-box}
-.sop-select.sop-interleave-select.sop-interleave-select [hidden]{display:none!important}
-
-.sop-select.sop-interleave-select.sop-interleave-select{--sel-bg:#f7f0df;--sel-panel:#d1c5ab;--sel-accent:#994931;--sel-line:#b7a689}
-.sop-select.sop-interleave-select.sop-interleave-select .sop-select-trigger{border:0;border-left:12px solid #735c45;margin-bottom:5px;box-shadow:0 2px #d8c7a6,0 4px #eadfc8;padding-left:24px}
-.sop-select.sop-interleave-select.sop-interleave-select .sop-select-trigger::before{left:-8px;top:18px;bottom:18px;width:19px;border:2px solid #b4a182;border-right-color:#6d756e;border-radius:12px}
-.sop-select.sop-interleave-select.sop-interleave-select .sop-select-trigger::after{left:12px;top:0;bottom:0;width:1px;background:#cfbea0}
-.sop-select.sop-interleave-select.sop-interleave-select .sop-select-popup{padding:14px 12px 16px 28px;background:linear-gradient(90deg,#735c45 0 14px,#d1c5ab 14px);border-right:1px solid #b2a185}
-.sop-select.sop-interleave-select.sop-interleave-select .sop-select-option{margin:8px 0 10px;padding-left:18px;border-bottom:1px solid #b4a17d;background:#fbf4e3;box-shadow:0 2px #dfcfad,0 4px #ecdfc6}
-.sop-select.sop-interleave-select.sop-interleave-select .sop-select-option::before{left:-19px;top:22px;width:27px;height:18px;border:2px solid #b8a98b;border-right-color:#68716a;border-radius:10px;background:transparent}
-.sop-select.sop-interleave-select.sop-interleave-select .sop-select-option::after{left:9px;top:0;bottom:0;width:1px;background:#dacaa8;transition:background .2s}
-.sop-select.sop-interleave-select.sop-interleave-select .sop-select-option[aria-selected=true]::after{background:#994931;width:3px}
-.sop-select.sop-interleave-select.sop-interleave-select .sop-select-option[aria-selected=true]::before{border-right-color:#994931}
-.sop-select.sop-interleave-select.sop-interleave-select .sop-select-icon{width:20px}
-
-
-.sop-select.sop-interleave-select.sop-interleave-select .sop-select-menu-heading,.sop-select.sop-interleave-select.sop-interleave-select .sop-select-menu-footer{color:#514438}.sop-select.sop-interleave-select.sop-interleave-select .sop-select-menu-heading small{color:#6f3523}
-
-@media(prefers-reduced-motion:reduce){.sop-select.sop-interleave-select.sop-interleave-select,.sop-select.sop-interleave-select.sop-interleave-select *,.sop-select.sop-interleave-select.sop-interleave-select *::before,.sop-select.sop-interleave-select.sop-interleave-select *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-@media(forced-colors:active){.sop-select.sop-interleave-select.sop-interleave-select{--sel-bg:Canvas;--sel-panel:Canvas;--sel-ink:CanvasText;--sel-muted:CanvasText;--sel-accent:Highlight;--sel-line:ButtonText;--sel-hover:Canvas;color:CanvasText}
-.sop-select.sop-interleave-select.sop-interleave-select .sop-select-caption{color:CanvasText}.sop-select.sop-interleave-select.sop-interleave-select .sop-select-trigger,.sop-select.sop-interleave-select.sop-interleave-select .sop-select-popup{background:Canvas;border:1px solid ButtonText;box-shadow:none}
-.sop-select.sop-interleave-select.sop-interleave-select .sop-select-trigger::before,.sop-select.sop-interleave-select.sop-interleave-select .sop-select-trigger::after,.sop-select.sop-interleave-select.sop-interleave-select .sop-select-popup::before,.sop-select.sop-interleave-select.sop-interleave-select .sop-select-popup::after,.sop-select.sop-interleave-select.sop-interleave-select .sop-select-option::before,.sop-select.sop-interleave-select.sop-interleave-select .sop-select-option::after{display:none!important}
-.sop-select.sop-interleave-select.sop-interleave-select .sop-select-option{background:Canvas;border-color:ButtonText;box-shadow:none}
-.sop-select.sop-interleave-select.sop-interleave-select .sop-select-option[aria-selected=true]{background:Canvas;color:CanvasText;outline:3px double Highlight;outline-offset:-4px}
-.sop-select.sop-interleave-select.sop-interleave-select .sop-select-option[aria-selected=true] :is(.sop-select-option-copy b,.sop-select-option-copy small,.sop-select-icon,.sop-select-check,.sop-select-badge){background:transparent;color:CanvasText}
-.sop-select.sop-interleave-select.sop-interleave-select .sop-select-option[data-active=true]{outline:2px dashed Highlight;outline-offset:-2px}
-.sop-select.sop-interleave-select.sop-interleave-select .sop-select-option-copy,.sop-select.sop-interleave-select.sop-interleave-select .sop-select-check,.sop-select.sop-interleave-select.sop-interleave-select .sop-select-icon{box-shadow:none;background:transparent;border-color:ButtonText}
-.sop-select.sop-interleave-select.sop-interleave-select .sop-select-option[aria-selected=true][data-active=true]{outline:3px double Highlight;outline-offset:-4px}
-.sop-select.sop-interleave-select.sop-interleave-select .sop-select-option-copy::before,.sop-select.sop-interleave-select.sop-interleave-select .sop-select-option-copy::after,.sop-select.sop-interleave-select.sop-interleave-select .sop-select-value::before,.sop-select.sop-interleave-select.sop-interleave-select .sop-select-value::after{display:none!important}
-.sop-select.sop-interleave-select.sop-interleave-select :focus-visible{outline:2px solid Highlight;outline-offset:3px}}
+@import "../../../shared/select-print.css";
+/* ずれて重なる二枚の色面が候補に合わせて一つになる */
+.sop-select.sop-interleave-select{--print-time:320ms;--sel-bg:#e4ecff;--sel-panel:#e4ecff;--sel-accent:#244ee0;--sel-muted:#455574;--sel-ink:#17294a;--sel-radius:10px;--sel-line:color-mix(in srgb,var(--sel-ink) 22%,transparent);--sel-hover:color-mix(in srgb,var(--sel-accent) 8%,var(--sel-bg))}
+.sop-select.sop-interleave-select .sop-select-icon{background:#fff;border:1px solid;box-shadow:-4px 4px var(--sel-accent);font-size:20px}
+.sop-select.sop-interleave-select .sop-select-option[data-active=true] .sop-select-icon{box-shadow:0 0 var(--sel-accent);transform:translate(-2px,2px)}
+@media(prefers-reduced-motion:reduce){.sop-select.sop-interleave-select .sop-select-icon{transition:none}}
+@media(forced-colors:active){.sop-select.sop-interleave-select .sop-select-option[data-active=true]{outline:2px solid Highlight}}

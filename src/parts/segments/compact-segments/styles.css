@@ -1,5 +1,9 @@
-@import '../../../shared/selection-base.css';
-/* Compact Segments: 小さめのラベルと余白。ツールバーや小さな設定欄へ。 */
-.sop-compact-segments{--choice-base:#25252d;--choice-line:#4e4b5b;--choice-marker:#5b576e;--choice-on:#efedf5;--choice-accent:#c7c0df;--choice-radius:6px;}
-.sop-compact-segments > .sop-choice-list{padding:3px;gap:2px}.sop-compact-segments > .sop-choice-list > .sop-choice-item{min-height:40px;padding:10px 9px;font-size:11px;flex-basis:60px}.sop-compact-segments > .sop-choice-list > .sop-choice-item .sop-choice-icon{width:14px;height:14px}.sop-compact-segments > .sop-choice-list > .sop-choice-item .sop-choice-dot{display:none}.sop-compact-segments > .sop-choice-panels > .sop-choice-panel{background:#23232b}
-
+@import "../../../shared/selection-base.css";
+@import "../../../shared/selection-press.css";
+/* 表示形式を記号と文字で併記する */
+.sop-choice.sop-compact-segments[data-edition][data-orientation]{--choice-base:#19191c;--choice-ink:#f8f8fa;--choice-muted:#bfbfc5;--choice-accent:#e1d7ff;--choice-on:#f8f8fa;--choice-line:color-mix(in srgb,var(--choice-ink) 24%,var(--choice-base));--choice-radius:10px;}
+.sop-choice.sop-compact-segments[data-edition][data-orientation]{--key:46px;--seat:5px}
+.sop-choice.sop-compact-segments[data-edition][data-orientation] .sop-choice-marker{border:1px solid var(--choice-line)}
+.sop-choice.sop-compact-segments[data-edition][data-orientation] .sop-choice-marker::after{display:none}
+@media(prefers-reduced-motion:reduce){.sop-choice.sop-compact-segments[data-edition][data-orientation] .sop-choice-marker{transition:none}}
+@media(forced-colors:active){.sop-choice.sop-compact-segments[data-edition][data-orientation] [data-selected=true]{outline:2px solid Highlight;outline-offset:-2px}}

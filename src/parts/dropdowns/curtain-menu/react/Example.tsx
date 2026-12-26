@@ -4,23 +4,23 @@ import CurtainMenu from './CurtainMenu';
 const items=[
   {
     "value": "recent",
-    "label": "最近更新した順",
-    "description": "いま動いているものから"
+    "label": "最終公演",
+    "description": "直近の舞台から"
   },
   {
     "value": "name",
-    "label": "名前の昇順",
-    "description": "A–Z、五十音順で整える"
+    "label": "演目名",
+    "description": "読みの順で並べる"
   },
   {
     "value": "created",
-    "label": "作成日の新しい順",
-    "description": "新しく加わったものから"
+    "label": "初演日",
+    "description": "新作から見る"
   },
   {
     "value": "priority",
-    "label": "優先度の高い順",
-    "description": "大切なものを先頭に"
+    "label": "おすすめ",
+    "description": "注目公演を先頭に"
   }
 ];
-export default function Example(){const [value,setValue]=useState('recent');return <CurtainMenu label="並び順" name="sort" items={items} value={value} onValueChange={setValue}/>;}
+export default function Example(){const [value,setValue]=useState('recent');return <CurtainMenu label="舞台の記録の並び順" name="sort" items={items} value={value} onValueChange={setValue}/>;}

@@ -4,27 +4,27 @@ import InterleaveSelect from './InterleaveSelect';
 const items=[
   {
     "value": "draft",
-    "label": "下書き",
-    "description": "編集を続けられます",
-    "icon": "D",
+    "label": "加算",
+    "description": "光を重ねる",
+    "icon": "＋",
     "badge": ""
   },
   {
     "value": "review",
-    "label": "レビュー待ち",
-    "description": "内容を確認しています",
-    "icon": "R",
+    "label": "乗算",
+    "description": "影を重ねる",
+    "icon": "×",
     "badge": ""
   },
   {
     "value": "published",
-    "label": "公開済み",
-    "description": "閲覧できる状態です",
-    "icon": "P",
+    "label": "通常",
+    "description": "元の色を使う",
+    "icon": "＝",
     "badge": ""
   }
 ];
 export default function Example(){
  const [value,setValue]=useState(items[0].value);
- return <InterleaveSelect label="STATUS / ステータス" name="choice" items={items} value={value} onValueChange={setValue}/>;
+ return <InterleaveSelect label="レイヤー合成" name="choice" items={items} value={value} onValueChange={setValue}/>;
 }

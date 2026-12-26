@@ -1,6 +1,10 @@
-@import '../../../shared/selection-base.css';
-@import '../../../shared/selection-content.css';
-/* Underline Tabs: 余白と細い下線で、選択と内容の関係を伝える。 */
-.sop-underline-tabs{--tab-scroll-thumb:#c0dbb5;--choice-base:transparent;--choice-line:#3f4944;--choice-marker:transparent;--choice-on:#d4e9db;--choice-accent:#c0dbb5;--choice-radius:0px;}
-.sop-underline-tabs > .sop-choice-list{border-width:0 0 1px;gap:4px;padding:0;overflow-x:auto}.sop-underline-tabs > .sop-choice-list > .sop-choice-marker{box-shadow:inset 0 -2px var(--choice-accent);border-radius:0}.sop-underline-tabs > .sop-choice-list > .sop-choice-item{min-height:47px;border-radius:0}.sop-underline-tabs > .sop-choice-list > .sop-choice-item .sop-choice-icon, .sop-underline-tabs > .sop-choice-list > .sop-choice-item .sop-choice-dot{display:none}.sop-underline-tabs > .sop-choice-panels > .sop-choice-panel{border:0;border-radius:0;background:transparent;padding-inline:4px}
-
+@import "../../../shared/selection-base.css";
+@import "../../../shared/selection-press.css";
+@import "../../../shared/selection-content.css";
+/* 見出し幅に合わせて短い線を運ぶ */
+.sop-choice.sop-underline-tabs[data-edition][data-orientation]{--choice-base:#19191c;--choice-ink:#f8f8fa;--choice-muted:#bfbfc5;--choice-accent:#e1d7ff;--choice-on:#f8f8fa;--choice-line:color-mix(in srgb,var(--choice-ink) 24%,var(--choice-base));--choice-radius:4px;}
+.sop-choice.sop-underline-tabs[data-edition][data-orientation]{--seat-fill:transparent;--key:46px}
+.sop-choice.sop-underline-tabs[data-edition][data-orientation] .sop-choice-marker::after{inset:auto 24% 2px;height:2px}
+.sop-choice.sop-underline-tabs[data-edition][data-orientation]>.sop-choice-list{border:0;border-bottom:1px solid var(--choice-line)}
+@media(prefers-reduced-motion:reduce){.sop-choice.sop-underline-tabs[data-edition][data-orientation] .sop-choice-marker{transition:none}}
+@media(forced-colors:active){.sop-choice.sop-underline-tabs[data-edition][data-orientation] [data-selected=true]{outline:2px solid Highlight;outline-offset:-2px}}

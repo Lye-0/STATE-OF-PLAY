@@ -6,3 +6,27 @@
 .sop-select.sop-select-sculpted.sop-glasshouse-select .sop-select-popup::before{box-shadow:0 2px 6px #24432f0c,inset 0 1px #fffefa;}
 .sop-select.sop-select-sculpted.sop-glasshouse-select .sop-select-popup{background-image:radial-gradient(ellipse at 100% 0,#d6e4d980,transparent 60%);}
 .sop-select.sop-select-sculpted.sop-glasshouse-select .sop-select-check{color:#38684f;}
+
+.sop-select.sop-select-sculpted.sop-glasshouse-select .sop-select-option:is([data-value="fern"],[data-value="pilea"],[data-value="olive"],[data-value="ficus"])::before,
+.sop-select.sop-select-sculpted.sop-glasshouse-select:is([data-value="fern"],[data-value="pilea"],[data-value="olive"],[data-value="ficus"]) .sop-select-value::before{
+ content:"";flex:none;box-sizing:border-box;width:28px;height:28px;pointer-events:none;
+ color:var(--sel-accent);transition:transform .36s cubic-bezier(.2,.8,.23,1);border-radius:95% 0;background:linear-gradient(135deg,#275849 49%,#eff1cf 50%,#518256 51%);transform-origin:bottom left
+}
+.sop-select.sop-select-sculpted.sop-glasshouse-select .sop-select-option[data-active=true]::before{transform:rotate(-12deg)}
+.sop-select.sop-select-sculpted.sop-glasshouse-select .sop-select-caption{color:var(--sel-ink);background:var(--sel-bg);padding:4px 9px;margin:0 0 7px;width:fit-content;border-radius:5px}
+.sop-select.sop-select-sculpted.sop-glasshouse-select :is(.sop-select-caption>span,.sop-select-menu-heading){display:none}
+.sop-select.sop-select-sculpted.sop-glasshouse-select .sop-select-option-copy small{color:color-mix(in srgb,var(--sel-ink) 74%,var(--sel-muted))}
+@media(prefers-reduced-motion:reduce){.sop-select.sop-select-sculpted.sop-glasshouse-select .sop-select-option::before{transition:none}}
+.sop-select.sop-select-sculpted.sop-glasshouse-select .sop-select-option[data-value="fern"]::before,
+.sop-select.sop-select-sculpted.sop-glasshouse-select[data-value="fern"] .sop-select-value::before{filter:none}
+.sop-select.sop-select-sculpted.sop-glasshouse-select .sop-select-option[data-value="pilea"]::before,
+.sop-select.sop-select-sculpted.sop-glasshouse-select[data-value="pilea"] .sop-select-value::before{filter:hue-rotate(42deg)}
+.sop-select.sop-select-sculpted.sop-glasshouse-select .sop-select-option[data-value="olive"]::before,
+.sop-select.sop-select-sculpted.sop-glasshouse-select[data-value="olive"] .sop-select-value::before{filter:hue-rotate(-55deg)}
+.sop-select.sop-select-sculpted.sop-glasshouse-select .sop-select-option[data-value="ficus"]::before,
+.sop-select.sop-select-sculpted.sop-glasshouse-select[data-value="ficus"] .sop-select-value::before{filter:saturate(.3)}
+.sop-select.sop-select-sculpted.sop-glasshouse-select .sop-select-popup:has(.sop-select-option:is([data-value="fern"],[data-value="pilea"],[data-value="olive"],[data-value="ficus"]) small){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+.sop-select.sop-select-sculpted.sop-glasshouse-select .sop-select-popup .sop-select-option:is([data-value="fern"],[data-value="pilea"],[data-value="olive"],[data-value="ficus"]):has(small){flex-direction:column;align-items:flex-start;padding:13px 10px;gap:7px}
+.sop-select.sop-select-sculpted.sop-glasshouse-select .sop-select-option:is([data-value="fern"],[data-value="pilea"],[data-value="olive"],[data-value="ficus"]):has(small) .sop-select-badge{max-width:100%;font-size:10px}
+.sop-select.sop-select-sculpted.sop-glasshouse-select .sop-select-option:is([data-value="fern"],[data-value="pilea"],[data-value="olive"],[data-value="ficus"]):has(small) .sop-select-check{position:absolute;right:10px;top:12px}
+.sop-select.sop-select-sculpted.sop-glasshouse-select .sop-select-menu-footer{grid-column:1/-1}

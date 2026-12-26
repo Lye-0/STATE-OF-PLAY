@@ -1,6 +1,6 @@
 # Curved Inset Select
 
-湾曲した航路の駅票を選ぶ。開いた面の左に連続するルートと選択駅を示す。
+音の広がりを同心円で示す残響の選択。
 
 ## 選択肢の差し替え
 Reactではitems配列へvalue/label/description/icon/badgeを渡します。Vanillaではmarkup.html内のdata-valueと表示内容を編集し、init(root)します。動的にDOMの選択肢を変更した後はcontroller.refresh()を呼びます。

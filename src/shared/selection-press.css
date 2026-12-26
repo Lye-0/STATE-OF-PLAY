@@ -1,0 +1,35 @@
+/* Stable native targets; only the independent measured plate travels. */
+.sop-choice:is(.sop-tabs,.sop-segments)[data-edition]>.sop-choice-list{
+ padding:var(--pad,5px);gap:var(--gap,4px);background:var(--choice-base);border:1px solid var(--choice-line);border-radius:var(--choice-radius)
+}
+.sop-choice[data-edition]>.sop-choice-list>.sop-choice-item{
+ min-width:0;min-height:var(--key,48px);padding:10px 8px;gap:6px;
+ font:500 13px/1.45 Arial,"Yu Gothic",sans-serif;letter-spacing:.025em;
+ border:0;border-radius:var(--seat,8px);color:var(--choice-ink)
+}
+.sop-choice[data-edition] .sop-choice-dot{display:none}
+.sop-choice[data-edition] .sop-choice-label{overflow-wrap:anywhere;text-wrap:balance}
+.sop-choice[data-edition]>.sop-choice-list>.sop-choice-marker{
+ background:var(--seat-fill,color-mix(in srgb,var(--choice-accent) 15%,var(--choice-base)));border-radius:var(--seat,8px);box-shadow:none
+}
+.sop-choice[data-edition] .sop-choice-item[data-selected=true]{color:var(--choice-ink)}
+.sop-choice[data-edition] .sop-choice-item[data-selected=true] .sop-choice-label{text-shadow:.25px 0}
+.sop-choice[data-edition] .sop-choice-item:not([data-selected=true]):hover{background:color-mix(in srgb,var(--choice-accent) 7%,transparent)}
+.sop-choice[data-edition] .sop-choice-item .sop-choice-label{transition:translate .24s,scale .2s}
+.sop-choice[data-edition] .sop-choice-item:not([data-disabled=true]):active .sop-choice-label{scale:.96}
+.sop-choice[data-edition] .sop-choice-marker::before,.sop-choice[data-edition] .sop-choice-marker::after{position:absolute;content:"";pointer-events:none}
+.sop-choice[data-edition] .sop-choice-marker::after{inset:auto 32% 4px;height:3px;border-radius:2px;background:var(--choice-accent)}
+.sop-choice[data-edition] .sop-choice-item:focus-visible,.sop-choice[data-edition] .sop-choice-item:has(input:focus-visible){outline:2px solid var(--choice-accent);outline-offset:-3px}
+.sop-choice.sop-segments[data-edition][data-orientation=horizontal]>.sop-choice-list>.sop-choice-item{flex:1 0 min(74px,100%);min-width:0;max-width:100%;padding-inline:5px}
+.sop-choice.sop-tabs[data-edition][data-orientation=horizontal]>.sop-choice-list>.sop-choice-item{flex:1 0 max-content;min-width:64px}
+.sop-choice.sop-tabs[data-edition] .sop-choice-panel{border-radius:var(--choice-radius);padding:clamp(16px,6cqi,26px);isolation:isolate;overflow-wrap:anywhere}
+.sop-choice[data-edition] .sop-tab-material{position:absolute;pointer-events:none;inset:0;z-index:-1;overflow:hidden;border-radius:inherit}
+.sop-choice[data-edition] .sop-choice-index{font:10px ui-monospace,monospace;opacity:1;color:var(--choice-accent)}
+.sop-choice[data-edition][data-orientation=vertical] .sop-choice-item{flex-direction:column;justify-content:center;padding-inline:5px;text-align:center}
+.sop-choice[data-edition][data-orientation=vertical] .edition{min-height:204px}
+@container sop-choice (max-width:300px){
+ .sop-choice.sop-choice[data-edition] .sop-choice-list .sop-choice-item{padding-inline:5px;gap:4px}
+ .sop-choice.sop-choice[data-edition] .sop-choice-list .sop-choice-item .sop-choice-label{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){.sop-choice[data-edition] *{animation:none!important;transition:none!important}}
+@media(forced-colors:active){.sop-choice[data-edition] .sop-choice-marker{outline:2px solid Highlight;outline-offset:-2px}}

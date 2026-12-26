@@ -4,27 +4,27 @@ import OutlineRowSelect from './OutlineRowSelect';
 const items=[
   {
     "value": "draft",
-    "label": "下書き",
-    "description": "編集を続けられます",
-    "icon": "D",
+    "label": "自分だけ",
+    "description": "非公開",
+    "icon": "L",
     "badge": ""
   },
   {
     "value": "review",
-    "label": "レビュー待ち",
-    "description": "内容を確認しています",
-    "icon": "R",
+    "label": "チーム",
+    "description": "メンバーのみ",
+    "icon": "T",
     "badge": ""
   },
   {
     "value": "published",
-    "label": "公開済み",
-    "description": "閲覧できる状態です",
-    "icon": "P",
+    "label": "リンクを知る人",
+    "description": "閲覧のみ",
+    "icon": "W",
     "badge": ""
   }
 ];
 export default function Example(){
  const [value,setValue]=useState(items[0].value);
- return <OutlineRowSelect label="STATUS / ステータス" name="choice" items={items} value={value} onValueChange={setValue}/>;
+ return <OutlineRowSelect label="共有範囲" name="choice" items={items} value={value} onValueChange={setValue}/>;
 }

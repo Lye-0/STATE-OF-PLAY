@@ -1,6 +1,11 @@
-@import '../../../shared/selection-base.css';
-@import '../../../shared/selection-content.css';
-/* Compact Tabs: コンパクトな余白と控えめな色。ツールや設定画面へ。 */
-.sop-compact-tabs{--tab-scroll-thumb:#c7c0df;--choice-base:#25252d;--choice-line:#4e4b5b;--choice-marker:#5b576e;--choice-on:#efedf5;--choice-accent:#c7c0df;--choice-radius:6px;}
-.sop-compact-tabs > .sop-choice-list{padding:3px;gap:2px}.sop-compact-tabs > .sop-choice-list > .sop-choice-item{min-height:40px;padding:10px 9px;font-size:11px;flex-basis:60px}.sop-compact-tabs > .sop-choice-list > .sop-choice-item .sop-choice-icon{width:14px;height:14px}.sop-compact-tabs > .sop-choice-list > .sop-choice-item .sop-choice-dot{display:none}.sop-compact-tabs > .sop-choice-panels > .sop-choice-panel{background:#23232b}
-
+@import "../../../shared/selection-base.css";
+@import "../../../shared/selection-press.css";
+@import "../../../shared/selection-content.css";
+/* 小型のディスクを見出しの左に点灯する */
+.sop-choice.sop-compact-tabs[data-edition][data-orientation]{--choice-base:#19191c;--choice-ink:#f8f8fa;--choice-muted:#bfbfc5;--choice-accent:#e1d7ff;--choice-on:#f8f8fa;--choice-line:color-mix(in srgb,var(--choice-ink) 24%,var(--choice-base));--choice-radius:14px;}
+.sop-choice.sop-compact-tabs[data-edition][data-orientation]{--key:44px;--seat:9px}
+.sop-choice.sop-compact-tabs[data-edition][data-orientation] .sop-choice-marker::after{display:none}
+.sop-choice.sop-compact-tabs[data-edition][data-orientation] .sop-choice-dot{display:block;order:-1;width:7px;height:7px}
+.sop-choice.sop-compact-tabs[data-edition][data-orientation] .sop-choice-marker{box-shadow:inset 0 0 0 1px var(--choice-line)}
+@media(prefers-reduced-motion:reduce){.sop-choice.sop-compact-tabs[data-edition][data-orientation] .sop-choice-marker{transition:none}}
+@media(forced-colors:active){.sop-choice.sop-compact-tabs[data-edition][data-orientation] [data-selected=true]{outline:2px solid Highlight;outline-offset:-2px}}

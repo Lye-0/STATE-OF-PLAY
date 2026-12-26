@@ -1,6 +1,10 @@
-@import '../../../shared/selection-base.css';
-@import '../../../shared/selection-content.css';
-/* Workspace Tabs: アイコンと見出しをすっきり整えた実用的なタブ。 */
-.sop-workspace-tabs{--tab-scroll-thumb:#a0c3e0;--choice-base:#202b34;--choice-line:#425565;--choice-marker:#d3e4f0;--choice-on:#253745;--choice-accent:#a0c3e0;--choice-radius:9px;}
-.sop-workspace-tabs > .sop-choice-list{background:#1b2630;gap:4px;padding:4px}.sop-workspace-tabs > .sop-choice-list > .sop-choice-item{min-height:45px;justify-content:flex-start}.sop-workspace-tabs > .sop-choice-list > .sop-choice-item .sop-choice-icon{width:15px;height:15px}.sop-workspace-tabs > .sop-choice-list > .sop-choice-item .sop-choice-dot{display:none}.sop-workspace-tabs > .sop-choice-panels > .sop-choice-panel{background:#202b34}.sop-workspace-tabs > .sop-choice-list > .sop-choice-item[data-selected=true] .sop-choice-badge{border-color:#607987}
-
+@import "../../../shared/selection-base.css";
+@import "../../../shared/selection-press.css";
+@import "../../../shared/selection-content.css";
+/* ワークスペースの選択を縦の短い帯で示す */
+.sop-choice.sop-workspace-tabs[data-edition][data-orientation]{--choice-base:#1b2130;--choice-ink:#f1f5ff;--choice-muted:#b7c4e1;--choice-accent:#95c4ff;--choice-on:#f1f5ff;--choice-line:color-mix(in srgb,var(--choice-ink) 24%,var(--choice-base));--choice-radius:12px;}
+.sop-choice.sop-workspace-tabs[data-edition][data-orientation]{--seat:8px;--pad:4px}
+.sop-choice.sop-workspace-tabs[data-edition][data-orientation] .sop-choice-marker::after{inset:10px auto 10px 5px;width:3px;height:auto}
+.sop-choice.sop-workspace-tabs[data-edition][data-orientation] .sop-choice-index{display:block}
+@media(prefers-reduced-motion:reduce){.sop-choice.sop-workspace-tabs[data-edition][data-orientation] .sop-choice-marker{transition:none}}
+@media(forced-colors:active){.sop-choice.sop-workspace-tabs[data-edition][data-orientation] [data-selected=true]{outline:2px solid Highlight;outline-offset:-2px}}

@@ -1,50 +1,9 @@
 @import "../../../shared/select-base.css";
-/* 折った見出しを差し込む選択欄。対角の二つの金属の角帽子が紙端の外側から上面へ回り込み、厚い唇で一枚を保持する。選択印と角帽子の濃さを連動し、本文は動かさない。 */
-
-.sop-select.sop-folding-caption-select.sop-folding-caption-select{--sel-bg:#f3f1e9;--sel-panel:#ece9e0;--sel-ink:#29343c;--sel-muted:#53606a;--sel-accent:#8e4d38;--sel-line:#acaea9;--sel-hover:#dce4e8;--sel-radius:0px;--sel-shadow:none;max-width:380px;color-scheme:light}
-.sop-select.sop-folding-caption-select.sop-folding-caption-select .sop-select-caption{color:#dbe1e4;mix-blend-mode:normal;flex-wrap:wrap}
-.sop-select.sop-folding-caption-select.sop-folding-caption-select .sop-select-trigger{min-height:82px;padding:20px;box-shadow:none;border-radius:0;transform:none;transition:border-color .2s;background:var(--sel-bg)}
-.sop-select.sop-folding-caption-select.sop-folding-caption-select .sop-select-value{gap:12px;position:relative;z-index:1}
-.sop-select.sop-folding-caption-select.sop-folding-caption-select .sop-select-chevron{position:relative;z-index:1}
-.sop-select.sop-folding-caption-select.sop-folding-caption-select .sop-select-icon{width:30px;height:30px;background:transparent;border:0;border-radius:0;color:var(--sel-accent);font:11px/1 Consolas,monospace}
-.sop-select.sop-folding-caption-select.sop-folding-caption-select .sop-select-popup{border:0;border-radius:0;padding:14px;background:var(--sel-panel);box-shadow:0 10px 24px #0003;animation:none;transform:none;overflow-x:hidden}
-.sop-select.sop-folding-caption-select.sop-folding-caption-select .sop-select-menu-heading{padding:10px 6px 14px;font-size:10px;letter-spacing:.4px;border-color:var(--sel-line)}
-.sop-select.sop-folding-caption-select.sop-folding-caption-select .sop-select-menu-footer{padding:12px 6px 4px;gap:12px;flex-wrap:wrap;color:var(--sel-muted);border-color:var(--sel-line)}
-.sop-select.sop-folding-caption-select.sop-folding-caption-select .sop-select-option{min-height:72px;padding:15px 12px;gap:10px;margin:0;border-radius:0;isolation:isolate;transform:none;border:1px solid transparent;background:transparent;transition:background .2s,border-color .2s}
-.sop-select.sop-folding-caption-select.sop-folding-caption-select .sop-select-option>*{position:relative;z-index:1;min-width:0}
-.sop-select.sop-folding-caption-select.sop-folding-caption-select .sop-select-option-copy b{font-size:14px;font-weight:500;line-height:1.5;color:var(--sel-ink)}
-.sop-select.sop-folding-caption-select.sop-folding-caption-select .sop-select-option-copy small{font-size:11px;color:var(--sel-muted);opacity:1;line-height:1.6}
-.sop-select.sop-folding-caption-select.sop-folding-caption-select .sop-select-option[data-active=true]{outline:2px solid var(--sel-accent);outline-offset:-2px}
-.sop-select.sop-folding-caption-select.sop-folding-caption-select .sop-select-badge{max-width:25%;white-space:normal;overflow-wrap:anywhere;flex:none}
-.sop-select.sop-folding-caption-select.sop-folding-caption-select .sop-select-check{width:14px;flex:none;color:var(--sel-accent)}
-.sop-select.sop-folding-caption-select.sop-folding-caption-select .sop-select-trigger::before,.sop-select.sop-folding-caption-select.sop-folding-caption-select .sop-select-trigger::after,.sop-select.sop-folding-caption-select.sop-folding-caption-select .sop-select-popup::before,.sop-select.sop-folding-caption-select.sop-folding-caption-select .sop-select-popup::after,.sop-select.sop-folding-caption-select.sop-folding-caption-select .sop-select-option::before,.sop-select.sop-folding-caption-select.sop-folding-caption-select .sop-select-option::after{content:"";position:absolute;pointer-events:none;box-sizing:border-box}
-.sop-select.sop-folding-caption-select.sop-folding-caption-select [hidden]{display:none!important}
-
-.sop-select.sop-folding-caption-select.sop-folding-caption-select{--sel-bg:#f0e5d0;--sel-panel:#85705b;--sel-ink:#43362d;--sel-muted:#67564a;--sel-accent:#8c5135;--sel-line:#b5a287}
-.sop-select.sop-folding-caption-select.sop-folding-caption-select .sop-select-caption{margin-bottom:0;padding:8px 18px 6px;color:#493e34;background:#c6ae87;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,0 100%)}
-.sop-select.sop-folding-caption-select.sop-folding-caption-select .sop-select-trigger{width:calc(100% - 8px);margin:4px;padding:25px 28px;border:0;background:#f2e8d4;box-shadow:0 2px #9b8162}
-.sop-select.sop-folding-caption-select.sop-folding-caption-select .sop-select-trigger::before,.sop-select.sop-folding-caption-select.sop-folding-caption-select .sop-select-trigger::after{width:37px;height:29px;background:linear-gradient(135deg,#d4c39d,#b39b6c 55%,#8f7b53);border:0}
-.sop-select.sop-folding-caption-select.sop-folding-caption-select .sop-select-trigger::before{left:-4px;top:-4px;clip-path:polygon(0 0,100% 0,100% 9px,9px 9px,9px 100%,0 100%);box-shadow:inset 0 2px #ecdfc0}
-.sop-select.sop-folding-caption-select.sop-folding-caption-select .sop-select-trigger::after{right:-4px;bottom:-4px;clip-path:polygon(0 calc(100% - 9px),calc(100% - 9px) calc(100% - 9px),calc(100% - 9px) 0,100% 0,100% 100%,0 100%);box-shadow:inset 0 -2px #796644}
-.sop-select.sop-folding-caption-select.sop-folding-caption-select .sop-select-popup{padding:16px;background:#85705b}
-.sop-select.sop-folding-caption-select.sop-folding-caption-select .sop-select-menu-heading,.sop-select.sop-folding-caption-select.sop-folding-caption-select .sop-select-menu-footer,.sop-select.sop-folding-caption-select.sop-folding-caption-select .sop-select-menu-heading small{color:#fffefa}
-.sop-select.sop-folding-caption-select.sop-folding-caption-select .sop-select-option{margin:14px 4px;min-height:92px;padding:26px 26px;background:#f4e9d4;border:0;box-shadow:0 2px #665747}
-.sop-select.sop-folding-caption-select.sop-folding-caption-select .sop-select-option::before,.sop-select.sop-folding-caption-select.sop-folding-caption-select .sop-select-option::after{width:37px;height:29px;background:linear-gradient(135deg,#d4c39d,#b39b6c 55%,#8f7b53);border:0;z-index:2}
-.sop-select.sop-folding-caption-select.sop-folding-caption-select .sop-select-option::before{left:-4px;top:-4px;clip-path:polygon(0 0,100% 0,100% 9px,9px 9px,9px 100%,0 100%);box-shadow:inset 0 2px #ecdfc0}
-.sop-select.sop-folding-caption-select.sop-folding-caption-select .sop-select-option::after{right:-4px;bottom:-4px;clip-path:polygon(0 calc(100% - 9px),calc(100% - 9px) calc(100% - 9px),calc(100% - 9px) 0,100% 0,100% 100%,0 100%);box-shadow:inset 0 -2px #796644}
-.sop-select.sop-folding-caption-select.sop-folding-caption-select .sop-select-option[aria-selected=true]::before,.sop-select.sop-folding-caption-select.sop-folding-caption-select .sop-select-option[aria-selected=true]::after{filter:brightness(.91)}
-.sop-select.sop-folding-caption-select.sop-folding-caption-select .sop-select-check{color:#805234}
-
-
-@media(prefers-reduced-motion:reduce){.sop-select.sop-folding-caption-select.sop-folding-caption-select,.sop-select.sop-folding-caption-select.sop-folding-caption-select *,.sop-select.sop-folding-caption-select.sop-folding-caption-select *::before,.sop-select.sop-folding-caption-select.sop-folding-caption-select *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-@media(forced-colors:active){.sop-select.sop-folding-caption-select.sop-folding-caption-select{--sel-bg:Canvas;--sel-panel:Canvas;--sel-ink:CanvasText;--sel-muted:CanvasText;--sel-accent:Highlight;--sel-line:ButtonText;--sel-hover:Canvas;color:CanvasText}
-.sop-select.sop-folding-caption-select.sop-folding-caption-select .sop-select-caption{color:CanvasText}.sop-select.sop-folding-caption-select.sop-folding-caption-select .sop-select-trigger,.sop-select.sop-folding-caption-select.sop-folding-caption-select .sop-select-popup{background:Canvas;border:1px solid ButtonText;box-shadow:none}
-.sop-select.sop-folding-caption-select.sop-folding-caption-select .sop-select-trigger::before,.sop-select.sop-folding-caption-select.sop-folding-caption-select .sop-select-trigger::after,.sop-select.sop-folding-caption-select.sop-folding-caption-select .sop-select-popup::before,.sop-select.sop-folding-caption-select.sop-folding-caption-select .sop-select-popup::after,.sop-select.sop-folding-caption-select.sop-folding-caption-select .sop-select-option::before,.sop-select.sop-folding-caption-select.sop-folding-caption-select .sop-select-option::after{display:none!important}
-.sop-select.sop-folding-caption-select.sop-folding-caption-select .sop-select-option{background:Canvas;border-color:ButtonText;box-shadow:none}
-.sop-select.sop-folding-caption-select.sop-folding-caption-select .sop-select-option[aria-selected=true]{background:Canvas;color:CanvasText;outline:3px double Highlight;outline-offset:-4px}
-.sop-select.sop-folding-caption-select.sop-folding-caption-select .sop-select-option[aria-selected=true] :is(.sop-select-option-copy b,.sop-select-option-copy small,.sop-select-icon,.sop-select-check,.sop-select-badge){background:transparent;color:CanvasText}
-.sop-select.sop-folding-caption-select.sop-folding-caption-select .sop-select-option[data-active=true]{outline:2px dashed Highlight;outline-offset:-2px}
-.sop-select.sop-folding-caption-select.sop-folding-caption-select .sop-select-option-copy,.sop-select.sop-folding-caption-select.sop-folding-caption-select .sop-select-check,.sop-select.sop-folding-caption-select.sop-folding-caption-select .sop-select-icon{box-shadow:none;background:transparent;border-color:ButtonText}
-.sop-select.sop-folding-caption-select.sop-folding-caption-select .sop-select-option[aria-selected=true][data-active=true]{outline:3px double Highlight;outline-offset:-4px}
-.sop-select.sop-folding-caption-select.sop-folding-caption-select .sop-select-option-copy::before,.sop-select.sop-folding-caption-select.sop-folding-caption-select .sop-select-option-copy::after,.sop-select.sop-folding-caption-select.sop-folding-caption-select .sop-select-value::before,.sop-select.sop-folding-caption-select.sop-folding-caption-select .sop-select-value::after{display:none!important}
-.sop-select.sop-folding-caption-select.sop-folding-caption-select :focus-visible{outline:2px solid Highlight;outline-offset:3px}}
+@import "../../../shared/select-print.css";
+/* 字幕の見本が折り返して表に出る言語メニュー */
+.sop-select.sop-folding-caption-select{--print-time:320ms;--sel-bg:#fce2ed;--sel-panel:#fce2ed;--sel-accent:#9a245c;--sel-muted:#724366;--sel-ink:#392539;--sel-radius:4px;--sel-line:color-mix(in srgb,var(--sel-ink) 22%,transparent);--sel-hover:color-mix(in srgb,var(--sel-accent) 8%,var(--sel-bg))}
+.sop-select.sop-folding-caption-select .sop-select-icon{font:20px Georgia;border-radius:0 0 12px;background:var(--sel-ink);color:var(--sel-bg);transform:perspective(100px) rotateX(-28deg);transform-origin:top}
+.sop-select.sop-folding-caption-select .sop-select-option[data-active=true] .sop-select-icon{transform:perspective(100px) rotateX(0)}
+.sop-select.sop-folding-caption-select .sop-select-trigger{border-bottom:4px double}
+@media(prefers-reduced-motion:reduce){.sop-select.sop-folding-caption-select .sop-select-icon{transition:none}}
+@media(forced-colors:active){.sop-select.sop-folding-caption-select .sop-select-option[data-active=true]{outline:2px solid Highlight}}

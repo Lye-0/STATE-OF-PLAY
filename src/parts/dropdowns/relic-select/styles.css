@@ -6,3 +6,22 @@
 .sop-select.sop-select-sculpted.sop-relic-select .sop-select-popup::before{border-inline-start:2px solid #8e886666;box-shadow:0 2px 4px #55432112,inset 0 1px #fff9e7;}
 .sop-select.sop-select-sculpted.sop-relic-select .sop-select-option .sop-select-option-copy b,.sop-select.sop-select-sculpted.sop-relic-select .sop-select-value .sop-select-option-copy b{font-family:Georgia,'Yu Mincho',serif;font-size:16px;font-weight:400;}
 .sop-select.sop-select-sculpted.sop-relic-select .sop-select-menu-heading{letter-spacing:.6px;}
+
+.sop-select.sop-select-sculpted.sop-relic-select .sop-select-option:is([data-value="compass"],[data-value="lens"],[data-value="key"],[data-value="dial"])::before,
+.sop-select.sop-select-sculpted.sop-relic-select:is([data-value="compass"],[data-value="lens"],[data-value="key"],[data-value="dial"]) .sop-select-value::before{
+ content:"";flex:none;box-sizing:border-box;width:28px;height:28px;pointer-events:none;
+ color:var(--sel-accent);transition:transform .36s cubic-bezier(.2,.8,.23,1);border-radius:50%;border:1px solid;background:conic-gradient(transparent 42%,currentColor 43% 53%,transparent 54% 92%,currentColor 93%)
+}
+.sop-select.sop-select-sculpted.sop-relic-select .sop-select-option[data-active=true]::before{transform:rotate(38deg)}
+.sop-select.sop-select-sculpted.sop-relic-select .sop-select-caption{color:var(--sel-ink);background:var(--sel-bg);padding:4px 9px;margin:0 0 7px;width:fit-content;border-radius:5px}
+.sop-select.sop-select-sculpted.sop-relic-select :is(.sop-select-caption>span,.sop-select-menu-heading){display:none}
+.sop-select.sop-select-sculpted.sop-relic-select .sop-select-option-copy small{color:color-mix(in srgb,var(--sel-ink) 74%,var(--sel-muted))}
+@media(prefers-reduced-motion:reduce){.sop-select.sop-select-sculpted.sop-relic-select .sop-select-option::before{transition:none}}
+.sop-select.sop-select-sculpted.sop-relic-select .sop-select-option[data-value="compass"]::before,
+.sop-select.sop-select-sculpted.sop-relic-select[data-value="compass"] .sop-select-value::before{rotate:26deg}
+.sop-select.sop-select-sculpted.sop-relic-select .sop-select-option[data-value="lens"]::before,
+.sop-select.sop-select-sculpted.sop-relic-select[data-value="lens"] .sop-select-value::before{rotate:75deg}
+.sop-select.sop-select-sculpted.sop-relic-select .sop-select-option[data-value="key"]::before,
+.sop-select.sop-select-sculpted.sop-relic-select[data-value="key"] .sop-select-value::before{rotate:-50deg}
+.sop-select.sop-select-sculpted.sop-relic-select .sop-select-option[data-value="dial"]::before,
+.sop-select.sop-select-sculpted.sop-relic-select[data-value="dial"] .sop-select-value::before{rotate:130deg}

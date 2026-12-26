@@ -7,3 +7,27 @@
 .sop-select.sop-select-sculpted.sop-ceramic-select .sop-select-option{padding-inline:15px;}
 .sop-select.sop-select-sculpted.sop-ceramic-select .sop-select-popup{padding:9px;}
 .sop-select.sop-select-sculpted.sop-ceramic-select .sop-select-chevron{border-color:#5c7162;}
+
+.sop-select.sop-select-sculpted.sop-ceramic-select .sop-select-option:is([data-value="cup"],[data-value="bowl"],[data-value="plate"],[data-value="vase"])::before,
+.sop-select.sop-select-sculpted.sop-ceramic-select:is([data-value="cup"],[data-value="bowl"],[data-value="plate"],[data-value="vase"]) .sop-select-value::before{
+ content:"";flex:none;box-sizing:border-box;width:28px;height:28px;pointer-events:none;
+ color:var(--sel-accent);transition:transform .36s cubic-bezier(.2,.8,.23,1);height:19px;border-radius:3px 3px 22px 22px;background:linear-gradient(90deg,currentColor,transparent),var(--sel-line);border-bottom:2px solid
+}
+.sop-select.sop-select-sculpted.sop-ceramic-select .sop-select-option[data-active=true]::before{transform:rotate(7deg)}
+.sop-select.sop-select-sculpted.sop-ceramic-select .sop-select-caption{color:var(--sel-ink);background:var(--sel-bg);padding:4px 9px;margin:0 0 7px;width:fit-content;border-radius:5px}
+.sop-select.sop-select-sculpted.sop-ceramic-select :is(.sop-select-caption>span,.sop-select-menu-heading){display:none}
+.sop-select.sop-select-sculpted.sop-ceramic-select .sop-select-option-copy small{color:color-mix(in srgb,var(--sel-ink) 74%,var(--sel-muted))}
+@media(prefers-reduced-motion:reduce){.sop-select.sop-select-sculpted.sop-ceramic-select .sop-select-option::before{transition:none}}
+.sop-select.sop-select-sculpted.sop-ceramic-select .sop-select-option[data-value="cup"]::before,
+.sop-select.sop-select-sculpted.sop-ceramic-select[data-value="cup"] .sop-select-value::before{width:21px}
+.sop-select.sop-select-sculpted.sop-ceramic-select .sop-select-option[data-value="bowl"]::before,
+.sop-select.sop-select-sculpted.sop-ceramic-select[data-value="bowl"] .sop-select-value::before{height:15px}
+.sop-select.sop-select-sculpted.sop-ceramic-select .sop-select-option[data-value="plate"]::before,
+.sop-select.sop-select-sculpted.sop-ceramic-select[data-value="plate"] .sop-select-value::before{height:7px}
+.sop-select.sop-select-sculpted.sop-ceramic-select .sop-select-option[data-value="vase"]::before,
+.sop-select.sop-select-sculpted.sop-ceramic-select[data-value="vase"] .sop-select-value::before{border-radius:6px 6px 50% 50%;width:16px;height:30px}
+.sop-select.sop-select-sculpted.sop-ceramic-select .sop-select-popup:has(.sop-select-option:is([data-value="cup"],[data-value="bowl"],[data-value="plate"],[data-value="vase"]) small){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+.sop-select.sop-select-sculpted.sop-ceramic-select .sop-select-popup .sop-select-option:is([data-value="cup"],[data-value="bowl"],[data-value="plate"],[data-value="vase"]):has(small){flex-direction:column;align-items:flex-start;padding:13px 10px;gap:7px}
+.sop-select.sop-select-sculpted.sop-ceramic-select .sop-select-option:is([data-value="cup"],[data-value="bowl"],[data-value="plate"],[data-value="vase"]):has(small) .sop-select-badge{max-width:100%;font-size:10px}
+.sop-select.sop-select-sculpted.sop-ceramic-select .sop-select-option:is([data-value="cup"],[data-value="bowl"],[data-value="plate"],[data-value="vase"]):has(small) .sop-select-check{position:absolute;right:10px;top:12px}
+.sop-select.sop-select-sculpted.sop-ceramic-select .sop-select-menu-footer{grid-column:1/-1}

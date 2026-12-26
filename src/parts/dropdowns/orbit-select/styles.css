@@ -7,3 +7,22 @@
 .sop-select.sop-select-sculpted.sop-orbit-select .sop-select-popup::before{box-shadow:inset 0 1px #f0edff22;}
 .sop-select.sop-select-sculpted.sop-orbit-select .sop-select-option{padding-inline:18px;}
 .sop-select.sop-select-sculpted.sop-orbit-select .sop-select-check{width:12px;height:12px;font-size:0;border:1px solid #d1cde38c;border-radius:50%;background:radial-gradient(circle,#ded9f3 0 2px,transparent 3px);}
+
+.sop-select.sop-select-sculpted.sop-orbit-select .sop-select-option:is([data-value="terra"],[data-value="luna"],[data-value="io"],[data-value="titan"])::before,
+.sop-select.sop-select-sculpted.sop-orbit-select:is([data-value="terra"],[data-value="luna"],[data-value="io"],[data-value="titan"]) .sop-select-value::before{
+ content:"";flex:none;box-sizing:border-box;width:28px;height:28px;pointer-events:none;
+ color:var(--sel-accent);transition:transform .36s cubic-bezier(.2,.8,.23,1);border-radius:50%;background:radial-gradient(circle,currentColor 0 5px,transparent 6px),linear-gradient(15deg,transparent 46%,currentColor 48% 51%,transparent 53%);border:1px solid
+}
+.sop-select.sop-select-sculpted.sop-orbit-select .sop-select-option[data-active=true]::before{transform:rotate(-42deg)}
+.sop-select.sop-select-sculpted.sop-orbit-select .sop-select-caption{color:var(--sel-ink);background:var(--sel-bg);padding:4px 9px;margin:0 0 7px;width:fit-content;border-radius:5px}
+.sop-select.sop-select-sculpted.sop-orbit-select :is(.sop-select-caption>span,.sop-select-menu-heading){display:none}
+.sop-select.sop-select-sculpted.sop-orbit-select .sop-select-option-copy small{color:color-mix(in srgb,var(--sel-ink) 74%,var(--sel-muted))}
+@media(prefers-reduced-motion:reduce){.sop-select.sop-select-sculpted.sop-orbit-select .sop-select-option::before{transition:none}}
+.sop-select.sop-select-sculpted.sop-orbit-select .sop-select-option[data-value="terra"]::before,
+.sop-select.sop-select-sculpted.sop-orbit-select[data-value="terra"] .sop-select-value::before{filter:none}
+.sop-select.sop-select-sculpted.sop-orbit-select .sop-select-option[data-value="luna"]::before,
+.sop-select.sop-select-sculpted.sop-orbit-select[data-value="luna"] .sop-select-value::before{filter:hue-rotate(42deg)}
+.sop-select.sop-select-sculpted.sop-orbit-select .sop-select-option[data-value="io"]::before,
+.sop-select.sop-select-sculpted.sop-orbit-select[data-value="io"] .sop-select-value::before{filter:hue-rotate(-55deg)}
+.sop-select.sop-select-sculpted.sop-orbit-select .sop-select-option[data-value="titan"]::before,
+.sop-select.sop-select-sculpted.sop-orbit-select[data-value="titan"] .sop-select-value::before{filter:saturate(.3)}

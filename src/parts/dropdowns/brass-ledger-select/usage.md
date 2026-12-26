@@ -1,6 +1,6 @@
 # Brass Ledger Select
 
-明るい木の引き出しを暗い棚へ収め、二本の支点を持つ細い金属の取っ手で候補を示す。選択印と取っ手の濃淡を連動し、正面の文字は固定する。
+真鍮の貸出票に日数を打刻し、候補を辿ると二重罫が伸びる。
 
 ## 選択肢の差し替え
 Reactではitems配列へvalue/label/description/icon/badgeを渡します。Vanillaではmarkup.html内のdata-valueと表示内容を編集し、init(root)します。動的にDOMの選択肢を変更した後はcontroller.refresh()を呼びます。

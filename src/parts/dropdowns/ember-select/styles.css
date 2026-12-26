@@ -5,3 +5,22 @@
 .sop-select.sop-select-sculpted.sop-ember-select > .sop-select-trigger::before{inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,#f0c5aa70,transparent);}
 .sop-select.sop-select-sculpted.sop-ember-select .sop-select-popup::before{border-inline-start:2px solid #dfb39998;box-shadow:inset 2px 0 8px #d49a7320;border-radius:2px 8px 8px 2px;}
 .sop-select.sop-select-sculpted.sop-ember-select .sop-select-option .sop-select-check{color:#f0c6a7;}
+
+.sop-select.sop-select-sculpted.sop-ember-select .sop-select-option:is([data-value="light"],[data-value="medium"],[data-value="dark"],[data-value="decaf"])::before,
+.sop-select.sop-select-sculpted.sop-ember-select:is([data-value="light"],[data-value="medium"],[data-value="dark"],[data-value="decaf"]) .sop-select-value::before{
+ content:"";flex:none;box-sizing:border-box;width:28px;height:28px;pointer-events:none;
+ color:var(--sel-accent);transition:transform .36s cubic-bezier(.2,.8,.23,1);border-radius:80% 15%;background:linear-gradient(130deg,#b8713a 45%,transparent 46% 52%,#dd995d 53%);transform:rotate(-14deg)
+}
+.sop-select.sop-select-sculpted.sop-ember-select .sop-select-option[data-active=true]::before{transform:rotate(10deg)}
+.sop-select.sop-select-sculpted.sop-ember-select .sop-select-caption{color:var(--sel-ink);background:var(--sel-bg);padding:4px 9px;margin:0 0 7px;width:fit-content;border-radius:5px}
+.sop-select.sop-select-sculpted.sop-ember-select :is(.sop-select-caption>span,.sop-select-menu-heading){display:none}
+.sop-select.sop-select-sculpted.sop-ember-select .sop-select-option-copy small{color:color-mix(in srgb,var(--sel-ink) 74%,var(--sel-muted))}
+@media(prefers-reduced-motion:reduce){.sop-select.sop-select-sculpted.sop-ember-select .sop-select-option::before{transition:none}}
+.sop-select.sop-select-sculpted.sop-ember-select .sop-select-option[data-value="light"]::before,
+.sop-select.sop-select-sculpted.sop-ember-select[data-value="light"] .sop-select-value::before{filter:brightness(1.6)}
+.sop-select.sop-select-sculpted.sop-ember-select .sop-select-option[data-value="medium"]::before,
+.sop-select.sop-select-sculpted.sop-ember-select[data-value="medium"] .sop-select-value::before{filter:brightness(1.1)}
+.sop-select.sop-select-sculpted.sop-ember-select .sop-select-option[data-value="dark"]::before,
+.sop-select.sop-select-sculpted.sop-ember-select[data-value="dark"] .sop-select-value::before{filter:brightness(.72)}
+.sop-select.sop-select-sculpted.sop-ember-select .sop-select-option[data-value="decaf"]::before,
+.sop-select.sop-select-sculpted.sop-ember-select[data-value="decaf"] .sop-select-value::before{filter:grayscale(.9)}

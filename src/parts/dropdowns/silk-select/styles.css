@@ -8,3 +8,22 @@
 .sop-select.sop-select-sculpted.sop-silk-select .sop-select-option .sop-select-option-copy b{font-weight:400;letter-spacing:.1px;}
 
 .sop-select.sop-select-sculpted.sop-silk-select .sop-select-popup::before{background:linear-gradient(112deg,#fffdfa8f 0 35%,#fffafee0 48%,#b7a7b229 50%,#f5eff47a 65%,#fffdf959);box-shadow:0 3px 5px #79657313,inset 0 1px #fffcff;}
+
+.sop-select.sop-select-sculpted.sop-silk-select .sop-select-option:is([data-value="silk"],[data-value="linen"],[data-value="velvet"],[data-value="wool"])::before,
+.sop-select.sop-select-sculpted.sop-silk-select:is([data-value="silk"],[data-value="linen"],[data-value="velvet"],[data-value="wool"]) .sop-select-value::before{
+ content:"";flex:none;box-sizing:border-box;width:28px;height:28px;pointer-events:none;
+ color:var(--sel-accent);transition:transform .36s cubic-bezier(.2,.8,.23,1);background:linear-gradient(70deg,#7f5672,#f1dde3,#864b68);border-radius:60% 4% 60% 4%
+}
+.sop-select.sop-select-sculpted.sop-silk-select .sop-select-option[data-active=true]::before{transform:skew(-14deg)}
+.sop-select.sop-select-sculpted.sop-silk-select .sop-select-caption{color:var(--sel-ink);background:var(--sel-bg);padding:4px 9px;margin:0 0 7px;width:fit-content;border-radius:5px}
+.sop-select.sop-select-sculpted.sop-silk-select :is(.sop-select-caption>span,.sop-select-menu-heading){display:none}
+.sop-select.sop-select-sculpted.sop-silk-select .sop-select-option-copy small{color:color-mix(in srgb,var(--sel-ink) 74%,var(--sel-muted))}
+@media(prefers-reduced-motion:reduce){.sop-select.sop-select-sculpted.sop-silk-select .sop-select-option::before{transition:none}}
+.sop-select.sop-select-sculpted.sop-silk-select .sop-select-option[data-value="silk"]::before,
+.sop-select.sop-select-sculpted.sop-silk-select[data-value="silk"] .sop-select-value::before{filter:none}
+.sop-select.sop-select-sculpted.sop-silk-select .sop-select-option[data-value="linen"]::before,
+.sop-select.sop-select-sculpted.sop-silk-select[data-value="linen"] .sop-select-value::before{filter:hue-rotate(42deg)}
+.sop-select.sop-select-sculpted.sop-silk-select .sop-select-option[data-value="velvet"]::before,
+.sop-select.sop-select-sculpted.sop-silk-select[data-value="velvet"] .sop-select-value::before{filter:hue-rotate(-55deg)}
+.sop-select.sop-select-sculpted.sop-silk-select .sop-select-option[data-value="wool"]::before,
+.sop-select.sop-select-sculpted.sop-silk-select[data-value="wool"] .sop-select-value::before{filter:saturate(.3)}

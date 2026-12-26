@@ -1,21 +1,9 @@
-@import '../../../shared/selection-base.css';
-/* 日・週・月を主役に、一本のレール上を共有選択子が移動する構造に整理。 */
-
-.sop-choice.sop-rail-switch-segments{--choice-base:#1c2c34;--choice-accent:#bad9dd;--choice-muted:#afc1c6;--choice-radius:0}
-.sop-choice.sop-rail-switch-segments>.sop-choice-list{padding:0 0 16px;gap:8px;border:0;background:linear-gradient(#7c989d,#7c989d) left bottom 8px/100% 1px no-repeat}
-.sop-choice.sop-rail-switch-segments .sop-choice-item{min-height:58px;border:0;border-radius:2px;background:transparent;gap:10px;box-shadow:none}
-.sop-choice.sop-rail-switch-segments .sop-choice-index{display:block;font:9px/1.4 Consolas,monospace;opacity:.65}
-.sop-choice.sop-rail-switch-segments .sop-choice-label{font-size:14px;font-weight:600}
-.sop-choice.sop-rail-switch-segments .sop-choice-item[data-selected=true]{color:#e1f2ef;background:#2a4049;box-shadow:inset 0 1px #76949b66}
-.sop-choice.sop-rail-switch-segments .sop-choice-dot{display:none}
-.sop-choice.sop-rail-switch-segments .sop-choice-marker{display:block;background:transparent;box-shadow:none;overflow:visible;border-radius:0}
-.sop-choice.sop-rail-switch-segments .sop-choice-marker::after{content:"";position:absolute;bottom:-12px;left:18%;right:18%;height:7px;border-radius:2px;background:#b9d4d5;border:1px solid #e1edeb;box-shadow:0 2px 4px #0004}
-
-.sop-choice.sop-rail-switch-segments:focus-visible,.sop-choice.sop-rail-switch-segments :is(button,a,input,textarea,select):focus-visible{outline:2px solid var(--sop-focus,#b8dacb);outline-offset:3px}
-@media(prefers-reduced-motion:reduce){.sop-choice.sop-rail-switch-segments,.sop-choice.sop-rail-switch-segments *,.sop-choice.sop-rail-switch-segments::before,.sop-choice.sop-rail-switch-segments::after,.sop-choice.sop-rail-switch-segments *::before,.sop-choice.sop-rail-switch-segments *::after{transition:none!important;animation:none!important}}
-.sop-choice.sop-rail-switch-segments[data-sop-paused] *,.sop-choice.sop-rail-switch-segments[data-paused=true] *,.sop-choice.sop-rail-switch-segments[data-wb-paused=true] *{animation-play-state:paused!important;transition:none!important}
-@media(forced-colors:active){.sop-choice.sop-rail-switch-segments{color:CanvasText;background:Canvas;border:1px solid CanvasText;box-shadow:none}.sop-choice.sop-rail-switch-segments :is(button,input,a):focus-visible{outline:2px solid Highlight}.sop-choice.sop-rail-switch-segments::before,.sop-choice.sop-rail-switch-segments::after{forced-color-adjust:auto}}
-
-/* Short choices still share a rail; extra choices wrap before index + text collapse. */
-.sop-choice.sop-rail-switch-segments>.sop-choice-list>.sop-choice-item{flex:1 1 70px;min-width:min(100%,70px);padding-inline:clamp(6px,2vw,14px)}
-.sop-choice.sop-rail-switch-segments .sop-choice-label{overflow-wrap:anywhere}
+@import "../../../shared/selection-base.css";
+@import "../../../shared/selection-press.css";
+/* 進行方向に細い信号線が伸びる */
+.sop-choice.sop-rail-switch-segments[data-edition][data-orientation]{--choice-base:#17191d;--choice-ink:#f7f5eb;--choice-muted:#b6b8c4;--choice-accent:#d4ff61;--choice-on:#f7f5eb;--choice-line:color-mix(in srgb,var(--choice-ink) 24%,var(--choice-base));--choice-radius:10px;}
+.sop-choice.sop-rail-switch-segments[data-edition][data-orientation]{--key:58px;--seat:0}
+.sop-choice.sop-rail-switch-segments[data-edition][data-orientation] .sop-choice-marker::after{inset:auto 0 0;height:3px}
+.sop-choice.sop-rail-switch-segments[data-edition][data-orientation] .sop-choice-marker::before{inset:auto 0 3px auto;border:5px solid transparent;border-right-color:var(--choice-accent);border-bottom-color:var(--choice-accent)}
+@media(prefers-reduced-motion:reduce){.sop-choice.sop-rail-switch-segments[data-edition][data-orientation] .sop-choice-marker{transition:none}}
+@media(forced-colors:active){.sop-choice.sop-rail-switch-segments[data-edition][data-orientation] [data-selected=true]{outline:2px solid Highlight;outline-offset:-2px}}

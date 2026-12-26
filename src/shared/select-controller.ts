@@ -78,10 +78,13 @@ export function createSelectController(root: HTMLElement, options: SelectOptions
     const padding = 12, gap = 8;
     const desired = Math.min(Math.max(r.width, 264), width - padding * 2);
     const below = oy + height - r.bottom - gap - padding, above = r.top - oy - gap - padding;
-    const up = below < 230 && above > below;
-    const max = Math.max(60, Math.min(450, up ? above : below));
-    Object.assign(panel.style, {position:'fixed',margin:'0',width:`${desired}px`,maxHeight:`${max}px`,left:`${Math.max(ox+padding,Math.min(r.left,ox+width-desired-padding))}px`,right:'auto',bottom:'auto',top:'0px'});
-    const actual = panel.getBoundingClientRect().height;
+    Object.assign(panel.style, {position:'fixed',margin:'0',width:`${desired}px`,maxHeight:'450px',left:`${Math.max(ox+padding,Math.min(r.left,ox+width-desired-padding))}px`,right:'auto',bottom:'auto',top:'0px'});
+    // Measure the untransformed box. An entrance scale must not shift the anchor.
+    const natural = panel.offsetHeight;
+    const up = natural > below && above > below;
+    const room = Math.max(0, up ? above : below);
+    if (natural > room) panel.style.maxHeight = Math.floor(room) + 'px';
+    const actual = panel.offsetHeight;
     panel.style.top = `${up ? Math.max(oy+padding,r.top-gap-actual) : r.bottom+gap}px`;
     panel.dataset.side = up ? 'top' : 'bottom';
     motion?.refresh();
@@ -173,7 +176,7 @@ export function createSelectController(root: HTMLElement, options: SelectOptions
     }
   },{signal:life.signal});
   panel.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')e.preventDefault();},{signal:life.signal});
-  panel.addEventListener('pointermove',e=>{const target=e.target instanceof Element?e.target.closest<HTMLElement>('[role="option"]'):null;if(target){const index=available().indexOf(target);if(index>=0)highlight(index,false);}},{signal:life.signal});
+  panel.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const target=e.target instanceof Element?e.target.closest<HTMLElement>('[role="option"]'):null;if(target){const index=available().indexOf(target);if(index>=0 && index!==active)highlight(index,false);}},{signal:life.signal});
   panel.addEventListener('click',e=>{const target=e.target instanceof Element?e.target.closest<HTMLElement>('[role="option"]'):null;if(target&&items().includes(target)){e.stopPropagation();commit(target);button.focus({preventScroll:true});}},{signal:life.signal});
   document.addEventListener('sop:select-opening',e=>{if((e as CustomEvent).detail!==root)setOpen(false);},{signal:life.signal});
   const form=field?.form;
