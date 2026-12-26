@@ -1,27 +1,9 @@
 @import "../../../shared/checkbox-base.css";
-/* 票の左端全高を38px折り返し、四角い確認欄をその口へ接続するチェック。折面の上下の斜めの切口から本文の紙が露出し、外の10pxの受けがnative確認欄へ続く。中央のチェックと混在記号、文字とヒット領域は固定し、小さい折角だけの普通のカードにしない。 */
-
-.sop-check.sop-folded-ticket-check.sop-folded-ticket-check{--cb-size:48px;--cb-pad:20px;--cb-bg:#f0ede5;--cb-box:#faf8ef;--cb-ink:#454851;--cb-muted:#666975;--cb-accent:#5d7387;--cb-line:#98a8b3;--cb-radius:0px;max-width:100%;min-width:0;padding:20px;background:var(--cb-bg);border:0;gap:21px;min-height:96px;box-shadow:none;color:var(--cb-ink);font:14px/1.5 Arial,"Yu Gothic",sans-serif;isolation:isolate}
-.sop-check.sop-folded-ticket-check.sop-folded-ticket-check>.sop-check-box{width:48px;height:48px;border:1px solid var(--cb-line);border-radius:2px;background:var(--cb-box);color:var(--cb-accent);transform:none!important;box-shadow:none!important;isolation:isolate;overflow:visible}
-.sop-check.sop-folded-ticket-check.sop-folded-ticket-check .sop-check-tick{width:35px;height:35px;z-index:2}
-.sop-check.sop-folded-ticket-check.sop-folded-ticket-check .sop-check-dash{z-index:2;box-shadow:none}
-.sop-check.sop-folded-ticket-check.sop-folded-ticket-check .sop-check-aura,.sop-check.sop-folded-ticket-check.sop-folded-ticket-check .sop-check-detail{position:absolute;inset:auto;display:block;opacity:1;transform:none;pointer-events:none;box-shadow:none!important;border:0;border-radius:0;background:none;z-index:-1;transition:background .25s,border-color .25s}
-.sop-check.sop-folded-ticket-check.sop-folded-ticket-check .sop-check-label{font:500 14px/1.5 Arial,"Yu Gothic",sans-serif;color:var(--cb-ink);letter-spacing:0}
-.sop-check.sop-folded-ticket-check.sop-folded-ticket-check .sop-check-description{font:11px/1.7 Arial,"Yu Gothic",sans-serif;color:var(--cb-muted)}
-.sop-check.sop-folded-ticket-check.sop-folded-ticket-check>input:is(:checked,:indeterminate)+.sop-check-box{background:#e0e9ec;border-color:#6d8798;box-shadow:none;color:var(--cb-accent)}
-.sop-check.sop-folded-ticket-check.sop-folded-ticket-check>input:is(:checked,:indeterminate)+.sop-check-box .sop-check-aura,.sop-check.sop-folded-ticket-check.sop-folded-ticket-check>input:is(:checked,:indeterminate)+.sop-check-box .sop-check-detail{opacity:1;transform:none;box-shadow:none}
-.sop-check.sop-folded-ticket-check.sop-folded-ticket-check .sop-check-badge{overflow-wrap:anywhere;max-width:50px}
-.sop-check.sop-folded-ticket-check.sop-folded-ticket-check[hidden]{display:none!important}
-@media(prefers-reduced-motion:reduce){.sop-check.sop-folded-ticket-check.sop-folded-ticket-check,.sop-check.sop-folded-ticket-check.sop-folded-ticket-check *,.sop-check.sop-folded-ticket-check.sop-folded-ticket-check::before,.sop-check.sop-folded-ticket-check.sop-folded-ticket-check::after,.sop-check.sop-folded-ticket-check.sop-folded-ticket-check *::before,.sop-check.sop-folded-ticket-check.sop-folded-ticket-check *::after{animation:none!important;transition:none!important}}
-@media(forced-colors:active){.sop-check.sop-folded-ticket-check.sop-folded-ticket-check{--cb-ink:CanvasText;--cb-muted:CanvasText;--cb-accent:Highlight;background:Canvas!important;color:CanvasText!important;border:1px solid CanvasText!important}.sop-check.sop-folded-ticket-check.sop-folded-ticket-check::before,.sop-check.sop-folded-ticket-check.sop-folded-ticket-check::after,.sop-check.sop-folded-ticket-check.sop-folded-ticket-check .sop-check-aura,.sop-check.sop-folded-ticket-check.sop-folded-ticket-check .sop-check-detail{display:none!important}.sop-check.sop-folded-ticket-check.sop-folded-ticket-check>.sop-check-box{visibility:hidden}.sop-check.sop-folded-ticket-check.sop-folded-ticket-check>input[type=checkbox]{appearance:auto;opacity:1;width:24px;height:24px;forced-color-adjust:auto}}
-
-
-.sop-check.sop-folded-ticket-check.sop-folded-ticket-check{--cb-bg:transparent;--cb-box:#fff6e7;--cb-accent:#93634e;--cb-line:#b2997c;--cb-pad:38px;padding-block:23px;padding-inline-start:38px;padding-inline-end:23px;gap:22px;background:transparent}
-.sop-check.sop-folded-ticket-check.sop-folded-ticket-check::before{content:"";position:absolute;inset-block:0;inset-inline-start:24px;inset-inline-end:0;background:#eee5d8;border-block:3px solid #d3bda1;pointer-events:none;z-index:-1}
-.sop-check.sop-folded-ticket-check.sop-folded-ticket-check::after{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:38px;background:linear-gradient(to right,#ac8d6e 0 18px,#c5a786 18px 22px,#e5d0b0 22px);clip-path:polygon(0 12px,18px 0,38px 10px,38px calc(100% - 10px),18px 100%,0 calc(100% - 12px));pointer-events:none;z-index:0}
-.sop-check.sop-folded-ticket-check.sop-folded-ticket-check .sop-check-box{border-radius:0;border:1px solid #b79c7f}
-.sop-check.sop-folded-ticket-check.sop-folded-ticket-check .sop-check-aura{inset-inline-start:-10px;top:12px;width:10px;height:22px;border-block:3px solid #a78a68;background:#e2c9a6}
-.sop-check.sop-folded-ticket-check.sop-folded-ticket-check .sop-check-detail{inset-inline-end:-9px;top:-10px;bottom:-10px;width:1px;border-left:1px dashed #b29b84}
-.sop-check.sop-folded-ticket-check.sop-folded-ticket-check>input:is(:checked,:indeterminate)+.sop-check-box{background:#f1ddc3;border-color:#9a7154}
-
-.sop-check.sop-folded-ticket-check.sop-folded-ticket-check:dir(rtl)::after{transform:scaleX(-1)}
+/* 半券の端が折れて入場済みの印になる */
+.sop-check.sop-folded-ticket-check{--cb-ink:#f7f5eb;--cb-muted:#b6b8c4;--cb-accent:#d4ff61;--cb-line:color-mix(in srgb,#f7f5eb 23%,#17191d);--cb-radius:2px;--cb-bg:#17191d;--cb-box:#17191d}
+.sop-check.sop-folded-ticket-check>input:checked+.sop-check-box .sop-check-aura{opacity:1;transform:none}
+.sop-check.sop-folded-ticket-check{border-right:12px solid var(--cb-accent)}
+.sop-check.sop-folded-ticket-check>.sop-check-box{border:1px dashed}
+.sop-check.sop-folded-ticket-check>.sop-check-box .sop-check-aura{inset:0;background:var(--cb-accent);clip-path:polygon(100% 0,100% 36%,64% 0);transform:scale(0);transform-origin:top right}
+@media(prefers-reduced-motion:reduce){.sop-check.sop-folded-ticket-check *,.sop-check.sop-folded-ticket-check *::before,.sop-check.sop-folded-ticket-check *::after{transition:none!important;animation:none!important}}
+@media(forced-colors:active){.sop-check.sop-folded-ticket-check :focus-visible{outline:2px solid Highlight}}

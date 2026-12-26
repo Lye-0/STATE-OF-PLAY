@@ -1,6 +1,6 @@
 # Outline Sections
 
-読みやすい見出しと控えめな展開。日常の情報整理に使える実用的なUI。
+支払い方法ごとに枠内で説明を展開。
 
 ## 内容の差し替え
 Reactではitemsのcontentへ文章・図・フォーム等のReactNodeを渡します。Vanillaでは各.sop-accordion-content内を置き換えます。data-valueは同一個体内で一意にしてください。

@@ -1,57 +1,10 @@
 @import "../../../shared/popup-base.css";
-/* 右上と左下の三段の切欠きが実際の外形を作るダイアログ。切欠きから離して本文と操作を置き、輪郭と余白を対応させる。 */
-
-.sop-popup.sop-stepped-corner-dialog.sop-stepped-corner-dialog{--pp-bg:#f0eee5;--pp-ink:#424950;--pp-muted:#687077;--pp-line:#b8bdba;--pp-accent:#637d8c;--pp-on-accent:#fff;--pp-radius:0px;--pp-width:560px;--pp-font:Arial,"Yu Gothic",sans-serif;--pp-display:Georgia,"Yu Mincho",serif;max-width:100%;min-width:0;color:var(--pp-ink)}
-.sop-popup.sop-stepped-corner-dialog.sop-stepped-corner-dialog>.sop-popup-trigger{background:var(--pp-bg);color:var(--pp-ink);border:1px solid var(--pp-line);border-radius:2px;box-shadow:none;min-height:48px;font:14px/1.5 var(--pp-font);max-width:100%;padding:12px 20px;transform:none}
-.sop-popup.sop-stepped-corner-dialog.sop-stepped-corner-dialog>.sop-popup-trigger:hover,.sop-popup.sop-stepped-corner-dialog.sop-stepped-corner-dialog>.sop-popup-trigger:active,.sop-popup.sop-stepped-corner-dialog.sop-stepped-corner-dialog>.sop-popup-trigger:hover>span:last-child{box-shadow:none;transform:none}
-.sop-popup.sop-stepped-corner-dialog.sop-stepped-corner-dialog>.sop-popup-window{width:min(var(--pp-width),calc(100vw - 24px));max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);border:0;border-radius:0;background:var(--pp-bg);color:var(--pp-ink);box-shadow:0 12px 35px #0003;overflow:hidden;isolation:isolate}
-.sop-popup.sop-stepped-corner-dialog.sop-stepped-corner-dialog>.sop-popup-window[open],.sop-popup.sop-stepped-corner-dialog.sop-stepped-corner-dialog>.sop-popup-window[data-popup-state=closing]{animation:none;transform:none;filter:none}
-.sop-popup.sop-stepped-corner-dialog.sop-stepped-corner-dialog>.sop-popup-window::backdrop{animation:none;backdrop-filter:none;background:#15212a99}
-.sop-popup.sop-stepped-corner-dialog.sop-stepped-corner-dialog .sop-popup-shell{padding:28px 32px;max-height:calc(100dvh - 24px);min-width:0;background:var(--pp-bg);border-radius:0;overflow-x:hidden;overflow-y:auto;isolation:isolate}
-.sop-popup.sop-stepped-corner-dialog.sop-stepped-corner-dialog .sop-popup-top{margin-bottom:22px;gap:14px;min-width:0}
-.sop-popup.sop-stepped-corner-dialog.sop-stepped-corner-dialog .sop-popup-kicker{font:11px/1.5 Consolas,monospace;letter-spacing:.12em;color:var(--pp-muted);overflow-wrap:anywhere}
-.sop-popup.sop-stepped-corner-dialog.sop-stepped-corner-dialog .sop-popup-close{width:44px;height:44px;min-width:44px;border:1px solid var(--pp-line);background:transparent;border-radius:2px;color:var(--pp-ink);font:26px/1 Arial;transform:none}
-.sop-popup.sop-stepped-corner-dialog.sop-stepped-corner-dialog .sop-popup-close:hover{transform:none;background:color-mix(in srgb,var(--pp-accent) 10%,var(--pp-bg))}
-.sop-popup.sop-stepped-corner-dialog.sop-stepped-corner-dialog .sop-popup-intro{margin-bottom:22px}
-.sop-popup.sop-stepped-corner-dialog.sop-stepped-corner-dialog .sop-popup-intro h2{font:400 clamp(25px,4vw,36px)/1.45 var(--pp-display);letter-spacing:0;color:var(--pp-ink);overflow-wrap:anywhere;margin-bottom:12px}
-.sop-popup.sop-stepped-corner-dialog.sop-stepped-corner-dialog .sop-popup-intro p{font:14px/1.8 var(--pp-font);color:var(--pp-muted);max-width:100%;overflow-wrap:anywhere}
-.sop-popup.sop-stepped-corner-dialog.sop-stepped-corner-dialog .sop-popup-body{color:var(--pp-ink);min-width:0;overflow-wrap:anywhere;overflow-x:auto}
-.sop-popup.sop-stepped-corner-dialog.sop-stepped-corner-dialog .sop-popup-body :is(input,textarea,select){max-width:100%;min-width:0;font:16px/1.5 var(--pp-font)}
-.sop-popup.sop-stepped-corner-dialog.sop-stepped-corner-dialog .sop-popup-body :is(img,video,svg){max-width:100%}
-.sop-popup.sop-stepped-corner-dialog.sop-stepped-corner-dialog .pp-callout{border:0;border-inline-start:2px solid var(--pp-line);padding:14px 16px;background:transparent;color:inherit;font:14px/1.8 var(--pp-font);overflow-wrap:anywhere}
-.sop-popup.sop-stepped-corner-dialog.sop-stepped-corner-dialog .sop-popup-footer{gap:12px;margin-top:26px;padding-top:20px;border-top:1px solid var(--pp-line)}
-.sop-popup.sop-stepped-corner-dialog.sop-stepped-corner-dialog .sop-popup-footer>button{min-height:46px;font:14px/1.5 var(--pp-font);padding:11px 18px;border-radius:2px;max-width:100%;overflow-wrap:anywhere;white-space:normal;transform:none}
-.sop-popup.sop-stepped-corner-dialog.sop-stepped-corner-dialog .sop-popup-footer>button:active{transform:none}
-.sop-popup.sop-stepped-corner-dialog.sop-stepped-corner-dialog .sop-popup-primary{background:var(--pp-accent);color:var(--pp-on-accent);border-color:var(--pp-accent);gap:20px}
-.sop-popup.sop-stepped-corner-dialog.sop-stepped-corner-dialog .sop-popup-primary:hover{filter:none}
-.sop-popup.sop-stepped-corner-dialog.sop-stepped-corner-dialog .sop-popup-secondary{background:transparent;color:var(--pp-ink);border-color:var(--pp-line)}
-.sop-popup.sop-stepped-corner-dialog.sop-stepped-corner-dialog .sop-popup-material{display:contents}
-.sop-popup.sop-stepped-corner-dialog.sop-stepped-corner-dialog .sop-popup-material i{display:none;position:absolute;box-sizing:border-box;pointer-events:none}
-@media(max-width:420px){.sop-popup.sop-stepped-corner-dialog.sop-stepped-corner-dialog .sop-popup-shell{padding:24px 22px}.sop-popup.sop-stepped-corner-dialog.sop-stepped-corner-dialog .sop-popup-footer>button{flex:1 1 100px}.sop-popup.sop-stepped-corner-dialog.sop-stepped-corner-dialog .sop-popup-primary{gap:12px}}
-@media(prefers-reduced-motion:reduce){.sop-popup.sop-stepped-corner-dialog.sop-stepped-corner-dialog,.sop-popup.sop-stepped-corner-dialog.sop-stepped-corner-dialog *,.sop-popup.sop-stepped-corner-dialog.sop-stepped-corner-dialog::before,.sop-popup.sop-stepped-corner-dialog.sop-stepped-corner-dialog::after,.sop-popup.sop-stepped-corner-dialog.sop-stepped-corner-dialog *::before,.sop-popup.sop-stepped-corner-dialog.sop-stepped-corner-dialog *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-@media(forced-colors:active){.sop-popup.sop-stepped-corner-dialog.sop-stepped-corner-dialog{--pp-bg:Canvas!important;--pp-ink:CanvasText!important;--pp-muted:CanvasText!important;--pp-line:ButtonText!important;--pp-accent:Highlight!important;--pp-on-accent:HighlightText!important}.sop-popup.sop-stepped-corner-dialog.sop-stepped-corner-dialog .sop-popup-window,.sop-popup.sop-stepped-corner-dialog.sop-stepped-corner-dialog .sop-popup-shell,.sop-popup.sop-stepped-corner-dialog.sop-stepped-corner-dialog .sop-popup-body,.sop-popup.sop-stepped-corner-dialog.sop-stepped-corner-dialog .pp-callout{background:Canvas!important;color:CanvasText!important;border-color:CanvasText!important;box-shadow:none!important}.sop-popup.sop-stepped-corner-dialog.sop-stepped-corner-dialog .sop-popup-window{border:1px solid CanvasText!important}.sop-popup.sop-stepped-corner-dialog.sop-stepped-corner-dialog .sop-popup-material,.sop-popup.sop-stepped-corner-dialog.sop-stepped-corner-dialog .sop-popup-window::before,.sop-popup.sop-stepped-corner-dialog.sop-stepped-corner-dialog .sop-popup-window::after,.sop-popup.sop-stepped-corner-dialog.sop-stepped-corner-dialog .sop-popup-shell::before,.sop-popup.sop-stepped-corner-dialog.sop-stepped-corner-dialog .sop-popup-shell::after{display:none!important}.sop-popup.sop-stepped-corner-dialog.sop-stepped-corner-dialog .sop-popup-close,.sop-popup.sop-stepped-corner-dialog.sop-stepped-corner-dialog .sop-popup-footer>button,.sop-popup.sop-stepped-corner-dialog.sop-stepped-corner-dialog>.sop-popup-trigger{background:ButtonFace!important;color:ButtonText!important;border:1px solid ButtonText!important}.sop-popup.sop-stepped-corner-dialog.sop-stepped-corner-dialog :focus-visible{outline-color:Highlight!important}}
-
-.sop-popup.sop-stepped-corner-dialog.sop-stepped-corner-dialog{--pp-bg:#f3eee1;--pp-ink:#4d4a40;--pp-muted:#787164;--pp-line:#c3bca8;--pp-accent:#777258}
-.sop-popup.sop-stepped-corner-dialog.sop-stepped-corner-dialog>.sop-popup-window{border-top:12px solid #75735d;border-bottom:4px solid #c7bea6}
-.sop-popup.sop-stepped-corner-dialog.sop-stepped-corner-dialog .sop-popup-shell{max-height:calc(100dvh - 40px)}
-.sop-popup.sop-stepped-corner-dialog.sop-stepped-corner-dialog .sop-popup-intro h2{font-size:clamp(30px,5vw,40px);font-weight:600}
-.sop-popup.sop-stepped-corner-dialog.sop-stepped-corner-dialog .sop-popup-close{border-radius:50%}
-.sop-popup.sop-stepped-corner-dialog.sop-stepped-corner-dialog .sop-popup-footer>button{border-radius:24px}
-.sop-popup.sop-stepped-corner-dialog.sop-stepped-corner-dialog .sop-popup-trigger{border-radius:24px;border-top:4px solid #75735d}
-
-/* The three steps are the actual outline of the enclosure. */
-.sop-popup.sop-stepped-corner-dialog.sop-stepped-corner-dialog{--pp-bg:#edf0ed;--pp-ink:#35454e;--pp-muted:#596a72;--pp-accent:#526e7c;--pp-on-accent:#fff}
-.sop-popup.sop-stepped-corner-dialog.sop-stepped-corner-dialog>.sop-popup-window{clip-path:polygon(0 0,calc(100% - 36px) 0,calc(100% - 36px) 12px,calc(100% - 18px) 12px,calc(100% - 18px) 28px,100% 28px,100% 100%,36px 100%,36px calc(100% - 12px),18px calc(100% - 12px),18px calc(100% - 28px),0 calc(100% - 28px));border:0;border-radius:0;background:#8299a1;padding:5px}
-.sop-popup.sop-stepped-corner-dialog.sop-stepped-corner-dialog .sop-popup-shell{clip-path:polygon(0 0,calc(100% - 36px) 0,calc(100% - 36px) 12px,calc(100% - 18px) 12px,calc(100% - 18px) 28px,100% 28px,100% 100%,36px 100%,36px calc(100% - 12px),18px calc(100% - 12px),18px calc(100% - 28px),0 calc(100% - 28px));padding:32px 34px;max-height:calc(100dvh - 34px);background:#edf0ed}
-.sop-popup.sop-stepped-corner-dialog.sop-stepped-corner-dialog .sop-popup-top{padding-right:10px}
-.sop-popup.sop-stepped-corner-dialog.sop-stepped-corner-dialog .sop-popup-close{border-radius:0;border:0;background:#d6e1e2}
-.sop-popup.sop-stepped-corner-dialog.sop-stepped-corner-dialog .sop-popup-intro h2{font-size:clamp(26px,5vw,36px);font-weight:500}
-.sop-popup.sop-stepped-corner-dialog.sop-stepped-corner-dialog .sop-popup-body{padding:0 0 0 14px;border-inline-start:3px solid #a9bbc1;background:none}
-.sop-popup.sop-stepped-corner-dialog.sop-stepped-corner-dialog .pp-callout{border:0;background:none;padding:0}
-.sop-popup.sop-stepped-corner-dialog.sop-stepped-corner-dialog .sop-popup-footer>button{border-radius:0}
-.sop-popup.sop-stepped-corner-dialog.sop-stepped-corner-dialog>.sop-popup-trigger{border-radius:0;border:0;border-inline-start:6px solid #8299a1;background:#edf0ed;color:#35454e}
-@media(max-width:420px){.sop-popup.sop-stepped-corner-dialog.sop-stepped-corner-dialog .sop-popup-shell{padding:30px 24px}}
-@media(forced-colors:active){.sop-popup.sop-stepped-corner-dialog.sop-stepped-corner-dialog>.sop-popup-window,.sop-popup.sop-stepped-corner-dialog.sop-stepped-corner-dialog .sop-popup-shell{clip-path:none}}
-
-
-@media(max-width:420px){.sop-popup.sop-stepped-corner-dialog.sop-stepped-corner-dialog .sop-popup-footer>button{font-size:13px;padding:11px 10px;gap:8px}.sop-popup.sop-stepped-corner-dialog.sop-stepped-corner-dialog .sop-popup-primary>span:last-child{flex:none;width:14px}}
+@import "../../../shared/popup-study.css";
+/* 階段の折れ線で経由階を案内 */
+.sop-popup.sop-stepped-corner-dialog{--pp-ink:#f7f5eb;--pp-muted:#b6b8c4;--pp-accent:#d4ff61;--pp-line:color-mix(in srgb,#f7f5eb 23%,#17191d);--pp-radius:0px;--pp-bg:#17191d;--pp-on-accent:#17191d;--pp-wash:color-mix(in srgb,#d4ff61 8%,#17191d)}
+.sop-popup.sop-stepped-corner-dialog{--pp-width:510px}
+.sop-popup.sop-stepped-corner-dialog .sop-popup-intro h2{font-size:clamp(23px,5vw,32px);line-height:1.32;text-wrap:balance}
+.sop-popup.sop-stepped-corner-dialog .pp-study{background:repeating-linear-gradient(90deg,#dcff6610 0 1px,transparent 1px 20px)}
+.sop-popup.sop-stepped-corner-dialog .sop-popup-intro h2{font-weight:600}
+@media(prefers-reduced-motion:reduce){.sop-popup.sop-stepped-corner-dialog *,.sop-popup.sop-stepped-corner-dialog *::before,.sop-popup.sop-stepped-corner-dialog *::after{transition:none!important;animation:none!important}}
+@media(forced-colors:active){.sop-popup.sop-stepped-corner-dialog :focus-visible{outline:2px solid Highlight}}

@@ -8,36 +8,36 @@ const config: FoundationConfig = {
   "id": "open-file-choice",
   "kind": "radios",
   "variant": "soft",
-  "label": "あなたの制作モード",
+  "label": "ファイル形式",
   "description": "",
   "defaultValue": "cloud",
   "required": true,
   "items": [
     {
       "value": "local",
-      "label": "Local",
-      "description": "手元の環境で、静かに。",
+      "label": "PDF",
+      "description": "閲覧用",
       "badge": "01",
       "icon": "file"
     },
     {
       "value": "cloud",
-      "label": "Cloud",
-      "description": "どこからでも、つながる。",
+      "label": "SVG",
+      "description": "編集用",
       "badge": "02",
       "icon": "spark"
     },
     {
       "value": "hybrid",
-      "label": "Hybrid",
-      "description": "両方のよさを、ひとつに。",
+      "label": "PNG",
+      "description": "画像",
       "badge": "03",
       "icon": "home"
     }
   ]
 };
 export type OpenFileChoiceProps = FoundationProps;
-/** 番号の見出し札と二つの紙の層が連続する、開いたファイルの単一選択。元の上の番号を保持し、55pxの背の見出しが10px下の本文面へ続く実輪郭を作る。中の読む紙を右上の曲面と下の小口へ重ね、重なりの方向を一致させる。文字とnative丸印は固定する。 */
+/** 選んだ形式の用紙の角がめくれる。 */
 export default forwardRef<HTMLDivElement, OpenFileChoiceProps>(function OpenFileChoice(props, ref) {
-  return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderRadio} mountContent={mountRadio}/>;
+  return <FoundationWidget {...props} data-sheet="" ref={ref} config={config} renderContent={renderRadio} mountContent={mountRadio}/>;
 });

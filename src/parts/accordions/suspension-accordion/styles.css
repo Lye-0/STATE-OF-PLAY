@@ -1,17 +1,17 @@
 @import "../../../shared/accordion-base.css";
-@import "../../../shared/panel-content.css";
-/* Suspension Accordion — 細い吊り線で支えた見出しが、開いた本文と静かに離れる。 */
-.sop-accordion.sop-suspension-accordion{--acc-bg:#202a34;--acc-accent:#a8c5d6;--acc-radius:4px;padding-left:17px;border-left:1px solid #768da366}.sop-accordion.sop-suspension-accordion .sop-accordion-item{overflow:visible;border:0;margin-bottom:18px;box-shadow:0 7px 15px #0003}.sop-accordion.sop-suspension-accordion .sop-accordion-item:before{content:"";position:absolute;width:18px;height:1px;background:#889eae;left:-18px;top:32px}.sop-accordion.sop-suspension-accordion .sop-accordion-index{font-size:18px;font-weight:200}.sop-accordion.sop-suspension-accordion .sop-accordion-badge{display:none}.sop-accordion.sop-suspension-accordion .sop-accordion-item[data-open=true]{border-bottom:2px solid #9fc0d2}
-@media(prefers-reduced-motion:reduce){.sop-accordion.sop-suspension-accordion,.sop-accordion.sop-suspension-accordion *,.sop-accordion.sop-suspension-accordion::before,.sop-accordion.sop-suspension-accordion::after{animation:none!important;transition:none!important}}
-@media(forced-colors:active){.sop-accordion.sop-suspension-accordion{color:CanvasText;background:Canvas;border:1px solid CanvasText;box-shadow:none}.sop-accordion.sop-suspension-accordion :is(button,input,a):focus-visible{outline:2px solid Highlight}}
-.sop-accordion.sop-suspension-accordion:focus-visible,.sop-accordion.sop-suspension-accordion :is(button,input,a):focus-visible{outline:2px solid var(--sop-focus,#b8dacb);outline-offset:4px}
+@import "../../../shared/accordion-study.css";
+/* 二本の吊り線の間に作品を展開 */
+.sop-accordion.sop-suspension-accordion{--acc-ink:#17294a;--acc-muted:#455574;--acc-accent:#244ee0;--acc-line:color-mix(in srgb,#17294a 23%,#e4ecff);--acc-radius:10px;--acc-bg:#e4ecff}
+.sop-accordion.sop-suspension-accordion .sop-accordion-title small{font-size:11px}
+.sop-accordion.sop-suspension-accordion .sop-accordion-content{font-size:13px}
+.sop-accordion.sop-suspension-accordion .sop-accordion-item{border-top:4px solid}
+.sop-accordion.sop-suspension-accordion .sop-accordion-index{border-inline:1px solid;padding:12px 7px}
+.sop-accordion.sop-suspension-accordion .sop-accordion-trigger{padding-top:0}
+.sop-accordion.sop-suspension-accordion .sop-accordion-sign{margin-top:8px}
+@media(prefers-reduced-motion:reduce){.sop-accordion.sop-suspension-accordion *,.sop-accordion.sop-suspension-accordion *::before,.sop-accordion.sop-suspension-accordion *::after{transition:none!important;animation:none!important}}
+@media(forced-colors:active){.sop-accordion.sop-suspension-accordion :focus-visible{outline:2px solid Highlight}}
 
-.sop-accordion.sop-suspension-accordion[data-sop-paused] *,.sop-accordion.sop-suspension-accordion[data-paused=true] *,.sop-accordion.sop-suspension-accordion[data-wb-paused=true] *{animation-play-state:paused!important;transition:none!important}
-
-/* UI review: preserve readable content and stable interaction geometry. */
-.sop-accordion.sop-suspension-accordion{padding:24px 8px 0;border:0;border-top:3px solid #94adb6}
-.sop-accordion.sop-suspension-accordion .sop-accordion-item{margin:0 0 30px;border:1px solid #688792;border-radius:18px 18px 7px 7px;background:#23333e;box-shadow:0 5px 0 #101d27,0 14px 18px #0005}
-.sop-accordion.sop-suspension-accordion .sop-accordion-item:before,.sop-accordion.sop-suspension-accordion .sop-accordion-item:after{content:"";position:absolute;top:-26px;height:32px;width:6px;border:1px solid #90a9b2;border-radius:5px;background:linear-gradient(90deg,#243f4c,#b1c8cc,#294654);pointer-events:none}
-.sop-accordion.sop-suspension-accordion .sop-accordion-item:before{left:24px}.sop-accordion.sop-suspension-accordion .sop-accordion-item:after{right:24px}
-.sop-accordion.sop-suspension-accordion .sop-accordion-trigger{padding-top:22px}
-.sop-accordion.sop-suspension-accordion .sop-accordion-index{border:1px solid #729aa8;border-radius:50%;width:32px;height:32px;display:grid;place-items:center;font-size:14px}
+.sop-suspension-accordion .acc-study[data-art=gallery]{background:none;justify-content:space-around}
+.sop-suspension-accordion .acc-study[data-art=gallery] i{flex:none;clip-path:none;border:3px double;background:none;width:28%;height:80%;opacity:1;rotate:0;transform-origin:top}
+.sop-suspension-accordion .acc-study[data-art=gallery] i:nth-child(n+4){display:none}
+.sop-suspension-accordion .acc-study[data-art=gallery] i:nth-child(2){height:96%;border-width:6px}

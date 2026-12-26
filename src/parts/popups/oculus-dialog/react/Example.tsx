@@ -3,7 +3,7 @@ import OculusDialog from './OculusDialog';
 /** Content example. Buttons close locally; attach your own application operation explicitly. */
 export default function Example(){
   const [open,setOpen]=useState(false);const paletteName=useId();
-  return <OculusDialog title="変更を確認しますか？" description="現在の設定を確認してから、次へ進んでください。" kicker="CONFIRMATION" triggerLabel="Open Oculus Dialog" open={open} onOpenChange={setOpen} confirmLabel="確認する" cancelLabel="戻る">
-    <div className="pp-callout"><b>変更内容のプレビュー</b><br/>ここに確認が必要な情報を表示します。操作はデモです。</div>
+  return <OculusDialog title="月の観測" description="観測に適した月齢を選びます。" kicker="MOON" triggerLabel="月齢を選ぶ" open={open} onOpenChange={setOpen} confirmLabel="決定" cancelLabel="戻る">
+    <div className="pp-study" aria-hidden="true"><i></i></div><fieldset className="pp-options"><legend>月齢</legend><label><input type="radio" data-popup-radio-group="selection" value="三日月" defaultChecked/><span>三日月</span></label><label><input type="radio" data-popup-radio-group="selection" value="半月"/><span>半月</span></label><label><input type="radio" data-popup-radio-group="selection" value="満月"/><span>満月</span></label></fieldset>
   </OculusDialog>;
 }

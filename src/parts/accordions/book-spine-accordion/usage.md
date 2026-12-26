@@ -1,9 +1,6 @@
 # Book Spine Accordion
 
-冊子の背に並ぶ丸い番号から、章の内容を開く。
-
-
-冊子の背に並ぶ丸い番号から、章の内容を開く。
+本の背を軸に紙面が色づく。
 
 ## 内容の差し替え
 Reactではitemsのcontentへ文章・図・フォーム等のReactNodeを渡します。Vanillaでは各.sop-accordion-content内を置き換えます。data-valueは同一個体内で一意にしてください。

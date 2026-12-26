@@ -1,40 +1,14 @@
 @import "../../../shared/foundation/base.css";
-/* 上と下に実段を持つ厚いタイルの単一選択。薄い四角の行と下線をやめ、24pxの上段と14pxの下段を、右12px・下14pxの同じ切断面へ連続させる。選択した石の面だけ明るくし、nativeの文字・丸印・ヒット領域を固定する。 */
-
-.sop-foundation.sop-stepped-tile-choice.sop-stepped-tile-choice{--ff-base:var(--paper);--ff-panel:var(--paper);--ff-ink:var(--ink);--ff-muted:var(--muted);--ff-accent:var(--accent);--ff-accent2:var(--accent);--ff-line:var(--edge);color:var(--ink);color-scheme:light;background:var(--surface);padding:18px;max-width:min(100%,400px);min-width:0;box-sizing:border-box;overflow-wrap:anywhere;text-align:start;container-type:inline-size;contain-intrinsic-inline-size:364px}
-.sop-foundation.sop-stepped-tile-choice.sop-stepped-tile-choice,.sop-foundation.sop-stepped-tile-choice.sop-stepped-tile-choice *,.sop-foundation.sop-stepped-tile-choice.sop-stepped-tile-choice *::before,.sop-foundation.sop-stepped-tile-choice.sop-stepped-tile-choice *::after{box-sizing:border-box}
-.sop-foundation.sop-stepped-tile-choice.sop-stepped-tile-choice .ff-choice-set{border:0;padding:0;margin:0;min-width:0}
-.sop-foundation.sop-stepped-tile-choice.sop-stepped-tile-choice legend{font:14px/1.5 Arial,"Yu Gothic",sans-serif}
-.sop-foundation.sop-stepped-tile-choice.sop-stepped-tile-choice .ff-choices{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:16px;padding:8px 6px}
-.sop-foundation.sop-stepped-tile-choice.sop-stepped-tile-choice .ff-choice{position:relative;isolation:isolate;display:flex;align-items:center;gap:10px;min-height:90px;min-width:0;padding:24px 20px;background:transparent;border:0;border-radius:0;box-shadow:none;overflow:visible;transform:none!important;transition:none}
-.sop-foundation.sop-stepped-tile-choice.sop-stepped-tile-choice .ff-choice[data-selected=true]{background:transparent;border:0;box-shadow:none}
-.sop-foundation.sop-stepped-tile-choice.sop-stepped-tile-choice .ff-choice::before,.sop-foundation.sop-stepped-tile-choice.sop-stepped-tile-choice .ff-choice::after{content:"";position:absolute;pointer-events:none;box-sizing:border-box}
-.sop-foundation.sop-stepped-tile-choice.sop-stepped-tile-choice .ff-choice::before{inset:0;background:var(--paper);z-index:-1}
-.sop-foundation.sop-stepped-tile-choice.sop-stepped-tile-choice .ff-choice::after{display:none;z-index:-2}
-.sop-foundation.sop-stepped-tile-choice.sop-stepped-tile-choice .ff-choice-copy{flex:1;min-width:0}
-.sop-foundation.sop-stepped-tile-choice.sop-stepped-tile-choice .ff-choice-copy strong{font:600 14px/1.5 Arial,"Yu Gothic",sans-serif;overflow-wrap:anywhere}
-.sop-foundation.sop-stepped-tile-choice.sop-stepped-tile-choice .ff-choice-copy small{font:11px/1.6 Arial,"Yu Gothic",sans-serif;overflow-wrap:anywhere;color:var(--muted)}
-.sop-foundation.sop-stepped-tile-choice.sop-stepped-tile-choice .ff-choice-icon{border:0;background:none;color:var(--accent);width:28px;height:28px;flex:none}
-.sop-foundation.sop-stepped-tile-choice.sop-stepped-tile-choice .ff-choice-badge{font:11px/1.5 Consolas,monospace;letter-spacing:0;color:var(--muted);flex:none}
-.sop-foundation.sop-stepped-tile-choice.sop-stepped-tile-choice .ff-choice-check{position:relative;width:24px;height:24px;flex:none;order:-1;border:2px solid var(--accent);border-radius:50%;background:var(--paper)}
-.sop-foundation.sop-stepped-tile-choice.sop-stepped-tile-choice .ff-choice-check svg{display:none}
-.sop-foundation.sop-stepped-tile-choice.sop-stepped-tile-choice .ff-choice-check::after{content:"";position:absolute;inset:5px;background:var(--accent);border-radius:50%;scale:0}
-.sop-foundation.sop-stepped-tile-choice.sop-stepped-tile-choice .ff-choice[data-selected=true] .ff-choice-check{background:var(--paper);border-color:var(--accent)}
-.sop-foundation.sop-stepped-tile-choice.sop-stepped-tile-choice .ff-choice[data-selected=true] .ff-choice-check::after{scale:1}
-.sop-foundation.sop-stepped-tile-choice.sop-stepped-tile-choice .ff-choice[data-selected=true]::before{background:var(--selected)}
-.sop-foundation.sop-stepped-tile-choice.sop-stepped-tile-choice .ff-choice input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;z-index:3;cursor:pointer}
-.sop-foundation.sop-stepped-tile-choice.sop-stepped-tile-choice .ff-choice:has(input:focus-visible){outline:2px solid #2878c7;outline-offset:4px}
-.sop-foundation.sop-stepped-tile-choice.sop-stepped-tile-choice .ff-choice:has(input:disabled){opacity:.55;cursor:not-allowed}
-@container(max-width:300px){.sop-foundation.sop-stepped-tile-choice.sop-stepped-tile-choice .ff-choice{gap:8px}.sop-foundation.sop-stepped-tile-choice.sop-stepped-tile-choice .ff-choice-icon,.sop-foundation.sop-stepped-tile-choice.sop-stepped-tile-choice .ff-choice-badge{display:none}}
-.sop-foundation.sop-stepped-tile-choice.sop-stepped-tile-choice [hidden]{display:none!important}
-@media(prefers-reduced-motion:reduce){.sop-foundation.sop-stepped-tile-choice.sop-stepped-tile-choice,.sop-foundation.sop-stepped-tile-choice.sop-stepped-tile-choice *,.sop-foundation.sop-stepped-tile-choice.sop-stepped-tile-choice *::before,.sop-foundation.sop-stepped-tile-choice.sop-stepped-tile-choice *::after{animation:none!important;transition:none!important}}
-@media(forced-colors:active){.sop-foundation.sop-stepped-tile-choice.sop-stepped-tile-choice{--paper:Canvas;--selected:Canvas;--ink:CanvasText;--muted:CanvasText;--accent:Highlight;--ff-ink:CanvasText;--ff-muted:CanvasText;--ff-base:Canvas;--ff-panel:Canvas;color:CanvasText;background:Canvas}.sop-foundation.sop-stepped-tile-choice.sop-stepped-tile-choice .ff-choice::before,.sop-foundation.sop-stepped-tile-choice.sop-stepped-tile-choice .ff-choice::after,.sop-foundation.sop-stepped-tile-choice.sop-stepped-tile-choice .ff-choices::before,.sop-foundation.sop-stepped-tile-choice.sop-stepped-tile-choice .ff-choices::after,.sop-foundation.sop-stepped-tile-choice.sop-stepped-tile-choice .ff-choice-check{display:none!important}.sop-foundation.sop-stepped-tile-choice.sop-stepped-tile-choice .ff-choice,.sop-foundation.sop-stepped-tile-choice.sop-stepped-tile-choice .ff-choice[data-selected=true]{background:Canvas!important;color:CanvasText;border:1px solid ButtonText!important;padding:22px!important;margin-inline:0!important}.sop-foundation.sop-stepped-tile-choice.sop-stepped-tile-choice .ff-choice input{position:relative;inset:auto;width:24px;height:24px;opacity:1;appearance:auto;order:-1;flex:none}.sop-foundation.sop-stepped-tile-choice.sop-stepped-tile-choice .ff-choice-badge{position:static!important;color:CanvasText}.sop-foundation.sop-stepped-tile-choice.sop-stepped-tile-choice .ff-choice-icon{color:CanvasText}}
-
-.sop-foundation.sop-stepped-tile-choice.sop-stepped-tile-choice{--surface:#dee6e4;--paper:#ecf3ed;--selected:#f5faf2;--ink:#476468;--muted:#516263;--accent:#5e8b91;--edge:#a6c0bb}
-.sop-foundation.sop-stepped-tile-choice.sop-stepped-tile-choice .ff-choices{gap:20px;padding-block:8px 14px}
-.sop-foundation.sop-stepped-tile-choice.sop-stepped-tile-choice .ff-choice{padding:28px 24px 36px}
-.sop-foundation.sop-stepped-tile-choice.sop-stepped-tile-choice .ff-choice-check{order:0}
-.sop-foundation.sop-stepped-tile-choice.sop-stepped-tile-choice .ff-choice::before{inset:0 8px 14px 0;clip-path:polygon(0 0,calc(100% - 24px) 0,calc(100% - 24px) 12px,100% 12px,100% 100%,14px 100%,14px calc(100% - 8px),0 calc(100% - 8px));border-top:4px solid #d5e4d9}
-.sop-foundation.sop-stepped-tile-choice.sop-stepped-tile-choice .ff-choice::after{display:block;inset:3px 0 0 5px;background:linear-gradient(90deg,#9bb6b4 0 calc(100% - 12px),#7e9fa1 calc(100% - 12px));clip-path:polygon(0 0,calc(100% - 24px) 0,calc(100% - 24px) 12px,100% 12px,100% calc(100% - 8px),calc(100% - 12px) 100%,14px 100%,14px calc(100% - 8px),0 calc(100% - 8px))}
-.sop-foundation.sop-stepped-tile-choice.sop-stepped-tile-choice .ff-choice[data-selected=true]::after{background:linear-gradient(90deg,#8aada7 0 calc(100% - 12px),#608991 calc(100% - 12px))}
-@container(max-width:300px){.sop-foundation.sop-stepped-tile-choice.sop-stepped-tile-choice .ff-choice{padding-inline:18px}}
+@import "../../../shared/foundation/choice-sheet.css";
+/* 階ごとに異なる高さの窓が点灯 */
+.sop-foundation.sop-stepped-tile-choice{--ff-ink:#f7f5eb;--ff-muted:#b6b8c4;--ff-accent:#d4ff61;--ff-line:color-mix(in srgb,#f7f5eb 23%,#17191d);--ff-radius:4px;--ff-base:#17191d;--ff-panel:#17191d}
+.sop-foundation.sop-stepped-tile-choice .ff-choice{flex-direction:column;justify-content:center;text-align:center;padding:15px 4px;gap:8px}
+.sop-foundation.sop-stepped-tile-choice .ff-choices{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sop-foundation.sop-stepped-tile-choice .ff-choice{padding-top:35px}
+.sop-foundation.sop-stepped-tile-choice .ff-choice::before{inset:25px 14px auto;height:3px}
+.sop-foundation.sop-stepped-tile-choice .ff-choice:nth-child(2)::before{top:17px}
+.sop-foundation.sop-stepped-tile-choice .ff-choice:nth-child(3)::before{top:9px}
+.sop-foundation.sop-stepped-tile-choice .ff-choice-badge{display:none}
+.sop-foundation.sop-stepped-tile-choice .ff-choice-copy strong{font:23px monospace}
+@media(prefers-reduced-motion:reduce){.sop-foundation.sop-stepped-tile-choice *,.sop-foundation.sop-stepped-tile-choice *::before,.sop-foundation.sop-stepped-tile-choice *::after{transition:none!important;animation:none!important}}
+@media(forced-colors:active){.sop-foundation.sop-stepped-tile-choice :focus-visible{outline:2px solid Highlight}}

@@ -1,5 +1,10 @@
 @import "../../../shared/accordion-base.css";
- @import "../../../shared/panel-content.css";
-/* Outline Sections — ESSENTIAL / CONTENT. Type B. */
-.sop-accordion.sop-outline-accordion{--acc-bg:#f4f5ef;--acc-ink:#3a4035;--acc-muted:#858b79;--acc-accent:#768363;--acc-line:#b9c2a9;--acc-radius:1px;}
-.sop-accordion.sop-outline-accordion > .sop-accordion-item{margin-bottom:0;border-width:0 0 1px}.sop-accordion.sop-outline-accordion > .sop-accordion-item:first-child{border-top-width:1px}.sop-accordion.sop-outline-accordion > .sop-accordion-item > .sop-accordion-heading > .sop-accordion-trigger > .sop-accordion-index{display:none}.sop-accordion.sop-outline-accordion > .sop-accordion-item > .sop-accordion-heading > .sop-accordion-trigger > .sop-accordion-badge{display:none}
+/* 支払い方法ごとに枠内で説明を展開 */
+.sop-accordion.sop-outline-accordion{--acc-ink:#151926;--acc-muted:#535c73;--acc-accent:#394760;--acc-line:color-mix(in srgb,#151926 23%,#f4f6fa);--acc-radius:9px;--acc-bg:#f4f6fa}
+.sop-accordion.sop-outline-accordion .sop-accordion-title small{font-size:11px}
+.sop-accordion.sop-outline-accordion .sop-accordion-content{font-size:13px}
+.sop-accordion.sop-outline-accordion .sop-accordion-index{display:none}
+.sop-accordion.sop-outline-accordion .sop-accordion-trigger{min-height:60px}
+.sop-accordion.sop-outline-accordion .sop-accordion-item[data-open=true]{border-color:var(--acc-accent)}
+@media(prefers-reduced-motion:reduce){.sop-accordion.sop-outline-accordion *,.sop-accordion.sop-outline-accordion *::before,.sop-accordion.sop-outline-accordion *::after{transition:none!important;animation:none!important}}
+@media(forced-colors:active){.sop-accordion.sop-outline-accordion :focus-visible{outline:2px solid Highlight}}

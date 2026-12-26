@@ -1,8 +1,13 @@
 @import "../../../shared/foundation/base.css";
-/* Suspended Choice — 選択した候補だけが吊り線から離れ、余白の中で前へ出る。 */
-.sop-foundation.sop-suspended-choice{--ff-accent:#ceb4d4;--ff-base:#302535;--ff-panel:#44344c;--ff-line:#9a7fa2;padding-left:14px;border-left:1px solid #967898}.sop-foundation.sop-suspended-choice .ff-choices{gap:16px}.sop-foundation.sop-suspended-choice .ff-choice{border:1px solid #866b8a;border-radius:4px;background:#382a3d;padding:19px;position:relative;overflow:visible}.sop-foundation.sop-suspended-choice .ff-choice:before{content:"";position:absolute;width:14px;height:1px;left:-15px;top:50%;background:#9d84a8}.sop-foundation.sop-suspended-choice .ff-choice[data-selected=true]{transform:translateX(5px);background:#5b4263;box-shadow:0 5px 13px #0004}.sop-foundation.sop-suspended-choice .ff-choice-badge{font:15px Georgia;border:0}
-@media(prefers-reduced-motion:reduce){.sop-foundation.sop-suspended-choice,.sop-foundation.sop-suspended-choice *,.sop-foundation.sop-suspended-choice::before,.sop-foundation.sop-suspended-choice::after{animation:none!important;transition:none!important}}
-@media(forced-colors:active){.sop-foundation.sop-suspended-choice{color:CanvasText;background:Canvas;border:1px solid CanvasText;box-shadow:none}.sop-foundation.sop-suspended-choice :is(button,input,a):focus-visible{outline:2px solid Highlight}}
-.sop-foundation.sop-suspended-choice:focus-visible,.sop-foundation.sop-suspended-choice :is(button,input,a):focus-visible{outline:2px solid var(--sop-focus,#b8dacb);outline-offset:4px}
+@import "../../../shared/foundation/choice-sheet.css";
+/* 吊り下げた照明の光が選択位置で広がる */
+.sop-foundation.sop-suspended-choice{--ff-ink:#fff2ff;--ff-muted:#e1bedf;--ff-accent:#ffadcf;--ff-line:color-mix(in srgb,#fff2ff 23%,#271e2e);--ff-radius:12px;--ff-base:#271e2e;--ff-panel:#271e2e}
+.sop-foundation.sop-suspended-choice .ff-choice{flex-direction:column;justify-content:center;text-align:center;padding:15px 4px;gap:8px}
+.sop-foundation.sop-suspended-choice .ff-choices{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sop-foundation.sop-suspended-choice .ff-choice{padding-top:40px}
+.sop-foundation.sop-suspended-choice .ff-choice::before{inset:0 0 auto;height:38px;clip-path:polygon(48% 0,52% 0,52% 45%,80% 100%,20% 100%,48% 45%);transform-origin:top;transform:scaleX(.35);opacity:.4}
+.sop-foundation.sop-suspended-choice .ff-choice-badge{display:none}
+@media(prefers-reduced-motion:reduce){.sop-foundation.sop-suspended-choice *,.sop-foundation.sop-suspended-choice *::before,.sop-foundation.sop-suspended-choice *::after{transition:none!important;animation:none!important}}
+@media(forced-colors:active){.sop-foundation.sop-suspended-choice :focus-visible{outline:2px solid Highlight}}
 
-.sop-foundation.sop-suspended-choice[data-sop-paused] *,.sop-foundation.sop-suspended-choice[data-paused=true] *,.sop-foundation.sop-suspended-choice[data-wb-paused=true] *{animation-play-state:paused!important;transition:none!important}
+.sop-foundation.sop-suspended-choice .ff-choice-copy{padding-top:6px}

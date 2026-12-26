@@ -1,6 +1,6 @@
 # Gallery Slip Accordion
 
-薄い展示札を透明な二つの押さえと下の受け溝へ差し込む開閉札。開くと押さえがわずかにゆるみ、広がる紙を下の金属の溝で保持する。見出しは展示用の書体で整理する。
+展示札から作品のトリミングが開く。
 
 ## 内容の差し替え
 Reactではitemsのcontentへ文章・図・フォーム等のReactNodeを渡します。Vanillaでは各.sop-accordion-content内を置き換えます。data-valueは同一個体内で一意にしてください。

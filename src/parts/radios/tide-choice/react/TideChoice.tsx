@@ -8,27 +8,27 @@ const config: FoundationConfig = {
   "id": "tide-choice",
   "kind": "radios",
   "variant": "tide",
-  "label": "あなたの制作モード",
+  "label": "波の周期",
   "description": "",
   "defaultValue": "cloud",
   "required": true,
   "items": [
     {
       "value": "local",
-      "label": "Local",
-      "description": "手元の環境で、静かに。",
+      "label": "4秒",
+      "description": "さざ波",
       "badge": "01"
     },
     {
       "value": "cloud",
-      "label": "Cloud",
-      "description": "どこからでも、つながる。",
+      "label": "8秒",
+      "description": "うねり",
       "badge": "02"
     },
     {
       "value": "hybrid",
-      "label": "Hybrid",
-      "description": "両方のよさを、ひとつに。",
+      "label": "12秒",
+      "description": "大波",
       "badge": "03"
     }
   ]

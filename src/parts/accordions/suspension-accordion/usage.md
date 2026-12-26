@@ -1,9 +1,6 @@
 # Suspension Accordion
 
-細い吊り線で支えた見出しが、開いた本文と静かに離れる。
-
-
-細い吊り線で支えた見出しが、開いた本文と静かに離れる。
+二本の吊り線の間に作品を展開。
 
 ## 内容の差し替え
 Reactではitemsのcontentへ文章・図・フォーム等のReactNodeを渡します。Vanillaでは各.sop-accordion-content内を置き換えます。data-valueは同一個体内で一意にしてください。

@@ -1,54 +1,18 @@
 @import "../../../shared/popup-base.css";
-/* 全幅の図面の読む紙を、斜めの口を持つ布のポケットへ通すダイアログ。下の29pxの前面が紙の底へ重なり、両側の縫い目を布の外へ揃える。薄い本文欄の色だけで図面を示さず、nativeの本文と操作を紙の無地へ固定する。 */
+@import "../../../shared/popup-study.css";
+/* 帆布のポケットに山並みを織り込む */
+.sop-popup.sop-canvas-pocket-dialog{--pp-ink:#1a332a;--pp-muted:#456050;--pp-accent:#245d48;--pp-line:color-mix(in srgb,#1a332a 23%,#eef5dc);--pp-radius:8px;--pp-bg:#eef5dc;--pp-on-accent:#eef5dc;--pp-wash:color-mix(in srgb,#245d48 8%,#eef5dc)}
+.sop-popup.sop-canvas-pocket-dialog{--pp-width:510px}
+.sop-popup.sop-canvas-pocket-dialog .sop-popup-intro h2{font-size:clamp(23px,5vw,32px);line-height:1.32;text-wrap:balance}
+.sop-popup.sop-canvas-pocket-dialog .sop-popup-shell{border:1px dashed;border-radius:8px 8px 42px 42px}
+.sop-popup.sop-canvas-pocket-dialog .pp-study{border-bottom:4px double}
+.sop-popup.sop-canvas-pocket-dialog>.sop-popup-trigger{border-radius:24px}
+@media(prefers-reduced-motion:reduce){.sop-popup.sop-canvas-pocket-dialog *,.sop-popup.sop-canvas-pocket-dialog *::before,.sop-popup.sop-canvas-pocket-dialog *::after{transition:none!important;animation:none!important}}
+@media(forced-colors:active){.sop-popup.sop-canvas-pocket-dialog :focus-visible{outline:2px solid Highlight}}
 
-.sop-popup.sop-canvas-pocket-dialog.sop-canvas-pocket-dialog{--pp-bg:#f0eee5;--pp-ink:#424950;--pp-muted:#687077;--pp-line:#b8bdba;--pp-accent:#637d8c;--pp-on-accent:#fff;--pp-radius:0px;--pp-width:560px;--pp-font:Arial,"Yu Gothic",sans-serif;--pp-display:Georgia,"Yu Mincho",serif;max-width:100%;min-width:0;color:var(--pp-ink)}
-.sop-popup.sop-canvas-pocket-dialog.sop-canvas-pocket-dialog>.sop-popup-trigger{background:var(--pp-bg);color:var(--pp-ink);border:1px solid var(--pp-line);border-radius:2px;box-shadow:none;min-height:48px;font:14px/1.5 var(--pp-font);max-width:100%;padding:12px 20px;transform:none}
-.sop-popup.sop-canvas-pocket-dialog.sop-canvas-pocket-dialog>.sop-popup-trigger:hover,.sop-popup.sop-canvas-pocket-dialog.sop-canvas-pocket-dialog>.sop-popup-trigger:active,.sop-popup.sop-canvas-pocket-dialog.sop-canvas-pocket-dialog>.sop-popup-trigger:hover>span:last-child{box-shadow:none;transform:none}
-.sop-popup.sop-canvas-pocket-dialog.sop-canvas-pocket-dialog>.sop-popup-window{width:min(var(--pp-width),calc(100vw - 24px));max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);border:0;border-radius:0;background:var(--pp-bg);color:var(--pp-ink);box-shadow:0 12px 35px #0003;overflow:hidden;isolation:isolate}
-.sop-popup.sop-canvas-pocket-dialog.sop-canvas-pocket-dialog>.sop-popup-window[open],.sop-popup.sop-canvas-pocket-dialog.sop-canvas-pocket-dialog>.sop-popup-window[data-popup-state=closing]{animation:none;transform:none;filter:none}
-.sop-popup.sop-canvas-pocket-dialog.sop-canvas-pocket-dialog>.sop-popup-window::backdrop{animation:none;backdrop-filter:none;background:#15212a99}
-.sop-popup.sop-canvas-pocket-dialog.sop-canvas-pocket-dialog .sop-popup-shell{padding:28px 32px;max-height:calc(100dvh - 24px);min-width:0;background:var(--pp-bg);border-radius:0;overflow-x:hidden;overflow-y:auto;isolation:isolate}
-.sop-popup.sop-canvas-pocket-dialog.sop-canvas-pocket-dialog .sop-popup-top{margin-bottom:22px;gap:14px;min-width:0}
-.sop-popup.sop-canvas-pocket-dialog.sop-canvas-pocket-dialog .sop-popup-kicker{font:11px/1.5 Consolas,monospace;letter-spacing:.12em;color:var(--pp-muted);overflow-wrap:anywhere}
-.sop-popup.sop-canvas-pocket-dialog.sop-canvas-pocket-dialog .sop-popup-close{width:44px;height:44px;min-width:44px;border:1px solid var(--pp-line);background:transparent;border-radius:2px;color:var(--pp-ink);font:26px/1 Arial;transform:none}
-.sop-popup.sop-canvas-pocket-dialog.sop-canvas-pocket-dialog .sop-popup-close:hover{transform:none;background:color-mix(in srgb,var(--pp-accent) 10%,var(--pp-bg))}
-.sop-popup.sop-canvas-pocket-dialog.sop-canvas-pocket-dialog .sop-popup-intro{margin-bottom:22px}
-.sop-popup.sop-canvas-pocket-dialog.sop-canvas-pocket-dialog .sop-popup-intro h2{font:400 clamp(25px,4vw,36px)/1.45 var(--pp-display);letter-spacing:0;color:var(--pp-ink);overflow-wrap:anywhere;margin-bottom:12px}
-.sop-popup.sop-canvas-pocket-dialog.sop-canvas-pocket-dialog .sop-popup-intro p{font:14px/1.8 var(--pp-font);color:var(--pp-muted);max-width:100%;overflow-wrap:anywhere}
-.sop-popup.sop-canvas-pocket-dialog.sop-canvas-pocket-dialog .sop-popup-body{color:var(--pp-ink);min-width:0;overflow-wrap:anywhere;overflow-x:auto}
-.sop-popup.sop-canvas-pocket-dialog.sop-canvas-pocket-dialog .sop-popup-body :is(input,textarea,select){max-width:100%;min-width:0;font:16px/1.5 var(--pp-font)}
-.sop-popup.sop-canvas-pocket-dialog.sop-canvas-pocket-dialog .sop-popup-body :is(img,video,svg){max-width:100%}
-.sop-popup.sop-canvas-pocket-dialog.sop-canvas-pocket-dialog .pp-callout{border:0;border-inline-start:2px solid var(--pp-line);padding:14px 16px;background:transparent;color:inherit;font:14px/1.8 var(--pp-font);overflow-wrap:anywhere}
-.sop-popup.sop-canvas-pocket-dialog.sop-canvas-pocket-dialog .sop-popup-footer{gap:12px;margin-top:26px;padding-top:20px;border-top:1px solid var(--pp-line)}
-.sop-popup.sop-canvas-pocket-dialog.sop-canvas-pocket-dialog .sop-popup-footer>button{min-height:46px;font:14px/1.5 var(--pp-font);padding:11px 18px;border-radius:2px;max-width:100%;overflow-wrap:anywhere;white-space:normal;transform:none}
-.sop-popup.sop-canvas-pocket-dialog.sop-canvas-pocket-dialog .sop-popup-footer>button:active{transform:none}
-.sop-popup.sop-canvas-pocket-dialog.sop-canvas-pocket-dialog .sop-popup-primary{background:var(--pp-accent);color:var(--pp-on-accent);border-color:var(--pp-accent);gap:20px}
-.sop-popup.sop-canvas-pocket-dialog.sop-canvas-pocket-dialog .sop-popup-primary:hover{filter:none}
-.sop-popup.sop-canvas-pocket-dialog.sop-canvas-pocket-dialog .sop-popup-secondary{background:transparent;color:var(--pp-ink);border-color:var(--pp-line)}
-.sop-popup.sop-canvas-pocket-dialog.sop-canvas-pocket-dialog .sop-popup-material{display:contents}
-.sop-popup.sop-canvas-pocket-dialog.sop-canvas-pocket-dialog .sop-popup-material i{display:none;position:absolute;box-sizing:border-box;pointer-events:none}
-@media(max-width:420px){.sop-popup.sop-canvas-pocket-dialog.sop-canvas-pocket-dialog .sop-popup-shell{padding:24px 22px}.sop-popup.sop-canvas-pocket-dialog.sop-canvas-pocket-dialog .sop-popup-footer>button{flex:1 1 100px}.sop-popup.sop-canvas-pocket-dialog.sop-canvas-pocket-dialog .sop-popup-primary{gap:12px}}
-@media(prefers-reduced-motion:reduce){.sop-popup.sop-canvas-pocket-dialog.sop-canvas-pocket-dialog,.sop-popup.sop-canvas-pocket-dialog.sop-canvas-pocket-dialog *,.sop-popup.sop-canvas-pocket-dialog.sop-canvas-pocket-dialog::before,.sop-popup.sop-canvas-pocket-dialog.sop-canvas-pocket-dialog::after,.sop-popup.sop-canvas-pocket-dialog.sop-canvas-pocket-dialog *::before,.sop-popup.sop-canvas-pocket-dialog.sop-canvas-pocket-dialog *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-@media(forced-colors:active){.sop-popup.sop-canvas-pocket-dialog.sop-canvas-pocket-dialog{--pp-bg:Canvas!important;--pp-ink:CanvasText!important;--pp-muted:CanvasText!important;--pp-line:ButtonText!important;--pp-accent:Highlight!important;--pp-on-accent:HighlightText!important}.sop-popup.sop-canvas-pocket-dialog.sop-canvas-pocket-dialog .sop-popup-window,.sop-popup.sop-canvas-pocket-dialog.sop-canvas-pocket-dialog .sop-popup-shell,.sop-popup.sop-canvas-pocket-dialog.sop-canvas-pocket-dialog .sop-popup-body,.sop-popup.sop-canvas-pocket-dialog.sop-canvas-pocket-dialog .pp-callout{background:Canvas!important;color:CanvasText!important;border-color:CanvasText!important;box-shadow:none!important}.sop-popup.sop-canvas-pocket-dialog.sop-canvas-pocket-dialog .sop-popup-window{border:1px solid CanvasText!important}.sop-popup.sop-canvas-pocket-dialog.sop-canvas-pocket-dialog .sop-popup-material,.sop-popup.sop-canvas-pocket-dialog.sop-canvas-pocket-dialog .sop-popup-window::before,.sop-popup.sop-canvas-pocket-dialog.sop-canvas-pocket-dialog .sop-popup-window::after,.sop-popup.sop-canvas-pocket-dialog.sop-canvas-pocket-dialog .sop-popup-shell::before,.sop-popup.sop-canvas-pocket-dialog.sop-canvas-pocket-dialog .sop-popup-shell::after{display:none!important}.sop-popup.sop-canvas-pocket-dialog.sop-canvas-pocket-dialog .sop-popup-close,.sop-popup.sop-canvas-pocket-dialog.sop-canvas-pocket-dialog .sop-popup-footer>button,.sop-popup.sop-canvas-pocket-dialog.sop-canvas-pocket-dialog>.sop-popup-trigger{background:ButtonFace!important;color:ButtonText!important;border:1px solid ButtonText!important}.sop-popup.sop-canvas-pocket-dialog.sop-canvas-pocket-dialog :focus-visible{outline-color:Highlight!important}}
-
-.sop-popup.sop-canvas-pocket-dialog.sop-canvas-pocket-dialog{--pp-bg:#f4f1e5;--pp-ink:#4e636c;--pp-muted:#78898c;--pp-line:#b5c4c5;--pp-accent:#78969e}
-.sop-popup.sop-canvas-pocket-dialog.sop-canvas-pocket-dialog>.sop-popup-window{background:#9fb6bd;padding:12px;padding-inline-start:18px;padding-block-end:28px}
-.sop-popup.sop-canvas-pocket-dialog.sop-canvas-pocket-dialog .sop-popup-shell{background:#f4f1e5;border-top:5px solid #dbe6df;max-height:calc(100dvh - 64px);position:static;isolation:auto;padding:30px}
-.sop-popup.sop-canvas-pocket-dialog.sop-canvas-pocket-dialog .sop-popup-material i:first-child{display:block;left:5px;right:5px;bottom:7px;height:35px;background:#7e9ca8;border-top:3px solid #bfd2d7;clip-path:polygon(0 11px,63% 0,100% 7px,100% 100%,0 100%);z-index:1}
-.sop-popup.sop-canvas-pocket-dialog.sop-canvas-pocket-dialog .sop-popup-material i:nth-child(2){display:block;left:7px;top:10px;bottom:29px;width:4px;border-left:1px dashed #d5e2e1;z-index:1}
-.sop-popup.sop-canvas-pocket-dialog.sop-canvas-pocket-dialog .sop-popup-material i:nth-child(3){display:block;right:7px;top:10px;bottom:29px;width:4px;border-right:1px dashed #d5e2e1;z-index:1}
-
-
-/* Independent review: three actual folded page sections, not two support posts. */
-.sop-popup.sop-canvas-pocket-dialog.sop-canvas-pocket-dialog>.sop-popup-window{background:transparent;padding:0;box-shadow:none}
-.sop-popup.sop-canvas-pocket-dialog.sop-canvas-pocket-dialog .sop-popup-shell{padding:22px;display:grid;grid-template-columns:minmax(0,1fr);background:transparent;position:relative;isolation:isolate;max-height:calc(100dvh - 24px)}
-.sop-popup.sop-canvas-pocket-dialog.sop-canvas-pocket-dialog .sop-popup-material i{display:none;border:0;clip-path:none;position:static;z-index:0}
-.sop-popup.sop-canvas-pocket-dialog.sop-canvas-pocket-dialog .sop-popup-top{grid-row:1;margin:0;margin-inline-end:20px;padding:22px 24px;background:#f4f1e5}
-.sop-popup.sop-canvas-pocket-dialog.sop-canvas-pocket-dialog .sop-popup-intro{grid-row:2;margin:0;margin-inline-end:20px;padding:0 24px 26px;background:#f4f1e5}
-.sop-popup.sop-canvas-pocket-dialog.sop-canvas-pocket-dialog .sop-popup-material i:nth-child(1){display:block;grid-row:3;grid-column:1;height:20px;width:100%;background:#afc5cb;clip-path:polygon(0 0,calc(100% - 20px) 0,100% 100%,20px 100%)}
-.sop-popup.sop-canvas-pocket-dialog.sop-canvas-pocket-dialog .sop-popup-body{grid-row:4;margin:0;margin-inline-start:20px;padding:26px 24px;background:#e7eee8;overflow-x:auto}
-.sop-popup.sop-canvas-pocket-dialog.sop-canvas-pocket-dialog .sop-popup-material i:nth-child(2){display:block;grid-row:5;grid-column:1;height:20px;width:100%;background:#ceddd4;clip-path:polygon(20px 0,100% 0,calc(100% - 20px) 100%,0 100%)}
-.sop-popup.sop-canvas-pocket-dialog.sop-canvas-pocket-dialog .sop-popup-footer{grid-row:6;margin:0;margin-inline-end:20px;padding:24px;background:#f4f1e5;border-top:0}
-.sop-popup.sop-canvas-pocket-dialog.sop-canvas-pocket-dialog .sop-popup-footer>button{flex:1 1 100px}
-.sop-popup.sop-canvas-pocket-dialog.sop-canvas-pocket-dialog:dir(rtl) .sop-popup-material i:nth-child(-n+2){transform:scaleX(-1)}
-@media(max-width:420px){.sop-popup.sop-canvas-pocket-dialog.sop-canvas-pocket-dialog .sop-popup-shell{padding:12px}.sop-popup.sop-canvas-pocket-dialog.sop-canvas-pocket-dialog .sop-popup-top{padding:22px 20px}.sop-popup.sop-canvas-pocket-dialog.sop-canvas-pocket-dialog .sop-popup-intro{padding:0 20px 26px}.sop-popup.sop-canvas-pocket-dialog.sop-canvas-pocket-dialog .sop-popup-body{padding:26px 20px}.sop-popup.sop-canvas-pocket-dialog.sop-canvas-pocket-dialog .sop-popup-footer{padding:24px 20px}}
+.sop-canvas-pocket-dialog .pp-options{display:grid;gap:0}
+.sop-canvas-pocket-dialog .pp-options label{justify-content:flex-start;border:0;border-radius:0;border-bottom:1px solid var(--pp-line)}
+.sop-canvas-pocket-dialog .pp-options label:has(:checked) span{text-decoration:line-through;text-decoration-color:var(--pp-accent)}
+.sop-canvas-pocket-dialog .pp-study path{transition:opacity .32s}
+.sop-canvas-pocket-dialog .sop-popup-body:has(.pp-options input:not(:checked)) .pp-study path{opacity:.6}
+@media(min-width:490px){.sop-canvas-pocket-dialog .sop-popup-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:18px}}

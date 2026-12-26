@@ -8,36 +8,36 @@ const config: FoundationConfig = {
   "id": "tabbed-choice",
   "kind": "radios",
   "variant": "soft",
-  "label": "あなたの制作モード",
+  "label": "表示するノート",
   "description": "",
   "defaultValue": "cloud",
   "required": true,
   "items": [
     {
       "value": "local",
-      "label": "Local",
-      "description": "手元の環境で、静かに。",
+      "label": "日誌",
+      "description": "今日の記録",
       "badge": "01",
       "icon": "file"
     },
     {
       "value": "cloud",
-      "label": "Cloud",
-      "description": "どこからでも、つながる。",
+      "label": "着想",
+      "description": "アイデア",
       "badge": "02",
       "icon": "spark"
     },
     {
       "value": "hybrid",
-      "label": "Hybrid",
-      "description": "両方のよさを、ひとつに。",
+      "label": "資料",
+      "description": "参照先",
       "badge": "03",
       "icon": "home"
     }
   ]
 };
 export type TabbedChoiceProps = FoundationProps;
-/** Tabbed Choice: Aタイプ。元の外観と、ネイティブ操作を保つ独立したDOM領域。 */
+/** 手帳の見出しが左端から差し込まれる。 */
 export default forwardRef<HTMLDivElement, TabbedChoiceProps>(function TabbedChoice(props, ref) {
-  return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderRadio} mountContent={mountRadio}/>;
+  return <FoundationWidget {...props} data-sheet="" ref={ref} config={config} renderContent={renderRadio} mountContent={mountRadio}/>;
 });

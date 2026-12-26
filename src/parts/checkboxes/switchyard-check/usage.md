@@ -1,6 +1,6 @@
 # Switchyard Check
 
-枕木と連続するレールの上に確認プレートを置き、下の分岐レバーで状態を表す。チェックの位置を固定し、レバーだけを滑らかに接続する。
+分岐線が本線に合流する。
 
 本物のinput[type=checkbox]です。label全体をクリックでき、Space・Tab・FormData・required・fieldsetのdisabledはネイティブのままです。複数の独立したチェックで複数選択を作れます。独自のキーイベントでSpaceを二重処理しません。
 

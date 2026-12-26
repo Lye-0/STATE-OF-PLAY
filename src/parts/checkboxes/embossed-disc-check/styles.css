@@ -1,30 +1,9 @@
 @import "../../../shared/checkbox-base.css";
-/* 刻みのある円盤の縁と、内側へ押された確認面を持つチェック。紙を押した凹みと放射状の刻印を区別し、チェックを中央の静かな面へ置く。 */
-
-.sop-check.sop-embossed-disc-check.sop-embossed-disc-check{--cb-size:48px;--cb-pad:20px;--cb-bg:#f0ede5;--cb-box:#faf8ef;--cb-ink:#454851;--cb-muted:#666975;--cb-accent:#5d7387;--cb-line:#98a8b3;--cb-radius:0px;max-width:100%;min-width:0;padding:20px;background:var(--cb-bg);border:0;gap:21px;min-height:96px;box-shadow:none;color:var(--cb-ink);font:14px/1.5 Arial,"Yu Gothic",sans-serif;isolation:isolate}
-.sop-check.sop-embossed-disc-check.sop-embossed-disc-check>.sop-check-box{width:48px;height:48px;border:1px solid var(--cb-line);border-radius:2px;background:var(--cb-box);color:var(--cb-accent);transform:none!important;box-shadow:none!important;isolation:isolate;overflow:visible}
-.sop-check.sop-embossed-disc-check.sop-embossed-disc-check .sop-check-tick{width:35px;height:35px;z-index:2}
-.sop-check.sop-embossed-disc-check.sop-embossed-disc-check .sop-check-dash{z-index:2;box-shadow:none}
-.sop-check.sop-embossed-disc-check.sop-embossed-disc-check .sop-check-aura,.sop-check.sop-embossed-disc-check.sop-embossed-disc-check .sop-check-detail{position:absolute;inset:auto;display:block;opacity:1;transform:none;pointer-events:none;box-shadow:none!important;border:0;border-radius:0;background:none;z-index:-1;transition:background .25s,border-color .25s}
-.sop-check.sop-embossed-disc-check.sop-embossed-disc-check .sop-check-label{font:500 14px/1.5 Arial,"Yu Gothic",sans-serif;color:var(--cb-ink);letter-spacing:0}
-.sop-check.sop-embossed-disc-check.sop-embossed-disc-check .sop-check-description{font:11px/1.7 Arial,"Yu Gothic",sans-serif;color:var(--cb-muted)}
-.sop-check.sop-embossed-disc-check.sop-embossed-disc-check>input:is(:checked,:indeterminate)+.sop-check-box{background:#e0e9ec;border-color:#6d8798;box-shadow:none;color:var(--cb-accent)}
-.sop-check.sop-embossed-disc-check.sop-embossed-disc-check>input:is(:checked,:indeterminate)+.sop-check-box .sop-check-aura,.sop-check.sop-embossed-disc-check.sop-embossed-disc-check>input:is(:checked,:indeterminate)+.sop-check-box .sop-check-detail{opacity:1;transform:none;box-shadow:none}
-.sop-check.sop-embossed-disc-check.sop-embossed-disc-check .sop-check-badge{overflow-wrap:anywhere;max-width:50px}
-.sop-check.sop-embossed-disc-check.sop-embossed-disc-check[hidden]{display:none!important}
-@media(prefers-reduced-motion:reduce){.sop-check.sop-embossed-disc-check.sop-embossed-disc-check,.sop-check.sop-embossed-disc-check.sop-embossed-disc-check *,.sop-check.sop-embossed-disc-check.sop-embossed-disc-check::before,.sop-check.sop-embossed-disc-check.sop-embossed-disc-check::after,.sop-check.sop-embossed-disc-check.sop-embossed-disc-check *::before,.sop-check.sop-embossed-disc-check.sop-embossed-disc-check *::after{animation:none!important;transition:none!important}}
-@media(forced-colors:active){.sop-check.sop-embossed-disc-check.sop-embossed-disc-check{--cb-ink:CanvasText;--cb-muted:CanvasText;--cb-accent:Highlight;background:Canvas!important;color:CanvasText!important;border:1px solid CanvasText!important}.sop-check.sop-embossed-disc-check.sop-embossed-disc-check::before,.sop-check.sop-embossed-disc-check.sop-embossed-disc-check::after,.sop-check.sop-embossed-disc-check.sop-embossed-disc-check .sop-check-aura,.sop-check.sop-embossed-disc-check.sop-embossed-disc-check .sop-check-detail{display:none!important}.sop-check.sop-embossed-disc-check.sop-embossed-disc-check>.sop-check-box{visibility:hidden}.sop-check.sop-embossed-disc-check.sop-embossed-disc-check>input[type=checkbox]{appearance:auto;opacity:1;width:24px;height:24px;forced-color-adjust:auto}}
-
-.sop-check.sop-embossed-disc-check.sop-embossed-disc-check{--cb-bg:#e8e9df;--cb-box:#f4f5e9;--cb-accent:#738068;--cb-line:#9da991;--cb-pad:23px;padding:23px}
-.sop-check.sop-embossed-disc-check.sop-embossed-disc-check .sop-check-box{border:1px solid #9fab94;border-radius:3px;box-shadow:inset 0 2px #d2d9c6,inset 0 -1px #fcfcef!important}
-.sop-check.sop-embossed-disc-check.sop-embossed-disc-check .sop-check-aura{inset:-3px;border:1px solid #c0c8b5;border-radius:6px;background:none;transform:none}
-.sop-check.sop-embossed-disc-check.sop-embossed-disc-check .sop-check-detail{display:none}
-.sop-check.sop-embossed-disc-check.sop-embossed-disc-check>input:is(:checked,:indeterminate)+.sop-check-box{background:#e9edda;border-color:#8d9c7c;box-shadow:inset 0 2px #bac7aa,inset 0 -1px #fcfcef!important}
-
-/* A pressed circular seal with a scalloped die edge and an inset center. */
-.sop-check.sop-embossed-disc-check.sop-embossed-disc-check{--cb-bg:#ede9e1;--cb-box:#ede4d2;--cb-accent:#66543e;--cb-ink:#443e37;--cb-muted:#655e53;--cb-pad:28px;padding:28px;gap:28px}
-.sop-check.sop-embossed-disc-check.sop-embossed-disc-check>.sop-check-box{border:1px solid #b6a68b;border-radius:50%;background:#eee5d5;box-shadow:inset 0 3px 0 #cfc0a8,inset 0 -2px 0 #fff7e7!important}
-.sop-check.sop-embossed-disc-check.sop-embossed-disc-check .sop-check-aura{inset:-6px;border:0;border-radius:50%;background:repeating-conic-gradient(#baa88c 0deg 5deg,#e1d4bd 5deg 10deg);mask:radial-gradient(circle,transparent 56%,#000 58%);z-index:-1}
-.sop-check.sop-embossed-disc-check.sop-embossed-disc-check .sop-check-detail{display:block;inset:5px;border:1px solid #c6b697;border-radius:50%;background:none;opacity:1}
-.sop-check.sop-embossed-disc-check.sop-embossed-disc-check>input:is(:checked,:indeterminate)+.sop-check-box{background:#e1d3b9;border-color:#9f8a68;box-shadow:inset 0 3px 0 #b9a78a,inset 0 -2px 0 #f7edd9!important}
-
+/* 刻みの入った圧印が回転して揃う */
+.sop-check.sop-embossed-disc-check{--cb-ink:#392319;--cb-muted:#694330;--cb-accent:#8d300f;--cb-line:color-mix(in srgb,#392319 23%,#ffdbad);--cb-radius:3px;--cb-bg:#ffdbad;--cb-box:#ffdbad}
+.sop-check.sop-embossed-disc-check>input:checked+.sop-check-box .sop-check-aura{opacity:1;transform:none}
+.sop-check.sop-embossed-disc-check>.sop-check-box{border-radius:50%}
+.sop-check.sop-embossed-disc-check>.sop-check-box .sop-check-aura{background:repeating-conic-gradient(currentColor 0 4deg,transparent 4deg 10deg);mask:radial-gradient(transparent 54%,black 56%);transform:rotate(-100deg) scale(1.16);border:none}
+.sop-check.sop-embossed-disc-check .sop-check-label{font:18px Georgia,serif}
+@media(prefers-reduced-motion:reduce){.sop-check.sop-embossed-disc-check *,.sop-check.sop-embossed-disc-check *::before,.sop-check.sop-embossed-disc-check *::after{transition:none!important;animation:none!important}}
+@media(forced-colors:active){.sop-check.sop-embossed-disc-check :focus-visible{outline:2px solid Highlight}}

@@ -8,27 +8,27 @@ const config: FoundationConfig = {
   "id": "ceramic-choice",
   "kind": "radios",
   "variant": "ceramic",
-  "label": "あなたの制作モード",
+  "label": "器の釉薬",
   "description": "",
   "defaultValue": "cloud",
   "required": true,
   "items": [
     {
       "value": "local",
-      "label": "Local",
-      "description": "手元の環境で、静かに。",
+      "label": "白磁",
+      "description": "透き通る白",
       "badge": "01"
     },
     {
       "value": "cloud",
-      "label": "Cloud",
-      "description": "どこからでも、つながる。",
+      "label": "青磁",
+      "description": "淡い青緑",
       "badge": "02"
     },
     {
       "value": "hybrid",
-      "label": "Hybrid",
-      "description": "両方のよさを、ひとつに。",
+      "label": "鉄釉",
+      "description": "深い褐色",
       "badge": "03"
     }
   ]

@@ -1,8 +1,6 @@
 # Clasp Check
 
-四角い留め具が押さえ込まれ、確認した項目を固定する。
-
-四角い留め具が押さえ込まれ、確認した項目を固定する。
+両側の留め具で中央の印を固定。
 
 本物のinput[type=checkbox]です。label全体をクリックでき、Space・Tab・FormData・required・fieldsetのdisabledはネイティブのままです。複数の独立したチェックで複数選択を作れます。独自のキーイベントでSpaceを二重処理しません。
 

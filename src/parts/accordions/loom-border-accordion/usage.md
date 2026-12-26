@@ -1,6 +1,6 @@
 # Loom Border Accordion
 
-軽い上下の木桟と左端の経糸が本文の面を支える。下の小さな杼だけが開閉に合わせて動き、読む領域を額縁で圧迫しない。
+左右の織り目が解けて本文が現れる。
 
 ## 内容の差し替え
 Reactではitemsのcontentへ文章・図・フォーム等のReactNodeを渡します。Vanillaでは各.sop-accordion-content内を置き換えます。data-valueは同一個体内で一意にしてください。

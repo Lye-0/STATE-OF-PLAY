@@ -8,36 +8,36 @@ const config: FoundationConfig = {
   "id": "soft-card-choice",
   "kind": "radios",
   "variant": "soft",
-  "label": "あなたの制作モード",
+  "label": "通知頻度",
   "description": "",
   "defaultValue": "cloud",
   "required": true,
   "items": [
     {
       "value": "local",
-      "label": "Local",
-      "description": "手元の環境で、静かに。",
+      "label": "毎回",
+      "description": "即時",
       "badge": "01",
       "icon": "file"
     },
     {
       "value": "cloud",
-      "label": "Cloud",
-      "description": "どこからでも、つながる。",
+      "label": "毎日",
+      "description": "夜に集約",
       "badge": "02",
       "icon": "spark"
     },
     {
       "value": "hybrid",
-      "label": "Hybrid",
-      "description": "両方のよさを、ひとつに。",
+      "label": "毎週",
+      "description": "週末",
       "badge": "03",
       "icon": "home"
     }
   ]
 };
 export type SoftCardChoiceProps = FoundationProps;
-/** Soft Card Choice: Bタイプ。元の外観と、ネイティブ操作を保つ独立したDOM領域。 */
+/** 通知を受け取る間隔を並べて比較。 */
 export default forwardRef<HTMLDivElement, SoftCardChoiceProps>(function SoftCardChoice(props, ref) {
-  return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderRadio} mountContent={mountRadio}/>;
+  return <FoundationWidget {...props} data-sheet="" ref={ref} config={config} renderContent={renderRadio} mountContent={mountRadio}/>;
 });

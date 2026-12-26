@@ -1,6 +1,6 @@
 # Vellum Ruler Accordion
 
-紙の左を測る定規と、下の紙端へつながる直角の読取り止め。本文が展開すると定規の目盛りが伸び、止めが紙の下端とともに下がる。上の孔と下の顎を同じ定規へつなぎ、読む紙は固定する。
+定規の目盛りと書体見本を対応。
 
 ## 内容の差し替え
 Reactではitemsのcontentへ文章・図・フォーム等のReactNodeを渡します。Vanillaでは各.sop-accordion-content内を置き換えます。data-valueは同一個体内で一意にしてください。

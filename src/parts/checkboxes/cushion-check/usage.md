@@ -1,8 +1,6 @@
 # Cushion Check
 
-柔らかな正方形のクッションが、確認に合わせて押し込まれる。
-
-柔らかな正方形のクッションが、確認に合わせて押し込まれる。
+柔らかな外周が押し込まれて楕円から正円に戻る。
 
 本物のinput[type=checkbox]です。label全体をクリックでき、Space・Tab・FormData・required・fieldsetのdisabledはネイティブのままです。複数の独立したチェックで複数選択を作れます。独自のキーイベントでSpaceを二重処理しません。
 

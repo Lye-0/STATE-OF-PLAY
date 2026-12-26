@@ -3,7 +3,7 @@ import SummaryConfirmDialog from './SummaryConfirmDialog';
 /** Content example. Buttons close locally; attach your own application operation explicitly. */
 export default function Example(){
   const [open,setOpen]=useState(false);const paletteName=useId();
-  return <SummaryConfirmDialog title="変更を確認しますか？" description="現在の設定を確認してから、次へ進んでください。" kicker="CONFIRMATION" triggerLabel="Open Summary Confirm Dialog" open={open} onOpenChange={setOpen} confirmLabel="確認する" cancelLabel="戻る">
-    <div className="pp-callout"><b>変更内容のプレビュー</b><br/>ここに確認が必要な情報を表示します。操作はデモです。</div>
+  return <SummaryConfirmDialog title="ご予約の内容" description="日時と人数をご確認ください。" kicker="SUMMARY" triggerLabel="予約を確認" open={open} onOpenChange={setOpen} confirmLabel="閉じる" cancelLabel="戻る">
+    <dl className="pp-summary"><div><dt>開始</dt><dd>14:00</dd></div><div><dt>人数</dt><dd>2名</dd></div><div><dt>滞在</dt><dd>90分</dd></div></dl>
   </SummaryConfirmDialog>;
 }

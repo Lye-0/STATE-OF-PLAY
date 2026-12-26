@@ -1,42 +1,22 @@
 @import "../../../shared/popup-base.css";
-/* 二つの斜めの布角と全幅の18pxのマットへ、読む紙を差し込むダイアログ。紫の点線の本文欄を除き、縫い目を外の布縁だけへ移す。対角の布角が紙の端へ重なり、中央の無地へ確認内容とnative操作を固定する。 */
+@import "../../../shared/popup-study.css";
+/* 額縁の余白を選ぶと作品の大きさが変化 */
+.sop-popup.sop-gallery-mat-dialog{--pp-ink:#f8f8fa;--pp-muted:#bfbfc5;--pp-accent:#e1d7ff;--pp-line:color-mix(in srgb,#f8f8fa 23%,#19191c);--pp-radius:2px;--pp-bg:#19191c;--pp-on-accent:#19191c;--pp-wash:color-mix(in srgb,#e1d7ff 8%,#19191c)}
+.sop-popup.sop-gallery-mat-dialog{--pp-width:510px}
+.sop-popup.sop-gallery-mat-dialog .sop-popup-intro h2{font-size:clamp(23px,5vw,32px);line-height:1.32;text-wrap:balance}
+.sop-popup.sop-gallery-mat-dialog .sop-popup-shell{border:9px double var(--pp-line)}
+.sop-popup.sop-gallery-mat-dialog .pp-study{background:#f4eacd;color:#24242a;transition:padding .4s}
+.sop-popup.sop-gallery-mat-dialog .sop-popup-intro h2{font-family:serif}
+@media(prefers-reduced-motion:reduce){.sop-popup.sop-gallery-mat-dialog *,.sop-popup.sop-gallery-mat-dialog *::before,.sop-popup.sop-gallery-mat-dialog *::after{transition:none!important;animation:none!important}}
+@media(forced-colors:active){.sop-popup.sop-gallery-mat-dialog :focus-visible{outline:2px solid Highlight}}
+.sop-gallery-mat-dialog .sop-popup-body:has(.pp-options label:nth-of-type(2) input:checked) .pp-study{padding:10px}
+.sop-gallery-mat-dialog .sop-popup-body:has(.pp-options label:nth-of-type(3) input:checked) .pp-study{padding:22px}
 
-.sop-popup.sop-gallery-mat-dialog.sop-gallery-mat-dialog{--pp-bg:#f0eee5;--pp-ink:#424950;--pp-muted:#687077;--pp-line:#b8bdba;--pp-accent:#637d8c;--pp-on-accent:#fff;--pp-radius:0px;--pp-width:560px;--pp-font:Arial,"Yu Gothic",sans-serif;--pp-display:Georgia,"Yu Mincho",serif;max-width:100%;min-width:0;color:var(--pp-ink)}
-.sop-popup.sop-gallery-mat-dialog.sop-gallery-mat-dialog>.sop-popup-trigger{background:var(--pp-bg);color:var(--pp-ink);border:1px solid var(--pp-line);border-radius:2px;box-shadow:none;min-height:48px;font:14px/1.5 var(--pp-font);max-width:100%;padding:12px 20px;transform:none}
-.sop-popup.sop-gallery-mat-dialog.sop-gallery-mat-dialog>.sop-popup-trigger:hover,.sop-popup.sop-gallery-mat-dialog.sop-gallery-mat-dialog>.sop-popup-trigger:active,.sop-popup.sop-gallery-mat-dialog.sop-gallery-mat-dialog>.sop-popup-trigger:hover>span:last-child{box-shadow:none;transform:none}
-.sop-popup.sop-gallery-mat-dialog.sop-gallery-mat-dialog>.sop-popup-window{width:min(var(--pp-width),calc(100vw - 24px));max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);border:0;border-radius:0;background:var(--pp-bg);color:var(--pp-ink);box-shadow:0 12px 35px #0003;overflow:hidden;isolation:isolate}
-.sop-popup.sop-gallery-mat-dialog.sop-gallery-mat-dialog>.sop-popup-window[open],.sop-popup.sop-gallery-mat-dialog.sop-gallery-mat-dialog>.sop-popup-window[data-popup-state=closing]{animation:none;transform:none;filter:none}
-.sop-popup.sop-gallery-mat-dialog.sop-gallery-mat-dialog>.sop-popup-window::backdrop{animation:none;backdrop-filter:none;background:#15212a99}
-.sop-popup.sop-gallery-mat-dialog.sop-gallery-mat-dialog .sop-popup-shell{padding:28px 32px;max-height:calc(100dvh - 24px);min-width:0;background:var(--pp-bg);border-radius:0;overflow-x:hidden;overflow-y:auto;isolation:isolate}
-.sop-popup.sop-gallery-mat-dialog.sop-gallery-mat-dialog .sop-popup-top{margin-bottom:22px;gap:14px;min-width:0}
-.sop-popup.sop-gallery-mat-dialog.sop-gallery-mat-dialog .sop-popup-kicker{font:11px/1.5 Consolas,monospace;letter-spacing:.12em;color:var(--pp-muted);overflow-wrap:anywhere}
-.sop-popup.sop-gallery-mat-dialog.sop-gallery-mat-dialog .sop-popup-close{width:44px;height:44px;min-width:44px;border:1px solid var(--pp-line);background:transparent;border-radius:2px;color:var(--pp-ink);font:26px/1 Arial;transform:none}
-.sop-popup.sop-gallery-mat-dialog.sop-gallery-mat-dialog .sop-popup-close:hover{transform:none;background:color-mix(in srgb,var(--pp-accent) 10%,var(--pp-bg))}
-.sop-popup.sop-gallery-mat-dialog.sop-gallery-mat-dialog .sop-popup-intro{margin-bottom:22px}
-.sop-popup.sop-gallery-mat-dialog.sop-gallery-mat-dialog .sop-popup-intro h2{font:400 clamp(25px,4vw,36px)/1.45 var(--pp-display);letter-spacing:0;color:var(--pp-ink);overflow-wrap:anywhere;margin-bottom:12px}
-.sop-popup.sop-gallery-mat-dialog.sop-gallery-mat-dialog .sop-popup-intro p{font:14px/1.8 var(--pp-font);color:var(--pp-muted);max-width:100%;overflow-wrap:anywhere}
-.sop-popup.sop-gallery-mat-dialog.sop-gallery-mat-dialog .sop-popup-body{color:var(--pp-ink);min-width:0;overflow-wrap:anywhere;overflow-x:auto}
-.sop-popup.sop-gallery-mat-dialog.sop-gallery-mat-dialog .sop-popup-body :is(input,textarea,select){max-width:100%;min-width:0;font:16px/1.5 var(--pp-font)}
-.sop-popup.sop-gallery-mat-dialog.sop-gallery-mat-dialog .sop-popup-body :is(img,video,svg){max-width:100%}
-.sop-popup.sop-gallery-mat-dialog.sop-gallery-mat-dialog .pp-callout{border:0;border-inline-start:2px solid var(--pp-line);padding:14px 16px;background:transparent;color:inherit;font:14px/1.8 var(--pp-font);overflow-wrap:anywhere}
-.sop-popup.sop-gallery-mat-dialog.sop-gallery-mat-dialog .sop-popup-footer{gap:12px;margin-top:26px;padding-top:20px;border-top:1px solid var(--pp-line)}
-.sop-popup.sop-gallery-mat-dialog.sop-gallery-mat-dialog .sop-popup-footer>button{min-height:46px;font:14px/1.5 var(--pp-font);padding:11px 18px;border-radius:2px;max-width:100%;overflow-wrap:anywhere;white-space:normal;transform:none}
-.sop-popup.sop-gallery-mat-dialog.sop-gallery-mat-dialog .sop-popup-footer>button:active{transform:none}
-.sop-popup.sop-gallery-mat-dialog.sop-gallery-mat-dialog .sop-popup-primary{background:var(--pp-accent);color:var(--pp-on-accent);border-color:var(--pp-accent);gap:20px}
-.sop-popup.sop-gallery-mat-dialog.sop-gallery-mat-dialog .sop-popup-primary:hover{filter:none}
-.sop-popup.sop-gallery-mat-dialog.sop-gallery-mat-dialog .sop-popup-secondary{background:transparent;color:var(--pp-ink);border-color:var(--pp-line)}
-.sop-popup.sop-gallery-mat-dialog.sop-gallery-mat-dialog .sop-popup-material{display:contents}
-.sop-popup.sop-gallery-mat-dialog.sop-gallery-mat-dialog .sop-popup-material i{display:none;position:absolute;box-sizing:border-box;pointer-events:none}
-@media(max-width:420px){.sop-popup.sop-gallery-mat-dialog.sop-gallery-mat-dialog .sop-popup-shell{padding:24px 22px}.sop-popup.sop-gallery-mat-dialog.sop-gallery-mat-dialog .sop-popup-footer>button{flex:1 1 100px}.sop-popup.sop-gallery-mat-dialog.sop-gallery-mat-dialog .sop-popup-primary{gap:12px}}
-@media(prefers-reduced-motion:reduce){.sop-popup.sop-gallery-mat-dialog.sop-gallery-mat-dialog,.sop-popup.sop-gallery-mat-dialog.sop-gallery-mat-dialog *,.sop-popup.sop-gallery-mat-dialog.sop-gallery-mat-dialog::before,.sop-popup.sop-gallery-mat-dialog.sop-gallery-mat-dialog::after,.sop-popup.sop-gallery-mat-dialog.sop-gallery-mat-dialog *::before,.sop-popup.sop-gallery-mat-dialog.sop-gallery-mat-dialog *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-@media(forced-colors:active){.sop-popup.sop-gallery-mat-dialog.sop-gallery-mat-dialog{--pp-bg:Canvas!important;--pp-ink:CanvasText!important;--pp-muted:CanvasText!important;--pp-line:ButtonText!important;--pp-accent:Highlight!important;--pp-on-accent:HighlightText!important}.sop-popup.sop-gallery-mat-dialog.sop-gallery-mat-dialog .sop-popup-window,.sop-popup.sop-gallery-mat-dialog.sop-gallery-mat-dialog .sop-popup-shell,.sop-popup.sop-gallery-mat-dialog.sop-gallery-mat-dialog .sop-popup-body,.sop-popup.sop-gallery-mat-dialog.sop-gallery-mat-dialog .pp-callout{background:Canvas!important;color:CanvasText!important;border-color:CanvasText!important;box-shadow:none!important}.sop-popup.sop-gallery-mat-dialog.sop-gallery-mat-dialog .sop-popup-window{border:1px solid CanvasText!important}.sop-popup.sop-gallery-mat-dialog.sop-gallery-mat-dialog .sop-popup-material,.sop-popup.sop-gallery-mat-dialog.sop-gallery-mat-dialog .sop-popup-window::before,.sop-popup.sop-gallery-mat-dialog.sop-gallery-mat-dialog .sop-popup-window::after,.sop-popup.sop-gallery-mat-dialog.sop-gallery-mat-dialog .sop-popup-shell::before,.sop-popup.sop-gallery-mat-dialog.sop-gallery-mat-dialog .sop-popup-shell::after{display:none!important}.sop-popup.sop-gallery-mat-dialog.sop-gallery-mat-dialog .sop-popup-close,.sop-popup.sop-gallery-mat-dialog.sop-gallery-mat-dialog .sop-popup-footer>button,.sop-popup.sop-gallery-mat-dialog.sop-gallery-mat-dialog>.sop-popup-trigger{background:ButtonFace!important;color:ButtonText!important;border:1px solid ButtonText!important}.sop-popup.sop-gallery-mat-dialog.sop-gallery-mat-dialog :focus-visible{outline-color:Highlight!important}}
+.sop-gallery-mat-dialog .pp-options input{position:absolute;opacity:0}
+.sop-gallery-mat-dialog .pp-options label{position:relative;transition:background-color .22s,color .22s,border-color .22s}
+.sop-gallery-mat-dialog .pp-options label:has(:checked){background:var(--pp-accent);color:var(--pp-on-accent)}
+.sop-gallery-mat-dialog .pp-options label:has(:checked):has(:focus-visible){outline-color:var(--pp-on-accent)}
+@media(forced-colors:active){.sop-gallery-mat-dialog .pp-options input{position:static;opacity:1}}
 
-.sop-popup.sop-gallery-mat-dialog.sop-gallery-mat-dialog{--pp-bg:#faf4e9;--pp-ink:#60535b;--pp-muted:#87737c;--pp-line:#cbb9c0;--pp-accent:#937989}
-.sop-popup.sop-gallery-mat-dialog.sop-gallery-mat-dialog>.sop-popup-window{background:#a08a97;padding:18px;border-radius:0;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px))}
-.sop-popup.sop-gallery-mat-dialog.sop-gallery-mat-dialog .sop-popup-shell{background:#faf4e9;max-height:calc(100dvh - 60px);border:1px solid #d6c2ca}
-.sop-popup.sop-gallery-mat-dialog.sop-gallery-mat-dialog .sop-popup-window::before{content:"";position:absolute;inset:5px;border:1px dashed #d5c3ce;pointer-events:none;z-index:2}
-.sop-popup.sop-gallery-mat-dialog.sop-gallery-mat-dialog .sop-popup-material i:first-child,.sop-popup.sop-gallery-mat-dialog.sop-gallery-mat-dialog .sop-popup-material i:nth-child(2){display:block;width:34px;height:34px;background:#c0a7b5;border:1px solid #7e6677;z-index:0}
-.sop-popup.sop-gallery-mat-dialog.sop-gallery-mat-dialog .sop-popup-material i:first-child{right:0;top:0;clip-path:polygon(0 0,100% 100%,0 100%)}
-.sop-popup.sop-gallery-mat-dialog.sop-gallery-mat-dialog .sop-popup-material i:nth-child(2){left:0;bottom:0;clip-path:polygon(0 0,100% 0,100% 100%)}
-
-.sop-popup.sop-gallery-mat-dialog.sop-gallery-mat-dialog .sop-popup-shell{position:static;isolation:auto}
+.sop-gallery-mat-dialog .pp-study{height:174px}
+.sop-gallery-mat-dialog .pp-options label{border-radius:1px}

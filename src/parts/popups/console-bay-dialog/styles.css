@@ -1,58 +1,15 @@
 @import "../../../shared/popup-base.css";
-/* 凹んだ情報画面と右の操作ベイを備えるコンソール型ダイアログ。狭幅では操作を下へ移し、表示と操作の役割を保つ。 */
+@import "../../../shared/popup-study.css";
+/* 信号の波形と端子を並べる音声コンソール */
+.sop-popup.sop-console-bay-dialog{--pp-ink:#f7f5eb;--pp-muted:#b6b8c4;--pp-accent:#d4ff61;--pp-line:color-mix(in srgb,#f7f5eb 23%,#17191d);--pp-radius:3px;--pp-bg:#17191d;--pp-on-accent:#17191d;--pp-wash:color-mix(in srgb,#d4ff61 8%,#17191d)}
+.sop-popup.sop-console-bay-dialog{--pp-width:510px}
+.sop-popup.sop-console-bay-dialog .sop-popup-intro h2{font-size:clamp(23px,5vw,32px);line-height:1.32;text-wrap:balance}
+.sop-popup.sop-console-bay-dialog .sop-popup-shell{background:repeating-linear-gradient(90deg,#ffffff06 0 1px,transparent 1px 24px),var(--pp-bg)}
+.sop-popup.sop-console-bay-dialog .pp-study{border:1px solid var(--pp-line)}
+.sop-popup.sop-console-bay-dialog .sop-popup-kicker{font:14px monospace}
+@media(prefers-reduced-motion:reduce){.sop-popup.sop-console-bay-dialog *,.sop-popup.sop-console-bay-dialog *::before,.sop-popup.sop-console-bay-dialog *::after{transition:none!important;animation:none!important}}
+@media(forced-colors:active){.sop-popup.sop-console-bay-dialog :focus-visible{outline:2px solid Highlight}}
 
-.sop-popup.sop-console-bay-dialog.sop-console-bay-dialog{--pp-bg:#f0eee5;--pp-ink:#424950;--pp-muted:#687077;--pp-line:#b8bdba;--pp-accent:#637d8c;--pp-on-accent:#fff;--pp-radius:0px;--pp-width:560px;--pp-font:Arial,"Yu Gothic",sans-serif;--pp-display:Georgia,"Yu Mincho",serif;max-width:100%;min-width:0;color:var(--pp-ink)}
-.sop-popup.sop-console-bay-dialog.sop-console-bay-dialog>.sop-popup-trigger{background:var(--pp-bg);color:var(--pp-ink);border:1px solid var(--pp-line);border-radius:2px;box-shadow:none;min-height:48px;font:14px/1.5 var(--pp-font);max-width:100%;padding:12px 20px;transform:none}
-.sop-popup.sop-console-bay-dialog.sop-console-bay-dialog>.sop-popup-trigger:hover,.sop-popup.sop-console-bay-dialog.sop-console-bay-dialog>.sop-popup-trigger:active,.sop-popup.sop-console-bay-dialog.sop-console-bay-dialog>.sop-popup-trigger:hover>span:last-child{box-shadow:none;transform:none}
-.sop-popup.sop-console-bay-dialog.sop-console-bay-dialog>.sop-popup-window{width:min(var(--pp-width),calc(100vw - 24px));max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);border:0;border-radius:0;background:var(--pp-bg);color:var(--pp-ink);box-shadow:0 12px 35px #0003;overflow:hidden;isolation:isolate}
-.sop-popup.sop-console-bay-dialog.sop-console-bay-dialog>.sop-popup-window[open],.sop-popup.sop-console-bay-dialog.sop-console-bay-dialog>.sop-popup-window[data-popup-state=closing]{animation:none;transform:none;filter:none}
-.sop-popup.sop-console-bay-dialog.sop-console-bay-dialog>.sop-popup-window::backdrop{animation:none;backdrop-filter:none;background:#15212a99}
-.sop-popup.sop-console-bay-dialog.sop-console-bay-dialog .sop-popup-shell{padding:28px 32px;max-height:calc(100dvh - 24px);min-width:0;background:var(--pp-bg);border-radius:0;overflow-x:hidden;overflow-y:auto;isolation:isolate}
-.sop-popup.sop-console-bay-dialog.sop-console-bay-dialog .sop-popup-top{margin-bottom:22px;gap:14px;min-width:0}
-.sop-popup.sop-console-bay-dialog.sop-console-bay-dialog .sop-popup-kicker{font:11px/1.5 Consolas,monospace;letter-spacing:.12em;color:var(--pp-muted);overflow-wrap:anywhere}
-.sop-popup.sop-console-bay-dialog.sop-console-bay-dialog .sop-popup-close{width:44px;height:44px;min-width:44px;border:1px solid var(--pp-line);background:transparent;border-radius:2px;color:var(--pp-ink);font:26px/1 Arial;transform:none}
-.sop-popup.sop-console-bay-dialog.sop-console-bay-dialog .sop-popup-close:hover{transform:none;background:color-mix(in srgb,var(--pp-accent) 10%,var(--pp-bg))}
-.sop-popup.sop-console-bay-dialog.sop-console-bay-dialog .sop-popup-intro{margin-bottom:22px}
-.sop-popup.sop-console-bay-dialog.sop-console-bay-dialog .sop-popup-intro h2{font:400 clamp(25px,4vw,36px)/1.45 var(--pp-display);letter-spacing:0;color:var(--pp-ink);overflow-wrap:anywhere;margin-bottom:12px}
-.sop-popup.sop-console-bay-dialog.sop-console-bay-dialog .sop-popup-intro p{font:14px/1.8 var(--pp-font);color:var(--pp-muted);max-width:100%;overflow-wrap:anywhere}
-.sop-popup.sop-console-bay-dialog.sop-console-bay-dialog .sop-popup-body{color:var(--pp-ink);min-width:0;overflow-wrap:anywhere;overflow-x:auto}
-.sop-popup.sop-console-bay-dialog.sop-console-bay-dialog .sop-popup-body :is(input,textarea,select){max-width:100%;min-width:0;font:16px/1.5 var(--pp-font)}
-.sop-popup.sop-console-bay-dialog.sop-console-bay-dialog .sop-popup-body :is(img,video,svg){max-width:100%}
-.sop-popup.sop-console-bay-dialog.sop-console-bay-dialog .pp-callout{border:0;border-inline-start:2px solid var(--pp-line);padding:14px 16px;background:transparent;color:inherit;font:14px/1.8 var(--pp-font);overflow-wrap:anywhere}
-.sop-popup.sop-console-bay-dialog.sop-console-bay-dialog .sop-popup-footer{gap:12px;margin-top:26px;padding-top:20px;border-top:1px solid var(--pp-line)}
-.sop-popup.sop-console-bay-dialog.sop-console-bay-dialog .sop-popup-footer>button{min-height:46px;font:14px/1.5 var(--pp-font);padding:11px 18px;border-radius:2px;max-width:100%;overflow-wrap:anywhere;white-space:normal;transform:none}
-.sop-popup.sop-console-bay-dialog.sop-console-bay-dialog .sop-popup-footer>button:active{transform:none}
-.sop-popup.sop-console-bay-dialog.sop-console-bay-dialog .sop-popup-primary{background:var(--pp-accent);color:var(--pp-on-accent);border-color:var(--pp-accent);gap:20px}
-.sop-popup.sop-console-bay-dialog.sop-console-bay-dialog .sop-popup-primary:hover{filter:none}
-.sop-popup.sop-console-bay-dialog.sop-console-bay-dialog .sop-popup-secondary{background:transparent;color:var(--pp-ink);border-color:var(--pp-line)}
-.sop-popup.sop-console-bay-dialog.sop-console-bay-dialog .sop-popup-material{display:contents}
-.sop-popup.sop-console-bay-dialog.sop-console-bay-dialog .sop-popup-material i{display:none;position:absolute;box-sizing:border-box;pointer-events:none}
-@media(max-width:420px){.sop-popup.sop-console-bay-dialog.sop-console-bay-dialog .sop-popup-shell{padding:24px 22px}.sop-popup.sop-console-bay-dialog.sop-console-bay-dialog .sop-popup-footer>button{flex:1 1 100px}.sop-popup.sop-console-bay-dialog.sop-console-bay-dialog .sop-popup-primary{gap:12px}}
-@media(prefers-reduced-motion:reduce){.sop-popup.sop-console-bay-dialog.sop-console-bay-dialog,.sop-popup.sop-console-bay-dialog.sop-console-bay-dialog *,.sop-popup.sop-console-bay-dialog.sop-console-bay-dialog::before,.sop-popup.sop-console-bay-dialog.sop-console-bay-dialog::after,.sop-popup.sop-console-bay-dialog.sop-console-bay-dialog *::before,.sop-popup.sop-console-bay-dialog.sop-console-bay-dialog *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-@media(forced-colors:active){.sop-popup.sop-console-bay-dialog.sop-console-bay-dialog{--pp-bg:Canvas!important;--pp-ink:CanvasText!important;--pp-muted:CanvasText!important;--pp-line:ButtonText!important;--pp-accent:Highlight!important;--pp-on-accent:HighlightText!important}.sop-popup.sop-console-bay-dialog.sop-console-bay-dialog .sop-popup-window,.sop-popup.sop-console-bay-dialog.sop-console-bay-dialog .sop-popup-shell,.sop-popup.sop-console-bay-dialog.sop-console-bay-dialog .sop-popup-body,.sop-popup.sop-console-bay-dialog.sop-console-bay-dialog .pp-callout{background:Canvas!important;color:CanvasText!important;border-color:CanvasText!important;box-shadow:none!important}.sop-popup.sop-console-bay-dialog.sop-console-bay-dialog .sop-popup-window{border:1px solid CanvasText!important}.sop-popup.sop-console-bay-dialog.sop-console-bay-dialog .sop-popup-material,.sop-popup.sop-console-bay-dialog.sop-console-bay-dialog .sop-popup-window::before,.sop-popup.sop-console-bay-dialog.sop-console-bay-dialog .sop-popup-window::after,.sop-popup.sop-console-bay-dialog.sop-console-bay-dialog .sop-popup-shell::before,.sop-popup.sop-console-bay-dialog.sop-console-bay-dialog .sop-popup-shell::after{display:none!important}.sop-popup.sop-console-bay-dialog.sop-console-bay-dialog .sop-popup-close,.sop-popup.sop-console-bay-dialog.sop-console-bay-dialog .sop-popup-footer>button,.sop-popup.sop-console-bay-dialog.sop-console-bay-dialog>.sop-popup-trigger{background:ButtonFace!important;color:ButtonText!important;border:1px solid ButtonText!important}.sop-popup.sop-console-bay-dialog.sop-console-bay-dialog :focus-visible{outline-color:Highlight!important}}
-
-.sop-popup.sop-console-bay-dialog.sop-console-bay-dialog{--pp-bg:#2c4354;--pp-ink:#e8efed;--pp-muted:#bfced4;--pp-line:#7894a3;--pp-accent:#b3cbd4;--pp-on-accent:#2b4150}
-.sop-popup.sop-console-bay-dialog.sop-console-bay-dialog>.sop-popup-window{border:1px solid #738fa0;border-radius:5px;background:#2c4354}
-.sop-popup.sop-console-bay-dialog.sop-console-bay-dialog .sop-popup-shell{max-height:calc(100dvh - 26px)}
-.sop-popup.sop-console-bay-dialog.sop-console-bay-dialog .sop-popup-body{padding:19px;background:#dee8ea;color:#2e4652;border-top:4px solid #acc1cc;border-radius:2px}
-.sop-popup.sop-console-bay-dialog.sop-console-bay-dialog .pp-callout{border:0;padding:0;color:inherit}
-.sop-popup.sop-console-bay-dialog.sop-console-bay-dialog .sop-popup-primary{background:#b3cbd4;color:#2b4150}
-
-/* A recessed console screen with a separate right-hand control bay. */
-.sop-popup.sop-console-bay-dialog.sop-console-bay-dialog{--pp-bg:#283642;--pp-ink:#eef1ee;--pp-muted:#becbd0;--pp-line:#617681;--pp-accent:#aecad2;--pp-on-accent:#243f4d;--pp-width:660px}
-.sop-popup.sop-console-bay-dialog.sop-console-bay-dialog>.sop-popup-window{border:6px solid #667c87;border-radius:3px;background:#283642}
-.sop-popup.sop-console-bay-dialog.sop-console-bay-dialog .sop-popup-shell{display:grid;grid-template-columns:minmax(0,1fr) 142px;gap:0 22px;padding:22px;background:#283642;max-height:calc(100dvh - 36px)}
-.sop-popup.sop-console-bay-dialog.sop-console-bay-dialog .sop-popup-top{grid-column:1/-1;border-bottom:1px solid #72838a;padding-bottom:12px;margin-bottom:20px}
-.sop-popup.sop-console-bay-dialog.sop-console-bay-dialog .sop-popup-intro{grid-column:1;grid-row:2}
-.sop-popup.sop-console-bay-dialog.sop-console-bay-dialog .sop-popup-intro h2{font:500 28px/1.5 Arial,'Yu Gothic',sans-serif}
-.sop-popup.sop-console-bay-dialog.sop-console-bay-dialog .sop-popup-body{grid-column:1;grid-row:3;background:#182832;color:#dce8eb;border:1px solid #3f5866;border-top:3px solid #14202a;padding:17px;border-radius:0}
-.sop-popup.sop-console-bay-dialog.sop-console-bay-dialog .pp-callout{background:none;color:inherit}
-.sop-popup.sop-console-bay-dialog.sop-console-bay-dialog .sop-popup-footer{grid-column:2;grid-row:2/4;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;margin:0;padding:0 0 0 18px;border:0;border-inline-start:1px solid #70848d;gap:14px}
-.sop-popup.sop-console-bay-dialog.sop-console-bay-dialog .sop-popup-footer>button{padding:14px 10px;min-height:54px;border-radius:2px;flex:none}
-.sop-popup.sop-console-bay-dialog.sop-console-bay-dialog .sop-popup-secondary{background:#384d5b;color:#e7edef}
-.sop-popup.sop-console-bay-dialog.sop-console-bay-dialog .sop-popup-primary{background:#bdd4db;color:#223d4a;border-bottom:3px solid #84a4b0}
-.sop-popup.sop-console-bay-dialog.sop-console-bay-dialog>.sop-popup-trigger{background:#283642;color:#eef1ee;border:3px solid #667c87;border-radius:2px}
-@media(max-width:520px){.sop-popup.sop-console-bay-dialog.sop-console-bay-dialog .sop-popup-shell{display:block;padding:18px}.sop-popup.sop-console-bay-dialog.sop-console-bay-dialog .sop-popup-footer{flex-direction:row;border:0;border-top:1px solid #70848d;padding:18px 0 0;margin-top:20px;flex-wrap:wrap}.sop-popup.sop-console-bay-dialog.sop-console-bay-dialog .sop-popup-footer>button{flex:1 1 100px}}
-
-
-@media(max-width:420px){.sop-popup.sop-console-bay-dialog.sop-console-bay-dialog .sop-popup-footer>button{font-size:13px;padding:11px 10px;gap:8px}.sop-popup.sop-console-bay-dialog.sop-console-bay-dialog .sop-popup-primary>span:last-child{flex:none;width:14px}}
+.sop-console-bay-dialog .pp-study svg{transition:scale .32s}
+.sop-console-bay-dialog .sop-popup-body:has(label:nth-of-type(2) input:checked) svg{scale:1 .55}
+.sop-console-bay-dialog .sop-popup-body:has(label:nth-of-type(3) input:checked) svg{scale:1 1.2}

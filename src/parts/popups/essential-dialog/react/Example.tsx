@@ -3,7 +3,7 @@ import EssentialDialog from './EssentialDialog';
 /** Content example. Buttons close locally; attach your own application operation explicitly. */
 export default function Example(){
   const [open,setOpen]=useState(false);const paletteName=useId();
-  return <EssentialDialog title="変更を確認しますか？" description="現在の設定を確認してから、次へ進んでください。" kicker="CONFIRMATION" triggerLabel="Open Essential Dialog" open={open} onOpenChange={setOpen} confirmLabel="確認する" cancelLabel="戻る">
-    <div className="pp-callout"><b>変更内容のプレビュー</b><br/>ここに確認が必要な情報を表示します。操作はデモです。</div>
+  return <EssentialDialog title="共有リンク" description="リンクを知っている人だけが閲覧できます。" kicker="SHARE" triggerLabel="共有を確認" open={open} onOpenChange={setOpen} confirmLabel="閉じる" cancelLabel="戻る">
+    <div className="pp-callout"><b>対象</b><p>ワークスペース · 閲覧のみ</p></div>
   </EssentialDialog>;
 }

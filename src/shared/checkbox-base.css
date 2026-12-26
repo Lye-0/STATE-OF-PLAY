@@ -28,3 +28,6 @@
 @media(max-width:420px){.sop-check{gap:13px}.sop-check>.sop-check-badge{display:none}}
 @media(prefers-reduced-motion:reduce){.sop-check,.sop-check *{transition:none!important;animation:none!important}}
 @media(forced-colors:active){.sop-check{border:1px solid CanvasText;background:Canvas;color:CanvasText}.sop-check .sop-check-description{color:CanvasText}.sop-check>.sop-check-box{visibility:hidden}.sop-check>input[type=checkbox]{appearance:auto;opacity:1;width:24px;height:24px;forced-color-adjust:auto}.sop-check>input:focus-visible{outline:2px solid Highlight;outline-offset:5px}}
+.sop-check .sop-check-description{font-size:12px;line-height:1.55}
+.sop-check:has(>input:focus-visible){outline-width:2px}
+.sop-check:has(>input:indeterminate) .sop-check-dash{background:currentColor}

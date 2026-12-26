@@ -1,46 +1,19 @@
 @import "../../../shared/popup-base.css";
-/* 二本の柱の四つの端へ、見出しの帯と読む紙を接続するダイアログ。20pxの柱と26pxの楕円の端を同じ軸へ揃え、帯が柱をまたいで中央の紙へ続く。細い左線だけの支柱を除き、任意の本文とnative操作を柱の内側50pxへ保つ。 */
+@import "../../../shared/popup-study.css";
+/* リボン状の見出しから参加時刻を選ぶ */
+.sop-popup.sop-ribbon-heading-dialog{--pp-ink:#fffaff;--pp-muted:#e0daff;--pp-accent:#fff092;--pp-line:color-mix(in srgb,#fffaff 23%,#442ada);--pp-radius:18px;--pp-bg:#442ada;--pp-on-accent:#442ada;--pp-wash:color-mix(in srgb,#fff092 8%,#442ada)}
+.sop-popup.sop-ribbon-heading-dialog{--pp-width:510px}
+.sop-popup.sop-ribbon-heading-dialog .sop-popup-intro h2{font-size:clamp(23px,5vw,32px);line-height:1.32;text-wrap:balance}
+.sop-popup.sop-ribbon-heading-dialog .sop-popup-kicker{background:var(--pp-accent);color:var(--pp-bg);padding:6px 26px 6px 12px;clip-path:polygon(0 0,100% 0,87% 50%,100% 100%,0 100%)}
+.sop-popup.sop-ribbon-heading-dialog .sop-popup-intro h2{font-weight:600}
+@media(prefers-reduced-motion:reduce){.sop-popup.sop-ribbon-heading-dialog *,.sop-popup.sop-ribbon-heading-dialog *::before,.sop-popup.sop-ribbon-heading-dialog *::after{transition:none!important;animation:none!important}}
+@media(forced-colors:active){.sop-popup.sop-ribbon-heading-dialog :focus-visible{outline:2px solid Highlight}}
 
-.sop-popup.sop-ribbon-heading-dialog.sop-ribbon-heading-dialog{--pp-bg:#f0eee5;--pp-ink:#424950;--pp-muted:#687077;--pp-line:#b8bdba;--pp-accent:#637d8c;--pp-on-accent:#fff;--pp-radius:0px;--pp-width:560px;--pp-font:Arial,"Yu Gothic",sans-serif;--pp-display:Georgia,"Yu Mincho",serif;max-width:100%;min-width:0;color:var(--pp-ink)}
-.sop-popup.sop-ribbon-heading-dialog.sop-ribbon-heading-dialog>.sop-popup-trigger{background:var(--pp-bg);color:var(--pp-ink);border:1px solid var(--pp-line);border-radius:2px;box-shadow:none;min-height:48px;font:14px/1.5 var(--pp-font);max-width:100%;padding:12px 20px;transform:none}
-.sop-popup.sop-ribbon-heading-dialog.sop-ribbon-heading-dialog>.sop-popup-trigger:hover,.sop-popup.sop-ribbon-heading-dialog.sop-ribbon-heading-dialog>.sop-popup-trigger:active,.sop-popup.sop-ribbon-heading-dialog.sop-ribbon-heading-dialog>.sop-popup-trigger:hover>span:last-child{box-shadow:none;transform:none}
-.sop-popup.sop-ribbon-heading-dialog.sop-ribbon-heading-dialog>.sop-popup-window{width:min(var(--pp-width),calc(100vw - 24px));max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);border:0;border-radius:0;background:var(--pp-bg);color:var(--pp-ink);box-shadow:0 12px 35px #0003;overflow:hidden;isolation:isolate}
-.sop-popup.sop-ribbon-heading-dialog.sop-ribbon-heading-dialog>.sop-popup-window[open],.sop-popup.sop-ribbon-heading-dialog.sop-ribbon-heading-dialog>.sop-popup-window[data-popup-state=closing]{animation:none;transform:none;filter:none}
-.sop-popup.sop-ribbon-heading-dialog.sop-ribbon-heading-dialog>.sop-popup-window::backdrop{animation:none;backdrop-filter:none;background:#15212a99}
-.sop-popup.sop-ribbon-heading-dialog.sop-ribbon-heading-dialog .sop-popup-shell{padding:28px 32px;max-height:calc(100dvh - 24px);min-width:0;background:var(--pp-bg);border-radius:0;overflow-x:hidden;overflow-y:auto;isolation:isolate}
-.sop-popup.sop-ribbon-heading-dialog.sop-ribbon-heading-dialog .sop-popup-top{margin-bottom:22px;gap:14px;min-width:0}
-.sop-popup.sop-ribbon-heading-dialog.sop-ribbon-heading-dialog .sop-popup-kicker{font:11px/1.5 Consolas,monospace;letter-spacing:.12em;color:var(--pp-muted);overflow-wrap:anywhere}
-.sop-popup.sop-ribbon-heading-dialog.sop-ribbon-heading-dialog .sop-popup-close{width:44px;height:44px;min-width:44px;border:1px solid var(--pp-line);background:transparent;border-radius:2px;color:var(--pp-ink);font:26px/1 Arial;transform:none}
-.sop-popup.sop-ribbon-heading-dialog.sop-ribbon-heading-dialog .sop-popup-close:hover{transform:none;background:color-mix(in srgb,var(--pp-accent) 10%,var(--pp-bg))}
-.sop-popup.sop-ribbon-heading-dialog.sop-ribbon-heading-dialog .sop-popup-intro{margin-bottom:22px}
-.sop-popup.sop-ribbon-heading-dialog.sop-ribbon-heading-dialog .sop-popup-intro h2{font:400 clamp(25px,4vw,36px)/1.45 var(--pp-display);letter-spacing:0;color:var(--pp-ink);overflow-wrap:anywhere;margin-bottom:12px}
-.sop-popup.sop-ribbon-heading-dialog.sop-ribbon-heading-dialog .sop-popup-intro p{font:14px/1.8 var(--pp-font);color:var(--pp-muted);max-width:100%;overflow-wrap:anywhere}
-.sop-popup.sop-ribbon-heading-dialog.sop-ribbon-heading-dialog .sop-popup-body{color:var(--pp-ink);min-width:0;overflow-wrap:anywhere;overflow-x:auto}
-.sop-popup.sop-ribbon-heading-dialog.sop-ribbon-heading-dialog .sop-popup-body :is(input,textarea,select){max-width:100%;min-width:0;font:16px/1.5 var(--pp-font)}
-.sop-popup.sop-ribbon-heading-dialog.sop-ribbon-heading-dialog .sop-popup-body :is(img,video,svg){max-width:100%}
-.sop-popup.sop-ribbon-heading-dialog.sop-ribbon-heading-dialog .pp-callout{border:0;border-inline-start:2px solid var(--pp-line);padding:14px 16px;background:transparent;color:inherit;font:14px/1.8 var(--pp-font);overflow-wrap:anywhere}
-.sop-popup.sop-ribbon-heading-dialog.sop-ribbon-heading-dialog .sop-popup-footer{gap:12px;margin-top:26px;padding-top:20px;border-top:1px solid var(--pp-line)}
-.sop-popup.sop-ribbon-heading-dialog.sop-ribbon-heading-dialog .sop-popup-footer>button{min-height:46px;font:14px/1.5 var(--pp-font);padding:11px 18px;border-radius:2px;max-width:100%;overflow-wrap:anywhere;white-space:normal;transform:none}
-.sop-popup.sop-ribbon-heading-dialog.sop-ribbon-heading-dialog .sop-popup-footer>button:active{transform:none}
-.sop-popup.sop-ribbon-heading-dialog.sop-ribbon-heading-dialog .sop-popup-primary{background:var(--pp-accent);color:var(--pp-on-accent);border-color:var(--pp-accent);gap:20px}
-.sop-popup.sop-ribbon-heading-dialog.sop-ribbon-heading-dialog .sop-popup-primary:hover{filter:none}
-.sop-popup.sop-ribbon-heading-dialog.sop-ribbon-heading-dialog .sop-popup-secondary{background:transparent;color:var(--pp-ink);border-color:var(--pp-line)}
-.sop-popup.sop-ribbon-heading-dialog.sop-ribbon-heading-dialog .sop-popup-material{display:contents}
-.sop-popup.sop-ribbon-heading-dialog.sop-ribbon-heading-dialog .sop-popup-material i{display:none;position:absolute;box-sizing:border-box;pointer-events:none}
-@media(max-width:420px){.sop-popup.sop-ribbon-heading-dialog.sop-ribbon-heading-dialog .sop-popup-shell{padding:24px 22px}.sop-popup.sop-ribbon-heading-dialog.sop-ribbon-heading-dialog .sop-popup-footer>button{flex:1 1 100px}.sop-popup.sop-ribbon-heading-dialog.sop-ribbon-heading-dialog .sop-popup-primary{gap:12px}}
-@media(prefers-reduced-motion:reduce){.sop-popup.sop-ribbon-heading-dialog.sop-ribbon-heading-dialog,.sop-popup.sop-ribbon-heading-dialog.sop-ribbon-heading-dialog *,.sop-popup.sop-ribbon-heading-dialog.sop-ribbon-heading-dialog::before,.sop-popup.sop-ribbon-heading-dialog.sop-ribbon-heading-dialog::after,.sop-popup.sop-ribbon-heading-dialog.sop-ribbon-heading-dialog *::before,.sop-popup.sop-ribbon-heading-dialog.sop-ribbon-heading-dialog *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-@media(forced-colors:active){.sop-popup.sop-ribbon-heading-dialog.sop-ribbon-heading-dialog{--pp-bg:Canvas!important;--pp-ink:CanvasText!important;--pp-muted:CanvasText!important;--pp-line:ButtonText!important;--pp-accent:Highlight!important;--pp-on-accent:HighlightText!important}.sop-popup.sop-ribbon-heading-dialog.sop-ribbon-heading-dialog .sop-popup-window,.sop-popup.sop-ribbon-heading-dialog.sop-ribbon-heading-dialog .sop-popup-shell,.sop-popup.sop-ribbon-heading-dialog.sop-ribbon-heading-dialog .sop-popup-body,.sop-popup.sop-ribbon-heading-dialog.sop-ribbon-heading-dialog .pp-callout{background:Canvas!important;color:CanvasText!important;border-color:CanvasText!important;box-shadow:none!important}.sop-popup.sop-ribbon-heading-dialog.sop-ribbon-heading-dialog .sop-popup-window{border:1px solid CanvasText!important}.sop-popup.sop-ribbon-heading-dialog.sop-ribbon-heading-dialog .sop-popup-material,.sop-popup.sop-ribbon-heading-dialog.sop-ribbon-heading-dialog .sop-popup-window::before,.sop-popup.sop-ribbon-heading-dialog.sop-ribbon-heading-dialog .sop-popup-window::after,.sop-popup.sop-ribbon-heading-dialog.sop-ribbon-heading-dialog .sop-popup-shell::before,.sop-popup.sop-ribbon-heading-dialog.sop-ribbon-heading-dialog .sop-popup-shell::after{display:none!important}.sop-popup.sop-ribbon-heading-dialog.sop-ribbon-heading-dialog .sop-popup-close,.sop-popup.sop-ribbon-heading-dialog.sop-ribbon-heading-dialog .sop-popup-footer>button,.sop-popup.sop-ribbon-heading-dialog.sop-ribbon-heading-dialog>.sop-popup-trigger{background:ButtonFace!important;color:ButtonText!important;border:1px solid ButtonText!important}.sop-popup.sop-ribbon-heading-dialog.sop-ribbon-heading-dialog :focus-visible{outline-color:Highlight!important}}
+.sop-ribbon-heading-dialog .pp-options input{position:absolute;opacity:0}
+.sop-ribbon-heading-dialog .pp-options label{position:relative;transition:background-color .22s,color .22s,border-color .22s}
+.sop-ribbon-heading-dialog .pp-options label:has(:checked){background:var(--pp-accent);color:var(--pp-on-accent)}
+.sop-ribbon-heading-dialog .pp-options label:has(:checked):has(:focus-visible){outline-color:var(--pp-on-accent)}
+@media(forced-colors:active){.sop-ribbon-heading-dialog .pp-options input{position:static;opacity:1}}
 
-.sop-popup.sop-ribbon-heading-dialog.sop-ribbon-heading-dialog{--pp-bg:transparent;--pp-ink:#4a606a;--pp-muted:#75878c;--pp-line:#b6c4c8;--pp-accent:#78929c}
-.sop-popup.sop-ribbon-heading-dialog.sop-ribbon-heading-dialog>.sop-popup-window{background:linear-gradient(to right,transparent 0 32px,#f2f1e8 32px calc(100% - 32px),transparent calc(100% - 32px));box-shadow:none}
-.sop-popup.sop-ribbon-heading-dialog.sop-ribbon-heading-dialog .sop-popup-shell{background:transparent;padding-inline:50px;padding-block:38px 28px;position:static;isolation:auto}
-.sop-popup.sop-ribbon-heading-dialog.sop-ribbon-heading-dialog .sop-popup-shell::before{display:none}
-.sop-popup.sop-ribbon-heading-dialog.sop-ribbon-heading-dialog .sop-popup-top{margin-inline:-38px;padding-inline:38px;background:#d4dfe1;border-block:3px solid #a4bec7}
-.sop-popup.sop-ribbon-heading-dialog.sop-ribbon-heading-dialog .sop-popup-material i:first-child,.sop-popup.sop-ribbon-heading-dialog.sop-ribbon-heading-dialog .sop-popup-material i:nth-child(2){display:block;top:14px;bottom:14px;width:20px;background:linear-gradient(to right,#8ba5b2,#c5d6dc 45%,#8ba5b2);z-index:0}
-.sop-popup.sop-ribbon-heading-dialog.sop-ribbon-heading-dialog .sop-popup-material i:first-child{left:12px}
-.sop-popup.sop-ribbon-heading-dialog.sop-ribbon-heading-dialog .sop-popup-material i:nth-child(2){right:12px}
-.sop-popup.sop-ribbon-heading-dialog.sop-ribbon-heading-dialog .sop-popup-material i:nth-child(n+3){display:block;width:26px;height:10px;background:#b9cdd5;border:1px solid #829daa;border-radius:50%;z-index:1}
-.sop-popup.sop-ribbon-heading-dialog.sop-ribbon-heading-dialog .sop-popup-material i:nth-child(3){left:9px;top:9px}
-.sop-popup.sop-ribbon-heading-dialog.sop-ribbon-heading-dialog .sop-popup-material i:nth-child(4){right:9px;top:9px}
-.sop-popup.sop-ribbon-heading-dialog.sop-ribbon-heading-dialog .sop-popup-material i:nth-child(5){left:9px;bottom:9px}
-.sop-popup.sop-ribbon-heading-dialog.sop-ribbon-heading-dialog .sop-popup-material i:nth-child(6){right:9px;bottom:9px}
+.sop-ribbon-heading-dialog .pp-options label{font:21px Georgia,serif;border-radius:0;border-style:dashed}
+.sop-ribbon-heading-dialog{--study-entry:translateY(-24px)}

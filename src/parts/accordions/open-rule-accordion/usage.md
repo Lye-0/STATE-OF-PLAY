@@ -1,9 +1,6 @@
 # Open Rule Accordion
 
-背景を増やさず、横罫と開閉記号だけで構成する。
-
-
-背景を増やさず、横罫と開閉記号だけで構成する。
+キーと動作を上下の行で示す。
 
 ## 内容の差し替え
 Reactではitemsのcontentへ文章・図・フォーム等のReactNodeを渡します。Vanillaでは各.sop-accordion-content内を置き換えます。data-valueは同一個体内で一意にしてください。

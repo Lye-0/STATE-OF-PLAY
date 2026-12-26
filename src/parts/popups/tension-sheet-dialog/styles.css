@@ -1,12 +1,23 @@
 @import "../../../shared/popup-base.css";
-@import "../../../shared/popup-content.css";
-/* Tension Sheet Dialog — 四隅の張力で支えた薄い面が、内容を水平に保つ。 */
-.sop-popup.sop-tension-sheet-dialog{--pp-bg:#353038;--pp-ink:#efe3ea;--pp-accent:#d4b8cc;--pp-line:#9d819a88;--pp-radius:0}.sop-popup.sop-tension-sheet-dialog .sop-popup-window{border:0;outline:1px solid #a68ba4;outline-offset:7px;box-shadow:14px 14px 0 #86728444,-7px -7px 0 #c3aabd22,0 28px 80px #0009}.sop-popup.sop-tension-sheet-dialog .sop-popup-intro{border-top:2px solid #a78ca6;padding-top:22px}.sop-popup.sop-tension-sheet-dialog .sop-popup-trigger{background:none;border:1px solid #ac93a7;border-radius:0;box-shadow:4px 4px 0 #a78ca644}
-@media(prefers-reduced-motion:reduce){.sop-popup.sop-tension-sheet-dialog,.sop-popup.sop-tension-sheet-dialog *,.sop-popup.sop-tension-sheet-dialog::before,.sop-popup.sop-tension-sheet-dialog::after{animation:none!important;transition:none!important}}
-@media(forced-colors:active){.sop-popup.sop-tension-sheet-dialog{color:CanvasText;background:Canvas;border:1px solid CanvasText;box-shadow:none}.sop-popup.sop-tension-sheet-dialog :is(button,input,a):focus-visible{outline:2px solid Highlight}}
-.sop-popup.sop-tension-sheet-dialog:focus-visible,.sop-popup.sop-tension-sheet-dialog :is(button,input,a):focus-visible{outline:2px solid var(--sop-focus,#b8dacb);outline-offset:4px}
+@import "../../../shared/popup-study.css";
+/* 張力の違いを示す波が左右に伸びる */
+.sop-popup.sop-tension-sheet-dialog{--pp-ink:#f2fff9;--pp-muted:#b2d6d3;--pp-accent:#7be5bb;--pp-line:color-mix(in srgb,#f2fff9 23%,#112d30);--pp-radius:22px;--pp-bg:#112d30;--pp-on-accent:#112d30;--pp-wash:color-mix(in srgb,#7be5bb 8%,#112d30)}
+.sop-popup.sop-tension-sheet-dialog{--pp-width:510px}
+.sop-popup.sop-tension-sheet-dialog .sop-popup-intro h2{font-size:clamp(23px,5vw,32px);line-height:1.32;text-wrap:balance}
+.sop-popup.sop-tension-sheet-dialog .pp-study{overflow:hidden}
+.sop-popup.sop-tension-sheet-dialog .sop-popup-intro h2{font-weight:300;letter-spacing:.1em}
+.sop-popup.sop-tension-sheet-dialog .sop-popup-footer{border:none}
+@media(prefers-reduced-motion:reduce){.sop-popup.sop-tension-sheet-dialog *,.sop-popup.sop-tension-sheet-dialog *::before,.sop-popup.sop-tension-sheet-dialog *::after{transition:none!important;animation:none!important}}
+@media(forced-colors:active){.sop-popup.sop-tension-sheet-dialog :focus-visible{outline:2px solid Highlight}}
+.sop-tension-sheet-dialog .pp-study svg{transition:scale .45s;transform-origin:bottom center}
+.sop-tension-sheet-dialog .sop-popup-body:has(.pp-options label:nth-of-type(1) input:checked) .pp-study svg{scale:1 1}
+.sop-tension-sheet-dialog .sop-popup-body:has(.pp-options label:nth-of-type(2) input:checked) .pp-study svg{scale:1.55 1}
+.sop-tension-sheet-dialog .sop-popup-body:has(.pp-options label:nth-of-type(3) input:checked) .pp-study svg{scale:2.1 1}
 
-.sop-popup.sop-tension-sheet-dialog[data-sop-paused] *,.sop-popup.sop-tension-sheet-dialog[data-paused=true] *,.sop-popup.sop-tension-sheet-dialog[data-wb-paused=true] *{animation-play-state:paused!important;transition:none!important}
+.sop-tension-sheet-dialog .pp-options input{position:absolute;opacity:0}
+.sop-tension-sheet-dialog .pp-options label{position:relative;transition:background-color .22s,color .22s,border-color .22s}
+.sop-tension-sheet-dialog .pp-options label:has(:checked){background:var(--pp-accent);color:var(--pp-on-accent)}
+.sop-tension-sheet-dialog .pp-options label:has(:checked):has(:focus-visible){outline-color:var(--pp-on-accent)}
+@media(forced-colors:active){.sop-tension-sheet-dialog .pp-options input{position:static;opacity:1}}
 
-/* Open-state review: category-specific anatomy. */
-.sop-popup.sop-tension-sheet-dialog .sop-popup-window{border:0;border-radius:0;box-shadow:0 30px 90px #0009;background:#312c35}.sop-popup.sop-tension-sheet-dialog .sop-popup-shell{padding:30px 31px 28px;background:#312c35;border-top:2px solid #b29ac0;border-bottom:2px solid #b29ac0}.sop-popup.sop-tension-sheet-dialog .sop-popup-shell:before,.sop-popup.sop-tension-sheet-dialog .sop-popup-shell:after{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:repeating-linear-gradient(0deg,transparent 0 30px,#b29ac0 31px 32px);pointer-events:none}.sop-popup.sop-tension-sheet-dialog .sop-popup-shell:after{left:auto;right:0}.sop-popup.sop-tension-sheet-dialog .sop-popup-top{margin-bottom:23px;border:0;padding:0}.sop-popup.sop-tension-sheet-dialog .sop-popup-intro{border:0;padding:0;margin-bottom:24px}.sop-popup.sop-tension-sheet-dialog .sop-popup-intro h2{font:44px/1.2 Georgia;letter-spacing:-1px}.sop-popup.sop-tension-sheet-dialog .pp-callout{background:transparent;border:0;border-left:1px solid #b29ac0;border-right:1px solid #b29ac0;padding:19px 23px;line-height:2}.sop-popup.sop-tension-sheet-dialog .sop-popup-footer{justify-content:space-between;padding-top:23px;border-top:1px solid #b29ac066}.sop-popup.sop-tension-sheet-dialog .sop-popup-primary{background:transparent;color:var(--pp-ink);border:0;border-bottom:2px solid #b29ac0;border-radius:0;min-width:180px;justify-content:space-between;font-size:15px}.sop-popup.sop-tension-sheet-dialog .sop-popup-secondary{border:0;border-radius:0;padding-inline:0}@media(max-width:560px){.sop-popup.sop-tension-sheet-dialog .sop-popup-intro h2{font-size:31px}.sop-popup.sop-tension-sheet-dialog .sop-popup-primary{min-width:0}}
+.sop-tension-sheet-dialog .pp-options label{border:0;border-bottom:2px solid;border-radius:0}

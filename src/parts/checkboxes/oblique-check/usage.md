@@ -1,8 +1,6 @@
 # Oblique Check
 
-斜めの小さな窓と直線の本文を分離し、選択の輪郭を強く出す。
-
-斜めの小さな窓と直線の本文を分離し、選択の輪郭を強く出す。
+斜めに切った活字板が正面を向く。
 
 本物のinput[type=checkbox]です。label全体をクリックでき、Space・Tab・FormData・required・fieldsetのdisabledはネイティブのままです。複数の独立したチェックで複数選択を作れます。独自のキーイベントでSpaceを二重処理しません。
 

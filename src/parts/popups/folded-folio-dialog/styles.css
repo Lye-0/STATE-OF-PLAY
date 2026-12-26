@@ -1,43 +1,22 @@
 @import "../../../shared/popup-base.css";
-/* 大きい確認見出しと縦の操作を、右の31pxの折返しを持つ一枚の紙へ置くダイアログ。元の端正な構成を残し、全高の折面と上下の12pxの口を読む紙の端へ接続する。任意の本文は折面の内側55pxへ保ち、一般的な編集画面だけにしない。 */
+@import "../../../shared/popup-study.css";
+/* 封筒のフラップを持ち上げるように便箋を表示 */
+.sop-popup.sop-folded-folio-dialog{--pp-ink:#392539;--pp-muted:#724366;--pp-accent:#9a245c;--pp-line:color-mix(in srgb,#392539 23%,#fce2ed);--pp-radius:8px;--pp-bg:#fce2ed;--pp-on-accent:#fce2ed;--pp-wash:color-mix(in srgb,#9a245c 8%,#fce2ed)}
+.sop-popup.sop-folded-folio-dialog{--pp-width:510px}
+.sop-popup.sop-folded-folio-dialog .sop-popup-intro h2{font-size:clamp(23px,5vw,32px);line-height:1.32;text-wrap:balance}
+.sop-popup.sop-folded-folio-dialog .pp-study{transform-origin:top}
+.sop-popup.sop-folded-folio-dialog>.sop-popup-trigger{border-radius:2px}
+.sop-popup.sop-folded-folio-dialog .sop-popup-intro h2{font-family:serif;letter-spacing:.13em}
+@media(prefers-reduced-motion:reduce){.sop-popup.sop-folded-folio-dialog *,.sop-popup.sop-folded-folio-dialog *::before,.sop-popup.sop-folded-folio-dialog *::after{transition:none!important;animation:none!important}}
+@media(forced-colors:active){.sop-popup.sop-folded-folio-dialog :focus-visible{outline:2px solid Highlight}}
+.sop-folded-folio-dialog .sop-popup-window[open] .pp-study{animation:sop-study-LETTER .55s cubic-bezier(.19,.84,.3,1)}
+@keyframes sop-study-LETTER{from{opacity:0;transform:perspective(400px) rotateX(-68deg)}}
 
-.sop-popup.sop-folded-folio-dialog.sop-folded-folio-dialog{--pp-bg:#f0eee5;--pp-ink:#424950;--pp-muted:#687077;--pp-line:#b8bdba;--pp-accent:#637d8c;--pp-on-accent:#fff;--pp-radius:0px;--pp-width:560px;--pp-font:Arial,"Yu Gothic",sans-serif;--pp-display:Georgia,"Yu Mincho",serif;max-width:100%;min-width:0;color:var(--pp-ink)}
-.sop-popup.sop-folded-folio-dialog.sop-folded-folio-dialog>.sop-popup-trigger{background:var(--pp-bg);color:var(--pp-ink);border:1px solid var(--pp-line);border-radius:2px;box-shadow:none;min-height:48px;font:14px/1.5 var(--pp-font);max-width:100%;padding:12px 20px;transform:none}
-.sop-popup.sop-folded-folio-dialog.sop-folded-folio-dialog>.sop-popup-trigger:hover,.sop-popup.sop-folded-folio-dialog.sop-folded-folio-dialog>.sop-popup-trigger:active,.sop-popup.sop-folded-folio-dialog.sop-folded-folio-dialog>.sop-popup-trigger:hover>span:last-child{box-shadow:none;transform:none}
-.sop-popup.sop-folded-folio-dialog.sop-folded-folio-dialog>.sop-popup-window{width:min(var(--pp-width),calc(100vw - 24px));max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);border:0;border-radius:0;background:var(--pp-bg);color:var(--pp-ink);box-shadow:0 12px 35px #0003;overflow:hidden;isolation:isolate}
-.sop-popup.sop-folded-folio-dialog.sop-folded-folio-dialog>.sop-popup-window[open],.sop-popup.sop-folded-folio-dialog.sop-folded-folio-dialog>.sop-popup-window[data-popup-state=closing]{animation:none;transform:none;filter:none}
-.sop-popup.sop-folded-folio-dialog.sop-folded-folio-dialog>.sop-popup-window::backdrop{animation:none;backdrop-filter:none;background:#15212a99}
-.sop-popup.sop-folded-folio-dialog.sop-folded-folio-dialog .sop-popup-shell{padding:28px 32px;max-height:calc(100dvh - 24px);min-width:0;background:var(--pp-bg);border-radius:0;overflow-x:hidden;overflow-y:auto;isolation:isolate}
-.sop-popup.sop-folded-folio-dialog.sop-folded-folio-dialog .sop-popup-top{margin-bottom:22px;gap:14px;min-width:0}
-.sop-popup.sop-folded-folio-dialog.sop-folded-folio-dialog .sop-popup-kicker{font:11px/1.5 Consolas,monospace;letter-spacing:.12em;color:var(--pp-muted);overflow-wrap:anywhere}
-.sop-popup.sop-folded-folio-dialog.sop-folded-folio-dialog .sop-popup-close{width:44px;height:44px;min-width:44px;border:1px solid var(--pp-line);background:transparent;border-radius:2px;color:var(--pp-ink);font:26px/1 Arial;transform:none}
-.sop-popup.sop-folded-folio-dialog.sop-folded-folio-dialog .sop-popup-close:hover{transform:none;background:color-mix(in srgb,var(--pp-accent) 10%,var(--pp-bg))}
-.sop-popup.sop-folded-folio-dialog.sop-folded-folio-dialog .sop-popup-intro{margin-bottom:22px}
-.sop-popup.sop-folded-folio-dialog.sop-folded-folio-dialog .sop-popup-intro h2{font:400 clamp(25px,4vw,36px)/1.45 var(--pp-display);letter-spacing:0;color:var(--pp-ink);overflow-wrap:anywhere;margin-bottom:12px}
-.sop-popup.sop-folded-folio-dialog.sop-folded-folio-dialog .sop-popup-intro p{font:14px/1.8 var(--pp-font);color:var(--pp-muted);max-width:100%;overflow-wrap:anywhere}
-.sop-popup.sop-folded-folio-dialog.sop-folded-folio-dialog .sop-popup-body{color:var(--pp-ink);min-width:0;overflow-wrap:anywhere;overflow-x:auto}
-.sop-popup.sop-folded-folio-dialog.sop-folded-folio-dialog .sop-popup-body :is(input,textarea,select){max-width:100%;min-width:0;font:16px/1.5 var(--pp-font)}
-.sop-popup.sop-folded-folio-dialog.sop-folded-folio-dialog .sop-popup-body :is(img,video,svg){max-width:100%}
-.sop-popup.sop-folded-folio-dialog.sop-folded-folio-dialog .pp-callout{border:0;border-inline-start:2px solid var(--pp-line);padding:14px 16px;background:transparent;color:inherit;font:14px/1.8 var(--pp-font);overflow-wrap:anywhere}
-.sop-popup.sop-folded-folio-dialog.sop-folded-folio-dialog .sop-popup-footer{gap:12px;margin-top:26px;padding-top:20px;border-top:1px solid var(--pp-line)}
-.sop-popup.sop-folded-folio-dialog.sop-folded-folio-dialog .sop-popup-footer>button{min-height:46px;font:14px/1.5 var(--pp-font);padding:11px 18px;border-radius:2px;max-width:100%;overflow-wrap:anywhere;white-space:normal;transform:none}
-.sop-popup.sop-folded-folio-dialog.sop-folded-folio-dialog .sop-popup-footer>button:active{transform:none}
-.sop-popup.sop-folded-folio-dialog.sop-folded-folio-dialog .sop-popup-primary{background:var(--pp-accent);color:var(--pp-on-accent);border-color:var(--pp-accent);gap:20px}
-.sop-popup.sop-folded-folio-dialog.sop-folded-folio-dialog .sop-popup-primary:hover{filter:none}
-.sop-popup.sop-folded-folio-dialog.sop-folded-folio-dialog .sop-popup-secondary{background:transparent;color:var(--pp-ink);border-color:var(--pp-line)}
-.sop-popup.sop-folded-folio-dialog.sop-folded-folio-dialog .sop-popup-material{display:contents}
-.sop-popup.sop-folded-folio-dialog.sop-folded-folio-dialog .sop-popup-material i{display:none;position:absolute;box-sizing:border-box;pointer-events:none}
-@media(max-width:420px){.sop-popup.sop-folded-folio-dialog.sop-folded-folio-dialog .sop-popup-shell{padding:24px 22px}.sop-popup.sop-folded-folio-dialog.sop-folded-folio-dialog .sop-popup-footer>button{flex:1 1 100px}.sop-popup.sop-folded-folio-dialog.sop-folded-folio-dialog .sop-popup-primary{gap:12px}}
-@media(prefers-reduced-motion:reduce){.sop-popup.sop-folded-folio-dialog.sop-folded-folio-dialog,.sop-popup.sop-folded-folio-dialog.sop-folded-folio-dialog *,.sop-popup.sop-folded-folio-dialog.sop-folded-folio-dialog::before,.sop-popup.sop-folded-folio-dialog.sop-folded-folio-dialog::after,.sop-popup.sop-folded-folio-dialog.sop-folded-folio-dialog *::before,.sop-popup.sop-folded-folio-dialog.sop-folded-folio-dialog *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-@media(forced-colors:active){.sop-popup.sop-folded-folio-dialog.sop-folded-folio-dialog{--pp-bg:Canvas!important;--pp-ink:CanvasText!important;--pp-muted:CanvasText!important;--pp-line:ButtonText!important;--pp-accent:Highlight!important;--pp-on-accent:HighlightText!important}.sop-popup.sop-folded-folio-dialog.sop-folded-folio-dialog .sop-popup-window,.sop-popup.sop-folded-folio-dialog.sop-folded-folio-dialog .sop-popup-shell,.sop-popup.sop-folded-folio-dialog.sop-folded-folio-dialog .sop-popup-body,.sop-popup.sop-folded-folio-dialog.sop-folded-folio-dialog .pp-callout{background:Canvas!important;color:CanvasText!important;border-color:CanvasText!important;box-shadow:none!important}.sop-popup.sop-folded-folio-dialog.sop-folded-folio-dialog .sop-popup-window{border:1px solid CanvasText!important}.sop-popup.sop-folded-folio-dialog.sop-folded-folio-dialog .sop-popup-material,.sop-popup.sop-folded-folio-dialog.sop-folded-folio-dialog .sop-popup-window::before,.sop-popup.sop-folded-folio-dialog.sop-folded-folio-dialog .sop-popup-window::after,.sop-popup.sop-folded-folio-dialog.sop-folded-folio-dialog .sop-popup-shell::before,.sop-popup.sop-folded-folio-dialog.sop-folded-folio-dialog .sop-popup-shell::after{display:none!important}.sop-popup.sop-folded-folio-dialog.sop-folded-folio-dialog .sop-popup-close,.sop-popup.sop-folded-folio-dialog.sop-folded-folio-dialog .sop-popup-footer>button,.sop-popup.sop-folded-folio-dialog.sop-folded-folio-dialog>.sop-popup-trigger{background:ButtonFace!important;color:ButtonText!important;border:1px solid ButtonText!important}.sop-popup.sop-folded-folio-dialog.sop-folded-folio-dialog :focus-visible{outline-color:Highlight!important}}
+.sop-folded-folio-dialog .pp-options input{position:absolute;opacity:0}
+.sop-folded-folio-dialog .pp-options label{position:relative;transition:background-color .22s,color .22s,border-color .22s}
+.sop-folded-folio-dialog .pp-options label:has(:checked){background:var(--pp-accent);color:var(--pp-on-accent)}
+.sop-folded-folio-dialog .pp-options label:has(:checked):has(:focus-visible){outline-color:var(--pp-on-accent)}
+@media(forced-colors:active){.sop-folded-folio-dialog .pp-options input{position:static;opacity:1}}
 
-.sop-popup.sop-folded-folio-dialog.sop-folded-folio-dialog{--pp-bg:#f7f2e6;--pp-ink:#4d4d59;--pp-muted:#747483;--pp-line:#b8b9c1;--pp-accent:#76768c}
-.sop-popup.sop-folded-folio-dialog.sop-folded-folio-dialog>.sop-popup-window{background:#b4b6c2;padding:4px 0 12px 4px}
-.sop-popup.sop-folded-folio-dialog.sop-folded-folio-dialog .sop-popup-shell{background:#f7f2e6;padding-inline-end:55px;max-height:calc(100dvh - 40px)}
-.sop-popup.sop-folded-folio-dialog.sop-folded-folio-dialog .sop-popup-intro h2{font-size:clamp(29px,5vw,40px)}
-.sop-popup.sop-folded-folio-dialog.sop-folded-folio-dialog .sop-popup-footer{flex-direction:column;align-items:stretch}
-.sop-popup.sop-folded-folio-dialog.sop-folded-folio-dialog .sop-popup-footer>button{width:100%;flex:none}
-.sop-popup.sop-folded-folio-dialog.sop-folded-folio-dialog .sop-popup-material i:first-child{display:block;inset-inline-end:0;top:0;bottom:0;width:31px;background:#d0cbbb;border-inline-start:4px solid #a9a596;clip-path:polygon(0 12px,100% 0,100% 100%,0 calc(100% - 12px));z-index:0}
-.sop-popup.sop-folded-folio-dialog.sop-folded-folio-dialog:dir(rtl) .sop-popup-material i:first-child{clip-path:polygon(0 0,100% 12px,100% calc(100% - 12px),0 100%)}
-
-.sop-popup.sop-folded-folio-dialog.sop-folded-folio-dialog .sop-popup-shell{position:static;isolation:auto}
+.sop-folded-folio-dialog{--study-entry:perspective(600px) rotateX(-12deg)}
+.sop-folded-folio-dialog .pp-options label{border-radius:18px 0}

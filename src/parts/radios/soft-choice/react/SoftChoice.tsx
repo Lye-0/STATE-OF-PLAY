@@ -8,36 +8,36 @@ const config: FoundationConfig = {
   "id": "soft-choice",
   "kind": "radios",
   "variant": "soft",
-  "label": "あなたの制作モード",
+  "label": "読み上げ速度",
   "description": "",
   "defaultValue": "cloud",
   "required": true,
   "items": [
     {
       "value": "local",
-      "label": "Local",
-      "description": "手元の環境で、静かに。",
+      "label": "0.75×",
+      "description": "ゆっくり",
       "badge": "01",
       "icon": "file"
     },
     {
       "value": "cloud",
-      "label": "Cloud",
-      "description": "どこからでも、つながる。",
+      "label": "1.0×",
+      "description": "標準",
       "badge": "02",
       "icon": "spark"
     },
     {
       "value": "hybrid",
-      "label": "Hybrid",
-      "description": "両方のよさを、ひとつに。",
+      "label": "1.5×",
+      "description": "速い",
       "badge": "03",
       "icon": "home"
     }
   ]
 };
 export type SoftChoiceProps = FoundationProps;
-/** Soft Choice: Bタイプ。元の外観と、ネイティブ操作を保つ独立したDOM領域。 */
+/** 倍速表示にアクセントを置く読み上げ設定。 */
 export default forwardRef<HTMLDivElement, SoftChoiceProps>(function SoftChoice(props, ref) {
-  return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderRadio} mountContent={mountRadio}/>;
+  return <FoundationWidget {...props} data-sheet="" ref={ref} config={config} renderContent={renderRadio} mountContent={mountRadio}/>;
 });

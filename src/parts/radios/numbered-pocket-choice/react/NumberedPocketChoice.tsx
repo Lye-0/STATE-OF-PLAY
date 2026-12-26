@@ -8,36 +8,36 @@ const config: FoundationConfig = {
   "id": "numbered-pocket-choice",
   "kind": "radios",
   "variant": "soft",
-  "label": "あなたの制作モード",
+  "label": "ロッカー番号",
   "description": "",
   "defaultValue": "cloud",
   "required": true,
   "items": [
     {
       "value": "local",
-      "label": "Local",
-      "description": "手元の環境で、静かに。",
+      "label": "12",
+      "description": "上段",
       "badge": "01",
       "icon": "file"
     },
     {
       "value": "cloud",
-      "label": "Cloud",
-      "description": "どこからでも、つながる。",
+      "label": "24",
+      "description": "中段",
       "badge": "02",
       "icon": "spark"
     },
     {
       "value": "hybrid",
-      "label": "Hybrid",
-      "description": "両方のよさを、ひとつに。",
+      "label": "36",
+      "description": "下段",
       "badge": "03",
       "icon": "home"
     }
   ]
 };
 export type NumberedPocketChoiceProps = FoundationProps;
-/** 紙の右端を、番号の付いた横差込みの整理箱へ収める単一選択。上の短線だけのカードをやめ、紙の24pxを74pxの実側ポケットへ重ね、入口の上下の返しと奥7pxの縫い止めで保持する。番号を箱の面へ固定し、読む内容とnative丸印は露出した紙の上へ置く。 */
+/** ロッカーの番号を主役にした鍵札。 */
 export default forwardRef<HTMLDivElement, NumberedPocketChoiceProps>(function NumberedPocketChoice(props, ref) {
-  return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderRadio} mountContent={mountRadio}/>;
+  return <FoundationWidget {...props} data-sheet="" ref={ref} config={config} renderContent={renderRadio} mountContent={mountRadio}/>;
 });

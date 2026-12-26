@@ -1,43 +1,11 @@
 @import "../../../shared/foundation/base.css";
-/* 紙の右端を、番号の付いた横差込みの整理箱へ収める単一選択。上の短線だけのカードをやめ、紙の24pxを74pxの実側ポケットへ重ね、入口の上下の返しと奥7pxの縫い止めで保持する。番号を箱の面へ固定し、読む内容とnative丸印は露出した紙の上へ置く。 */
-
-.sop-foundation.sop-numbered-pocket-choice.sop-numbered-pocket-choice{--ff-base:var(--paper);--ff-panel:var(--paper);--ff-ink:var(--ink);--ff-muted:var(--muted);--ff-accent:var(--accent);--ff-accent2:var(--accent);--ff-line:var(--edge);color:var(--ink);color-scheme:light;background:var(--surface);padding:18px;max-width:min(100%,400px);min-width:0;box-sizing:border-box;overflow-wrap:anywhere;text-align:start;container-type:inline-size;contain-intrinsic-inline-size:364px}
-.sop-foundation.sop-numbered-pocket-choice.sop-numbered-pocket-choice,.sop-foundation.sop-numbered-pocket-choice.sop-numbered-pocket-choice *,.sop-foundation.sop-numbered-pocket-choice.sop-numbered-pocket-choice *::before,.sop-foundation.sop-numbered-pocket-choice.sop-numbered-pocket-choice *::after{box-sizing:border-box}
-.sop-foundation.sop-numbered-pocket-choice.sop-numbered-pocket-choice .ff-choice-set{border:0;padding:0;margin:0;min-width:0}
-.sop-foundation.sop-numbered-pocket-choice.sop-numbered-pocket-choice legend{font:14px/1.5 Arial,"Yu Gothic",sans-serif}
-.sop-foundation.sop-numbered-pocket-choice.sop-numbered-pocket-choice .ff-choices{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:16px;padding:8px 6px}
-.sop-foundation.sop-numbered-pocket-choice.sop-numbered-pocket-choice .ff-choice{position:relative;isolation:isolate;display:flex;align-items:center;gap:10px;min-height:90px;min-width:0;padding:24px 20px;background:transparent;border:0;border-radius:0;box-shadow:none;overflow:visible;transform:none!important;transition:none}
-.sop-foundation.sop-numbered-pocket-choice.sop-numbered-pocket-choice .ff-choice[data-selected=true]{background:transparent;border:0;box-shadow:none}
-.sop-foundation.sop-numbered-pocket-choice.sop-numbered-pocket-choice .ff-choice::before,.sop-foundation.sop-numbered-pocket-choice.sop-numbered-pocket-choice .ff-choice::after{content:"";position:absolute;pointer-events:none;box-sizing:border-box}
-.sop-foundation.sop-numbered-pocket-choice.sop-numbered-pocket-choice .ff-choice::before{inset:0;background:var(--paper);z-index:-1}
-.sop-foundation.sop-numbered-pocket-choice.sop-numbered-pocket-choice .ff-choice::after{display:none;z-index:-2}
-.sop-foundation.sop-numbered-pocket-choice.sop-numbered-pocket-choice .ff-choice-copy{flex:1;min-width:0}
-.sop-foundation.sop-numbered-pocket-choice.sop-numbered-pocket-choice .ff-choice-copy strong{font:600 14px/1.5 Arial,"Yu Gothic",sans-serif;overflow-wrap:anywhere}
-.sop-foundation.sop-numbered-pocket-choice.sop-numbered-pocket-choice .ff-choice-copy small{font:11px/1.6 Arial,"Yu Gothic",sans-serif;overflow-wrap:anywhere;color:var(--muted)}
-.sop-foundation.sop-numbered-pocket-choice.sop-numbered-pocket-choice .ff-choice-icon{border:0;background:none;color:var(--accent);width:28px;height:28px;flex:none}
-.sop-foundation.sop-numbered-pocket-choice.sop-numbered-pocket-choice .ff-choice-badge{font:11px/1.5 Consolas,monospace;letter-spacing:0;color:var(--muted);flex:none}
-.sop-foundation.sop-numbered-pocket-choice.sop-numbered-pocket-choice .ff-choice-check{position:relative;width:24px;height:24px;flex:none;order:-1;border:2px solid var(--accent);border-radius:50%;background:var(--paper)}
-.sop-foundation.sop-numbered-pocket-choice.sop-numbered-pocket-choice .ff-choice-check svg{display:none}
-.sop-foundation.sop-numbered-pocket-choice.sop-numbered-pocket-choice .ff-choice-check::after{content:"";position:absolute;inset:5px;background:var(--accent);border-radius:50%;scale:0}
-.sop-foundation.sop-numbered-pocket-choice.sop-numbered-pocket-choice .ff-choice[data-selected=true] .ff-choice-check{background:var(--paper);border-color:var(--accent)}
-.sop-foundation.sop-numbered-pocket-choice.sop-numbered-pocket-choice .ff-choice[data-selected=true] .ff-choice-check::after{scale:1}
-.sop-foundation.sop-numbered-pocket-choice.sop-numbered-pocket-choice .ff-choice[data-selected=true]::before{background:var(--selected)}
-.sop-foundation.sop-numbered-pocket-choice.sop-numbered-pocket-choice .ff-choice input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;z-index:3;cursor:pointer}
-.sop-foundation.sop-numbered-pocket-choice.sop-numbered-pocket-choice .ff-choice:has(input:focus-visible){outline:2px solid #2878c7;outline-offset:4px}
-.sop-foundation.sop-numbered-pocket-choice.sop-numbered-pocket-choice .ff-choice:has(input:disabled){opacity:.55;cursor:not-allowed}
-@container(max-width:300px){.sop-foundation.sop-numbered-pocket-choice.sop-numbered-pocket-choice .ff-choice{gap:8px}.sop-foundation.sop-numbered-pocket-choice.sop-numbered-pocket-choice .ff-choice-icon,.sop-foundation.sop-numbered-pocket-choice.sop-numbered-pocket-choice .ff-choice-badge{display:none}}
-.sop-foundation.sop-numbered-pocket-choice.sop-numbered-pocket-choice [hidden]{display:none!important}
-@media(prefers-reduced-motion:reduce){.sop-foundation.sop-numbered-pocket-choice.sop-numbered-pocket-choice,.sop-foundation.sop-numbered-pocket-choice.sop-numbered-pocket-choice *,.sop-foundation.sop-numbered-pocket-choice.sop-numbered-pocket-choice *::before,.sop-foundation.sop-numbered-pocket-choice.sop-numbered-pocket-choice *::after{animation:none!important;transition:none!important}}
-@media(forced-colors:active){.sop-foundation.sop-numbered-pocket-choice.sop-numbered-pocket-choice{--paper:Canvas;--selected:Canvas;--ink:CanvasText;--muted:CanvasText;--accent:Highlight;--ff-ink:CanvasText;--ff-muted:CanvasText;--ff-base:Canvas;--ff-panel:Canvas;color:CanvasText;background:Canvas}.sop-foundation.sop-numbered-pocket-choice.sop-numbered-pocket-choice .ff-choice::before,.sop-foundation.sop-numbered-pocket-choice.sop-numbered-pocket-choice .ff-choice::after,.sop-foundation.sop-numbered-pocket-choice.sop-numbered-pocket-choice .ff-choices::before,.sop-foundation.sop-numbered-pocket-choice.sop-numbered-pocket-choice .ff-choices::after,.sop-foundation.sop-numbered-pocket-choice.sop-numbered-pocket-choice .ff-choice-check{display:none!important}.sop-foundation.sop-numbered-pocket-choice.sop-numbered-pocket-choice .ff-choice,.sop-foundation.sop-numbered-pocket-choice.sop-numbered-pocket-choice .ff-choice[data-selected=true]{background:Canvas!important;color:CanvasText;border:1px solid ButtonText!important;padding:22px!important;margin-inline:0!important}.sop-foundation.sop-numbered-pocket-choice.sop-numbered-pocket-choice .ff-choice input{position:relative;inset:auto;width:24px;height:24px;opacity:1;appearance:auto;order:-1;flex:none}.sop-foundation.sop-numbered-pocket-choice.sop-numbered-pocket-choice .ff-choice-badge{position:static!important;color:CanvasText}.sop-foundation.sop-numbered-pocket-choice.sop-numbered-pocket-choice .ff-choice-icon{color:CanvasText}}
-
-.sop-foundation.sop-numbered-pocket-choice.sop-numbered-pocket-choice{--surface:#e7e1d5;--paper:#fbf2df;--selected:#fff7e4;--ink:#6c5a49;--muted:#6a5b4c;--accent:#a17c5d;--edge:#cab197;--pocket:74px}
-.sop-foundation.sop-numbered-pocket-choice.sop-numbered-pocket-choice .ff-choices{gap:18px;padding-inline:2px}
-.sop-foundation.sop-numbered-pocket-choice.sop-numbered-pocket-choice .ff-choice{padding-inline:18px calc(var(--pocket) + 12px);padding-block:28px;min-height:108px}
-.sop-foundation.sop-numbered-pocket-choice.sop-numbered-pocket-choice .ff-choice::before{inset-block:14px;inset-inline-end:calc(var(--pocket) - 24px);border-block:3px solid #dcc9a9}
-.sop-foundation.sop-numbered-pocket-choice.sop-numbered-pocket-choice .ff-choice::after{display:block;inset-block:0;inset-inline-end:0;width:var(--pocket);background:#c7ad8f;border-inline-end:7px solid #aa8c6b;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 calc(100% - 18px),14px calc(100% - 23px),14px 23px,0 18px);z-index:0}
-.sop-foundation.sop-numbered-pocket-choice.sop-numbered-pocket-choice .ff-choice-badge{display:block;position:absolute;inset-inline-end:22px;top:calc(50% - 9px);font-size:14px;color:#4c3a25;z-index:1}
-.sop-foundation.sop-numbered-pocket-choice.sop-numbered-pocket-choice .ff-choice[data-selected=true]::after{background:#d9b58a;border-inline-end-color:#96714c}
-.sop-foundation.sop-numbered-pocket-choice.sop-numbered-pocket-choice:dir(rtl) .ff-choice::after{transform:scaleX(-1);border-inline-end:0;border-inline-start:7px solid #aa8c6b}
-@container(max-width:300px){.sop-foundation.sop-numbered-pocket-choice.sop-numbered-pocket-choice{--unused:0}.sop-foundation.sop-numbered-pocket-choice.sop-numbered-pocket-choice .ff-choice{--pocket:48px;padding-inline:16px 60px}.sop-foundation.sop-numbered-pocket-choice.sop-numbered-pocket-choice .ff-choice-badge{display:block;inset-inline-end:14px}}
-
-.sop-foundation.sop-numbered-pocket-choice.sop-numbered-pocket-choice:dir(rtl) .ff-choice[data-selected=true]::after{border-inline-start-color:#96714c}
+@import "../../../shared/foundation/choice-sheet.css";
+/* ロッカーの番号を主役にした鍵札 */
+.sop-foundation.sop-numbered-pocket-choice{--ff-ink:#f7f5eb;--ff-muted:#b6b8c4;--ff-accent:#d4ff61;--ff-line:color-mix(in srgb,#f7f5eb 23%,#17191d);--ff-radius:10px;--ff-base:#17191d;--ff-panel:#17191d}
+.sop-foundation.sop-numbered-pocket-choice .ff-choice{flex-direction:column;justify-content:center;text-align:center;padding:15px 4px;gap:8px}
+.sop-foundation.sop-numbered-pocket-choice .ff-choices{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sop-foundation.sop-numbered-pocket-choice .ff-choice-copy strong{font:32px monospace}
+.sop-foundation.sop-numbered-pocket-choice .ff-choice::before{inset:auto 10px 5px;height:4px;border-radius:5px}
+.sop-foundation.sop-numbered-pocket-choice .ff-choice-badge{display:none}
+@media(prefers-reduced-motion:reduce){.sop-foundation.sop-numbered-pocket-choice *,.sop-foundation.sop-numbered-pocket-choice *::before,.sop-foundation.sop-numbered-pocket-choice *::after{transition:none!important;animation:none!important}}
+@media(forced-colors:active){.sop-foundation.sop-numbered-pocket-choice :focus-visible{outline:2px solid Highlight}}

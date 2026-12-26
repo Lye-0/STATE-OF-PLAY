@@ -4,27 +4,27 @@ const config: FoundationConfig = {
   "id": "velvet-choice",
   "kind": "radios",
   "variant": "velvet",
-  "label": "あなたの制作モード",
+  "label": "カーテンの生地",
   "description": "",
   "defaultValue": "cloud",
   "required": true,
   "items": [
     {
       "value": "local",
-      "label": "Local",
-      "description": "手元の環境で、静かに。",
+      "label": "Linen",
+      "description": "薄手",
       "badge": "01"
     },
     {
       "value": "cloud",
-      "label": "Cloud",
-      "description": "どこからでも、つながる。",
+      "label": "Cotton",
+      "description": "中厚",
       "badge": "02"
     },
     {
       "value": "hybrid",
-      "label": "Hybrid",
-      "description": "両方のよさを、ひとつに。",
+      "label": "Velvet",
+      "description": "遮光",
       "badge": "03"
     }
   ]

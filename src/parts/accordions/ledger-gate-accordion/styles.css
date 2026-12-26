@@ -1,45 +1,12 @@
 @import "../../../shared/accordion-base.css";
-@import "../../../shared/panel-content.css";
-/* 縦の連続した蝶番から片側だけを開く台帳のゲート。上下の軸受が小さい表紙を保持し、紙の切断面を右へ露出する。濃紺の読む面は静止し、蝶番の扉だけが開いて本文を解放する。 */
-
-.sop-accordion.sop-ledger-gate-accordion.sop-ledger-gate-accordion{--acc-bg:transparent;--acc-ink:#3b3833;--acc-muted:#625d53;--acc-line:#b6ab95;--acc-accent:#8b4b2f;--acc-radius:0px;--acc-surface:transparent;--acc-padding:20px;max-width:410px;color-scheme:light;background:transparent}
-.sop-accordion.sop-ledger-gate-accordion.sop-ledger-gate-accordion .sop-accordion-item{--ao:0;background:transparent;border:0;border-radius:0;box-shadow:none;overflow:visible;margin:0 0 12px;isolation:isolate}
-.sop-accordion.sop-ledger-gate-accordion.sop-ledger-gate-accordion .sop-accordion-item[data-open=true]{--ao:1;background:transparent;border:0;box-shadow:none}
-.sop-accordion.sop-ledger-gate-accordion.sop-ledger-gate-accordion .sop-accordion-heading{position:relative;z-index:1;font:inherit}
-.sop-accordion.sop-ledger-gate-accordion.sop-ledger-gate-accordion .sop-accordion-trigger{min-height:82px;gap:12px;padding:20px var(--acc-padding);font:inherit;color:var(--acc-ink);background:transparent;transform:none}
-.sop-accordion.sop-ledger-gate-accordion.sop-ledger-gate-accordion .sop-accordion-trigger:hover{background:transparent}
-.sop-accordion.sop-ledger-gate-accordion.sop-ledger-gate-accordion .sop-accordion-title{min-width:0}
-.sop-accordion.sop-ledger-gate-accordion.sop-ledger-gate-accordion .sop-accordion-title b{font:500 14px/1.5 Arial,"Yu Gothic",sans-serif;color:var(--acc-ink)}
-.sop-accordion.sop-ledger-gate-accordion.sop-ledger-gate-accordion .sop-accordion-title small{font:10px/1.6 Arial,"Yu Gothic",sans-serif;color:var(--acc-muted);opacity:1}
-.sop-accordion.sop-ledger-gate-accordion.sop-ledger-gate-accordion .sop-accordion-index{opacity:1;font:11px/1.3 Consolas,monospace;color:var(--acc-accent)}
-.sop-accordion.sop-ledger-gate-accordion.sop-ledger-gate-accordion .sop-accordion-badge{display:none}
-.sop-accordion.sop-ledger-gate-accordion.sop-ledger-gate-accordion .sop-accordion-sign{color:var(--acc-accent)}
-.sop-accordion.sop-ledger-gate-accordion.sop-ledger-gate-accordion .sop-accordion-panel{position:relative;z-index:1}
-.sop-accordion.sop-ledger-gate-accordion.sop-ledger-gate-accordion .sop-accordion-content{padding:4px var(--acc-padding) 23px;color:var(--acc-ink);font-size:12px;background:transparent;border:0;overflow-wrap:anywhere}
-.sop-accordion.sop-ledger-gate-accordion.sop-ledger-gate-accordion .sop-acc-material{position:absolute;inset:0;pointer-events:none}
-.sop-accordion.sop-ledger-gate-accordion.sop-ledger-gate-accordion .sop-acc-material i{position:absolute;display:block;box-sizing:border-box;pointer-events:none;transition:transform .4s cubic-bezier(.2,.8,.2,1),background .25s,opacity .25s}
-.sop-accordion.sop-ledger-gate-accordion.sop-ledger-gate-accordion .sop-panel-foot,.sop-accordion.sop-ledger-gate-accordion.sop-ledger-gate-accordion .sop-panel-list li,.sop-accordion.sop-ledger-gate-accordion.sop-ledger-gate-accordion .sop-panel-label{flex-wrap:wrap;overflow-wrap:anywhere}
-.sop-accordion.sop-ledger-gate-accordion.sop-ledger-gate-accordion .sop-accordion-content :is(button,input,select,textarea,img,video){max-width:100%;box-sizing:border-box}
-.sop-accordion.sop-ledger-gate-accordion.sop-ledger-gate-accordion .sop-accordion-content :is(a,button,input,select,textarea):focus-visible{outline:2px solid var(--acc-accent);outline-offset:2px}
-.sop-accordion.sop-ledger-gate-accordion.sop-ledger-gate-accordion .sop-accordion-trigger:focus-visible{outline:2px solid var(--acc-accent);outline-offset:-4px}
-.sop-accordion.sop-ledger-gate-accordion.sop-ledger-gate-accordion [hidden]{display:none!important}
-
-.sop-accordion.sop-ledger-gate-accordion.sop-ledger-gate-accordion{--acc-ink:#edf1ec;--acc-muted:#c0ccd0;--acc-accent:#c9ae82;--acc-line:#7b939c}
-.sop-accordion.sop-ledger-gate-accordion.sop-ledger-gate-accordion .sop-accordion-item{padding:4px 8px 6px 36px;background:#233f50;border-right:3px solid #c3c9b9;margin-bottom:14px}
-.sop-accordion.sop-ledger-gate-accordion.sop-ledger-gate-accordion .sop-accordion-item[data-open=true]{background:#233f50;border-right:3px solid #c3c9b9}
-.sop-accordion.sop-ledger-gate-accordion.sop-ledger-gate-accordion .sop-accordion-trigger,.sop-accordion.sop-ledger-gate-accordion.sop-ledger-gate-accordion .sop-accordion-content{padding-left:13px;padding-right:13px}
-.sop-accordion.sop-ledger-gate-accordion.sop-ledger-gate-accordion .sop-acc-material i:first-child{left:0;top:0;bottom:0;width:7px;background:linear-gradient(90deg,#536b78,#c3cbd0,#536b78);border-inline:1px solid #8fa6ae;z-index:2}
-.sop-accordion.sop-ledger-gate-accordion.sop-ledger-gate-accordion .sop-acc-material i:nth-child(2){left:6px;top:0;bottom:0;width:29px;background:#526f7d;border-right:3px solid #7c949f;transform:perspective(200px) rotateY(calc(var(--ao)*-68deg));transform-origin:left;z-index:2}
-.sop-accordion.sop-ledger-gate-accordion.sop-ledger-gate-accordion .sop-acc-material i:nth-child(3),.sop-accordion.sop-ledger-gate-accordion.sop-ledger-gate-accordion .sop-acc-material i:nth-child(4){left:0;width:12px;height:7px;background:#b6c1c3;border-block:1px solid #e0e4dd;z-index:3}
-.sop-accordion.sop-ledger-gate-accordion.sop-ledger-gate-accordion .sop-acc-material i:nth-child(3){top:12px}.sop-accordion.sop-ledger-gate-accordion.sop-ledger-gate-accordion .sop-acc-material i:nth-child(4){bottom:12px}
-.sop-accordion.sop-ledger-gate-accordion.sop-ledger-gate-accordion .sop-acc-material i:nth-child(5){left:25px;top:calc(50% - 5px);width:5px;height:10px;background:#c5ac80;z-index:3;transform:perspective(200px) rotateY(calc(var(--ao)*-68deg));transform-origin:-19px center}
-.sop-accordion.sop-ledger-gate-accordion.sop-ledger-gate-accordion .sop-acc-material i:nth-child(6){right:-3px;top:10px;bottom:10px;width:3px;background:repeating-linear-gradient(0deg,#acb9b7 0 2px,#e0e5d8 2px 3px)}
-
-
-@media(prefers-reduced-motion:reduce){.sop-accordion.sop-ledger-gate-accordion.sop-ledger-gate-accordion,.sop-accordion.sop-ledger-gate-accordion.sop-ledger-gate-accordion *,.sop-accordion.sop-ledger-gate-accordion.sop-ledger-gate-accordion *::before,.sop-accordion.sop-ledger-gate-accordion.sop-ledger-gate-accordion *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-@media(forced-colors:active){.sop-accordion.sop-ledger-gate-accordion.sop-ledger-gate-accordion{--acc-ink:CanvasText;--acc-muted:CanvasText;--acc-accent:Highlight;--acc-line:ButtonText;color:CanvasText}
-.sop-accordion.sop-ledger-gate-accordion.sop-ledger-gate-accordion .sop-acc-material,.sop-accordion.sop-ledger-gate-accordion.sop-ledger-gate-accordion .sop-accordion-item::before,.sop-accordion.sop-ledger-gate-accordion.sop-ledger-gate-accordion .sop-accordion-item::after,.sop-accordion.sop-ledger-gate-accordion.sop-ledger-gate-accordion .sop-accordion-clip::before,.sop-accordion.sop-ledger-gate-accordion.sop-ledger-gate-accordion .sop-accordion-heading::before,.sop-accordion.sop-ledger-gate-accordion.sop-ledger-gate-accordion .sop-accordion-heading::after{display:none!important}
-.sop-accordion.sop-ledger-gate-accordion.sop-ledger-gate-accordion .sop-accordion-item,.sop-accordion.sop-ledger-gate-accordion.sop-ledger-gate-accordion .sop-accordion-item[data-open=true]{background:Canvas;border:1px solid ButtonText;box-shadow:none}
-.sop-accordion.sop-ledger-gate-accordion.sop-ledger-gate-accordion .sop-accordion-trigger,.sop-accordion.sop-ledger-gate-accordion.sop-ledger-gate-accordion .sop-accordion-content{background:Canvas;color:CanvasText;box-shadow:none}
-.sop-accordion.sop-ledger-gate-accordion.sop-ledger-gate-accordion .sop-accordion-trigger::before,.sop-accordion.sop-ledger-gate-accordion.sop-ledger-gate-accordion .sop-accordion-trigger::after,.sop-accordion.sop-ledger-gate-accordion.sop-ledger-gate-accordion .sop-accordion-content::before,.sop-accordion.sop-ledger-gate-accordion.sop-ledger-gate-accordion .sop-accordion-content::after{display:none}
-.sop-accordion.sop-ledger-gate-accordion.sop-ledger-gate-accordion .sop-accordion-sign{color:ButtonText}.sop-accordion.sop-ledger-gate-accordion.sop-ledger-gate-accordion .sop-accordion-sign::before,.sop-accordion.sop-ledger-gate-accordion.sop-ledger-gate-accordion .sop-accordion-sign::after{background:none;border-top:1px solid ButtonText;box-sizing:border-box}.sop-accordion.sop-ledger-gate-accordion.sop-ledger-gate-accordion :focus-visible{outline-color:Highlight}}
+/* 左の帳簿罫に沿って金額を開示 */
+.sop-accordion.sop-ledger-gate-accordion{--acc-ink:#22241f;--acc-muted:#545949;--acc-accent:#b74524;--acc-line:color-mix(in srgb,#22241f 23%,#f7f3e9);--acc-radius:0px;--acc-bg:#f7f3e9}
+.sop-accordion.sop-ledger-gate-accordion .sop-accordion-title small{font-size:11px}
+.sop-accordion.sop-ledger-gate-accordion .sop-accordion-content{font-size:13px}
+.sop-accordion.sop-ledger-gate-accordion .sop-accordion-trigger{padding-block:12px}
+.sop-accordion.sop-ledger-gate-accordion .sop-accordion-item{border:0;border-bottom:3px double;margin:0}
+.sop-accordion.sop-ledger-gate-accordion .sop-accordion-index{border-right:1px solid;padding-right:12px}
+.sop-accordion.sop-ledger-gate-accordion .sop-accordion-content{text-align:right}
+.sop-accordion.sop-ledger-gate-accordion .sop-accordion-title b{font:19px serif}
+@media(prefers-reduced-motion:reduce){.sop-accordion.sop-ledger-gate-accordion *,.sop-accordion.sop-ledger-gate-accordion *::before,.sop-accordion.sop-ledger-gate-accordion *::after{transition:none!important;animation:none!important}}
+@media(forced-colors:active){.sop-accordion.sop-ledger-gate-accordion :focus-visible{outline:2px solid Highlight}}

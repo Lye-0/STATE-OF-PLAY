@@ -1,5 +1,11 @@
 @import "../../../shared/popup-base.css";
-@import "../../../shared/popup-content.css";
-/* Essential Dialog — 汎用的な確認・説明に使えるニュートラルなダイアログ。 */
-.sop-popup.sop-essential-dialog { --pp-bg:#23282d;--pp-ink:#edf1ee;--pp-muted:#adb8bd;--pp-accent:#b7d4c6;--pp-line:#b7d4c640;--pp-width:460px;--pp-radius:12px; }
-.sop-popup.sop-essential-dialog > .sop-popup-window .sop-popup-intro h2 {font:500 24px/1.4 var(--pp-font);letter-spacing:0}
+@import "../../../shared/popup-study.css";
+/* リンクの有効範囲を簡潔にまとめる */
+.sop-popup.sop-essential-dialog{--pp-ink:#152232;--pp-muted:#41576b;--pp-accent:#006872;--pp-line:color-mix(in srgb,#152232 23%,#f8fbfc);--pp-radius:13px;--pp-bg:#f8fbfc;--pp-on-accent:#f8fbfc;--pp-wash:color-mix(in srgb,#006872 8%,#f8fbfc)}
+.sop-popup.sop-essential-dialog{--pp-width:510px}
+.sop-popup.sop-essential-dialog .sop-popup-intro h2{font-size:clamp(23px,5vw,32px);line-height:1.32;text-wrap:balance}
+.sop-popup.sop-essential-dialog{--pp-width:440px}
+.sop-popup.sop-essential-dialog .sop-popup-intro h2{font-size:24px}
+.sop-popup.sop-essential-dialog .sop-popup-shell{padding:24px}
+@media(prefers-reduced-motion:reduce){.sop-popup.sop-essential-dialog *,.sop-popup.sop-essential-dialog *::before,.sop-popup.sop-essential-dialog *::after{transition:none!important;animation:none!important}}
+@media(forced-colors:active){.sop-popup.sop-essential-dialog :focus-visible{outline:2px solid Highlight}}

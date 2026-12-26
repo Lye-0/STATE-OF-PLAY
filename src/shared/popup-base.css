@@ -40,3 +40,8 @@
 @media(forced-colors:active){.sop-popup>.sop-popup-window,.sop-popup .sop-popup-shell{background:Canvas;color:CanvasText;border-color:CanvasText}.sop-popup .sop-popup-close,.sop-popup .sop-popup-footer>button,.sop-popup>.sop-popup-trigger{border:1px solid ButtonText;color:ButtonText;background:ButtonFace}.sop-popup>.sop-popup-window::backdrop{background:#000a}}
 @keyframes sop-popup-drawer-in{from{opacity:0;transform:translateX(70px)}to{opacity:1;transform:none}}
 @keyframes sop-popup-sheet-in{from{opacity:0;transform:translateY(100%)}to{opacity:1;transform:none}}
+.sop-popup .sop-popup-kicker{overflow-wrap:anywhere}
+.sop-popup .sop-popup-intro h2{line-break:strict;text-wrap:balance}
+.sop-popup .sop-popup-footer>button{overflow-wrap:anywhere}
+.sop-popup .sop-popup-shell{overscroll-behavior:contain;scrollbar-color:color-mix(in srgb,var(--pp-ink) 44%,transparent) transparent}
+@media(pointer:coarse){.sop-popup .sop-popup-close{width:44px;height:44px}}

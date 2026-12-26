@@ -1,6 +1,6 @@
 # Ceramic Stamp Check
 
-八角の焼き締めた縁に、凹んだ釉薬面を収めた陶の確認印。微細な素地と釉薬の境界で素材を表し、チェックを明瞭に表示する。
+磁器の円盤に印が沈む。
 
 本物のinput[type=checkbox]です。label全体をクリックでき、Space・Tab・FormData・required・fieldsetのdisabledはネイティブのままです。複数の独立したチェックで複数選択を作れます。独自のキーイベントでSpaceを二重処理しません。
 

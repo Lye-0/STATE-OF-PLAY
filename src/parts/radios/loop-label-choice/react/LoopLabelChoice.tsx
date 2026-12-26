@@ -8,36 +8,36 @@ const config: FoundationConfig = {
   "id": "loop-label-choice",
   "kind": "radios",
   "variant": "soft",
-  "label": "あなたの制作モード",
+  "label": "荷物のサイズ",
   "description": "",
   "defaultValue": "cloud",
   "required": true,
   "items": [
     {
       "value": "local",
-      "label": "Local",
-      "description": "手元の環境で、静かに。",
+      "label": "S",
+      "description": "小物",
       "badge": "01",
       "icon": "file"
     },
     {
       "value": "cloud",
-      "label": "Cloud",
-      "description": "どこからでも、つながる。",
+      "label": "M",
+      "description": "衣類",
       "badge": "02",
       "icon": "spark"
     },
     {
       "value": "hybrid",
-      "label": "Hybrid",
-      "description": "両方のよさを、ひとつに。",
+      "label": "L",
+      "description": "家電",
       "badge": "03",
       "icon": "home"
     }
   ]
 };
 export type LoopLabelChoiceProps = FoundationProps;
-/** 紙の綴じ代に開けた二つの穴へ、背面から糸を通す単一選択。糸の輪を操作記号から離し、紙を留める接点と選択の丸を読み分ける。 */
+/** 荷札の輪が締まってサイズを確定。 */
 export default forwardRef<HTMLDivElement, LoopLabelChoiceProps>(function LoopLabelChoice(props, ref) {
-  return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderRadio} mountContent={mountRadio}/>;
+  return <FoundationWidget {...props} data-sheet="" ref={ref} config={config} renderContent={renderRadio} mountContent={mountRadio}/>;
 });

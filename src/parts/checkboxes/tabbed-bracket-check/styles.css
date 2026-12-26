@@ -1,25 +1,9 @@
 @import "../../../shared/checkbox-base.css";
-/* 折れた小口を持つ二枚の括弧で、固定された確認面を左右から保持するチェック。15pxの幅と上下の斜めの折返しを実輪郭に作り、確定時は括弧だけが2px内側へ寄る。チェックと混在線、文字とnativeの押し面は動かさない。 */
-
-.sop-check.sop-tabbed-bracket-check.sop-tabbed-bracket-check{--cb-size:48px;--cb-pad:20px;--cb-bg:#f0ede5;--cb-box:#faf8ef;--cb-ink:#454851;--cb-muted:#666975;--cb-accent:#5d7387;--cb-line:#98a8b3;--cb-radius:0px;max-width:100%;min-width:0;padding:20px;background:var(--cb-bg);border:0;gap:21px;min-height:96px;box-shadow:none;color:var(--cb-ink);font:14px/1.5 Arial,"Yu Gothic",sans-serif;isolation:isolate}
-.sop-check.sop-tabbed-bracket-check.sop-tabbed-bracket-check>.sop-check-box{width:48px;height:48px;border:1px solid var(--cb-line);border-radius:2px;background:var(--cb-box);color:var(--cb-accent);transform:none!important;box-shadow:none!important;isolation:isolate;overflow:visible}
-.sop-check.sop-tabbed-bracket-check.sop-tabbed-bracket-check .sop-check-tick{width:35px;height:35px;z-index:2}
-.sop-check.sop-tabbed-bracket-check.sop-tabbed-bracket-check .sop-check-dash{z-index:2;box-shadow:none}
-.sop-check.sop-tabbed-bracket-check.sop-tabbed-bracket-check .sop-check-aura,.sop-check.sop-tabbed-bracket-check.sop-tabbed-bracket-check .sop-check-detail{position:absolute;inset:auto;display:block;opacity:1;transform:none;pointer-events:none;box-shadow:none!important;border:0;border-radius:0;background:none;z-index:-1;transition:background .25s,border-color .25s}
-.sop-check.sop-tabbed-bracket-check.sop-tabbed-bracket-check .sop-check-label{font:500 14px/1.5 Arial,"Yu Gothic",sans-serif;color:var(--cb-ink);letter-spacing:0}
-.sop-check.sop-tabbed-bracket-check.sop-tabbed-bracket-check .sop-check-description{font:11px/1.7 Arial,"Yu Gothic",sans-serif;color:var(--cb-muted)}
-.sop-check.sop-tabbed-bracket-check.sop-tabbed-bracket-check>input:is(:checked,:indeterminate)+.sop-check-box{background:#e0e9ec;border-color:#6d8798;box-shadow:none;color:var(--cb-accent)}
-.sop-check.sop-tabbed-bracket-check.sop-tabbed-bracket-check>input:is(:checked,:indeterminate)+.sop-check-box .sop-check-aura,.sop-check.sop-tabbed-bracket-check.sop-tabbed-bracket-check>input:is(:checked,:indeterminate)+.sop-check-box .sop-check-detail{opacity:1;transform:none;box-shadow:none}
-.sop-check.sop-tabbed-bracket-check.sop-tabbed-bracket-check .sop-check-badge{overflow-wrap:anywhere;max-width:50px}
-.sop-check.sop-tabbed-bracket-check.sop-tabbed-bracket-check[hidden]{display:none!important}
-@media(prefers-reduced-motion:reduce){.sop-check.sop-tabbed-bracket-check.sop-tabbed-bracket-check,.sop-check.sop-tabbed-bracket-check.sop-tabbed-bracket-check *,.sop-check.sop-tabbed-bracket-check.sop-tabbed-bracket-check::before,.sop-check.sop-tabbed-bracket-check.sop-tabbed-bracket-check::after,.sop-check.sop-tabbed-bracket-check.sop-tabbed-bracket-check *::before,.sop-check.sop-tabbed-bracket-check.sop-tabbed-bracket-check *::after{animation:none!important;transition:none!important}}
-@media(forced-colors:active){.sop-check.sop-tabbed-bracket-check.sop-tabbed-bracket-check{--cb-ink:CanvasText;--cb-muted:CanvasText;--cb-accent:Highlight;background:Canvas!important;color:CanvasText!important;border:1px solid CanvasText!important}.sop-check.sop-tabbed-bracket-check.sop-tabbed-bracket-check::before,.sop-check.sop-tabbed-bracket-check.sop-tabbed-bracket-check::after,.sop-check.sop-tabbed-bracket-check.sop-tabbed-bracket-check .sop-check-aura,.sop-check.sop-tabbed-bracket-check.sop-tabbed-bracket-check .sop-check-detail{display:none!important}.sop-check.sop-tabbed-bracket-check.sop-tabbed-bracket-check>.sop-check-box{visibility:hidden}.sop-check.sop-tabbed-bracket-check.sop-tabbed-bracket-check>input[type=checkbox]{appearance:auto;opacity:1;width:24px;height:24px;forced-color-adjust:auto}}
-
-.sop-check.sop-tabbed-bracket-check.sop-tabbed-bracket-check{--cb-bg:#e1e8ec;--cb-box:#f1f5f4;--cb-accent:#5e7e92;--cb-line:#aac0c8;--cb-pad:29px;padding:29px;gap:29px}
-.sop-check.sop-tabbed-bracket-check.sop-tabbed-bracket-check .sop-check-box{border:1px solid #9db4bf;border-radius:0}
-.sop-check.sop-tabbed-bracket-check.sop-tabbed-bracket-check .sop-check-aura,.sop-check.sop-tabbed-bracket-check.sop-tabbed-bracket-check .sop-check-detail{top:-9px;bottom:-9px;width:15px;height:auto;background:#89a4b3;clip-path:polygon(0 0,100% 7px,100% calc(100% - 7px),0 100%,0 calc(100% - 7px),8px calc(100% - 11px),8px 11px,0 7px);transition:transform .3s}
-.sop-check.sop-tabbed-bracket-check.sop-tabbed-bracket-check .sop-check-aura{left:-16px;transform:scaleX(-1)}
-.sop-check.sop-tabbed-bracket-check.sop-tabbed-bracket-check .sop-check-detail{right:-16px;transform:none}
-.sop-check.sop-tabbed-bracket-check.sop-tabbed-bracket-check>input:is(:checked,:indeterminate)+.sop-check-box .sop-check-aura{transform:translateX(2px) scaleX(-1)}
-.sop-check.sop-tabbed-bracket-check.sop-tabbed-bracket-check>input:is(:checked,:indeterminate)+.sop-check-box .sop-check-detail{transform:translateX(-2px)}
-.sop-check.sop-tabbed-bracket-check.sop-tabbed-bracket-check>input:is(:checked,:indeterminate)+.sop-check-box{background:#dcebef;border-color:#7e9eac}
+/* 両側の角括弧が対象を挟む */
+.sop-check.sop-tabbed-bracket-check{--cb-ink:#fff7ef;--cb-muted:#b3c7e9;--cb-accent:#7fe7ff;--cb-line:color-mix(in srgb,#fff7ef 23%,#12233f);--cb-radius:3px;--cb-bg:#12233f;--cb-box:#12233f}
+.sop-check.sop-tabbed-bracket-check>input:checked+.sop-check-box .sop-check-aura{opacity:1;transform:none}
+.sop-check.sop-tabbed-bracket-check>.sop-check-box{border:0}
+.sop-check.sop-tabbed-bracket-check>.sop-check-box .sop-check-aura{border:0;border-inline:3px solid;inset:2px;transform:scaleX(1.35);opacity:.4}
+.sop-check.sop-tabbed-bracket-check>input:checked+.sop-check-box .sop-check-aura{transform:scaleX(.92)}
+@media(prefers-reduced-motion:reduce){.sop-check.sop-tabbed-bracket-check *,.sop-check.sop-tabbed-bracket-check *::before,.sop-check.sop-tabbed-bracket-check *::after{transition:none!important;animation:none!important}}
+@media(forced-colors:active){.sop-check.sop-tabbed-bracket-check :focus-visible{outline:2px solid Highlight}}

@@ -1,9 +1,6 @@
 # Notched Accordion
 
-片側の切欠きが、選んだ段の見出しと内容を一枚に結ぶ。
-
-
-片側の切欠きが、選んだ段の見出しと内容を一枚に結ぶ。
+切り欠きの位置で検査項目を示す。
 
 ## 内容の差し替え
 Reactではitemsのcontentへ文章・図・フォーム等のReactNodeを渡します。Vanillaでは各.sop-accordion-content内を置き換えます。data-valueは同一個体内で一意にしてください。

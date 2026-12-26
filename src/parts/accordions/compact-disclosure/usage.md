@@ -1,9 +1,6 @@
 # Compact Disclosure
 
-短い見出しを連続させる、設定画面向けの小型開閉欄。
-
-
-短い見出しを連続させる、設定画面向けの小型開閉欄。
+注文履歴に収まる簡潔な配送案内。
 
 ## 内容の差し替え
 Reactではitemsのcontentへ文章・図・フォーム等のReactNodeを渡します。Vanillaでは各.sop-accordion-content内を置き換えます。data-valueは同一個体内で一意にしてください。

@@ -1,8 +1,6 @@
 # Night Preference Check
 
-暗い環境でも境界を読めるチェック。
-
-暗い環境でも境界を読めるチェック。
+三日月の陰から選択印を浮かべる。
 
 本物のinput[type=checkbox]です。label全体をクリックでき、Space・Tab・FormData・required・fieldsetのdisabledはネイティブのままです。複数の独立したチェックで複数選択を作れます。独自のキーイベントでSpaceを二重処理しません。
 

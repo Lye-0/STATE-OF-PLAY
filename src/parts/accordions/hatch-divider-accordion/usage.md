@@ -1,6 +1,6 @@
 # Hatch Divider Accordion
 
-角を落とした金属のハッチを、右の二つの蝶番と左の回転留めで開閉する本文面。留めが軸から回って解除され、八角の枠とガスケットを読む面の外へ置く。
+ハッチングの帯が横に伸びる。
 
 ## 内容の差し替え
 Reactではitemsのcontentへ文章・図・フォーム等のReactNodeを渡します。Vanillaでは各.sop-accordion-content内を置き換えます。data-valueは同一個体内で一意にしてください。
