@@ -17,7 +17,11 @@ export interface ContextState {query?:string;open:boolean;path:string[];checked:
 export function contextMarkup(options:ContextOptions={},prefix='wb-context'){
  return `<div class="wb-context-target" tabindex="0" aria-label="${h(options.targetLabel??'操作対象。Shift F10でメニューを開く')}">${art('context-target')}<span class="wb-context-object" aria-hidden="true">${icon('file')}<i></i><i></i></span><div class="wb-context-target-copy"><span class="wb-eyebrow">CONTEXT / ACTIONS</span><strong>${h(options.targetLabel??'選択したアイテム')}</strong><small>${h(options.targetDescription??'右クリック、Shift F10、または右のボタン')}</small></div><button type="button" class="wb-context-open wb-icon-button" aria-haspopup="menu" aria-expanded="false" aria-controls="${prefix}-menu" aria-label="操作メニューを開く" ${options.disabled?'disabled':''}>${icon('more')}</button></div><div class="wb-context-panel" popover="manual" hidden data-demo-root><p class="wb-context-subject">${h(options.targetLabel??'選択したアイテム')}</p><header class="wb-context-heading"><button type="button" data-menu-back hidden aria-label="親のメニューへ戻る">${icon('chevron')}</button><span>${h(options.label??'操作')}</span><small class="wb-context-key">ESC</small></header><div class="wb-context-search" hidden>${icon('search')}<input type="search" aria-label="メニュー内を検索" placeholder="操作を絞り込む" autocomplete="off"><kbd>/</kbd></div><nav class="wb-context-ancestors" aria-label="メニューの階層" hidden></nav><div role="menu" id="${prefix}-menu" class="wb-context-items" tabindex="-1" aria-label="${h(options.label??'操作')}"></div><p class="wb-context-status" role="status"></p></div><output class="wb-context-result" aria-live="polite"></output>`;
 }
-export function createContextMenu(root:HTMLElement,provided:ContextOptions={}):WorkbenchAPI<ContextOptions,ContextState>{
+export interface ContextLayout {
+ position:(panel:HTMLElement,trigger:HTMLElement,items:ContextAction[],nested:boolean)=>boolean;
+ dismiss?:(panel:HTMLElement,finish:()=>void)=>void;
+}
+export function createContextMenu(root:HTMLElement,provided:ContextOptions={},layout?:ContextLayout):WorkbenchAPI<ContextOptions,ContextState>{
  let options=seed(root,provided),items=unique(options.items??[]),isOpen=false,trail:ContextAction[]=[],checked:Record<string,boolean>={...options.checked},busy=false,lastAction:string|null=null,error='';
  function seedChecked(entries:ContextAction[]){for(const a of entries){if(!(a.id in checked))checked[a.id]=!!a.checked;if(a.children)seedChecked(unique(a.children));}}
  seedChecked(items);
@@ -52,7 +56,10 @@ export function createContextMenu(root:HTMLElement,provided:ContextOptions={}):W
    if(ratio&&dx)menu.scrollLeft+=dx/ratio;
   }
  }
- function position(){positionPanel(panel,point,true);}
+ function position(){
+  if(layout?.position(panel,target===defaultTarget?opener:target,current(),!!trail.length||!!options.searchable||!!error))return;
+  positionPanel(panel,point,true);
+ }
  const panelObserver=typeof ResizeObserver!=='undefined'&&getComputedStyle(root).getPropertyValue('--wb-scene').trim()==='1'?new ResizeObserver(()=>{if(isOpen&&!life.dead)position();}):undefined;
  panelObserver?.observe(panel);life.cleanup(()=>panelObserver?.disconnect());
  function render(focusID?:string){
@@ -92,7 +99,15 @@ export function createContextMenu(root:HTMLElement,provided:ContextOptions={}):W
   menu.setAttribute('aria-busy',String(busy));opener.disabled=!!options.disabled;
   if(isOpen){position();if(focusID!==undefined||ownedFocus!==undefined){const choices=controls();focusControl(choices.find(b=>b.dataset.menuAction===(focusID??ownedFocus))??choices[0]??menu);}}scene.arrange(beforeScene,trail.length);
  }
- function close(restore=true){if(!isOpen)return;scene.stop();isOpen=false;pending?.abort();token++;busy=false;hidePanel(panel);opener.setAttribute('aria-expanded','false');root.dataset.wbOpen='false';if(restore&&origin?.isConnected)origin.focus({preventScroll:true});options.onOpenChange?.(false);emit(root,state());}
+ function close(restore=true){
+  if(!isOpen)return;
+  scene.stop();isOpen=false;pending?.abort();token++;busy=false;
+  if(layout?.dismiss&&!life.dead)layout.dismiss(panel,()=>hidePanel(panel));
+  else hidePanel(panel);
+  opener.setAttribute('aria-expanded','false');root.dataset.wbOpen='false';
+  if(restore&&origin?.isConnected)origin.focus({preventScroll:true});
+  options.onOpenChange?.(false);emit(root,state());
+ }
  function openAt(x?:number,y?:number){if(options.disabled||life.dead)return;origin=document.activeElement instanceof HTMLElement?document.activeElement:target;const r=target.getBoundingClientRect();anchor={left:r.left,top:r.top};point={left:x??r.left+12,top:y??r.bottom+6,bottom:y??r.bottom+6,width:r.width};scene.beginEntry();trail=[];query='';error='';isOpen=true;render();showPanel(panel);position();focusControl(controls()[0]??menu);opener.setAttribute('aria-expanded','true');root.dataset.wbOpen='true';scene.readyEntry();options.onOpenChange?.(true);life.pulse('open');scene.enter({x:x??point.left,y:y??point.top});emit(root,state());}
  function back(){if(!trail.length||busy)return;const parent=trail.pop()!;query='';render(parent.id);life.pulse('back');}
  async function activate(id:string){const item=current().find(i=>i.id===id);if(!item||item.disabled||options.disabled||busy)return;
