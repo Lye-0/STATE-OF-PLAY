@@ -9,3 +9,12 @@
 
 /* 端に沿う平らな形を残し、掴むとだけ輪郭を強める */
 .sop-scroll-area.sop-flush-edge-scroll > .sop-scroll-rail:is(:hover,:focus-visible) .sop-scroll-handle{box-shadow:0 0 0 2px #90a9c242}
+
+/* 端に沿う平らな面と掴む側の曲面を保つ */
+.sop-scroll-area.sop-flush-edge-scroll { --sop-handle-width:5px;--sop-scroll-thumb:#d2daeb }
+.sop-scroll-area.sop-flush-edge-scroll > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle { transition:scale .26s ease,filter .2s }
+@media(prefers-reduced-motion:no-preference){
+.sop-scroll-area.sop-flush-edge-scroll > .sop-scroll-rail:is(:hover,:focus-visible) > .sop-scroll-thumb > .sop-scroll-handle { scale:1.24 1 }
+.sop-scroll-area.sop-flush-edge-scroll[data-orientation=horizontal] > .sop-scroll-rail:is(:hover,:focus-visible) > .sop-scroll-thumb > .sop-scroll-handle { scale:1 1.24 }
+.sop-scroll-area.sop-flush-edge-scroll[data-orientation][data-dragging=true] > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle { scale:.96 }
+}

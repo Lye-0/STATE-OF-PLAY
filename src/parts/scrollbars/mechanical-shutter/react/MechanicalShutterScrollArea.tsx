@@ -3,7 +3,7 @@ import React from 'react';
 import { useKineticScroll, type ScrollAreaProps } from '../../../../shared/use-kinetic-scroll';
 import '../styles.css';
 export type { ScrollAreaProps } from '../../../../shared/use-kinetic-scroll';
-/** 小さな金属ルーバーがつまみの前後で連続的に反転し、通過後に異なる角度で整列する。 */
+/** シャッターの羽根に合わせて短い横縞を刻んだ金属板を引く。 */
 export default function MechanicalShutterScrollArea(props: ScrollAreaProps) {
   const { children, orientation = 'vertical', viewportLabel = 'スクロールする内容', scrollbarLabel = 'コンテンツのスクロール位置', onProgressChange: _onProgressChange, className = '', ...attributes } = props;
   const {root, viewportId} = useKineticScroll('shutter',props);

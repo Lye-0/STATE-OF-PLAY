@@ -1,5 +1,5 @@
 # Pill Button — 再現と組み込みの仕様
-セージグリーンの柔らかなカプセル。次の操作へ。
+丸い面と矢印の前後の空きを揃える。
 意図はタイプB（実用重視。寸法・可読性・低い演出量を維持。）です。ギャラリーのカードではなく、このパーツ単体を実装してください。
 
 ## 正本の構造と外観
@@ -14,6 +14,12 @@ markup.htmlおよびReact実装の.sop-action内の順序を保ちます。固�
 
 ## 固有スキンの数値（参照CSS）
 ```css
+@import "../../../shared/action-button-base.css";
+/* Pill Button — B. セージグリーンの柔らかなカプセル。次の操作へ。 */
+
 .sop-action.sop-pill-button{min-width:142px;min-height:46px;padding:12px 24px;background:#c9d8c1;color:#334a36;border-color:#d3e4cf;border-radius:30px;}
 .sop-action.sop-pill-button:hover{background:#daead3;}
+
+/* 丸い面と矢印の前後の空きを揃える */
+.sop-action.sop-pill-button { padding-inline:23px;gap:16px;min-height:44px }
 ```

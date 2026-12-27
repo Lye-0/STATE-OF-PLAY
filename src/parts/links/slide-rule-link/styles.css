@@ -1,22 +1,7 @@
 @import "../../../shared/navigation-link-base.css";
-/* 上下の目盛りを持つ外枠へ、行先を示す一枚の滑尺を通す。読む文字は固定し、操作中は背の滑尺だけが6px進む。数値や独立したつまみを設けず、動く中板と固定した外枠で進む方向を示す。 */
-
-.sop-link.sop-slide-rule-link.sop-slide-rule-link{--sop-link-ink:#344753;--sop-link-accent:#4a778d;position:relative;isolation:isolate;display:inline-grid;grid-template-columns:minmax(0,1fr) 32px;align-items:center;gap:18px;width:min(100%,320px);min-width:0;min-height:86px;padding:23px 25px;background:transparent;border:0;box-shadow:none;color:var(--sop-link-ink);font:500 15px/1.5 Arial,"Yu Gothic",sans-serif;text-decoration:none;transform:none}
-.sop-link.sop-slide-rule-link.sop-slide-rule-link:hover,.sop-link.sop-slide-rule-link.sop-slide-rule-link:active{color:var(--sop-link-ink);opacity:1;transform:none}
-.sop-link.sop-slide-rule-link.sop-slide-rule-link .sop-link-copy,.sop-link.sop-slide-rule-link.sop-slide-rule-link .sop-link-label{min-width:0;position:relative;z-index:2;overflow-wrap:anywhere;transform:none}
-.sop-link.sop-slide-rule-link.sop-slide-rule-link .sop-link-eyebrow{color:inherit;opacity:1;font:10px/1.5 Consolas,monospace;letter-spacing:.05em;overflow-wrap:anywhere}
-.sop-link.sop-slide-rule-link.sop-slide-rule-link .sop-link-icon{width:32px;height:32px;background:none;border:0;box-shadow:none;transform:none;translate:none;color:inherit;position:relative;z-index:2}
-.sop-link.sop-slide-rule-link.sop-slide-rule-link .sop-link-icon svg{width:32px;height:32px;transform:none;translate:none;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
-.sop-link.sop-slide-rule-link.sop-slide-rule-link .sop-link-art{overflow:visible;position:absolute;inset:0;z-index:-1;pointer-events:none}
-.sop-link.sop-slide-rule-link.sop-slide-rule-link .sop-link-art i{position:absolute;display:block;box-sizing:border-box;pointer-events:none;transition:transform .4s cubic-bezier(.2,.8,.2,1),background .3s}
-.sop-link.sop-slide-rule-link.sop-slide-rule-link .sop-link-art i::before,.sop-link.sop-slide-rule-link.sop-slide-rule-link .sop-link-art i::after{box-sizing:border-box;pointer-events:none;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
-.sop-link.sop-slide-rule-link.sop-slide-rule-link:focus-visible{outline:2px solid var(--sop-link-accent);outline-offset:4px;border-radius:0}
-@media(prefers-reduced-motion:reduce){.sop-link.sop-slide-rule-link.sop-slide-rule-link,.sop-link.sop-slide-rule-link.sop-slide-rule-link *,.sop-link.sop-slide-rule-link.sop-slide-rule-link *::before,.sop-link.sop-slide-rule-link.sop-slide-rule-link *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-@media(forced-colors:active){.sop-link.sop-slide-rule-link.sop-slide-rule-link{color:LinkText!important;background:Canvas!important;border:1px solid LinkText;box-shadow:none!important}.sop-link.sop-slide-rule-link.sop-slide-rule-link .sop-link-art{display:none!important}.sop-link.sop-slide-rule-link.sop-slide-rule-link .sop-link-label{text-decoration:underline!important}.sop-link.sop-slide-rule-link.sop-slide-rule-link .sop-link-icon{color:LinkText!important;background:Canvas!important}.sop-link.sop-slide-rule-link.sop-slide-rule-link:focus-visible{outline-color:Highlight!important}}
-
-.sop-link.sop-slide-rule-link.sop-slide-rule-link{--sop-link-ink:#3d4550;--sop-link-accent:#766340;padding-left:24px;min-height:97px;padding-top:30px;padding-bottom:30px;margin-block:6px}
-.sop-link.sop-slide-rule-link.sop-slide-rule-link .sop-link-art i:first-child{inset:0;background:#ddd4b8;border-inline:2px solid #b3a17c}
-.sop-link.sop-slide-rule-link.sop-slide-rule-link .sop-link-art i:nth-child(2){left:8px;right:8px;top:0;height:16px;background:repeating-linear-gradient(90deg,transparent 0 9px,#877451 9px 10px) 0 8px/100% 6px no-repeat,#c2b18d;border-top:2px solid #ebe0c4}
-.sop-link.sop-slide-rule-link.sop-slide-rule-link .sop-link-art i:nth-child(3){left:8px;right:8px;bottom:0;height:16px;background:repeating-linear-gradient(90deg,transparent 0 9px,#877451 9px 10px) 0 2px/100% 6px no-repeat,#c2b18d;border-bottom:2px solid #ebe0c4}
-.sop-link.sop-slide-rule-link.sop-slide-rule-link .sop-link-art i:nth-child(4){left:8px;right:8px;top:18px;bottom:18px;background:#f0eee3;border-inline:3px solid #958361;transform:translateX(-3px)}
-.sop-link.sop-slide-rule-link.sop-slide-rule-link:is(:hover,:focus-visible) .sop-link-art i:nth-child(4){transform:translateX(3px)}
+/* 横尺の朱色の指針が終端の目盛りに滑る */
+.sop-link.sop-slide-rule-link { padding:16px 3px 4px;color:#f9e9c9;gap:44px;font-family:monospace }
+.sop-link.sop-slide-rule-link .sop-link-icon { width:23px;height:23px;color:#ff815c }
+.sop-link.sop-slide-rule-link .sop-link-art { height:11px;background:repeating-linear-gradient(90deg,#a4a199 0 1px,transparent 1px 8px) bottom/100% 5px no-repeat,repeating-linear-gradient(90deg,#dbd5c8 0 1px,transparent 1px 32px) }
+.sop-link.sop-slide-rule-link .sop-link-art::before { content:"";position:absolute;left:14%;width:3px;top:0;bottom:0;background:#ff6e44;transition:left .55s }
+.sop-link.sop-slide-rule-link:is(:hover,:focus-visible) .sop-link-art::before { left:93% }

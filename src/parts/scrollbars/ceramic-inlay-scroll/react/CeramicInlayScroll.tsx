@@ -3,11 +3,11 @@ import React from 'react';
 import { useScrollArea, type ScrollAreaProps } from '../../../../shared/use-scroll-area';
 import '../styles.css';
 export type { ScrollAreaProps } from '../../../../shared/use-scroll-area';
-/** 青灰の細い凹みへ、片側が丸い白い陶器のつまみを収める。溝の暗さと釉薬の明るい縁を分け、通過した部分は薄い銀色で示す。 */
+/** 深い藍の象嵌を白磁で挟み、中央の小さな金の印をつまむ。 */
 export default function CeramicInlayScroll(props: ScrollAreaProps) {
   const { children, orientation = 'vertical', viewportLabel = 'スクロールする内容', scrollbarLabel = 'コンテンツのスクロール位置', onProgressChange: _onProgressChange, className = '', ...attributes } = props;
   const {root, viewportId} = useScrollArea(props);
-  return <div {...attributes} ref={root} className={`sop-scroll-area sop-ceramic-inlay-scroll ${className}`} data-orientation={orientation}>
+  return <div {...attributes} ref={root} className={`sop-scroll-area sop-reading-rail sop-ceramic-inlay-scroll ${className}`} data-orientation={orientation}>
     <div className="sop-scroll-viewport" id={viewportId} tabIndex={0} role="region" aria-label={viewportLabel}>
       <div className="sop-scroll-content">{children}</div>
     </div>

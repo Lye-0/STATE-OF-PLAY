@@ -1,5 +1,5 @@
 # Quiet Button — 再現と組み込みの仕様
-読みやすい文字と、控えめな奥行きの基本ボタン。
+短い保存操作を軽い余白でまとめる。
 意図はタイプB（実用重視。寸法・可読性・低い演出量を維持。）です。ギャラリーのカードではなく、このパーツ単体を実装してください。
 
 ## 正本の構造と外観
@@ -14,6 +14,12 @@ markup.htmlおよびReact実装の.sop-action内の順序を保ちます。固�
 
 ## 固有スキンの数値（参照CSS）
 ```css
+@import "../../../shared/action-button-base.css";
+/* Quiet Button — B. 読みやすい文字と、控えめな奥行きの基本ボタン。 */
+
 .sop-action.sop-quiet-button{min-width:136px;min-height:46px;padding:12px 20px;background:#e0e6e2;color:#22312a;border-color:#f0f3f0;border-radius:7px;gap:18px;box-shadow:0 1px 2px #0003;}
 .sop-action.sop-quiet-button:hover{background:#f0f5f1;box-shadow:0 3px 9px #0003;}
+
+/* 短い保存操作を軽い余白でまとめる */
+.sop-action.sop-quiet-button { min-width:8rem;min-height:44px;padding-inline:18px;gap:14px }
 ```

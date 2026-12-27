@@ -1,10 +1,10 @@
 # Cable — 面・比率・動きの仕様（STATE OF PLAY v4.3.0）
 
-編み線の上を二つの真鍮の滑車が逆向きに回る。
+二本の張線をまたぐアルミの滑車が移動量に応じて回転する。
 
 ## 面と比率
-編み線の上を二つの真鍮の滑車が逆向きに回る。
-レールは9〜12px、つまみは15〜18pxを中心とする。触れる領域は通常34px、タッチ用44pxを確保する。見た目の太さとヒット領域は分離する。正確な寸法・反射・色・境界・短い変化は下記の固有CSSを正本とし、共有のscrollbar-sculpted.cssも保持する。
+二本の張線をまたぐアルミの滑車が移動量に応じて回転する。
+レールとつまみの線幅は固有CSSに合わせる。中央の印はscroll-jewel.cssの配置とsop-reading-railクラスを保持する。触れる領域は通常34px、タッチ用44pxを確保する。見た目の太さとヒット領域は分離する。正確な寸法・反射・色・境界・短い変化は下記の固有CSSを正本とし、共有のscrollbar-sculpted.cssも保持する。
 
 ## 動きと意味
 スクロール位置とつまみ位置はブラウザーのネイティブスクロールから即時に決まる。表面の変化はスクロール・ドラッグ中に限り、停止すると短く落ち着く。`--sop-scroll-progress`は現在のスクロール位置を0〜1で表す。進捗面を持つスキンだけ`--rail-wake`が正の値となり、前後のレールの色・質感を分ける。これは実際に読んだ内容の履歴や既読確認を表すものではない。
@@ -25,13 +25,14 @@ contentを利用先の内容へ差し替え、制約された高さを持つコ�
 ```css
 @import "../../../shared/scrollbar-sculpted.css";
 @import "../../../shared/scroll-jewel.css";
-.sop-scroll-area.sop-scroll-sculpted.sop-cable{--sop-scroll-width:10px;--sop-handle-width:15px;--rail-radius:8px;--sop-scroll-accent:#c6c4ba;--rail-surface:#333431;--rail-edge:#959a8724;--rail-wake:.45;}
+.sop-scroll-area.sop-scroll-sculpted.sop-cable{--sop-scroll-width:10px;--sop-handle-width:15px;--rail-radius:8px;--sop-scroll-accent:#f0bd91;--rail-surface:#333431;--rail-edge:#959a8724;--rail-wake:.45;}
 
-/* 編み線の上を二つの真鍮の滑車が逆向きに回る */
-.sop-scroll-area.sop-scroll-sculpted.sop-cable > .sop-scroll-rail > .sop-scroll-track{box-shadow:none;border:none;background:linear-gradient(var(--rail-cross),transparent calc(50% - 1px),#87939d55 calc(50% - 1px) calc(50% + 1px),transparent 0)}
-.sop-scroll-area.sop-scroll-sculpted.sop-cable > .sop-scroll-rail > .sop-scroll-track{background:repeating-linear-gradient(35deg,#876449 0 2px,#d9b789 2px 3px,#47372f 3px 5px);border:2px solid #1e1f22}
-.sop-scroll-area.sop-scroll-sculpted.sop-cable > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip{background:#343331;width:23px;height:26px;border-radius:6px;border:1px solid #9d8565}
-.sop-scroll-area.sop-scroll-sculpted.sop-cable > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip::before{width:10px;height:10px;left:1px;top:2px;background:linear-gradient(calc(var(--sop-scroll-progress)*720deg),#efcb8c 43%,#382b20 44% 56%,#c59961 57%);border-radius:50%}
-.sop-scroll-area.sop-scroll-sculpted.sop-cable > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip::after{width:10px;height:10px;right:1px;bottom:2px;background:linear-gradient(calc(var(--sop-scroll-progress)*-720deg),#efcb8c 43%,#382b20 44% 56%,#c59961 57%);border-radius:50%}
-.sop-scroll-area.sop-scroll-sculpted.sop-cable > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle{background:#493f32}
+/* 二本の張線をまたぐアルミの滑車が移動量に応じて回転する */
+.sop-scroll-area.sop-scroll-sculpted.sop-cable > .sop-scroll-rail > .sop-scroll-track { background:linear-gradient(var(--rail-cross),#858681 1px,transparent 1px calc(100% - 1px),#858681 0) }
+.sop-scroll-area.sop-scroll-sculpted.sop-cable > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle { background:linear-gradient(var(--rail-cross),transparent calc(50% - 1.0px),#bebeb4 0 calc(50% + 1.0px),transparent 0) }
+.sop-scroll-area.sop-scroll-sculpted.sop-cable > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip { width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#f7f5e8,#7b8186 45%,#353938 60%,#d0d0cc);box-shadow:0 3px 6px #0008 }
+.sop-scroll-area.sop-scroll-sculpted.sop-cable > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip::before { width:22px;height:22px;background:repeating-conic-gradient(#101315 0 18deg,#9a9b91 18deg 24deg);border-radius:50%;rotate:calc(1turn * var(--sop-scroll-progress)) }
+.sop-scroll-area.sop-scroll-sculpted.sop-cable > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip::after { width:11px;height:11px;background:#ef7034;border-radius:50%;border:3px solid #191d20 }
+
+.sop-scroll-area.sop-scroll-sculpted.sop-cable > .sop-scroll-rail > .sop-scroll-track > .sop-scroll-fill { background:linear-gradient(var(--rail-cross),transparent 40%,var(--sop-scroll-accent) 40% 60%,transparent 60%);opacity:.55 }
 ```

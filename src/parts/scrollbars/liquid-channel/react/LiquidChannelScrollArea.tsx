@@ -3,7 +3,7 @@ import React from 'react';
 import { useKineticScroll, type ScrollAreaProps } from '../../../../shared/use-kinetic-scroll';
 import '../styles.css';
 export type { ScrollAreaProps } from '../../../../shared/use-kinetic-scroll';
-/** 透明な管の中を液体が満たし、つまみを包む二本のメニスカスが伸びて戻る。 */
+/** 水路の反射を絞り、流線の向きに沿って薄緑の滴を引く。 */
 export default function LiquidChannelScrollArea(props: ScrollAreaProps) {
   const { children, orientation = 'vertical', viewportLabel = 'スクロールする内容', scrollbarLabel = 'コンテンツのスクロール位置', onProgressChange: _onProgressChange, className = '', ...attributes } = props;
   const {root, viewportId} = useKineticScroll('liquid',props);

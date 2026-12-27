@@ -3,11 +3,11 @@ import React from 'react';
 import { useScrollArea, type ScrollAreaProps } from '../../../../shared/use-scroll-area';
 import '../styles.css';
 export type { ScrollAreaProps } from '../../../../shared/use-scroll-area';
-/** シャッターの隙間から漏れる光の幅をつかんで広げる。 */
+/** 夕焼け色の光の筋が白いスリットで二つに分かれる。 */
 export default function LightLeakScrollArea(props: ScrollAreaProps) {
   const { children, orientation = 'vertical', viewportLabel = 'スクロールする内容', scrollbarLabel = 'コンテンツのスクロール位置', onProgressChange: _onProgressChange, className = '', ...attributes } = props;
   const {root, viewportId} = useScrollArea(props);
-  return <div {...attributes} ref={root} className={`sop-scroll-area sop-scroll-sculpted sop-light-leak ${className}`} data-orientation={orientation}>
+  return <div {...attributes} ref={root} className={`sop-scroll-area sop-reading-rail sop-scroll-sculpted sop-light-leak ${className}`} data-orientation={orientation}>
     <div className="sop-scroll-viewport" id={viewportId} tabIndex={0} role="region" aria-label={viewportLabel}>
       <div className="sop-scroll-content">{children}</div>
     </div>

@@ -1,5 +1,5 @@
 # Outline Button — 再現と組み込みの仕様
-塗りを抑えた、文脈を選ばないセカンダリー操作。
+細い枠を明るくして暗い背景に埋もれにくくする。
 意図はタイプB（実用重視。寸法・可読性・低い演出量を維持。）です。ギャラリーのカードではなく、このパーツ単体を実装してください。
 
 ## 正本の構造と外観
@@ -14,6 +14,12 @@ markup.htmlおよびReact実装の.sop-action内の順序を保ちます。固�
 
 ## 固有スキンの数値（参照CSS）
 ```css
+@import "../../../shared/action-button-base.css";
+/* Outline Button — B. 塗りを抑えた、文脈を選ばないセカンダリー操作。 */
+
 .sop-action.sop-outline-button{min-width:138px;min-height:46px;padding:12px 19px;border-color:#65717a;background:transparent;color:#d7e1e8;border-radius:6px;}
 .sop-action.sop-outline-button:hover{background:#bccbdd10;border-color:#a1b4bf;}
+
+/* 細い枠を明るくして暗い背景に埋もれにくくする */
+.sop-action.sop-outline-button { border-color:#9da8b6;color:#eef3ff;min-height:44px }
 ```

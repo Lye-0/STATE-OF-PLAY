@@ -1,10 +1,10 @@
 # Lacquer — 面・比率・動きの仕様（STATE OF PLAY v4.3.0）
 
-朱漆の細身の印に金の一文字が回り、開いた範囲を示す。
+墨色の溝に漆塗りの印が滑り、細い金の一文字で読む位置を指す。
 
 ## 面と比率
-朱漆の細身の印に金の一文字が回り、開いた範囲を示す。
-レールは9〜12px、つまみは15〜18pxを中心とする。触れる領域は通常34px、タッチ用44pxを確保する。見た目の太さとヒット領域は分離する。正確な寸法・反射・色・境界・短い変化は下記の固有CSSを正本とし、共有のscrollbar-sculpted.cssも保持する。
+墨色の溝に漆塗りの印が滑り、細い金の一文字で読む位置を指す。
+レールとつまみの線幅は固有CSSに合わせる。中央の印はscroll-jewel.cssの配置とsop-reading-railクラスを保持する。触れる領域は通常34px、タッチ用44pxを確保する。見た目の太さとヒット領域は分離する。正確な寸法・反射・色・境界・短い変化は下記の固有CSSを正本とし、共有のscrollbar-sculpted.cssも保持する。
 
 ## 動きと意味
 スクロール位置とつまみ位置はブラウザーのネイティブスクロールから即時に決まる。表面の変化はスクロール・ドラッグ中に限り、停止すると短く落ち着く。`--sop-scroll-progress`は現在のスクロール位置を0〜1で表す。進捗面を持つスキンだけ`--rail-wake`が正の値となり、前後のレールの色・質感を分ける。これは実際に読んだ内容の履歴や既読確認を表すものではない。
@@ -25,12 +25,12 @@ contentを利用先の内容へ差し替え、制約された高さを持つコ�
 ```css
 @import "../../../shared/scrollbar-sculpted.css";
 @import "../../../shared/scroll-jewel.css";
-.sop-scroll-area.sop-scroll-sculpted.sop-lacquer-scroll{--sop-scroll-width:10px;--sop-handle-width:15px;--sop-scroll-accent:#dcb0ab;--rail-surface:linear-gradient(var(--rail-cross),#181b1d,#313336 48%,#121619);--rail-edge:#ccc8c128;}
+.sop-scroll-area.sop-scroll-sculpted.sop-lacquer-scroll{--sop-scroll-width:10px;--sop-handle-width:15px;--sop-scroll-accent:#f3b57e;--rail-surface:linear-gradient(var(--rail-cross),#181b1d,#313336 48%,#121619);--rail-edge:#ccc8c128;}
 
-/* 朱漆の細身の印に金の一文字が回り、開いた範囲を示す */
-.sop-scroll-area.sop-scroll-sculpted.sop-lacquer-scroll > .sop-scroll-rail > .sop-scroll-track{box-shadow:none;border:none;background:linear-gradient(var(--rail-cross),transparent calc(50% - 1px),#87939d55 calc(50% - 1px) calc(50% + 1px),transparent 0)}
-.sop-scroll-area.sop-scroll-sculpted.sop-lacquer-scroll > .sop-scroll-rail > .sop-scroll-track{background:#412727;border:1px solid #80443c}
-.sop-scroll-area.sop-scroll-sculpted.sop-lacquer-scroll > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle{background:linear-gradient(var(--rail-cross),#662524,#cd5043 35%,#95281f 66%,#4d1516);border-radius:4px}
-.sop-scroll-area.sop-scroll-sculpted.sop-lacquer-scroll > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip{width:20px;height:20px;background:#862416;border:1px solid #ffc38a;border-radius:4px;box-shadow:0 2px 5px #0005}
-.sop-scroll-area.sop-scroll-sculpted.sop-lacquer-scroll > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip::before{width:11px;height:2px;background:#ffcf86;rotate:calc(var(--sop-scroll-progress)*180deg)}
+/* 墨色の溝に漆塗りの印が滑り、細い金の一文字で読む位置を指す */
+.sop-scroll-area.sop-scroll-sculpted.sop-lacquer-scroll > .sop-scroll-rail > .sop-scroll-track { background:#070807;border:1px solid #705a4066 }
+.sop-scroll-area.sop-scroll-sculpted.sop-lacquer-scroll > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle { background:linear-gradient(var(--rail-cross),#501412,#bb3021 35%,#76190c 78%,#3d0d0b);border-radius:5px;box-shadow:inset 0 1px #efab87 }
+.sop-scroll-area.sop-scroll-sculpted.sop-lacquer-scroll > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip { width:24px;height:2px;background:#ffda8a; }
+.sop-scroll-area.sop-scroll-sculpted.sop-lacquer-scroll > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip::before { width:6px;height:6px;background:#ffda8a;rotate:45deg;left:0 }
+.sop-scroll-area.sop-lacquer-scroll[data-orientation=horizontal] > .sop-scroll-rail .sop-scroll-grip { rotate:-90deg }
 ```

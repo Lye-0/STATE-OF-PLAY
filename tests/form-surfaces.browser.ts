@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import {build} from 'vite';
 import {chromium} from 'playwright';
 
-const parts = ['popups','scrollbars','checkboxes','radios','accordions'].flatMap(category =>
+const parts = ['buttons','links','popups','scrollbars','checkboxes','radios','accordions'].flatMap(category =>
   fs.readdirSync('src/parts/'+category).map(id => category+'/'+id));
 const directory = '.test-output/form-surfaces';
 fs.mkdirSync(directory, {recursive:true});
@@ -41,7 +41,42 @@ try {
     await host.evaluate(e=>e.hidden=false);
     const overflow=await host.evaluate(e=>e.scrollWidth-e.clientWidth);
     assert.ok(overflow<=1,id+' exceeds its host by '+overflow);
-    if(id.startsWith('checkboxes/')){
+    if(id.startsWith('buttons/') || id.startsWith('links/')){
+      const action=host.locator('button,a').first();
+      const button=id.startsWith('buttons/');
+      if(!button) assert.ok(await action.getAttribute('href'),id);
+      await action.evaluate(el=>{
+        el.addEventListener('click',event=>{
+          event.preventDefault();
+          el.dataset.activations=String(Number(el.dataset.activations || 0)+1);
+        });
+      });
+      await action.tap();
+      await action.press('Enter');
+      assert.equal(await action.getAttribute('data-activations'),'2',id);
+      if(button){
+        const busy=(value:boolean)=>host.evaluate((node,loading)=>{
+          (node as HTMLElement & {api:{setLoading(value:boolean):void}}).api.setLoading(loading);
+        },value);
+        const size=()=>action.evaluate(el=>[el.offsetWidth,el.offsetHeight]);
+        const initial=await size();
+        await busy(true);
+        await action.evaluate(el=>el.click());
+        assert.equal(await action.getAttribute('data-activations'),'2',id);
+        assert.deepEqual(await size(),initial,id+' loading');
+        await busy(false);
+        await action.press('Space');
+        assert.equal(await action.getAttribute('data-activations'),'3',id);
+      }
+      const fits=await action.evaluate(el=>{
+        el.style.maxWidth='225px';
+        const label=el.querySelector('.sop-action-label,.sop-link-label')!;
+        label.textContent='プロジェクトの設定と共有範囲をもう一度確認する';
+        const frame=el.getBoundingClientRect(), text=label.getBoundingClientRect();
+        return text.left>=frame.left-1 && text.right<=frame.right+1 && text.bottom<=frame.bottom+1;
+      });
+      assert.ok(fits,id+' long label');
+    }else if(id.startsWith('checkboxes/')){
       const input=host.locator('input[type=checkbox]');
       const start=await input.isChecked();
       await host.locator('label').first().tap();
@@ -121,5 +156,5 @@ try {
     await host.evaluate(e=>e.hidden=true);
   }
   assert.deepEqual(errors,[]);
-  console.log('PASS',parts.length,'form, dialog and scrollbar demos at 320px');
+  console.log('PASS',parts.length,'action, link, form, dialog and scrollbar demos at 320px');
 }finally{await browser.close()}

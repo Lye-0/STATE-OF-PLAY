@@ -1,28 +1,7 @@
 @import "../../../shared/action-button-base.css";
-/* サテンの左右の折り輪を小さな巻き結びへつなぎ、中央の平たい帯へ文字を置く。ホバーでは輪がしなり、本文面の色と位置は変わらない。 */
-.sop-action.sop-satin-runner-button{position:relative;isolation:isolate;display:inline-grid;grid-template-columns:minmax(0,1fr) 20px;align-items:center;justify-content:center;gap:18px;min-height:72px;min-width:200px;max-width:100%;padding:23px 30px;border:0;border-radius:3px;background:transparent;color:var(--button-ink,#293b49);font:600 14px/1.4 system-ui;letter-spacing:.025em;box-shadow:none;overflow:visible;transform:none;--sop-action-accent:#90b9df}
-.sop-action.sop-satin-runner-button,.sop-action.sop-satin-runner-button *,.sop-action.sop-satin-runner-button *::before,.sop-action.sop-satin-runner-button *::after{box-sizing:border-box}
-.sop-action.sop-satin-runner-button .sop-action-art{position:absolute;inset:0;z-index:0;overflow:visible;pointer-events:none;opacity:1}
-.sop-action.sop-satin-runner-button .sop-action-art i{position:absolute;display:block;pointer-events:none;transition:transform .5s cubic-bezier(.22,.8,.2,1),background-position .5s,border-radius .5s}
-.sop-action.sop-satin-runner-button .sop-action-art i::before,.sop-action.sop-satin-runner-button .sop-action-art i::after{content:"";position:absolute;pointer-events:none}
-.sop-action.sop-satin-runner-button .sop-action-label{position:relative;grid-column:1;grid-row:1;z-index:2;min-width:0;padding:0;background:none;overflow-wrap:anywhere}
-.sop-action.sop-satin-runner-button .sop-action-icon{position:relative;grid-column:2;grid-row:1;z-index:2;width:20px;height:20px;margin:0;transform:none}
-.sop-action.sop-satin-runner-button .sop-action-spinner{position:relative;right:auto;top:auto;grid-column:2;grid-row:1;justify-self:center;z-index:3}
-.sop-action.sop-satin-runner-button:not(:disabled):not([aria-disabled=true]):is(:hover,:active){transform:none}
-.sop-action.sop-satin-runner-button[aria-busy=true] .sop-action-art{opacity:1}
-.sop-action.sop-satin-runner-button:focus-visible{outline:2px solid var(--sop-focus,#90b9df);outline-offset:4px}
-.sop-action.sop-satin-runner-button:disabled,.sop-action.sop-satin-runner-button[aria-disabled=true]:not([aria-busy=true]){opacity:.48;cursor:not-allowed}
-
-.sop-action.sop-satin-runner-button{min-height:82px;padding:26px 44px;--button-ink:#46334f}
-.sop-action.sop-satin-runner-button .sop-action-art i:first-child{inset:12px 25px;background:#d8cbdc;border-block:1px solid #bba7c1;border-radius:1px;box-shadow:0 2px #987ca4}
-.sop-action.sop-satin-runner-button .sop-action-art i:nth-child(2),.sop-action.sop-satin-runner-button .sop-action-art i:nth-child(3){top:17px;bottom:17px;width:37px;border:8px solid #967da4;border-radius:60% 35% 35% 60%;border-left-color:#c8b4d1;box-shadow:inset 1px 1px #735c80;transform-origin:right center}
-.sop-action.sop-satin-runner-button .sop-action-art i:nth-child(2){left:0}.sop-action.sop-satin-runner-button .sop-action-art i:nth-child(3){right:0;border-radius:35% 60% 60% 35%;border-left-color:#967da4;border-right-color:#c8b4d1;transform-origin:left center}
-.sop-action.sop-satin-runner-button .sop-action-art i:nth-child(4),.sop-action.sop-satin-runner-button .sop-action-art i:nth-child(5){top:15px;bottom:15px;width:11px;background:linear-gradient(90deg,#b29abe,#e2d4e5,#a58aae);border-inline:1px solid #a78aaf;z-index:1}
-.sop-action.sop-satin-runner-button .sop-action-art i:nth-child(4){left:24px;transform:skewY(9deg)}.sop-action.sop-satin-runner-button .sop-action-art i:nth-child(5){right:24px;transform:skewY(-9deg)}
-.sop-action.sop-satin-runner-button .sop-action-art i:nth-child(6){left:44px;right:44px;top:20px;height:1px;background:#eee5ee88}
-.sop-action.sop-satin-runner-button:not(:disabled):not([aria-disabled=true]):is(:hover,:focus-visible,:active) .sop-action-art i:nth-child(2),.sop-action.sop-satin-runner-button:not(:disabled):not([aria-disabled=true]):is(:hover,:focus-visible,:active) .sop-action-art i:nth-child(3){transform:scaleX(.88)}
-
-@media(prefers-reduced-motion:reduce){.sop-action.sop-satin-runner-button,.sop-action.sop-satin-runner-button *,.sop-action.sop-satin-runner-button::before,.sop-action.sop-satin-runner-button::after,.sop-action.sop-satin-runner-button *::before,.sop-action.sop-satin-runner-button *::after{transition:none!important;animation:none!important}}
-@media(forced-colors:active){.sop-action.sop-satin-runner-button{color:ButtonText;background:ButtonFace;border:1px solid ButtonText;box-shadow:none}.sop-action.sop-satin-runner-button .sop-action-art,.sop-action.sop-satin-runner-button::before,.sop-action.sop-satin-runner-button::after{display:none}.sop-action.sop-satin-runner-button:focus-visible{outline-color:Highlight}}
-
-@media(forced-colors:active){.sop-action.sop-satin-runner-button .sop-action-spinner{border-right-style:none}}
+/* サテンのハイライトが押す位置まで流れて小さな結び目になる */
+.sop-action.sop-satin-runner-button { background:linear-gradient(105deg,#5b2850,#8d416b,#532849);color:#ffeff6;border-radius:48px;border:1px solid #ecabc866 }
+.sop-action.sop-satin-runner-button .sop-action-icon { color:#ffd5e2 }
+.sop-action.sop-satin-runner-button .sop-action-art::before { content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 34%,#ffc7df44 48%,transparent 62%);translate:-50%;transition:translate .6s }
+.sop-action.sop-satin-runner-button:enabled:not([aria-disabled=true]):is(:hover,:focus-visible) .sop-action-art::before { translate:40% }
+.sop-action.sop-satin-runner-button:enabled:not([aria-disabled=true]):is(:hover,:focus-visible) .sop-action-icon { transform:rotate(-15deg) scale(1.18) }

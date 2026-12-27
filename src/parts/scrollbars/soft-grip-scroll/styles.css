@@ -10,3 +10,12 @@
 /* 指掛かりの浮き出しを押した時に浅くする */
 .sop-scroll-area.sop-soft-grip-scroll > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle{transition:box-shadow .2s}
 .sop-scroll-area.sop-soft-grip-scroll[data-scrolling=true] > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle{box-shadow:inset 0 1px 4px #13202e44}
+
+/* 柔らかい青の持ち手が押下時にわずかに締まる */
+.sop-scroll-area.sop-soft-grip-scroll { --sop-handle-width:10px;--sop-scroll-thumb:#c4d7ff }
+.sop-scroll-area.sop-soft-grip-scroll > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle { transition:scale .26s ease,filter .2s }
+@media(prefers-reduced-motion:no-preference){
+.sop-scroll-area.sop-soft-grip-scroll > .sop-scroll-rail:is(:hover,:focus-visible) > .sop-scroll-thumb > .sop-scroll-handle { scale:1.24 1 }
+.sop-scroll-area.sop-soft-grip-scroll[data-orientation=horizontal] > .sop-scroll-rail:is(:hover,:focus-visible) > .sop-scroll-thumb > .sop-scroll-handle { scale:1 1.24 }
+.sop-scroll-area.sop-soft-grip-scroll[data-orientation][data-dragging=true] > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle { scale:.96 }
+}

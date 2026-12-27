@@ -6,3 +6,6 @@
 .sop-link.sop-destination-link:focus-visible,.sop-link.sop-destination-link :is(button,input,a):focus-visible{outline:2px solid var(--sop-focus,#b8dacb);outline-offset:4px}
 
 .sop-link.sop-destination-link[data-sop-paused] *,.sop-link.sop-destination-link[data-paused=true] *,.sop-link.sop-destination-link[data-wb-paused=true] *{animation-play-state:paused!important;transition:none!important}
+
+/* 行き先と矢印の間を自然に広げる */
+.sop-link.sop-destination-link { width:100%;max-width:17rem;justify-content:space-between;gap:16px }

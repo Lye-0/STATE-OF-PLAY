@@ -6,3 +6,6 @@
 @media(prefers-reduced-motion:reduce){.sop-link.sop-clear-destination-link,.sop-link.sop-clear-destination-link *,.sop-link.sop-clear-destination-link::before,.sop-link.sop-clear-destination-link::after,.sop-link.sop-clear-destination-link *::before,.sop-link.sop-clear-destination-link *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 .sop-link.sop-clear-destination-link[data-sop-paused] *,.sop-link.sop-clear-destination-link[data-paused=true] *,.sop-link.sop-clear-destination-link[data-motion-running=false] *,.sop-link.sop-clear-destination-link[data-wb-paused=true] *{animation-play-state:paused!important}
 @media(forced-colors:active){.sop-link.sop-clear-destination-link{color:CanvasText;background:Canvas;border:1px solid CanvasText;box-shadow:none}.sop-link.sop-clear-destination-link :is(button,input,textarea,select,a){color:ButtonText;border-color:ButtonText;box-shadow:none}}
+
+/* 明るい背景と短い行き先の間に余白を確保する */
+.sop-link.sop-clear-destination-link { border-radius:6px;gap:15px;padding-inline:16px }

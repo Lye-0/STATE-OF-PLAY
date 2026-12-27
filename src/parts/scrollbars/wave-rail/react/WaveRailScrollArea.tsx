@@ -3,7 +3,7 @@ import React from 'react';
 import { useKineticScroll, type ScrollAreaProps } from '../../../../shared/use-kinetic-scroll';
 import '../styles.css';
 export type { ScrollAreaProps } from '../../../../shared/use-kinetic-scroll';
-/** 四本の張った線がつまみ付近で波打つ。速く動かすほど振幅が増え、止めると収束する。 */
+/** 波の山に沿う一枚の青い曲面を軽く光らせる。 */
 export default function WaveRailScrollArea(props: ScrollAreaProps) {
   const { children, orientation = 'vertical', viewportLabel = 'スクロールする内容', scrollbarLabel = 'コンテンツのスクロール位置', onProgressChange: _onProgressChange, className = '', ...attributes } = props;
   const {root, viewportId} = useKineticScroll('wave',props);

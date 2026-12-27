@@ -3,11 +3,11 @@ import React from 'react';
 import { useScrollArea, type ScrollAreaProps } from '../../../../shared/use-scroll-area';
 import '../styles.css';
 export type { ScrollAreaProps } from '../../../../shared/use-scroll-area';
-/** 炭の割れ目を進む熾火がドラッグで二つの火花を放つ。 */
+/** 橙の残光を引く彗星が夜の点列を渡る。 */
 export default function EmberRailScrollArea(props: ScrollAreaProps) {
   const { children, orientation = 'vertical', viewportLabel = 'スクロールする内容', scrollbarLabel = 'コンテンツのスクロール位置', onProgressChange: _onProgressChange, className = '', ...attributes } = props;
   const {root, viewportId} = useScrollArea(props);
-  return <div {...attributes} ref={root} className={`sop-scroll-area sop-scroll-sculpted sop-ember-rail ${className}`} data-orientation={orientation}>
+  return <div {...attributes} ref={root} className={`sop-scroll-area sop-reading-rail sop-scroll-sculpted sop-ember-rail ${className}`} data-orientation={orientation}>
     <div className="sop-scroll-viewport" id={viewportId} tabIndex={0} role="region" aria-label={viewportLabel}>
       <div className="sop-scroll-content">{children}</div>
     </div>

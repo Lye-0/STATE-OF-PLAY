@@ -1,10 +1,10 @@
 # Moiré Rail — 面・比率・動きの仕様（STATE OF PLAY v4.3.0）
 
-二層の細線が読み進める角度に合わせて干渉する。
+二層の細密な斜線が重なる箇所だけ波打つように明暗が動く。
 
 ## 面と比率
-二層の細線が読み進める角度に合わせて干渉する。
-レールは9〜12px、つまみは15〜18pxを中心とする。触れる領域は通常34px、タッチ用44pxを確保する。見た目の太さとヒット領域は分離する。正確な寸法・反射・色・境界・短い変化は下記の固有CSSを正本とし、共有のscrollbar-sculpted.cssも保持する。
+二層の細密な斜線が重なる箇所だけ波打つように明暗が動く。
+レールとつまみの線幅は固有CSSに合わせる。中央の印はscroll-jewel.cssの配置とsop-reading-railクラスを保持する。触れる領域は通常34px、タッチ用44pxを確保する。見た目の太さとヒット領域は分離する。正確な寸法・反射・色・境界・短い変化は下記の固有CSSを正本とし、共有のscrollbar-sculpted.cssも保持する。
 
 ## 動きと意味
 スクロール位置とつまみ位置はブラウザーのネイティブスクロールから即時に決まる。表面の変化はスクロール・ドラッグ中に限り、停止すると短く落ち着く。`--sop-scroll-progress`は現在のスクロール位置を0〜1で表す。進捗面を持つスキンだけ`--rail-wake`が正の値となり、前後のレールの色・質感を分ける。これは実際に読んだ内容の履歴や既読確認を表すものではない。
@@ -25,11 +25,13 @@ contentを利用先の内容へ差し替え、制約された高さを持つコ�
 ```css
 @import "../../../shared/scrollbar-sculpted.css";
 @import "../../../shared/scroll-jewel.css";
-.sop-scroll-area.sop-scroll-sculpted.sop-moire-rail{--sop-scroll-width:11px;--sop-handle-width:16px;--rail-radius:7px;--sop-scroll-accent:#c4ccd4;--rail-surface:#24282d;--rail-edge:#c2ced02c;}
+.sop-scroll-area.sop-scroll-sculpted.sop-moire-rail{--sop-scroll-width:11px;--sop-handle-width:16px;--rail-radius:7px;--sop-scroll-accent:#e4cfff;--rail-surface:#24282d;--rail-edge:#c2ced02c;}
 
-/* 二層の細線が読み進める角度に合わせて干渉する */
-.sop-scroll-area.sop-scroll-sculpted.sop-moire-rail > .sop-scroll-rail > .sop-scroll-track{box-shadow:none;border:none;background:linear-gradient(var(--rail-cross),transparent calc(50% - 1px),#87939d55 calc(50% - 1px) calc(50% + 1px),transparent 0)}
-.sop-scroll-area.sop-scroll-sculpted.sop-moire-rail > .sop-scroll-rail > .sop-scroll-track{background:repeating-linear-gradient(var(--rail-along),#939ba2 0 1px,transparent 1px 4px)}
-.sop-scroll-area.sop-scroll-sculpted.sop-moire-rail > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip{width:24px;height:24px;border:1px solid #dbd6ff;background:repeating-linear-gradient(calc(30deg + 110deg * var(--sop-scroll-progress)),#c7b6ff 0 1px,transparent 1px 3px),repeating-linear-gradient(30deg,#d5daff 0 1px,#201d31 1px 3px)}
-.sop-scroll-area.sop-scroll-sculpted.sop-moire-rail > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle{background:#211e32;border:1px solid #a696d980}
+/* 二層の細密な斜線が重なる箇所だけ波打つように明暗が動く */
+.sop-scroll-area.sop-scroll-sculpted.sop-moire-rail > .sop-scroll-rail > .sop-scroll-track { background:repeating-linear-gradient(135deg,#a690c7 0 1px,transparent 1px 4px);border-radius:0 }
+.sop-scroll-area.sop-scroll-sculpted.sop-moire-rail > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle { background:repeating-linear-gradient(147deg,#e1bbff 0 2px,#17122099 2px 4px);border-radius:3px }
+.sop-scroll-area.sop-scroll-sculpted.sop-moire-rail > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip { width:24px;height:4px;background:#ebdcff;border-radius:4px }
+.sop-scroll-area.sop-scroll-sculpted.sop-moire-rail > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip::before { width:42%;height:1px;background:#fff9 }
+.sop-scroll-area.sop-scroll-sculpted.sop-moire-rail > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip { box-shadow:0 2px 5px #06091466 }
+.sop-scroll-area.sop-moire-rail[data-orientation=horizontal] > .sop-scroll-rail .sop-scroll-grip { rotate:-90deg }
 ```

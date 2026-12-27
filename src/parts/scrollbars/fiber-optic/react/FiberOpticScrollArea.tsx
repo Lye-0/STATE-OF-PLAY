@@ -3,7 +3,7 @@ import React from 'react';
 import { useKineticScroll, type ScrollAreaProps } from '../../../../shared/use-kinetic-scroll';
 import '../styles.css';
 export type { ScrollAreaProps } from '../../../../shared/use-kinetic-scroll';
-/** 七本の細い光路が束になり、動かした瞬間だけ光の粒が順番に走り抜ける。 */
+/** 光ファイバーの束を青い光の芯へ絞る。 */
 export default function FiberOpticScrollArea(props: ScrollAreaProps) {
   const { children, orientation = 'vertical', viewportLabel = 'スクロールする内容', scrollbarLabel = 'コンテンツのスクロール位置', onProgressChange: _onProgressChange, className = '', ...attributes } = props;
   const {root, viewportId} = useKineticScroll('fiber',props);

@@ -6,3 +6,7 @@
 .sop-scroll-area.sop-kinetic-scroll.sop-paper-tear > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle{border-radius:1px;box-shadow:inset 3px 0 4px #59422649}
 .sop-scroll-area.sop-kinetic-scroll.sop-paper-tear > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip{opacity:0;transition:opacity .2s}
 .sop-scroll-area.sop-kinetic-scroll.sop-paper-tear > .sop-scroll-rail:is(:hover,:focus-visible) > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip{opacity:.85}
+
+/* 破れ目の両側から紙色を拾い折り返しだけを明るく残す */
+.sop-scroll-area.sop-paper-tear.sop-kinetic-scroll > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle { background:linear-gradient(120deg,#eace9a,#fff4db 52%,#bf9e6b 53%,#e8cea2);border-radius:2px;border:0;box-shadow:0 0 calc(2px + var(--kin-energy)*9px) #cba57360 }
+.sop-scroll-area.sop-paper-tear.sop-kinetic-scroll > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle::before { display:none }

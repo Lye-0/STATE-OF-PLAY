@@ -3,11 +3,11 @@ import React from 'react';
 import { useScrollArea, type ScrollAreaProps } from '../../../../shared/use-scroll-area';
 import '../styles.css';
 export type { ScrollAreaProps } from '../../../../shared/use-scroll-area';
-/** 蛍光体の走査線がポインターの下で長く光る。 */
+/** オシロスコープの方眼を薄緑の走査線が横切る。 */
 export default function PhosphorScrollArea(props: ScrollAreaProps) {
   const { children, orientation = 'vertical', viewportLabel = 'スクロールする内容', scrollbarLabel = 'コンテンツのスクロール位置', onProgressChange: _onProgressChange, className = '', ...attributes } = props;
   const {root, viewportId} = useScrollArea(props);
-  return <div {...attributes} ref={root} className={`sop-scroll-area sop-scroll-sculpted sop-phosphor ${className}`} data-orientation={orientation}>
+  return <div {...attributes} ref={root} className={`sop-scroll-area sop-reading-rail sop-scroll-sculpted sop-phosphor ${className}`} data-orientation={orientation}>
     <div className="sop-scroll-viewport" id={viewportId} tabIndex={0} role="region" aria-label={viewportLabel}>
       <div className="sop-scroll-content">{children}</div>
     </div>

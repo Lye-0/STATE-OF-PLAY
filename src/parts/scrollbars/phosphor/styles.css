@@ -1,9 +1,10 @@
 @import "../../../shared/scrollbar-sculpted.css";
 @import "../../../shared/scroll-jewel.css";
-.sop-scroll-area.sop-scroll-sculpted.sop-phosphor{--sop-scroll-width:10px;--sop-handle-width:15px;--rail-radius:7px;--sop-scroll-accent:#b7d2b4;--rail-edge:#809d8040;--rail-wake:.8;--rail-surface:#19261a;}
+.sop-scroll-area.sop-scroll-sculpted.sop-phosphor{--sop-scroll-width:10px;--sop-handle-width:15px;--rail-radius:7px;--sop-scroll-accent:#96ffcd;--rail-edge:#809d8040;--rail-wake:.8;--rail-surface:#19261a;}
 
-/* 蛍光体の走査線がポインターの下で長く光る */
-.sop-scroll-area.sop-scroll-sculpted.sop-phosphor > .sop-scroll-rail > .sop-scroll-track{box-shadow:none;border:none;background:linear-gradient(var(--rail-cross),transparent calc(50% - 1px),#87939d55 calc(50% - 1px) calc(50% + 1px),transparent 0)}
-.sop-scroll-area.sop-scroll-sculpted.sop-phosphor > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip{height:3px;width:18px;background:#8effbc;box-shadow:0 0 9px #49eba8}
-.sop-scroll-area.sop-scroll-sculpted.sop-phosphor > .sop-scroll-rail:is(:hover,:focus-visible) .sop-scroll-grip{scale:1.65 1}
-.sop-scroll-area.sop-scroll-sculpted.sop-phosphor > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle{background:repeating-linear-gradient(var(--rail-along),#7afbb3a6 0 1px,transparent 1px 4px);mask:linear-gradient(var(--rail-along),transparent,#000 40% 60%,transparent);overflow:visible}
+/* オシロスコープの方眼を薄緑の走査線が横切る */
+.sop-scroll-area.sop-scroll-sculpted.sop-phosphor > .sop-scroll-rail > .sop-scroll-track { background:repeating-linear-gradient(var(--rail-along),#87f6be55 0 1px,transparent 1px 9px),#12332c;border-radius:0 }
+.sop-scroll-area.sop-scroll-sculpted.sop-phosphor > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle { background:linear-gradient(var(--rail-along),transparent,#70faca66 50%,transparent) }
+.sop-scroll-area.sop-scroll-sculpted.sop-phosphor > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip { width:29px;height:2px;background:#caffef;box-shadow:0 0 8px #10ffae }
+.sop-scroll-area.sop-scroll-sculpted.sop-phosphor > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip::before { width:8px;height:8px;background:#142922;border:1px solid #caffef;rotate:45deg }
+.sop-scroll-area.sop-phosphor[data-orientation=horizontal] > .sop-scroll-rail .sop-scroll-grip { rotate:-90deg }

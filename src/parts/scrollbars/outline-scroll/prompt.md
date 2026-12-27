@@ -1,6 +1,6 @@
 # Outline Scroll — 再現仕様
 
-余白を邪魔せず、輪郭だけで位置を知らせる。
+輪郭の中心を空けて背後の線を読めるようにする。
 
 タイプB: 控えめな装飾と実用性を優先する。粒子や常時光るループを追加しない。
 
@@ -29,4 +29,13 @@
 .sop-scroll-area.sop-outline-scroll > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle{transition:background-color .24s}
 .sop-scroll-area.sop-outline-scroll > .sop-scroll-rail:is(:hover,:focus-visible) .sop-scroll-handle{background-color:#b9d0df38}
 .sop-scroll-area.sop-outline-scroll[data-scrolling=true] > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle{background-color:#b9d0df38}
+
+/* 輪郭の中心を空けて背後の線を読めるようにする */
+.sop-scroll-area.sop-outline-scroll { --sop-handle-width:9px;--sop-scroll-thumb:#99bfc6 }
+.sop-scroll-area.sop-outline-scroll > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle { transition:scale .26s ease,filter .2s }
+@media(prefers-reduced-motion:no-preference){
+.sop-scroll-area.sop-outline-scroll > .sop-scroll-rail:is(:hover,:focus-visible) > .sop-scroll-thumb > .sop-scroll-handle { scale:1.24 1 }
+.sop-scroll-area.sop-outline-scroll[data-orientation=horizontal] > .sop-scroll-rail:is(:hover,:focus-visible) > .sop-scroll-thumb > .sop-scroll-handle { scale:1 1.24 }
+.sop-scroll-area.sop-outline-scroll[data-orientation][data-dragging=true] > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle { scale:.96 }
+}
 ```

@@ -1,30 +1,7 @@
 @import "../../../shared/action-button-base.css";
-/* 固定した銀青の押し面の下で、二つの折返しが中央の深い稜へ集まる。外側の端より中央が下へ出るV字の輪郭を作り、文字面を動かさず両側の折り面だけを反らせる。 */
-.sop-action.sop-inverted-ridge-button{position:relative;isolation:isolate;display:inline-grid;grid-template-columns:minmax(0,1fr) 20px;align-items:center;justify-content:center;gap:18px;min-height:72px;min-width:200px;max-width:100%;padding:23px 30px;border:0;border-radius:3px;background:transparent;color:var(--button-ink,#293b49);font:600 14px/1.4 system-ui;letter-spacing:.025em;box-shadow:none;overflow:visible;transform:none;--sop-action-accent:#90b9df}
-.sop-action.sop-inverted-ridge-button,.sop-action.sop-inverted-ridge-button *,.sop-action.sop-inverted-ridge-button *::before,.sop-action.sop-inverted-ridge-button *::after{box-sizing:border-box}
-.sop-action.sop-inverted-ridge-button .sop-action-art{position:absolute;inset:0;z-index:0;overflow:visible;pointer-events:none;opacity:1}
-.sop-action.sop-inverted-ridge-button .sop-action-art i{position:absolute;display:block;pointer-events:none;transition:transform .5s cubic-bezier(.22,.8,.2,1),background-position .5s,border-radius .5s}
-.sop-action.sop-inverted-ridge-button .sop-action-art i::before,.sop-action.sop-inverted-ridge-button .sop-action-art i::after{content:"";position:absolute;pointer-events:none}
-.sop-action.sop-inverted-ridge-button .sop-action-label{position:relative;grid-column:1;grid-row:1;z-index:2;min-width:0;padding:0;background:none;overflow-wrap:anywhere}
-.sop-action.sop-inverted-ridge-button .sop-action-icon{position:relative;grid-column:2;grid-row:1;z-index:2;width:20px;height:20px;margin:0;transform:none}
-.sop-action.sop-inverted-ridge-button .sop-action-spinner{position:relative;right:auto;top:auto;grid-column:2;grid-row:1;justify-self:center;z-index:3}
-.sop-action.sop-inverted-ridge-button:not(:disabled):not([aria-disabled=true]):is(:hover,:active){transform:none}
-.sop-action.sop-inverted-ridge-button[aria-busy=true] .sop-action-art{opacity:1}
-.sop-action.sop-inverted-ridge-button:focus-visible{outline:2px solid var(--sop-focus,#90b9df);outline-offset:4px}
-.sop-action.sop-inverted-ridge-button:disabled,.sop-action.sop-inverted-ridge-button[aria-disabled=true]:not([aria-busy=true]){opacity:.48;cursor:not-allowed}
-
-.sop-action.sop-inverted-ridge-button{min-height:92px;padding-bottom:48px;--button-ink:#2c3b47}
-.sop-action.sop-inverted-ridge-button .sop-action-art i:first-child{inset:0 0 28px;background:#dce5eb;border:1px solid #9cabb4;border-radius:3px 3px 1px 1px;z-index:1}
-.sop-action.sop-inverted-ridge-button .sop-action-art i:nth-child(2),.sop-action.sop-inverted-ridge-button .sop-action-art i:nth-child(3){bottom:0;width:50%;height:32px;border-bottom:1px solid #7e674c}
-.sop-action.sop-inverted-ridge-button .sop-action-art i:nth-child(2){left:0;background:linear-gradient(140deg,#c5a877,#8b7554);clip-path:polygon(0 0,100% 0,100% 100%,0 35%);transform-origin:right center}
-.sop-action.sop-inverted-ridge-button .sop-action-art i:nth-child(3){right:0;background:linear-gradient(40deg,#cfb98b,#a58c68);clip-path:polygon(0 0,100% 0,100% 35%,0 100%);transform-origin:left center}
-.sop-action.sop-inverted-ridge-button .sop-action-art i:nth-child(4){left:0;right:0;bottom:28px;height:1px;background:#dfebef;z-index:2}
-.sop-action.sop-inverted-ridge-button .sop-action-art i:nth-child(5){left:calc(50% - .5px);bottom:0;width:1px;height:28px;background:#806b50;z-index:1}
-.sop-action.sop-inverted-ridge-button .sop-action-art i:nth-child(6){display:none}
-.sop-action.sop-inverted-ridge-button:not(:disabled):not([aria-disabled=true]):is(:hover,:focus-visible,:active) .sop-action-art i:nth-child(2){transform:perspective(280px) rotateY(-18deg)}
-.sop-action.sop-inverted-ridge-button:not(:disabled):not([aria-disabled=true]):is(:hover,:focus-visible,:active) .sop-action-art i:nth-child(3){transform:perspective(280px) rotateY(18deg)}
-
-@media(prefers-reduced-motion:reduce){.sop-action.sop-inverted-ridge-button,.sop-action.sop-inverted-ridge-button *,.sop-action.sop-inverted-ridge-button::before,.sop-action.sop-inverted-ridge-button::after,.sop-action.sop-inverted-ridge-button *::before,.sop-action.sop-inverted-ridge-button *::after{transition:none!important;animation:none!important}}
-@media(forced-colors:active){.sop-action.sop-inverted-ridge-button{color:ButtonText;background:ButtonFace;border:1px solid ButtonText;box-shadow:none}.sop-action.sop-inverted-ridge-button .sop-action-art,.sop-action.sop-inverted-ridge-button::before,.sop-action.sop-inverted-ridge-button::after{display:none}.sop-action.sop-inverted-ridge-button:focus-visible{outline-color:Highlight}}
-
-@media(forced-colors:active){.sop-action.sop-inverted-ridge-button .sop-action-spinner{border-right-style:none}}
+/* 折れ目が中央から沈み、受け皿に矢印が降りる */
+.sop-action.sop-inverted-ridge-button { background:#e7ebff;color:#151e53;border:none;border-radius:18px;box-shadow:0 5px #8d97db }
+.sop-action.sop-inverted-ridge-button .sop-action-art::before { content:"";position:absolute;inset:0;background:#b9c2ff;clip-path:polygon(0 93%,50% 82%,100% 93%,100% 100%,0 100%);transition:clip-path .45s }
+.sop-action.sop-inverted-ridge-button:enabled:not([aria-disabled=true]):is(:hover,:focus-visible) .sop-action-art::before { clip-path:polygon(0 76%,50% 98%,100% 76%,100% 100%,0 100%) }
+.sop-action.sop-inverted-ridge-button:enabled:not([aria-disabled=true]):is(:hover,:focus-visible) .sop-action-icon { transform:translateY(3px) }
+.sop-action.sop-inverted-ridge-button:active { box-shadow:0 1px #8d97db }

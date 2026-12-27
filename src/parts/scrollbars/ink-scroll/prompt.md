@@ -1,6 +1,6 @@
 # Ink Scroll — 再現仕様
 
-白いページを引き締める、明快なモノクローム。
+白い余白とインク色の境界をはっきり保つ。
 
 タイプB: 控えめな装飾と実用性を優先する。粒子や常時光るループを追加しない。
 
@@ -27,4 +27,13 @@
 /* 明るい紙面の線幅と黒いインクの重さを分ける */
 .sop-scroll-area.sop-ink-scroll > .sop-scroll-rail > .sop-scroll-track{background:#b9bcb4}
 .sop-scroll-area.sop-ink-scroll > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle{background:#202824;border-radius:3px}
+
+/* 白い余白とインク色の境界をはっきり保つ */
+.sop-scroll-area.sop-ink-scroll { --sop-handle-width:6px;--sop-scroll-thumb:#47525b }
+.sop-scroll-area.sop-ink-scroll > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle { transition:scale .26s ease,filter .2s }
+@media(prefers-reduced-motion:no-preference){
+.sop-scroll-area.sop-ink-scroll > .sop-scroll-rail:is(:hover,:focus-visible) > .sop-scroll-thumb > .sop-scroll-handle { scale:1.24 1 }
+.sop-scroll-area.sop-ink-scroll[data-orientation=horizontal] > .sop-scroll-rail:is(:hover,:focus-visible) > .sop-scroll-thumb > .sop-scroll-handle { scale:1 1.24 }
+.sop-scroll-area.sop-ink-scroll[data-orientation][data-dragging=true] > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle { scale:.96 }
+}
 ```

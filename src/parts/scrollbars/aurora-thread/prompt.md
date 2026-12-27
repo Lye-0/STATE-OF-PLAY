@@ -1,10 +1,10 @@
 # Aurora Thread — 面・比率・動きの仕様（STATE OF PLAY v4.3.0）
 
-極光の細い帯が透き通る菱形に集まり、角度に応じて色を変える。
+二色の光が交差するガラスの帯を引くと極光の色の境目が移る。
 
 ## 面と比率
-極光の細い帯が透き通る菱形に集まり、角度に応じて色を変える。
-レールは9〜12px、つまみは15〜18pxを中心とする。触れる領域は通常34px、タッチ用44pxを確保する。見た目の太さとヒット領域は分離する。正確な寸法・反射・色・境界・短い変化は下記の固有CSSを正本とし、共有のscrollbar-sculpted.cssも保持する。
+二色の光が交差するガラスの帯を引くと極光の色の境目が移る。
+レールとつまみの線幅は固有CSSに合わせる。中央の印はscroll-jewel.cssの配置とsop-reading-railクラスを保持する。触れる領域は通常34px、タッチ用44pxを確保する。見た目の太さとヒット領域は分離する。正確な寸法・反射・色・境界・短い変化は下記の固有CSSを正本とし、共有のscrollbar-sculpted.cssも保持する。
 
 ## 動きと意味
 スクロール位置とつまみ位置はブラウザーのネイティブスクロールから即時に決まる。表面の変化はスクロール・ドラッグ中に限り、停止すると短く落ち着く。`--sop-scroll-progress`は現在のスクロール位置を0〜1で表す。進捗面を持つスキンだけ`--rail-wake`が正の値となり、前後のレールの色・質感を分ける。これは実際に読んだ内容の履歴や既読確認を表すものではない。
@@ -25,13 +25,14 @@ contentを利用先の内容へ差し替え、制約された高さを持つコ�
 ```css
 @import "../../../shared/scrollbar-sculpted.css";
 @import "../../../shared/scroll-jewel.css";
-.sop-scroll-area.sop-scroll-sculpted.sop-aurora-thread{--sop-scroll-width:11px;--sop-handle-width:16px;--sop-scroll-accent:#b9d3db;--rail-wake:.75;--rail-surface:#b5c8d011;--rail-edge:#bccbd327;}
+.sop-scroll-area.sop-scroll-sculpted.sop-aurora-thread{--sop-scroll-width:11px;--sop-handle-width:16px;--sop-scroll-accent:#91e8f4;--rail-wake:.75;--rail-surface:#b5c8d011;--rail-edge:#bccbd327;}
 
-/* 極光の細い帯が透き通る菱形に集まり、角度に応じて色を変える */
-.sop-scroll-area.sop-scroll-sculpted.sop-aurora-thread > .sop-scroll-rail > .sop-scroll-track{box-shadow:none;border:none;background:linear-gradient(var(--rail-cross),transparent calc(50% - 1px),#87939d55 calc(50% - 1px) calc(50% + 1px),transparent 0)}
-.sop-scroll-area.sop-scroll-sculpted.sop-aurora-thread > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip{border-radius:5px;rotate:45deg;background:conic-gradient(from calc(var(--sop-scroll-progress)*320deg),#d3fffd,#7875db,#e6c6ff,#53d9b6,#d3fffd);box-shadow:0 0 11px #99e7fd60}
-.sop-scroll-area.sop-scroll-sculpted.sop-aurora-thread > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip::before{inset:4px;border:1px solid white;border-radius:3px}
-.sop-scroll-area.sop-scroll-sculpted.sop-aurora-thread > .sop-scroll-rail > .sop-scroll-track > .sop-scroll-fill{background:linear-gradient(var(--rail-along),#94fac6,#a88cf9)}
-.sop-scroll-area.sop-scroll-sculpted.sop-aurora-thread > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle{background:none}
-.sop-scroll-area.sop-scroll-sculpted.sop-aurora-thread[data-orientation=horizontal] > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip{rotate:45deg}
+/* 二色の光が交差するガラスの帯を引くと極光の色の境目が移る */
+.sop-scroll-area.sop-scroll-sculpted.sop-aurora-thread > .sop-scroll-rail > .sop-scroll-track { background:linear-gradient(var(--rail-along),#b7ffe880,#8f78ff66,#ff9cdb22);inline-size:3px }
+.sop-scroll-area.sop-scroll-sculpted.sop-aurora-thread > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle { background:linear-gradient(var(--rail-along),#cdffe9,#55efde,#7975ff,#efaeff,#cdffe9) 50% var(--sop-scroll-percent)/100% 200%;box-shadow:0 0 14px #8bbfff40;border-radius:12px }
+.sop-scroll-area.sop-scroll-sculpted.sop-aurora-thread > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip { width:26px;height:8px;border-radius:12px;background:#ecffffaa;border:1px solid white;box-shadow:0 2px 8px #39335766 }
+.sop-scroll-area.sop-scroll-sculpted.sop-aurora-thread[data-orientation=horizontal] > .sop-scroll-rail > .sop-scroll-track { inline-size:100%;block-size:3px }
+.sop-scroll-area.sop-scroll-sculpted.sop-aurora-thread > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip::before { width:42%;height:1px;background:#fff9 }
+.sop-scroll-area.sop-scroll-sculpted.sop-aurora-thread[data-orientation=horizontal] > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle { background-size:200% 100%;background-position:var(--sop-scroll-percent) center }
+.sop-scroll-area.sop-aurora-thread[data-orientation=horizontal] > .sop-scroll-rail .sop-scroll-grip { rotate:-90deg }
 ```

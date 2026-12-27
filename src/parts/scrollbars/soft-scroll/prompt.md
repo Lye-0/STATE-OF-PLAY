@@ -1,6 +1,6 @@
 # Soft Scroll — 再現仕様
 
-穏やかな丸みと、ほんの少しの立体感。
+本文に沿う藤色のつまみに柔らかな膨らみをつける。
 
 タイプB: 控えめな装飾と実用性を優先する。粒子や常時光るループを追加しない。
 
@@ -27,4 +27,13 @@
 
 /* 柔らかい輪郭を保ち操作時の存在感を補う */
 .sop-scroll-area.sop-soft-scroll > .sop-scroll-rail:is(:hover,:focus-visible) .sop-scroll-handle{box-shadow:0 0 0 3px #99aeca2a}
+
+/* 本文に沿う藤色のつまみに柔らかな膨らみをつける */
+.sop-scroll-area.sop-soft-scroll { --sop-handle-width:8px;--sop-scroll-thumb:#d9c8e6 }
+.sop-scroll-area.sop-soft-scroll > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle { transition:scale .26s ease,filter .2s }
+@media(prefers-reduced-motion:no-preference){
+.sop-scroll-area.sop-soft-scroll > .sop-scroll-rail:is(:hover,:focus-visible) > .sop-scroll-thumb > .sop-scroll-handle { scale:1.24 1 }
+.sop-scroll-area.sop-soft-scroll[data-orientation=horizontal] > .sop-scroll-rail:is(:hover,:focus-visible) > .sop-scroll-thumb > .sop-scroll-handle { scale:1 1.24 }
+.sop-scroll-area.sop-soft-scroll[data-orientation][data-dragging=true] > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle { scale:.96 }
+}
 ```

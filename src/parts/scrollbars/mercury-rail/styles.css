@@ -8,3 +8,7 @@
 .sop-scroll-area.sop-kinetic-scroll.sop-mercury-rail > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle{background:linear-gradient(125deg,#697b86,#effefe 27%,#35464b 43%,#c1d8db 51%,#54676d 64%,#fff);border-radius:50%}
 .sop-scroll-area.sop-kinetic-scroll.sop-mercury-rail > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip{opacity:0;transition:opacity .2s}
 .sop-scroll-area.sop-kinetic-scroll.sop-mercury-rail > .sop-scroll-rail:is(:hover,:focus-visible) > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip{opacity:.85}
+
+/* 鏡面の反射を細くし水銀の輪郭を際立たせる */
+.sop-scroll-area.sop-mercury-rail.sop-kinetic-scroll > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle { background:linear-gradient(135deg,#354052,#f7ffff 30%,#4e5f74 46%,#161e2d 56%,#dfeefa 83%,#495367);border-radius:50%;border:0;box-shadow:0 0 calc(2px + var(--kin-energy)*9px) #95adcb60 }
+.sop-scroll-area.sop-mercury-rail.sop-kinetic-scroll > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle::before { display:none }

@@ -1,5 +1,5 @@
 # Solid Button — 再現と組み込みの仕様
-穏やかなインディゴ。画面の主要操作を明確に。
+白文字と青のコントラストを高め主操作を強調する。
 意図はタイプB（実用重視。寸法・可読性・低い演出量を維持。）です。ギャラリーのカードではなく、このパーツ単体を実装してください。
 
 ## 正本の構造と外観
@@ -14,6 +14,12 @@ markup.htmlおよびReact実装の.sop-action内の順序を保ちます。固�
 
 ## 固有スキンの数値（参照CSS）
 ```css
+@import "../../../shared/action-button-base.css";
+/* Solid Button — B. 穏やかなインディゴ。画面の主要操作を明確に。 */
+
 .sop-action.sop-solid-button{min-width:142px;min-height:46px;padding:12px 21px;background:#4d62bb;border-color:#768adb;border-radius:6px;color:#fff;box-shadow:0 1px 2px #0002;}
 .sop-action.sop-solid-button:hover{background:#5c72ce;}
+
+/* 白文字と青のコントラストを高め主操作を強調する */
+.sop-action.sop-solid-button { background:#384abe;border-color:#5b6add;color:#fff }
 ```

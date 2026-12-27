@@ -1,6 +1,6 @@
 # Minimal Scroll — 再現仕様
 
-細く、見つけやすく。日常の画面になじむニュートラルな一本。
+余計な境界を置かず指先の接近で幅を広げる。
 
 タイプB: 控えめな装飾と実用性を優先する。粒子や常時光るループを追加しない。
 
@@ -28,4 +28,13 @@
 .sop-scroll-area.sop-minimal-scroll > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle{opacity:.72;transition:opacity .18s}
 .sop-scroll-area.sop-minimal-scroll > .sop-scroll-rail:is(:hover,:focus-visible) .sop-scroll-handle{opacity:1}
 .sop-scroll-area.sop-minimal-scroll[data-scrolling=true] > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle{opacity:1}
+
+/* 余計な境界を置かず指先の接近で幅を広げる */
+.sop-scroll-area.sop-minimal-scroll { --sop-handle-width:5px;--sop-scroll-thumb:#c9cbd0 }
+.sop-scroll-area.sop-minimal-scroll > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle { transition:scale .26s ease,filter .2s }
+@media(prefers-reduced-motion:no-preference){
+.sop-scroll-area.sop-minimal-scroll > .sop-scroll-rail:is(:hover,:focus-visible) > .sop-scroll-thumb > .sop-scroll-handle { scale:1.24 1 }
+.sop-scroll-area.sop-minimal-scroll[data-orientation=horizontal] > .sop-scroll-rail:is(:hover,:focus-visible) > .sop-scroll-thumb > .sop-scroll-handle { scale:1 1.24 }
+.sop-scroll-area.sop-minimal-scroll[data-orientation][data-dragging=true] > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle { scale:.96 }
+}
 ```

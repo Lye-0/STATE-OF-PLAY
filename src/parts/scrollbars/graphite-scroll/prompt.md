@@ -1,6 +1,6 @@
 # Graphite Scroll — 再現仕様
 
-ダークな管理画面に似合う、精密なマットグレー。
+黒鉛の軸に明度差をつけて暗い本文でも見失いにくくする。
 
 タイプB: 控えめな装飾と実用性を優先する。粒子や常時光るループを追加しない。
 
@@ -31,4 +31,13 @@
 .sop-scroll-area.sop-graphite-scroll[data-orientation=horizontal] > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle{scale:1 .7}
 .sop-scroll-area.sop-graphite-scroll > .sop-scroll-rail:is(:hover,:focus-visible) .sop-scroll-handle{scale:1}
 .sop-scroll-area.sop-graphite-scroll[data-scrolling=true] > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle{scale:1}
+
+/* 黒鉛の軸に明度差をつけて暗い本文でも見失いにくくする */
+.sop-scroll-area.sop-graphite-scroll { --sop-handle-width:8px;--sop-scroll-thumb:#aeb2b5 }
+.sop-scroll-area.sop-graphite-scroll > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle { transition:scale .26s ease,filter .2s }
+@media(prefers-reduced-motion:no-preference){
+.sop-scroll-area.sop-graphite-scroll > .sop-scroll-rail:is(:hover,:focus-visible) > .sop-scroll-thumb > .sop-scroll-handle { scale:1.24 1 }
+.sop-scroll-area.sop-graphite-scroll[data-orientation=horizontal] > .sop-scroll-rail:is(:hover,:focus-visible) > .sop-scroll-thumb > .sop-scroll-handle { scale:1 1.24 }
+.sop-scroll-area.sop-graphite-scroll[data-orientation][data-dragging=true] > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle { scale:.96 }
+}
 ```

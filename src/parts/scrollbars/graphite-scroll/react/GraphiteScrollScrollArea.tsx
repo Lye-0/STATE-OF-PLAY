@@ -3,7 +3,7 @@ import React from 'react';
 import { useScrollArea, type ScrollAreaProps } from '../../../../shared/use-scroll-area';
 import '../styles.css';
 export type { ScrollAreaProps } from '../../../../shared/use-scroll-area';
-/** ダークな管理画面に似合う、精密なマットグレー。 Native scroll content with a skinned, proportional rail. */
+/** 黒鉛の軸に明度差をつけて暗い本文でも見失いにくくする。 Native scroll content with a skinned, proportional rail. */
 export default function GraphiteScrollScrollArea(props: ScrollAreaProps) {
   const { children, orientation = 'vertical', viewportLabel = 'スクロールする内容', scrollbarLabel = 'コンテンツのスクロール位置', onProgressChange: _onProgressChange, className = '', ...attributes } = props;
   const {root, viewportId} = useScrollArea(props);

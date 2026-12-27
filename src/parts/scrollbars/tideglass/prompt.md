@@ -1,10 +1,10 @@
 # Tideglass — 面・比率・動きの仕様（STATE OF PLAY v4.3.0）
 
-砂時計の上下に残る砂の量が読み進めた割合に連動する。
+上下の砂が読み進めた量に合わせて入れ替わる真鍮の砂時計。
 
 ## 面と比率
-砂時計の上下に残る砂の量が読み進めた割合に連動する。
-レールは9〜12px、つまみは15〜18pxを中心とする。触れる領域は通常34px、タッチ用44pxを確保する。見た目の太さとヒット領域は分離する。正確な寸法・反射・色・境界・短い変化は下記の固有CSSを正本とし、共有のscrollbar-sculpted.cssも保持する。
+上下の砂が読み進めた量に合わせて入れ替わる真鍮の砂時計。
+レールとつまみの線幅は固有CSSに合わせる。中央の印はscroll-jewel.cssの配置とsop-reading-railクラスを保持する。触れる領域は通常34px、タッチ用44pxを確保する。見た目の太さとヒット領域は分離する。正確な寸法・反射・色・境界・短い変化は下記の固有CSSを正本とし、共有のscrollbar-sculpted.cssも保持する。
 
 ## 動きと意味
 スクロール位置とつまみ位置はブラウザーのネイティブスクロールから即時に決まる。表面の変化はスクロール・ドラッグ中に限り、停止すると短く落ち着く。`--sop-scroll-progress`は現在のスクロール位置を0〜1で表す。進捗面を持つスキンだけ`--rail-wake`が正の値となり、前後のレールの色・質感を分ける。これは実際に読んだ内容の履歴や既読確認を表すものではない。
@@ -25,11 +25,15 @@ contentを利用先の内容へ差し替え、制約された高さを持つコ�
 ```css
 @import "../../../shared/scrollbar-sculpted.css";
 @import "../../../shared/scroll-jewel.css";
-.sop-scroll-area.sop-scroll-sculpted.sop-tideglass{--sop-scroll-width:12px;--sop-handle-width:17px;--sop-scroll-accent:#9ac5d2;--rail-surface:linear-gradient(var(--rail-cross),#99c7d319,#b9d3e80a 70%,#c7dee525);--rail-edge:#b7d0d12b;--rail-wake:.6;}
+.sop-scroll-area.sop-scroll-sculpted.sop-tideglass{--sop-scroll-width:12px;--sop-handle-width:17px;--sop-scroll-accent:#fcdda0;--rail-surface:linear-gradient(var(--rail-cross),#99c7d319,#b9d3e80a 70%,#c7dee525);--rail-edge:#b7d0d12b;--rail-wake:.6;}
 
-/* 砂時計の上下に残る砂の量が読み進めた割合に連動する */
-.sop-scroll-area.sop-scroll-sculpted.sop-tideglass > .sop-scroll-rail > .sop-scroll-track{box-shadow:none;border:none;background:linear-gradient(var(--rail-cross),transparent calc(50% - 1px),#87939d55 calc(50% - 1px) calc(50% + 1px),transparent 0)}
-.sop-scroll-area.sop-scroll-sculpted.sop-tideglass > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip{width:21px;height:25px;border-radius:2px;clip-path:polygon(0 0,100% 0,56% 50%,100% 100%,0 100%,44% 50%);background:linear-gradient(#e8bc73,#e8bc73) bottom/100% var(--sop-scroll-percent) no-repeat,#44505a;border-block:2px solid #f5e3be}
-.sop-scroll-area.sop-scroll-sculpted.sop-tideglass > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip::before{background:#fff2cd;width:100%;height:46%;top:0;scale:1 calc(1 - var(--sop-scroll-progress));transform-origin:bottom}
-.sop-scroll-area.sop-scroll-sculpted.sop-tideglass > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle{background:none}
+/* 上下の砂が読み進めた量に合わせて入れ替わる真鍮の砂時計 */
+.sop-scroll-area.sop-scroll-sculpted.sop-tideglass > .sop-scroll-rail > .sop-scroll-track { background:linear-gradient(var(--rail-cross),transparent 45%,#89909777 45% 55%,transparent 55%) }
+.sop-scroll-area.sop-scroll-sculpted.sop-tideglass > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle { background:linear-gradient(var(--rail-cross),transparent calc(50% - 1.5px),#ecc9a7 0 calc(50% + 1.5px),transparent 0) }
+.sop-scroll-area.sop-scroll-sculpted.sop-tideglass > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip { width:22px;height:28px;background:linear-gradient(90deg,#292420,#423622,#292420);border-block:2px solid #fcdda0 }
+.sop-scroll-area.sop-scroll-sculpted.sop-tideglass > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip::before { width:18px;height:12px;background:#ffce78;top:0;clip-path:polygon(0 0,100% 0,50% 100%);scale:1 calc(1 - var(--sop-scroll-progress));transform-origin:bottom }
+.sop-scroll-area.sop-scroll-sculpted.sop-tideglass > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip::after { width:18px;height:12px;background:#ffce78;bottom:0;clip-path:polygon(0 100%,100% 100%,50% 0);scale:1 var(--sop-scroll-progress);transform-origin:bottom }
+.sop-scroll-area.sop-scroll-sculpted.sop-tideglass > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip { box-shadow:0 2px 5px #06091466 }
+
+.sop-scroll-area.sop-scroll-sculpted.sop-tideglass > .sop-scroll-rail > .sop-scroll-track > .sop-scroll-fill { background:linear-gradient(var(--rail-cross),transparent 40%,var(--sop-scroll-accent) 40% 60%,transparent 60%);opacity:.55 }
 ```

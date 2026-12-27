@@ -6,3 +6,7 @@
 .sop-scroll-area.sop-kinetic-scroll.sop-wave-rail > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle{background:linear-gradient(115deg,#135775,#46b5ce 45%,#d7ffff 50%,#207796 64%);border-radius:65% 35%}
 .sop-scroll-area.sop-kinetic-scroll.sop-wave-rail > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip{opacity:0;transition:opacity .2s}
 .sop-scroll-area.sop-kinetic-scroll.sop-wave-rail > .sop-scroll-rail:is(:hover,:focus-visible) > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip{opacity:.85}
+
+/* 波の山に沿う一枚の青い曲面を軽く光らせる */
+.sop-scroll-area.sop-wave-rail.sop-kinetic-scroll > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle { background:linear-gradient(145deg,#87efef,#4c9fd5);border-radius:100% 20% 100% 20%;border:0;box-shadow:0 0 calc(2px + var(--kin-energy)*9px) #4c9fd560 }
+.sop-scroll-area.sop-wave-rail.sop-kinetic-scroll > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle::before { display:none }

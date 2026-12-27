@@ -7,3 +7,7 @@
 .sop-scroll-area.sop-kinetic-scroll.sop-magnetic-field-rail > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip{opacity:0;transition:opacity .2s}
 .sop-scroll-area.sop-kinetic-scroll.sop-magnetic-field-rail > .sop-scroll-rail:is(:hover,:focus-visible) > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip{opacity:.85}
 .sop-scroll-area.sop-kinetic-scroll.sop-magnetic-field-rail[data-orientation=horizontal] > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle{background:linear-gradient(90deg,#e5836d 0 43%,#ede9df 43% 57%,#74a8d6 57%)}
+
+/* 二極の磁石が作る場に合わせ端面を珊瑚色に揃える */
+.sop-scroll-area.sop-magnetic-field-rail.sop-kinetic-scroll > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle { background:linear-gradient(#ff875f 43%,#1e2026 43% 57%,#89ccff 57%);border-radius:50px;border:0;box-shadow:0 0 calc(2px + var(--kin-energy)*9px) #fa836060 }
+.sop-scroll-area.sop-magnetic-field-rail.sop-kinetic-scroll > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle::before { display:none }

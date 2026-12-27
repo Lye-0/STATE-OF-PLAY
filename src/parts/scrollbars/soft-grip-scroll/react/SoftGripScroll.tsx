@@ -3,7 +3,7 @@ import React from 'react';
 import { useScrollArea, type ScrollAreaProps } from '../../../../shared/use-scroll-area';
 import '../styles.css';
 export type { ScrollAreaProps } from '../../../../shared/use-scroll-area';
-/** つまみの中央にだけ低い溝を付け、触れる場所を伝える。 Native scroll content with a skinned, proportional rail. */
+/** 柔らかい青の持ち手が押下時にわずかに締まる。 Native scroll content with a skinned, proportional rail. */
 export default function SoftGripScroll(props: ScrollAreaProps) {
   const { children, orientation = 'vertical', viewportLabel = 'スクロールする内容', scrollbarLabel = 'コンテンツのスクロール位置', onProgressChange: _onProgressChange, className = '', ...attributes } = props;
   const {root, viewportId} = useScrollArea(props);

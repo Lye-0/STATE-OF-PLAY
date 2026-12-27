@@ -6,3 +6,7 @@
 .sop-scroll-area.sop-kinetic-scroll.sop-depth-tunnel > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle{border-radius:3px;background:repeating-radial-gradient(ellipse,#11192c 0 3px,#6586c5 4px,#243454 5px 7px)}
 .sop-scroll-area.sop-kinetic-scroll.sop-depth-tunnel > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip{opacity:0;transition:opacity .2s}
 .sop-scroll-area.sop-kinetic-scroll.sop-depth-tunnel > .sop-scroll-rail:is(:hover,:focus-visible) > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip{opacity:.85}
+
+/* トンネルの奥行きに合わせて小さな窓を二重の紫の枠で囲う */
+.sop-scroll-area.sop-depth-tunnel.sop-kinetic-scroll > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle { background:radial-gradient(ellipse,#111223 34%,#9384f6 36%,#312c58 42%);border-radius:4px;border:0;box-shadow:0 0 calc(2px + var(--kin-energy)*9px) #9384f660 }
+.sop-scroll-area.sop-depth-tunnel.sop-kinetic-scroll > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle::before { display:none }

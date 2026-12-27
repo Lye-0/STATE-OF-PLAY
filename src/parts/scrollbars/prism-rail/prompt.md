@@ -1,10 +1,10 @@
 # Prism Rail — 面・比率・動きの仕様（STATE OF PLAY v4.3.0）
 
-三角のプリズムに光が入り、虹色の反射面が滑る。
+分光した色の帯から透明な三角形が現在の色を拾う。
 
 ## 面と比率
-三角のプリズムに光が入り、虹色の反射面が滑る。
-レールは9〜12px、つまみは15〜18pxを中心とする。触れる領域は通常34px、タッチ用44pxを確保する。見た目の太さとヒット領域は分離する。正確な寸法・反射・色・境界・短い変化は下記の固有CSSを正本とし、共有のscrollbar-sculpted.cssも保持する。
+分光した色の帯から透明な三角形が現在の色を拾う。
+レールとつまみの線幅は固有CSSに合わせる。中央の印はscroll-jewel.cssの配置とsop-reading-railクラスを保持する。触れる領域は通常34px、タッチ用44pxを確保する。見た目の太さとヒット領域は分離する。正確な寸法・反射・色・境界・短い変化は下記の固有CSSを正本とし、共有のscrollbar-sculpted.cssも保持する。
 
 ## 動きと意味
 スクロール位置とつまみ位置はブラウザーのネイティブスクロールから即時に決まる。表面の変化はスクロール・ドラッグ中に限り、停止すると短く落ち着く。`--sop-scroll-progress`は現在のスクロール位置を0〜1で表す。進捗面を持つスキンだけ`--rail-wake`が正の値となり、前後のレールの色・質感を分ける。これは実際に読んだ内容の履歴や既読確認を表すものではない。
@@ -25,11 +25,13 @@ contentを利用先の内容へ差し替え、制約された高さを持つコ�
 ```css
 @import "../../../shared/scrollbar-sculpted.css";
 @import "../../../shared/scroll-jewel.css";
-.sop-scroll-area.sop-scroll-sculpted.sop-prism-rail{--sop-scroll-width:10px;--sop-handle-width:17px;--rail-radius:4px;--sop-scroll-accent:#d1c7e5;--rail-edge:#cfc3e330;--rail-surface:linear-gradient(var(--rail-cross),#b4bac820,#19212924,#ccbdd526);}
+.sop-scroll-area.sop-scroll-sculpted.sop-prism-rail{--sop-scroll-width:10px;--sop-handle-width:17px;--rail-radius:4px;--sop-scroll-accent:#f8a6e2;--rail-edge:#cfc3e330;--rail-surface:linear-gradient(var(--rail-cross),#b4bac820,#19212924,#ccbdd526);}
 
-/* 三角のプリズムに光が入り、虹色の反射面が滑る */
-.sop-scroll-area.sop-scroll-sculpted.sop-prism-rail > .sop-scroll-rail > .sop-scroll-track{box-shadow:none;border:none;background:linear-gradient(var(--rail-cross),transparent calc(50% - 1px),#87939d55 calc(50% - 1px) calc(50% + 1px),transparent 0)}
-.sop-scroll-area.sop-scroll-sculpted.sop-prism-rail > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip{width:25px;height:23px;border-radius:0;clip-path:polygon(50% 0,100% 100%,0 100%);background:conic-gradient(from calc(360deg * var(--sop-scroll-progress)),#fce6af,#ffa9c6,#97aafd,#66ead7,#fce6af)}
-.sop-scroll-area.sop-scroll-sculpted.sop-prism-rail > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip::before{width:10px;height:10px;top:9px;background:#30253d;clip-path:inherit}
-.sop-scroll-area.sop-scroll-sculpted.sop-prism-rail > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle{background:none}
+/* 分光した色の帯から透明な三角形が現在の色を拾う */
+.sop-scroll-area.sop-scroll-sculpted.sop-prism-rail > .sop-scroll-rail > .sop-scroll-track { background:linear-gradient(var(--rail-along),#ff9e71,#ffe57d,#57eacd,#8487ff,#ff93ee);inline-size:4px }
+.sop-scroll-area.sop-scroll-sculpted.sop-prism-rail > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle { background:linear-gradient(var(--rail-cross),transparent calc(50% - 4.0px),#eef5fe88 0 calc(50% + 4.0px),transparent 0) }
+.sop-scroll-area.sop-scroll-sculpted.sop-prism-rail > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip { width:28px;height:24px;background:hsl(calc(20 + 290 * var(--sop-scroll-progress)) 86% 74%);clip-path:polygon(50% 0,100% 100%,0 100%) }
+.sop-scroll-area.sop-scroll-sculpted.sop-prism-rail > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip::before { width:16px;height:14px;background:#1a1924;top:7px;clip-path:inherit }
+.sop-scroll-area.sop-scroll-sculpted.sop-prism-rail[data-orientation=horizontal] > .sop-scroll-rail > .sop-scroll-track { inline-size:100%;block-size:4px }
+.sop-scroll-area.sop-scroll-sculpted.sop-prism-rail > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip { box-shadow:0 2px 5px #06091466 }
 ```

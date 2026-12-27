@@ -6,3 +6,7 @@
 .sop-scroll-area.sop-kinetic-scroll.sop-mechanical-shutter > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle{background:repeating-linear-gradient(#555b5c 0 1px,#c7cbbe 1px 3px,#929585 3px 5px);border-radius:4px}
 .sop-scroll-area.sop-kinetic-scroll.sop-mechanical-shutter > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip{opacity:0;transition:opacity .2s}
 .sop-scroll-area.sop-kinetic-scroll.sop-mechanical-shutter > .sop-scroll-rail:is(:hover,:focus-visible) > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip{opacity:.85}
+
+/* シャッターの羽根に合わせて短い横縞を刻んだ金属板を引く */
+.sop-scroll-area.sop-mechanical-shutter.sop-kinetic-scroll > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle { background:repeating-linear-gradient(#ddd6c1 0 2px,#514d42 2px 4px);border-radius:3px;border:0;box-shadow:0 0 calc(2px + var(--kin-energy)*9px) #b1986e60 }
+.sop-scroll-area.sop-mechanical-shutter.sop-kinetic-scroll > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle::before { display:none }

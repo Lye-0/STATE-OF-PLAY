@@ -6,3 +6,7 @@
 .sop-scroll-area.sop-kinetic-scroll.sop-living-rail > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle{background:linear-gradient(90deg,#257262,#84c79a 47%,#e4f4b9 50%,#4e9566 54%,#234338);border-radius:100% 0 100% 0}
 .sop-scroll-area.sop-kinetic-scroll.sop-living-rail > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip{opacity:0;transition:opacity .2s}
 .sop-scroll-area.sop-kinetic-scroll.sop-living-rail > .sop-scroll-rail:is(:hover,:focus-visible) > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip{opacity:.85}
+
+/* 葉脈の中央に若草色の葉を一枚だけ重ねる */
+.sop-scroll-area.sop-living-rail.sop-kinetic-scroll > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle { background:linear-gradient(145deg,#d1e991,#669961);border-radius:100% 0 100% 0;border:0;box-shadow:0 0 calc(2px + var(--kin-energy)*9px) #66996160 }
+.sop-scroll-area.sop-living-rail.sop-kinetic-scroll > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle::before { display:none }

@@ -1,28 +1,8 @@
 @import "../../../shared/action-button-base.css";
-/* 明るい押し面の下で、三つの銅の歯が銀青のレールへ噛み合う。支持柱と歯を別の素材に分け、処理中もラベルの背面は暗くならない。 */
-.sop-action.sop-ratchet-face-button{position:relative;isolation:isolate;display:inline-grid;grid-template-columns:minmax(0,1fr) 20px;align-items:center;justify-content:center;gap:18px;min-height:72px;min-width:200px;max-width:100%;padding:23px 30px;border:0;border-radius:3px;background:transparent;color:var(--button-ink,#293b49);font:600 14px/1.4 system-ui;letter-spacing:.025em;box-shadow:none;overflow:visible;transform:none;--sop-action-accent:#90b9df}
-.sop-action.sop-ratchet-face-button,.sop-action.sop-ratchet-face-button *,.sop-action.sop-ratchet-face-button *::before,.sop-action.sop-ratchet-face-button *::after{box-sizing:border-box}
-.sop-action.sop-ratchet-face-button .sop-action-art{position:absolute;inset:0;z-index:0;overflow:visible;pointer-events:none;opacity:1}
-.sop-action.sop-ratchet-face-button .sop-action-art i{position:absolute;display:block;pointer-events:none;transition:transform .5s cubic-bezier(.22,.8,.2,1),background-position .5s,border-radius .5s}
-.sop-action.sop-ratchet-face-button .sop-action-art i::before,.sop-action.sop-ratchet-face-button .sop-action-art i::after{content:"";position:absolute;pointer-events:none}
-.sop-action.sop-ratchet-face-button .sop-action-label{position:relative;grid-column:1;grid-row:1;z-index:2;min-width:0;padding:0;background:none;overflow-wrap:anywhere}
-.sop-action.sop-ratchet-face-button .sop-action-icon{position:relative;grid-column:2;grid-row:1;z-index:2;width:20px;height:20px;margin:0;transform:none}
-.sop-action.sop-ratchet-face-button .sop-action-spinner{position:relative;right:auto;top:auto;grid-column:2;grid-row:1;justify-self:center;z-index:3}
-.sop-action.sop-ratchet-face-button:not(:disabled):not([aria-disabled=true]):is(:hover,:active){transform:none}
-.sop-action.sop-ratchet-face-button[aria-busy=true] .sop-action-art{opacity:1}
-.sop-action.sop-ratchet-face-button:focus-visible{outline:2px solid var(--sop-focus,#90b9df);outline-offset:4px}
-.sop-action.sop-ratchet-face-button:disabled,.sop-action.sop-ratchet-face-button[aria-disabled=true]:not([aria-busy=true]){opacity:.48;cursor:not-allowed}
-
-.sop-action.sop-ratchet-face-button{padding-bottom:30px;--button-ink:#293744}
-.sop-action.sop-ratchet-face-button .sop-action-art i:first-child{inset:0 7px 10px;background:#e2e8eb;border:1px solid #9babb4;border-radius:3px}
-.sop-action.sop-ratchet-face-button .sop-action-art i:nth-child(2){left:3px;right:3px;bottom:0;height:10px;border-block:1px solid #9ab1bf;background:#4e6a7d;border-radius:2px}
-.sop-action.sop-ratchet-face-button .sop-action-art i:nth-child(3){left:22px;right:22px;bottom:7px;height:8px;background:#c7a36e;clip-path:polygon(0 0,100% 0,100% 2px,85% 2px,85% 100%,75% 100%,75% 2px,55% 2px,55% 100%,45% 100%,45% 2px,25% 2px,25% 100%,15% 100%,15% 2px,0 2px)}
-.sop-action.sop-ratchet-face-button .sop-action-art i:nth-child(4),.sop-action.sop-ratchet-face-button .sop-action-art i:nth-child(5){top:16px;bottom:0;width:4px;background:#728da0;border:1px solid #99adba;border-radius:2px}
-.sop-action.sop-ratchet-face-button .sop-action-art i:nth-child(4){left:0}.sop-action.sop-ratchet-face-button .sop-action-art i:nth-child(5){right:0}
-.sop-action.sop-ratchet-face-button .sop-action-art i:nth-child(6){display:none}
-.sop-action.sop-ratchet-face-button:not(:disabled):not([aria-disabled=true]):is(:hover,:focus-visible,:active) .sop-action-art i:nth-child(3){transform:translateY(3px)}
-
-@media(prefers-reduced-motion:reduce){.sop-action.sop-ratchet-face-button,.sop-action.sop-ratchet-face-button *,.sop-action.sop-ratchet-face-button::before,.sop-action.sop-ratchet-face-button::after,.sop-action.sop-ratchet-face-button *::before,.sop-action.sop-ratchet-face-button *::after{transition:none!important;animation:none!important}}
-@media(forced-colors:active){.sop-action.sop-ratchet-face-button{color:ButtonText;background:ButtonFace;border:1px solid ButtonText;box-shadow:none}.sop-action.sop-ratchet-face-button .sop-action-art,.sop-action.sop-ratchet-face-button::before,.sop-action.sop-ratchet-face-button::after{display:none}.sop-action.sop-ratchet-face-button:focus-visible{outline-color:Highlight}}
-
-@media(forced-colors:active){.sop-action.sop-ratchet-face-button .sop-action-spinner{border-right-style:none}}
+/* 回転目盛りが一段進み、朱の指針が角度を示す */
+.sop-action.sop-ratchet-face-button { background:#242629;color:#fffbec;border-radius:12px;border-color:#494b4c;padding-left:70px }
+.sop-action.sop-ratchet-face-button .sop-action-icon { color:#ff794b }
+.sop-action.sop-ratchet-face-button .sop-action-art::before { content:"";position:absolute;width:38px;height:38px;left:14px;top:calc(50% - 19px);background:repeating-conic-gradient(#bbb 0 3deg,transparent 3deg 18deg);border-radius:50%;mask:radial-gradient(transparent 49%,#000 50%) }
+.sop-action.sop-ratchet-face-button .sop-action-art::after { content:"";position:absolute;width:3px;height:13px;left:32px;top:calc(50% - 13px);background:#ff7446;transform-origin:bottom;rotate:-54deg;transition:rotate .42s }
+.sop-action.sop-ratchet-face-button:enabled:not([aria-disabled=true]):is(:hover,:focus-visible) .sop-action-art::after { rotate:36deg }
+.sop-action.sop-ratchet-face-button:enabled:active .sop-action-art::after { rotate:90deg }

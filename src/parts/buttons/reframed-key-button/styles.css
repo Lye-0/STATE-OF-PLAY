@@ -1,28 +1,12 @@
 @import "../../../shared/action-button-base.css";
-/* 一枚の均一な操作面を、左右の角張ったクランプで挟む。顎だけが内へ進み、処理中も中央の面を分割せずラベルとアイコンの位置を保つ。 */
-.sop-action.sop-reframed-key-button{position:relative;isolation:isolate;display:inline-grid;grid-template-columns:minmax(0,1fr) 20px;align-items:center;justify-content:center;gap:18px;min-height:72px;min-width:200px;max-width:100%;padding:23px 30px;border:0;border-radius:3px;background:transparent;color:var(--button-ink,#293b49);font:600 14px/1.4 system-ui;letter-spacing:.025em;box-shadow:none;overflow:visible;transform:none;--sop-action-accent:#90b9df}
-.sop-action.sop-reframed-key-button,.sop-action.sop-reframed-key-button *,.sop-action.sop-reframed-key-button *::before,.sop-action.sop-reframed-key-button *::after{box-sizing:border-box}
-.sop-action.sop-reframed-key-button .sop-action-art{position:absolute;inset:0;z-index:0;overflow:visible;pointer-events:none;opacity:1}
-.sop-action.sop-reframed-key-button .sop-action-art i{position:absolute;display:block;pointer-events:none;transition:transform .5s cubic-bezier(.22,.8,.2,1),background-position .5s,border-radius .5s}
-.sop-action.sop-reframed-key-button .sop-action-art i::before,.sop-action.sop-reframed-key-button .sop-action-art i::after{content:"";position:absolute;pointer-events:none}
-.sop-action.sop-reframed-key-button .sop-action-label{position:relative;grid-column:1;grid-row:1;z-index:2;min-width:0;padding:0;background:none;overflow-wrap:anywhere}
-.sop-action.sop-reframed-key-button .sop-action-icon{position:relative;grid-column:2;grid-row:1;z-index:2;width:20px;height:20px;margin:0;transform:none}
-.sop-action.sop-reframed-key-button .sop-action-spinner{position:relative;right:auto;top:auto;grid-column:2;grid-row:1;justify-self:center;z-index:3}
-.sop-action.sop-reframed-key-button:not(:disabled):not([aria-disabled=true]):is(:hover,:active){transform:none}
-.sop-action.sop-reframed-key-button[aria-busy=true] .sop-action-art{opacity:1}
-.sop-action.sop-reframed-key-button:focus-visible{outline:2px solid var(--sop-focus,#90b9df);outline-offset:4px}
-.sop-action.sop-reframed-key-button:disabled,.sop-action.sop-reframed-key-button[aria-disabled=true]:not([aria-busy=true]){opacity:.48;cursor:not-allowed}
-
-.sop-action.sop-reframed-key-button .sop-action-art i:first-child{inset:6px 14px;background:#dbe5eb;border:1px solid #a3b4be;border-radius:2px;box-shadow:0 2px #718b9c}
-.sop-action.sop-reframed-key-button .sop-action-art i:nth-child(2),.sop-action.sop-reframed-key-button .sop-action-art i:nth-child(3){top:0;bottom:0;width:23px;background:#607b90;clip-path:polygon(0 0,100% 0,100% 12px,9px 12px,9px calc(100% - 12px),100% calc(100% - 12px),100% 100%,0 100%)}
-.sop-action.sop-reframed-key-button .sop-action-art i:nth-child(2){left:0}.sop-action.sop-reframed-key-button .sop-action-art i:nth-child(3){right:0;transform:scaleX(-1)}
-.sop-action.sop-reframed-key-button .sop-action-art i:nth-child(4),.sop-action.sop-reframed-key-button .sop-action-art i:nth-child(5){top:calc(50% - 4px);width:7px;height:8px;border:1px solid #9eb3c1;background:linear-gradient(90deg,#d1dce4,#9badba);border-radius:50%}
-.sop-action.sop-reframed-key-button .sop-action-art i:nth-child(4){left:2px}.sop-action.sop-reframed-key-button .sop-action-art i:nth-child(5){right:2px}
-.sop-action.sop-reframed-key-button .sop-action-art i:nth-child(6){display:none}
-.sop-action.sop-reframed-key-button:not(:disabled):not([aria-disabled=true]):is(:hover,:focus-visible) .sop-action-art i:nth-child(2){transform:translateX(3px)}
-.sop-action.sop-reframed-key-button:not(:disabled):not([aria-disabled=true]):is(:hover,:focus-visible) .sop-action-art i:nth-child(3){transform:translateX(-3px) scaleX(-1)}
-
-@media(prefers-reduced-motion:reduce){.sop-action.sop-reframed-key-button,.sop-action.sop-reframed-key-button *,.sop-action.sop-reframed-key-button::before,.sop-action.sop-reframed-key-button::after,.sop-action.sop-reframed-key-button *::before,.sop-action.sop-reframed-key-button *::after{transition:none!important;animation:none!important}}
-@media(forced-colors:active){.sop-action.sop-reframed-key-button{color:ButtonText;background:ButtonFace;border:1px solid ButtonText;box-shadow:none}.sop-action.sop-reframed-key-button .sop-action-art,.sop-action.sop-reframed-key-button::before,.sop-action.sop-reframed-key-button::after{display:none}.sop-action.sop-reframed-key-button:focus-visible{outline-color:Highlight}}
-
-@media(forced-colors:active){.sop-action.sop-reframed-key-button .sop-action-spinner{border-right-style:none}}
+/* 四隅のファインダーが文字の周りにピントを合わせる */
+.sop-action.sop-reframed-key-button { background:#141719;color:#d4ffac;border:0;border-radius:0 }
+.sop-action.sop-reframed-key-button .sop-action-art i { width:13px;height:13px;border:solid currentColor;border-width:1px 0 0 1px;transition:inset .38s }
+.sop-action.sop-reframed-key-button .sop-action-art i:nth-child(1) { left:2px;top:2px;rotate:0deg }
+.sop-action.sop-reframed-key-button .sop-action-art i:nth-child(2) { right:2px;top:2px;rotate:90deg }
+.sop-action.sop-reframed-key-button .sop-action-art i:nth-child(3) { right:2px;bottom:2px;rotate:180deg }
+.sop-action.sop-reframed-key-button .sop-action-art i:nth-child(4) { left:2px;bottom:2px;rotate:270deg }
+.sop-action.sop-reframed-key-button:enabled:not([aria-disabled=true]):is(:hover,:focus-visible) .sop-action-art i:nth-child(1) { left:8px;top:9px }
+.sop-action.sop-reframed-key-button:enabled:not([aria-disabled=true]):is(:hover,:focus-visible) .sop-action-art i:nth-child(2) { right:8px;top:9px }
+.sop-action.sop-reframed-key-button:enabled:not([aria-disabled=true]):is(:hover,:focus-visible) .sop-action-art i:nth-child(3) { right:8px;bottom:9px }
+.sop-action.sop-reframed-key-button:enabled:not([aria-disabled=true]):is(:hover,:focus-visible) .sop-action-art i:nth-child(4) { left:8px;bottom:9px }

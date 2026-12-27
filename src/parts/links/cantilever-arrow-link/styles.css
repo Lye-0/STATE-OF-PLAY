@@ -1,23 +1,7 @@
 @import "../../../shared/navigation-link-base.css";
-/* 一本の柱から突き出す片持ちの行先台。下の斜めの補強を柱と梁へ接続し、右の自由端へリンクの矢印を置く。操作中は補強の薄い折面だけが張り、行先の台と文字は動かさない。 */
-
-.sop-link.sop-cantilever-arrow-link.sop-cantilever-arrow-link{--sop-link-ink:#344753;--sop-link-accent:#4a778d;position:relative;isolation:isolate;display:inline-grid;grid-template-columns:minmax(0,1fr) 32px;align-items:center;gap:18px;width:min(100%,320px);min-width:0;min-height:86px;padding:23px 25px;background:transparent;border:0;box-shadow:none;color:var(--sop-link-ink);font:500 15px/1.5 Arial,"Yu Gothic",sans-serif;text-decoration:none;transform:none}
-.sop-link.sop-cantilever-arrow-link.sop-cantilever-arrow-link:hover,.sop-link.sop-cantilever-arrow-link.sop-cantilever-arrow-link:active{color:var(--sop-link-ink);opacity:1;transform:none}
-.sop-link.sop-cantilever-arrow-link.sop-cantilever-arrow-link .sop-link-copy,.sop-link.sop-cantilever-arrow-link.sop-cantilever-arrow-link .sop-link-label{min-width:0;position:relative;z-index:2;overflow-wrap:anywhere;transform:none}
-.sop-link.sop-cantilever-arrow-link.sop-cantilever-arrow-link .sop-link-eyebrow{color:inherit;opacity:1;font:10px/1.5 Consolas,monospace;letter-spacing:.05em;overflow-wrap:anywhere}
-.sop-link.sop-cantilever-arrow-link.sop-cantilever-arrow-link .sop-link-icon{width:32px;height:32px;background:none;border:0;box-shadow:none;transform:none;translate:none;color:inherit;position:relative;z-index:2}
-.sop-link.sop-cantilever-arrow-link.sop-cantilever-arrow-link .sop-link-icon svg{width:32px;height:32px;transform:none;translate:none;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
-.sop-link.sop-cantilever-arrow-link.sop-cantilever-arrow-link .sop-link-art{overflow:visible;position:absolute;inset:0;z-index:-1;pointer-events:none}
-.sop-link.sop-cantilever-arrow-link.sop-cantilever-arrow-link .sop-link-art i{position:absolute;display:block;box-sizing:border-box;pointer-events:none;transition:transform .4s cubic-bezier(.2,.8,.2,1),background .3s}
-.sop-link.sop-cantilever-arrow-link.sop-cantilever-arrow-link .sop-link-art i::before,.sop-link.sop-cantilever-arrow-link.sop-cantilever-arrow-link .sop-link-art i::after{box-sizing:border-box;pointer-events:none;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
-.sop-link.sop-cantilever-arrow-link.sop-cantilever-arrow-link:focus-visible{outline:2px solid var(--sop-link-accent);outline-offset:4px;border-radius:0}
-@media(prefers-reduced-motion:reduce){.sop-link.sop-cantilever-arrow-link.sop-cantilever-arrow-link,.sop-link.sop-cantilever-arrow-link.sop-cantilever-arrow-link *,.sop-link.sop-cantilever-arrow-link.sop-cantilever-arrow-link *::before,.sop-link.sop-cantilever-arrow-link.sop-cantilever-arrow-link *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-@media(forced-colors:active){.sop-link.sop-cantilever-arrow-link.sop-cantilever-arrow-link{color:LinkText!important;background:Canvas!important;border:1px solid LinkText;box-shadow:none!important}.sop-link.sop-cantilever-arrow-link.sop-cantilever-arrow-link .sop-link-art{display:none!important}.sop-link.sop-cantilever-arrow-link.sop-cantilever-arrow-link .sop-link-label{text-decoration:underline!important}.sop-link.sop-cantilever-arrow-link.sop-cantilever-arrow-link .sop-link-icon{color:LinkText!important;background:Canvas!important}.sop-link.sop-cantilever-arrow-link.sop-cantilever-arrow-link:focus-visible{outline-color:Highlight!important}}
-
-.sop-link.sop-cantilever-arrow-link.sop-cantilever-arrow-link{--sop-link-ink:#34464e;--sop-link-accent:#597d8b;padding-left:35px;padding-bottom:36px;min-height:108px;margin-block:8px}
-.sop-link.sop-cantilever-arrow-link.sop-cantilever-arrow-link .sop-link-art i:first-child{left:0;right:0;top:0;bottom:26px;background:#e0e8e5;border-top:3px solid #c6d4cf;border-bottom:4px solid #8ea8ad}
-.sop-link.sop-cantilever-arrow-link.sop-cantilever-arrow-link .sop-link-art i:nth-child(2){left:10px;top:0;bottom:0;width:9px;background:#728f9d;border-inline:1px solid #aebfc5}
-.sop-link.sop-cantilever-arrow-link.sop-cantilever-arrow-link .sop-link-art i:nth-child(3){left:18px;bottom:8px;width:86px;height:20px;background:#a0b6bb;clip-path:polygon(0 100%,0 75%,100% 0,100% 20%);transform:scaleY(.7);transform-origin:top right}
-.sop-link.sop-cantilever-arrow-link.sop-cantilever-arrow-link .sop-link-art i:nth-child(4){left:3px;bottom:0;width:26px;height:5px;background:#b0c5c6;border-bottom:2px solid #5d7a8a}
-.sop-link.sop-cantilever-arrow-link.sop-cantilever-arrow-link .sop-link-art i:nth-child(2)::after{content:"";position:absolute;left:2px;top:12px;width:3px;height:3px;background:#e8efeb;border-radius:50%}
-.sop-link.sop-cantilever-arrow-link.sop-cantilever-arrow-link:is(:hover,:focus-visible) .sop-link-art i:nth-child(3){transform:scaleY(1)}
+/* 細い梁が文字の下から伸びて先端の矢印を持ち上げる */
+.sop-link.sop-cantilever-arrow-link { border-bottom:1px solid #78828e;gap:42px;padding-bottom:13px }
+.sop-link.sop-cantilever-arrow-link .sop-link-icon { color:#b3d4ff }
+.sop-link.sop-cantilever-arrow-link .sop-link-art { height:1px;background:#d2e5ff;inset:auto 0 0;transform-origin:left;transition:scale .46s;height:2px;scale:.12 1 }
+.sop-link.sop-cantilever-arrow-link:is(:hover,:focus-visible) .sop-link-art { scale:1 }
+.sop-link.sop-cantilever-arrow-link:is(:hover,:focus-visible) .sop-link-icon { transform:translateY(-5px) rotate(45deg) }

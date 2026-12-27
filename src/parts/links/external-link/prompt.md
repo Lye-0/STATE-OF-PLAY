@@ -1,5 +1,5 @@
 # External Link — 再現と組み込みの仕様
-外部リソースへの移動を示す、コンパクトな記号。
+新規タブの印を文字に近づけて関係を明確にする。
 意図はタイプB（実用重視。寸法・可読性・低い演出量を維持。）です。ギャラリーのカードではなく、このパーツ単体を実装してください。
 
 ## 正本の構造と外観
@@ -14,8 +14,14 @@ markup.htmlおよびReact実装の.sop-link内の順序を保ちます。固有�
 
 ## 固有スキンの数値（参照CSS）
 ```css
+@import "../../../shared/navigation-link-base.css";
+/* External Link — B. 外部リソースへの移動を示す、コンパクトな記号。 */
+
 .sop-link.sop-external-link{color:#cbdce8;font-size:14px;gap:11px;}
 .sop-link.sop-external-link .sop-link-icon{width:21px;height:21px;padding:2px;border:1px solid #889bad73;border-radius:3px;}
 .sop-link.sop-external-link:hover .sop-link-label{text-decoration:underline;text-underline-offset:4px;}
 .sop-link.sop-external-link:hover .sop-link-icon{background:#b9d4e318;}
+
+/* 新規タブの印を文字に近づけて関係を明確にする */
+.sop-link.sop-external-link { gap:10px;min-height:44px;color:#dbe7ff }
 ```

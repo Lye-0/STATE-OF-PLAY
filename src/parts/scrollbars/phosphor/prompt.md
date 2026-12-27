@@ -1,10 +1,10 @@
 # Phosphor — 面・比率・動きの仕様（STATE OF PLAY v4.3.0）
 
-蛍光体の走査線がポインターの下で長く光る。
+オシロスコープの方眼を薄緑の走査線が横切る。
 
 ## 面と比率
-蛍光体の走査線がポインターの下で長く光る。
-レールは9〜12px、つまみは15〜18pxを中心とする。触れる領域は通常34px、タッチ用44pxを確保する。見た目の太さとヒット領域は分離する。正確な寸法・反射・色・境界・短い変化は下記の固有CSSを正本とし、共有のscrollbar-sculpted.cssも保持する。
+オシロスコープの方眼を薄緑の走査線が横切る。
+レールとつまみの線幅は固有CSSに合わせる。中央の印はscroll-jewel.cssの配置とsop-reading-railクラスを保持する。触れる領域は通常34px、タッチ用44pxを確保する。見た目の太さとヒット領域は分離する。正確な寸法・反射・色・境界・短い変化は下記の固有CSSを正本とし、共有のscrollbar-sculpted.cssも保持する。
 
 ## 動きと意味
 スクロール位置とつまみ位置はブラウザーのネイティブスクロールから即時に決まる。表面の変化はスクロール・ドラッグ中に限り、停止すると短く落ち着く。`--sop-scroll-progress`は現在のスクロール位置を0〜1で表す。進捗面を持つスキンだけ`--rail-wake`が正の値となり、前後のレールの色・質感を分ける。これは実際に読んだ内容の履歴や既読確認を表すものではない。
@@ -25,11 +25,12 @@ contentを利用先の内容へ差し替え、制約された高さを持つコ�
 ```css
 @import "../../../shared/scrollbar-sculpted.css";
 @import "../../../shared/scroll-jewel.css";
-.sop-scroll-area.sop-scroll-sculpted.sop-phosphor{--sop-scroll-width:10px;--sop-handle-width:15px;--rail-radius:7px;--sop-scroll-accent:#b7d2b4;--rail-edge:#809d8040;--rail-wake:.8;--rail-surface:#19261a;}
+.sop-scroll-area.sop-scroll-sculpted.sop-phosphor{--sop-scroll-width:10px;--sop-handle-width:15px;--rail-radius:7px;--sop-scroll-accent:#96ffcd;--rail-edge:#809d8040;--rail-wake:.8;--rail-surface:#19261a;}
 
-/* 蛍光体の走査線がポインターの下で長く光る */
-.sop-scroll-area.sop-scroll-sculpted.sop-phosphor > .sop-scroll-rail > .sop-scroll-track{box-shadow:none;border:none;background:linear-gradient(var(--rail-cross),transparent calc(50% - 1px),#87939d55 calc(50% - 1px) calc(50% + 1px),transparent 0)}
-.sop-scroll-area.sop-scroll-sculpted.sop-phosphor > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip{height:3px;width:18px;background:#8effbc;box-shadow:0 0 9px #49eba8}
-.sop-scroll-area.sop-scroll-sculpted.sop-phosphor > .sop-scroll-rail:is(:hover,:focus-visible) .sop-scroll-grip{scale:1.65 1}
-.sop-scroll-area.sop-scroll-sculpted.sop-phosphor > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle{background:repeating-linear-gradient(var(--rail-along),#7afbb3a6 0 1px,transparent 1px 4px);mask:linear-gradient(var(--rail-along),transparent,#000 40% 60%,transparent);overflow:visible}
+/* オシロスコープの方眼を薄緑の走査線が横切る */
+.sop-scroll-area.sop-scroll-sculpted.sop-phosphor > .sop-scroll-rail > .sop-scroll-track { background:repeating-linear-gradient(var(--rail-along),#87f6be55 0 1px,transparent 1px 9px),#12332c;border-radius:0 }
+.sop-scroll-area.sop-scroll-sculpted.sop-phosphor > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle { background:linear-gradient(var(--rail-along),transparent,#70faca66 50%,transparent) }
+.sop-scroll-area.sop-scroll-sculpted.sop-phosphor > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip { width:29px;height:2px;background:#caffef;box-shadow:0 0 8px #10ffae }
+.sop-scroll-area.sop-scroll-sculpted.sop-phosphor > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip::before { width:8px;height:8px;background:#142922;border:1px solid #caffef;rotate:45deg }
+.sop-scroll-area.sop-phosphor[data-orientation=horizontal] > .sop-scroll-rail .sop-scroll-grip { rotate:-90deg }
 ```

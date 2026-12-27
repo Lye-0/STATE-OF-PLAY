@@ -7,3 +7,7 @@
 .sop-scroll-area.sop-kinetic-scroll.sop-split-rail > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip{opacity:0;transition:opacity .2s}
 .sop-scroll-area.sop-kinetic-scroll.sop-split-rail > .sop-scroll-rail:is(:hover,:focus-visible) > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip{opacity:.85}
 .sop-scroll-area.sop-kinetic-scroll.sop-split-rail[data-orientation=horizontal] > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle{background:linear-gradient(#b1cae2 28%,transparent 29% 71%,#bb9ac6 72%)}
+
+/* 分岐する二本の線を薄紫の平行な二枚の板で受ける */
+.sop-scroll-area.sop-split-rail.sop-kinetic-scroll > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle { background:linear-gradient(90deg,#cea5ff 30%,transparent 30% 70%,#a893ff 70%);border-radius:1px;border:0;box-shadow:0 0 calc(2px + var(--kin-energy)*9px) #b48aff60 }
+.sop-scroll-area.sop-split-rail.sop-kinetic-scroll > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle::before { display:none }

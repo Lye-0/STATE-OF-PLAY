@@ -1,29 +1,7 @@
 @import "../../../shared/action-button-base.css";
-/* 固定した明るい押し面を、左右の蝶番と薄い翼で保持する金具。円筒の継ぎ目を残して翼だけが開き、文字と確認アイコンは移動しない。 */
-.sop-action.sop-hinged-escutcheon-button{position:relative;isolation:isolate;display:inline-grid;grid-template-columns:minmax(0,1fr) 20px;align-items:center;justify-content:center;gap:18px;min-height:72px;min-width:200px;max-width:100%;padding:23px 30px;border:0;border-radius:3px;background:transparent;color:var(--button-ink,#293b49);font:600 14px/1.4 system-ui;letter-spacing:.025em;box-shadow:none;overflow:visible;transform:none;--sop-action-accent:#90b9df}
-.sop-action.sop-hinged-escutcheon-button,.sop-action.sop-hinged-escutcheon-button *,.sop-action.sop-hinged-escutcheon-button *::before,.sop-action.sop-hinged-escutcheon-button *::after{box-sizing:border-box}
-.sop-action.sop-hinged-escutcheon-button .sop-action-art{position:absolute;inset:0;z-index:0;overflow:visible;pointer-events:none;opacity:1}
-.sop-action.sop-hinged-escutcheon-button .sop-action-art i{position:absolute;display:block;pointer-events:none;transition:transform .5s cubic-bezier(.22,.8,.2,1),background-position .5s,border-radius .5s}
-.sop-action.sop-hinged-escutcheon-button .sop-action-art i::before,.sop-action.sop-hinged-escutcheon-button .sop-action-art i::after{content:"";position:absolute;pointer-events:none}
-.sop-action.sop-hinged-escutcheon-button .sop-action-label{position:relative;grid-column:1;grid-row:1;z-index:2;min-width:0;padding:0;background:none;overflow-wrap:anywhere}
-.sop-action.sop-hinged-escutcheon-button .sop-action-icon{position:relative;grid-column:2;grid-row:1;z-index:2;width:20px;height:20px;margin:0;transform:none}
-.sop-action.sop-hinged-escutcheon-button .sop-action-spinner{position:relative;right:auto;top:auto;grid-column:2;grid-row:1;justify-self:center;z-index:3}
-.sop-action.sop-hinged-escutcheon-button:not(:disabled):not([aria-disabled=true]):is(:hover,:active){transform:none}
-.sop-action.sop-hinged-escutcheon-button[aria-busy=true] .sop-action-art{opacity:1}
-.sop-action.sop-hinged-escutcheon-button:focus-visible{outline:2px solid var(--sop-focus,#90b9df);outline-offset:4px}
-.sop-action.sop-hinged-escutcheon-button:disabled,.sop-action.sop-hinged-escutcheon-button[aria-disabled=true]:not([aria-busy=true]){opacity:.48;cursor:not-allowed}
-
-.sop-action.sop-hinged-escutcheon-button{padding-inline:36px}
-.sop-action.sop-hinged-escutcheon-button .sop-action-art i:first-child{inset:0 17px;background:#e8e6dc;border:1px solid #9aa7ad;border-radius:4px;box-shadow:0 2px #667e8a}
-.sop-action.sop-hinged-escutcheon-button .sop-action-art i:nth-child(2),.sop-action.sop-hinged-escutcheon-button .sop-action-art i:nth-child(3){top:10px;bottom:10px;width:17px;background:linear-gradient(90deg,#627b8d,#93a8b5);border:1px solid #a7bac4;border-radius:2px}
-.sop-action.sop-hinged-escutcheon-button .sop-action-art i:nth-child(2){left:0;transform-origin:right center}.sop-action.sop-hinged-escutcheon-button .sop-action-art i:nth-child(3){right:0;transform-origin:left center}
-.sop-action.sop-hinged-escutcheon-button .sop-action-art i:nth-child(4),.sop-action.sop-hinged-escutcheon-button .sop-action-art i:nth-child(5){top:7px;bottom:7px;width:5px;background:repeating-linear-gradient(0deg,#50697a 0 8px,#c3d1d8 8px 10px,#8097a8 10px 18px);border:1px solid #9ab0bc;border-radius:3px}
-.sop-action.sop-hinged-escutcheon-button .sop-action-art i:nth-child(4){left:15px}.sop-action.sop-hinged-escutcheon-button .sop-action-art i:nth-child(5){right:15px}
-.sop-action.sop-hinged-escutcheon-button .sop-action-art i:nth-child(6){display:none}
-.sop-action.sop-hinged-escutcheon-button:not(:disabled):not([aria-disabled=true]):is(:hover,:focus-visible) .sop-action-art i:nth-child(2){transform:perspective(150px) rotateY(-28deg)}
-.sop-action.sop-hinged-escutcheon-button:not(:disabled):not([aria-disabled=true]):is(:hover,:focus-visible) .sop-action-art i:nth-child(3){transform:perspective(150px) rotateY(28deg)}
-
-@media(prefers-reduced-motion:reduce){.sop-action.sop-hinged-escutcheon-button,.sop-action.sop-hinged-escutcheon-button *,.sop-action.sop-hinged-escutcheon-button::before,.sop-action.sop-hinged-escutcheon-button::after,.sop-action.sop-hinged-escutcheon-button *::before,.sop-action.sop-hinged-escutcheon-button *::after{transition:none!important;animation:none!important}}
-@media(forced-colors:active){.sop-action.sop-hinged-escutcheon-button{color:ButtonText;background:ButtonFace;border:1px solid ButtonText;box-shadow:none}.sop-action.sop-hinged-escutcheon-button .sop-action-art,.sop-action.sop-hinged-escutcheon-button::before,.sop-action.sop-hinged-escutcheon-button::after{display:none}.sop-action.sop-hinged-escutcheon-button:focus-visible{outline-color:Highlight}}
-
-@media(forced-colors:active){.sop-action.sop-hinged-escutcheon-button .sop-action-spinner{border-right-style:none}}
+/* 鍵穴の周囲で青い二枚の扉が開き、奥から白い光が届く */
+.sop-action.sop-hinged-escutcheon-button { background:#2035c9;color:white;border:0;border-radius:14px;padding-left:60px }
+.sop-action.sop-hinged-escutcheon-button .sop-action-art { background:linear-gradient(90deg,#80cfff,#263ed3 30%) }
+.sop-action.sop-hinged-escutcheon-button .sop-action-art i:first-child { inset:0 76% 0 0;background:#435bf5;transition:translate .42s }
+.sop-action.sop-hinged-escutcheon-button:enabled:not([aria-disabled=true]):is(:hover,:focus-visible) .sop-action-art i:first-child { translate:-80% }
+.sop-action.sop-hinged-escutcheon-button .sop-action-art i:last-child { left:17px;top:calc(50% - 11px);width:14px;height:22px;background:radial-gradient(circle at 50% 32%,#101954 6px,transparent 7px),linear-gradient(#101954,#101954) center bottom/5px 12px no-repeat }

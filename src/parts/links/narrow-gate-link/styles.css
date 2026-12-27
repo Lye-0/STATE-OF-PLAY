@@ -1,16 +1,7 @@
 @import "../../../shared/navigation-link-base.css";
-/* 両端の門扉が奥行きを伴って開き、矢印が通り抜ける構成。余白と文字位置は固定する。 */
-
-.sop-link.sop-narrow-gate-link{--sop-link-ink:#d9e5ed;padding:18px 31px;border:0;border-radius:0;background:#243847;gap:26px;isolation:isolate;box-shadow:inset 0 1px #8fadc522,inset 0 -1px #8fadc522}
-.sop-link.sop-narrow-gate-link::before,.sop-link.sop-narrow-gate-link::after{content:"";position:absolute;top:3px;bottom:3px;width:20px;border:1px solid #819db1;pointer-events:none;transition:transform .5s,background .5s}
-.sop-link.sop-narrow-gate-link::before{left:0;border-right:0;transform:perspective(80px) rotateY(-35deg);transform-origin:left;background:#6687a133}
-.sop-link.sop-narrow-gate-link::after{right:0;border-left:0;transform:perspective(80px) rotateY(35deg);transform-origin:right;background:#6687a133}
-.sop-link.sop-narrow-gate-link .sop-link-icon{transform:none;transition:transform .5s}
-.sop-link.sop-narrow-gate-link:hover::before{transform:perspective(80px) rotateY(-60deg);background:#91b3cd55}
-.sop-link.sop-narrow-gate-link:hover::after{transform:perspective(80px) rotateY(60deg);background:#91b3cd55}
-.sop-link.sop-narrow-gate-link:hover .sop-link-icon{transform:translateX(4px)}
-
-.sop-link.sop-narrow-gate-link:focus-visible,.sop-link.sop-narrow-gate-link :is(button,a,input,textarea,select):focus-visible{outline:2px solid var(--sop-focus,#b8dacb);outline-offset:3px}
-@media(prefers-reduced-motion:reduce){.sop-link.sop-narrow-gate-link,.sop-link.sop-narrow-gate-link *,.sop-link.sop-narrow-gate-link::before,.sop-link.sop-narrow-gate-link::after,.sop-link.sop-narrow-gate-link *::before,.sop-link.sop-narrow-gate-link *::after{transition:none!important;animation:none!important}}
-.sop-link.sop-narrow-gate-link[data-sop-paused] *,.sop-link.sop-narrow-gate-link[data-paused=true] *,.sop-link.sop-narrow-gate-link[data-wb-paused=true] *{animation-play-state:paused!important;transition:none!important}
-@media(forced-colors:active){.sop-link.sop-narrow-gate-link{color:CanvasText;background:Canvas;border:1px solid CanvasText;box-shadow:none}.sop-link.sop-narrow-gate-link :is(button,input,a):focus-visible{outline:2px solid Highlight}.sop-link.sop-narrow-gate-link::before,.sop-link.sop-narrow-gate-link::after{forced-color-adjust:auto}}
+/* 細い門の隙間が広がって光の通り道が現れる */
+.sop-link.sop-narrow-gate-link { color:#d2eed5;padding:11px 5px 11px 51px;min-height:58px;gap:18px }
+.sop-link.sop-narrow-gate-link .sop-link-icon { width:23px;height:23px }
+.sop-link.sop-narrow-gate-link .sop-link-art { width:32px;background:linear-gradient(#d5f28c,#598474);border-radius:20px 20px 0 0 }
+.sop-link.sop-narrow-gate-link .sop-link-art i:first-child { inset:1px;background:#18332a;border-radius:inherit;clip-path:polygon(0 0,100% 0,100% 100%,56% 100%,56% 0,44% 0,44% 100%,0 100%);transition:clip-path .5s }
+.sop-link.sop-narrow-gate-link:is(:hover,:focus-visible) .sop-link-art i:first-child { clip-path:polygon(0 0,100% 0,100% 100%,88% 100%,66% 0,34% 0,12% 100%,0 100%) }

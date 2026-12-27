@@ -8,3 +8,7 @@
 .sop-scroll-area.sop-kinetic-scroll.sop-liquid-channel > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle{background:radial-gradient(ellipse at 32% 18%,#fff 0 5%,transparent 7%),linear-gradient(110deg,#d7fff9,#3fbbae 44%,#0a5865 83%);border-radius:60% 40% 46% 54%}
 .sop-scroll-area.sop-kinetic-scroll.sop-liquid-channel > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip{opacity:0;transition:opacity .2s}
 .sop-scroll-area.sop-kinetic-scroll.sop-liquid-channel > .sop-scroll-rail:is(:hover,:focus-visible) > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip{opacity:.85}
+
+/* 水路の反射を絞り、流線の向きに沿って薄緑の滴を引く */
+.sop-scroll-area.sop-liquid-channel.sop-kinetic-scroll > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle { background:linear-gradient(145deg,#c1fff4,#3ddcc1);border-radius:60% 35% 60% 35%;border:0;box-shadow:0 0 calc(2px + var(--kin-energy)*9px) #3ddcc160 }
+.sop-scroll-area.sop-liquid-channel.sop-kinetic-scroll > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle::before { display:none }

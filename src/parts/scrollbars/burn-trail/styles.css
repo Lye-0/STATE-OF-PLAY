@@ -6,3 +6,7 @@
 .sop-scroll-area.sop-kinetic-scroll.sop-burn-trail > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle{background:linear-gradient(90deg,#431f19,#ff8752,#ffedaf,#ff6724,#491d14);border-color:#d7804e;border-radius:70% 30% 60% 40%}
 .sop-scroll-area.sop-kinetic-scroll.sop-burn-trail > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip{opacity:0;transition:opacity .2s}
 .sop-scroll-area.sop-kinetic-scroll.sop-burn-trail > .sop-scroll-rail:is(:hover,:focus-visible) > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip{opacity:.85}
+
+/* 炎の尾を細く残し、速度が上がると火種の縁が赤く光る */
+.sop-scroll-area.sop-burn-trail.sop-kinetic-scroll > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle { background:linear-gradient(145deg,#ff995a,#ff6931);border-radius:50% 50% 50% 5%;border:0;box-shadow:0 0 calc(2px + var(--kin-energy)*9px) #ff693160 }
+.sop-scroll-area.sop-burn-trail.sop-kinetic-scroll > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle::before { display:none }
