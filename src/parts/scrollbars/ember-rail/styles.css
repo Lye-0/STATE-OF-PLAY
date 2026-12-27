@@ -1,7 +1,13 @@
 @import "../../../shared/scrollbar-sculpted.css";
-/* ember-rail — proportion, surface, response. v4.3.0 */
+@import "../../../shared/scroll-jewel.css";
 .sop-scroll-area.sop-scroll-sculpted.sop-ember-rail{--sop-scroll-width:10px;--sop-handle-width:16px;--rail-radius:8px;--sop-scroll-accent:#e0b49e;--rail-surface:linear-gradient(var(--rail-cross),#202224,#333132,#222527);--rail-edge:#beb4a820;--rail-wake:.55;}
-.sop-scroll-area.sop-scroll-sculpted.sop-ember-rail > .sop-scroll-rail > .sop-scroll-track > .sop-scroll-fill{background:linear-gradient(var(--rail-along),#bd897350,#e6b09080);}
-.sop-scroll-area.sop-scroll-sculpted.sop-ember-rail > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle{background:linear-gradient(var(--rail-cross),#8c6960,#d8b7a2 20%,#b18b7b 62%,#d2aa8f 90%);border-color:#e9c8a16b;box-shadow:inset 1px 0 #ffe5c565,0 2px 4px #0004;}
-.sop-scroll-area.sop-scroll-sculpted.sop-ember-rail > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle::before{inset:2px;background:linear-gradient(var(--rail-along),#fff0d220,transparent 45%,#3f201518);}
-.sop-scroll-area.sop-scroll-sculpted.sop-ember-rail > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle::after{inset:0;background:linear-gradient(var(--rail-along),transparent,#ffe5c055,transparent);opacity:0;}
+
+/* 炭の割れ目を進む熾火がドラッグで二つの火花を放つ */
+.sop-scroll-area.sop-scroll-sculpted.sop-ember-rail > .sop-scroll-rail > .sop-scroll-track{box-shadow:none;border:none;background:linear-gradient(var(--rail-cross),transparent calc(50% - 1px),#87939d55 calc(50% - 1px) calc(50% + 1px),transparent 0)}
+.sop-scroll-area.sop-scroll-sculpted.sop-ember-rail > .sop-scroll-rail > .sop-scroll-track{background:repeating-linear-gradient(var(--rail-along),#704639 0 2px,transparent 2px 7px)}
+.sop-scroll-area.sop-scroll-sculpted.sop-ember-rail > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip{background:radial-gradient(circle,#fff7ba,#ff9956 54%,#b22c17);box-shadow:0 0 15px #ff582aaa;width:15px;height:15px}
+.sop-scroll-area.sop-scroll-sculpted.sop-ember-rail > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip::before{width:4px;height:4px;background:#ffd792;border-radius:50%;translate:-6px -7px}
+.sop-scroll-area.sop-scroll-sculpted.sop-ember-rail > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip::after{width:3px;height:3px;background:#ff7141;border-radius:50%;translate:6px -9px}
+.sop-scroll-area.sop-scroll-sculpted.sop-ember-rail[data-dragging=true] > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip::before{translate:-9px -13px}
+.sop-scroll-area.sop-scroll-sculpted.sop-ember-rail[data-dragging=true] > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip::after{translate:10px -16px}
+.sop-scroll-area.sop-scroll-sculpted.sop-ember-rail > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle{background:linear-gradient(var(--rail-along),transparent,#fb785146,transparent)}

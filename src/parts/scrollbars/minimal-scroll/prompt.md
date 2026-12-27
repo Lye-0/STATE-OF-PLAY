@@ -17,9 +17,15 @@
 
 ## 固有スタイル（設計値）
 ```css
+@import "../../../shared/scrollbar-base.css";
 /* Minimal Scroll — ESSENTIAL / NEUTRAL / B */
 
 .sop-scroll-area.sop-minimal-scroll{--sop-scroll-gutter:32px;--sop-scroll-width:6px;--sop-scroll-track:#84939e26;--sop-scroll-thumb:#abb9c1;--sop-scroll-accent:#c4dae5;--sop-scroll-radius:8px}
 .sop-scroll-area.sop-minimal-scroll > .sop-scroll-rail > .sop-scroll-track > .sop-scroll-fill{display:none}
 .sop-scroll-area.sop-minimal-scroll > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle{border:1px solid #d4e0e12b}
+
+/* 最小限の軌道を保ち操作時だけコントラストを上げる */
+.sop-scroll-area.sop-minimal-scroll > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle{opacity:.72;transition:opacity .18s}
+.sop-scroll-area.sop-minimal-scroll > .sop-scroll-rail:is(:hover,:focus-visible) .sop-scroll-handle{opacity:1}
+.sop-scroll-area.sop-minimal-scroll[data-scrolling=true] > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle{opacity:1}
 ```

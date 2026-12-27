@@ -26,3 +26,6 @@
 @media(pointer:coarse){.sop-scroll-area.sop-sightline-scroll.sop-sightline-scroll.sop-sightline-scroll{--sop-scroll-gutter:44px}}
 @media(prefers-reduced-motion:reduce){.sop-scroll-area.sop-sightline-scroll.sop-sightline-scroll.sop-sightline-scroll,.sop-scroll-area.sop-sightline-scroll.sop-sightline-scroll.sop-sightline-scroll *,.sop-scroll-area.sop-sightline-scroll.sop-sightline-scroll.sop-sightline-scroll *::before,.sop-scroll-area.sop-sightline-scroll.sop-sightline-scroll.sop-sightline-scroll *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media(forced-colors:active){.sop-scroll-area.sop-sightline-scroll.sop-sightline-scroll.sop-sightline-scroll{padding:0;color:CanvasText}.sop-scroll-area.sop-sightline-scroll.sop-sightline-scroll.sop-sightline-scroll .sop-scroll-content{color:CanvasText}.sop-scroll-area.sop-sightline-scroll.sop-sightline-scroll.sop-sightline-scroll .sop-scroll-viewport{border:1px solid ButtonText}.sop-scroll-area.sop-sightline-scroll.sop-sightline-scroll.sop-sightline-scroll .sop-scroll-rail{display:none}}
+
+/* 照準を操作中だけ明るい水色で浮かせる */
+.sop-scroll-area.sop-sightline-scroll.sop-sightline-scroll.sop-sightline-scroll[data-scrolling=true] > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle{filter:drop-shadow(0 0 3px #82dcff)}

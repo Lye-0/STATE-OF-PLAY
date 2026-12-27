@@ -1,22 +1,15 @@
 @import "../../../shared/popup-base.css";
 @import "../../../shared/popup-study.css";
-/* 封筒のフラップを持ち上げるように便箋を表示 */
-.sop-popup.sop-folded-folio-dialog{--pp-ink:#392539;--pp-muted:#724366;--pp-accent:#9a245c;--pp-line:color-mix(in srgb,#392539 23%,#fce2ed);--pp-radius:8px;--pp-bg:#fce2ed;--pp-on-accent:#fce2ed;--pp-wash:color-mix(in srgb,#9a245c 8%,#fce2ed)}
-.sop-popup.sop-folded-folio-dialog{--pp-width:510px}
-.sop-popup.sop-folded-folio-dialog .sop-popup-intro h2{font-size:clamp(23px,5vw,32px);line-height:1.32;text-wrap:balance}
-.sop-popup.sop-folded-folio-dialog .pp-study{transform-origin:top}
-.sop-popup.sop-folded-folio-dialog>.sop-popup-trigger{border-radius:2px}
-.sop-popup.sop-folded-folio-dialog .sop-popup-intro h2{font-family:serif;letter-spacing:.13em}
-@media(prefers-reduced-motion:reduce){.sop-popup.sop-folded-folio-dialog *,.sop-popup.sop-folded-folio-dialog *::before,.sop-popup.sop-folded-folio-dialog *::after{transition:none!important;animation:none!important}}
-@media(forced-colors:active){.sop-popup.sop-folded-folio-dialog :focus-visible{outline:2px solid Highlight}}
-.sop-folded-folio-dialog .sop-popup-window[open] .pp-study{animation:sop-study-LETTER .55s cubic-bezier(.19,.84,.3,1)}
-@keyframes sop-study-LETTER{from{opacity:0;transform:perspective(400px) rotateX(-68deg)}}
-
-.sop-folded-folio-dialog .pp-options input{position:absolute;opacity:0}
-.sop-folded-folio-dialog .pp-options label{position:relative;transition:background-color .22s,color .22s,border-color .22s}
-.sop-folded-folio-dialog .pp-options label:has(:checked){background:var(--pp-accent);color:var(--pp-on-accent)}
-.sop-folded-folio-dialog .pp-options label:has(:checked):has(:focus-visible){outline-color:var(--pp-on-accent)}
-@media(forced-colors:active){.sop-folded-folio-dialog .pp-options input{position:static;opacity:1}}
-
-.sop-folded-folio-dialog{--study-entry:perspective(600px) rotateX(-12deg)}
-.sop-folded-folio-dialog .pp-options label{border-radius:18px 0}
+@import "../../../shared/popup-editions.css";
+/* 封筒の奥から選んだ寸法の便箋がのぞく */
+.sop-popup.sop-folded-folio-dialog{--pp-width:526px;--pp-bg:#efe8de;--pp-ink:#442e2f;--pp-accent:#903836;--pp-on-accent:#fff9f4;--pp-radius:14px;--pp-line:color-mix(in srgb,var(--pp-ink) 17%,var(--pp-bg));--pp-muted:color-mix(in srgb,var(--pp-ink) 74%,var(--pp-bg));--pp-wash:color-mix(in srgb,var(--pp-accent) 10%,var(--pp-bg))}
+.sop-popup.sop-folded-folio-dialog .sop-popup-body{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr));gap:20px;align-items:center}
+.sop-popup.sop-folded-folio-dialog .pp-options{display:grid;grid-template-columns:1fr}
+.sop-popup.sop-folded-folio-dialog .pp-options label{justify-content:flex-start}
+.sop-popup.sop-folded-folio-dialog .pp-study{margin:0}
+.sop-popup.sop-folded-folio-dialog .pp-study{height:176px;background:#d8bdb0;border-radius:8px;overflow:hidden}
+.sop-popup.sop-folded-folio-dialog .pp-study i{position:absolute;bottom:12%;height:74%;width:53%;background:repeating-linear-gradient(#8e6a601f 0 1px,transparent 1px 11px) center/77% 82% no-repeat,#fffdf5;rotate:-7deg;box-shadow:0 4px 12px #53282633}
+.sop-popup.sop-folded-folio-dialog .sop-popup-body:has(.pp-options label:nth-of-type(2) input:checked) .pp-study i{width:32%;height:83%;rotate:5deg}
+.sop-popup.sop-folded-folio-dialog .sop-popup-body:has(.pp-options label:nth-of-type(3) input:checked) .pp-study i{width:62%;height:55%;rotate:0deg}
+.sop-popup.sop-folded-folio-dialog .pp-study:after{content:"";position:absolute;bottom:8%;width:74%;height:43%;background:conic-gradient(from 60deg at 50% 65%,#b75150 0 17%,#8e3434 17% 49%,#bf6158 49%);clip-path:polygon(0 0,50% 65%,100% 0,100% 100%,0 100%)}
+.sop-popup.sop-folded-folio-dialog .sop-popup-intro h2{font-family:serif;letter-spacing:.12em}

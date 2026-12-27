@@ -1,9 +1,9 @@
 # Lacquer — 面・比率・動きの仕様（STATE OF PLAY v4.3.0）
 
-10pxの暗い漆面に15pxの落ち着いた赤褐色のつまみ。細い反射が縁をなぞり、掴むと深い艶が変わる。
+朱漆の細身の印に金の一文字が回り、開いた範囲を示す。
 
 ## 面と比率
-10pxの暗い漆面に15pxの落ち着いた赤褐色のつまみ。細い反射が縁をなぞり、掴むと深い艶が変わる。
+朱漆の細身の印に金の一文字が回り、開いた範囲を示す。
 レールは9〜12px、つまみは15〜18pxを中心とする。触れる領域は通常34px、タッチ用44pxを確保する。見た目の太さとヒット領域は分離する。正確な寸法・反射・色・境界・短い変化は下記の固有CSSを正本とし、共有のscrollbar-sculpted.cssも保持する。
 
 ## 動きと意味
@@ -24,11 +24,13 @@ contentを利用先の内容へ差し替え、制約された高さを持つコ�
 
 ```css
 @import "../../../shared/scrollbar-sculpted.css";
-/* lacquer-scroll — proportion, surface, response. v4.3.0 */
+@import "../../../shared/scroll-jewel.css";
 .sop-scroll-area.sop-scroll-sculpted.sop-lacquer-scroll{--sop-scroll-width:10px;--sop-handle-width:15px;--sop-scroll-accent:#dcb0ab;--rail-surface:linear-gradient(var(--rail-cross),#181b1d,#313336 48%,#121619);--rail-edge:#ccc8c128;}
-.sop-scroll-area.sop-scroll-sculpted.sop-lacquer-scroll > .sop-scroll-rail > .sop-scroll-track{box-shadow:inset 1px 0 #0005,inset -1px 0 #ffffff0c;}
-.sop-scroll-area.sop-scroll-sculpted.sop-lacquer-scroll > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle{border:1px solid #c5a59e55;background:linear-gradient(var(--rail-cross),#482c2c,#8e5d58 24%,#69443f 63%,#38292c);box-shadow:inset 1px 0 #dfc1b575,0 2px 5px #0005;}
-.sop-scroll-area.sop-scroll-sculpted.sop-lacquer-scroll > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle::before{inset:2px;border-inline-start:1px solid #f2e9d278;background:linear-gradient(var(--rail-cross),#dec2b222,transparent 55%);}
-.sop-scroll-area.sop-scroll-sculpted.sop-lacquer-scroll > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle::after{inset-block:4px;inset-inline:1px auto;inline-size:2px;background:linear-gradient(transparent,#fff3daab,transparent);}
-.sop-scroll-area.sop-scroll-sculpted.sop-lacquer-scroll[data-dragging=true] > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle{background:linear-gradient(var(--rail-cross),#52312e,#ab7367 24%,#794c47 63%,#402b30);}
+
+/* 朱漆の細身の印に金の一文字が回り、開いた範囲を示す */
+.sop-scroll-area.sop-scroll-sculpted.sop-lacquer-scroll > .sop-scroll-rail > .sop-scroll-track{box-shadow:none;border:none;background:linear-gradient(var(--rail-cross),transparent calc(50% - 1px),#87939d55 calc(50% - 1px) calc(50% + 1px),transparent 0)}
+.sop-scroll-area.sop-scroll-sculpted.sop-lacquer-scroll > .sop-scroll-rail > .sop-scroll-track{background:#412727;border:1px solid #80443c}
+.sop-scroll-area.sop-scroll-sculpted.sop-lacquer-scroll > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle{background:linear-gradient(var(--rail-cross),#662524,#cd5043 35%,#95281f 66%,#4d1516);border-radius:4px}
+.sop-scroll-area.sop-scroll-sculpted.sop-lacquer-scroll > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip{width:20px;height:20px;background:#862416;border:1px solid #ffc38a;border-radius:4px;box-shadow:0 2px 5px #0005}
+.sop-scroll-area.sop-scroll-sculpted.sop-lacquer-scroll > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip::before{width:11px;height:2px;background:#ffcf86;rotate:calc(var(--sop-scroll-progress)*180deg)}
 ```

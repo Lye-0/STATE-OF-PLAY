@@ -1,9 +1,9 @@
 # Light Leak — 面・比率・動きの仕様（STATE OF PLAY v4.3.0）
 
-9pxの軌道に淡い分光が残る。15pxのつまみは滑らかな白い面で、操作中だけ縁の光が広がる。
+シャッターの隙間から漏れる光の幅をつかんで広げる。
 
 ## 面と比率
-9pxの軌道に淡い分光が残る。15pxのつまみは滑らかな白い面で、操作中だけ縁の光が広がる。
+シャッターの隙間から漏れる光の幅をつかんで広げる。
 レールは9〜12px、つまみは15〜18pxを中心とする。触れる領域は通常34px、タッチ用44pxを確保する。見た目の太さとヒット領域は分離する。正確な寸法・反射・色・境界・短い変化は下記の固有CSSを正本とし、共有のscrollbar-sculpted.cssも保持する。
 
 ## 動きと意味
@@ -24,11 +24,13 @@ contentを利用先の内容へ差し替え、制約された高さを持つコ�
 
 ```css
 @import "../../../shared/scrollbar-sculpted.css";
-/* light-leak — proportion, surface, response. v4.3.0 */
+@import "../../../shared/scroll-jewel.css";
 .sop-scroll-area.sop-scroll-sculpted.sop-light-leak{--sop-scroll-width:9px;--sop-handle-width:15px;--sop-scroll-accent:#d8c8eb;--rail-wake:.6;--rail-edge:#bbbfc528;--rail-surface:#c9d5e00a;}
-.sop-scroll-area.sop-scroll-sculpted.sop-light-leak > .sop-scroll-rail > .sop-scroll-track > .sop-scroll-fill{background:linear-gradient(var(--rail-along),#8bb4c359,#aca7d969,#e8c3d282);}
-.sop-scroll-area.sop-scroll-sculpted.sop-light-leak > .sop-scroll-rail > .sop-scroll-track::after{inset-inline:3px;inset-block:0;background:linear-gradient(var(--rail-along),transparent,#e5d9fc30,transparent);}
-.sop-scroll-area.sop-scroll-sculpted.sop-light-leak > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle{background:linear-gradient(var(--rail-along),#e3dfe9,#c3bfd6 34%,#c3d1e0 72%,#dce5e6);border-color:#f2f0fa9c;box-shadow:inset 1px 0 #ffffff90,0 2px 4px #0003;}
-.sop-scroll-area.sop-scroll-sculpted.sop-light-leak > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle::before{inset:1px;background:linear-gradient(var(--rail-cross),#ffffff70,transparent 45%);}
-.sop-scroll-area.sop-scroll-sculpted.sop-light-leak > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle::after{inset:-2px;background:none;border:1px solid #cbd2e633;box-shadow:0 0 8px #c5c5e54a;}
+
+/* シャッターの隙間から漏れる光の幅をつかんで広げる */
+.sop-scroll-area.sop-scroll-sculpted.sop-light-leak > .sop-scroll-rail > .sop-scroll-track{box-shadow:none;border:none;background:linear-gradient(var(--rail-cross),transparent calc(50% - 1px),#87939d55 calc(50% - 1px) calc(50% + 1px),transparent 0)}
+.sop-scroll-area.sop-scroll-sculpted.sop-light-leak > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip{width:24px;height:4px;background:#fff7c4;border-radius:50%;box-shadow:0 0 8px #ffdf7b,0 0 16px #fa9639}
+.sop-scroll-area.sop-scroll-sculpted.sop-light-leak > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip::before{width:2px;height:26px;background:linear-gradient(transparent,#fffdf1,transparent)}
+.sop-scroll-area.sop-scroll-sculpted.sop-light-leak[data-dragging=true] > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip{scale:1 1.9}
+.sop-scroll-area.sop-scroll-sculpted.sop-light-leak > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle{background:radial-gradient(ellipse,#ffbb74ba,transparent 69%)}
 ```

@@ -1,9 +1,9 @@
 # Prism Rail — 面・比率・動きの仕様（STATE OF PLAY v4.3.0）
 
-10pxの淡い分光レールと17pxの縦長の多面体。位置に連動してつまみの反射が変わり、掴むと光が強まる。
+三角のプリズムに光が入り、虹色の反射面が滑る。
 
 ## 面と比率
-10pxの淡い分光レールと17pxの縦長の多面体。位置に連動してつまみの反射が変わり、掴むと光が強まる。
+三角のプリズムに光が入り、虹色の反射面が滑る。
 レールは9〜12px、つまみは15〜18pxを中心とする。触れる領域は通常34px、タッチ用44pxを確保する。見た目の太さとヒット領域は分離する。正確な寸法・反射・色・境界・短い変化は下記の固有CSSを正本とし、共有のscrollbar-sculpted.cssも保持する。
 
 ## 動きと意味
@@ -24,11 +24,12 @@ contentを利用先の内容へ差し替え、制約された高さを持つコ�
 
 ```css
 @import "../../../shared/scrollbar-sculpted.css";
-/* prism-rail — proportion, surface, response. v4.3.0 */
+@import "../../../shared/scroll-jewel.css";
 .sop-scroll-area.sop-scroll-sculpted.sop-prism-rail{--sop-scroll-width:10px;--sop-handle-width:17px;--rail-radius:4px;--sop-scroll-accent:#d1c7e5;--rail-edge:#cfc3e330;--rail-surface:linear-gradient(var(--rail-cross),#b4bac820,#19212924,#ccbdd526);}
-.sop-scroll-area.sop-scroll-sculpted.sop-prism-rail > .sop-scroll-rail > .sop-scroll-track::before{inset-inline:4px;inset-block:0;background:linear-gradient(var(--rail-along),#b4dfd84d,#b9bee46b,#d9b6c950);}
-.sop-scroll-area.sop-scroll-sculpted.sop-prism-rail > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle{background:conic-gradient(from 20deg at 38% 36%,#cedadc,#bdc6de,#c7c5dd,#b4d4d3,#e0d3df,#cedadc);border:0;clip-path:polygon(28% 0,75% 0,100% 11%,100% 89%,72% 100%,25% 100%,0 88%,0 12%);box-shadow:inset 2px 0 #efffff90;}
-.sop-scroll-area.sop-scroll-sculpted.sop-prism-rail > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle::before{inset:3px;clip-path:polygon(0 0,100% 8%,84% 100%,0 86%);background:linear-gradient(var(--rail-cross),#f5ffffb0,#a3b6c040 50%,#f7eafa70);}
-.sop-scroll-area.sop-scroll-sculpted.sop-prism-rail > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle::after{inset:1px;background:linear-gradient(calc(100deg + var(--sop-scroll-progress)*100deg),transparent 30%,#ffffffe0 50%,transparent 68%);opacity:.25;}
-.sop-scroll-area.sop-scroll-sculpted.sop-prism-rail[data-dragging=true] > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle::after{opacity:.65;}
+
+/* 三角のプリズムに光が入り、虹色の反射面が滑る */
+.sop-scroll-area.sop-scroll-sculpted.sop-prism-rail > .sop-scroll-rail > .sop-scroll-track{box-shadow:none;border:none;background:linear-gradient(var(--rail-cross),transparent calc(50% - 1px),#87939d55 calc(50% - 1px) calc(50% + 1px),transparent 0)}
+.sop-scroll-area.sop-scroll-sculpted.sop-prism-rail > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip{width:25px;height:23px;border-radius:0;clip-path:polygon(50% 0,100% 100%,0 100%);background:conic-gradient(from calc(360deg * var(--sop-scroll-progress)),#fce6af,#ffa9c6,#97aafd,#66ead7,#fce6af)}
+.sop-scroll-area.sop-scroll-sculpted.sop-prism-rail > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip::before{width:10px;height:10px;top:9px;background:#30253d;clip-path:inherit}
+.sop-scroll-area.sop-scroll-sculpted.sop-prism-rail > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle{background:none}
 ```

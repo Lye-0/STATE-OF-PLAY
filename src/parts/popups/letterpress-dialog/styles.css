@@ -1,19 +1,11 @@
 @import "../../../shared/popup-base.css";
 @import "../../../shared/popup-study.css";
-/* 活字の組み方がその場で切り替わる */
-.sop-popup.sop-letterpress-dialog{--pp-ink:#22241f;--pp-muted:#545949;--pp-accent:#b74524;--pp-line:color-mix(in srgb,#22241f 23%,#f7f3e9);--pp-radius:0px;--pp-bg:#f7f3e9;--pp-on-accent:#f7f3e9;--pp-wash:color-mix(in srgb,#b74524 8%,#f7f3e9)}
-.sop-popup.sop-letterpress-dialog{--pp-width:510px}
-.sop-popup.sop-letterpress-dialog .sop-popup-intro h2{font-size:clamp(23px,5vw,32px);line-height:1.32;text-wrap:balance}
-.sop-popup.sop-letterpress-dialog .sop-popup-intro h2{letter-spacing:.18em}
-.sop-popup.sop-letterpress-dialog .pp-study{border-block:1px solid;text-align:center;font:50px serif}
-.sop-popup.sop-letterpress-dialog .sop-popup-footer{border-color:currentColor}
-@media(prefers-reduced-motion:reduce){.sop-popup.sop-letterpress-dialog *,.sop-popup.sop-letterpress-dialog *::before,.sop-popup.sop-letterpress-dialog *::after{transition:none!important;animation:none!important}}
-@media(forced-colors:active){.sop-popup.sop-letterpress-dialog :focus-visible{outline:2px solid Highlight}}
-.sop-letterpress-dialog .sop-popup-body:has(.pp-options label:nth-of-type(2) input:checked) .pp-study{font-family:sans-serif;font-weight:bold}
-.sop-letterpress-dialog .sop-popup-body:has(.pp-options label:nth-of-type(3) input:checked) .pp-study{font-family:monospace;letter-spacing:.06em}
-
-.sop-letterpress-dialog .pp-options input{position:absolute;opacity:0}
-.sop-letterpress-dialog .pp-options label{position:relative;transition:background-color .22s,color .22s,border-color .22s}
-.sop-letterpress-dialog .pp-options label:has(:checked){background:var(--pp-accent);color:var(--pp-on-accent)}
-.sop-letterpress-dialog .pp-options label:has(:checked):has(:focus-visible){outline-color:var(--pp-on-accent)}
-@media(forced-colors:active){.sop-letterpress-dialog .pp-options input{position:static;opacity:1}}
+@import "../../../shared/popup-editions.css";
+/* 大きな和文見出しに英数字の見本を添え、書体ごとのリズムを比べる */
+.sop-popup.sop-letterpress-dialog{--pp-width:518px;--pp-bg:#fcf9f0;--pp-ink:#171716;--pp-accent:#a5291c;--pp-on-accent:#ffffff;--pp-radius:0px;--pp-line:color-mix(in srgb,var(--pp-ink) 17%,var(--pp-bg));--pp-muted:color-mix(in srgb,var(--pp-ink) 74%,var(--pp-bg));--pp-wash:color-mix(in srgb,var(--pp-accent) 10%,var(--pp-bg))}
+.sop-popup.sop-letterpress-dialog .pp-study{font:clamp(27px,8vw,64px)/1.3 serif;letter-spacing:.06em;border-block:1px solid;margin:20px auto;align-content:center;gap:10px}
+.sop-popup.sop-letterpress-dialog .pp-study span{font-size:17px;letter-spacing:.14em;color:var(--pp-ink)}
+.sop-popup.sop-letterpress-dialog .sop-popup-body:has(.pp-options label:nth-of-type(2) input:checked) .pp-study{font-family:Arial,sans-serif;font-weight:700}
+.sop-popup.sop-letterpress-dialog .sop-popup-body:has(.pp-options label:nth-of-type(3) input:checked) .pp-study{font-family:monospace;letter-spacing:0}
+.sop-popup.sop-letterpress-dialog .sop-popup-intro h2{font-family:serif}
+.sop-popup.sop-letterpress-dialog .pp-options label{border-radius:0}

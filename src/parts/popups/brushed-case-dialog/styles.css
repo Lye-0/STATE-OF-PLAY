@@ -1,17 +1,12 @@
 @import "../../../shared/popup-base.css";
 @import "../../../shared/popup-study.css";
-/* アルミのケースに機材と点検項目が収まる */
-.sop-popup.sop-brushed-case-dialog{--pp-ink:#f1f5ff;--pp-muted:#b7c4e1;--pp-accent:#95c4ff;--pp-line:color-mix(in srgb,#f1f5ff 23%,#1b2130);--pp-radius:15px;--pp-bg:#1b2130;--pp-on-accent:#1b2130;--pp-wash:color-mix(in srgb,#95c4ff 8%,#1b2130)}
-.sop-popup.sop-brushed-case-dialog{--pp-width:510px}
-.sop-popup.sop-brushed-case-dialog .sop-popup-intro h2{font-size:clamp(23px,5vw,32px);line-height:1.32;text-wrap:balance}
-.sop-popup.sop-brushed-case-dialog .sop-popup-shell{border:4px double var(--pp-line)}
-.sop-popup.sop-brushed-case-dialog .pp-study{background:repeating-linear-gradient(#fff1 0 1px,transparent 1px 4px);border-radius:8px}
-@media(prefers-reduced-motion:reduce){.sop-popup.sop-brushed-case-dialog *,.sop-popup.sop-brushed-case-dialog *::before,.sop-popup.sop-brushed-case-dialog *::after{transition:none!important;animation:none!important}}
-@media(forced-colors:active){.sop-popup.sop-brushed-case-dialog :focus-visible{outline:2px solid Highlight}}
-
-.sop-brushed-case-dialog .pp-options{display:grid;gap:0}
-.sop-brushed-case-dialog .pp-options label{justify-content:flex-start;border:0;border-radius:0;border-bottom:1px solid var(--pp-line)}
-.sop-brushed-case-dialog .pp-options label:has(:checked) span{text-decoration:line-through;text-decoration-color:var(--pp-accent)}
-.sop-brushed-case-dialog .pp-study path{transition:opacity .32s}
-.sop-brushed-case-dialog .sop-popup-body:has(.pp-options input:not(:checked)) .pp-study path{opacity:.6}
-@media(min-width:490px){.sop-brushed-case-dialog .sop-popup-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:18px}}
+@import "../../../shared/popup-editions.css";
+/* 機材をチェックするとカメラとレンズとバッテリーがケースのくぼみに収まる */
+.sop-popup.sop-brushed-case-dialog{--pp-width:516px;--pp-bg:#1e2023;--pp-ink:#f5f5ef;--pp-accent:#ff985b;--pp-on-accent:#20170e;--pp-radius:18px;--pp-line:color-mix(in srgb,var(--pp-ink) 17%,var(--pp-bg));--pp-muted:color-mix(in srgb,var(--pp-ink) 74%,var(--pp-bg));--pp-wash:color-mix(in srgb,var(--pp-accent) 10%,var(--pp-bg))}
+.sop-popup.sop-brushed-case-dialog .pp-study i{opacity:.4;translate:0 -6px}
+.sop-popup.sop-brushed-case-dialog .sop-popup-body:has(.pp-options label:nth-of-type(1) input:checked) .pp-study i:first-child,.sop-popup.sop-brushed-case-dialog .sop-popup-body:has(.pp-options label:nth-of-type(2) input:checked) .pp-study i:nth-child(2),.sop-popup.sop-brushed-case-dialog .sop-popup-body:has(.pp-options label:nth-of-type(3) input:checked) .pp-study i:last-child{opacity:1;translate:0 3px}
+.sop-popup.sop-brushed-case-dialog .pp-options label{background:transparent;border:0;border-bottom:1px solid var(--pp-line);border-radius:0}
+.sop-popup.sop-brushed-case-dialog .pp-study{display:flex;align-items:center;justify-content:space-evenly;border-radius:16px;background:repeating-linear-gradient(135deg,#161718 0 2px,#121314 2px 5px);box-shadow:inset 0 4px 9px #000a}
+.sop-popup.sop-brushed-case-dialog .pp-study i{width:33%;height:50%;border-radius:8px;background:radial-gradient(circle,#6c8e98 0 4%,#17222b 5% 14%,#495960 15%,#121415 19% 26%,#92928b 27% 29%,#303336 30% 35%,transparent 36%),linear-gradient(#ccc 20%,#363637 20% 91%,#ababab 91%);box-shadow:0 4px 10px #0009}
+.sop-popup.sop-brushed-case-dialog .pp-study i:nth-child(2){width:25%;height:auto;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 44% 38%,#a3a8e8,transparent 9%),radial-gradient(circle,#1b343a,#121416 34%,#45464b 35%,#101011 57%,#9d9086 58%,#27282c 60%);border:3px solid #535253}
+.sop-popup.sop-brushed-case-dialog .pp-study i:last-child{width:15%;height:41%;background:linear-gradient(90deg,#3c3f43,#616266 80%,#444);border-top:4px solid #c4a475;border-radius:4px}

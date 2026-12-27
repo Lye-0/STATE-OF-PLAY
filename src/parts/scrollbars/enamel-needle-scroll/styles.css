@@ -22,3 +22,8 @@
 .sop-scroll-area.sop-enamel-needle-scroll.sop-enamel-needle-scroll.sop-enamel-needle-scroll[data-orientation=horizontal] .sop-scroll-track{width:100%;height:10px;border-inline:0;border-block:1px solid #526b7644}
 .sop-scroll-area.sop-enamel-needle-scroll.sop-enamel-needle-scroll.sop-enamel-needle-scroll[data-orientation=horizontal] .sop-scroll-handle{width:auto}
 .sop-scroll-area.sop-enamel-needle-scroll.sop-enamel-needle-scroll.sop-enamel-needle-scroll[data-orientation=horizontal] .sop-scroll-fill{left:0;top:calc(50% - .5px);bottom:auto;width:100%;height:1px;border:0;background:#d7ae82}
+
+/* 赤い計器の針が細い目盛りを横断する */
+.sop-scroll-area.sop-enamel-needle-scroll.sop-enamel-needle-scroll.sop-enamel-needle-scroll > .sop-scroll-rail > .sop-scroll-thumb::after{content:"";position:absolute;left:50%;top:50%;translate:-50% -50%;width:22px;height:3px;border-radius:4px;background:#ff7d55;box-shadow:0 1px 2px #251c16}
+.sop-scroll-area.sop-enamel-needle-scroll.sop-enamel-needle-scroll.sop-enamel-needle-scroll[data-orientation=horizontal] > .sop-scroll-rail > .sop-scroll-thumb::after{rotate:90deg}
+.sop-scroll-area.sop-enamel-needle-scroll .sop-scroll-thumb::after{pointer-events:none}

@@ -22,3 +22,6 @@
 @media(pointer:coarse){.sop-scroll-area.sop-beaded-wire-scroll.sop-beaded-wire-scroll.sop-beaded-wire-scroll{--sop-scroll-gutter:44px}}
 @media(prefers-reduced-motion:reduce){.sop-scroll-area.sop-beaded-wire-scroll.sop-beaded-wire-scroll.sop-beaded-wire-scroll,.sop-scroll-area.sop-beaded-wire-scroll.sop-beaded-wire-scroll.sop-beaded-wire-scroll *,.sop-scroll-area.sop-beaded-wire-scroll.sop-beaded-wire-scroll.sop-beaded-wire-scroll *::before,.sop-scroll-area.sop-beaded-wire-scroll.sop-beaded-wire-scroll.sop-beaded-wire-scroll *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media(forced-colors:active){.sop-scroll-area.sop-beaded-wire-scroll.sop-beaded-wire-scroll.sop-beaded-wire-scroll{padding:0;color:CanvasText}.sop-scroll-area.sop-beaded-wire-scroll.sop-beaded-wire-scroll.sop-beaded-wire-scroll .sop-scroll-content{color:CanvasText}.sop-scroll-area.sop-beaded-wire-scroll.sop-beaded-wire-scroll.sop-beaded-wire-scroll .sop-scroll-viewport{border:1px solid ButtonText}.sop-scroll-area.sop-beaded-wire-scroll.sop-beaded-wire-scroll.sop-beaded-wire-scroll .sop-scroll-rail{display:none}}
+
+/* 小さな三連ビーズの間隔を保ち掴んだ粒の光を強める */
+.sop-scroll-area.sop-beaded-wire-scroll.sop-beaded-wire-scroll.sop-beaded-wire-scroll[data-scrolling=true] > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle{filter:brightness(1.22)}

@@ -26,3 +26,7 @@
 @media(pointer:coarse){.sop-scroll-area.sop-zip-seam-scroll.sop-zip-seam-scroll.sop-zip-seam-scroll{--sop-scroll-gutter:44px}}
 @media(prefers-reduced-motion:reduce){.sop-scroll-area.sop-zip-seam-scroll.sop-zip-seam-scroll.sop-zip-seam-scroll,.sop-scroll-area.sop-zip-seam-scroll.sop-zip-seam-scroll.sop-zip-seam-scroll *,.sop-scroll-area.sop-zip-seam-scroll.sop-zip-seam-scroll.sop-zip-seam-scroll *::before,.sop-scroll-area.sop-zip-seam-scroll.sop-zip-seam-scroll.sop-zip-seam-scroll *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media(forced-colors:active){.sop-scroll-area.sop-zip-seam-scroll.sop-zip-seam-scroll.sop-zip-seam-scroll{padding:0;color:CanvasText}.sop-scroll-area.sop-zip-seam-scroll.sop-zip-seam-scroll.sop-zip-seam-scroll .sop-scroll-content{color:CanvasText}.sop-scroll-area.sop-zip-seam-scroll.sop-zip-seam-scroll.sop-zip-seam-scroll .sop-scroll-viewport{border:1px solid ButtonText}.sop-scroll-area.sop-zip-seam-scroll.sop-zip-seam-scroll.sop-zip-seam-scroll .sop-scroll-rail{display:none}}
+
+/* ファスナーの引手が押さえた指に合わせて傾く */
+.sop-scroll-area.sop-zip-seam-scroll.sop-zip-seam-scroll.sop-zip-seam-scroll > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip{transition:rotate .23s}
+.sop-scroll-area.sop-zip-seam-scroll.sop-zip-seam-scroll.sop-zip-seam-scroll[data-dragging=true] > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip{rotate:12deg}

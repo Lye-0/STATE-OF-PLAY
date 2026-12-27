@@ -8,3 +8,10 @@
 .sop-popup.sop-summary-confirm-dialog .sop-popup-body{border-left:3px solid var(--pp-accent);padding-left:16px}
 @media(prefers-reduced-motion:reduce){.sop-popup.sop-summary-confirm-dialog *,.sop-popup.sop-summary-confirm-dialog *::before,.sop-popup.sop-summary-confirm-dialog *::after{transition:none!important;animation:none!important}}
 @media(forced-colors:active){.sop-popup.sop-summary-confirm-dialog :focus-visible{outline:2px solid Highlight}}
+/* 予約時刻を最も大きく示す */
+.sop-popup.sop-summary-confirm-dialog .sop-popup-body .pp-summary div:first-child dd{font-size:32px;letter-spacing:-.04em}
+.sop-popup.sop-summary-confirm-dialog .sop-popup-shell .sop-popup-body{border:0;padding:0}
+.sop-popup.sop-summary-confirm-dialog .sop-popup-shell .pp-summary{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sop-popup.sop-summary-confirm-dialog .sop-popup-shell .pp-summary div{display:block;text-align:center;padding:12px 6px;border:0;background:var(--pp-wash);border-radius:10px}
+.sop-popup.sop-summary-confirm-dialog .sop-popup-shell .pp-summary div:first-child{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;background:var(--pp-accent);color:var(--pp-on-accent);padding:12px 18px}
+.sop-popup.sop-summary-confirm-dialog .sop-popup-shell .pp-summary dd{color:inherit}

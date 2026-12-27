@@ -3,7 +3,7 @@ import React from 'react';
 import { useScrollArea, type ScrollAreaProps } from '../../../../shared/use-scroll-area';
 import '../styles.css';
 export type { ScrollAreaProps } from '../../../../shared/use-scroll-area';
-/** 10pxの暗い漆面に15pxの落ち着いた赤褐色のつまみ。細い反射が縁をなぞり、掴むと深い艶が変わる。 */
+/** 朱漆の細身の印に金の一文字が回り、開いた範囲を示す。 */
 export default function LacquerScrollScrollArea(props: ScrollAreaProps) {
   const { children, orientation = 'vertical', viewportLabel = 'スクロールする内容', scrollbarLabel = 'コンテンツのスクロール位置', onProgressChange: _onProgressChange, className = '', ...attributes } = props;
   const {root, viewportId} = useScrollArea(props);

@@ -1,19 +1,16 @@
 @import "../../../shared/popup-base.css";
 @import "../../../shared/popup-study.css";
-/* 幕の間から舞台照明が広がる */
-.sop-popup.sop-proscenium-dialog{--pp-ink:#fff2ff;--pp-muted:#e1bedf;--pp-accent:#ffadcf;--pp-line:color-mix(in srgb,#fff2ff 23%,#271e2e);--pp-radius:12px;--pp-bg:#271e2e;--pp-on-accent:#271e2e;--pp-wash:color-mix(in srgb,#ffadcf 8%,#271e2e)}
-.sop-popup.sop-proscenium-dialog{--pp-width:510px}
-.sop-popup.sop-proscenium-dialog .sop-popup-intro h2{font-size:clamp(23px,5vw,32px);line-height:1.32;text-wrap:balance}
-.sop-popup.sop-proscenium-dialog .sop-popup-shell{background:linear-gradient(90deg,#cb49772b,transparent 16% 84%,#cb49772b),var(--pp-bg)}
-.sop-popup.sop-proscenium-dialog .pp-study{border-bottom:4px double}
-@media(prefers-reduced-motion:reduce){.sop-popup.sop-proscenium-dialog *,.sop-popup.sop-proscenium-dialog *::before,.sop-popup.sop-proscenium-dialog *::after{transition:none!important;animation:none!important}}
-@media(forced-colors:active){.sop-popup.sop-proscenium-dialog :focus-visible{outline:2px solid Highlight}}
-
-.sop-proscenium-dialog .pp-options input{position:absolute;opacity:0}
-.sop-proscenium-dialog .pp-options label{position:relative;transition:background-color .22s,color .22s,border-color .22s}
-.sop-proscenium-dialog .pp-options label:has(:checked){background:var(--pp-accent);color:var(--pp-on-accent)}
-.sop-proscenium-dialog .pp-options label:has(:checked):has(:focus-visible){outline-color:var(--pp-on-accent)}
-@media(forced-colors:active){.sop-proscenium-dialog .pp-options input{position:static;opacity:1}}
-
-.sop-proscenium-dialog .pp-study{background:radial-gradient(ellipse at bottom,#ffadcf38,transparent 68%)}
-.sop-proscenium-dialog .pp-options label{border-radius:24px 24px 4px 4px}
+@import "../../../shared/popup-editions.css";
+/* 舞台を囲む客席の弧が選んだフロアだけ琥珀色に灯る */
+.sop-popup.sop-proscenium-dialog{--pp-width:548px;--pp-bg:#17141b;--pp-ink:#fff4ed;--pp-accent:#f3c588;--pp-on-accent:#281c13;--pp-radius:20px;--pp-line:color-mix(in srgb,var(--pp-ink) 17%,var(--pp-bg));--pp-muted:color-mix(in srgb,var(--pp-ink) 74%,var(--pp-bg));--pp-wash:color-mix(in srgb,var(--pp-accent) 10%,var(--pp-bg))}
+.sop-popup.sop-proscenium-dialog .sop-popup-body{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr));gap:20px;align-items:center}
+.sop-popup.sop-proscenium-dialog .pp-options{display:grid;grid-template-columns:1fr}
+.sop-popup.sop-proscenium-dialog .pp-options label{justify-content:flex-start}
+.sop-popup.sop-proscenium-dialog .pp-study{margin:0}
+.sop-popup.sop-proscenium-dialog .pp-study{height:190px;background:radial-gradient(ellipse at 50% 0,#56342d,transparent 72%);overflow:hidden}
+.sop-popup.sop-proscenium-dialog .pp-study:before{content:"STAGE";font:10px monospace;letter-spacing:.3em;position:absolute;top:8%;background:#fbd1a228;padding:6px 18px}
+.sop-popup.sop-proscenium-dialog .pp-study i{position:absolute;top:26%;width:48%;height:20%;border-bottom:10px dotted currentColor;border-radius:0 0 65% 65%;opacity:.22}
+.sop-popup.sop-proscenium-dialog .pp-study i:nth-child(2){width:71%;height:39%}
+.sop-popup.sop-proscenium-dialog .pp-study i:nth-child(3){width:95%;height:58%}
+.sop-popup.sop-proscenium-dialog .sop-popup-body:has(.pp-options label:nth-of-type(1) input:checked) .pp-study i:first-child,.sop-popup.sop-proscenium-dialog .sop-popup-body:has(.pp-options label:nth-of-type(2) input:checked) .pp-study i:nth-child(2),.sop-popup.sop-proscenium-dialog .sop-popup-body:has(.pp-options label:nth-of-type(3) input:checked) .pp-study i:last-child{opacity:1;filter:drop-shadow(0 2px 7px #ffbc5080)}
+.sop-popup.sop-proscenium-dialog .sop-popup-intro h2{font-family:serif}

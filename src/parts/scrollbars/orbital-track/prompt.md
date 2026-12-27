@@ -1,9 +1,9 @@
 # Orbital Track — 面・比率・動きの仕様（STATE OF PLAY v4.3.0）
 
-11pxの静かな軌道と16pxの丸みのある操作面。掴むと輪郭の外側へ細い光が一枚だけ浮かぶ。
+惑星を囲む衛星が読み進めた分だけ一周する。
 
 ## 面と比率
-11pxの静かな軌道と16pxの丸みのある操作面。掴むと輪郭の外側へ細い光が一枚だけ浮かぶ。
+惑星を囲む衛星が読み進めた分だけ一周する。
 レールは9〜12px、つまみは15〜18pxを中心とする。触れる領域は通常34px、タッチ用44pxを確保する。見た目の太さとヒット領域は分離する。正確な寸法・反射・色・境界・短い変化は下記の固有CSSを正本とし、共有のscrollbar-sculpted.cssも保持する。
 
 ## 動きと意味
@@ -24,11 +24,13 @@ contentを利用先の内容へ差し替え、制約された高さを持つコ�
 
 ```css
 @import "../../../shared/scrollbar-sculpted.css";
-/* orbital-track — proportion, surface, response. v4.3.0 */
+@import "../../../shared/scroll-jewel.css";
 .sop-scroll-area.sop-scroll-sculpted.sop-orbital-track{--sop-scroll-width:11px;--sop-handle-width:16px;--sop-scroll-accent:#c6c2dc;--rail-surface:linear-gradient(var(--rail-cross),#46405422,#9da1c518,#46405422);--rail-edge:#d2d1e326;}
-.sop-scroll-area.sop-scroll-sculpted.sop-orbital-track > .sop-scroll-rail > .sop-scroll-track{box-shadow:inset 1px 0 #f1f1fa10;}
-.sop-scroll-area.sop-scroll-sculpted.sop-orbital-track > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle{background:linear-gradient(var(--rail-cross),#8a839c,#d2cce1 22%,#a69dbd 58%,#c7c2d7 88%);border:1px solid #e4dfed80;border-radius:50% / 18%;box-shadow:inset 1px 0 #ffffff75,0 2px 4px #0004;}
-.sop-scroll-area.sop-scroll-sculpted.sop-orbital-track > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle::before{inset:3px;border:1px solid #fff9f52b;background:linear-gradient(var(--rail-along),#ffffff28,transparent);}
-.sop-scroll-area.sop-scroll-sculpted.sop-orbital-track > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle::after{inset:-3px;border:1px solid #d7dcf354;background:none;opacity:0;border-radius:50% / 18%;}
-.sop-scroll-area.sop-scroll-sculpted.sop-orbital-track[data-dragging=true] > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle::after{opacity:1;}
+
+/* 惑星を囲む衛星が読み進めた分だけ一周する */
+.sop-scroll-area.sop-scroll-sculpted.sop-orbital-track > .sop-scroll-rail > .sop-scroll-track{box-shadow:none;border:none;background:linear-gradient(var(--rail-cross),transparent calc(50% - 1px),#87939d55 calc(50% - 1px) calc(50% + 1px),transparent 0)}
+.sop-scroll-area.sop-scroll-sculpted.sop-orbital-track > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip{background:radial-gradient(circle at 32% 23%,#ffedbe,#ec926f 45%,#633546);width:15px;height:15px}
+.sop-scroll-area.sop-scroll-sculpted.sop-orbital-track > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip::before{width:24px;height:24px;border:1px solid #fad5cb9c;border-radius:50%}
+.sop-scroll-area.sop-scroll-sculpted.sop-orbital-track > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip::after{width:5px;height:5px;background:#fff0b8;border-radius:50%;transform:rotate(calc(var(--sop-scroll-progress)*360deg)) translateY(-12px)}
+.sop-scroll-area.sop-scroll-sculpted.sop-orbital-track > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle{background:none}
 ```

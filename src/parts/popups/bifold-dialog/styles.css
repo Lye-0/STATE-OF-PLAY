@@ -1,22 +1,13 @@
 @import "../../../shared/popup-base.css";
 @import "../../../shared/popup-study.css";
-/* 本のノドを軸に左右の紙面が揃う */
-.sop-popup.sop-bifold-dialog{--pp-ink:#22241f;--pp-muted:#545949;--pp-accent:#b74524;--pp-line:color-mix(in srgb,#22241f 23%,#f7f3e9);--pp-radius:3px;--pp-bg:#f7f3e9;--pp-on-accent:#f7f3e9;--pp-wash:color-mix(in srgb,#b74524 8%,#f7f3e9)}
-.sop-popup.sop-bifold-dialog{--pp-width:510px}
-.sop-popup.sop-bifold-dialog .sop-popup-intro h2{font-size:clamp(23px,5vw,32px);line-height:1.32;text-wrap:balance}
-.sop-popup.sop-bifold-dialog .sop-popup-shell{background:linear-gradient(90deg,transparent 48%,#51351010,transparent 53%),var(--pp-bg)}
-.sop-popup.sop-bifold-dialog .pp-study{border-block:1px solid var(--pp-line);transform-origin:left}
-.sop-popup.sop-bifold-dialog .sop-popup-intro h2{font-family:Georgia,serif}
-@media(prefers-reduced-motion:reduce){.sop-popup.sop-bifold-dialog *,.sop-popup.sop-bifold-dialog *::before,.sop-popup.sop-bifold-dialog *::after{transition:none!important;animation:none!important}}
-@media(forced-colors:active){.sop-popup.sop-bifold-dialog :focus-visible{outline:2px solid Highlight}}
-.sop-bifold-dialog .sop-popup-window[open] .pp-study{animation:sop-study-EDITION .55s cubic-bezier(.19,.84,.3,1)}
-@keyframes sop-study-EDITION{from{opacity:0;transform:perspective(600px) rotateY(-54deg)}}
-
-.sop-bifold-dialog .pp-options input{position:absolute;opacity:0}
-.sop-bifold-dialog .pp-options label{position:relative;transition:background-color .22s,color .22s,border-color .22s}
-.sop-bifold-dialog .pp-options label:has(:checked){background:var(--pp-accent);color:var(--pp-on-accent)}
-.sop-bifold-dialog .pp-options label:has(:checked):has(:focus-visible){outline-color:var(--pp-on-accent)}
-@media(forced-colors:active){.sop-bifold-dialog .pp-options input{position:static;opacity:1}}
-
-.sop-bifold-dialog{--study-entry:perspective(750px) rotateY(-12deg)}
-.sop-bifold-dialog .pp-options label{border-radius:0;border-bottom:3px double}
+@import "../../../shared/popup-editions.css";
+/* 綴じる方向を切り替えると一枚の紙が背を軸に反対側へめくれる */
+.sop-popup.sop-bifold-dialog{--pp-width:490px;--pp-bg:#f4f1e7;--pp-ink:#162d32;--pp-accent:#8f3b24;--pp-on-accent:#ffffff;--pp-radius:5px;--pp-line:color-mix(in srgb,var(--pp-ink) 17%,var(--pp-bg));--pp-muted:color-mix(in srgb,var(--pp-ink) 74%,var(--pp-bg));--pp-wash:color-mix(in srgb,var(--pp-accent) 10%,var(--pp-bg))}
+.sop-popup.sop-bifold-dialog .sop-popup-shell{background:linear-gradient(90deg,#12312e 6px,transparent 6px),var(--pp-bg)}
+.sop-popup.sop-bifold-dialog .sop-popup-intro h2{font-family:Georgia,serif;letter-spacing:.12em}
+.sop-popup.sop-bifold-dialog .pp-study{perspective:720px;height:164px;background:#284b45;border-radius:3px;overflow:hidden}
+.sop-popup.sop-bifold-dialog .pp-study i{position:relative;width:65%;height:64%;background:linear-gradient(90deg,#fef9eb 33%,#d8cebb 49%,#fffaed 51%,#eee4cd);box-shadow:0 4px #cfbda3,0 10px 20px #0004}
+.sop-popup.sop-bifold-dialog .pp-study i:after,.sop-popup.sop-bifold-dialog .pp-study i:before{content:"";position:absolute;inset:18% 8%;background:repeating-linear-gradient(#63574260 0 1px,transparent 1px 8px);mask:linear-gradient(90deg,#000 42%,transparent 42% 58%,#000 58%)}
+.sop-popup.sop-bifold-dialog .pp-study i:after{inset:0 0 0 50%;mask:none;background:linear-gradient(90deg,#cfc3af,#fff9ed 18%);transform-origin:left;transform:rotateY(-19deg);box-shadow:5px 4px 12px #25140630}
+.sop-popup.sop-bifold-dialog .sop-popup-body:has(.pp-options label:nth-of-type(2) input:checked) .pp-study i:after{transform:rotateY(-161deg)}
+.sop-popup.sop-bifold-dialog .pp-options label{border-radius:2px}

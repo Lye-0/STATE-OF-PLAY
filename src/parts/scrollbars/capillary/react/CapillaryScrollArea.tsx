@@ -3,7 +3,7 @@ import React from 'react';
 import { useScrollArea, type ScrollAreaProps } from '../../../../shared/use-scroll-area';
 import '../styles.css';
 export type { ScrollAreaProps } from '../../../../shared/use-scroll-area';
-/** 幅11pxのガラス管と16pxの透明なつまみ。スクロール済みの領域には淡い水色が満ち、掴んだ縁にだけ光が集まる。 */
+/** 毛細管を満たした水色の液体が一滴のしずくに繋がる。 */
 export default function CapillaryScrollArea(props: ScrollAreaProps) {
   const { children, orientation = 'vertical', viewportLabel = 'スクロールする内容', scrollbarLabel = 'コンテンツのスクロール位置', onProgressChange: _onProgressChange, className = '', ...attributes } = props;
   const {root, viewportId} = useScrollArea(props);

@@ -6,3 +6,7 @@
 @media(prefers-reduced-motion:reduce){.sop-scroll-area.sop-fine-progress-scroll,.sop-scroll-area.sop-fine-progress-scroll *,.sop-scroll-area.sop-fine-progress-scroll::before,.sop-scroll-area.sop-fine-progress-scroll::after,.sop-scroll-area.sop-fine-progress-scroll *::before,.sop-scroll-area.sop-fine-progress-scroll *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 .sop-scroll-area.sop-fine-progress-scroll[data-sop-paused] *,.sop-scroll-area.sop-fine-progress-scroll[data-paused=true] *,.sop-scroll-area.sop-fine-progress-scroll[data-motion-running=false] *,.sop-scroll-area.sop-fine-progress-scroll[data-wb-paused=true] *{animation-play-state:paused!important}
 @media(forced-colors:active){.sop-scroll-area.sop-fine-progress-scroll{color:CanvasText;background:Canvas;border:1px solid CanvasText;box-shadow:none}.sop-scroll-area.sop-fine-progress-scroll :is(button,input,textarea,select,a){color:ButtonText;border-color:ButtonText;box-shadow:none}}
+
+/* 読み終えた位置まで一本の線を残す */
+.sop-scroll-area.sop-fine-progress-scroll > .sop-scroll-rail > .sop-scroll-track > .sop-scroll-fill{background:#93ced6;opacity:1}
+.sop-scroll-area.sop-fine-progress-scroll > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle{border-radius:2px}

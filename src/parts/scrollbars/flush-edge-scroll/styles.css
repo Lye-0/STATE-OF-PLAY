@@ -6,3 +6,6 @@
 @media(prefers-reduced-motion:reduce){.sop-scroll-area.sop-flush-edge-scroll,.sop-scroll-area.sop-flush-edge-scroll *,.sop-scroll-area.sop-flush-edge-scroll::before,.sop-scroll-area.sop-flush-edge-scroll::after,.sop-scroll-area.sop-flush-edge-scroll *::before,.sop-scroll-area.sop-flush-edge-scroll *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 .sop-scroll-area.sop-flush-edge-scroll[data-sop-paused] *,.sop-scroll-area.sop-flush-edge-scroll[data-paused=true] *,.sop-scroll-area.sop-flush-edge-scroll[data-motion-running=false] *,.sop-scroll-area.sop-flush-edge-scroll[data-wb-paused=true] *{animation-play-state:paused!important}
 @media(forced-colors:active){.sop-scroll-area.sop-flush-edge-scroll{color:CanvasText;background:Canvas;border:1px solid CanvasText;box-shadow:none}.sop-scroll-area.sop-flush-edge-scroll :is(button,input,textarea,select,a){color:ButtonText;border-color:ButtonText;box-shadow:none}}
+
+/* 端に沿う平らな形を残し、掴むとだけ輪郭を強める */
+.sop-scroll-area.sop-flush-edge-scroll > .sop-scroll-rail:is(:hover,:focus-visible) .sop-scroll-handle{box-shadow:0 0 0 2px #90a9c242}

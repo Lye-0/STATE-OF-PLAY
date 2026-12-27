@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import {build} from 'vite';
 import {chromium} from 'playwright';
 
-const parts = ['checkboxes','radios','accordions','popups'].flatMap(category =>
+const parts = ['popups','scrollbars','checkboxes','radios','accordions'].flatMap(category =>
   fs.readdirSync('src/parts/'+category).map(id => category+'/'+id));
 const directory = '.test-output/form-surfaces';
 fs.mkdirSync(directory, {recursive:true});
@@ -17,7 +17,9 @@ fs.writeFileSync(input, parts.map((part,i) => {
       const host=document.createElement('article');
       host.innerHTML=${JSON.stringify(markup)};
       document.body.append(host);
-      init${i}(host.firstElementChild);
+      const content=host.querySelector('.sop-scroll-content');
+      if(content)content.innerHTML='<div style="height:900px;width:900px"></div>';
+      host.api=init${i}(host.firstElementChild);
     }`;
 }).join('\n'));
 const bundle = await build({configFile:false,logLevel:'error',build:{write:false,rollupOptions:{input}}});
@@ -26,7 +28,7 @@ try {
   const page = await browser.newPage({reducedMotion:'reduce',hasTouch:true});
   const errors:string[] = [];
   page.on('pageerror', error => errors.push(error.message));
-  await page.setContent('<!doctype html><style>body{margin:0}article{padding:12px;display:grid;justify-items:center}article[hidden]{display:none}</style><body>');
+  await page.setContent('<!doctype html><style>body{margin:0}article{padding:12px;display:grid;justify-items:center}article:has(.sop-scroll-area){grid-template-columns:minmax(0,1fr)}article[hidden]{display:none}</style><body>');
   for (const file of bundle.output) {
     if(file.fileName.endsWith('.css')) await page.addStyleTag({content:String(file.source)});
     if(file.type==='chunk' && file.isEntry) await page.addScriptTag({content:file.code});
@@ -60,6 +62,28 @@ try {
       assert.notEqual(await button.getAttribute('aria-expanded'),previous,id);
       await button.press('Enter');
       assert.equal(await button.getAttribute('aria-expanded'),previous,id);
+    }else if(id.startsWith('scrollbars/')){
+      const rail=host.locator('[role=scrollbar]');
+      for(const orientation of ['vertical','horizontal'] as const){
+        await host.evaluate((el,axis)=>{
+          const api=(el as HTMLElement & {api:{setOrientation(value:string):void;refresh():void}}).api;
+          api.setOrientation(axis);
+          api.refresh();
+        },orientation);
+        await rail.waitFor({state:'visible'});
+        assert.equal(await rail.getAttribute('aria-orientation'),orientation,id);
+        for(const [key,expected] of [['End','100'],['Home','0']]){
+          await rail.press(key);
+          await page.waitForFunction(([index,value])=>
+            document.querySelectorAll('article')[Number(index)].querySelector('[role=scrollbar]')?.getAttribute('aria-valuenow')===value,
+            [i,expected],{timeout:3000});
+          assert.ok(await rail.evaluate(el=>{
+            const track=el.getBoundingClientRect();
+            const thumb=el.querySelector('.sop-scroll-thumb')!.getBoundingClientRect();
+            return thumb.left>=track.left-1 && thumb.right<=track.right+1 && thumb.top>=track.top-1 && thumb.bottom<=track.bottom+1;
+          }),id+' thumb at '+key);
+        }
+      }
     }else{
       const trigger=host.locator('[data-popup-open]');
       await trigger.focus();
@@ -76,13 +100,17 @@ try {
         await choices.nth(1).tap();
         assert.ok(await choices.nth(1).isChecked(),id);
         const preview=dialog.locator('.pp-study');
-        if(['oculus-dialog','split-frame-dialog','ceramic-basin-dialog'].includes(id.split('/')[1])){
-          const read=()=>preview.evaluate(el=>{
-            const style=getComputedStyle(el);
-            return [style.width,style.color,el.firstElementChild && getComputedStyle(el.firstElementChild).boxShadow];
-          });
+        if(await preview.count()){
+          // Track the illustration independently of the selected label.
+          const read=()=>preview.evaluate(el=>[el,...el.querySelectorAll('i')].map(node=>
+            [null,'::after'].map(pseudo=>{
+              const style=getComputedStyle(node,pseudo);
+              return [style.width,style.height,style.opacity,style.translate,style.transform,
+                style.color,style.backgroundColor,style.boxShadow,style.fontFamily,style.clipPath];
+            })));
           const before=await read();
-          await choices.nth(2).tap();
+          const next=await choices.count()>2 ? 2 : 0;
+          await choices.nth(next).tap();
           assert.notDeepEqual(await read(),before,id+' preview');
         }
       }
@@ -93,5 +121,5 @@ try {
     await host.evaluate(e=>e.hidden=true);
   }
   assert.deepEqual(errors,[]);
-  console.log('PASS',parts.length,'form and dialog demos at 320px');
+  console.log('PASS',parts.length,'form, dialog and scrollbar demos at 320px');
 }finally{await browser.close()}

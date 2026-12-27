@@ -9,3 +9,7 @@
 .sop-popup.sop-warm-message-dialog .sop-popup-body{border-block:1px solid var(--pp-line)}
 @media(prefers-reduced-motion:reduce){.sop-popup.sop-warm-message-dialog *,.sop-popup.sop-warm-message-dialog *::before,.sop-popup.sop-warm-message-dialog *::after{transition:none!important;animation:none!important}}
 @media(forced-colors:active){.sop-popup.sop-warm-message-dialog :focus-visible{outline:2px solid Highlight}}
+/* 便箋の端に二色の航空郵便の縞を添える */
+.sop-popup.sop-warm-message-dialog .sop-popup-shell{border-top:6px solid;border-image:repeating-linear-gradient(120deg,#bc5444 0 12px,#fcf5ed 12px 21px,#385576 21px 33px,#fcf5ed 33px 42px) 6}
+.sop-popup.sop-warm-message-dialog .sop-popup-shell .pp-callout{border:none;border-radius:6px;background:#f0e5d7;padding:18px}
+.sop-popup.sop-warm-message-dialog .sop-popup-shell .pp-callout p{font:500 20px/1.5 serif;color:var(--pp-ink)}

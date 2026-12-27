@@ -1,23 +1,49 @@
 @import "../../../shared/popup-base.css";
 @import "../../../shared/popup-study.css";
-/* 張力の違いを示す波が左右に伸びる */
-.sop-popup.sop-tension-sheet-dialog{--pp-ink:#f2fff9;--pp-muted:#b2d6d3;--pp-accent:#7be5bb;--pp-line:color-mix(in srgb,#f2fff9 23%,#112d30);--pp-radius:22px;--pp-bg:#112d30;--pp-on-accent:#112d30;--pp-wash:color-mix(in srgb,#7be5bb 8%,#112d30)}
-.sop-popup.sop-tension-sheet-dialog{--pp-width:510px}
-.sop-popup.sop-tension-sheet-dialog .sop-popup-intro h2{font-size:clamp(23px,5vw,32px);line-height:1.32;text-wrap:balance}
-.sop-popup.sop-tension-sheet-dialog .pp-study{overflow:hidden}
-.sop-popup.sop-tension-sheet-dialog .sop-popup-intro h2{font-weight:300;letter-spacing:.1em}
-.sop-popup.sop-tension-sheet-dialog .sop-popup-footer{border:none}
-@media(prefers-reduced-motion:reduce){.sop-popup.sop-tension-sheet-dialog *,.sop-popup.sop-tension-sheet-dialog *::before,.sop-popup.sop-tension-sheet-dialog *::after{transition:none!important;animation:none!important}}
-@media(forced-colors:active){.sop-popup.sop-tension-sheet-dialog :focus-visible{outline:2px solid Highlight}}
-.sop-tension-sheet-dialog .pp-study svg{transition:scale .45s;transform-origin:bottom center}
-.sop-tension-sheet-dialog .sop-popup-body:has(.pp-options label:nth-of-type(1) input:checked) .pp-study svg{scale:1 1}
-.sop-tension-sheet-dialog .sop-popup-body:has(.pp-options label:nth-of-type(2) input:checked) .pp-study svg{scale:1.55 1}
-.sop-tension-sheet-dialog .sop-popup-body:has(.pp-options label:nth-of-type(3) input:checked) .pp-study svg{scale:2.1 1}
-
-.sop-tension-sheet-dialog .pp-options input{position:absolute;opacity:0}
-.sop-tension-sheet-dialog .pp-options label{position:relative;transition:background-color .22s,color .22s,border-color .22s}
-.sop-tension-sheet-dialog .pp-options label:has(:checked){background:var(--pp-accent);color:var(--pp-on-accent)}
-.sop-tension-sheet-dialog .pp-options label:has(:checked):has(:focus-visible){outline-color:var(--pp-on-accent)}
-@media(forced-colors:active){.sop-tension-sheet-dialog .pp-options input{position:static;opacity:1}}
-
-.sop-tension-sheet-dialog .pp-options label{border:0;border-bottom:2px solid;border-radius:0}
+@import "../../../shared/popup-editions.css";
+/* 波の周期に応じて37本のバーが滑らかに新しい波形を結ぶ */
+.sop-popup.sop-tension-sheet-dialog{--pp-width:476px;--pp-bg:#0d1c22;--pp-ink:#effaff;--pp-accent:#95e7d9;--pp-on-accent:#122020;--pp-radius:26px;--pp-line:color-mix(in srgb,var(--pp-ink) 17%,var(--pp-bg));--pp-muted:color-mix(in srgb,var(--pp-ink) 74%,var(--pp-bg));--pp-wash:color-mix(in srgb,var(--pp-accent) 10%,var(--pp-bg))}
+.sop-popup.sop-tension-sheet-dialog .pp-options label{border-radius:40px}
+.sop-popup.sop-tension-sheet-dialog .sop-popup-primary,.sop-popup.sop-tension-sheet-dialog .sop-popup-footer .sop-popup-secondary{border-radius:30px}
+.sop-popup.sop-tension-sheet-dialog .pp-study{display:flex;align-items:center;justify-content:center;gap:1%;height:145px}
+.sop-popup.sop-tension-sheet-dialog .pp-study i{width:1.5%;border-radius:12px;background:linear-gradient(#95f1da,#89aeff);transition-property:height}
+.sop-popup.sop-tension-sheet-dialog .pp-study i{height:var(--long)}
+.sop-popup.sop-tension-sheet-dialog .sop-popup-body:has(.pp-options label:nth-of-type(2) input:checked) .pp-study i{height:var(--medium)}
+.sop-popup.sop-tension-sheet-dialog .sop-popup-body:has(.pp-options label:nth-of-type(3) input:checked) .pp-study i{height:var(--short)}
+.sop-popup.sop-tension-sheet-dialog .pp-study i:nth-child(1){--long:6%;--medium:6%;--short:6%}
+.sop-popup.sop-tension-sheet-dialog .pp-study i:nth-child(2){--long:26%;--medium:26%;--short:26%}
+.sop-popup.sop-tension-sheet-dialog .pp-study i:nth-child(3){--long:36%;--medium:34%;--short:32%}
+.sop-popup.sop-tension-sheet-dialog .pp-study i:nth-child(4){--long:43%;--medium:37%;--short:30%}
+.sop-popup.sop-tension-sheet-dialog .pp-study i:nth-child(5){--long:46%;--medium:36%;--short:22%}
+.sop-popup.sop-tension-sheet-dialog .pp-study i:nth-child(6){--long:48%;--medium:31%;--short:8%}
+.sop-popup.sop-tension-sheet-dialog .pp-study i:nth-child(7){--long:48%;--medium:21%;--short:21%}
+.sop-popup.sop-tension-sheet-dialog .pp-study i:nth-child(8){--long:45%;--medium:9%;--short:40%}
+.sop-popup.sop-tension-sheet-dialog .pp-study i:nth-child(9){--long:40%;--medium:18%;--short:58%}
+.sop-popup.sop-tension-sheet-dialog .pp-study i:nth-child(10){--long:34%;--medium:34%;--short:73%}
+.sop-popup.sop-tension-sheet-dialog .pp-study i:nth-child(11){--long:26%;--medium:50%;--short:82%}
+.sop-popup.sop-tension-sheet-dialog .pp-study i:nth-child(12){--long:16%;--medium:64%;--short:83%}
+.sop-popup.sop-tension-sheet-dialog .pp-study i:nth-child(13){--long:6%;--medium:77%;--short:77%}
+.sop-popup.sop-tension-sheet-dialog .pp-study i:nth-child(14){--long:17%;--medium:86%;--short:63%}
+.sop-popup.sop-tension-sheet-dialog .pp-study i:nth-child(15){--long:28%;--medium:91%;--short:42%}
+.sop-popup.sop-tension-sheet-dialog .pp-study i:nth-child(16){--long:39%;--medium:92%;--short:17%}
+.sop-popup.sop-tension-sheet-dialog .pp-study i:nth-child(17){--long:50%;--medium:89%;--short:21%}
+.sop-popup.sop-tension-sheet-dialog .pp-study i:nth-child(18){--long:60%;--medium:81%;--short:47%}
+.sop-popup.sop-tension-sheet-dialog .pp-study i:nth-child(19){--long:69%;--medium:69%;--short:69%}
+.sop-popup.sop-tension-sheet-dialog .pp-study i:nth-child(20){--long:76%;--medium:54%;--short:85%}
+.sop-popup.sop-tension-sheet-dialog .pp-study i:nth-child(21){--long:82%;--medium:36%;--short:93%}
+.sop-popup.sop-tension-sheet-dialog .pp-study i:nth-child(22){--long:87%;--medium:17%;--short:92%}
+.sop-popup.sop-tension-sheet-dialog .pp-study i:nth-child(23){--long:89%;--medium:13%;--short:84%}
+.sop-popup.sop-tension-sheet-dialog .pp-study i:nth-child(24){--long:89%;--medium:31%;--short:68%}
+.sop-popup.sop-tension-sheet-dialog .pp-study i:nth-child(25){--long:88%;--medium:47%;--short:47%}
+.sop-popup.sop-tension-sheet-dialog .pp-study i:nth-child(26){--long:84%;--medium:59%;--short:23%}
+.sop-popup.sop-tension-sheet-dialog .pp-study i:nth-child(27){--long:79%;--medium:68%;--short:13%}
+.sop-popup.sop-tension-sheet-dialog .pp-study i:nth-child(28){--long:73%;--medium:73%;--short:34%}
+.sop-popup.sop-tension-sheet-dialog .pp-study i:nth-child(29){--long:65%;--medium:73%;--short:50%}
+.sop-popup.sop-tension-sheet-dialog .pp-study i:nth-child(30){--long:57%;--medium:70%;--short:60%}
+.sop-popup.sop-tension-sheet-dialog .pp-study i:nth-child(31){--long:48%;--medium:63%;--short:63%}
+.sop-popup.sop-tension-sheet-dialog .pp-study i:nth-child(32){--long:38%;--medium:53%;--short:59%}
+.sop-popup.sop-tension-sheet-dialog .pp-study i:nth-child(33){--long:29%;--medium:42%;--short:50%}
+.sop-popup.sop-tension-sheet-dialog .pp-study i:nth-child(34){--long:21%;--medium:30%;--short:37%}
+.sop-popup.sop-tension-sheet-dialog .pp-study i:nth-child(35){--long:14%;--medium:19%;--short:24%}
+.sop-popup.sop-tension-sheet-dialog .pp-study i:nth-child(36){--long:9%;--medium:10%;--short:12%}
+.sop-popup.sop-tension-sheet-dialog .pp-study i:nth-child(37){--long:6%;--medium:6%;--short:6%}

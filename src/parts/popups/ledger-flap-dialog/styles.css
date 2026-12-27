@@ -9,3 +9,8 @@
 .sop-popup.sop-ledger-flap-dialog .sop-popup-shell{border-left:6px solid}
 @media(prefers-reduced-motion:reduce){.sop-popup.sop-ledger-flap-dialog *,.sop-popup.sop-ledger-flap-dialog *::before,.sop-popup.sop-ledger-flap-dialog *::after{transition:none!important;animation:none!important}}
 @media(forced-colors:active){.sop-popup.sop-ledger-flap-dialog :focus-visible{outline:2px solid Highlight}}
+/* 帳簿から合計を抜き出し右端で大きく揃える */
+.sop-popup.sop-ledger-flap-dialog .sop-popup-body .pp-summary div:last-child{padding:20px 0 8px;border-top:3px double var(--pp-ink)}
+.sop-popup.sop-ledger-flap-dialog .sop-popup-body .pp-summary div:last-child dd{font-size:clamp(25px,6vw,38px);letter-spacing:-.05em}
+.sop-popup.sop-ledger-flap-dialog .sop-popup-shell .pp-summary div:not(:last-child){border:none;background:radial-gradient(circle,currentColor .6px,transparent 1px) center 70%/6px 3px repeat-x}
+.sop-popup.sop-ledger-flap-dialog .sop-popup-shell .pp-summary :is(dt,dd){background:var(--pp-bg);padding-inline:3px}

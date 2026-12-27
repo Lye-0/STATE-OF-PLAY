@@ -7,3 +7,11 @@
 .sop-popup.sop-prism-window > .sop-popup-window {border:1px solid #c1acd275;box-shadow:0 0 0 5px #a190bf0c,0 35px 90px #0008}
 .sop-popup.sop-prism-window > .sop-popup-window .pp-art {border-radius:4px;background:#b3b4df06}
 .sop-popup.sop-prism-window > .sop-popup-window .sop-popup-intro h2 {max-width:10em}
+/* 光線が三角柱を抜けて色帯へ広がる */
+.sop-popup.sop-prism-window .sop-popup-intro h2{font-size:clamp(22px,4vw,34px)!important;line-height:1.4!important;letter-spacing:.025em;text-wrap:balance}
+.sop-popup.sop-prism-window .sop-popup-body .pp-split{display:block}
+.sop-popup.sop-prism-window .sop-popup-body .pp-art{background:#13151f;border-radius:12px;margin-bottom:18px}
+.sop-popup.sop-prism-window .sop-popup-body .pp-art>*{display:none}
+.sop-popup.sop-prism-window .sop-popup-body .pp-art:before{content:"";position:absolute;inset:12% 30%;clip-path:polygon(50% 0,100% 100%,0 100%);background:linear-gradient(125deg,#ffffff0f,#d5e8ff90,#ffffff12 65%,#fff)}
+.sop-popup.sop-prism-window .sop-popup-body .pp-art:after{content:"";position:absolute;inset:20% 0;background:linear-gradient(90deg,#fff 0 50%,transparent 52%),linear-gradient(#ff6565 28%,#ffb78a 45%,#9efbca 59%,#7e99ff 75%);clip-path:polygon(0 65%,49% 48%,100% 20%,100% 87%,49% 52%,0 68%);transition:clip-path .6s}
+.sop-popup.sop-prism-window .sop-popup-window:hover .pp-art:after{clip-path:polygon(0 48%,49% 46%,100% 8%,100% 96%,49% 50%,0 51%)}

@@ -1,19 +1,11 @@
 @import "../../../shared/popup-base.css";
 @import "../../../shared/popup-study.css";
-/* リボン状の見出しから参加時刻を選ぶ */
-.sop-popup.sop-ribbon-heading-dialog{--pp-ink:#fffaff;--pp-muted:#e0daff;--pp-accent:#fff092;--pp-line:color-mix(in srgb,#fffaff 23%,#442ada);--pp-radius:18px;--pp-bg:#442ada;--pp-on-accent:#442ada;--pp-wash:color-mix(in srgb,#fff092 8%,#442ada)}
-.sop-popup.sop-ribbon-heading-dialog{--pp-width:510px}
-.sop-popup.sop-ribbon-heading-dialog .sop-popup-intro h2{font-size:clamp(23px,5vw,32px);line-height:1.32;text-wrap:balance}
-.sop-popup.sop-ribbon-heading-dialog .sop-popup-kicker{background:var(--pp-accent);color:var(--pp-bg);padding:6px 26px 6px 12px;clip-path:polygon(0 0,100% 0,87% 50%,100% 100%,0 100%)}
-.sop-popup.sop-ribbon-heading-dialog .sop-popup-intro h2{font-weight:600}
-@media(prefers-reduced-motion:reduce){.sop-popup.sop-ribbon-heading-dialog *,.sop-popup.sop-ribbon-heading-dialog *::before,.sop-popup.sop-ribbon-heading-dialog *::after{transition:none!important;animation:none!important}}
-@media(forced-colors:active){.sop-popup.sop-ribbon-heading-dialog :focus-visible{outline:2px solid Highlight}}
-
-.sop-ribbon-heading-dialog .pp-options input{position:absolute;opacity:0}
-.sop-ribbon-heading-dialog .pp-options label{position:relative;transition:background-color .22s,color .22s,border-color .22s}
-.sop-ribbon-heading-dialog .pp-options label:has(:checked){background:var(--pp-accent);color:var(--pp-on-accent)}
-.sop-ribbon-heading-dialog .pp-options label:has(:checked):has(:focus-visible){outline-color:var(--pp-on-accent)}
-@media(forced-colors:active){.sop-ribbon-heading-dialog .pp-options input{position:static;opacity:1}}
-
-.sop-ribbon-heading-dialog .pp-options label{font:21px Georgia,serif;border-radius:0;border-style:dashed}
-.sop-ribbon-heading-dialog{--study-entry:translateY(-24px)}
+@import "../../../shared/popup-editions.css";
+/* 時間を切り替えると参加証の色面と大きな数字が切り替わる */
+.sop-popup.sop-ribbon-heading-dialog{--pp-width:420px;--pp-bg:#f7f4eb;--pp-ink:#202023;--pp-accent:#2c278e;--pp-on-accent:#ffffff;--pp-radius:18px;--pp-line:color-mix(in srgb,var(--pp-ink) 17%,var(--pp-bg));--pp-muted:color-mix(in srgb,var(--pp-ink) 74%,var(--pp-bg));--pp-wash:color-mix(in srgb,var(--pp-accent) 10%,var(--pp-bg))}
+.sop-popup.sop-ribbon-heading-dialog .pp-study{height:120px;background-color:#ffcd57;color:#28243d;overflow:hidden;mask:radial-gradient(circle at left,transparent 9px,black 10px) left/51% 100% no-repeat,radial-gradient(circle at right,transparent 9px,black 10px) right/51% 100% no-repeat}
+.sop-popup.sop-ribbon-heading-dialog .pp-study i{grid-area:1/1;font:bold clamp(40px,11vw,72px)/1 Arial;letter-spacing:-.07em;translate:0 160%}
+.sop-popup.sop-ribbon-heading-dialog .sop-popup-body:has(.pp-options label:nth-of-type(1) input:checked) .pp-study i:first-child,.sop-popup.sop-ribbon-heading-dialog .sop-popup-body:has(.pp-options label:nth-of-type(2) input:checked) .pp-study i:nth-child(2),.sop-popup.sop-ribbon-heading-dialog .sop-popup-body:has(.pp-options label:nth-of-type(3) input:checked) .pp-study i:nth-child(3){translate:0}
+.sop-popup.sop-ribbon-heading-dialog .sop-popup-body:has(.pp-options label:nth-of-type(2) input:checked) .pp-study{background-color:#fc9679}
+.sop-popup.sop-ribbon-heading-dialog .sop-popup-body:has(.pp-options label:nth-of-type(3) input:checked) .pp-study{background-color:#b3acfa}
+.sop-popup.sop-ribbon-heading-dialog .pp-options label{border:0;border-bottom:2px solid var(--pp-line);border-radius:0}

@@ -1,9 +1,9 @@
 # Vernier — 面・比率・動きの仕様（STATE OF PLAY v4.3.0）
 
-幅10pxの刻みのあるレールと16pxのサテン金属面。目盛りは小さく、掴んだ面の反射だけが変わる。
+精密尺の零点を橙色の指針が指し、つかむと副尺が開く。
 
 ## 面と比率
-幅10pxの刻みのあるレールと16pxのサテン金属面。目盛りは小さく、掴んだ面の反射だけが変わる。
+精密尺の零点を橙色の指針が指し、つかむと副尺が開く。
 レールは9〜12px、つまみは15〜18pxを中心とする。触れる領域は通常34px、タッチ用44pxを確保する。見た目の太さとヒット領域は分離する。正確な寸法・反射・色・境界・短い変化は下記の固有CSSを正本とし、共有のscrollbar-sculpted.cssも保持する。
 
 ## 動きと意味
@@ -24,13 +24,14 @@ contentを利用先の内容へ差し替え、制約された高さを持つコ�
 
 ```css
 @import "../../../shared/scrollbar-sculpted.css";
-/* vernier — proportion, surface, response. v4.3.0 */
+@import "../../../shared/scroll-jewel.css";
 .sop-scroll-area.sop-scroll-sculpted.sop-vernier{--sop-scroll-width:10px;--sop-handle-width:16px;--rail-radius:6px;--sop-scroll-accent:#c5cecf;--rail-surface:linear-gradient(var(--rail-cross),#15191c,#4f585d 45%,#22282c);--rail-edge:#78878b40;}
-.sop-scroll-area.sop-scroll-sculpted.sop-vernier > .sop-scroll-rail > .sop-scroll-track{box-shadow:inset 1px 0 2px #0006,inset -1px 0 #dae6e315;}
-.sop-scroll-area.sop-scroll-sculpted.sop-vernier > .sop-scroll-rail > .sop-scroll-track::before{inset:0;background:repeating-linear-gradient(var(--rail-along),transparent 0 7px,#eff7f520 7px 8px);}
-.sop-scroll-area.sop-scroll-sculpted.sop-vernier > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle{border:1px solid #d3dada75;background:linear-gradient(var(--rail-cross),#6f7d82,#c9d4d5 18%,#a5b1b5 46%,#c0cacb 82%,#7b888e);box-shadow:inset 0 1px #f4fffd70,inset 0 -1px #35414760,0 2px 4px #0004;}
-.sop-scroll-area.sop-scroll-sculpted.sop-vernier > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle::before{inset:3px;background:repeating-linear-gradient(var(--rail-along),#ffffff0c 0 1px,transparent 1px 3px);border-inline-start:1px solid #f4ffff40;}
-.sop-scroll-area.sop-scroll-sculpted.sop-vernier > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle::after{inset:0;background:linear-gradient(var(--rail-along),transparent 15%,#ffffff60 50%,transparent 85%);}
-.sop-scroll-area.sop-scroll-sculpted.sop-vernier > .sop-scroll-rail > .sop-scroll-ticks{inset-inline:auto 4px;inline-size:3px;background:repeating-linear-gradient(180deg,#b6c4c938 0 1px,transparent 1px 12px);mask-image:linear-gradient(transparent,#000 7% 93%,transparent);}
-.sop-scroll-area.sop-scroll-sculpted.sop-vernier[data-orientation=horizontal] > .sop-scroll-rail > .sop-scroll-ticks{inset-inline:0;inset-block:auto 4px;inline-size:100%;block-size:3px;background:repeating-linear-gradient(90deg,#b6c4c938 0 1px,transparent 1px 12px);}
+
+/* 精密尺の零点を橙色の指針が指し、つかむと副尺が開く */
+.sop-scroll-area.sop-scroll-sculpted.sop-vernier > .sop-scroll-rail > .sop-scroll-track{box-shadow:none;border:none;background:linear-gradient(var(--rail-cross),transparent calc(50% - 1px),#87939d55 calc(50% - 1px) calc(50% + 1px),transparent 0)}
+.sop-scroll-area.sop-scroll-sculpted.sop-vernier > .sop-scroll-rail > .sop-scroll-track{background:repeating-linear-gradient(var(--rail-along),#cbd2d7 0 1px,transparent 1px 20px),repeating-linear-gradient(var(--rail-along),#70767a 0 1px,transparent 1px 4px)}
+.sop-scroll-area.sop-scroll-sculpted.sop-vernier > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip{width:26px;height:16px;border-radius:3px;background:#f8aa65;clip-path:polygon(0 50%,30% 0,100% 0,100% 100%,30% 100%)}
+.sop-scroll-area.sop-scroll-sculpted.sop-vernier > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip::before{right:4px;height:8px;width:10px;background:repeating-linear-gradient(90deg,#2c241c 0 1px,transparent 1px 3px)}
+.sop-scroll-area.sop-scroll-sculpted.sop-vernier[data-dragging=true] > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip::before{scale:1 1.6}
+.sop-scroll-area.sop-scroll-sculpted.sop-vernier > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle{background:#2a333b}
 ```

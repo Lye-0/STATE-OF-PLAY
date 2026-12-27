@@ -1,24 +1,17 @@
 @import "../../../shared/popup-base.css";
 @import "../../../shared/popup-study.css";
-/* 釉薬の見本で器の色が滑らかに変化する */
-.sop-popup.sop-ceramic-basin-dialog{--pp-ink:#152232;--pp-muted:#41576b;--pp-accent:#006872;--pp-line:color-mix(in srgb,#152232 23%,#f8fbfc);--pp-radius:42px;--pp-bg:#f8fbfc;--pp-on-accent:#f8fbfc;--pp-wash:color-mix(in srgb,#006872 8%,#f8fbfc)}
-.sop-popup.sop-ceramic-basin-dialog{--pp-width:510px}
-.sop-popup.sop-ceramic-basin-dialog .sop-popup-intro h2{font-size:clamp(23px,5vw,32px);line-height:1.32;text-wrap:balance}
-.sop-popup.sop-ceramic-basin-dialog .pp-study{transition:color .5s}
-.sop-popup.sop-ceramic-basin-dialog .sop-popup-shell{text-align:center}
-.sop-popup.sop-ceramic-basin-dialog .sop-popup-intro h2{font-family:serif}
-@media(prefers-reduced-motion:reduce){.sop-popup.sop-ceramic-basin-dialog *,.sop-popup.sop-ceramic-basin-dialog *::before,.sop-popup.sop-ceramic-basin-dialog *::after{transition:none!important;animation:none!important}}
-@media(forced-colors:active){.sop-popup.sop-ceramic-basin-dialog :focus-visible{outline:2px solid Highlight}}
-.sop-ceramic-basin-dialog .sop-popup-body:has(.pp-options label:nth-of-type(2) input:checked) .pp-study{color:#117a74}
-.sop-ceramic-basin-dialog .sop-popup-body:has(.pp-options label:nth-of-type(3) input:checked) .pp-study{color:#ae5826}
-
-.sop-ceramic-basin-dialog .pp-options input{position:absolute;opacity:0}
-.sop-ceramic-basin-dialog .pp-options label{position:relative;transition:background-color .22s,color .22s,border-color .22s}
-.sop-ceramic-basin-dialog .pp-options label:has(:checked){background:var(--pp-accent);color:var(--pp-on-accent)}
-.sop-ceramic-basin-dialog .pp-options label:has(:checked):has(:focus-visible){outline-color:var(--pp-on-accent)}
-@media(forced-colors:active){.sop-ceramic-basin-dialog .pp-options input{position:static;opacity:1}}
-
-.sop-ceramic-basin-dialog .pp-options label{border-radius:28px}
-.sop-ceramic-basin-dialog .pp-options label::before{content:"";width:14px;height:14px;border-radius:50%;background:#f1eee6;border:1px solid #0003}
-.sop-ceramic-basin-dialog .pp-options label:nth-of-type(2)::before{background:#73b8ae}
-.sop-ceramic-basin-dialog .pp-options label:nth-of-type(3)::before{background:#b0682a}
+@import "../../../shared/popup-editions.css";
+/* 光を拾う器の釉薬が、白磁から青磁、飴釉へ選んだ色に染まる */
+.sop-popup.sop-ceramic-basin-dialog{--pp-width:430px;--pp-bg:#e9e7df;--pp-ink:#263631;--pp-accent:#254f44;--pp-on-accent:#ffffff;--pp-radius:30px;--pp-line:color-mix(in srgb,var(--pp-ink) 17%,var(--pp-bg));--pp-muted:color-mix(in srgb,var(--pp-ink) 74%,var(--pp-bg));--pp-wash:color-mix(in srgb,var(--pp-accent) 10%,var(--pp-bg))}
+.sop-popup.sop-ceramic-basin-dialog .pp-options label{border-radius:40px}
+.sop-popup.sop-ceramic-basin-dialog .sop-popup-primary,.sop-popup.sop-ceramic-basin-dialog .sop-popup-footer .sop-popup-secondary{border-radius:30px}
+.sop-popup.sop-ceramic-basin-dialog .sop-popup-shell{text-align:center;background:linear-gradient(#d0cec3,#f7f6f1 62%)}
+.sop-popup.sop-ceramic-basin-dialog .pp-study{height:166px;color:#fffef6;filter:drop-shadow(0 20px 10px #42382e38)}
+.sop-popup.sop-ceramic-basin-dialog .pp-study i{position:relative;width:min(82%,204px);height:53%;background:linear-gradient(100deg,#190d0144,transparent 26%,#fff3 38%,transparent 55%,#130a0280),currentColor;border-radius:50% 50% 43% 43%/14% 14% 90% 90%;box-shadow:inset 0 -8px 10px #47250626}
+.sop-popup.sop-ceramic-basin-dialog .pp-study i:before{content:"";position:absolute;inset:0 0 auto;height:27%;border-radius:50%;border:3px solid currentColor;background:linear-gradient(160deg,#321f1180,transparent),currentColor}
+.sop-popup.sop-ceramic-basin-dialog .pp-study i:after{content:"";position:absolute;top:97%;left:35%;width:30%;height:9%;border-radius:0 0 40% 40%;background:linear-gradient(#20161399,#20161344),currentColor}
+.sop-popup.sop-ceramic-basin-dialog .sop-popup-body:has(.pp-options label:nth-of-type(2) input:checked) .pp-study{color:#538981}
+.sop-popup.sop-ceramic-basin-dialog .sop-popup-body:has(.pp-options label:nth-of-type(3) input:checked) .pp-study{color:#af612f}
+.sop-popup.sop-ceramic-basin-dialog .pp-options label:before{content:"";width:15px;aspect-ratio:1;border-radius:50%;background:#fff;border:1px solid #0003}
+.sop-popup.sop-ceramic-basin-dialog .pp-options label:nth-of-type(2):before{background:#538981}
+.sop-popup.sop-ceramic-basin-dialog .pp-options label:nth-of-type(3):before{background:#af612f}

@@ -9,3 +9,7 @@
 .sop-popup.sop-essential-dialog .sop-popup-shell{padding:24px}
 @media(prefers-reduced-motion:reduce){.sop-popup.sop-essential-dialog *,.sop-popup.sop-essential-dialog *::before,.sop-popup.sop-essential-dialog *::after{transition:none!important;animation:none!important}}
 @media(forced-colors:active){.sop-popup.sop-essential-dialog :focus-visible{outline:2px solid Highlight}}
+/* 共有範囲を見出し直下で読めるようにする */
+.sop-popup.sop-essential-dialog .sop-popup-body .pp-callout{border:0;border-radius:10px;background:var(--pp-wash)}
+.sop-popup.sop-essential-dialog .sop-popup-shell .pp-callout{padding:16px;border-radius:14px;display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:center}
+.sop-popup.sop-essential-dialog .sop-popup-shell .pp-callout:before{content:"";grid-row:1/3;width:26px;height:26px;background:radial-gradient(circle at 50% 31%,currentColor 0 18%,transparent 20%),radial-gradient(ellipse at 50% 98%,currentColor 0 35%,transparent 37%);border:1px solid;border-radius:50%;color:var(--pp-accent)}

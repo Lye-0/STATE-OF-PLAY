@@ -1,9 +1,9 @@
 # LED Rail — 面・比率・動きの仕様（STATE OF PLAY v4.3.0）
 
-10pxのレールの微細な目盛りが進行に応じて点灯する。つまみは落ち着いた明るい金属面。
+発光する目盛りが一段ずつ増え、カーソルの切れ目で現在地を示す。
 
 ## 面と比率
-10pxのレールの微細な目盛りが進行に応じて点灯する。つまみは落ち着いた明るい金属面。
+発光する目盛りが一段ずつ増え、カーソルの切れ目で現在地を示す。
 レールは9〜12px、つまみは15〜18pxを中心とする。触れる領域は通常34px、タッチ用44pxを確保する。見た目の太さとヒット領域は分離する。正確な寸法・反射・色・境界・短い変化は下記の固有CSSを正本とし、共有のscrollbar-sculpted.cssも保持する。
 
 ## 動きと意味
@@ -24,11 +24,14 @@ contentを利用先の内容へ差し替え、制約された高さを持つコ�
 
 ```css
 @import "../../../shared/scrollbar-sculpted.css";
-/* led-rail — proportion, surface, response. v4.3.0 */
+@import "../../../shared/scroll-jewel.css";
 .sop-scroll-area.sop-scroll-sculpted.sop-led-rail{--sop-scroll-width:10px;--sop-handle-width:16px;--rail-radius:4px;--sop-scroll-accent:#e0cba8;--rail-edge:#b4a99133;--rail-surface:#262420;--rail-wake:.9;}
-.sop-scroll-area.sop-scroll-sculpted.sop-led-rail > .sop-scroll-rail > .sop-scroll-track{background:repeating-linear-gradient(var(--rail-along),#cbbf9533 0 2px,transparent 2px 7px),#202522;box-shadow:inset 1px 0 #0008;}
-.sop-scroll-area.sop-scroll-sculpted.sop-led-rail > .sop-scroll-rail > .sop-scroll-track > .sop-scroll-fill{background:repeating-linear-gradient(var(--rail-along),#ead7abbe 0 2px,transparent 2px 7px);}
-.sop-scroll-area.sop-scroll-sculpted.sop-led-rail > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle{background:linear-gradient(var(--rail-cross),#8b8b79,#d4d2ba 25%,#b5b3a4 65%,#d2c7ab);border:1px solid #e7dfc07a;box-shadow:inset 1px 0 #fff9dc75,0 2px 3px #0004;}
-.sop-scroll-area.sop-scroll-sculpted.sop-led-rail > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle::before{inset:3px;background:linear-gradient(var(--rail-along),#ffffff20,transparent);border-inline-start:1px solid #ffffff20;}
-.sop-scroll-area.sop-scroll-sculpted.sop-led-rail > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle::after{inset:0;background:linear-gradient(var(--rail-along),transparent,#ffefcb77,transparent);}
+
+/* 発光する目盛りが一段ずつ増え、カーソルの切れ目で現在地を示す */
+.sop-scroll-area.sop-scroll-sculpted.sop-led-rail > .sop-scroll-rail > .sop-scroll-track{box-shadow:none;border:none;background:linear-gradient(var(--rail-cross),transparent calc(50% - 1px),#87939d55 calc(50% - 1px) calc(50% + 1px),transparent 0)}
+.sop-scroll-area.sop-scroll-sculpted.sop-led-rail > .sop-scroll-rail > .sop-scroll-track{background:#364249;mask:repeating-linear-gradient(var(--rail-along),black 0 4px,transparent 4px 7px)}
+.sop-scroll-area.sop-scroll-sculpted.sop-led-rail > .sop-scroll-rail > .sop-scroll-track > .sop-scroll-fill{background:#aef474;opacity:1}
+.sop-scroll-area.sop-scroll-sculpted.sop-led-rail > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip{background:#14231f;border:2px solid #bbff8a;border-radius:4px;width:23px;height:16px}
+.sop-scroll-area.sop-scroll-sculpted.sop-led-rail > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip::before{height:2px;width:11px;background:#c7ff89}
+.sop-scroll-area.sop-scroll-sculpted.sop-led-rail > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle{background:#1a3029}
 ```

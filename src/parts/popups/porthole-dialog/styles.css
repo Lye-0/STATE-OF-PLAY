@@ -1,20 +1,18 @@
 @import "../../../shared/popup-base.css";
 @import "../../../shared/popup-study.css";
-/* 丸窓から水平線が開ける航路選択 */
-.sop-popup.sop-porthole-dialog{--pp-ink:#fff7ef;--pp-muted:#b3c7e9;--pp-accent:#7fe7ff;--pp-line:color-mix(in srgb,#fff7ef 23%,#12233f);--pp-radius:44px;--pp-bg:#12233f;--pp-on-accent:#12233f;--pp-wash:color-mix(in srgb,#7fe7ff 8%,#12233f)}
-.sop-popup.sop-porthole-dialog{--pp-width:510px}
-.sop-popup.sop-porthole-dialog .sop-popup-intro h2{font-size:clamp(23px,5vw,32px);line-height:1.32;text-wrap:balance}
-.sop-popup.sop-porthole-dialog .pp-study{border-radius:50%;width:138px;margin:auto;border:4px double}
-.sop-popup.sop-porthole-dialog .sop-popup-shell{background:linear-gradient(#589fb322,transparent),var(--pp-bg)}
-@media(prefers-reduced-motion:reduce){.sop-popup.sop-porthole-dialog *,.sop-popup.sop-porthole-dialog *::before,.sop-popup.sop-porthole-dialog *::after{transition:none!important;animation:none!important}}
-@media(forced-colors:active){.sop-popup.sop-porthole-dialog :focus-visible{outline:2px solid Highlight}}
-
-.sop-porthole-dialog .pp-options input{position:absolute;opacity:0}
-.sop-porthole-dialog .pp-options label{position:relative;transition:background-color .22s,color .22s,border-color .22s}
-.sop-porthole-dialog .pp-options label:has(:checked){background:var(--pp-accent);color:var(--pp-on-accent)}
-.sop-porthole-dialog .pp-options label:has(:checked):has(:focus-visible){outline-color:var(--pp-on-accent)}
-@media(forced-colors:active){.sop-porthole-dialog .pp-options input{position:static;opacity:1}}
-
-.sop-porthole-dialog .pp-study svg{transition:rotate .45s}
-.sop-porthole-dialog .sop-popup-body:has(label:nth-of-type(2) input:checked) svg{rotate:-6deg}
-.sop-porthole-dialog .sop-popup-body:has(label:nth-of-type(3) input:checked) svg{rotate:6deg}
+@import "../../../shared/popup-editions.css";
+/* 潮の色が変わる海を白い帆が横切り、選択した島まで移動する */
+.sop-popup.sop-porthole-dialog{--pp-width:508px;--pp-bg:#0e303d;--pp-ink:#edfaff;--pp-accent:#9be7df;--pp-on-accent:#092b31;--pp-radius:25px;--pp-line:color-mix(in srgb,var(--pp-ink) 17%,var(--pp-bg));--pp-muted:color-mix(in srgb,var(--pp-ink) 74%,var(--pp-bg));--pp-wash:color-mix(in srgb,var(--pp-accent) 10%,var(--pp-bg))}
+.sop-popup.sop-porthole-dialog .sop-popup-shell{display:grid;grid-template-columns:minmax(0,1fr)}
+.sop-popup.sop-porthole-dialog .sop-popup-body{display:contents}
+.sop-popup.sop-porthole-dialog .pp-study{order:-1;margin:0 0 16px}
+.sop-popup.sop-porthole-dialog .sop-popup-top{margin:0 0 12px}
+.sop-popup.sop-porthole-dialog .sop-popup-intro{margin-bottom:16px}
+.sop-popup.sop-porthole-dialog .pp-options label{border-radius:40px}
+.sop-popup.sop-porthole-dialog .sop-popup-primary,.sop-popup.sop-porthole-dialog .sop-popup-footer .sop-popup-secondary{border-radius:30px}
+.sop-popup.sop-porthole-dialog .pp-study{height:172px;border-radius:14px;overflow:hidden;background:radial-gradient(circle at 76% 38%,#fff0cd 0 8%,transparent 8.5%),linear-gradient(#789fb5,#eccba8 60%,#47878e 60%,#15455a)}
+.sop-popup.sop-porthole-dialog .pp-study:before{content:"";position:absolute;inset:0;background:#153e48;clip-path:polygon(0 63%,0 46%,12% 50%,24% 61%,46% 62%,58% 54%,68% 60%,80% 59%,98% 46%,100% 46%,100% 63%)}
+.sop-popup.sop-porthole-dialog .pp-study i{width:36px;height:52px;position:absolute;left:14%;bottom:17%;background:#fff8de;clip-path:polygon(0 86%,100% 86%,83% 100%,15% 100%,0 86%,56% 86%,56% 80%,5% 80%,56% 4%,56% 80%,66% 80%,66% 22%,98% 80%,56% 80%,56% 86%)}
+.sop-popup.sop-porthole-dialog .pp-study{container-type:inline-size}
+.sop-popup.sop-porthole-dialog .sop-popup-body:has(.pp-options label:nth-of-type(2) input:checked) .pp-study i{translate:30cqi -4px}
+.sop-popup.sop-porthole-dialog .sop-popup-body:has(.pp-options label:nth-of-type(3) input:checked) .pp-study i{translate:58cqi -8px}

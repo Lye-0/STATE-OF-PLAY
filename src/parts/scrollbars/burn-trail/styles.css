@@ -1,3 +1,8 @@
 @import '../../../shared/kinetic-scroll.css';
 .sop-scroll-area.sop-kinetic-scroll.sop-burn-trail{--sop-handle-width:20px;--sop-scroll-accent:#e9be90;
 }.sop-scroll-area.sop-kinetic-scroll.sop-burn-trail > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle{border-radius:6px;background:linear-gradient(105deg,#20282b,#505052 32%,#1f2529 70%,#414647);border-color:#dcc4a25c;box-shadow:inset 1px 0 #edd4aa70,0 3px 5px #000b;}.sop-scroll-area.sop-kinetic-scroll.sop-burn-trail > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip{height:2px;top:calc(50% - 1px);background:#e5ac6d;box-shadow:0 0 calc(2px + var(--kin-energy)*10px) #e9aa66;}
+
+/* 燃え残る芯を細い橙色に絞る */
+.sop-scroll-area.sop-kinetic-scroll.sop-burn-trail > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle{background:linear-gradient(90deg,#431f19,#ff8752,#ffedaf,#ff6724,#491d14);border-color:#d7804e;border-radius:70% 30% 60% 40%}
+.sop-scroll-area.sop-kinetic-scroll.sop-burn-trail > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip{opacity:0;transition:opacity .2s}
+.sop-scroll-area.sop-kinetic-scroll.sop-burn-trail > .sop-scroll-rail:is(:hover,:focus-visible) > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip{opacity:.85}

@@ -1,20 +1,16 @@
 @import "../../../shared/popup-base.css";
 @import "../../../shared/popup-study.css";
-/* 革のケースが蝶番から開く */
-.sop-popup.sop-hinged-case-dialog{--pp-ink:#fff0dc;--pp-muted:#e2bfac;--pp-accent:#ffab65;--pp-line:color-mix(in srgb,#fff0dc 23%,#372220);--pp-radius:12px;--pp-bg:#372220;--pp-on-accent:#372220;--pp-wash:color-mix(in srgb,#ffab65 8%,#372220)}
-.sop-popup.sop-hinged-case-dialog{--pp-width:510px}
-.sop-popup.sop-hinged-case-dialog .sop-popup-intro h2{font-size:clamp(23px,5vw,32px);line-height:1.32;text-wrap:balance}
-.sop-popup.sop-hinged-case-dialog .sop-popup-shell{border:1px dashed var(--pp-accent)}
-.sop-popup.sop-hinged-case-dialog .pp-study{transform-origin:left;border-block:3px double}
-.sop-popup.sop-hinged-case-dialog>.sop-popup-trigger{border-radius:2px 18px 18px 2px}
-@media(prefers-reduced-motion:reduce){.sop-popup.sop-hinged-case-dialog *,.sop-popup.sop-hinged-case-dialog *::before,.sop-popup.sop-hinged-case-dialog *::after{transition:none!important;animation:none!important}}
-@media(forced-colors:active){.sop-popup.sop-hinged-case-dialog :focus-visible{outline:2px solid Highlight}}
-.sop-hinged-case-dialog .sop-popup-window[open] .pp-study{animation:sop-study-ATELIER .55s cubic-bezier(.19,.84,.3,1)}
-@keyframes sop-study-ATELIER{from{opacity:0;transform:scaleX(.3)}}
-
-.sop-hinged-case-dialog .pp-options{display:grid;gap:0}
-.sop-hinged-case-dialog .pp-options label{justify-content:flex-start;border:0;border-radius:0;border-bottom:1px solid var(--pp-line)}
-.sop-hinged-case-dialog .pp-options label:has(:checked) span{text-decoration:line-through;text-decoration-color:var(--pp-accent)}
-.sop-hinged-case-dialog .pp-study path{transition:opacity .32s}
-.sop-hinged-case-dialog .sop-popup-body:has(.pp-options input:not(:checked)) .pp-study path{opacity:.6}
-@media(min-width:490px){.sop-hinged-case-dialog .sop-popup-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:18px}}
+@import "../../../shared/popup-editions.css";
+/* 道具を選ぶたび、革の差し込み口から真鍮の道具が持ち上がる */
+.sop-popup.sop-hinged-case-dialog{--pp-width:526px;--pp-bg:#2c1d19;--pp-ink:#fff2d9;--pp-accent:#f5bf82;--pp-on-accent:#291c13;--pp-radius:14px;--pp-line:color-mix(in srgb,var(--pp-ink) 17%,var(--pp-bg));--pp-muted:color-mix(in srgb,var(--pp-ink) 74%,var(--pp-bg));--pp-wash:color-mix(in srgb,var(--pp-accent) 10%,var(--pp-bg))}
+.sop-popup.sop-hinged-case-dialog .sop-popup-body{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr));gap:20px;align-items:center}
+.sop-popup.sop-hinged-case-dialog .pp-options{display:grid;grid-template-columns:1fr}
+.sop-popup.sop-hinged-case-dialog .pp-options label{justify-content:flex-start}
+.sop-popup.sop-hinged-case-dialog .pp-study{margin:0}
+.sop-popup.sop-hinged-case-dialog .pp-study{height:184px;border-radius:10px;background:linear-gradient(110deg,#74432b,#45251b);display:flex;align-items:end;justify-content:space-evenly;overflow:hidden}
+.sop-popup.sop-hinged-case-dialog .pp-study i{width:13%;height:67%;border-radius:4px;background:linear-gradient(90deg,#986438,#ffe2a4,#a46c36)}
+.sop-popup.sop-hinged-case-dialog .pp-study i:first-child{mask:linear-gradient(black,black) 0 100%/100% 80% no-repeat,repeating-linear-gradient(90deg,black 0 3px,transparent 3px 6px)}
+.sop-popup.sop-hinged-case-dialog .pp-study i:nth-child(2){width:4%;height:60%;border-radius:60% 60% 0 0}
+.sop-popup.sop-hinged-case-dialog .pp-study i:last-child{width:25%;height:53%;background:repeating-linear-gradient(12deg,#c18364 0 2px,#eead82 2px 4px);border-block:6px solid #dcb897}
+.sop-popup.sop-hinged-case-dialog .pp-study:after{content:"";position:absolute;inset:59% 0 0;background:linear-gradient(110deg,#ad6043,#743622);outline:1px dashed #e5ac75;outline-offset:-6px;box-shadow:0 -4px 8px #0003}
+.sop-popup.sop-hinged-case-dialog .sop-popup-body:has(.pp-options label:nth-of-type(1) input:checked) .pp-study i:first-child,.sop-popup.sop-hinged-case-dialog .sop-popup-body:has(.pp-options label:nth-of-type(2) input:checked) .pp-study i:nth-child(2),.sop-popup.sop-hinged-case-dialog .sop-popup-body:has(.pp-options label:nth-of-type(3) input:checked) .pp-study i:last-child{translate:0 -25px}

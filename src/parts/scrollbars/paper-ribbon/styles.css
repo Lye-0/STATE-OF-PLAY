@@ -1,10 +1,11 @@
 @import "../../../shared/scrollbar-sculpted.css";
-/* paper-ribbon — proportion, surface, response. v4.3.0 */
+@import "../../../shared/scroll-jewel.css";
 .sop-scroll-area.sop-scroll-sculpted.sop-paper-ribbon{--sop-scroll-width:12px;--sop-handle-width:18px;--rail-radius:2px;--sop-scroll-accent:#d9ceb7;--rail-surface:#b6aa911a;--rail-edge:#c5b99c24;}
-.sop-scroll-area.sop-scroll-sculpted.sop-paper-ribbon > .sop-scroll-rail > .sop-scroll-track{box-shadow:inset 1px 0 #e3dcc620;}
-.sop-scroll-area.sop-scroll-sculpted.sop-paper-ribbon > .sop-scroll-rail > .sop-scroll-track::before{inset:0;background:repeating-linear-gradient(var(--rail-along),transparent 0 8px,#d6caba22 8px 9px);}
-.sop-scroll-area.sop-scroll-sculpted.sop-paper-ribbon > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle{background:linear-gradient(var(--rail-cross),#d4c8b0,#e7dfcf 49%,#b8ac9690 50%,#dfd3bd);border:0;clip-path:polygon(0 0,100% 0,100% 100%,50% 93%,0 100%);box-shadow:inset 1px 0 #fff2d8aa;}
-.sop-scroll-area.sop-scroll-sculpted.sop-paper-ribbon > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle::before{inset:1px;background:linear-gradient(var(--rail-along),#fff9e65c,transparent 30%);border-inline-start:1px solid #a6927130;}
-.sop-scroll-area.sop-scroll-sculpted.sop-paper-ribbon > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle::after{inset:0;background:linear-gradient(var(--rail-cross),transparent 42%,#fff9e676 49%,transparent 65%);opacity:.4;}
-.sop-scroll-area.sop-scroll-sculpted.sop-paper-ribbon[data-dragging=true] > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle::after{opacity:1;}
-.sop-scroll-area.sop-scroll-sculpted.sop-paper-ribbon[data-orientation=horizontal] > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle{clip-path:polygon(0 0,100% 0,93% 50%,100% 100%,0 100%);}
+
+/* 紙の余白に差した栞が持ち上がり、折り目から裏面がのぞく */
+.sop-scroll-area.sop-scroll-sculpted.sop-paper-ribbon > .sop-scroll-rail > .sop-scroll-track{box-shadow:none;border:none;background:linear-gradient(var(--rail-cross),transparent calc(50% - 1px),#87939d55 calc(50% - 1px) calc(50% + 1px),transparent 0)}
+.sop-scroll-area.sop-scroll-sculpted.sop-paper-ribbon > .sop-scroll-rail > .sop-scroll-track{background:#d3ba9140}
+.sop-scroll-area.sop-scroll-sculpted.sop-paper-ribbon > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip{width:20px;height:26px;background:linear-gradient(90deg,#e45941 50%,#b43a2c 50%);border-radius:1px;clip-path:polygon(0 0,100% 0,100% 100%,50% 72%,0 100%)}
+.sop-scroll-area.sop-scroll-sculpted.sop-paper-ribbon > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip::before{top:4px;width:10px;height:2px;background:#ffdfa6;box-shadow:0 4px #ffd79577}
+.sop-scroll-area.sop-scroll-sculpted.sop-paper-ribbon > .sop-scroll-rail:is(:hover,:focus-visible) .sop-scroll-grip{scale:1.08}
+.sop-scroll-area.sop-scroll-sculpted.sop-paper-ribbon > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle{background:#efd9b0;border-radius:2px}

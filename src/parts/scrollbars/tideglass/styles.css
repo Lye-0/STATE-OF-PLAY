@@ -1,8 +1,9 @@
 @import "../../../shared/scrollbar-sculpted.css";
-/* tideglass — proportion, surface, response. v4.3.0 */
+@import "../../../shared/scroll-jewel.css";
 .sop-scroll-area.sop-scroll-sculpted.sop-tideglass{--sop-scroll-width:12px;--sop-handle-width:17px;--sop-scroll-accent:#9ac5d2;--rail-surface:linear-gradient(var(--rail-cross),#99c7d319,#b9d3e80a 70%,#c7dee525);--rail-edge:#b7d0d12b;--rail-wake:.6;}
-.sop-scroll-area.sop-scroll-sculpted.sop-tideglass > .sop-scroll-rail > .sop-scroll-track > .sop-scroll-fill{background:linear-gradient(var(--rail-along),#87acbd35,#94c5db9e);box-shadow:inset 1px 0 #ebffff35;}
-.sop-scroll-area.sop-scroll-sculpted.sop-tideglass > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle{background:linear-gradient(var(--rail-cross),#e4f4fc9c,#9bbdcd77 24%,#52798d44 60%,#d5e9efa1);border-color:#e1f1f28a;border-radius:45% 55% 48% 52% / 15% 15% 16% 16%;box-shadow:inset 2px 0 3px #ecffff80,inset -1px 0 2px #ddeefa8a,0 2px 4px #0004;}
-.sop-scroll-area.sop-scroll-sculpted.sop-tideglass > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle::before{inset:3px;border:1px solid #c8e6f350;background:radial-gradient(ellipse at 30% 0,#edffff90,transparent 50%);}
-.sop-scroll-area.sop-scroll-sculpted.sop-tideglass > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle::after{inset:1px;opacity:0;background:linear-gradient(var(--rail-along),transparent 30%,#ffffff80 52%,transparent 70%);}
-.sop-scroll-area.sop-scroll-sculpted.sop-tideglass[data-scrolling=true] > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle::after{opacity:.75;}
+
+/* 砂時計の上下に残る砂の量が読み進めた割合に連動する */
+.sop-scroll-area.sop-scroll-sculpted.sop-tideglass > .sop-scroll-rail > .sop-scroll-track{box-shadow:none;border:none;background:linear-gradient(var(--rail-cross),transparent calc(50% - 1px),#87939d55 calc(50% - 1px) calc(50% + 1px),transparent 0)}
+.sop-scroll-area.sop-scroll-sculpted.sop-tideglass > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip{width:21px;height:25px;border-radius:2px;clip-path:polygon(0 0,100% 0,56% 50%,100% 100%,0 100%,44% 50%);background:linear-gradient(#e8bc73,#e8bc73) bottom/100% var(--sop-scroll-percent) no-repeat,#44505a;border-block:2px solid #f5e3be}
+.sop-scroll-area.sop-scroll-sculpted.sop-tideglass > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip::before{background:#fff2cd;width:100%;height:46%;top:0;scale:1 calc(1 - var(--sop-scroll-progress));transform-origin:bottom}
+.sop-scroll-area.sop-scroll-sculpted.sop-tideglass > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle{background:none}

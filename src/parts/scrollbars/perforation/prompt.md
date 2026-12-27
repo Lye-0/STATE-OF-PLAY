@@ -1,9 +1,9 @@
 # Perforation — 面・比率・動きの仕様（STATE OF PLAY v4.3.0）
 
-小さな孔のある12pxのレールと17pxの透けるフレーム。つまみの内側から、軌道の構造が見える。
+映画フィルムの一コマに再生位置を閉じ込める。
 
 ## 面と比率
-小さな孔のある12pxのレールと17pxの透けるフレーム。つまみの内側から、軌道の構造が見える。
+映画フィルムの一コマに再生位置を閉じ込める。
 レールは9〜12px、つまみは15〜18pxを中心とする。触れる領域は通常34px、タッチ用44pxを確保する。見た目の太さとヒット領域は分離する。正確な寸法・反射・色・境界・短い変化は下記の固有CSSを正本とし、共有のscrollbar-sculpted.cssも保持する。
 
 ## 動きと意味
@@ -24,10 +24,14 @@ contentを利用先の内容へ差し替え、制約された高さを持つコ�
 
 ```css
 @import "../../../shared/scrollbar-sculpted.css";
-/* perforation — proportion, surface, response. v4.3.0 */
+@import "../../../shared/scroll-jewel.css";
 .sop-scroll-area.sop-scroll-sculpted.sop-perforation{--sop-scroll-width:12px;--sop-handle-width:17px;--rail-radius:4px;--sop-scroll-accent:#c6c4c0;--rail-surface:#44494b33;--rail-edge:#c3c6c730;}
-.sop-scroll-area.sop-scroll-sculpted.sop-perforation > .sop-scroll-rail > .sop-scroll-track::before{inset:2px;background:repeating-linear-gradient(var(--rail-along),#dce6df25 0 3px,transparent 3px 10px);opacity:.8;}
-.sop-scroll-area.sop-scroll-sculpted.sop-perforation > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle{background:linear-gradient(var(--rail-cross),#bec5c674,#d7e2db14 27% 73%,#b9c7c366);border:1px solid #dcebe4a0;box-shadow:inset 0 0 0 2px #1a272930,0 2px 3px #0003;backdrop-filter:brightness(1.4);}
-.sop-scroll-area.sop-scroll-sculpted.sop-perforation > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle::before{inset:3px;border:1px solid #f5fff530;background:linear-gradient(var(--rail-along),#d4e4d71c,transparent);}
-.sop-scroll-area.sop-scroll-sculpted.sop-perforation > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle::after{background:linear-gradient(var(--rail-along),#ffffff38,transparent);}
+
+/* 映画フィルムの一コマに再生位置を閉じ込める */
+.sop-scroll-area.sop-scroll-sculpted.sop-perforation > .sop-scroll-rail > .sop-scroll-track{box-shadow:none;border:none;background:linear-gradient(var(--rail-cross),transparent calc(50% - 1px),#87939d55 calc(50% - 1px) calc(50% + 1px),transparent 0)}
+.sop-scroll-area.sop-scroll-sculpted.sop-perforation > .sop-scroll-rail > .sop-scroll-track{background:repeating-linear-gradient(var(--rail-along),#a4a29a 0 3px,#303337 3px 7px)}
+.sop-scroll-area.sop-scroll-sculpted.sop-perforation > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle{background:#343432;border-radius:1px}
+.sop-scroll-area.sop-scroll-sculpted.sop-perforation > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip{background:#ffdc84;width:24px;height:20px;border-radius:3px}
+.sop-scroll-area.sop-scroll-sculpted.sop-perforation > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip::before{width:8px;height:10px;background:#292822;clip-path:polygon(0 0,100% 50%,0 100%)}
+.sop-scroll-area.sop-scroll-sculpted.sop-perforation[data-dragging=true] > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip::before{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
 ```

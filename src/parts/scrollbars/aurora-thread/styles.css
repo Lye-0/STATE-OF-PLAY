@@ -1,8 +1,11 @@
 @import "../../../shared/scrollbar-sculpted.css";
-/* aurora-thread — proportion, surface, response. v4.3.0 */
+@import "../../../shared/scroll-jewel.css";
 .sop-scroll-area.sop-scroll-sculpted.sop-aurora-thread{--sop-scroll-width:11px;--sop-handle-width:16px;--sop-scroll-accent:#b9d3db;--rail-wake:.75;--rail-surface:#b5c8d011;--rail-edge:#bccbd327;}
-.sop-scroll-area.sop-scroll-sculpted.sop-aurora-thread > .sop-scroll-rail > .sop-scroll-track > .sop-scroll-fill{background:linear-gradient(var(--rail-along),#bad7d785,#aebce67a 50%,#d4dce4aa);}
-.sop-scroll-area.sop-scroll-sculpted.sop-aurora-thread > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle{background:linear-gradient(var(--rail-along),#d9e7e7,#b6c9d6 40%,#c5beda 76%,#d8e5e4);border:1px solid #e7eeee80;box-shadow:inset 1px 0 #ffffff50,0 2px 6px #bacddb24,0 2px 3px #0003;}
-.sop-scroll-area.sop-scroll-sculpted.sop-aurora-thread > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle::before{inset:1px;background:linear-gradient(var(--rail-cross),#ffffff50,transparent 40%,#bdecd922);}
-.sop-scroll-area.sop-scroll-sculpted.sop-aurora-thread > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle::after{inset:-1px;border:1px solid #d1e9ec90;background:none;box-shadow:0 0 8px #b6cce749;opacity:0;}
-.sop-scroll-area.sop-scroll-sculpted.sop-aurora-thread[data-dragging=true] > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle::after{opacity:.9;}
+
+/* 極光の細い帯が透き通る菱形に集まり、角度に応じて色を変える */
+.sop-scroll-area.sop-scroll-sculpted.sop-aurora-thread > .sop-scroll-rail > .sop-scroll-track{box-shadow:none;border:none;background:linear-gradient(var(--rail-cross),transparent calc(50% - 1px),#87939d55 calc(50% - 1px) calc(50% + 1px),transparent 0)}
+.sop-scroll-area.sop-scroll-sculpted.sop-aurora-thread > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip{border-radius:5px;rotate:45deg;background:conic-gradient(from calc(var(--sop-scroll-progress)*320deg),#d3fffd,#7875db,#e6c6ff,#53d9b6,#d3fffd);box-shadow:0 0 11px #99e7fd60}
+.sop-scroll-area.sop-scroll-sculpted.sop-aurora-thread > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip::before{inset:4px;border:1px solid white;border-radius:3px}
+.sop-scroll-area.sop-scroll-sculpted.sop-aurora-thread > .sop-scroll-rail > .sop-scroll-track > .sop-scroll-fill{background:linear-gradient(var(--rail-along),#94fac6,#a88cf9)}
+.sop-scroll-area.sop-scroll-sculpted.sop-aurora-thread > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle{background:none}
+.sop-scroll-area.sop-scroll-sculpted.sop-aurora-thread[data-orientation=horizontal] > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip{rotate:45deg}

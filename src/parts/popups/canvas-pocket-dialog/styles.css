@@ -1,18 +1,16 @@
 @import "../../../shared/popup-base.css";
 @import "../../../shared/popup-study.css";
-/* 帆布のポケットに山並みを織り込む */
-.sop-popup.sop-canvas-pocket-dialog{--pp-ink:#1a332a;--pp-muted:#456050;--pp-accent:#245d48;--pp-line:color-mix(in srgb,#1a332a 23%,#eef5dc);--pp-radius:8px;--pp-bg:#eef5dc;--pp-on-accent:#eef5dc;--pp-wash:color-mix(in srgb,#245d48 8%,#eef5dc)}
-.sop-popup.sop-canvas-pocket-dialog{--pp-width:510px}
-.sop-popup.sop-canvas-pocket-dialog .sop-popup-intro h2{font-size:clamp(23px,5vw,32px);line-height:1.32;text-wrap:balance}
-.sop-popup.sop-canvas-pocket-dialog .sop-popup-shell{border:1px dashed;border-radius:8px 8px 42px 42px}
-.sop-popup.sop-canvas-pocket-dialog .pp-study{border-bottom:4px double}
-.sop-popup.sop-canvas-pocket-dialog>.sop-popup-trigger{border-radius:24px}
-@media(prefers-reduced-motion:reduce){.sop-popup.sop-canvas-pocket-dialog *,.sop-popup.sop-canvas-pocket-dialog *::before,.sop-popup.sop-canvas-pocket-dialog *::after{transition:none!important;animation:none!important}}
-@media(forced-colors:active){.sop-popup.sop-canvas-pocket-dialog :focus-visible{outline:2px solid Highlight}}
-
-.sop-canvas-pocket-dialog .pp-options{display:grid;gap:0}
-.sop-canvas-pocket-dialog .pp-options label{justify-content:flex-start;border:0;border-radius:0;border-bottom:1px solid var(--pp-line)}
-.sop-canvas-pocket-dialog .pp-options label:has(:checked) span{text-decoration:line-through;text-decoration-color:var(--pp-accent)}
-.sop-canvas-pocket-dialog .pp-study path{transition:opacity .32s}
-.sop-canvas-pocket-dialog .sop-popup-body:has(.pp-options input:not(:checked)) .pp-study path{opacity:.6}
-@media(min-width:490px){.sop-canvas-pocket-dialog .sop-popup-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:18px}}
+@import "../../../shared/popup-editions.css";
+/* チェックした装備の分だけ山道の標識が点灯する */
+.sop-popup.sop-canvas-pocket-dialog{--pp-width:510px;--pp-bg:#f1eee0;--pp-ink:#253827;--pp-accent:#36513a;--pp-on-accent:#ffffff;--pp-radius:18px;--pp-line:color-mix(in srgb,var(--pp-ink) 17%,var(--pp-bg));--pp-muted:color-mix(in srgb,var(--pp-ink) 74%,var(--pp-bg));--pp-wash:color-mix(in srgb,var(--pp-accent) 10%,var(--pp-bg))}
+.sop-popup.sop-canvas-pocket-dialog .sop-popup-body{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr));gap:20px;align-items:center}
+.sop-popup.sop-canvas-pocket-dialog .pp-options{display:grid;grid-template-columns:1fr}
+.sop-popup.sop-canvas-pocket-dialog .pp-options label{justify-content:flex-start}
+.sop-popup.sop-canvas-pocket-dialog .pp-study{margin:0}
+.sop-popup.sop-canvas-pocket-dialog .pp-study i{opacity:.4;translate:0 -6px}
+.sop-popup.sop-canvas-pocket-dialog .sop-popup-body:has(.pp-options label:nth-of-type(1) input:checked) .pp-study i:first-child,.sop-popup.sop-canvas-pocket-dialog .sop-popup-body:has(.pp-options label:nth-of-type(2) input:checked) .pp-study i:nth-child(2),.sop-popup.sop-canvas-pocket-dialog .sop-popup-body:has(.pp-options label:nth-of-type(3) input:checked) .pp-study i:last-child{opacity:1;translate:0 3px}
+.sop-popup.sop-canvas-pocket-dialog .pp-options label{background:transparent;border:0;border-bottom:1px solid var(--pp-line);border-radius:0}
+.sop-popup.sop-canvas-pocket-dialog .pp-study{height:180px;border-radius:70% 70% 6px 6px;background:radial-gradient(circle at 60% 23%,#ffc269 0 8%,transparent 8.6%),linear-gradient(143deg,transparent 56%,#314b3b 56.5%),linear-gradient(36deg,#638165 47%,#c5d5c8 47.5%)}
+.sop-popup.sop-canvas-pocket-dialog .pp-study i{position:absolute;bottom:17%;left:20%;width:16px;height:16px;border-radius:50%;background:#ffdb87;box-shadow:0 0 0 4px #ffdb8755}
+.sop-popup.sop-canvas-pocket-dialog .pp-study i:nth-child(2){left:47%;bottom:29%}
+.sop-popup.sop-canvas-pocket-dialog .pp-study i:last-child{left:72%;bottom:41%}

@@ -590,12 +590,23 @@
 }
 
 /* Give the illustrated dialog previews room for the whole drawing. */
-.sop-popup.sop-popup-thumbnail:has(.pp-study)>.sop-popup-window .sop-popup-shell{padding:14px 18px!important;overflow:hidden}
-.sop-popup.sop-popup-thumbnail:has(.pp-study)>.sop-popup-window .sop-popup-top{margin-bottom:6px!important;padding-bottom:0!important}
-.sop-popup.sop-popup-thumbnail:has(.pp-study)>.sop-popup-window .sop-popup-intro h2{font-size:21px!important;line-height:1.35!important}
+/* Keep the full illustration inside the inert gallery miniature. */
+.sop-popup>.sop-popup-thumbnail:has(.pp-study){mask-image:none;container-type:inline-size}
+.sop-popup.sop-popup-thumbnail:has(.pp-study)>.sop-popup-window .sop-popup-shell{padding:15px 18px!important;overflow:hidden;display:block}
+.sop-popup.sop-popup-thumbnail:has(.pp-study)>.sop-popup-window .sop-popup-top,
 .sop-popup.sop-popup-thumbnail:has(.pp-study) .sop-popup-intro p,
+.sop-popup.sop-popup-thumbnail:has(.pp-study) .pp-callout,
 .sop-popup.sop-popup-thumbnail:has(.pp-study) .pp-options{display:none}
+.sop-popup.sop-popup-thumbnail:has(.pp-study)>.sop-popup-window .sop-popup-intro h2{font-size:clamp(15px,5.6cqi,21px)!important;line-height:1.35!important}
 .sop-popup.sop-popup-thumbnail:has(.pp-study) .sop-popup-body{display:block}
-.sop-popup.sop-popup-thumbnail .pp-study{height:90px;max-height:90px;margin:0 auto;animation:none!important}
-.sop-popup.sop-popup-thumbnail .pp-study path{animation:none}
-.sop-popup.sop-popup-thumbnail .pp-study i{max-width:80px;max-height:80px}
+.sop-popup.sop-popup-thumbnail .pp-study{height:110px;max-height:110px;margin:0 auto;animation:none!important}
+.sop-popup.sop-popup-thumbnail.sop-ribbon-heading-dialog .pp-study i{font-size:min(58px,19cqi)}
+.sop-popup.sop-popup-thumbnail.sop-letterpress-dialog .pp-study{font-size:min(42px,14cqi)}
+.sop-popup.sop-popup-thumbnail.sop-split-frame-dialog .pp-study{width:110px;background-size:172px 110px}
+.sop-popup.sop-popup-thumbnail.sop-separated-plinth-dialog .pp-study i{max-width:92px}
+.sop-popup.sop-popup-thumbnail.sop-stepped-corner-dialog .pp-study i{max-width:84px}
+.sop-popup.sop-popup-thumbnail.sop-folded-folio-dialog .pp-study{max-width:175px}
+.sop-popup.sop-popup-thumbnail.sop-hinged-case-dialog .pp-study{max-width:180px}
+.sop-popup.sop-popup-thumbnail.sop-brushed-case-dialog .pp-study{max-width:240px}
+.sop-popup.sop-popup-thumbnail.sop-proscenium-dialog .pp-study{max-width:190px}
+.sop-popup.sop-popup-thumbnail.sop-porthole-dialog .pp-study i{height:38px;width:26px}

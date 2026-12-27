@@ -1,0 +1,22 @@
+/* The narrow visual mark travels inside a proportional thumb. Its outer hit box stays put. */
+.sop-scroll-area.sop-scroll-sculpted:where(:not(.sop-magnetic-scroll)) > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle {
+ background:linear-gradient(var(--rail-cross),transparent 42%,var(--sop-scroll-accent) 42% 58%,transparent 58%);
+ border:0;box-shadow:none;
+}
+.sop-scroll-area.sop-scroll-sculpted:where(:not(.sop-magnetic-scroll)) > .sop-scroll-rail .sop-scroll-handle::before,
+.sop-scroll-area.sop-scroll-sculpted:where(:not(.sop-magnetic-scroll)) > .sop-scroll-rail .sop-scroll-handle::after {display:none}
+.sop-scroll-area.sop-scroll-sculpted:where(:not(.sop-magnetic-scroll)) > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip {
+ display:grid;place-items:center;inset:50% auto auto 50%;translate:-50% -50%;
+ width:20px;height:20px;border-radius:50%;background:var(--sop-scroll-accent);color:var(--sop-scroll-accent);
+ box-sizing:border-box;transition:scale .3s cubic-bezier(.22,.84,.25,1.32),box-shadow .25s;
+}
+.sop-scroll-area.sop-scroll-sculpted:where(:not(.sop-magnetic-scroll))[data-orientation=horizontal] > .sop-scroll-rail .sop-scroll-grip{rotate:-90deg}
+.sop-scroll-area.sop-scroll-sculpted:where(:not(.sop-magnetic-scroll)) > .sop-scroll-rail .sop-scroll-grip::before,
+.sop-scroll-area.sop-scroll-sculpted:where(:not(.sop-magnetic-scroll)) > .sop-scroll-rail .sop-scroll-grip::after{
+ content:"";position:absolute;box-sizing:border-box;transition:translate .3s,opacity .22s,scale .25s;
+}
+.sop-scroll-area.sop-scroll-sculpted:where(:not(.sop-magnetic-scroll)) > .sop-scroll-rail:is(:hover,:focus-visible) .sop-scroll-grip{scale:1.12}
+.sop-scroll-area.sop-scroll-sculpted:where(:not(.sop-magnetic-scroll))[data-dragging=true] > .sop-scroll-rail .sop-scroll-grip{scale:.93}
+@media(prefers-reduced-motion:reduce){
+ .sop-scroll-area.sop-scroll-sculpted:where(:not(.sop-magnetic-scroll)) > .sop-scroll-rail .sop-scroll-grip{--sop-scroll-progress:0}
+}

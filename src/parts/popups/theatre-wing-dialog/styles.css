@@ -1,20 +1,16 @@
 @import "../../../shared/popup-base.css";
 @import "../../../shared/popup-study.css";
-/* 左右の袖幕が開いてスクリーンが現れる */
-.sop-popup.sop-theatre-wing-dialog{--pp-ink:#fff0dc;--pp-muted:#e2bfac;--pp-accent:#ffab65;--pp-line:color-mix(in srgb,#fff0dc 23%,#372220);--pp-radius:4px;--pp-bg:#372220;--pp-on-accent:#372220;--pp-wash:color-mix(in srgb,#ffab65 8%,#372220)}
-.sop-popup.sop-theatre-wing-dialog{--pp-width:510px}
-.sop-popup.sop-theatre-wing-dialog .sop-popup-intro h2{font-size:clamp(23px,5vw,32px);line-height:1.32;text-wrap:balance}
-.sop-popup.sop-theatre-wing-dialog .pp-study{background:linear-gradient(110deg,#f7d297,#fff5db);color:#503124;border-inline:10px double}
-.sop-popup.sop-theatre-wing-dialog .sop-popup-shell{border-radius:2px 2px 28px 28px}
-@media(prefers-reduced-motion:reduce){.sop-popup.sop-theatre-wing-dialog *,.sop-popup.sop-theatre-wing-dialog *::before,.sop-popup.sop-theatre-wing-dialog *::after{transition:none!important;animation:none!important}}
-@media(forced-colors:active){.sop-popup.sop-theatre-wing-dialog :focus-visible{outline:2px solid Highlight}}
-.sop-theatre-wing-dialog .sop-popup-window[open] .pp-study{animation:sop-study-CINEMA .55s cubic-bezier(.19,.84,.3,1)}
-@keyframes sop-study-CINEMA{from{opacity:0;transform:scaleX(.12)}}
-
-.sop-theatre-wing-dialog .pp-options input{position:absolute;opacity:0}
-.sop-theatre-wing-dialog .pp-options label{position:relative;transition:background-color .22s,color .22s,border-color .22s}
-.sop-theatre-wing-dialog .pp-options label:has(:checked){background:var(--pp-accent);color:var(--pp-on-accent)}
-.sop-theatre-wing-dialog .pp-options label:has(:checked):has(:focus-visible){outline-color:var(--pp-on-accent)}
-@media(forced-colors:active){.sop-theatre-wing-dialog .pp-options input{position:static;opacity:1}}
-
-.sop-theatre-wing-dialog .pp-options label{font:18px monospace;border-radius:0;border-inline:2px dotted}
+@import "../../../shared/popup-editions.css";
+/* 上映回に合わせてスクリーンの風景が昼から夜へ移る */
+.sop-popup.sop-theatre-wing-dialog{--pp-width:484px;--pp-bg:#171616;--pp-ink:#fffff3;--pp-accent:#fcc399;--pp-on-accent:#2c190c;--pp-radius:8px;--pp-line:color-mix(in srgb,var(--pp-ink) 17%,var(--pp-bg));--pp-muted:color-mix(in srgb,var(--pp-ink) 74%,var(--pp-bg));--pp-wash:color-mix(in srgb,var(--pp-accent) 10%,var(--pp-bg))}
+.sop-popup.sop-theatre-wing-dialog .sop-popup-shell{display:grid;grid-template-columns:minmax(0,1fr)}
+.sop-popup.sop-theatre-wing-dialog .sop-popup-body{display:contents}
+.sop-popup.sop-theatre-wing-dialog .pp-study{order:-1;margin:0 0 16px}
+.sop-popup.sop-theatre-wing-dialog .sop-popup-top{margin:0 0 12px}
+.sop-popup.sop-theatre-wing-dialog .sop-popup-intro{margin-bottom:16px}
+.sop-popup.sop-theatre-wing-dialog .pp-study{height:156px;background:radial-gradient(circle at 67% 32%,#fff0c3 0 7%,transparent 7.6%),linear-gradient(78deg,#0e2038 12%,transparent 12.5%) center bottom/35px 50% repeat-x,linear-gradient(#5b5596,#eb917a 73%,#142a46 74%);overflow:hidden;box-shadow:0 12px 40px #ffc0921a}
+.sop-popup.sop-theatre-wing-dialog .pp-study i{position:absolute;inset:0;background-color:transparent;mix-blend-mode:multiply}
+.sop-popup.sop-theatre-wing-dialog .sop-popup-body:has(.pp-options label:nth-of-type(2) input:checked) .pp-study i{background-color:#ffac7b}
+.sop-popup.sop-theatre-wing-dialog .sop-popup-body:has(.pp-options label:nth-of-type(3) input:checked) .pp-study i{background-color:#505e9b}
+.sop-popup.sop-theatre-wing-dialog .pp-study:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,#23080a,#7c3032 12px,#441114 20px);clip-path:polygon(0 0,16% 0,8% 100%,0 100%,0 0,100% 0,100% 100%,92% 100%,84% 0)}
+.sop-popup.sop-theatre-wing-dialog .pp-options label{border-radius:0;font:500 16px monospace}
