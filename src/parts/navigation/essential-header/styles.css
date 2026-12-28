@@ -3,3 +3,6 @@
 .sop-wb.sop-essential-header {--wb-bg:#172128;--wb-surface:#26353e;--wb-ink:#e9eee8;--wb-muted:#aab9bb;--wb-accent:#c0d8c9;--wb-line:#718c8c66;}
 
 @media(prefers-reduced-motion:reduce){.sop-wb.sop-essential-header *,.sop-wb.sop-essential-header *::before,.sop-wb.sop-essential-header *::after{animation:none!important;transition:none!important;}}
+/* 現在地と経路の応答 */
+.sop-wb.sop-essential-header.sop-essential-header[data-wb-kind=navigation] .wb-nav-desktop>.wb-nav-list>li>:is(.wb-nav-link,.wb-nav-disclosure):is([aria-current=page],[data-current]){box-shadow:inset 0 -2px var(--wb-accent)}
+ .sop-wb.sop-essential-header.sop-essential-header[data-wb-kind=navigation] .wb-nav-desktop>.wb-nav-list>li>:is(.wb-nav-link,.wb-nav-disclosure):is(:hover,:focus-visible) .wb-nav-link-copy strong{text-decoration:underline;text-underline-offset:.24em;text-decoration-thickness:1px}

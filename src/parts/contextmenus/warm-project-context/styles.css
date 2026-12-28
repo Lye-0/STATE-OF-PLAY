@@ -40,3 +40,15 @@
 .sop-wb.sop-warm-project-context.sop-warm-project-context .wb-context-status{font-size:12px;line-height:1.6;overflow-wrap:anywhere}
 
 .sop-wb.sop-warm-project-context.sop-warm-project-context .wb-context-target-copy small{font-size:12px;line-height:1.7;overflow-wrap:anywhere;white-space:normal;min-width:0}
+/* 対象と操作の選択 */
+.sop-wb.sop-warm-project-context.sop-warm-project-context[data-wb-kind] .wb-context-open{min-width:44px;min-height:44px;transition:background-color .2s,box-shadow .25s}
+.sop-wb.sop-warm-project-context.sop-warm-project-context[data-wb-kind] .wb-context-open svg{transition:rotate .34s cubic-bezier(.17,.84,.26,1.14)}
+.sop-wb.sop-warm-project-context.sop-warm-project-context[data-wb-kind] .wb-context-open:is(:hover,:focus-visible,[aria-expanded=true]) svg{rotate:90deg}
+.sop-wb.sop-warm-project-context.sop-warm-project-context[data-wb-kind] .wb-context-panel{scrollbar-width:thin;scrollbar-color:var(--wb-accent) transparent;overscroll-behavior:contain}
+.sop-wb.sop-warm-project-context.sop-warm-project-context[data-wb-kind] .wb-context-target:has([aria-expanded=true]){opacity:.24}
+.sop-wb.sop-warm-project-context.sop-warm-project-context[data-wb-kind] .wb-context-target{min-height:0;padding:16px;gap:12px}
+.sop-wb.sop-warm-project-context.sop-warm-project-context[data-wb-kind] .wb-context-target-copy{min-width:0}
+.sop-wb.sop-warm-project-context.sop-warm-project-context[data-wb-kind] .wb-context-target-copy strong{font-size:17px;font-weight:550;line-height:1.45;letter-spacing:-.02em;margin-block:2px}
+.sop-wb.sop-warm-project-context.sop-warm-project-context[data-wb-kind] .wb-context-target-copy .wb-eyebrow{display:none}
+.sop-wb.sop-warm-project-context.sop-warm-project-context[data-wb-kind] .wb-context-target-copy small{font-size:12px;line-height:1.5;text-wrap:pretty;margin-top:3px}
+.sop-wb.sop-warm-project-context.sop-warm-project-context[data-wb-kind] [data-menu-action]:is(:focus,:hover):not([data-danger=true],[aria-disabled=true]){box-shadow:inset 3px 0 var(--wb-accent);background-color:color-mix(in srgb,var(--wb-accent) 11%,var(--wb-bg))}

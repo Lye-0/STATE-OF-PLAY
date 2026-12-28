@@ -7,3 +7,8 @@
 @media(prefers-reduced-motion:reduce){.sop-wb.sop-product-dock *,.sop-wb.sop-product-dock *::before,.sop-wb.sop-product-dock *::after{animation:none!important;transition:none!important;}}
 /* Dense caller-provided routes remain reachable within the dock viewport. */
 .sop-wb.sop-product-dock .wb-nav-desktop{max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:thin;scrollbar-color:var(--wb-accent) var(--wb-bg)}
+/* 現在地と経路の応答 */
+.sop-wb.sop-product-dock.sop-product-dock[data-wb-kind=navigation] .wb-nav-desktop>.wb-nav-list>li>:is(.wb-nav-link,.wb-nav-disclosure) .wb-nav-link-icon svg{transition:rotate .32s,scale .25s,translate .35s cubic-bezier(.15,.87,.28,1.4)}
+ .sop-wb.sop-product-dock.sop-product-dock[data-wb-kind=navigation] .wb-nav-desktop>.wb-nav-list>li>:is(.wb-nav-link,.wb-nav-disclosure):is(:hover,:focus-visible) .wb-nav-link-icon svg{translate:0 -2px;rotate:-9deg}
+ .sop-wb.sop-product-dock.sop-product-dock[data-wb-kind=navigation] .wb-nav-desktop>.wb-nav-list>li>:is(.wb-nav-link,.wb-nav-disclosure):is([aria-current=page],[data-current]) .wb-nav-link-icon svg{scale:1.12;rotate:0deg;stroke-width:2}
+ .sop-wb.sop-product-dock.sop-product-dock[data-wb-kind=navigation] .wb-nav-desktop>.wb-nav-list>li>:is(.wb-nav-link,.wb-nav-disclosure):active .wb-nav-link-icon svg{scale:.9;translate:0 0}

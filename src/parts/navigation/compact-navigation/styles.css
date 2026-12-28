@@ -6,3 +6,6 @@
 .sop-wb.sop-compact-navigation .wb-nav-link, .sop-wb.sop-compact-navigation .wb-nav-disclosure {padding:7px 8px;min-height:34px}
 .sop-wb.sop-compact-navigation .wb-nav-foot {font-size:8px}
 @media(prefers-reduced-motion:reduce){.sop-wb.sop-compact-navigation *,.sop-wb.sop-compact-navigation *::before,.sop-wb.sop-compact-navigation *::after{animation:none!important;transition:none!important;}}
+/* 現在地と経路の応答 */
+.sop-wb.sop-compact-navigation.sop-compact-navigation[data-wb-kind=navigation] .wb-nav-desktop>.wb-nav-list>li>:is(.wb-nav-link,.wb-nav-disclosure):is([aria-current=page],[data-current]){box-shadow:inset 0 -2px var(--wb-accent)}
+ .sop-wb.sop-compact-navigation.sop-compact-navigation[data-wb-kind=navigation] .wb-nav-desktop>.wb-nav-list>li>:is(.wb-nav-link,.wb-nav-disclosure):is(:hover,:focus-visible) .wb-nav-link-copy strong{text-decoration:underline;text-underline-offset:.24em;text-decoration-thickness:1px}

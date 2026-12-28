@@ -3,7 +3,7 @@ import React from 'react';
 import {NavigationView,type NavigationProps} from '../../../../shared/workbench/navigation-view';
 import '../styles.css';
 export type { NavigationProps as CaptionRailNavigationProps };
-/** 現在の行先語と補足を同じ基準で組み、実子へ続く読取りの入口にする。 */
+/** 朱色の下線が見出しを渡り、章番号と短い説明を上下に揃える横組みの目次。 */
 export default function CaptionRailNavigation(props:NavigationProps) {
  return <NavigationView {...props} currentPresentation={props.currentPresentation ?? 'footer'} skin="caption-rail-navigation" layout={props.layout ?? 'header'} />;
 }

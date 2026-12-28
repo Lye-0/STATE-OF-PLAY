@@ -10,3 +10,15 @@
 
 /* Visual review: composition and state separation. */
 .sop-wb.sop-shortcut-rail-context .wb-context-target{min-height:85px;padding:14px;border-radius:4px}.sop-wb.sop-shortcut-rail-context .wb-context-panel{padding:5px;border-radius:4px}.sop-wb.sop-shortcut-rail-context .wb-context-items button{min-height:40px;border-radius:2px;border:0;border-left:2px solid transparent}.sop-wb.sop-shortcut-rail-context .wb-context-items button:focus{border-left-color:var(--wb-accent);background:#a1b6d018}.sop-wb.sop-shortcut-rail-context .wb-menu-glyph{border:0;width:22px}
+/* 対象と操作の選択 */
+.sop-wb.sop-shortcut-rail-context.sop-shortcut-rail-context[data-wb-kind] .wb-context-open{min-width:44px;min-height:44px;transition:background-color .2s,box-shadow .25s}
+.sop-wb.sop-shortcut-rail-context.sop-shortcut-rail-context[data-wb-kind] .wb-context-open svg{transition:rotate .34s cubic-bezier(.17,.84,.26,1.14)}
+.sop-wb.sop-shortcut-rail-context.sop-shortcut-rail-context[data-wb-kind] .wb-context-open:is(:hover,:focus-visible,[aria-expanded=true]) svg{rotate:90deg}
+.sop-wb.sop-shortcut-rail-context.sop-shortcut-rail-context[data-wb-kind] .wb-context-panel{scrollbar-width:thin;scrollbar-color:var(--wb-accent) transparent;overscroll-behavior:contain}
+.sop-wb.sop-shortcut-rail-context.sop-shortcut-rail-context[data-wb-kind] .wb-context-target:has([aria-expanded=true]){opacity:.24}
+.sop-wb.sop-shortcut-rail-context.sop-shortcut-rail-context[data-wb-kind] .wb-context-target{min-height:0;padding:16px;gap:12px}
+.sop-wb.sop-shortcut-rail-context.sop-shortcut-rail-context[data-wb-kind] .wb-context-target-copy{min-width:0}
+.sop-wb.sop-shortcut-rail-context.sop-shortcut-rail-context[data-wb-kind] .wb-context-target-copy strong{font-size:17px;font-weight:550;line-height:1.45;letter-spacing:-.02em;margin-block:2px}
+.sop-wb.sop-shortcut-rail-context.sop-shortcut-rail-context[data-wb-kind] .wb-context-target-copy .wb-eyebrow{display:none}
+.sop-wb.sop-shortcut-rail-context.sop-shortcut-rail-context[data-wb-kind] .wb-context-target-copy small{font-size:12px;line-height:1.5;text-wrap:pretty;margin-top:3px}
+.sop-wb.sop-shortcut-rail-context.sop-shortcut-rail-context[data-wb-kind] [data-menu-action]:is(:focus,:hover):not([data-danger=true],[aria-disabled=true]){box-shadow:inset 3px 0 var(--wb-accent);background-color:color-mix(in srgb,var(--wb-accent) 11%,var(--wb-bg))}

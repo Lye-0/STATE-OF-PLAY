@@ -50,3 +50,7 @@
 .sop-wb.sop-warm-editorial-navigation.sop-warm-editorial-navigation[data-wb-layout=header] .wb-nav-desktop>.wb-nav-list>li{flex:1 1 150px;max-width:100%}
 
 .sop-wb.sop-warm-editorial-navigation.sop-warm-editorial-navigation .wb-nav-badge{font-size:12px;line-height:1.5}
+/* 現在地と経路の応答 */
+.sop-wb.sop-warm-editorial-navigation.sop-warm-editorial-navigation[data-wb-kind=navigation] .wb-nav-desktop>.wb-nav-list>li>:is(.wb-nav-link,.wb-nav-disclosure) strong{background:linear-gradient(currentColor,currentColor) left bottom / 0% 1px no-repeat;transition:background-size .38s cubic-bezier(.2,.75,.22,1)}
+ .sop-wb.sop-warm-editorial-navigation.sop-warm-editorial-navigation[data-wb-kind=navigation] .wb-nav-desktop>.wb-nav-list>li>:is(.wb-nav-link,.wb-nav-disclosure):is(:hover,:focus-visible) strong{background-size:35% 1px}
+ .sop-wb.sop-warm-editorial-navigation.sop-warm-editorial-navigation[data-wb-kind=navigation] .wb-nav-desktop>.wb-nav-list>li>:is(.wb-nav-link,.wb-nav-disclosure):is([aria-current=page],[data-current]) strong{background-size:100% 1px}

@@ -93,3 +93,8 @@
 .sop-wb.sop-switchplate-navigation.sop-switchplate-navigation .wb-nav-current-window,.sop-wb.sop-switchplate-navigation.sop-switchplate-navigation .wb-nav-mobile-window{min-width:0;grid-column:1/-1}
 
 .sop-wb.sop-switchplate-navigation.sop-switchplate-navigation:is([data-nav-current-presentation=inline],[data-nav-current-presentation=window],[data-nav-current-presentation=crossing],[data-nav-current-presentation=return]) .wb-nav-foot{display:flex;min-height:0;padding:8px;font:11px/1.6 Arial,sans-serif}
+/* 現在地と経路の応答 */
+.sop-wb.sop-switchplate-navigation.sop-switchplate-navigation[data-wb-kind=navigation] .wb-nav-desktop>.wb-nav-list>li>:is(.wb-nav-link,.wb-nav-disclosure) .wb-nav-link-icon svg{transition:rotate .32s,scale .25s,translate .35s cubic-bezier(.15,.87,.28,1.4)}
+ .sop-wb.sop-switchplate-navigation.sop-switchplate-navigation[data-wb-kind=navigation] .wb-nav-desktop>.wb-nav-list>li>:is(.wb-nav-link,.wb-nav-disclosure):is(:hover,:focus-visible) .wb-nav-link-icon svg{translate:0 -2px;rotate:6deg}
+ .sop-wb.sop-switchplate-navigation.sop-switchplate-navigation[data-wb-kind=navigation] .wb-nav-desktop>.wb-nav-list>li>:is(.wb-nav-link,.wb-nav-disclosure):is([aria-current=page],[data-current]) .wb-nav-link-icon svg{scale:1.12;rotate:0deg;stroke-width:2}
+ .sop-wb.sop-switchplate-navigation.sop-switchplate-navigation[data-wb-kind=navigation] .wb-nav-desktop>.wb-nav-list>li>:is(.wb-nav-link,.wb-nav-disclosure):active .wb-nav-link-icon svg{scale:.9;translate:0 0}

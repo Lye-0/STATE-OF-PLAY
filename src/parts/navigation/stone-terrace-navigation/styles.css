@@ -118,3 +118,8 @@
  .sop-wb.sop-stone-terrace-navigation.sop-stone-terrace-navigation:not([data-route-dense=true]) .wb-nav-desktop>.wb-nav-list>li:has(>[aria-current=page],>[data-current],>details [aria-current=page]){flex:2 1 0}
  .sop-wb.sop-stone-terrace-navigation.sop-stone-terrace-navigation:not([data-route-dense=true]) .wb-nav-desktop .wb-nav-link strong{font-size:17px}
 }
+/* 現在地と経路の応答 */
+.sop-wb.sop-stone-terrace-navigation.sop-stone-terrace-navigation[data-wb-kind=navigation] .wb-nav-desktop>.wb-nav-list>li>:is(.wb-nav-link,.wb-nav-disclosure) .wb-nav-link-icon svg{transition:rotate .32s,scale .25s,translate .35s cubic-bezier(.15,.87,.28,1.4)}
+ .sop-wb.sop-stone-terrace-navigation.sop-stone-terrace-navigation[data-wb-kind=navigation] .wb-nav-desktop>.wb-nav-list>li>:is(.wb-nav-link,.wb-nav-disclosure):is(:hover,:focus-visible) .wb-nav-link-icon svg{translate:0 -2px;rotate:-9deg}
+ .sop-wb.sop-stone-terrace-navigation.sop-stone-terrace-navigation[data-wb-kind=navigation] .wb-nav-desktop>.wb-nav-list>li>:is(.wb-nav-link,.wb-nav-disclosure):is([aria-current=page],[data-current]) .wb-nav-link-icon svg{scale:1.12;rotate:0deg;stroke-width:2}
+ .sop-wb.sop-stone-terrace-navigation.sop-stone-terrace-navigation[data-wb-kind=navigation] .wb-nav-desktop>.wb-nav-list>li>:is(.wb-nav-link,.wb-nav-disclosure):active .wb-nav-link-icon svg{scale:.9;translate:0 0}

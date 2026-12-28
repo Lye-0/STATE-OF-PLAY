@@ -135,3 +135,7 @@
 /* The mobile branch summary shares the numbered receipt's real reading inset. */
 .sop-wb.sop-receipt-index-navigation.sop-receipt-index-navigation:not([data-route-dense=true]) .wb-nav-dialog>nav>.wb-nav-list>li>details>summary{padding:52px 14px 16px;min-height:148px}
 .sop-wb.sop-receipt-index-navigation.sop-receipt-index-navigation:not([data-route-dense=true]) .wb-nav-dialog>nav>.wb-nav-list>li>details[open]>summary{min-height:0}
+/* 現在地と経路の応答 */
+.sop-wb.sop-receipt-index-navigation.sop-receipt-index-navigation[data-wb-kind=navigation] .wb-nav-desktop>.wb-nav-list>li>:is(.wb-nav-link,.wb-nav-disclosure) strong{background:linear-gradient(currentColor,currentColor) left bottom / 0% 1px no-repeat;transition:background-size .38s cubic-bezier(.2,.75,.22,1)}
+ .sop-wb.sop-receipt-index-navigation.sop-receipt-index-navigation[data-wb-kind=navigation] .wb-nav-desktop>.wb-nav-list>li>:is(.wb-nav-link,.wb-nav-disclosure):is(:hover,:focus-visible) strong{background-size:35% 1px}
+ .sop-wb.sop-receipt-index-navigation.sop-receipt-index-navigation[data-wb-kind=navigation] .wb-nav-desktop>.wb-nav-list>li>:is(.wb-nav-link,.wb-nav-disclosure):is([aria-current=page],[data-current]) strong{background-size:100% 1px}

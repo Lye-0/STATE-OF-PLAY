@@ -122,3 +122,8 @@
 
 /* Stable reading geometry; feedback follows the actual surface. */
 .sop-wb.sop-ceramic-dock-navigation.sop-ceramic-dock-navigation .wb-nav-dialog .wb-nav-link,.sop-wb.sop-ceramic-dock-navigation.sop-ceramic-dock-navigation .wb-nav-dialog .wb-nav-link[aria-current]{border:1px solid #f8fff055}
+/* 現在地と経路の応答 */
+.sop-wb.sop-ceramic-dock-navigation.sop-ceramic-dock-navigation[data-wb-kind=navigation] .wb-nav-desktop>.wb-nav-list>li>:is(.wb-nav-link,.wb-nav-disclosure) .wb-nav-link-icon svg{transition:rotate .32s,scale .25s,translate .35s cubic-bezier(.15,.87,.28,1.4)}
+ .sop-wb.sop-ceramic-dock-navigation.sop-ceramic-dock-navigation[data-wb-kind=navigation] .wb-nav-desktop>.wb-nav-list>li>:is(.wb-nav-link,.wb-nav-disclosure):is(:hover,:focus-visible) .wb-nav-link-icon svg{translate:0 -2px;rotate:6deg}
+ .sop-wb.sop-ceramic-dock-navigation.sop-ceramic-dock-navigation[data-wb-kind=navigation] .wb-nav-desktop>.wb-nav-list>li>:is(.wb-nav-link,.wb-nav-disclosure):is([aria-current=page],[data-current]) .wb-nav-link-icon svg{scale:1.12;rotate:0deg;stroke-width:2}
+ .sop-wb.sop-ceramic-dock-navigation.sop-ceramic-dock-navigation[data-wb-kind=navigation] .wb-nav-desktop>.wb-nav-list>li>:is(.wb-nav-link,.wb-nav-disclosure):active .wb-nav-link-icon svg{scale:.9;translate:0 0}

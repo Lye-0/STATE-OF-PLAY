@@ -145,3 +145,33 @@
 .sop-wb.sop-arc-command.sop-arc-command .wb-command-list[data-wb-compact=true]:is([data-wb-item-count="1"],[data-wb-item-count="2"]){display:flex;justify-content:center;align-items:center;gap:16px;height:180px;min-height:180px;max-height:180px;padding:18px 6px}
 .sop-wb.sop-arc-command.sop-arc-command .wb-command-list[data-wb-compact=true]:is([data-wb-item-count="1"],[data-wb-item-count="2"]) .wb-command-option{flex:1 1 0;width:100%;max-width:170px;height:112px;translate:none;transform:none}
 @media(max-width:480px){.sop-wb.sop-arc-command.sop-arc-command .wb-command-frame{grid-template-columns:minmax(0,1fr);grid-template-rows:44px auto 64px auto 36px auto;padding-inline:12px}.sop-wb.sop-arc-command.sop-arc-command .wb-command-entry{grid-column:1;grid-row:3;margin:0 0 10px;width:100%;align-self:start}.sop-wb.sop-arc-command.sop-arc-command .wb-command-list{grid-column:1;grid-row:4}.sop-wb.sop-arc-command.sop-arc-command .wb-command-foot{grid-column:1;grid-row:5}.sop-wb.sop-arc-command.sop-arc-command .wb-command-status{grid-column:1;grid-row:6}.sop-wb.sop-arc-command.sop-arc-command .wb-command-list[data-wb-compact=true]{padding-inline:1px}.sop-wb.sop-arc-command.sop-arc-command .wb-command-list[data-wb-compact=true]:is([data-wb-item-count="1"],[data-wb-item-count="2"]){height:165px;min-height:165px;max-height:165px}}
+/* 呼び出しと候補の選択 */
+.sop-wb.sop-arc-command.sop-arc-command[data-wb-kind] .wb-command-dialog::backdrop{background:#05070bec;backdrop-filter:none}
+.sop-wb.sop-arc-command.sop-arc-command[data-wb-kind] .wb-launch-copy p{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;max-width:100%;font-size:12px;line-height:1.65}
+.sop-wb.sop-arc-command.sop-arc-command[data-wb-kind] .wb-command-launch span{font-size:13px;min-width:0;text-wrap:balance}
+.sop-wb.sop-arc-command.sop-arc-command[data-wb-kind] .wb-command-launch kbd{font:500 13px/1.4 monospace;padding:3px 7px;flex:none}
+.sop-wb.sop-arc-command.sop-arc-command[data-wb-kind] .wb-command-list{scrollbar-width:thin;scrollbar-color:var(--wb-accent) transparent;overscroll-behavior:contain}
+.sop-wb.sop-arc-command.sop-arc-command[data-wb-kind] .wb-command-launcher{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;gap:16px;padding:22px;min-height:0;isolation:isolate}
+.sop-wb.sop-arc-command.sop-arc-command[data-wb-kind] .wb-launch-copy{grid-column:2;grid-row:1;min-width:0;padding:0}
+.sop-wb.sop-arc-command.sop-arc-command[data-wb-kind] .wb-launch-copy .wb-eyebrow{font:600 10px/1.5 monospace;letter-spacing:.14em;color:var(--wb-muted)}
+.sop-wb.sop-arc-command.sop-arc-command[data-wb-kind] .wb-launch-copy strong{display:block;font:normal 27px/1.2 Georgia,"Yu Mincho",serif;letter-spacing:-.03em;margin-block:4px;overflow-wrap:anywhere;text-wrap:balance}
+.sop-wb.sop-arc-command.sop-arc-command[data-wb-kind] .wb-command-symbol{position:relative;display:grid;place-items:center;grid-area:1/1;width:100%;height:auto;aspect-ratio:1;inset:auto;align-self:center;transform:none;background:none;border:none;box-shadow:none;margin:0;padding:0;overflow:visible;color:#ffad99}
+.sop-wb.sop-arc-command.sop-arc-command[data-wb-kind] .wb-command-symbol svg{display:none}
+.sop-wb.sop-arc-command.sop-arc-command[data-wb-kind] .wb-command-symbol i{--k:1;display:block;position:absolute;inset:auto;margin:0;transform:none;animation:none;border:1.5px solid currentColor;background:color-mix(in srgb,currentColor 9%,transparent);box-shadow:none;opacity:1;transition:translate .4s,rotate .45s cubic-bezier(.15,.88,.25,1),height .34s,width .35s,scale .35s;width:46%;height:62%;border-radius:100% 8% 100% 12%;rotate:calc(42deg + var(--k)*42deg);transform-origin:10% 90%;translate:0 -22%}
+.sop-wb.sop-arc-command.sop-arc-command[data-wb-kind] .wb-command-symbol i:first-of-type{--k:-1}
+.sop-wb.sop-arc-command.sop-arc-command[data-wb-kind] .wb-command-symbol i:nth-of-type(2){--k:0;opacity:.72}
+.sop-wb.sop-arc-command.sop-arc-command[data-wb-kind] .wb-command-launcher:has(.wb-command-launch:is(:hover,:focus-visible,[aria-expanded=true])) .wb-command-symbol i{rotate:calc(42deg + var(--k)*74deg);scale:1.1}
+.sop-wb.sop-arc-command.sop-arc-command[data-wb-kind] .wb-command-launcher:has(.wb-command-launch:active) .wb-command-symbol i{scale:.84}
+.sop-wb.sop-arc-command.sop-arc-command[data-wb-kind] .wb-command-launch{grid-area:2/1/3/-1;min-height:48px;gap:10px;padding:10px 16px;margin:0;transition:background-color .25s,box-shadow .26s}
+.sop-wb.sop-arc-command.sop-arc-command[data-wb-kind] .wb-command-launch:is(:hover,:focus-visible){box-shadow:inset 0 0 0 1px #ffad99}
+.sop-wb.sop-arc-command.sop-arc-command[data-wb-kind] .wb-command-option[aria-selected=true] .wb-command-icon{color:#ffad99;background-color:color-mix(in srgb,#ffad99 10%,transparent);border-radius:50%}
+.sop-wb.sop-arc-command.sop-arc-command[data-wb-kind] .wb-command-option[aria-selected=true] kbd{color:#ffad99;border-color:currentColor}
+.sop-wb.sop-arc-command.sop-arc-command[data-wb-kind] .wb-command-symbol i{width:40%;height:56%;translate:20% -12%;transform-origin:0% 100%;rotate:calc(-8deg + var(--k)*36deg)}
+.sop-wb.sop-arc-command.sop-arc-command[data-wb-kind] .wb-command-launcher:has(.wb-command-launch:is(:hover,:focus-visible,[aria-expanded=true])) .wb-command-symbol i{rotate:calc(-8deg + var(--k)*58deg)}
+@container (width<360px){
+.sop-wb.sop-arc-command.sop-arc-command[data-wb-kind] .wb-command-launcher{grid-template-columns:42px minmax(0,1fr);gap:10px;padding:14px}
+.sop-wb.sop-arc-command.sop-arc-command[data-wb-kind] .wb-command-symbol{grid-area:1/1;scale:.82}
+.sop-wb.sop-arc-command.sop-arc-command[data-wb-kind] .wb-launch-copy{grid-column:2}
+.sop-wb.sop-arc-command.sop-arc-command[data-wb-kind] .wb-launch-copy strong{font-size:17px}
+.sop-wb.sop-arc-command.sop-arc-command[data-wb-kind] .wb-command-launch{grid-column:1/-1}
+}
