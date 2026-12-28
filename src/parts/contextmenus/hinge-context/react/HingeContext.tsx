@@ -3,7 +3,7 @@ import React from 'react';
 import {ContextView,type ContextProps} from '../../../../shared/workbench/context-view';
 import '../styles.css';
 export type { ContextProps as HingeContextProps };
-/** 操作・状態・補助操作の実グループが薄い翼としてひらく。選んだ面が手前へ向くヒンジ。 */
+/** 中央の継ぎ目を境に操作と切り替えを分ける。選択した側の金具が立ち上がる。 */
 export default function HingeContext(props:ContextProps) {
  return <ContextView {...props} skin="hinge-context" />;
 }

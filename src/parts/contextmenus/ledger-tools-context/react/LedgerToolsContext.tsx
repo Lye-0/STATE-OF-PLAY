@@ -3,7 +3,7 @@ import React from 'react';
 import {ContextView,type ContextProps} from '../../../../shared/workbench/context-view';
 import '../styles.css';
 export type { ContextProps as LedgerToolsContextProps };
-/** 実操作を横組の照合面として読む。保持したチェックは綴じ側のマーカーになり、選択した行の活字と読み幅が静かに整う。 */
+/** 操作、設定、管理の区切りを細い罫線で刻む。設定行は丸い確認印で読む。 */
 export default function LedgerToolsContext(props:ContextProps) {
  return <ContextView {...props} skin="ledger-tools-context" />;
 }

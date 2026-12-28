@@ -1,6 +1,6 @@
 # Route Elevation
 
-現在地を基準に実行先の基準高が組み替わる、薄い活字の経路。
+左に現在の章、右に次の候補。背表紙の色と移動する細い罫線を対応させる。
 
 ## 組み込み
 本体フォルダーを既存のコンポーネント置き場へ配置してください。Reactは`ChapterSpineNavigation`、通常サイトは`init(root, options)`を使用します。CSSとinternalの必要ファイルを一緒に配置してください。デモ文言やデータは変更できます。examplesとpreviewは実行時に不要です。

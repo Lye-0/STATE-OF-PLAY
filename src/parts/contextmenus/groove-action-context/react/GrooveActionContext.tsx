@@ -3,7 +3,7 @@ import React from 'react';
 import {ContextView,type ContextProps} from '../../../../shared/workbench/context-view';
 import '../styles.css';
 export type { ContextProps as GrooveActionContextProps };
-/** 実ショートカットをキー面に刻む小さなマトリクス。現在の選択がキーと溝の沈みを一緒に切り替える。 */
+/** 溝に収まるキーの列。操作名と実際のショートカットを一緒に読む。 */
 export default function GrooveActionContext(props:ContextProps) {
  return <ContextView {...props} skin="groove-action-context" />;
 }

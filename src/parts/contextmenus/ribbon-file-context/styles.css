@@ -72,42 +72,42 @@
 .sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-items [aria-checked=true] .wb-menu-glyph{background:color-mix(in srgb,var(--accent) 24%,var(--paper));color:var(--ink);border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);border-radius:5px}
 .sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-separator{background:color-mix(in srgb,var(--ink) 12%,transparent);margin:6px 10px}
 .sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-menu-group{font-size:8px;letter-spacing:.12em}
-.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-panel{background:none;border:0;box-shadow:none;padding:10px;overflow:visible}
-.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-subject,.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-heading{color:#e1e5e5;border:0}
-.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-items[data-wb-compact=true] .wb-context-separator{display:none}
-.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-target{border-radius:35px 7px 35px 7px;background:linear-gradient(120deg,#526d8c,#2c435e)}
-.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-panel{width:420px}
-.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-items[data-wb-compact=true]{display:flex;flex-direction:column;gap:17px;padding:12px 0;perspective:1000px}
-.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-items[data-wb-compact=true] .wb-context-batch{display:flex;gap:6px;padding:10px 12px;background:linear-gradient(110deg,#617c9d,#344e70);border:1px solid #b8d1e447;border-radius:30px 6px 30px 6px;box-shadow:0 12px 20px #0004;transform:rotateY(calc(var(--wb-mx)*-3deg));transition:transform .4s}
-.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-items[data-wb-compact=true] .wb-context-separator{display:none}
-.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-items[data-wb-compact=true] button[role]{flex:1 1 0;width:auto;min-width:0;display:flex;flex-direction:column;align-items:start;justify-content:space-between;gap:9px;min-height:93px;padding:10px 8px;border-radius:17px 4px 17px 4px;background:#15325129;transform:rotateX(calc(8deg*(1 - var(--wb-focus))));--wb-arrive-x:30px;--wb-arrive-y:0px}
-.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-items[data-wb-compact=true] .wb-menu-copy strong{font-size:12px}
-.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-items[data-wb-compact=true] kbd{font-size:8px;align-self:end}
-.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-items[data-wb-compact=true] .wb-menu-glyph{width:20px;height:20px}
-.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-items[data-wb-compact=true] button[role][aria-checked=true]{background:#173d664d;box-shadow:inset 0 4px 9px #112b4755}
-@media(max-width:450px){.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-panel{width:310px}.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-items[data-wb-compact=true] .wb-context-batch{padding:9px 8px;gap:5px}.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-items[data-wb-compact=true] button[role]{padding:10px 6px}.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-items[data-wb-compact=true] .wb-menu-copy strong{font-size:11px}}
+/* 左右へ渡るリボンを二列の操作に畳む。選ぶと帯の端に光が流れる。 */
+.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-panel{width:min(332px,calc(100vw - 20px));padding:9px;background:var(--paper);border:1px solid var(--edge);border-radius:20px;box-shadow:0 18px 46px #05081338,0 3px 8px #05081320;color:var(--ink);--paper:#211d32;--ink:#f6f2ff;--muted:#c9c0df;--accent:#cbb5ff;--danger:#ff9d93;--edge:color-mix(in srgb,var(--ink) 15%,var(--paper));--wb-soft:color-mix(in srgb,var(--accent) 10%,var(--paper));--wb-ink:var(--ink);--wb-muted:var(--muted);--wb-accent:var(--accent);--wb-bg:var(--paper);--wb-line:var(--edge);color-scheme:dark}
+.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-subject{font:600 14px/1.35 Arial,sans-serif;letter-spacing:-.02em;color:var(--ink);padding:4px 8px 0}
+.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-heading{font:11px/1.4 Arial,sans-serif;min-height:0;margin:0 0 5px;padding:3px 8px 8px;letter-spacing:.03em;border-color:var(--edge)}
+.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-items button[role]{min-height:38px;padding:5px 8px;gap:7px;grid-template-columns:22px minmax(0,1fr) auto;border-radius:9px;--wb-arrive-y:8px}
+.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-items button[role]::before{background:var(--wb-soft)}
+.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-items button[role]:is(:focus,:hover):not([aria-disabled=true]){border-color:transparent}
+.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-items button[role]:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-menu-copy strong{font:500 13px/1.4 Arial,"Yu Gothic",sans-serif;letter-spacing:.01em}
+.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-separator{margin:4px 8px;background:var(--edge)}
+.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-items kbd{color:var(--muted);font:10px/1.4 ui-monospace,monospace}
+.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-items [aria-checked=true] .wb-menu-glyph{border-radius:50%;background:var(--accent);color:var(--paper)}
+.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-items [data-danger=true] .wb-menu-glyph{color:var(--danger)}
+.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-items [data-danger=true]::before{background:color-mix(in srgb,var(--danger) 10%,transparent)}
+.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-items .wb-menu-chevron svg{transition:translate .24s}
+.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-items button[role]:is(:focus,:hover):not([aria-disabled=true]) .wb-menu-chevron svg{translate:2px}
+@media(min-width:350px){
+.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-items[data-wb-compact=true][data-wb-item-count="7"]:not(:has(.wb-menu-group)){display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-items[data-wb-compact=true][data-wb-item-count="7"]:not(:has(.wb-menu-group)) .wb-context-batch{display:contents}
+.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-items[data-wb-compact=true][data-wb-item-count="7"]:not(:has(.wb-menu-group)) .wb-context-separator{display:none}
+.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-items[data-wb-compact=true][data-wb-item-count="7"]:not(:has(.wb-menu-group)) button[role]{grid-column:span 3;gap:5px;padding:6px;min-height:43px;grid-template-columns:20px minmax(0,1fr) auto;background:color-mix(in srgb,var(--ink) 4%,var(--paper))}
+.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-items[data-wb-compact=true][data-wb-item-count="7"]:not(:has(.wb-menu-group)) button[role]:last-child[data-wb-index="6"]{grid-column:1/-1}
+.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-items[data-wb-compact=true][data-wb-item-count="7"]:not(:has(.wb-menu-group)) button[role] .wb-menu-copy small{margin:0;line-height:1.35}
+}
+.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-items button[role]{border-radius:3px 18px 18px 3px}
+.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-items button[role][aria-checked=true] .wb-menu-glyph{background:var(--accent);color:var(--paper);width:20px;height:20px;border:none}
+.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-items button[role][data-danger=true] .wb-menu-glyph{color:var(--danger)}
+.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-items button[role] .wb-menu-chevron{height:16px}
+.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-items button[role] .wb-menu-copy:has(small){align-self:center}
+.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-items button[role][aria-disabled=true]{opacity:.65}
+@media(pointer:coarse){
+.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-items button[role]{min-height:44px}
+}
 .sop-wb.sop-ribbon-file-context.sop-ribbon-file-context *,.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context *::before,.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context *::after{animation-play-state:var(--wb-play,running)!important}
 @media(prefers-reduced-motion:reduce){.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context *,.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context *::before,.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media(forced-colors:active){.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context{--paper:Canvas!important;--ink:CanvasText!important;--muted:CanvasText!important;--accent:Highlight!important;--edge:ButtonText!important;--danger:CanvasText!important;--wb-soft:Canvas!important}.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-target::before,.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-target::after,.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-panel::before,.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-panel::after,.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-batch::before,.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-batch::after,.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-items::before,.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-items::after,.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-items button[role]::before,.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-items button[role]::after{display:none!important}.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-target,.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-target-copy,.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-target-copy strong,.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-target-copy small,.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-eyebrow,.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-object,.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-open,.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-panel,.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-subject,.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-heading,.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-heading span,.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-heading small,.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context [data-menu-back],.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-items,.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-batch,.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-menu-group,.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-items button[role],.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-menu-copy,.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-menu-copy strong,.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-menu-copy small,.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-menu-glyph,.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-menu-chevron,.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-items kbd,.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-status,.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-result,.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context svg{background:Canvas!important;color:CanvasText!important;border-color:ButtonText!important;box-shadow:none!important}.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-items button[role]:focus-visible,.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context :is(button,[tabindex]):focus-visible{outline-color:Highlight!important}.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-items [aria-checked=true] .wb-menu-glyph{outline:1px solid Highlight;outline-offset:1px}}
-
-.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-items[data-wb-compact=true] .wb-context-batch{animation:c3-ribbon-roll 9s ease-in-out infinite;animation-delay:calc(var(--wb-group-index,0)*-2s);transform-origin:left center}
-.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-items[data-wb-compact=true] .wb-context-batch:has(:focus){animation-play-state:paused}
-.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-items[data-wb-compact=true] button[role]{background:none;box-shadow:none;border:0;border-radius:0;border-inline-start:1px solid #b7cfe144}
-@keyframes c3-ribbon-roll{0%,100%{transform:perspective(900px) rotateY(-4deg) rotateZ(-.6deg)}50%{transform:perspective(900px) rotateY(4deg) rotateZ(.6deg)}}
-.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-items[data-wb-compact=true] .wb-context-batch:has(:focus){animation-play-state:paused!important}
-
-.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context{animation:c3-ribbon-phase 10s linear infinite;animation-play-state:var(--wb-play,running)!important}
-.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context:not([data-wb-open=true]){animation-play-state:paused!important}
-.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-items[data-wb-compact=true] .wb-context-batch{animation:none;transform:perspective(900px) rotateY(calc(4deg*sin(calc(var(--wb-ribbon-phase) + var(--wb-group-index)*120deg)))) rotateZ(calc(.6deg*sin(calc(var(--wb-ribbon-phase) + var(--wb-group-index)*120deg))))}
-@property --wb-ribbon-phase{syntax:"<angle>";inherits:true;initial-value:0deg}@keyframes c3-ribbon-phase{to{--wb-ribbon-phase:360deg}}@media(prefers-reduced-motion:reduce){.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context{animation:none!important;--wb-ribbon-phase:0deg}}
-/* Keep the destructive label on the authored dark reading surface in every state. */
-.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-items button[role][data-danger=true],
-.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-items button[role][data-danger=true]:hover,
-.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-items button[role][data-danger=true]:focus{background:var(--paper)}
-
-/* Animate only the three actual ribbons, not an inherited variable on the whole tree. */
-.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context{animation:none}
-.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-items[data-wb-compact=true] .wb-context-batch{animation:c3-ribbon-roll 10s ease-in-out infinite;animation-delay:calc(var(--wb-group-index)*-3.333s)}
 /* 対象と操作の選択 */
 .sop-wb.sop-ribbon-file-context.sop-ribbon-file-context[data-wb-kind] .wb-context-open{min-width:44px;min-height:44px;transition:background-color .2s,box-shadow .25s}
 .sop-wb.sop-ribbon-file-context.sop-ribbon-file-context[data-wb-kind] .wb-context-open svg{transition:rotate .34s cubic-bezier(.17,.84,.26,1.14)}
@@ -125,12 +125,14 @@
 .sop-wb.sop-ribbon-file-context.sop-ribbon-file-context[data-wb-kind] .wb-context-object i:first-of-type{--k:-1}
 .sop-wb.sop-ribbon-file-context.sop-ribbon-file-context[data-wb-kind] .wb-context-target:has(.wb-context-open:is(:hover,:focus-visible,[aria-expanded=true])) .wb-context-object i{rotate:8deg;translate:0 calc(var(--k)*15px)}
 .sop-wb.sop-ribbon-file-context.sop-ribbon-file-context[data-wb-kind] .wb-context-target:has(.wb-context-open:active) .wb-context-object i{scale:.84}
-.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context[data-wb-kind] [data-menu-action]:is(:focus,:hover):not([data-danger=true],[aria-disabled=true]) .wb-menu-glyph{color:#cab3ff;background-color:color-mix(in srgb,#cab3ff 10%,transparent);border-radius:5px}
-.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context[data-wb-kind] [data-menu-action]:is(:focus,:hover):not([data-danger=true],[aria-disabled=true]) .wb-menu-copy strong{text-decoration:underline;text-decoration-color:#cab3ff;text-underline-offset:.24em}
 .sop-wb.sop-ribbon-file-context.sop-ribbon-file-context[data-wb-kind] .wb-context-open{grid-area:1/3;justify-self:end;width:44px;height:44px}
 @container (width<360px){
 .sop-wb.sop-ribbon-file-context.sop-ribbon-file-context[data-wb-kind] .wb-context-target{grid-template-columns:42px minmax(0,1fr) 44px;gap:10px;padding:14px}
 .sop-wb.sop-ribbon-file-context.sop-ribbon-file-context[data-wb-kind] .wb-context-object{grid-area:1/1;scale:.82}
 .sop-wb.sop-ribbon-file-context.sop-ribbon-file-context[data-wb-kind] .wb-context-target-copy{grid-column:2}
 .sop-wb.sop-ribbon-file-context.sop-ribbon-file-context[data-wb-kind] .wb-context-target-copy strong{font-size:17px}
+}
+@media(min-width:350px){
+.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-items[data-wb-compact=true][data-wb-item-count="7"]:not(:has(.wb-menu-group)) button[role]{border-radius:2px 16px 16px 2px}
+.sop-wb.sop-ribbon-file-context.sop-ribbon-file-context .wb-context-items[data-wb-compact=true][data-wb-item-count="7"]:not(:has(.wb-menu-group)) button[role]:is([data-wb-index="1"],[data-wb-index="3"],[data-wb-index="5"]){border-radius:16px 2px 2px 16px}
 }

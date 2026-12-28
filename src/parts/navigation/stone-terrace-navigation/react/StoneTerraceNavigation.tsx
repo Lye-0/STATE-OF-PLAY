@@ -3,7 +3,7 @@ import React from 'react';
 import {NavigationView,type NavigationProps} from '../../../../shared/workbench/navigation-view';
 import '../styles.css';
 export type { NavigationProps as StoneTerraceNavigationProps };
-/** 現在地へ幅を譲る連続した行先面。狭幅でも同じ関係を縦の帯で保つ。 */
+/** 浅い段に削り出した四つの踏み面。選択した石に琥珀色の縁が残る。 */
 export default function StoneTerraceNavigation(props:NavigationProps) {
  return <NavigationView {...props} currentPresentation={props.currentPresentation ?? 'footer'} skin="stone-terrace-navigation" layout={props.layout ?? 'header'} />;
 }

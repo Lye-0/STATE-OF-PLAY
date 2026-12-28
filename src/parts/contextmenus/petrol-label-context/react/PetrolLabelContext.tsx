@@ -3,7 +3,7 @@ import React from 'react';
 import {ContextView,type ContextProps} from '../../../../shared/workbench/context-view';
 import '../styles.css';
 export type { ContextProps as PetrolLabelContextProps };
-/** 実操作とショートカットが横方向に連なる信号ツールバー。選択した面が読み位置へ起き、状態キーは押し込んだ位置に留まる。 */
+/** 短い信号灯を備えた工具列。キーの明暗と操作名が一緒に切り替わる。 */
 export default function PetrolLabelContext(props:ContextProps) {
  return <ContextView {...props} skin="petrol-label-context" />;
 }

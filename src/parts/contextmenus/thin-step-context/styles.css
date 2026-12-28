@@ -72,31 +72,43 @@
 .sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-items [aria-checked=true] .wb-menu-glyph{background:color-mix(in srgb,var(--accent) 24%,var(--paper));color:var(--ink);border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);border-radius:5px}
 .sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-separator{background:color-mix(in srgb,var(--ink) 12%,transparent);margin:6px 10px}
 .sop-wb.sop-thin-step-context.sop-thin-step-context .wb-menu-group{font-size:8px;letter-spacing:.12em}
-.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-panel{background:none;border:0;box-shadow:none;padding:10px;overflow:visible}
-.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-subject,.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-heading{color:#e1e5e5;border:0}
-.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-items[data-wb-compact=true] .wb-context-separator{display:none}
-.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-target{border-radius:3px;background:#e9ded2;box-shadow:3px 4px #b9a18a}
-.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-panel{width:400px}
-.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-items[data-wb-compact=true]{display:flex;flex-direction:column;gap:15px;padding:10px 3px 15px;perspective:1000px}
-.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-items[data-wb-compact=true] .wb-context-batch{display:flex;gap:9px;align-items:stretch;padding:9px;border-radius:3px;background:linear-gradient(95deg,#c8b39c,#f0e5d7 6%,#ded0bf);box-shadow:0 9px 16px #0003;transform-origin:left center;transform:rotateY(-9deg);transition:transform .45s}
-.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-items[data-wb-compact=true] .wb-context-batch:has(:focus){transform:rotateY(0deg)}
-.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-items[data-wb-compact=true] .wb-context-separator{display:none}
-.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-items[data-wb-compact=true] button[role]{display:flex;flex-direction:column;align-items:start;justify-content:space-between;gap:9px;flex:1 1 0;width:auto;min-width:0;min-height:91px;padding:10px 8px;border:0;border-radius:2px;background:#f8f0e44d;--wb-arrive-x:-20px;--wb-arrive-turn:-5deg}
-.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-items[data-wb-compact=true] .wb-menu-glyph{display:none}
-.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-items[data-wb-compact=true] .wb-menu-copy strong{font:400 14px/1.5 Georgia,"Yu Mincho",serif}
-.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-items[data-wb-compact=true] kbd{font-size:8px;align-self:end;color:#8a6d51}
-@media(max-width:450px){.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-panel{width:310px}.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-items[data-wb-compact=true] .wb-context-batch{gap:5px;padding:7px}.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-items[data-wb-compact=true] button[role]{padding:9px 6px}.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-items[data-wb-compact=true] .wb-menu-copy strong{font-size:13px}}
+/* 薄い段を交互に並べる。選んだ段の下辺から白い光が入る。 */
+.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-panel{width:min(322px,calc(100vw - 20px));padding:9px;background:var(--paper);border:1px solid var(--edge);border-radius:5px;box-shadow:0 18px 46px #05081338,0 3px 8px #05081320;color:var(--ink);--paper:#161618;--ink:#f5f4ef;--muted:#bab9bf;--accent:#e5ff69;--danger:#ff9d93;--edge:color-mix(in srgb,var(--ink) 15%,var(--paper));--wb-soft:color-mix(in srgb,var(--accent) 10%,var(--paper));--wb-ink:var(--ink);--wb-muted:var(--muted);--wb-accent:var(--accent);--wb-bg:var(--paper);--wb-line:var(--edge);color-scheme:dark}
+.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-subject{font:600 14px/1.35 Arial,sans-serif;letter-spacing:-.02em;color:var(--ink);padding:4px 8px 0}
+.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-heading{font:11px/1.4 Arial,sans-serif;min-height:0;margin:0 0 5px;padding:3px 8px 8px;letter-spacing:.03em;border-color:var(--edge)}
+.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-items button[role]{min-height:38px;padding:5px 8px;gap:7px;grid-template-columns:22px minmax(0,1fr) auto;border-radius:5px;--wb-arrive-y:8px}
+.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-items button[role]::before{background:var(--wb-soft)}
+.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-items button[role]:is(:focus,:hover):not([aria-disabled=true]){border-color:transparent}
+.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-items button[role]:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-menu-copy strong{font:500 13px/1.4 Arial,"Yu Gothic",sans-serif;letter-spacing:.01em}
+.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-separator{margin:4px 8px;background:var(--edge)}
+.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-items kbd{color:var(--muted);font:10px/1.4 ui-monospace,monospace}
+.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-items [aria-checked=true] .wb-menu-glyph{border-radius:50%;background:var(--accent);color:var(--paper)}
+.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-items [data-danger=true] .wb-menu-glyph{color:var(--danger)}
+.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-items [data-danger=true]::before{background:color-mix(in srgb,var(--danger) 10%,transparent)}
+.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-items .wb-menu-chevron svg{transition:translate .24s}
+.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-items button[role]:is(:focus,:hover):not([aria-disabled=true]) .wb-menu-chevron svg{translate:2px}
+@media(min-width:350px){
+.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-items[data-wb-compact=true][data-wb-item-count="7"]:not(:has(.wb-menu-group)){display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-items[data-wb-compact=true][data-wb-item-count="7"]:not(:has(.wb-menu-group)) .wb-context-batch{display:contents}
+.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-items[data-wb-compact=true][data-wb-item-count="7"]:not(:has(.wb-menu-group)) .wb-context-separator{display:none}
+.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-items[data-wb-compact=true][data-wb-item-count="7"]:not(:has(.wb-menu-group)) button[role]{grid-column:span 3;gap:5px;padding:6px;min-height:43px;grid-template-columns:20px minmax(0,1fr) auto;background:color-mix(in srgb,var(--ink) 4%,var(--paper))}
+.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-items[data-wb-compact=true][data-wb-item-count="7"]:not(:has(.wb-menu-group)) button[role]:last-child[data-wb-index="6"]{grid-column:1/-1}
+.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-items[data-wb-compact=true][data-wb-item-count="7"]:not(:has(.wb-menu-group)) button[role] .wb-menu-copy small{margin:0;line-height:1.35}
+}
+.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-items button[role]::after{inset:auto 10px 2px;height:2px;background:var(--accent);opacity:1;transform:scaleX(0);transform-origin:left;transition:transform .32s cubic-bezier(.2,.82,.2,1)}
+.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-items button[role]:is(:focus,:hover):not([aria-disabled=true])::after{transform:scaleX(1)}
+.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-items button[role][aria-checked=true] .wb-menu-glyph{background:var(--accent);color:var(--paper);width:20px;height:20px;border:none}
+.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-items button[role][data-danger=true] .wb-menu-glyph{color:var(--danger)}
+.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-items button[role] .wb-menu-chevron{height:16px}
+.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-items button[role] .wb-menu-copy:has(small){align-self:center}
+.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-items button[role][aria-disabled=true]{opacity:.65}
+@media(pointer:coarse){
+.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-items button[role]{min-height:44px}
+}
 .sop-wb.sop-thin-step-context.sop-thin-step-context *,.sop-wb.sop-thin-step-context.sop-thin-step-context *::before,.sop-wb.sop-thin-step-context.sop-thin-step-context *::after{animation-play-state:var(--wb-play,running)!important}
 @media(prefers-reduced-motion:reduce){.sop-wb.sop-thin-step-context.sop-thin-step-context *,.sop-wb.sop-thin-step-context.sop-thin-step-context *::before,.sop-wb.sop-thin-step-context.sop-thin-step-context *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media(forced-colors:active){.sop-wb.sop-thin-step-context.sop-thin-step-context{--paper:Canvas!important;--ink:CanvasText!important;--muted:CanvasText!important;--accent:Highlight!important;--edge:ButtonText!important;--danger:CanvasText!important;--wb-soft:Canvas!important}.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-target::before,.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-target::after,.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-panel::before,.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-panel::after,.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-batch::before,.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-batch::after,.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-items::before,.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-items::after,.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-items button[role]::before,.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-items button[role]::after{display:none!important}.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-target,.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-target-copy,.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-target-copy strong,.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-target-copy small,.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-eyebrow,.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-object,.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-open,.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-panel,.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-subject,.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-heading,.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-heading span,.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-heading small,.sop-wb.sop-thin-step-context.sop-thin-step-context [data-menu-back],.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-items,.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-batch,.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-menu-group,.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-items button[role],.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-menu-copy,.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-menu-copy strong,.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-menu-copy small,.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-menu-glyph,.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-menu-chevron,.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-items kbd,.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-status,.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-result,.sop-wb.sop-thin-step-context.sop-thin-step-context svg{background:Canvas!important;color:CanvasText!important;border-color:ButtonText!important;box-shadow:none!important}.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-items button[role]:focus-visible,.sop-wb.sop-thin-step-context.sop-thin-step-context :is(button,[tabindex]):focus-visible{outline-color:Highlight!important}.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-items [aria-checked=true] .wb-menu-glyph{outline:1px solid Highlight;outline-offset:1px}}
-
-/* Stable reading geometry; feedback follows the actual surface. */
-.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-batch{transition:transform 260ms cubic-bezier(.22,1,.36,1),box-shadow 220ms ease-out;background-clip:padding-box}
-
-/* Stable reading geometry; feedback follows the actual surface. */
-.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-items[data-wb-compact=true] .wb-context-batch{transform:rotateY(-3deg);transition:transform 260ms cubic-bezier(.22,1,.36,1),box-shadow 220ms ease-out}
-.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-items[data-wb-compact=true] .wb-context-batch:first-of-type{transform:rotateY(-3deg)}
-.sop-wb.sop-thin-step-context.sop-thin-step-context .wb-context-items[data-wb-compact=true] .wb-context-batch:has(:focus){transform:rotateY(0deg)}
 /* 対象と操作の選択 */
 .sop-wb.sop-thin-step-context.sop-thin-step-context[data-wb-kind] .wb-context-open{min-width:44px;min-height:44px;transition:background-color .2s,box-shadow .25s}
 .sop-wb.sop-thin-step-context.sop-thin-step-context[data-wb-kind] .wb-context-open svg{transition:rotate .34s cubic-bezier(.17,.84,.26,1.14)}
@@ -114,8 +126,6 @@
 .sop-wb.sop-thin-step-context.sop-thin-step-context[data-wb-kind] .wb-context-object i:first-of-type{--k:-1}
 .sop-wb.sop-thin-step-context.sop-thin-step-context[data-wb-kind] .wb-context-target:has(.wb-context-open:is(:hover,:focus-visible,[aria-expanded=true])) .wb-context-object i{rotate:calc(var(--k)*32deg);translate:0 -3px}
 .sop-wb.sop-thin-step-context.sop-thin-step-context[data-wb-kind] .wb-context-target:has(.wb-context-open:active) .wb-context-object i{scale:.84}
-.sop-wb.sop-thin-step-context.sop-thin-step-context[data-wb-kind] [data-menu-action]:is(:focus,:hover):not([data-danger=true],[aria-disabled=true]) .wb-menu-glyph{color:#9a4722;background-color:color-mix(in srgb,#9a4722 10%,transparent);border-radius:5px}
-.sop-wb.sop-thin-step-context.sop-thin-step-context[data-wb-kind] [data-menu-action]:is(:focus,:hover):not([data-danger=true],[aria-disabled=true]){border-color:color-mix(in srgb,#9a4722 65%,transparent)}
 .sop-wb.sop-thin-step-context.sop-thin-step-context[data-wb-kind] .wb-context-open{grid-area:1/3;justify-self:end;width:44px;height:44px}
 .sop-wb.sop-thin-step-context.sop-thin-step-context[data-wb-kind] .wb-context-object i{rotate:0deg;translate:calc(var(--k)*9px) calc(var(--k)*7px)}
 @container (width<360px){

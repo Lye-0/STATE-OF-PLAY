@@ -128,14 +128,29 @@
 .sop-wb.sop-receipt-index-navigation.sop-receipt-index-navigation .wb-nav-desktop>.wb-nav-list>li:has(>[aria-current=page],>[data-current])::before,.sop-wb.sop-receipt-index-navigation.sop-receipt-index-navigation .wb-nav-dialog>nav>.wb-nav-list>li:has(>[aria-current=page],>details [aria-current=page])::before{background:var(--wb-ink);color:var(--wb-bg)}
 
 /* The numbered receipt is one real link surface, including the space around its ink. */
-.sop-wb.sop-receipt-index-navigation.sop-receipt-index-navigation:not([data-route-dense=true]) :is(.wb-nav-desktop>.wb-nav-list,.wb-nav-dialog>nav>.wb-nav-list)>li{display:block;padding:0;min-height:148px}
+.sop-wb.sop-receipt-index-navigation.sop-receipt-index-navigation:not([data-route-dense=true]) :is(.wb-nav-desktop>.wb-nav-list,.wb-nav-dialog>nav>.wb-nav-list)>li{display:block;padding:0;min-height:116px}
 .sop-wb.sop-receipt-index-navigation.sop-receipt-index-navigation:not([data-route-dense=true]) :is(.wb-nav-desktop>.wb-nav-list,.wb-nav-dialog>nav>.wb-nav-list)>li::before{position:absolute;inset:0 auto auto 14px;z-index:2;pointer-events:none}
-.sop-wb.sop-receipt-index-navigation.sop-receipt-index-navigation:not([data-route-dense=true]) :is(.wb-nav-desktop>.wb-nav-list,.wb-nav-dialog>nav>.wb-nav-list)>li>:is(.wb-nav-link,.wb-nav-disclosure){min-height:148px;height:100%;padding:52px 14px 16px;gap:8px}
+.sop-wb.sop-receipt-index-navigation.sop-receipt-index-navigation:not([data-route-dense=true]) :is(.wb-nav-desktop>.wb-nav-list,.wb-nav-dialog>nav>.wb-nav-list)>li>:is(.wb-nav-link,.wb-nav-disclosure){min-height:116px;height:100%;padding:50px 10px 10px;gap:8px}
 
 /* The mobile branch summary shares the numbered receipt's real reading inset. */
-.sop-wb.sop-receipt-index-navigation.sop-receipt-index-navigation:not([data-route-dense=true]) .wb-nav-dialog>nav>.wb-nav-list>li>details>summary{padding:52px 14px 16px;min-height:148px}
+.sop-wb.sop-receipt-index-navigation.sop-receipt-index-navigation:not([data-route-dense=true]) .wb-nav-dialog>nav>.wb-nav-list>li>details>summary{padding:50px 10px 10px;min-height:116px}
 .sop-wb.sop-receipt-index-navigation.sop-receipt-index-navigation:not([data-route-dense=true]) .wb-nav-dialog>nav>.wb-nav-list>li>details[open]>summary{min-height:0}
 /* 現在地と経路の応答 */
 .sop-wb.sop-receipt-index-navigation.sop-receipt-index-navigation[data-wb-kind=navigation] .wb-nav-desktop>.wb-nav-list>li>:is(.wb-nav-link,.wb-nav-disclosure) strong{background:linear-gradient(currentColor,currentColor) left bottom / 0% 1px no-repeat;transition:background-size .38s cubic-bezier(.2,.75,.22,1)}
  .sop-wb.sop-receipt-index-navigation.sop-receipt-index-navigation[data-wb-kind=navigation] .wb-nav-desktop>.wb-nav-list>li>:is(.wb-nav-link,.wb-nav-disclosure):is(:hover,:focus-visible) strong{background-size:35% 1px}
  .sop-wb.sop-receipt-index-navigation.sop-receipt-index-navigation[data-wb-kind=navigation] .wb-nav-desktop>.wb-nav-list>li>:is(.wb-nav-link,.wb-nav-disclosure):is([aria-current=page],[data-current]) strong{background-size:100% 1px}
+/* 狭い列では見出しの幅を先に確保する。 */
+@container (width < 460px){
+.sop-wb.sop-receipt-index-navigation.sop-receipt-index-navigation[data-wb-kind=navigation] .wb-nav-desktop>.wb-nav-list>li>.wb-nav-link[data-nav] strong{font-size:14px;line-height:1.45;letter-spacing:0}
+.sop-wb.sop-receipt-index-navigation.sop-receipt-index-navigation[data-wb-kind=navigation] .wb-nav-desktop>.wb-nav-list>li>.wb-nav-link[data-nav]{padding-inline:8px}
+.sop-wb.sop-receipt-index-navigation.sop-receipt-index-navigation[data-wb-kind=navigation] .wb-nav-dialog>nav>.wb-nav-list>li>.wb-nav-link[data-nav] strong{font-size:14px;line-height:1.45;letter-spacing:0}
+.sop-wb.sop-receipt-index-navigation.sop-receipt-index-navigation[data-wb-kind=navigation] .wb-nav-dialog>nav>.wb-nav-list>li>.wb-nav-link[data-nav]{padding-inline:8px}
+}
+@container (width < 365px){
+.sop-wb.sop-receipt-index-navigation.sop-receipt-index-navigation[data-wb-kind=navigation] .wb-nav-desktop>.wb-nav-list{grid-template-columns:minmax(0,1fr);gap:6px}
+.sop-wb.sop-receipt-index-navigation.sop-receipt-index-navigation[data-wb-kind=navigation] .wb-nav-desktop>.wb-nav-list>li{grid-column:1/-1;grid-row:auto;min-width:0}
+.sop-wb.sop-receipt-index-navigation.sop-receipt-index-navigation[data-wb-kind=navigation] .wb-nav-desktop>.wb-nav-list>li>.wb-nav-link[data-nav]{width:100%;min-height:48px}
+.sop-wb.sop-receipt-index-navigation.sop-receipt-index-navigation[data-wb-kind=navigation] .wb-nav-dialog>nav>.wb-nav-list{grid-template-columns:minmax(0,1fr);gap:6px}
+.sop-wb.sop-receipt-index-navigation.sop-receipt-index-navigation[data-wb-kind=navigation] .wb-nav-dialog>nav>.wb-nav-list>li{grid-column:1/-1;grid-row:auto;min-width:0}
+.sop-wb.sop-receipt-index-navigation.sop-receipt-index-navigation[data-wb-kind=navigation] .wb-nav-dialog>nav>.wb-nav-list>li>.wb-nav-link[data-nav]{width:100%;min-height:48px}
+}

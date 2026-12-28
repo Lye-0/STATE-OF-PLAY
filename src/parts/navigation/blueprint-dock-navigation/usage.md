@@ -1,6 +1,6 @@
 # Cylindrical Routes
 
-現在地を短い軌道の正面に保ち、周辺の実行先が緩やかに高低を譲る。
+曲面の光が隣のキーに滑る。立体感を保ち、文字は平面で読む。
 
 ## 組み込み
 本体フォルダーを既存のコンポーネント置き場へ配置してください。Reactは`BlueprintDockNavigation`、通常サイトは`init(root, options)`を使用します。CSSとinternalの必要ファイルを一緒に配置してください。デモ文言やデータは変更できます。examplesとpreviewは実行時に不要です。

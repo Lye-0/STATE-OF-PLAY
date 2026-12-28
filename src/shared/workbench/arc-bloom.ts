@@ -18,13 +18,16 @@ export function placeArc(origin:Point,width:number,height:number,count:number){
  for(const inset of [0,12,24,36,48]){
   const cx=Math.min(width-inset,Math.max(inset,origin.x));
   const cy=Math.min(height-inset,Math.max(inset,origin.y));
-  for(let step=0;step<24;step++){
+  // Keep the 64px hit boxes apart even where the arc crosses a diagonal.
+  for(const radius of [116,132,148])for(let step=0;step<24;step++){
    const rotation=Math.ceil(step/2)*15*(step%2?-1:1);
    const points=Array.from({length:count},(_,i)=>{
     const angle=(rotation-90+(i-(count-1)/2)*36)*Math.PI/180;
-    return {x:cx+116*Math.cos(angle),y:cy+116*Math.sin(angle)};
+    return {x:cx+radius*Math.cos(angle),y:cy+radius*Math.sin(angle)};
    });
-   if(points.every(fits))return points;
+   const separate=points.every((p,i)=>points.slice(0,i).every(q=>
+    Math.max(Math.abs(p.x-q.x),Math.abs(p.y-q.y))>=64));
+   if(separate&&points.every(fits))return points;
   }
  }
  // Try the nearest unobstructed two-column layout. Very small screens use the scrolling menu.

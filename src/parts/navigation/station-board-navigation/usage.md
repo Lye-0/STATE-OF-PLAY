@@ -1,6 +1,6 @@
 # Route Junction
 
-実行先の保持点と、実親子リンクの分岐が一つの短い流路を作る。
+駅の案内板を短い四行にまとめる。番線の数字と現在地を黄緑で結ぶ。
 
 ## 組み込み
 本体フォルダーを既存のコンポーネント置き場へ配置してください。Reactは`StationBoardNavigation`、通常サイトは`init(root, options)`を使用します。CSSとinternalの必要ファイルを一緒に配置してください。デモ文言やデータは変更できます。examplesとpreviewは実行時に不要です。

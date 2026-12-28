@@ -135,3 +135,18 @@
  .sop-wb.sop-scored-route-navigation.sop-scored-route-navigation[data-wb-kind=navigation] .wb-nav-desktop>.wb-nav-list>li>:is(.wb-nav-link,.wb-nav-disclosure):is(:hover,:focus-visible) .wb-nav-link-icon svg{translate:0 -2px;rotate:6deg}
  .sop-wb.sop-scored-route-navigation.sop-scored-route-navigation[data-wb-kind=navigation] .wb-nav-desktop>.wb-nav-list>li>:is(.wb-nav-link,.wb-nav-disclosure):is([aria-current=page],[data-current]) .wb-nav-link-icon svg{scale:1.12;rotate:0deg;stroke-width:2}
  .sop-wb.sop-scored-route-navigation.sop-scored-route-navigation[data-wb-kind=navigation] .wb-nav-desktop>.wb-nav-list>li>:is(.wb-nav-link,.wb-nav-disclosure):active .wb-nav-link-icon svg{scale:.9;translate:0 0}
+/* 狭い列では見出しの幅を先に確保する。 */
+@container (width < 460px){
+.sop-wb.sop-scored-route-navigation.sop-scored-route-navigation[data-wb-kind=navigation] .wb-nav-desktop>.wb-nav-list>li>.wb-nav-link[data-nav] strong{font-size:14px;line-height:1.45;letter-spacing:0}
+.sop-wb.sop-scored-route-navigation.sop-scored-route-navigation[data-wb-kind=navigation] .wb-nav-desktop>.wb-nav-list>li>.wb-nav-link[data-nav]{padding-inline:8px}
+.sop-wb.sop-scored-route-navigation.sop-scored-route-navigation[data-wb-kind=navigation] .wb-nav-dialog>nav>.wb-nav-list>li>.wb-nav-link[data-nav] strong{font-size:14px;line-height:1.45;letter-spacing:0}
+.sop-wb.sop-scored-route-navigation.sop-scored-route-navigation[data-wb-kind=navigation] .wb-nav-dialog>nav>.wb-nav-list>li>.wb-nav-link[data-nav]{padding-inline:8px}
+}
+@container (width < 365px){
+.sop-wb.sop-scored-route-navigation.sop-scored-route-navigation[data-wb-kind=navigation] .wb-nav-desktop>.wb-nav-list{grid-template-columns:minmax(0,1fr);gap:6px}
+.sop-wb.sop-scored-route-navigation.sop-scored-route-navigation[data-wb-kind=navigation] .wb-nav-desktop>.wb-nav-list>li{grid-column:1/-1;grid-row:auto;min-width:0}
+.sop-wb.sop-scored-route-navigation.sop-scored-route-navigation[data-wb-kind=navigation] .wb-nav-desktop>.wb-nav-list>li>.wb-nav-link[data-nav]{width:100%;min-height:48px}
+.sop-wb.sop-scored-route-navigation.sop-scored-route-navigation[data-wb-kind=navigation] .wb-nav-dialog>nav>.wb-nav-list{grid-template-columns:minmax(0,1fr);gap:6px}
+.sop-wb.sop-scored-route-navigation.sop-scored-route-navigation[data-wb-kind=navigation] .wb-nav-dialog>nav>.wb-nav-list>li{grid-column:1/-1;grid-row:auto;min-width:0}
+.sop-wb.sop-scored-route-navigation.sop-scored-route-navigation[data-wb-kind=navigation] .wb-nav-dialog>nav>.wb-nav-list>li>.wb-nav-link[data-nav]{width:100%;min-height:48px}
+}

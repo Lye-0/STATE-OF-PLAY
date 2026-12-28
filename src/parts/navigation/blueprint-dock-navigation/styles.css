@@ -1,119 +1,51 @@
 @import "../../../shared/workbench/base.css";
-.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation{--nt-navigation:1;--wb-bg:#172126;--wb-surface:#172126;--wb-ink:#e3e9e5;--wb-muted:#a3b2b2;--wb-accent:#b4c9c4;--wb-line:#70858666;--wb-font:Arial,"Yu Gothic",sans-serif;background:var(--wb-bg);border-radius:14px;container-type:inline-size;width:100%;min-width:0;color:var(--wb-ink);color-scheme:light;overflow-wrap:anywhere}
-.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation *,.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation *::before,.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation *::after{box-sizing:border-box}
-.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-art,.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-brand-glyph,.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-marker{display:none}
-.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-navigation-frame{padding:22px;background:var(--wb-bg);border:1px solid var(--wb-line);border-radius:14px;box-shadow:none;min-height:0;max-width:100%;overflow:visible}
-.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-brand{padding:0;margin:0 0 18px;min-height:32px;gap:12px}
-.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-brand strong{font:600 12px/1.6 Arial,sans-serif;letter-spacing:.08em}
-.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-desktop{display:block;margin:0;padding:0;min-width:0}
-.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-list{margin:0;padding:0;list-style:none;gap:10px}
-.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-list>li{position:relative;min-width:0}
-.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-link,.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-disclosure{width:100%;min-width:0;min-height:52px;padding:12px;gap:10px;border:0;border-radius:0;background:none;color:var(--wb-ink);text-align:start;text-decoration:none;line-height:1.5;transition:background .3s,color .3s,translate .5s cubic-bezier(.2,.8,.2,1)}
-.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-link-icon{color:var(--wb-muted);flex:none}
-.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-link-icon svg,.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-disclosure>svg{width:17px;height:17px;flex:none}
-.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-link-copy{min-width:0;flex:1}
-.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-link strong{font:400 18px/1.45 Arial,"Yu Gothic",sans-serif;color:inherit;overflow-wrap:anywhere}
-.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-link small{display:block;font:11px/1.7 Arial,"Yu Gothic",sans-serif;color:var(--wb-muted);margin-top:5px;overflow-wrap:anywhere}
-.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-disclosure{font:400 18px/1.5 Arial,"Yu Gothic",sans-serif}
-.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-disclosure span{min-width:0;flex:1;overflow-wrap:anywhere}
-.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-disclosure>svg:last-child{width:14px;height:14px}
-.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-badge{font:9px/1.5 ui-monospace,monospace;border:0;color:var(--wb-muted);padding:0 2px;flex:none}
-.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-link:hover,.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-disclosure:hover{background:color-mix(in srgb,var(--wb-accent) 8%,transparent);color:var(--wb-ink)}
-.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation :is(a,button,summary):focus-visible{outline:2px solid var(--wb-accent);outline-offset:3px}
-.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation [aria-disabled=true]{opacity:.4;cursor:default}
-.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-foot,.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-mobile-reading{display:flex;gap:8px;align-items:center;font:11px/1.6 Arial,sans-serif;padding:8px;border:0;max-width:100%;color:var(--wb-muted)}
-.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation[data-nav-current-presentation=footer] .wb-nav-foot{display:none}
-.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-foot-arrow,.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-mobile-arrow{display:none}
-.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-current-window,.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-mobile-window{min-width:0;grid-column:1/-1}
-.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-mobile-open{display:none}
-.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-mobile-open,.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-mobile-close{width:44px;height:44px;min-height:44px;min-width:44px;border:1px solid var(--wb-line);border-radius:50%;background:none;color:var(--wb-ink);padding:12px;flex:none}
-.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-mobile-open svg,.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-mobile-close svg{width:18px;height:18px}
-.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-flyout{width:340px;max-width:calc(100vw - 20px);max-height:calc(100dvh - 20px);padding:16px;border:1px solid var(--wb-line);border-radius:12px;background:var(--wb-bg);color:var(--wb-ink);box-shadow:0 20px 60px #0003;overflow:auto}
-.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-flyout[data-nav-inline=true]{position:relative;inset:auto;width:100%;max-width:100%;max-height:none;margin:10px 0 0;box-shadow:none}
-.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-flyout-title{font:10px/1.6 ui-monospace,monospace;letter-spacing:.08em;padding:0 0 10px;margin:0 0 6px;border-color:var(--wb-line);color:var(--wb-muted)}
-.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-flyout .wb-nav-list{display:flex;flex-direction:column;gap:4px}
-.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-flyout .wb-nav-link{min-height:54px;padding:10px}
-.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-flyout .wb-nav-link strong{font-size:15px}
-.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-flyout .wb-nav-link small{font-size:11px}
-.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-dialog{width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 32px);max-width:none;margin:auto;padding:20px;border:1px solid var(--wb-line);border-radius:16px;background:var(--wb-bg);color:var(--wb-ink);box-shadow:0 28px 90px #0006;overflow:auto}
-.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-dialog>header{padding:0 0 14px;border:0;gap:12px}
-.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-dialog>header strong{font:600 12px/1.6 Arial,sans-serif;letter-spacing:.08em}
-.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-dialog>nav{padding:0}
-.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-dialog>footer{padding:16px 0 0;border:0;color:var(--wb-muted);font:8px/1.7 ui-monospace,monospace;letter-spacing:.09em}
-.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-dialog [aria-current=page]{color:var(--wb-ink);border:0;background:color-mix(in srgb,var(--wb-accent) 9%,transparent)}
-.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-mobile-group summary{min-height:52px;padding:12px;color:var(--wb-ink);font:18px/1.5 Arial,"Yu Gothic",sans-serif;gap:10px}
-.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-mobile-group .wb-nav-list{margin:4px 0 0 12px;padding:0 0 0 10px;border-inline-start:1px solid var(--wb-line)}
-.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-disclosure[data-current-child]{display:grid;grid-template-columns:18px minmax(0,1fr) 18px;align-items:start;gap:6px 10px}.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-disclosure[data-current-child] span{grid-column:2;grid-row:1;font:inherit}.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-disclosure[data-current-child]>svg:first-child{grid-column:1;grid-row:1;margin-top:2px}.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-disclosure[data-current-child]>svg:last-child{grid-column:3;grid-row:1;margin-top:2px}.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-disclosure[data-current-child]::after{content:attr(data-current-child);grid-column:2/-1;grid-row:2;font:400 14px/1.5 Arial,sans-serif;overflow-wrap:anywhere}.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation summary[data-current-child]{display:grid;grid-template-columns:minmax(0,1fr) auto}.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation summary[data-current-child]::after{content:attr(data-current-child);grid-column:1/-1;font:11px/1.6 Arial,sans-serif;color:var(--wb-muted)}
-.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation[data-wb-layout=sidebar] .wb-navigation-frame{width:100%;max-width:420px;margin-inline:auto}
-.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation[data-wb-layout=dock] .wb-nav-brand{display:none}
-.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation[data-wb-layout=dock] .wb-nav-link{min-width:0;flex-direction:row}
+/* 曲面の光が隣のキーに滑る。立体感を保ち、文字は平面で読む。 */
+.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation{--nt-navigation:1;--wb-bg:#161931;--wb-surface:#161931;--wb-ink:#f3f4ff;--wb-muted:#b8c0e0;--wb-accent:#9ebaff;--wb-line:color-mix(in srgb,var(--wb-ink) 17%,var(--wb-bg));--wb-soft:color-mix(in srgb,var(--wb-accent) 10%,var(--wb-bg));--wb-radius:14px;width:100%;min-width:0;container-type:inline-size;color:var(--wb-ink);color-scheme:dark;overflow-wrap:anywhere}
+.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-art{display:none}
+.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-navigation-frame{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 8px;padding:16px;min-height:0;background:var(--wb-bg);border:1px solid var(--wb-line);border-radius:18px;box-shadow:0 10px 24px #0001}
+.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-brand{padding:0;grid-area:1/1;min-width:0;justify-content:start;min-height:26px}
+.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-brand strong{font:600 14px/1.35 Arial,sans-serif;letter-spacing:-.02em}
+.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-brand-glyph{width:10px;height:10px;border-radius:50%;background:var(--wb-accent)}
+.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-brand-glyph i{display:none}
+.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation[data-nav-current-presentation=footer] .wb-nav-foot{grid-area:1/2;display:flex;justify-content:end;padding:0;border:0;font:500 12px/1.5 Arial,sans-serif;min-width:0;color:var(--wb-muted)}
+.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-foot-arrow{display:none}
+.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-current-dot{display:none}
+.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation:not([data-wb-layout=mobile]) .wb-nav-desktop{grid-column:1/-1;display:block;min-width:0;margin:0;padding:0}
+.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation:not([data-wb-layout=mobile]) .wb-nav-mobile-open{display:none}
+.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-desktop>.wb-nav-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,92px),1fr));gap:4px;counter-reset:route}
+.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-desktop>.wb-nav-list>li{counter-increment:route;min-width:0}
+.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-desktop>.wb-nav-list>li>:is(a,button){position:relative;display:flex;align-items:center;justify-content:center;flex-direction:row;gap:6px;width:100%;height:100%;min-height:46px;padding:8px 3px;color:var(--wb-ink);background:none;border:0;border-radius:10px;font:500 clamp(12px,2.9cqi,14px)/1.5 Arial,"Yu Gothic",sans-serif;text-align:start;transition:background-color .22s}
+.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-desktop>.wb-nav-list>li>:is(a,button) strong{font:inherit;letter-spacing:-.02em;text-wrap:balance}
+.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-desktop>.wb-nav-list>li>:is(a,button) .wb-nav-link-copy{min-width:0;max-width:100%;flex:initial}
+.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-desktop>.wb-nav-list>li>:is(a,button) :where(.wb-nav-link-icon,svg:first-child,.wb-nav-badge,small){display:none}
+.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-desktop>.wb-nav-list>li>:is(a,button) span{min-width:0}
+.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-desktop>.wb-nav-list>li>:is(a,button):is(:hover,:focus-visible){background:color-mix(in srgb,var(--wb-ink) 6%,transparent)}
+.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-desktop>.wb-nav-list>li>:is(a,button):is([aria-current=page],[data-current]){color:var(--wb-accent)}
+.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-marker{pointer-events:none;background:var(--wb-soft);border:none;border-radius:10px;transition:transform .42s cubic-bezier(.16,.81,.26,1),width .34s,height .34s}
+.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-desktop button[aria-expanded=true]>svg:last-child{rotate:180deg}
+.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-desktop button>svg:last-child{transition:rotate .28s}
+.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-dialog>nav>.wb-nav-list>li>.wb-nav-link{min-height:48px;padding:10px 12px}
+.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-dialog>nav>.wb-nav-list>li>.wb-nav-link strong{font:500 15px/1.45 Arial,sans-serif}
+.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-dialog [aria-current=page]{background:var(--wb-soft);box-shadow:inset 3px 0 var(--wb-accent)}
+.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-desktop>.wb-nav-list>li>:is(a,button){flex-direction:column;gap:9px;min-height:86px}
+.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-desktop>.wb-nav-list>li>:is(a,button) :is(.wb-nav-link-icon,svg:first-child){display:block;color:inherit}
+.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-desktop>.wb-nav-list>li>:is(a,button) svg:first-child{width:19px;height:19px;transition:translate .3s,rotate .32s}
+.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-desktop>.wb-nav-list>li>:is(a,button):is(:hover,:focus-visible) svg:first-child{translate:0 -3px;rotate:7deg}
+.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-desktop>.wb-nav-list>li>:is(a,button) >svg:last-child{display:none}
+.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-desktop>.wb-nav-list>li{background:color-mix(in srgb,var(--wb-ink) 4%,transparent);border-radius:12px}
+.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-desktop>.wb-nav-list>li{background:linear-gradient(90deg,#0001,transparent 10%,#ffffff0e 44%,transparent 90%,#0001);box-shadow:inset 0 1px #fff2}
+.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-marker{box-shadow:inset 0 3px var(--wb-accent);background:linear-gradient(#b1a0ff44,transparent)}
+.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation[data-wb-layout=mobile] .wb-navigation-frame{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;background:var(--wb-bg)}
+.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation[data-wb-layout=mobile] .wb-nav-brand{flex:1;padding:0;color:var(--wb-ink);justify-content:space-between}
+.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation[data-wb-layout=mobile] .wb-nav-mobile-open{display:inline-flex;min-width:44px;min-height:44px}
 .sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation[data-wb-layout=mobile] .wb-nav-desktop{display:none}
-.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation[data-wb-layout=mobile] .wb-nav-mobile-open{display:inline-flex}
-.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation[data-route-dense=true] .wb-nav-desktop{max-height:420px;overflow:auto}
-.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation[data-route-dense=true] .wb-nav-desktop>.wb-nav-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:8px}
-.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation[data-route-dense=true] .wb-nav-desktop>.wb-nav-list>li{grid-column:auto;flex:auto;translate:none}
-.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation[data-route-dense=true] .wb-nav-link strong{font-size:17px}.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation[data-route-dense=true] .wb-nav-dialog>nav>.wb-nav-list{display:flex;flex-direction:column}
-@media(max-width:600px){.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation[data-wb-layout=header] .wb-nav-desktop{display:none}.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation[data-wb-layout=header] .wb-nav-mobile-open{display:inline-flex}.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-navigation-frame{padding:14px}.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-brand{margin:0;min-height:48px}}
-.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation *,.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation *::before,.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation *::after{animation-play-state:var(--wb-play,running)!important}.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation[data-nt-motion=off] *,.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation[data-nt-motion=off] *::before,.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation[data-nt-motion=off] *::after{transition:none!important}
-@media(prefers-reduced-motion:reduce){.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation *,.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation *::before,.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation *::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
-@media(forced-colors:active){.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation{--wb-bg:Canvas!important;--wb-surface:Canvas!important;--wb-ink:CanvasText!important;--wb-muted:CanvasText!important;--wb-accent:Highlight!important;--wb-line:ButtonText!important}}
-
-.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-navigation-frame{border:0;border-radius:28px;background:radial-gradient(ellipse at 50% 100%,#4b646655,transparent 75%),var(--wb-bg);padding:22px}
-.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-desktop>.wb-nav-list{display:flex;gap:6px;align-items:stretch}
-.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-desktop>.wb-nav-list>li{flex:1;perspective:700px;translate:0 calc(clamp(0,var(--route-distance-abs),3)*-8px);transition:translate .7s cubic-bezier(.2,.8,.2,1)}
-.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-link,.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-disclosure{min-height:104px;height:100%;padding:16px 12px;flex-direction:column;align-items:start;border-radius:22px;background:linear-gradient(120deg,#cad9d41c,#cad9d406);border:1px solid #cad9d418;transition:border-radius .6s,background .4s}
-.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-link[aria-current],.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-disclosure[data-current]{border-radius:14px;background:linear-gradient(120deg,#c9dbd435,#c9dbd410);box-shadow:0 10px 26px #0002}
-.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-dialog>nav>.wb-nav-list{display:flex;flex-direction:column;gap:6px}.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-dialog>nav>.wb-nav-list>li{translate:calc(clamp(0,var(--route-distance-abs),3)*7px) 0;transition:translate .7s cubic-bezier(.2,.8,.2,1)}.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-dialog .wb-nav-link{flex-direction:row;min-height:66px}
-@container(max-width:560px){.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-desktop>.wb-nav-list{flex-direction:column}.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-desktop>.wb-nav-list>li{translate:0 0}.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-link,.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-disclosure{min-height:64px;flex-direction:row}}
-
-.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-dialog .wb-nav-link-icon{display:none}
-
-
-.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-desktop>.wb-nav-list:has(>li>.wb-nav-flyout[data-nav-inline=true]){align-items:start}
-.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-desktop>.wb-nav-list:has(>li>.wb-nav-flyout[data-nav-inline=true])>li>:is(.wb-nav-link,.wb-nav-disclosure){height:auto;min-height:90px}
-.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-badge{margin:0}
-
-@media(max-width:420px){.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-dialog{padding:14px}.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-dialog .wb-nav-disclosure,.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-dialog .wb-nav-mobile-group summary{font-size:14px;padding-inline:8px;gap:5px}.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-dialog .wb-nav-disclosure>svg:first-child{display:none}.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-dialog .wb-nav-link strong{font-size:14px}}
-
-.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation[data-nt-motion=off] *,.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation[data-nt-motion=off] *::before,.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation[data-nt-motion=off] *::after{transition:none!important;animation:none!important}
-
-.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-desktop>.wb-nav-list:has(>li>.wb-nav-flyout[data-nav-inline=true]){align-items:stretch}
-
-.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation[data-route-dense=true] .wb-nav-desktop>.wb-nav-list,.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation[data-route-dense=true] .wb-nav-dialog>nav>.wb-nav-list{display:flex;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:4px;height:auto;min-height:0;padding:0;max-width:100%}
-.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation[data-route-dense=true] .wb-nav-desktop>.wb-nav-list>li,.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation[data-route-dense=true] .wb-nav-dialog>nav>.wb-nav-list>li{display:block;grid-area:auto;flex:0 0 auto;width:100%;margin:0;padding:0;translate:none;min-height:0}
-.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation[data-route-dense=true] .wb-nav-desktop>.wb-nav-list>li>:is(.wb-nav-link,.wb-nav-disclosure),.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation[data-route-dense=true] .wb-nav-dialog>nav>.wb-nav-list>li>:is(.wb-nav-link,.wb-nav-disclosure){min-height:58px;height:auto;padding:12px;flex-direction:row;width:100%}
-.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation[data-route-dense=true] .wb-nav-link strong{font-size:17px}
-
-/* NT expressive motion */
-.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-desktop{perspective:800px}.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-desktop>.wb-nav-list>li{transform-style:flat;transform:rotateY(calc(clamp(-2,var(--route-distance),2)*-7deg)) translateZ(calc((2 - clamp(0,var(--route-distance-abs),2))*14px));transition:transform .85s cubic-bezier(.2,.8,.2,1),translate .85s cubic-bezier(.2,.8,.2,1)}.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-link,.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-disclosure{border-radius:24px 24px 8px 8px;background:linear-gradient(115deg,#b2d1c322,#b2d1c306);min-height:118px}.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-link[aria-current]{background:linear-gradient(115deg,#adcfc344,#597d7922)}.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-dialog>nav>.wb-nav-list>li{transform:perspective(650px) rotateX(calc(clamp(-2,var(--route-distance),2)*3deg));transition:transform .8s cubic-bezier(.2,.8,.2,1),translate .8s cubic-bezier(.2,.8,.2,1)}.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation[data-route-dense=true] .wb-nav-desktop>.wb-nav-list>li,.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation[data-route-dense=true] .wb-nav-dialog>nav>.wb-nav-list>li{transform:none}
-.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-navigation-frame{padding:20px}
-.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-link,.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-disclosure{transition-property:translate,transform,padding,min-height,border-radius,scale,box-shadow}
-
-.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation[data-nav-current-presentation=footer] .wb-nav-foot,.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation[data-nav-current-presentation=current-mobile] .wb-nav-foot{display:none}
-.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-current-window,.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-mobile-window{min-width:0;grid-column:1/-1}
-
-.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation:is([data-nav-current-presentation=inline],[data-nav-current-presentation=window],[data-nav-current-presentation=crossing],[data-nav-current-presentation=return]) .wb-nav-foot{display:flex;min-height:0;padding:8px;font:11px/1.6 Arial,sans-serif}
-/* The list's empty hit plane must not cover its projected interactive children. */
-.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-desktop>.wb-nav-list{pointer-events:none}.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-desktop>.wb-nav-list>li{pointer-events:auto}
-/* Project the interactive leaf itself, keeping the ancestor hit planes flat in scaled previews. */
-.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-desktop{perspective:none}.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-desktop>.wb-nav-list>li{transform:none}.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation:not([data-route-dense=true]) .wb-nav-desktop>.wb-nav-list>li>:is(.wb-nav-link,.wb-nav-disclosure){transform:perspective(800px) rotateY(calc(clamp(-2,var(--route-distance),2)*-7deg)) translateZ(calc((2 - clamp(0,var(--route-distance-abs),2))*14px))}
-
-/* Keep small current-route copy readable on the illuminated face. */
-.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-link[aria-current] small{color:#c1cfcd}
-
-/* Stable reading geometry; feedback follows the actual surface. */
-.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-desktop>.wb-nav-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:10px;padding-block:14px}
-.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-desktop>.wb-nav-list>li:nth-child(n){width:auto;min-width:0;flex:none;min-height:132px}
-.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-desktop .wb-nav-link,.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-desktop .wb-nav-disclosure{height:100%;min-height:132px;padding:16px;align-items:start;flex-direction:column;justify-content:space-between}
-.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-desktop .wb-nav-link strong{font-size:21px;line-height:1.5}
-.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-link small{font-size:11px;line-height:1.7}
-.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-dialog .wb-nav-link strong{font-size:18px}
-@container(min-width:760px){.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-desktop>.wb-nav-list{grid-template-columns:repeat(4,minmax(0,1fr))}}
-
-/* Stable reading geometry; feedback follows the actual surface. */
-.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-dialog .wb-nav-link,.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-dialog .wb-nav-link[aria-current]{border:1px solid var(--wb-line)}
-/* 現在地と経路の応答 */
-.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation[data-wb-kind=navigation] .wb-nav-desktop>.wb-nav-list>li>:is(.wb-nav-link,.wb-nav-disclosure) .wb-nav-link-icon svg{transition:rotate .32s,scale .25s,translate .35s cubic-bezier(.15,.87,.28,1.4)}
- .sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation[data-wb-kind=navigation] .wb-nav-desktop>.wb-nav-list>li>:is(.wb-nav-link,.wb-nav-disclosure):is(:hover,:focus-visible) .wb-nav-link-icon svg{translate:0 -2px;rotate:-9deg}
- .sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation[data-wb-kind=navigation] .wb-nav-desktop>.wb-nav-list>li>:is(.wb-nav-link,.wb-nav-disclosure):is([aria-current=page],[data-current]) .wb-nav-link-icon svg{scale:1.12;rotate:0deg;stroke-width:2}
- .sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation[data-wb-kind=navigation] .wb-nav-desktop>.wb-nav-list>li>:is(.wb-nav-link,.wb-nav-disclosure):active .wb-nav-link-icon svg{scale:.9;translate:0 0}
+.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation[data-wb-layout=mobile] .wb-nav-foot{display:none}
+@container (width<425px){
+.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation:not([data-wb-layout=mobile]) .wb-navigation-frame{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;background:var(--wb-bg)}
+.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation:not([data-wb-layout=mobile]) .wb-nav-brand{flex:1;padding:0;color:var(--wb-ink);justify-content:space-between}
+.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation:not([data-wb-layout=mobile]) .wb-nav-mobile-open{display:inline-flex;min-width:44px;min-height:44px}
+.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation:not([data-wb-layout=mobile]) .wb-nav-desktop{display:none}
+.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation:not([data-wb-layout=mobile]) .wb-nav-foot{display:none}
+}
+@media(prefers-reduced-motion:reduce){.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-desktop *{transition:none!important;translate:none!important;rotate:none!important}}
+@media(forced-colors:active){.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-desktop :is([aria-current=page],[data-current]){outline:2px solid Highlight;outline-offset:-3px}}
