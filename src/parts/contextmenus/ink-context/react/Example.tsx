@@ -1,9 +1,9 @@
 import React, {useState} from 'react';
 import InkContext, {type InkContextProps} from './InkContext';
 const initial: InkContextProps = {
-  "label": "ドキュメントの操作",
-  "targetLabel": "Project notes",
-  "targetDescription": "右クリック、Shift F10、または …",
+  "label": "覚書の操作",
+  "targetLabel": "余白の研究",
+  "targetDescription": "装丁についての覚書",
   "items": [
     {
       "id": "open",

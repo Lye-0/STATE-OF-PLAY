@@ -1,5 +1,5 @@
 @import "../../../shared/workbench/base.css";
-/* Light Sidebar: 行き先が分かる、整理されたナビゲーション。リンクの標準操作を維持。 */
+/* Light Sidebar: チームの現在地を上部に掲げ、右揃えの小さな件数と説明を縦に追えるサイドバー。 */
 .sop-wb.sop-light-sidebar {--wb-bg:#f3f6f3;--wb-surface:#e3e9e4;--wb-ink:#2e413b;--wb-muted:#5e756b;--wb-accent:#537967;--wb-line:#8aa09366;color-scheme:light;}
 .sop-wb.sop-light-sidebar .wb-navigation-frame {background:#f1f4f2;box-shadow:none;border-radius:10px}
 .sop-wb.sop-light-sidebar .wb-nav-marker {background:#dce6df;border:0}
@@ -10,3 +10,16 @@
 .sop-wb.sop-light-sidebar.sop-light-sidebar[data-wb-kind=navigation] .wb-nav-desktop>.wb-nav-list>li>:is(.wb-nav-link,.wb-nav-disclosure){min-height:48px;gap:5px;padding-block:8px}
 .sop-wb.sop-light-sidebar.sop-light-sidebar[data-wb-kind=navigation] .wb-nav-desktop>.wb-nav-list>li>:is(.wb-nav-link,.wb-nav-disclosure) strong{font-size:14px;line-height:1.45}
 .sop-wb.sop-light-sidebar.sop-light-sidebar .wb-nav-brand{margin-bottom:10px}
+
+/* チームの現在地を上部に掲げ、右揃えの小さな件数と説明を縦に追えるサイドバー。 */
+.sop-wb.sop-light-sidebar[data-wb-kind]:not([data-wb-layout=mobile]) {
+  @container (min-width:425px) {
+
+    .wb-navigation-frame {display:flex;flex-direction:column;border-radius:20px}
+    .wb-nav-brand {padding:16px 20px 6px}
+    .wb-nav-foot {order:-1;border:none;background:var(--wb-ink);color:var(--wb-bg);border-radius:18px 18px 0 0;font:500 19px/1.4 Arial,sans-serif;padding-block:15px}
+    .wb-nav-foot svg {color:var(--wb-bg)}
+    .wb-nav-desktop > .wb-nav-list > li > :is(a,button) {border-left:1px solid var(--wb-line);border-radius:0}
+    .wb-nav-desktop > .wb-nav-list > li > :is(a,button):is([aria-current=page],[data-current]) {border-left:3px solid var(--wb-accent)}
+  }
+}

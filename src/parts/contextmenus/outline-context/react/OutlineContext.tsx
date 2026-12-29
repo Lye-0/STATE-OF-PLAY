@@ -3,7 +3,7 @@ import React from 'react';
 import {ContextView,type ContextProps} from '../../../../shared/workbench/context-view';
 import '../styles.css';
 export type { ContextProps as OutlineContextProps };
-/** 対象だけに反応する、キーボードでも使える操作メニュー。 */
+/** 一つの枠で設定を囲む。操作名の左側にあるチェック欄をまとめて見渡せる。 */
 export default function OutlineContext(props:ContextProps) {
  return <ContextView {...props} skin="outline-context" />;
 }

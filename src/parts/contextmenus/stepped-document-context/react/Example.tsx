@@ -1,9 +1,9 @@
 import React, {useState} from 'react';
 import SteppedDocumentContext, {type SteppedDocumentContextProps} from './SteppedDocumentContext';
 const initial: SteppedDocumentContextProps = {
-  "label": "ドキュメントの操作",
-  "targetLabel": "Project notes",
-  "targetDescription": "右クリック、Shift F10、または …",
+  "label": "組版表の操作",
+  "targetLabel": "Type scale",
+  "targetDescription": "書体サイズの設計表",
   "items": [
     {
       "id": "open",

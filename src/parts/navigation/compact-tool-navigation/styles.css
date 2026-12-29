@@ -1,5 +1,5 @@
 @import "../../../shared/workbench/base.css";
-/* Compact Tool Navigation — ツール画面向けの小さな案内。 */
+/* Compact Tool Navigation — 一枚のツール板に四つのアイコンを立てる。各アイコンの下に操作名を揃える。 */
 .sop-wb.sop-compact-tool-navigation {--wb-bg:#f3f7fa;--wb-surface:#dce5ec;--wb-ink:#293c50;--wb-muted:#40576b;--wb-accent:#355a7c;--wb-line:#a7bacb;--wb-radius:6px;color-scheme:light}.sop-wb.sop-compact-tool-navigation .wb-art{pointer-events:none}.sop-wb.sop-compact-tool-navigation :is(.wb-search-results,.wb-command-dialog,.wb-context-panel,.wb-nav-flyout,.wb-nav-dialog){color:var(--wb-ink);background:var(--wb-bg)}.sop-wb.sop-compact-tool-navigation .wb-navigation-frame{border-radius:4px}.sop-wb.sop-compact-tool-navigation .wb-nav-brand{padding:13px}.sop-wb.sop-compact-tool-navigation .wb-nav-link{padding:9px;border-radius:3px}.sop-wb.sop-compact-tool-navigation .wb-nav-flyout{border-radius:4px}
 .sop-wb.sop-compact-tool-navigation{max-width:100%}.sop-wb.sop-compact-tool-navigation,.sop-wb.sop-compact-tool-navigation *{box-sizing:border-box}.sop-wb.sop-compact-tool-navigation :is(button,input,textarea,a){min-width:0}
 .sop-wb.sop-compact-tool-navigation:focus-visible,.sop-wb.sop-compact-tool-navigation :is(button,input,textarea,a,[tabindex]):focus-visible{outline:2px solid var(--sop-focus,#719ad4);outline-offset:3px}
@@ -9,3 +9,19 @@
 /* 現在地と経路の応答 */
 .sop-wb.sop-compact-tool-navigation.sop-compact-tool-navigation[data-wb-kind=navigation] .wb-nav-desktop>.wb-nav-list>li>:is(.wb-nav-link,.wb-nav-disclosure):is([aria-current=page],[data-current]){box-shadow:inset 0 -2px var(--wb-accent)}
  .sop-wb.sop-compact-tool-navigation.sop-compact-tool-navigation[data-wb-kind=navigation] .wb-nav-desktop>.wb-nav-list>li>:is(.wb-nav-link,.wb-nav-disclosure):is(:hover,:focus-visible) .wb-nav-link-copy strong{text-decoration:underline;text-underline-offset:.24em;text-decoration-thickness:1px}
+
+/* 一枚のツール板に四つのアイコンを立てる。各アイコンの下に操作名を揃える。 */
+.sop-wb.sop-compact-tool-navigation[data-wb-kind]:not([data-wb-layout=mobile]) {
+  @container (min-width:425px) {
+
+    .wb-navigation-frame {border-radius:17px;padding:9px}
+    .wb-nav-brand {padding:7px 10px 14px}
+    .wb-nav-desktop > .wb-nav-list {display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:4px}
+    .wb-nav-desktop {margin:0;padding:0}
+    .wb-nav-desktop > .wb-nav-list > li > :is(a,button) {width:100%;min-height:72px;padding:7px 4px;flex-direction:column;justify-content:center;border-radius:11px;background:var(--wb-surface)}
+    .wb-nav-desktop > .wb-nav-list > li > :is(a,button):is([aria-current=page],[data-current]) {background:var(--wb-ink);color:var(--wb-bg)}
+    .wb-nav-desktop > .wb-nav-list > li > :is(a,button):is([aria-current=page],[data-current]) .wb-nav-link-icon {color:inherit}
+    .wb-nav-desktop > .wb-nav-list > li > :is(a,button) .wb-nav-badge,.wb-nav-desktop > .wb-nav-list > li > :is(a,button) > svg:last-child {display:none}
+    .wb-nav-foot {display:none}
+  }
+}

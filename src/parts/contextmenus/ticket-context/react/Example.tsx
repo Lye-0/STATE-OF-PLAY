@@ -1,9 +1,9 @@
 import React, {useState} from 'react';
 import TicketContext, {type TicketContextProps} from './TicketContext';
 const initial: TicketContextProps = {
-  "label": "ドキュメントの操作",
-  "targetLabel": "Project notes",
-  "targetDescription": "右クリック、Shift F10、または …",
+  "label": "チケットの操作",
+  "targetLabel": "入場券",
+  "targetDescription": "記念公演の電子チケット",
   "items": [
     {
       "id": "open",

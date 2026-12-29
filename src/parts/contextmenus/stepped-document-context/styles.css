@@ -72,7 +72,7 @@
 .sop-wb.sop-stepped-document-context.sop-stepped-document-context .wb-context-items [aria-checked=true] .wb-menu-glyph{background:color-mix(in srgb,var(--accent) 24%,var(--paper));color:var(--ink);border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);border-radius:5px}
 .sop-wb.sop-stepped-document-context.sop-stepped-document-context .wb-context-separator{background:color-mix(in srgb,var(--ink) 12%,transparent);margin:6px 10px}
 .sop-wb.sop-stepped-document-context.sop-stepped-document-context .wb-menu-group{font-size:8px;letter-spacing:.12em}
-/* 活字の段差を残しながら行間を絞る。選択した語の左側に印が入る。 */
+/* 上から下へ項目を字下げして段差を作る。管理操作で左端に戻り操作の境界を示す。 */
 .sop-wb.sop-stepped-document-context.sop-stepped-document-context .wb-context-panel{width:min(288px,calc(100vw - 20px));padding:9px;background:var(--paper);border:1px solid var(--edge);border-radius:13px;box-shadow:0 18px 46px #05081338,0 3px 8px #05081320;color:var(--ink);--paper:#fff5ee;--ink:#361d28;--muted:#785360;--accent:#b02050;--danger:#b31d31;--edge:color-mix(in srgb,var(--ink) 15%,var(--paper));--wb-soft:color-mix(in srgb,var(--accent) 10%,var(--paper));--wb-ink:var(--ink);--wb-muted:var(--muted);--wb-accent:var(--accent);--wb-bg:var(--paper);--wb-line:var(--edge);color-scheme:light}
 .sop-wb.sop-stepped-document-context.sop-stepped-document-context{--wb-type:1--wb-response:typeset}
 .sop-wb.sop-stepped-document-context.sop-stepped-document-context .wb-context-subject{font:600 14px/1.35 Georgia,serif;letter-spacing:-.02em;color:var(--ink);padding:4px 8px 0}
@@ -129,4 +129,18 @@
 .sop-wb.sop-stepped-document-context.sop-stepped-document-context[data-wb-kind] .wb-context-object{grid-area:1/1;scale:.82}
 .sop-wb.sop-stepped-document-context.sop-stepped-document-context[data-wb-kind] .wb-context-target-copy{grid-column:2}
 .sop-wb.sop-stepped-document-context.sop-stepped-document-context[data-wb-kind] .wb-context-target-copy strong{font-size:17px}
+}
+
+/* 上から下へ項目を字下げして段差を作る。管理操作で左端に戻り操作の境界を示す。 */
+.sop-wb.sop-stepped-document-context[data-wb-kind] {
+  .wb-context-panel { width:min(274px, calc(100vw - 20px));padding:14px;border-radius:24px 4px }
+
+  .wb-context-items button[role][data-wb-index="1"] {padding-left:22px}
+  .wb-context-items button[role][data-wb-index="2"] {padding-left:36px}
+  .wb-context-items button[role][data-wb-index="3"] {padding-left:50px}
+  .wb-context-items button[role][data-wb-index="4"] {padding-left:64px}
+  .wb-context-items button[role][data-danger=true] {border-top:1px solid var(--edge)}
+  .wb-context-subject {font:italic 22px Georgia,serif}
+  .wb-context-items button[role]:is(:hover,:focus-visible,:focus):not([aria-disabled=true]) {background:var(--wb-soft)}
+
 }

@@ -1,5 +1,5 @@
 @import "../../../shared/workbench/base.css";
-/* Paper Index: 紙のインデックスをめくりながら、章と場所を選ぶサイドナビ。 */
+/* Paper Index: 紙の索引に大きな題字と引き出し番号を付ける。選んだ行の番号だけが濃い活字に切り替わる。 */
 .sop-wb.sop-paper-index-nav {--wb-bg:#e9dfca;--wb-surface:#dfd2b8;--wb-ink:#3c3d31;--wb-muted:#6e7260;--wb-accent:#7b7860;--wb-line:#8e8a6d66;color-scheme:light;}
 .sop-wb.sop-paper-index-nav .wb-navigation-frame {background:#e9ddc8;border:0;border-radius:0 15px 15px 0;border-inline-start:10px solid #7f6652;box-shadow:-2px 0 #bc997b,0 17px 30px #0004;}
 .sop-wb.sop-paper-index-nav .wb-nav-brand {padding:26px 23px 21px;border-bottom:1px solid #af977733;}
@@ -22,3 +22,17 @@
 .sop-wb.sop-paper-index-nav.sop-paper-index-nav[data-wb-kind=navigation] .wb-nav-desktop>.wb-nav-list>li>:is(.wb-nav-link,.wb-nav-disclosure){min-height:48px;gap:5px;padding-block:8px}
 .sop-wb.sop-paper-index-nav.sop-paper-index-nav[data-wb-kind=navigation] .wb-nav-desktop>.wb-nav-list>li>:is(.wb-nav-link,.wb-nav-disclosure) strong{font-size:14px;line-height:1.45}
 .sop-wb.sop-paper-index-nav.sop-paper-index-nav .wb-nav-brand{margin-bottom:10px}
+
+/* 紙の索引に大きな題字と引き出し番号を付ける。選んだ行の番号だけが濃い活字に切り替わる。 */
+.sop-wb.sop-paper-index-nav[data-wb-kind]:not([data-wb-layout=mobile]) {
+  @container (min-width:425px) {
+
+    .wb-navigation-frame {border-radius:0;max-width:304px}
+    .wb-nav-brand strong {font:italic 26px Georgia,serif}
+    .wb-nav-desktop > .wb-nav-list {counter-reset:tab}
+    .wb-nav-desktop > .wb-nav-list > li {counter-increment:tab;border-top:1px solid var(--wb-line)}
+    .wb-nav-desktop > .wb-nav-list > li > :is(a,button)::before {content:counter(tab,decimal-leading-zero);font:italic 17px Georgia,serif;color:var(--wb-muted)}
+    .wb-nav-desktop > .wb-nav-list > li > :is(a,button):is([aria-current=page],[data-current])::before {color:var(--wb-ink);text-decoration:underline;text-underline-offset:3px}
+    .wb-nav-desktop > .wb-nav-list > li > :is(a,button) .wb-nav-link-icon {display:none}
+  }
+}

@@ -1,9 +1,9 @@
 import React, {useState} from 'react';
 import FacetContext, {type FacetContextProps} from './FacetContext';
 const initial: FacetContextProps = {
-  "label": "ドキュメントの操作",
-  "targetLabel": "Project notes",
-  "targetDescription": "右クリック、Shift F10、または …",
+  "label": "撮影記録の操作",
+  "targetLabel": "Optics",
+  "targetDescription": "レンズの試写記録",
   "items": [
     {
       "id": "open",

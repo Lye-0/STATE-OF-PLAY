@@ -72,7 +72,7 @@
 .sop-wb.sop-arc-label-context.sop-arc-label-context .wb-context-items [aria-checked=true] .wb-menu-glyph{background:color-mix(in srgb,var(--accent) 24%,var(--paper));color:var(--ink);border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);border-radius:5px}
 .sop-wb.sop-arc-label-context.sop-arc-label-context .wb-context-separator{background:color-mix(in srgb,var(--ink) 12%,transparent);margin:6px 10px}
 .sop-wb.sop-arc-label-context.sop-arc-label-context .wb-menu-group{font-size:8px;letter-spacing:.12em}
-/* 弧を描く細い帯が選択位置に向かって伸びる。短い距離で上下の項目をたどれる。 */
+/* 指先に沿う弓形の索引。中央に向かって字下げが深くなり、選ぶと小さな印が手前に戻る。 */
 .sop-wb.sop-arc-label-context.sop-arc-label-context .wb-context-panel{width:min(305px,calc(100vw - 20px));padding:9px;background:var(--paper);border:1px solid var(--edge);border-radius:13px;box-shadow:0 18px 46px #05081338,0 3px 8px #05081320;color:var(--ink);--paper:#211d32;--ink:#f6f2ff;--muted:#c9c0df;--accent:#cbb5ff;--danger:#ff9d93;--edge:color-mix(in srgb,var(--ink) 15%,var(--paper));--wb-soft:color-mix(in srgb,var(--accent) 10%,var(--paper));--wb-ink:var(--ink);--wb-muted:var(--muted);--wb-accent:var(--accent);--wb-bg:var(--paper);--wb-line:var(--edge);color-scheme:dark}
 .sop-wb.sop-arc-label-context.sop-arc-label-context .wb-context-subject{font:600 14px/1.35 Arial,sans-serif;letter-spacing:-.02em;color:var(--ink);padding:4px 8px 0}
 .sop-wb.sop-arc-label-context.sop-arc-label-context .wb-context-heading{font:11px/1.4 Arial,sans-serif;min-height:0;margin:0 0 5px;padding:3px 8px 8px;letter-spacing:.03em;border-color:var(--edge)}
@@ -127,4 +127,22 @@
 .sop-wb.sop-arc-label-context.sop-arc-label-context[data-wb-kind] .wb-context-object{grid-area:1/1;scale:.82}
 .sop-wb.sop-arc-label-context.sop-arc-label-context[data-wb-kind] .wb-context-target-copy{grid-column:2}
 .sop-wb.sop-arc-label-context.sop-arc-label-context[data-wb-kind] .wb-context-target-copy strong{font-size:17px}
+}
+
+/* 指先に沿う弓形の索引。中央に向かって字下げが深くなり、選ぶと小さな印が手前に戻る。 */
+.sop-wb.sop-arc-label-context[data-wb-kind] {
+  .wb-context-panel { width:min(284px, calc(100vw - 20px));border-radius:8px 88px 88px 8px;padding:15px 28px 15px 9px }
+
+  .wb-context-items button[role] {padding-left:calc(8px + var(--indent,0px));border-radius:30px}
+  .wb-context-items button[role]:is([data-wb-index="1"],[data-wb-index="5"]) {--indent:20px}
+  .wb-context-items button[role]:is([data-wb-index="2"],[data-wb-index="4"]) {--indent:32px}
+  .wb-context-items button[role][data-wb-index="3"] {--indent:37px}
+  .wb-context-items button[role]:is(:hover,:focus-visible,:focus):not([aria-disabled=true]) .wb-menu-glyph {translate:-4px 0}
+  .wb-menu-glyph {transition:translate .3s}
+
+}
+
+.sop-wb.sop-arc-label-context[data-wb-kind=contextmenus] .wb-context-target.wb-context-target {
+  border-radius:5px 60px 60px 5px;border-inline-start:4px solid var(--wb-accent);
+   .wb-context-open {border-radius:50%;border:1px solid currentColor}
 }

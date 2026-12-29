@@ -1,9 +1,9 @@
 import React, {useState} from 'react';
 import LedgerToolsContext, {type LedgerToolsContextProps} from './LedgerToolsContext';
 const initial: LedgerToolsContextProps = {
-  "label": "ドキュメントの操作",
-  "targetLabel": "Project notes",
-  "targetDescription": "右クリック、Shift F10、または …",
+  "label": "台帳の操作",
+  "targetLabel": "棚卸台帳",
+  "targetDescription": "工房の備品リスト",
   "items": [
     {
       "id": "open",

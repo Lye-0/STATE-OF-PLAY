@@ -72,7 +72,7 @@
 .sop-wb.sop-switch-context.sop-switch-context .wb-context-items [aria-checked=true] .wb-menu-glyph{background:color-mix(in srgb,var(--accent) 24%,var(--paper));color:var(--ink);border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);border-radius:5px}
 .sop-wb.sop-switch-context.sop-switch-context .wb-context-separator{background:color-mix(in srgb,var(--ink) 12%,transparent);margin:6px 10px}
 .sop-wb.sop-switch-context.sop-switch-context .wb-menu-group{font-size:8px;letter-spacing:.12em}
-/* 切り替えを右の独立したスイッチ列に置き、オンの面に色を留める。 */
+/* 右端の縦長の二つのスイッチで設定を確認する。操作列から独立したつまみが左右に動く。 */
 .sop-wb.sop-switch-context.sop-switch-context .wb-context-panel{width:min(316px,calc(100vw - 20px));padding:9px;background:var(--paper);border:1px solid var(--edge);border-radius:10px;box-shadow:0 18px 46px #05081338,0 3px 8px #05081320;color:var(--ink);--paper:#edf6fa;--ink:#112c36;--muted:#4e666e;--accent:#006897;--danger:#b31d31;--edge:color-mix(in srgb,var(--ink) 15%,var(--paper));--wb-soft:color-mix(in srgb,var(--accent) 10%,var(--paper));--wb-ink:var(--ink);--wb-muted:var(--muted);--wb-accent:var(--accent);--wb-bg:var(--paper);--wb-line:var(--edge);color-scheme:light}
 .sop-wb.sop-switch-context.sop-switch-context{--wb-response:ripple}
 .sop-wb.sop-switch-context.sop-switch-context .wb-context-subject{font:600 14px/1.35 Arial,sans-serif;letter-spacing:-.02em;color:var(--ink);padding:4px 8px 0}
@@ -89,20 +89,7 @@
 .sop-wb.sop-switch-context.sop-switch-context .wb-context-items [data-danger=true]::before{background:color-mix(in srgb,var(--danger) 10%,transparent)}
 .sop-wb.sop-switch-context.sop-switch-context .wb-context-items .wb-menu-chevron svg{transition:translate .24s}
 .sop-wb.sop-switch-context.sop-switch-context .wb-context-items button[role]:is(:focus,:hover):not([aria-disabled=true]) .wb-menu-chevron svg{translate:2px}
-@media(min-width:350px){
-.sop-wb.sop-switch-context.sop-switch-context .wb-context-items[data-wb-compact=true][data-wb-item-count="7"]:not(:has(.wb-menu-group)):has(>.wb-context-batch+.wb-context-separator+.wb-context-batch+.wb-context-separator+.wb-context-batch){display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
-.sop-wb.sop-switch-context.sop-switch-context .wb-context-items[data-wb-compact=true][data-wb-item-count="7"]:not(:has(.wb-menu-group)):has(>.wb-context-batch+.wb-context-separator+.wb-context-batch+.wb-context-separator+.wb-context-batch) .wb-context-batch{display:contents}
-.sop-wb.sop-switch-context.sop-switch-context .wb-context-items[data-wb-compact=true][data-wb-item-count="7"]:not(:has(.wb-menu-group)):has(>.wb-context-batch+.wb-context-separator+.wb-context-batch+.wb-context-separator+.wb-context-batch) .wb-context-separator{display:none}
-.sop-wb.sop-switch-context.sop-switch-context .wb-context-items[data-wb-compact=true][data-wb-item-count="7"]:not(:has(.wb-menu-group)):has(>.wb-context-batch+.wb-context-separator+.wb-context-batch+.wb-context-separator+.wb-context-batch) button[role]{grid-column:span 3;gap:5px;padding:6px;min-height:43px;grid-template-columns:20px minmax(0,1fr) auto;background:color-mix(in srgb,var(--ink) 4%,var(--paper))}
-.sop-wb.sop-switch-context.sop-switch-context .wb-context-items[data-wb-compact=true][data-wb-item-count="7"]:not(:has(.wb-menu-group)):has(>.wb-context-batch+.wb-context-separator+.wb-context-batch+.wb-context-separator+.wb-context-batch) button[role]:last-child[data-wb-index="6"]{grid-column:1/-1}
-.sop-wb.sop-switch-context.sop-switch-context .wb-context-items[data-wb-compact=true][data-wb-item-count="7"]:not(:has(.wb-menu-group)):has(>.wb-context-batch+.wb-context-separator+.wb-context-batch+.wb-context-separator+.wb-context-batch) button[role] .wb-menu-copy small{margin:0;line-height:1.35}
-.sop-wb.sop-switch-context.sop-switch-context .wb-context-items[data-wb-compact=true][data-wb-item-count="7"]:not(:has(.wb-menu-group)):has(>.wb-context-batch+.wb-context-separator+.wb-context-batch+.wb-context-separator+.wb-context-batch){grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:6px}
-.sop-wb.sop-switch-context.sop-switch-context .wb-context-items[data-wb-compact=true][data-wb-item-count="7"]:not(:has(.wb-menu-group)):has(>.wb-context-batch+.wb-context-separator+.wb-context-batch+.wb-context-separator+.wb-context-batch) .wb-context-batch{display:flex;flex-direction:column;justify-content:space-evenly;gap:2px;background:color-mix(in srgb,var(--ink) 4%,var(--paper));border-radius:7px}
-.sop-wb.sop-switch-context.sop-switch-context .wb-context-items[data-wb-compact=true][data-wb-item-count="7"]:not(:has(.wb-menu-group)):has(>.wb-context-batch+.wb-context-separator+.wb-context-batch+.wb-context-separator+.wb-context-batch) .wb-context-batch:last-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1.65fr;border-top:1px solid var(--edge);background:none}
-.sop-wb.sop-switch-context.sop-switch-context .wb-context-items[data-wb-compact=true][data-wb-item-count="7"]:not(:has(.wb-menu-group)):has(>.wb-context-batch+.wb-context-separator+.wb-context-batch+.wb-context-separator+.wb-context-batch) button[role]{grid-column:auto;background:transparent;min-height:40px}
-.sop-wb.sop-switch-context.sop-switch-context .wb-context-items[data-wb-compact=true][data-wb-item-count="7"]:not(:has(.wb-menu-group)):has(>.wb-context-batch+.wb-context-separator+.wb-context-batch+.wb-context-separator+.wb-context-batch) button[role][data-wb-index="6"]:last-child{grid-column:auto}
-.sop-wb.sop-switch-context.sop-switch-context .wb-context-items[data-wb-compact=true][data-wb-item-count="7"]:not(:has(.wb-menu-group)):has(>.wb-context-batch+.wb-context-separator+.wb-context-batch+.wb-context-separator+.wb-context-batch) button[role][aria-checked]{flex:1;display:flex;flex-direction:row-reverse;justify-content:space-between;padding:8px}
-}
+
 .sop-wb.sop-switch-context.sop-switch-context .wb-context-items button[role][aria-checked=true]{box-shadow:inset 0 0 0 1px var(--accent)}
 .sop-wb.sop-switch-context.sop-switch-context .wb-context-items button[role][aria-checked=true] .wb-menu-glyph{background:var(--accent);color:var(--paper);width:20px;height:20px;border:none}
 .sop-wb.sop-switch-context.sop-switch-context .wb-context-items button[role][data-danger=true] .wb-menu-glyph{color:var(--danger)}
@@ -139,4 +126,49 @@
 .sop-wb.sop-switch-context.sop-switch-context[data-wb-kind] .wb-context-object{grid-area:1/1;scale:.82}
 .sop-wb.sop-switch-context.sop-switch-context[data-wb-kind] .wb-context-target-copy{grid-column:2}
 .sop-wb.sop-switch-context.sop-switch-context[data-wb-kind] .wb-context-target-copy strong{font-size:17px}
+}
+
+/* 右端の縦長の二つのスイッチで設定を確認する。操作列から独立したつまみが左右に動く。 */
+.sop-wb.sop-switch-context[data-wb-kind] {
+  .wb-context-panel { width:min(338px, calc(100vw - 20px));border-radius:24px;padding:12px }
+  @media (min-width:360px) {
+    .wb-context-items[data-wb-item-count="7"][data-wb-compact=true]:not(:has(.wb-menu-group)) {
+      display:grid; gap:5px; grid-template-columns:repeat(4,minmax(0,1fr));
+      grid-template-areas:
+        "a a d d"
+        "b b e e"
+        "c c e e"
+        "f f g g";
+      .wb-context-batch {display:contents}
+      .wb-context-separator {display:none}
+      button[role] {height:auto; min-width:0; min-height:44px; gap:5px; padding:6px; grid-template-columns:19px minmax(0,1fr) auto; text-align:start}
+      .wb-menu-copy {flex:0 1 auto}
+      .wb-menu-copy strong {font-size:12px;line-height:1.45;text-wrap:balance}
+      .wb-menu-copy small {margin:0;line-height:1.4}
+      button[data-wb-index="0"] {grid-area:a;}
+      button[data-wb-index="1"] {grid-area:b;}
+      button[data-wb-index="2"] {grid-area:c;}
+      button[data-wb-index="3"] {grid-area:d; display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:5px;padding:8px 3px}
+      button[data-wb-index="4"] {grid-area:e; display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:5px;padding:8px 3px}
+      button[data-wb-index="5"] {grid-area:f;}
+      button[data-wb-index="6"] {grid-area:g;}
+    }
+  }
+
+  .wb-context-items button[role][aria-checked] {grid-template-columns:44px minmax(0,1fr) auto;background:var(--wb-soft);border-radius:22px;min-height:68px}
+  .wb-context-items button[role][aria-checked] .wb-menu-glyph {position:relative;width:42px;height:22px;border-radius:20px;background:var(--edge)}
+  .wb-context-items button[role][aria-checked] .wb-menu-glyph > * {opacity:0}
+  .wb-context-items button[role][aria-checked] .wb-menu-glyph::after {content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:var(--paper);transition:translate .3s cubic-bezier(.2,.85,.3,1.2)}
+  .wb-context-items button[role][aria-checked=true] .wb-menu-glyph {background:var(--accent)}
+  .wb-context-items button[role][aria-checked=true] .wb-menu-glyph::after {translate:20px 0}
+
+}
+
+.sop-wb.sop-switch-context[data-wb-kind=contextmenus] .wb-context-target.wb-context-target {
+  border-radius:32px;max-width:356px;margin:auto;padding:15px;
+  .wb-context-open {border-radius:30px;height:64px;border:1px solid var(--wb-line)}
+}
+
+@media (forced-colors: active) {
+  .sop-switch-context .wb-context-items button[aria-checked] .wb-menu-glyph::after {background:ButtonText}
 }

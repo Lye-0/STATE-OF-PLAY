@@ -72,7 +72,7 @@
 .sop-wb.sop-stitched-file-context.sop-stitched-file-context .wb-context-items [aria-checked=true] .wb-menu-glyph{background:color-mix(in srgb,var(--accent) 24%,var(--paper));color:var(--ink);border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);border-radius:5px}
 .sop-wb.sop-stitched-file-context.sop-stitched-file-context .wb-context-separator{background:color-mix(in srgb,var(--ink) 12%,transparent);margin:6px 10px}
 .sop-wb.sop-stitched-file-context.sop-stitched-file-context .wb-menu-group{font-size:8px;letter-spacing:.12em}
-/* 綴じた二枚の紙を横組みで開く。操作と状態を背の両側に並べる。 */
+/* 左右の紙を綴じる段違いの見開き。左の操作群の下に注意が必要な操作をまとめた。 */
 .sop-wb.sop-stitched-file-context.sop-stitched-file-context .wb-context-panel{width:min(346px,calc(100vw - 20px));padding:9px;background:var(--paper);border:1px solid var(--edge);border-radius:5px;box-shadow:0 18px 46px #05081338,0 3px 8px #05081320;color:var(--ink);--paper:#f4eee3;--ink:#322e28;--muted:#645849;--accent:#9a3629;--danger:#b31d31;--edge:color-mix(in srgb,var(--ink) 15%,var(--paper));--wb-soft:color-mix(in srgb,var(--accent) 10%,var(--paper));--wb-ink:var(--ink);--wb-muted:var(--muted);--wb-accent:var(--accent);--wb-bg:var(--paper);--wb-line:var(--edge);color-scheme:light}
 .sop-wb.sop-stitched-file-context.sop-stitched-file-context{--wb-type:1--wb-response:typeset}
 .sop-wb.sop-stitched-file-context.sop-stitched-file-context .wb-context-subject{font:600 14px/1.35 Georgia,serif;letter-spacing:-.02em;color:var(--ink);padding:4px 8px 0}
@@ -89,20 +89,7 @@
 .sop-wb.sop-stitched-file-context.sop-stitched-file-context .wb-context-items [data-danger=true]::before{background:color-mix(in srgb,var(--danger) 10%,transparent)}
 .sop-wb.sop-stitched-file-context.sop-stitched-file-context .wb-context-items .wb-menu-chevron svg{transition:translate .24s}
 .sop-wb.sop-stitched-file-context.sop-stitched-file-context .wb-context-items button[role]:is(:focus,:hover):not([aria-disabled=true]) .wb-menu-chevron svg{translate:2px}
-@media(min-width:350px){
-.sop-wb.sop-stitched-file-context.sop-stitched-file-context .wb-context-items[data-wb-compact=true][data-wb-item-count="7"]:not(:has(.wb-menu-group)):has(>.wb-context-batch+.wb-context-separator+.wb-context-batch+.wb-context-separator+.wb-context-batch){display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
-.sop-wb.sop-stitched-file-context.sop-stitched-file-context .wb-context-items[data-wb-compact=true][data-wb-item-count="7"]:not(:has(.wb-menu-group)):has(>.wb-context-batch+.wb-context-separator+.wb-context-batch+.wb-context-separator+.wb-context-batch) .wb-context-batch{display:contents}
-.sop-wb.sop-stitched-file-context.sop-stitched-file-context .wb-context-items[data-wb-compact=true][data-wb-item-count="7"]:not(:has(.wb-menu-group)):has(>.wb-context-batch+.wb-context-separator+.wb-context-batch+.wb-context-separator+.wb-context-batch) .wb-context-separator{display:none}
-.sop-wb.sop-stitched-file-context.sop-stitched-file-context .wb-context-items[data-wb-compact=true][data-wb-item-count="7"]:not(:has(.wb-menu-group)):has(>.wb-context-batch+.wb-context-separator+.wb-context-batch+.wb-context-separator+.wb-context-batch) button[role]{grid-column:span 3;gap:5px;padding:6px;min-height:43px;grid-template-columns:20px minmax(0,1fr) auto;background:color-mix(in srgb,var(--ink) 4%,var(--paper))}
-.sop-wb.sop-stitched-file-context.sop-stitched-file-context .wb-context-items[data-wb-compact=true][data-wb-item-count="7"]:not(:has(.wb-menu-group)):has(>.wb-context-batch+.wb-context-separator+.wb-context-batch+.wb-context-separator+.wb-context-batch) button[role]:last-child[data-wb-index="6"]{grid-column:1/-1}
-.sop-wb.sop-stitched-file-context.sop-stitched-file-context .wb-context-items[data-wb-compact=true][data-wb-item-count="7"]:not(:has(.wb-menu-group)):has(>.wb-context-batch+.wb-context-separator+.wb-context-batch+.wb-context-separator+.wb-context-batch) button[role] .wb-menu-copy small{margin:0;line-height:1.35}
-.sop-wb.sop-stitched-file-context.sop-stitched-file-context .wb-context-items[data-wb-compact=true][data-wb-item-count="7"]:not(:has(.wb-menu-group)):has(>.wb-context-batch+.wb-context-separator+.wb-context-batch+.wb-context-separator+.wb-context-batch){grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:6px}
-.sop-wb.sop-stitched-file-context.sop-stitched-file-context .wb-context-items[data-wb-compact=true][data-wb-item-count="7"]:not(:has(.wb-menu-group)):has(>.wb-context-batch+.wb-context-separator+.wb-context-batch+.wb-context-separator+.wb-context-batch) .wb-context-batch{display:flex;flex-direction:column;justify-content:space-evenly;gap:2px;background:color-mix(in srgb,var(--ink) 4%,var(--paper));border-radius:7px}
-.sop-wb.sop-stitched-file-context.sop-stitched-file-context .wb-context-items[data-wb-compact=true][data-wb-item-count="7"]:not(:has(.wb-menu-group)):has(>.wb-context-batch+.wb-context-separator+.wb-context-batch+.wb-context-separator+.wb-context-batch) .wb-context-batch:last-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1.65fr;border-top:1px solid var(--edge);background:none}
-.sop-wb.sop-stitched-file-context.sop-stitched-file-context .wb-context-items[data-wb-compact=true][data-wb-item-count="7"]:not(:has(.wb-menu-group)):has(>.wb-context-batch+.wb-context-separator+.wb-context-batch+.wb-context-separator+.wb-context-batch) button[role]{grid-column:auto;background:transparent;min-height:40px}
-.sop-wb.sop-stitched-file-context.sop-stitched-file-context .wb-context-items[data-wb-compact=true][data-wb-item-count="7"]:not(:has(.wb-menu-group)):has(>.wb-context-batch+.wb-context-separator+.wb-context-batch+.wb-context-separator+.wb-context-batch) button[role][data-wb-index="6"]:last-child{grid-column:auto}
-.sop-wb.sop-stitched-file-context.sop-stitched-file-context .wb-context-items[data-wb-compact=true][data-wb-item-count="7"]:not(:has(.wb-menu-group)):has(>.wb-context-batch+.wb-context-separator+.wb-context-batch+.wb-context-separator+.wb-context-batch) button[role][aria-checked]{flex:1;display:flex;flex-direction:row-reverse;justify-content:space-between;padding:8px}
-}
+
 .sop-wb.sop-stitched-file-context.sop-stitched-file-context .wb-context-separator{border-top:1px dashed var(--edge);background:none}
 .sop-wb.sop-stitched-file-context.sop-stitched-file-context .wb-context-heading{border-bottom:1px dashed var(--muted)}
 .sop-wb.sop-stitched-file-context.sop-stitched-file-context .wb-context-items button[role][aria-checked=true] .wb-menu-glyph{background:var(--accent);color:var(--paper);width:20px;height:20px;border:none}
@@ -143,4 +130,43 @@
 }
 @media(min-width:350px){
 .sop-wb.sop-stitched-file-context.sop-stitched-file-context .wb-context-batch:first-child{border-inline-end:1px dashed var(--muted)}
+}
+
+/* 左右の紙を綴じる段違いの見開き。左の操作群の下に注意が必要な操作をまとめた。 */
+.sop-wb.sop-stitched-file-context[data-wb-kind] {
+  .wb-context-panel { width:min(338px, calc(100vw - 20px));border-radius:2px;padding:14px }
+  @media (min-width:360px) {
+    .wb-context-items[data-wb-item-count="7"][data-wb-compact=true]:not(:has(.wb-menu-group)) {
+      display:grid; gap:2px; grid-template-columns:repeat(3,minmax(0,1fr));
+      grid-template-areas:
+        "a a b"
+        "c c b"
+        "d d e"
+        "f f e"
+        "g g g";
+      .wb-context-batch {display:contents}
+      .wb-context-separator {display:none}
+      button[role] {height:auto; min-width:0; min-height:44px; gap:5px; padding:6px; grid-template-columns:19px minmax(0,1fr) auto; text-align:start}
+      .wb-menu-copy strong {font-size:12px;line-height:1.45;text-wrap:balance}
+      .wb-menu-copy small {margin:0;line-height:1.4}
+      button[data-wb-index="0"] {grid-area:a;}
+      button[data-wb-index="1"] {grid-area:b; display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:5px;padding:8px 3px}
+      button[data-wb-index="2"] {grid-area:c;}
+      button[data-wb-index="3"] {grid-area:d;}
+      button[data-wb-index="4"] {grid-area:e; display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:5px;padding:8px 3px}
+      button[data-wb-index="5"] {grid-area:f;}
+      button[data-wb-index="6"] {grid-area:g;}
+    }
+  }
+
+  .wb-context-subject {font:italic 23px Georgia,serif}
+  .wb-context-items button[role] {border-radius:0;border-bottom:1px solid var(--edge)}
+  .wb-context-items button[role]:is([data-wb-index="1"],[data-wb-index="4"]) {border-left:1px dashed var(--muted);background:var(--wb-soft)}
+  .wb-context-items button[role]:is(:hover,:focus-visible,:focus):not([aria-disabled=true]) .wb-menu-copy {text-decoration:underline;text-underline-offset:4px}
+
+}
+
+.sop-wb.sop-stitched-file-context[data-wb-kind=contextmenus] .wb-context-target.wb-context-target {
+  border-radius:0;max-width:364px;margin:auto;grid-template-columns:56px minmax(0,1fr) 44px;padding:16px;
+  .wb-context-object {border-right:1px dashed currentColor} .wb-context-target-copy strong {font:italic 22px Georgia,serif}
 }

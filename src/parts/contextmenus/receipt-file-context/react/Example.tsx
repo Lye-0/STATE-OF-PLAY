@@ -1,9 +1,9 @@
 import React, {useState} from 'react';
 import ReceiptFileContext, {type ReceiptFileContextProps} from './ReceiptFileContext';
 const initial: ReceiptFileContextProps = {
-  "label": "ドキュメントの操作",
-  "targetLabel": "Project notes",
-  "targetDescription": "右クリック、Shift F10、または …",
+  "label": "領収書の操作",
+  "targetLabel": "Order 042",
+  "targetDescription": "印刷費の領収書",
   "items": [
     {
       "id": "open",

@@ -1,9 +1,9 @@
 import React, {useState} from 'react';
 import RibbonFileContext, {type RibbonFileContextProps} from './RibbonFileContext';
 const initial: RibbonFileContextProps = {
-  "label": "ドキュメントの操作",
-  "targetLabel": "Project notes",
-  "targetDescription": "右クリック、Shift F10、または …",
+  "label": "色見本の操作",
+  "targetLabel": "Silk series",
+  "targetDescription": "織り見本の色指定",
   "items": [
     {
       "id": "open",

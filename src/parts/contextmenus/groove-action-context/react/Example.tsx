@@ -1,9 +1,9 @@
 import React, {useState} from 'react';
 import GrooveActionContext, {type GrooveActionContextProps} from './GrooveActionContext';
 const initial: GrooveActionContextProps = {
-  "label": "ドキュメントの操作",
-  "targetLabel": "Project notes",
-  "targetDescription": "右クリック、Shift F10、または …",
+  "label": "配列表の操作",
+  "targetLabel": "KEYMAP",
+  "targetDescription": "編集用キーの割り当て",
   "items": [
     {
       "id": "open",

@@ -1,9 +1,9 @@
 import React, {useState} from 'react';
 import SlipcaseContext, {type SlipcaseContextProps} from './SlipcaseContext';
 const initial: SlipcaseContextProps = {
-  "label": "ドキュメントの操作",
-  "targetLabel": "Project notes",
-  "targetDescription": "右クリック、Shift F10、または …",
+  "label": "作品集の操作",
+  "targetLabel": "Portfolio",
+  "targetDescription": "作品集の見本版",
   "items": [
     {
       "id": "open",

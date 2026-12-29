@@ -1,9 +1,9 @@
 import React, {useState} from 'react';
 import FileJacketContext, {type FileJacketContextProps} from './FileJacketContext';
 const initial: FileJacketContextProps = {
-  "label": "ドキュメントの操作",
-  "targetLabel": "Project notes",
-  "targetDescription": "右クリック、Shift F10、または …",
+  "label": "原稿の操作",
+  "targetLabel": "Spring issue",
+  "targetDescription": "春号の編集ファイル",
   "items": [
     {
       "id": "open",

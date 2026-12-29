@@ -1,5 +1,5 @@
 @import "../../../shared/workbench/base.css";
-/* 曲面の光が隣のキーに滑る。立体感を保ち、文字は平面で読む。 */
+/* 方眼の設計図に行き先を刻む。各座標に重ねた照準の角が、選ぶと一つの枠に閉じる。 */
 .sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation{--nt-navigation:1;--wb-bg:#161931;--wb-surface:#161931;--wb-ink:#f3f4ff;--wb-muted:#b8c0e0;--wb-accent:#9ebaff;--wb-line:color-mix(in srgb,var(--wb-ink) 17%,var(--wb-bg));--wb-soft:color-mix(in srgb,var(--wb-accent) 10%,var(--wb-bg));--wb-radius:14px;width:100%;min-width:0;container-type:inline-size;color:var(--wb-ink);color-scheme:dark;overflow-wrap:anywhere}
 .sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-art{display:none}
 .sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-navigation-frame{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 8px;padding:16px;min-height:0;background:var(--wb-bg);border:1px solid var(--wb-line);border-radius:18px;box-shadow:0 10px 24px #0001}
@@ -49,3 +49,28 @@
 }
 @media(prefers-reduced-motion:reduce){.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-desktop *{transition:none!important;translate:none!important;rotate:none!important}}
 @media(forced-colors:active){.sop-wb.sop-blueprint-dock-navigation.sop-blueprint-dock-navigation .wb-nav-desktop :is([aria-current=page],[data-current]){outline:2px solid Highlight;outline-offset:-3px}}
+
+/* 方眼の設計図に行き先を刻む。各座標に重ねた照準の角が、選ぶと一つの枠に閉じる。 */
+.sop-wb.sop-blueprint-dock-navigation[data-wb-kind]:not([data-wb-layout=mobile]) {
+  @container (min-width:425px) {
+
+    .wb-navigation-frame {border-radius:4px;background:linear-gradient(var(--wb-line) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,var(--wb-line) 1px,transparent 1px) 0 0/24px 24px,var(--wb-bg)}
+    .wb-nav-desktop > .wb-nav-list {grid-template-columns:1fr 1fr;gap:12px}
+    .wb-nav-desktop > .wb-nav-list > li {background:var(--wb-bg);border-radius:0;box-shadow:none}
+    .wb-nav-desktop > .wb-nav-list > li > :is(a,button) {flex-direction:row;justify-content:start;min-height:60px;padding:10px 12px;border-radius:0}
+    .wb-nav-desktop > .wb-nav-list > li > :is(a,button)::after {content:counter(route,decimal-leading-zero);margin-left:auto;font:11px monospace}
+    .wb-nav-desktop > .wb-nav-list > li > :is(a,button)::before {content:"";position:absolute;inset:0;border:1px solid var(--wb-accent);clip-path:polygon(0 0,12% 0,12% 100%,88% 100%,88% 0,100% 0,100% 100%,0 100%);transition:clip-path .32s;pointer-events:none}
+    .wb-nav-desktop > .wb-nav-list > li > :is(a,button):is([aria-current=page],[data-current])::before,.wb-nav-desktop > .wb-nav-list > li > :is(a,button):is(:hover,:focus-visible)::before {clip-path:polygon(0 0,50% 0,50% 100%,50% 100%,50% 0,100% 0,100% 100%,0 100%)}
+    .wb-nav-desktop > .wb-nav-marker {background:none;box-shadow:none}
+  }
+}
+
+.sop-wb.sop-blueprint-dock-navigation[data-wb-kind] {
+  .wb-nav-dialog {border-radius:3px}
+  .wb-nav-dialog > header {border-left:3px solid var(--wb-accent)}
+  .wb-nav-dialog > header button {color:inherit}
+  .wb-nav-dialog > nav > .wb-nav-list > li {border-top:1px solid var(--wb-line)}
+  .wb-nav-dialog > nav > .wb-nav-list {counter-reset:chapter}
+  .wb-nav-dialog > nav > .wb-nav-list > li {counter-increment:chapter}
+  .wb-nav-dialog > nav > .wb-nav-list > li > :is(a,button)::before {content:counter(chapter,decimal-leading-zero);font:14px monospace;color:var(--wb-muted)}
+}

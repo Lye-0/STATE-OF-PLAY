@@ -1,5 +1,5 @@
 @import "../../../shared/workbench/base.css";
-/* 窪みの中を一枚のキーが横断し、選択したアイコンが少し浮く。 */
+/* 凹んだ溝の中で一つのキーが浮き上がる。左に小さなシンボル、右に行き先を添える。 */
 .sop-wb.sop-sill-dock-navigation.sop-sill-dock-navigation{--nt-navigation:1;--wb-bg:#112033;--wb-surface:#112033;--wb-ink:#eaf4ff;--wb-muted:#b4cbe3;--wb-accent:#86cdff;--wb-line:color-mix(in srgb,var(--wb-ink) 17%,var(--wb-bg));--wb-soft:color-mix(in srgb,var(--wb-accent) 10%,var(--wb-bg));--wb-radius:14px;width:100%;min-width:0;container-type:inline-size;color:var(--wb-ink);color-scheme:dark;overflow-wrap:anywhere}
 .sop-wb.sop-sill-dock-navigation.sop-sill-dock-navigation .wb-art{display:none}
 .sop-wb.sop-sill-dock-navigation.sop-sill-dock-navigation .wb-navigation-frame{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 8px;padding:16px;min-height:0;background:var(--wb-bg);border:1px solid var(--wb-line);border-radius:18px;box-shadow:0 10px 24px #0001}
@@ -49,3 +49,18 @@
 }
 @media(prefers-reduced-motion:reduce){.sop-wb.sop-sill-dock-navigation.sop-sill-dock-navigation .wb-nav-desktop *{transition:none!important;translate:none!important;rotate:none!important}}
 @media(forced-colors:active){.sop-wb.sop-sill-dock-navigation.sop-sill-dock-navigation .wb-nav-desktop :is([aria-current=page],[data-current]){outline:2px solid Highlight;outline-offset:-3px}}
+
+/* 凹んだ溝の中で一つのキーが浮き上がる。左に小さなシンボル、右に行き先を添える。 */
+.sop-wb.sop-sill-dock-navigation[data-wb-kind]:not([data-wb-layout=mobile]) {
+  @container (min-width:425px) {
+
+    .wb-navigation-frame {grid-template-columns:130px minmax(0,1fr);gap:12px;border-radius:26px;padding:12px}
+    .wb-nav-brand {padding:10px}
+    .wb-navigation-frame .wb-nav-foot {grid-area:2/1;justify-content:start;padding:10px;color:var(--wb-accent);font-size:16px}
+    .wb-nav-desktop {grid-area:1/2/3/3;background:#0003;box-shadow:inset 0 3px 7px #0006;border-radius:20px;padding:5px}
+    .wb-nav-desktop > .wb-nav-list {grid-template-columns:1fr 1fr;gap:3px}
+    .wb-nav-desktop > .wb-nav-list > li {background:none;box-shadow:none}
+    .wb-nav-desktop > .wb-nav-list > li > :is(a,button) {min-height:58px;flex-direction:row;padding:5px;gap:6px;font-size:13px}
+    .wb-nav-desktop > .wb-nav-marker {border-radius:16px;background:linear-gradient(#fff3,#fff1);box-shadow:inset 0 1px #fff4,0 4px 6px #0008}
+  }
+}

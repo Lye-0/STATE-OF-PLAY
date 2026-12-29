@@ -1,9 +1,9 @@
 import React, {useState} from 'react';
 import DoubleSillContext, {type DoubleSillContextProps} from './DoubleSillContext';
 const initial: DoubleSillContextProps = {
-  "label": "ドキュメントの操作",
-  "targetLabel": "Project notes",
-  "targetDescription": "右クリック、Shift F10、または …",
+  "label": "企画書の操作",
+  "targetLabel": "Diptych",
+  "targetDescription": "二枚組の展示計画",
   "items": [
     {
       "id": "open",

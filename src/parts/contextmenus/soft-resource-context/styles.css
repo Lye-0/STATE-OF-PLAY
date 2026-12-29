@@ -1,5 +1,5 @@
 @import "../../../shared/workbench/base.css";
-/* Soft Resource Context — 資料名と説明を読み、下の操作から開くコンパクトなメニュー。文書アイコンと内容を二列に揃え、操作の入口を分ける。 */
+/* Soft Resource Context — 状態を上下の独立した行で確認し、よく使う三つの操作は親指で届くタイルにまとめる。 */
 .sop-wb.sop-soft-resource-context {--wb-bg:#f6edf4;--wb-surface:#e9dfe5;--wb-ink:#493747;--wb-muted:#5a4355;--wb-accent:#70475f;--wb-line:#beabba;--wb-radius:6px;color-scheme:light}.sop-wb.sop-soft-resource-context .wb-art{pointer-events:none}.sop-wb.sop-soft-resource-context :is(.wb-search-results,.wb-command-dialog,.wb-context-panel,.wb-nav-flyout,.wb-nav-dialog){color:var(--wb-ink);background:var(--wb-bg)}.sop-wb.sop-soft-resource-context .wb-context-target{border-radius:14px}.sop-wb.sop-soft-resource-context .wb-context-panel{border-radius:12px}.sop-wb.sop-soft-resource-context .wb-context-object{border-radius:10px}
 .sop-wb.sop-soft-resource-context{max-width:100%}.sop-wb.sop-soft-resource-context,.sop-wb.sop-soft-resource-context *{box-sizing:border-box}.sop-wb.sop-soft-resource-context :is(button,input,textarea,a){min-width:0}
 .sop-wb.sop-soft-resource-context:focus-visible,.sop-wb.sop-soft-resource-context :is(button,input,textarea,a,[tabindex]):focus-visible{outline:2px solid var(--sop-focus,#719ad4);outline-offset:3px}
@@ -59,4 +59,35 @@
 .sop-wb.sop-soft-resource-context.sop-soft-resource-context[data-wb-kind] .wb-context-items button[role]{min-height:36px;gap:8px;padding:5px 9px}
 .sop-wb.sop-soft-resource-context.sop-soft-resource-context[data-wb-kind] .wb-menu-copy strong{font-size:13px;line-height:1.45}
 @media(pointer:coarse){.sop-wb.sop-soft-resource-context.sop-soft-resource-context[data-wb-kind] .wb-context-items button[role]{min-height:44px}
+}
+
+/* 状態を上下の独立した行で確認し、よく使う三つの操作は親指で届くタイルにまとめる。 */
+.sop-wb.sop-soft-resource-context[data-wb-kind] {
+  .wb-context-panel { width:min(324px, calc(100vw - 20px));border-radius:24px;padding:10px }
+  @media (min-width:360px) {
+    .wb-context-items[data-wb-item-count="7"][data-wb-compact=true]:not(:has(.wb-menu-group)) {
+      display:grid; gap:5px; grid-template-columns:repeat(3,minmax(0,1fr));
+      grid-template-areas:
+        "a b c"
+        "d d d"
+        "e e e"
+        "f g g";
+      .wb-context-batch {display:contents}
+      .wb-context-separator {display:none}
+      button[role] {height:auto; min-width:0; min-height:44px; gap:5px; padding:6px; grid-template-columns:19px minmax(0,1fr) auto; text-align:start}
+      .wb-menu-copy strong {font-size:12px;line-height:1.45;text-wrap:balance}
+      .wb-menu-copy small {margin:0;line-height:1.4}
+      button[data-wb-index="0"] {grid-area:a; display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:5px;padding:8px 3px}
+      button[data-wb-index="1"] {grid-area:b; display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:5px;padding:8px 3px}
+      button[data-wb-index="2"] {grid-area:c; display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:5px;padding:8px 3px}
+      button[data-wb-index="3"] {grid-area:d;}
+      button[data-wb-index="4"] {grid-area:e;}
+      button[data-wb-index="5"] {grid-area:f;}
+      button[data-wb-index="6"] {grid-area:g;}
+    }
+  }
+
+  .wb-context-items button[role] {border-radius:17px;background:var(--wb-surface)}
+  .wb-context-items button[role][aria-checked] .wb-menu-glyph {order:1}
+
 }

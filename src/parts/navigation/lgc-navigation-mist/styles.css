@@ -33,3 +33,14 @@
 /* Complete-state material review. */
 .lgc-root.sop-lgc-navigation-mist.sop-wb .wb-nav-marker{background:linear-gradient(145deg,rgba(209,240,250,calc((.22 * var(--lg-density,1)) * var(--lg-alpha-scale,1) + var(--lg-alpha-lift,0))),rgba(63,115,139,calc((.18 * var(--lg-density,1)) * var(--lg-alpha-scale,1) + var(--lg-alpha-lift,0))));border:1px solid var(--lgc-line);backdrop-filter:blur(calc(8px * var(--lg-blur-scale, 1)));}
 .lgc-root.sop-lgc-navigation-mist.sop-wb .wb-nav-link[aria-current="page"]{background:transparent;color:var(--lgc-ink);}
+
+/* ガラスの下端に現在地を残し、二列の行き先を指で選べる広さに分ける。 */
+.sop-wb.sop-lgc-navigation-mist[data-wb-kind]:not([data-wb-layout=mobile]) {
+  @container (min-width:425px) {
+
+    .wb-nav-desktop > .wb-nav-list {display:grid;grid-template-columns:1fr 1fr;gap:5px}
+    .wb-navigation-frame .wb-nav-desktop > .wb-nav-list > li > :is(a,button) {width:100%;min-height:52px;border-radius:14px}
+    .wb-nav-desktop > .wb-nav-list > li > :is(a,button) .wb-nav-link-icon {margin-right:5px}
+    .wb-nav-desktop > .wb-nav-marker {border-radius:14px}
+  }
+}

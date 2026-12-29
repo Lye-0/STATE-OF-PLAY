@@ -1,9 +1,9 @@
 import React, {useState} from 'react';
 import FoldingDossierContext, {type FoldingDossierContextProps} from './FoldingDossierContext';
 const initial: FoldingDossierContextProps = {
-  "label": "ドキュメントの操作",
-  "targetLabel": "Project notes",
-  "targetDescription": "右クリック、Shift F10、または …",
+  "label": "資料の操作",
+  "targetLabel": "Dossier 04",
+  "targetDescription": "調査資料の保管記録",
   "items": [
     {
       "id": "open",

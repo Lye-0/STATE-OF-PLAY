@@ -1,9 +1,9 @@
 import React, {useState} from 'react';
 import PetrolLabelContext, {type PetrolLabelContextProps} from './PetrolLabelContext';
 const initial: PetrolLabelContextProps = {
-  "label": "ドキュメントの操作",
-  "targetLabel": "Project notes",
-  "targetDescription": "右クリック、Shift F10、または …",
+  "label": "配線図の操作",
+  "targetLabel": "STUDIO B",
+  "targetDescription": "録音設備の配線図",
   "items": [
     {
       "id": "open",

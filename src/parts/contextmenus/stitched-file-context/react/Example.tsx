@@ -1,9 +1,9 @@
 import React, {useState} from 'react';
 import StitchedFileContext, {type StitchedFileContextProps} from './StitchedFileContext';
 const initial: StitchedFileContextProps = {
-  "label": "ドキュメントの操作",
-  "targetLabel": "Project notes",
-  "targetDescription": "右クリック、Shift F10、または …",
+  "label": "作業記録の操作",
+  "targetLabel": "Field journal",
+  "targetDescription": "手製本の作業記録",
   "items": [
     {
       "id": "open",

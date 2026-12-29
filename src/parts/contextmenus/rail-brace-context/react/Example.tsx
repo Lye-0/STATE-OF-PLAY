@@ -1,9 +1,9 @@
 import React, {useState} from 'react';
 import RailBraceContext, {type RailBraceContextProps} from './RailBraceContext';
 const initial: RailBraceContextProps = {
-  "label": "ドキュメントの操作",
-  "targetLabel": "Project notes",
-  "targetDescription": "右クリック、Shift F10、または …",
+  "label": "階層図の操作",
+  "targetLabel": "Site map",
+  "targetDescription": "サイトの階層図",
   "items": [
     {
       "id": "open",

@@ -3,7 +3,7 @@ import React from 'react';
 import {NavigationView,type NavigationProps} from '../../../../shared/workbench/navigation-view';
 import '../styles.css';
 export type { NavigationProps as FoldedIndexNavigationProps };
-/** 見開きの索引。背に沿った折り目が選択先へ移り、見出しが青く染まる。 */
+/** 折り目を背に上下へ開いた目次。片側に番号を残し、項目名を中央の折り目に寄せる。 */
 export default function FoldedIndexNavigation(props:NavigationProps) {
  return <NavigationView {...props} groupPresentation={props.groupPresentation??'popover'} currentPresentation={props.currentPresentation ?? 'footer'} skin="folded-index-navigation" layout={props.layout ?? 'header'} />;
 }

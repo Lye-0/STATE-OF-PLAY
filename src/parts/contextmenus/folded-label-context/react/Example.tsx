@@ -1,9 +1,9 @@
 import React, {useState} from 'react';
 import FoldedLabelContext, {type FoldedLabelContextProps} from './FoldedLabelContext';
 const initial: FoldedLabelContextProps = {
-  "label": "ドキュメントの操作",
-  "targetLabel": "Project notes",
-  "targetDescription": "右クリック、Shift F10、または …",
+  "label": "入稿用紙の操作",
+  "targetLabel": "Edition 12",
+  "targetDescription": "作品ラベルの入稿用紙",
   "items": [
     {
       "id": "open",

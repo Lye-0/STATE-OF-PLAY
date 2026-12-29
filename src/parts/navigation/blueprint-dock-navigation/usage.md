@@ -1,6 +1,6 @@
 # Cylindrical Routes
 
-曲面の光が隣のキーに滑る。立体感を保ち、文字は平面で読む。
+方眼の設計図に行き先を刻む。各座標に重ねた照準の角が、選ぶと一つの枠に閉じる。
 
 ## 組み込み
 本体フォルダーを既存のコンポーネント置き場へ配置してください。Reactは`BlueprintDockNavigation`、通常サイトは`init(root, options)`を使用します。CSSとinternalの必要ファイルを一緒に配置してください。デモ文言やデータは変更できます。examplesとpreviewは実行時に不要です。

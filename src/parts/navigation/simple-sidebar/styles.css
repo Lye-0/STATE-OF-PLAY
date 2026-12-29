@@ -1,5 +1,5 @@
 @import "../../../shared/workbench/base.css";
-/* Simple Sidebar: 行き先が分かる、整理されたナビゲーション。リンクの標準操作を維持。 */
+/* Simple Sidebar: 細幅の道具棚。アイコンと一行の行き先だけを並べ、余分な説明を省く。 */
 .sop-wb.sop-simple-sidebar {--wb-bg:#172128;--wb-surface:#26353e;--wb-ink:#e9eee8;--wb-muted:#aab9bb;--wb-accent:#c0d8c9;--wb-line:#718c8c66;}
 .sop-wb.sop-simple-sidebar .wb-navigation-frame {border-radius:8px;box-shadow:none}
 .sop-wb.sop-simple-sidebar .wb-nav-marker {border-radius:5px}
@@ -10,3 +10,15 @@
 .sop-wb.sop-simple-sidebar.sop-simple-sidebar[data-wb-kind=navigation] .wb-nav-desktop>.wb-nav-list>li>:is(.wb-nav-link,.wb-nav-disclosure){min-height:48px;gap:5px;padding-block:8px}
 .sop-wb.sop-simple-sidebar.sop-simple-sidebar[data-wb-kind=navigation] .wb-nav-desktop>.wb-nav-list>li>:is(.wb-nav-link,.wb-nav-disclosure) strong{font-size:14px;line-height:1.45}
 .sop-wb.sop-simple-sidebar.sop-simple-sidebar .wb-nav-brand{margin-bottom:10px}
+
+/* 細幅の道具棚。アイコンと一行の行き先だけを並べ、余分な説明を省く。 */
+.sop-wb.sop-simple-sidebar[data-wb-kind]:not([data-wb-layout=mobile]) {
+  @container (min-width:425px) {
+
+    .wb-navigation-frame {max-width:242px;border-radius:10px}
+    .wb-navigation-frame .wb-nav-desktop > .wb-nav-list > li > :is(a,button) small {display:none}
+    .wb-navigation-frame .wb-nav-desktop > .wb-nav-list > li > :is(a,button) {min-height:44px;padding:8px 10px;gap:14px}
+    .wb-navigation-frame .wb-nav-desktop > .wb-nav-list > li > :is(a,button) strong {font-size:13px}
+    .wb-nav-desktop > .wb-nav-marker {border-radius:20px}
+  }
+}

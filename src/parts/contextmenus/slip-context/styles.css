@@ -72,7 +72,7 @@
 .sop-wb.sop-slip-context.sop-slip-context .wb-context-items [aria-checked=true] .wb-menu-glyph{background:color-mix(in srgb,var(--accent) 24%,var(--paper));color:var(--ink);border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);border-radius:5px}
 .sop-wb.sop-slip-context.sop-slip-context .wb-context-separator{background:color-mix(in srgb,var(--ink) 12%,transparent);margin:6px 10px}
 .sop-wb.sop-slip-context.sop-slip-context .wb-menu-group{font-size:8px;letter-spacing:.12em}
-/* 伝票の左端を青いインデックスにする。選択した行の色だけが用紙に広がる。 */
+/* 伝票の縦帯に対象名を残し、右側で操作を選ぶ。注目した行に短い見出し線が入る。 */
 .sop-wb.sop-slip-context.sop-slip-context .wb-context-panel{width:min(296px,calc(100vw - 20px));padding:9px;background:var(--paper);border:1px solid var(--edge);border-radius:4px;box-shadow:0 18px 46px #05081338,0 3px 8px #05081320;color:var(--ink);--paper:#f4f7ff;--ink:#132b50;--muted:#4f6383;--accent:#144fea;--danger:#b31d31;--edge:color-mix(in srgb,var(--ink) 15%,var(--paper));--wb-soft:color-mix(in srgb,var(--accent) 10%,var(--paper));--wb-ink:var(--ink);--wb-muted:var(--muted);--wb-accent:var(--accent);--wb-bg:var(--paper);--wb-line:var(--edge);color-scheme:light}
 .sop-wb.sop-slip-context.sop-slip-context .wb-context-subject{font:600 14px/1.35 Arial,sans-serif;letter-spacing:-.02em;color:var(--ink);padding:4px 8px 0}
 .sop-wb.sop-slip-context.sop-slip-context .wb-context-heading{font:11px/1.4 Arial,sans-serif;min-height:0;margin:0 0 5px;padding:3px 8px 8px;letter-spacing:.03em;border-color:var(--edge)}
@@ -128,4 +128,19 @@
 .sop-wb.sop-slip-context.sop-slip-context[data-wb-kind] .wb-context-object{grid-area:1/1;scale:.82}
 .sop-wb.sop-slip-context.sop-slip-context[data-wb-kind] .wb-context-target-copy{grid-column:2}
 .sop-wb.sop-slip-context.sop-slip-context[data-wb-kind] .wb-context-target-copy strong{font-size:17px}
+}
+
+/* 伝票の縦帯に対象名を残し、右側で操作を選ぶ。注目した行に短い見出し線が入る。 */
+.sop-wb.sop-slip-context[data-wb-kind] {
+  .wb-context-panel { width:min(301px, calc(100vw - 20px));padding-left:53px;border-radius:2px }
+
+  .wb-context-subject {position:absolute;inset:0 auto 0 0;width:42px;writing-mode:vertical-rl;transform:rotate(180deg);padding:14px 9px;background:var(--ink);color:var(--paper);font:18px/1.2 Georgia,serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .wb-context-items button[role] {border-radius:0}
+  .wb-context-items button[role]:is(:hover,:focus-visible,:focus):not([aria-disabled=true]) {box-shadow:inset 3px 0 var(--accent)}
+
+}
+
+.sop-wb.sop-slip-context[data-wb-kind=contextmenus] .wb-context-target.wb-context-target {
+  padding:14px 12px;border-radius:0;border-left:18px solid var(--wb-accent);grid-template-columns:minmax(0,1fr) 44px;
+  .wb-context-object {display:none} .wb-context-target-copy {grid-column:1} .wb-context-open {grid-column:2}
 }

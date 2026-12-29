@@ -1,9 +1,9 @@
 import React, {useState} from 'react';
 import PetalContext, {type PetalContextProps} from './PetalContext';
 const initial: PetalContextProps = {
-  "label": "ドキュメントの操作",
-  "targetLabel": "Project notes",
-  "targetDescription": "右クリック、Shift F10、または …",
+  "label": "日誌の操作",
+  "targetLabel": "Flora",
+  "targetDescription": "花の観察日誌",
   "items": [
     {
       "id": "open",

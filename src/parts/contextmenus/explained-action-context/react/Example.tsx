@@ -1,9 +1,9 @@
 import React, {useState} from 'react';
 import ExplainedActionContext, {type ExplainedActionContextProps} from './ExplainedActionContext';
 const initial: ExplainedActionContextProps = {
-  "label": "ドキュメントの操作",
-  "targetLabel": "Project notes",
-  "targetDescription": "右クリック、Shift F10、または …",
+  "label": "ガイドの操作",
+  "targetLabel": "初回ガイド",
+  "targetDescription": "チームへの参加手順",
   "items": [
     {
       "id": "open",

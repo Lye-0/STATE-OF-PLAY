@@ -154,3 +154,17 @@
 .sop-wb.sop-receipt-index-navigation.sop-receipt-index-navigation[data-wb-kind=navigation] .wb-nav-dialog>nav>.wb-nav-list>li{grid-column:1/-1;grid-row:auto;min-width:0}
 .sop-wb.sop-receipt-index-navigation.sop-receipt-index-navigation[data-wb-kind=navigation] .wb-nav-dialog>nav>.wb-nav-list>li>.wb-nav-link[data-nav]{width:100%;min-height:48px}
 }
+
+/* 縦に並ぶ番号に合わせて視線を下ろす。選択中の番号がレシートの切り取り線から反転して浮く。 */
+.sop-wb.sop-receipt-index-navigation[data-wb-kind]:not([data-wb-layout=mobile]) {
+  @container (min-width:425px) {
+
+    .wb-navigation-frame {max-width:350px;margin:auto;border-radius:0;padding:16px}
+    .wb-navigation-frame .wb-nav-desktop > .wb-nav-list {display:grid;grid-template-columns:1fr;gap:0;padding:0}
+    .wb-navigation-frame .wb-nav-desktop > .wb-nav-list > li {grid-column:1;grid-row:auto;margin:0;padding:0;min-height:0;transform:none;translate:none;border:0;border-top:1px dashed var(--wb-line)}
+    .wb-navigation-frame .wb-nav-desktop > .wb-nav-list > li > :is(a,button) {min-height:55px;padding:10px 10px 10px 55px;flex-direction:row;gap:8px;align-items:center;justify-content:start;width:100%}
+    .wb-navigation-frame .wb-nav-desktop > .wb-nav-list > li::before {padding:3px 0;margin-top:15px}
+    .wb-navigation-frame .wb-nav-desktop > .wb-nav-list > li > :is(a,button) strong {font-size:16px;line-height:1.45}
+    .wb-nav-desktop > .wb-nav-list > li > :is(a,button) small {display:none}
+  }
+}

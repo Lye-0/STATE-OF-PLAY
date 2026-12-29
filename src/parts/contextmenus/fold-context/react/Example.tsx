@@ -1,9 +1,9 @@
 import React, {useState} from 'react';
 import FoldContext, {type FoldContextProps} from './FoldContext';
 const initial: FoldContextProps = {
-  "label": "ドキュメントの操作",
-  "targetLabel": "Project notes",
-  "targetDescription": "右クリック、Shift F10、または …",
+  "label": "招待状の操作",
+  "targetLabel": "招待状",
+  "targetDescription": "内覧会の案内原稿",
   "items": [
     {
       "id": "open",

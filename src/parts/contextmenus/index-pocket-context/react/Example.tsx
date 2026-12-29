@@ -1,9 +1,9 @@
 import React, {useState} from 'react';
 import IndexPocketContext, {type IndexPocketContextProps} from './IndexPocketContext';
 const initial: IndexPocketContextProps = {
-  "label": "ドキュメントの操作",
-  "targetLabel": "Project notes",
-  "targetDescription": "右クリック、Shift F10、または …",
+  "label": "地図の操作",
+  "targetLabel": "Pocket guide",
+  "targetDescription": "散策マップの校正刷り",
   "items": [
     {
       "id": "open",

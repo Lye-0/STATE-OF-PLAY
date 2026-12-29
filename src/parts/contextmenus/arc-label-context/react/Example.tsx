@@ -1,9 +1,9 @@
 import React, {useState} from 'react';
 import ArcLabelContext, {type ArcLabelContextProps} from './ArcLabelContext';
 const initial: ArcLabelContextProps = {
-  "label": "ドキュメントの操作",
-  "targetLabel": "Project notes",
-  "targetDescription": "右クリック、Shift F10、または …",
+  "label": "スケッチの操作",
+  "targetLabel": "Arc study",
+  "targetDescription": "曲線の習作集",
   "items": [
     {
       "id": "open",

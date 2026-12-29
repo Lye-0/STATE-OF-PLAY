@@ -1,5 +1,5 @@
 @import "../../../shared/workbench/base.css";
-/* Shortcut Rail Context — 項目の文字とキー操作を二つの明確な列に揃えた操作メニュー。 */
+/* Shortcut Rail Context — ショートカットを左のキー列に固定する。実行する前にキーと操作名を一組で覚えられる。 */
 .sop-wb.sop-shortcut-rail-context{--wb-bg:#273d52;--wb-accent:#bed0df;--wb-line:#819db4;--wb-muted:#aabed1}.sop-wb.sop-shortcut-rail-context .wb-context-target{background:#2c445d;border:1px solid #88a0b9;border-radius:6px;padding:23px}.sop-wb.sop-shortcut-rail-context .wb-context-object{background:#4d6c86;border:1px solid #a1b9cc;border-radius:3px;box-shadow:none}.sop-wb.sop-shortcut-rail-context .wb-context-panel{background:#273f58;border:1px solid #8ba2ba;border-radius:6px;padding:7px}.sop-wb.sop-shortcut-rail-context .wb-context-items button{border-radius:3px;padding:11px 10px;min-height:43px;border-bottom:1px solid #7a97af44}.sop-wb.sop-shortcut-rail-context .wb-context-items kbd{border-left:1px solid #809db6;padding:5px 0 5px 9px;min-width:40px;text-align:right}.sop-wb.sop-shortcut-rail-context .wb-menu-copy strong{font-size:12px}
 @media(prefers-reduced-motion:reduce){.sop-wb.sop-shortcut-rail-context,.sop-wb.sop-shortcut-rail-context *,.sop-wb.sop-shortcut-rail-context::before,.sop-wb.sop-shortcut-rail-context::after{animation:none!important;transition:none!important}}
 @media(forced-colors:active){.sop-wb.sop-shortcut-rail-context{color:CanvasText;background:Canvas;border:1px solid CanvasText;box-shadow:none}.sop-wb.sop-shortcut-rail-context :is(button,input,a):focus-visible{outline:2px solid Highlight}}
@@ -29,4 +29,15 @@
 .sop-wb.sop-shortcut-rail-context.sop-shortcut-rail-context[data-wb-kind] .wb-context-items button[role]{min-height:36px;gap:8px;padding:5px 9px}
 .sop-wb.sop-shortcut-rail-context.sop-shortcut-rail-context[data-wb-kind] .wb-menu-copy strong{font-size:13px;line-height:1.45}
 @media(pointer:coarse){.sop-wb.sop-shortcut-rail-context.sop-shortcut-rail-context[data-wb-kind] .wb-context-items button[role]{min-height:44px}
+}
+
+/* ショートカットを左のキー列に固定する。実行する前にキーと操作名を一組で覚えられる。 */
+.sop-wb.sop-shortcut-rail-context[data-wb-kind] {
+  .wb-context-panel { width:min(255px, calc(100vw - 20px));padding:10px }
+
+  .wb-context-items button[role] kbd {order:-1;width:56px;text-align:center;background:var(--wb-surface);padding:6px 3px;box-shadow:0 2px #0006}
+  .wb-context-items button[role]:has(kbd) .wb-menu-glyph {display:none}
+  .wb-context-items button[role]:active kbd {translate:0 2px}
+  .wb-context-items button[role][aria-checked] {border-radius:20px;background:var(--wb-surface)}
+
 }

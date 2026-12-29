@@ -1,5 +1,5 @@
 @import "../../../shared/workbench/base.css";
-/* 左の扉と右の目次に分けた横長の見開き。章の番号と見出しに沿って選択線が移る。 */
+/* 新聞の段組みを四列の目次に。選択した見出しを欄外に大きく再掲し、同じ段に細い二重罫を残す。 */
 .sop-wb.sop-folio-column-navigation.sop-folio-column-navigation{--nt-navigation:1;--wb-bg:#f4eee3;--wb-surface:#f4eee3;--wb-ink:#322e28;--wb-muted:#645849;--wb-accent:#9a3629;--wb-line:color-mix(in srgb,var(--wb-ink) 17%,var(--wb-bg));--wb-soft:color-mix(in srgb,var(--wb-accent) 10%,var(--wb-bg));--wb-radius:14px;width:100%;min-width:0;container-type:inline-size;color:var(--wb-ink);color-scheme:light;overflow-wrap:anywhere}
 .sop-wb.sop-folio-column-navigation.sop-folio-column-navigation .wb-art{display:none}
 .sop-wb.sop-folio-column-navigation.sop-folio-column-navigation .wb-navigation-frame{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 8px;padding:16px;min-height:0;background:var(--wb-bg);border:1px solid var(--wb-line);border-radius:18px;box-shadow:0 10px 24px #0001}
@@ -59,3 +59,32 @@
 @media(forced-colors:active){.sop-wb.sop-folio-column-navigation.sop-folio-column-navigation .wb-nav-desktop :is([aria-current=page],[data-current]){outline:2px solid Highlight;outline-offset:-3px}}
 .sop-wb.sop-folio-column-navigation.sop-folio-column-navigation[data-nav-current-presentation=footer] .wb-nav-foot{flex-direction:column;align-items:start;justify-content:end;gap:6px}
 .sop-wb.sop-folio-column-navigation.sop-folio-column-navigation .wb-nav-foot::before{content:attr(data-chapter);font:italic 52px/.95 Georgia,serif;letter-spacing:-.075em;opacity:.64;font-variant-numeric:tabular-nums}
+
+/* 新聞の段組みを四列の目次に。選択した見出しを欄外に大きく再掲し、同じ段に細い二重罫を残す。 */
+.sop-wb.sop-folio-column-navigation[data-wb-kind]:not([data-wb-layout=mobile]) {
+  @container (min-width:425px) {
+
+    .wb-navigation-frame {grid-template-columns:1fr 1fr;grid-template-rows:auto auto;border-radius:0;padding:14px;gap:12px}
+    .wb-nav-brand {padding:0}
+    .wb-nav-brand strong {font:italic 24px Georgia,serif}
+    .wb-navigation-frame .wb-nav-foot {grid-area:1/2;padding:0;align-items:end;justify-content:center;font-size:21px}
+    .wb-nav-foot::before {display:none}
+    .wb-nav-desktop {grid-area:2/1/3/3;border:0;border-block:3px double var(--wb-ink);padding:4px 0}
+    .wb-nav-desktop > .wb-nav-list {grid-template-columns:repeat(auto-fit,minmax(min(100%,94px),1fr));gap:0}
+    .wb-nav-desktop > .wb-nav-list > li + li {border-left:1px solid var(--wb-line)}
+    .wb-nav-desktop > .wb-nav-list > li > :is(a,button) {flex-direction:column;padding:10px 3px;gap:9px;font-size:13px}
+    .wb-nav-desktop > .wb-nav-list > li > :is(a,button)::before {font:italic 24px Georgia,serif}
+    .wb-nav-desktop > .wb-nav-list > li > :is(a,button) > svg:last-child {display:none}
+    .wb-nav-desktop > .wb-nav-marker {border-bottom:3px double var(--wb-accent);box-shadow:none}
+  }
+}
+
+.sop-wb.sop-folio-column-navigation[data-wb-kind] {
+  .wb-nav-dialog {border-radius:0}
+  .wb-nav-dialog > header {font:italic 21px Georgia,serif}
+  .wb-nav-dialog > header button {color:inherit}
+  .wb-nav-dialog > nav > .wb-nav-list > li {border-top:3px double var(--wb-ink)}
+  .wb-nav-dialog > nav > .wb-nav-list {counter-reset:chapter}
+  .wb-nav-dialog > nav > .wb-nav-list > li {counter-increment:chapter}
+  .wb-nav-dialog > nav > .wb-nav-list > li > :is(a,button)::before {content:counter(chapter,decimal-leading-zero);font:14px monospace;color:var(--wb-muted)}
+}

@@ -1,5 +1,5 @@
 @import "../../../shared/workbench/base.css";
-/* 実操作名を活字と余白で読む静かなメニュー。図形や枠を増やさず、薄い罫と文字の強弱で選択を伝える。 */
+/* 墨の濃淡と文字の大小でたどる縦の索引。現在の操作の横に余白が開く。 */
 .sop-wb.sop-ink-context.sop-ink-context{--paper:#eeece5;--ink:#353d3c;--muted:#5e6967;--accent:#5f7775;--edge:#b7c0ba;--danger:#a3273d;--wb-bg:var(--paper);--wb-surface:var(--paper);--wb-ink:var(--ink);--wb-muted:var(--muted);--wb-accent:var(--accent);--wb-line:var(--edge);--wb-soft:color-mix(in srgb,var(--accent) 12%,var(--paper));--wb-radius:4px;width:100%;max-width:520px;min-width:0;color:var(--ink);color-scheme:light;container-type:inline-size;isolation:isolate;overflow-wrap:anywhere}
 .sop-wb.sop-ink-context.sop-ink-context *,.sop-wb.sop-ink-context.sop-ink-context *::before,.sop-wb.sop-ink-context.sop-ink-context *::after{box-sizing:border-box}
 .sop-wb.sop-ink-context.sop-ink-context .wb-art,.sop-wb.sop-ink-context.sop-ink-context .wb-context-object i{display:none}
@@ -114,4 +114,23 @@
 .sop-wb.sop-ink-context.sop-ink-context[data-wb-kind] .wb-context-items button[role]{min-height:36px;gap:8px;padding:5px 9px}
 .sop-wb.sop-ink-context.sop-ink-context[data-wb-kind] .wb-menu-copy strong{font-size:13px;line-height:1.45}
 @media(pointer:coarse){.sop-wb.sop-ink-context.sop-ink-context[data-wb-kind] .wb-context-items button[role]{min-height:44px}
+}
+
+/* 墨の濃淡と文字の大小でたどる縦の索引。現在の操作の横に余白が開く。 */
+.sop-wb.sop-ink-context[data-wb-kind] {
+  .wb-context-panel { width:min(252px, calc(100vw - 20px));padding:16px;border-radius:0 }
+
+  .wb-context-subject {font:italic 24px/1.25 Georgia,serif}
+  .wb-context-heading {border-top:3px double currentColor;padding-block:7px}
+  .wb-context-items button[role]:not([aria-checked]) .wb-menu-glyph {display:none}
+  .wb-context-items button[role] .wb-menu-copy strong {font:500 16px/1.5 Georgia,"Yu Mincho",serif}
+  .wb-context-items button[role] .wb-menu-copy {transition:translate .26s}
+  .wb-context-items button[role]:is(:hover,:focus-visible,:focus):not([aria-disabled=true]) .wb-menu-copy {translate:5px 0}
+  .wb-context-items button[role]:not([aria-checked]) {border-radius:0;border-bottom:1px solid var(--edge)}
+
+}
+
+.sop-wb.sop-ink-context[data-wb-kind=contextmenus] .wb-context-target.wb-context-target {
+  border:none;border-radius:0;border-bottom:1px solid currentColor;padding:16px;grid-template-columns:minmax(0,1fr) 44px;
+  .wb-context-object {display:none} .wb-context-target-copy {grid-column:1} .wb-context-target-copy strong {font:italic 28px Georgia,serif} .wb-context-open {grid-column:2;border-radius:0}
 }

@@ -1,9 +1,9 @@
 import React, {useState} from 'react';
 import HangerActionContext, {type HangerActionContextProps} from './HangerActionContext';
 const initial: HangerActionContextProps = {
-  "label": "ドキュメントの操作",
-  "targetLabel": "Project notes",
-  "targetDescription": "右クリック、Shift F10、または …",
+  "label": "見本帳の操作",
+  "targetLabel": "Samples",
+  "targetDescription": "素材見本の一覧",
   "items": [
     {
       "id": "open",

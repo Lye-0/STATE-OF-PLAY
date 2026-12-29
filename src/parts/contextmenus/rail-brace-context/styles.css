@@ -72,7 +72,7 @@
 .sop-wb.sop-rail-brace-context.sop-rail-brace-context .wb-context-items [aria-checked=true] .wb-menu-glyph{background:color-mix(in srgb,var(--accent) 24%,var(--paper));color:var(--ink);border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);border-radius:5px}
 .sop-wb.sop-rail-brace-context.sop-rail-brace-context .wb-context-separator{background:color-mix(in srgb,var(--ink) 12%,transparent);margin:6px 10px}
 .sop-wb.sop-rail-brace-context.sop-rail-brace-context .wb-menu-group{font-size:8px;letter-spacing:.12em}
-/* 短い括弧が左端で対象を捉える。子階層でも軸を固定する。 */
+/* スコープの左端に短い括弧を立て、右側の縦長の案内窓へ移動先の操作を集める。 */
 .sop-wb.sop-rail-brace-context.sop-rail-brace-context .wb-context-panel{width:min(305px,calc(100vw - 20px));padding:9px;background:var(--paper);border:1px solid var(--edge);border-radius:13px;box-shadow:0 18px 46px #05081338,0 3px 8px #05081320;color:var(--ink);--paper:#161931;--ink:#f3f4ff;--muted:#b8c0e0;--accent:#9ebaff;--danger:#ff9d93;--edge:color-mix(in srgb,var(--ink) 15%,var(--paper));--wb-soft:color-mix(in srgb,var(--accent) 10%,var(--paper));--wb-ink:var(--ink);--wb-muted:var(--muted);--wb-accent:var(--accent);--wb-bg:var(--paper);--wb-line:var(--edge);color-scheme:dark}
 .sop-wb.sop-rail-brace-context.sop-rail-brace-context .wb-context-subject{font:600 14px/1.35 Arial,sans-serif;letter-spacing:-.02em;color:var(--ink);padding:4px 8px 0}
 .sop-wb.sop-rail-brace-context.sop-rail-brace-context .wb-context-heading{font:11px/1.4 Arial,sans-serif;min-height:0;margin:0 0 5px;padding:3px 8px 8px;letter-spacing:.03em;border-color:var(--edge)}
@@ -127,4 +127,43 @@
 .sop-wb.sop-rail-brace-context.sop-rail-brace-context[data-wb-kind] .wb-context-object{grid-area:1/1;scale:.82}
 .sop-wb.sop-rail-brace-context.sop-rail-brace-context[data-wb-kind] .wb-context-target-copy{grid-column:2}
 .sop-wb.sop-rail-brace-context.sop-rail-brace-context[data-wb-kind] .wb-context-target-copy strong{font-size:17px}
+}
+
+/* スコープの左端に短い括弧を立て、右側の縦長の案内窓へ移動先の操作を集める。 */
+.sop-wb.sop-rail-brace-context[data-wb-kind] {
+  .wb-context-panel { width:min(308px, calc(100vw - 20px));border-radius:6px }
+  @media (min-width:360px) {
+    .wb-context-items[data-wb-item-count="7"][data-wb-compact=true]:not(:has(.wb-menu-group)) {
+      display:grid; gap:5px; grid-template-columns:repeat(3,minmax(0,1fr));
+      grid-template-areas:
+        "a a c"
+        "b b c"
+        "d d c"
+        "e e f"
+        "g g g";
+      .wb-context-batch {display:contents}
+      .wb-context-separator {display:none}
+      button[role] {height:auto; min-width:0; min-height:44px; gap:5px; padding:6px; grid-template-columns:19px minmax(0,1fr) auto; text-align:start}
+      .wb-menu-copy {flex:0 1 auto}
+      .wb-menu-copy strong {font-size:12px;line-height:1.45;text-wrap:balance}
+      .wb-menu-copy small {margin:0;line-height:1.4}
+      button[data-wb-index="0"] {grid-area:a;}
+      button[data-wb-index="1"] {grid-area:b;}
+      button[data-wb-index="2"] {grid-area:c; display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:5px;padding:8px 3px}
+      button[data-wb-index="3"] {grid-area:d;}
+      button[data-wb-index="4"] {grid-area:e;}
+      button[data-wb-index="5"] {grid-area:f; display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:5px;padding:8px 3px}
+      button[data-wb-index="6"] {grid-area:g;}
+    }
+  }
+
+  .wb-context-items button[role][aria-haspopup] {background:var(--wb-soft);border-inline:1px solid var(--accent)}
+  .wb-context-items button[role][aria-haspopup] .wb-menu-chevron svg {rotate:0deg;transition:translate .25s}
+  .wb-context-items button[role][aria-haspopup]:is(:hover,:focus-visible,:focus):not([aria-disabled=true]) .wb-menu-chevron svg {translate:5px 0}
+
+}
+
+.sop-wb.sop-rail-brace-context[data-wb-kind=contextmenus] .wb-context-target.wb-context-target {
+  border-radius:0;border:0;border-inline:3px solid var(--wb-accent);max-width:340px;margin:auto;padding:12px;
+  .wb-context-open {border-radius:0}
 }

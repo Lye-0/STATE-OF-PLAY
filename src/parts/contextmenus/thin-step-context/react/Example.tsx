@@ -1,9 +1,9 @@
 import React, {useState} from 'react';
 import ThinStepContext, {type ThinStepContextProps} from './ThinStepContext';
 const initial: ThinStepContextProps = {
-  "label": "ドキュメントの操作",
-  "targetLabel": "Project notes",
-  "targetDescription": "右クリック、Shift F10、または …",
+  "label": "立面図の操作",
+  "targetLabel": "Elevation",
+  "targetDescription": "会場の立面図",
   "items": [
     {
       "id": "open",

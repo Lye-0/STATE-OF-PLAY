@@ -1,9 +1,9 @@
 import React, {useState} from 'react';
 import ClearActionContext, {type ClearActionContextProps} from './ClearActionContext';
 const initial: ClearActionContextProps = {
-  "label": "ドキュメントの操作",
-  "targetLabel": "Project notes",
-  "targetDescription": "右クリック、Shift F10、または …",
+  "label": "レポートの操作",
+  "targetLabel": "週次レポート",
+  "targetDescription": "企画チームの共有資料",
   "items": [
     {
       "id": "open",

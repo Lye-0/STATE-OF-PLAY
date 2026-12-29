@@ -1,9 +1,9 @@
 import React, {useState} from 'react';
 import BookplateToolsContext, {type BookplateToolsContextProps} from './BookplateToolsContext';
 const initial: BookplateToolsContextProps = {
-  "label": "ドキュメントの操作",
-  "targetLabel": "Project notes",
-  "targetDescription": "右クリック、Shift F10、または …",
+  "label": "目録の操作",
+  "targetLabel": "Ex Libris",
+  "targetDescription": "私家版の蔵書目録",
   "items": [
     {
       "id": "open",

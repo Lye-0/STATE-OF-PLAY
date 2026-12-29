@@ -1,9 +1,9 @@
 import React, {useState} from 'react';
 import CompactRowContext, {type CompactRowContextProps} from './CompactRowContext';
 const initial: CompactRowContextProps = {
-  "label": "ドキュメントの操作",
-  "targetLabel": "Project notes",
-  "targetDescription": "右クリック、Shift F10、または …",
+  "label": "議事録の操作",
+  "targetLabel": "議事録",
+  "targetDescription": "月曜の定例会",
   "items": [
     {
       "id": "open",

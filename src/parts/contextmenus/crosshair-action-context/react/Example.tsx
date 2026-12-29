@@ -1,9 +1,9 @@
 import React, {useState} from 'react';
 import CrosshairActionContext, {type CrosshairActionContextProps} from './CrosshairActionContext';
 const initial: CrosshairActionContextProps = {
-  "label": "ドキュメントの操作",
-  "targetLabel": "Project notes",
-  "targetDescription": "右クリック、Shift F10、または …",
+  "label": "組版見本の操作",
+  "targetLabel": "Type test",
+  "targetDescription": "見出し書体の比較",
   "items": [
     {
       "id": "open",

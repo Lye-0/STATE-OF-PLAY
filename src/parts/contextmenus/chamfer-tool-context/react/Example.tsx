@@ -1,9 +1,9 @@
 import React, {useState} from 'react';
 import ChamferToolContext, {type ChamferToolContextProps} from './ChamferToolContext';
 const initial: ChamferToolContextProps = {
-  "label": "ドキュメントの操作",
-  "targetLabel": "Project notes",
-  "targetDescription": "右クリック、Shift F10、または …",
+  "label": "図面の操作",
+  "targetLabel": "Prototype 03",
+  "targetDescription": "試作機の組立図",
   "items": [
     {
       "id": "open",

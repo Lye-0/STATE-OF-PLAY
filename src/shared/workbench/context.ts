@@ -28,6 +28,39 @@ export function createContextMenu(root:HTMLElement,provided:ContextOptions={},la
  const life=lifecycle(root),host=owned(root),uid=identity('wb-context');host.innerHTML=contextMarkup(options,uid);
  const defaultTarget=host.querySelector<HTMLElement>('.wb-context-target')!;let target=options.targetElement??defaultTarget;
  const opener=host.querySelector<HTMLButtonElement>('.wb-context-open')!,panel=host.querySelector<HTMLElement>('.wb-context-panel')!,menu=host.querySelector<HTMLElement>('[role=menu]')!;
+ // Only the source button participates in keyboard navigation and accessibility.
+ const preview = getComputedStyle(root).getPropertyValue('--wb-preview').trim()==='1'
+   ? document.createElement('div') : null;
+ function echo(button:HTMLElement|null){
+  if(!preview)return;
+  preview.replaceChildren();
+  if(!button)return;
+  const glyph=button.querySelector('.wb-menu-glyph svg');
+  const caption=document.createElement('span');
+  caption.textContent=button.querySelector('strong')?.textContent??'';
+  const key=button.querySelector('kbd');
+  if(glyph)preview.append(glyph.cloneNode(true));
+  preview.append(caption);
+  if(key)preview.append(key.cloneNode(true));
+ }
+ function restorePreview(){
+  echo(menu.querySelector('[data-menu-action]:focus')??menu.querySelector('[data-menu-action]'));
+ }
+ if(preview){
+  preview.className='wb-action-preview';
+  preview.setAttribute('aria-hidden','true');
+  menu.before(preview);
+  const follow=(e:Event)=>{
+   if(!(e.target instanceof Element))return;
+   const button=e.target.closest<HTMLElement>('[data-menu-action]');
+   if(!button)return;
+   if(e instanceof MouseEvent && e.relatedTarget instanceof Node && button.contains(e.relatedTarget))return;
+   echo(button);
+  };
+  menu.addEventListener('focusin',follow,{signal:life.signal});
+  menu.addEventListener('pointerover',follow,{signal:life.signal});
+  menu.addEventListener('pointerleave',restorePreview,{signal:life.signal});
+ }
  let anchor:{left:number;top:number}|undefined;
  let origin:HTMLElement|null=null,point={left:0,top:0,bottom:0,width:0},pending:AbortController|undefined,token=0;
  let query='',composing=false;
@@ -88,6 +121,7 @@ export function createContextMenu(root:HTMLElement,provided:ContextOptions={},la
    const check=item.kind==='checkbox'||item.kind==='radio',role=check?`menuitem${item.kind}`:'menuitem';
    return `${head}<button type="button" role="${role}" data-menu-action="${h(item.id)}" data-wb-index="${actionIndex}"${scene.name(item.label,item.description)} data-menu-flat-index="${flatIndex}" style="--wb-item-index:${actionIndex++}" tabindex="-1" ${check?`aria-checked="${!!(options.checked??checked)[item.id]}"`:''} ${item.disabled?'aria-disabled="true"':''} ${item.children?.length?'aria-haspopup="menu" aria-expanded="false"':''} ${item.danger?'data-danger="true"':''}><span class="wb-menu-glyph">${check?((options.checked??checked)[item.id]?icon('check'):'<i></i>'):icon(item.icon)}</span><span class="wb-menu-copy"><strong>${scene.text(item.label)}</strong>${item.description?`<small>${h(item.description)}</small>`:''}</span>${item.children?.length?`<span class="wb-menu-chevron">${icon('chevron')}</span>`:item.shortcut?`<kbd>${h(item.shortcut)}</kbd>`:''}</button>`;
   }).join('')+(opened?'</div>':'');updateItemMarkup(menu,menuHTML);restoreMotion();
+  if(preview)restorePreview();
   host.querySelector<HTMLElement>('.wb-context-subject')!.textContent=trail.at(-1)?.label??options.targetLabel??'選択したアイテム';
   root.dataset.wbContextDepth=String(trail.length);
   host.querySelector<HTMLElement>('[data-menu-back]')!.hidden=!trail.length;host.querySelector<HTMLElement>('.wb-context-heading > span')!.textContent=trail.at(-1)?.label??options.label??'操作';

@@ -1,5 +1,5 @@
 @import "../../../shared/workbench/base.css";
-/* Paper Menu: 対象だけに反応する、キーボードでも使える操作メニュー。 */
+/* Paper Menu: 紙のページのように操作を二列に割り付け、管理者向けの説明だけは両列に通す。 */
 .sop-wb.sop-paper-context {--wb-bg:#f3f6f3;--wb-surface:#e3e9e4;--wb-ink:#2e413b;--wb-muted:#5e756b;--wb-accent:#537967;--wb-line:#8aa09366;color-scheme:light;}
 .sop-wb.sop-paper-context .wb-context-target, .sop-wb.sop-paper-context .wb-context-panel {background:#f8f7f3;box-shadow:0 10px 25px #0002}
 .sop-wb.sop-paper-context .wb-context-items button::before {background:#dce3df}
@@ -36,4 +36,36 @@
 .sop-wb.sop-paper-context.sop-paper-context[data-wb-kind] .wb-context-items button[role]{min-height:36px;gap:8px;padding:5px 9px}
 .sop-wb.sop-paper-context.sop-paper-context[data-wb-kind] .wb-menu-copy strong{font-size:13px;line-height:1.45}
 @media(pointer:coarse){.sop-wb.sop-paper-context.sop-paper-context[data-wb-kind] .wb-context-items button[role]{min-height:44px}
+}
+
+/* 紙のページのように操作を二列に割り付け、管理者向けの説明だけは両列に通す。 */
+.sop-wb.sop-paper-context[data-wb-kind] {
+  .wb-context-panel.wb-context-panel { width:min(334px, calc(100vw - 20px));padding:13px;border-radius:3px }
+  @media (min-width:360px) {
+    .wb-context-items[data-wb-item-count="7"][data-wb-compact=true]:not(:has(.wb-menu-group)) {
+      display:grid; gap:5px; grid-template-columns:repeat(2,minmax(0,1fr));
+      grid-template-areas:
+        "a b"
+        "c d"
+        "e f"
+        "g g";
+      .wb-context-batch {display:contents}
+      .wb-context-separator {display:none}
+      button[role] {height:auto; min-width:0; min-height:44px; gap:5px; padding:6px; grid-template-columns:19px minmax(0,1fr) auto; text-align:start}
+      .wb-menu-copy strong {font-size:12px;line-height:1.45;text-wrap:balance}
+      .wb-menu-copy small {margin:0;line-height:1.4}
+      button[data-wb-index="0"] {grid-area:a;}
+      button[data-wb-index="1"] {grid-area:b;}
+      button[data-wb-index="2"] {grid-area:c;}
+      button[data-wb-index="3"] {grid-area:d;}
+      button[data-wb-index="4"] {grid-area:e;}
+      button[data-wb-index="5"] {grid-area:f;}
+      button[data-wb-index="6"] {grid-area:g;}
+    }
+  }
+
+  .wb-context-subject {font:italic 20px/1.4 Georgia,serif}
+  .wb-context-items button[role] {border-radius:0;border-bottom:1px solid var(--wb-line)}
+  .wb-context-items button[role]:is(:hover,:focus-visible,:focus):not([aria-disabled=true]) {box-shadow:inset 0 -2px currentColor}
+
 }

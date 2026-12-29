@@ -1,5 +1,5 @@
 @import "../../../shared/workbench/base.css";
-/* 軌道上の小さな円が選択した行を捉え、輪郭が経路の幅に伸びる。 */
+/* 左側の軌道をたどる小さな輪。項目を階段状にずらし、左端のカーブで視線を導く。 */
 .sop-wb.sop-contour-navigation.sop-contour-navigation{--nt-navigation:1;--wb-bg:#edf6fa;--wb-surface:#edf6fa;--wb-ink:#112c36;--wb-muted:#4e666e;--wb-accent:#006897;--wb-line:color-mix(in srgb,var(--wb-ink) 17%,var(--wb-bg));--wb-soft:color-mix(in srgb,var(--wb-accent) 10%,var(--wb-bg));--wb-radius:14px;width:100%;min-width:0;container-type:inline-size;color:var(--wb-ink);color-scheme:light;overflow-wrap:anywhere}
 .sop-wb.sop-contour-navigation.sop-contour-navigation .wb-art{display:none}
 .sop-wb.sop-contour-navigation.sop-contour-navigation .wb-navigation-frame{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 8px;padding:16px;min-height:0;background:var(--wb-bg);border:1px solid var(--wb-line);border-radius:18px;box-shadow:0 10px 24px #0001}
@@ -52,3 +52,15 @@
 }
 @media(prefers-reduced-motion:reduce){.sop-wb.sop-contour-navigation.sop-contour-navigation .wb-nav-desktop *{transition:none!important;translate:none!important;rotate:none!important}}
 @media(forced-colors:active){.sop-wb.sop-contour-navigation.sop-contour-navigation .wb-nav-desktop :is([aria-current=page],[data-current]){outline:2px solid Highlight;outline-offset:-3px}}
+
+/* 左側の軌道をたどる小さな輪。項目を階段状にずらし、左端のカーブで視線を導く。 */
+.sop-wb.sop-contour-navigation[data-wb-kind]:not([data-wb-layout=mobile]) {
+  @container (min-width:425px) {
+
+    .wb-navigation-frame {border-radius:12px 70px 70px 12px;padding:22px 15px 22px 20px}
+    .wb-nav-desktop > .wb-nav-list {gap:5px}
+    .wb-nav-desktop > .wb-nav-list > li:nth-child(2),.wb-nav-desktop > .wb-nav-list > li:nth-child(3) {margin-inline:22px 0}
+    .wb-nav-desktop > .wb-nav-list > li > :is(a,button) {min-height:56px}
+    .wb-nav-desktop > .wb-nav-list > li > :is(a,button):is([aria-current=page],[data-current]) {box-shadow:inset 0 0 0 1px var(--wb-accent);border-radius:40px}
+  }
+}

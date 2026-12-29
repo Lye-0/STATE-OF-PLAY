@@ -61,6 +61,18 @@ try{
       const geometry=await measure();
       assert.deepEqual(geometry.overlaps,[],`${record.id}: overlapping native targets at ${width}px`);
       assert.deepEqual(geometry.textOverflow,[],`${record.id}: labels, descriptions and shortcuts fit their real controls at ${width}px`);
+      if(record.id==='crosshair-action-context'){
+        const preview=page.locator('.wb-action-preview');
+        const buttons=page.locator('[data-menu-action]');
+        assert.equal(await preview.getAttribute('aria-hidden'),'true');
+        await buttons.first().focus();
+        await page.keyboard.press('ArrowDown');
+        assert.equal(await preview.locator('span').textContent(),await buttons.nth(1).locator('strong').textContent());
+        await buttons.nth(2).hover();
+        assert.equal(await preview.locator('span').textContent(),await buttons.nth(2).locator('strong').textContent());
+        await buttons.nth(2).click();
+        assert.equal(await preview.locator('span').textContent(),await buttons.first().locator('strong').textContent());
+      }
       if(record.id==='blueprint-file-context'){
         const panel=page.locator('.wb-context-panel');
         const box=await panel.boundingBox();

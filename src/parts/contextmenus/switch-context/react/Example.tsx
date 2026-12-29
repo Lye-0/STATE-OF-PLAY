@@ -1,9 +1,9 @@
 import React, {useState} from 'react';
 import SwitchContext, {type SwitchContextProps} from './SwitchContext';
 const initial: SwitchContextProps = {
-  "label": "ドキュメントの操作",
-  "targetLabel": "Project notes",
-  "targetDescription": "右クリック、Shift F10、または …",
+  "label": "ログの操作",
+  "targetLabel": "更新ログ",
+  "targetDescription": "公開ページの変更履歴",
   "items": [
     {
       "id": "open",

@@ -72,7 +72,7 @@
 .sop-wb.sop-crosshair-action-context.sop-crosshair-action-context .wb-context-items [aria-checked=true] .wb-menu-glyph{background:color-mix(in srgb,var(--accent) 24%,var(--paper));color:var(--ink);border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);border-radius:5px}
 .sop-wb.sop-crosshair-action-context.sop-crosshair-action-context .wb-context-separator{background:color-mix(in srgb,var(--ink) 12%,transparent);margin:6px 10px}
 .sop-wb.sop-crosshair-action-context.sop-crosshair-action-context .wb-menu-group{font-size:8px;letter-spacing:.12em}
-/* 大きい動詞を起点にした黒い活字面。細い照準が次の語の左へ移る。 */
+/* 指している操作名を大きな活字で先読みする。上下キーでも照準と見出しが切り替わる。 */
 .sop-wb.sop-crosshair-action-context.sop-crosshair-action-context .wb-context-panel{width:min(328px,calc(100vw - 20px));padding:9px;background:var(--paper);border:1px solid var(--edge);border-radius:5px;box-shadow:0 18px 46px #05081338,0 3px 8px #05081320;color:var(--ink);--paper:#161618;--ink:#f5f4ef;--muted:#bab9bf;--accent:#e5ff69;--danger:#ff9d93;--edge:color-mix(in srgb,var(--ink) 15%,var(--paper));--wb-soft:color-mix(in srgb,var(--accent) 10%,var(--paper));--wb-ink:var(--ink);--wb-muted:var(--muted);--wb-accent:var(--accent);--wb-bg:var(--paper);--wb-line:var(--edge);color-scheme:dark}
 .sop-wb.sop-crosshair-action-context.sop-crosshair-action-context{--wb-type:1--wb-response:typeset}
 .sop-wb.sop-crosshair-action-context.sop-crosshair-action-context .wb-context-subject{font:600 14px/1.35 Arial,sans-serif;letter-spacing:-.02em;color:var(--ink);padding:4px 8px 0}
@@ -89,20 +89,7 @@
 .sop-wb.sop-crosshair-action-context.sop-crosshair-action-context .wb-context-items [data-danger=true]::before{background:color-mix(in srgb,var(--danger) 10%,transparent)}
 .sop-wb.sop-crosshair-action-context.sop-crosshair-action-context .wb-context-items .wb-menu-chevron svg{transition:translate .24s}
 .sop-wb.sop-crosshair-action-context.sop-crosshair-action-context .wb-context-items button[role]:is(:focus,:hover):not([aria-disabled=true]) .wb-menu-chevron svg{translate:2px}
-@media(min-width:350px){
-.sop-wb.sop-crosshair-action-context.sop-crosshair-action-context .wb-context-items[data-wb-compact=true][data-wb-item-count="7"]:not(:has(.wb-menu-group)){display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
-.sop-wb.sop-crosshair-action-context.sop-crosshair-action-context .wb-context-items[data-wb-compact=true][data-wb-item-count="7"]:not(:has(.wb-menu-group)) .wb-context-batch{display:contents}
-.sop-wb.sop-crosshair-action-context.sop-crosshair-action-context .wb-context-items[data-wb-compact=true][data-wb-item-count="7"]:not(:has(.wb-menu-group)) .wb-context-separator{display:none}
-.sop-wb.sop-crosshair-action-context.sop-crosshair-action-context .wb-context-items[data-wb-compact=true][data-wb-item-count="7"]:not(:has(.wb-menu-group)) button[role]{grid-column:span 3;gap:5px;padding:6px;min-height:43px;grid-template-columns:20px minmax(0,1fr) auto;background:color-mix(in srgb,var(--ink) 4%,var(--paper))}
-.sop-wb.sop-crosshair-action-context.sop-crosshair-action-context .wb-context-items[data-wb-compact=true][data-wb-item-count="7"]:not(:has(.wb-menu-group)) button[role]:last-child[data-wb-index="6"]{grid-column:1/-1}
-.sop-wb.sop-crosshair-action-context.sop-crosshair-action-context .wb-context-items[data-wb-compact=true][data-wb-item-count="7"]:not(:has(.wb-menu-group)) button[role] .wb-menu-copy small{margin:0;line-height:1.35}
-.sop-wb.sop-crosshair-action-context.sop-crosshair-action-context .wb-context-items[data-wb-compact=true][data-wb-item-count="7"]:not(:has(.wb-menu-group)) button[role][data-wb-index="0"]{grid-column:1/-1;min-height:54px;padding-inline:12px;background:var(--ink);--accent:var(--paper)}
-.sop-wb.sop-crosshair-action-context.sop-crosshair-action-context .wb-context-items[data-wb-compact=true][data-wb-item-count="7"]:not(:has(.wb-menu-group)) button[role][data-wb-index="0"] :is(strong,kbd,.wb-menu-glyph){color:var(--paper)}
-.sop-wb.sop-crosshair-action-context.sop-crosshair-action-context .wb-context-items[data-wb-compact=true][data-wb-item-count="7"]:not(:has(.wb-menu-group)) button[role][data-wb-index="0"] strong{font:500 18px/1.3 Georgia,"Yu Mincho",serif}
-.sop-wb.sop-crosshair-action-context.sop-crosshair-action-context .wb-context-items[data-wb-compact=true][data-wb-item-count="7"]:not(:has(.wb-menu-group)) button[role][data-wb-index="0"]::before{background:#8883}
-.sop-wb.sop-crosshair-action-context.sop-crosshair-action-context .wb-context-items[data-wb-compact=true][data-wb-item-count="7"]:not(:has(.wb-menu-group)) button[role][data-wb-index="5"]{grid-column:span 2}
-.sop-wb.sop-crosshair-action-context.sop-crosshair-action-context .wb-context-items[data-wb-compact=true][data-wb-item-count="7"]:not(:has(.wb-menu-group)) button[role][data-wb-index="6"]:last-child{grid-column:span 4}
-}
+
 .sop-wb.sop-crosshair-action-context.sop-crosshair-action-context .wb-context-items strong{font-family:"Yu Mincho",Georgia,serif;letter-spacing:.06em}
 .sop-wb.sop-crosshair-action-context.sop-crosshair-action-context .wb-context-items button[role]:is(:focus,:hover):not([aria-disabled=true]) strong{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .sop-wb.sop-crosshair-action-context.sop-crosshair-action-context .wb-context-items button[role][aria-checked=true] .wb-menu-glyph{background:var(--accent);color:var(--paper);width:20px;height:20px;border:none}
@@ -141,9 +128,48 @@
 .sop-wb.sop-crosshair-action-context.sop-crosshair-action-context[data-wb-kind] .wb-context-target-copy{grid-column:2}
 .sop-wb.sop-crosshair-action-context.sop-crosshair-action-context[data-wb-kind] .wb-context-target-copy strong{font-size:17px}
 }
-@media(min-width:350px){
-.sop-wb.sop-crosshair-action-context.sop-crosshair-action-context .wb-context-items[data-wb-compact=true][data-wb-item-count="7"]:not(:has(.wb-menu-group)) button[role]:not([data-wb-index="0"]){background:none;border-radius:0;border-bottom:1px solid var(--edge)}
-.sop-wb.sop-crosshair-action-context.sop-crosshair-action-context .wb-context-items[data-wb-compact=true][data-wb-item-count="7"]:not(:has(.wb-menu-group)) button[role][data-wb-index="0"]{border-radius:2px;background:var(--ink);font:600 18px/1.2 monospace}
-.sop-wb.sop-crosshair-action-context.sop-crosshair-action-context .wb-context-items[data-wb-compact=true][data-wb-item-count="7"]:not(:has(.wb-menu-group)) button[role][data-wb-index="0"]::after{content:"↗";opacity:1;position:static;display:block;color:var(--paper);font-size:18px;background:none}
-.sop-wb.sop-crosshair-action-context.sop-crosshair-action-context .wb-context-items[data-wb-compact=true][data-wb-item-count="7"]:not(:has(.wb-menu-group)) button[role][data-wb-index="0"]{grid-template-columns:24px minmax(0,1fr) auto 22px}
+
+/* 指している操作名を大きな活字で先読みする。上下キーでも照準と見出しが切り替わる。 */
+.sop-wb.sop-crosshair-action-context[data-wb-kind] {
+  --wb-preview: 1;
+  .wb-context-panel { width:min(338px, calc(100vw - 20px));border-radius:0;padding:14px }
+  @media (min-width:360px) {
+    .wb-context-items[data-wb-item-count="7"][data-wb-compact=true]:not(:has(.wb-menu-group)) {
+      display:grid; gap:1px; grid-template-columns:repeat(2,minmax(0,1fr));
+      grid-template-areas:
+        "a a"
+        "b b"
+        "c c"
+        "d e"
+        "f g";
+      .wb-context-batch {display:contents}
+      .wb-context-separator {display:none}
+      button[role] {height:auto; min-width:0; min-height:44px; gap:5px; padding:6px; grid-template-columns:19px minmax(0,1fr) auto; text-align:start}
+      .wb-menu-copy strong {font-size:12px;line-height:1.45;text-wrap:balance}
+      .wb-menu-copy small {margin:0;line-height:1.4}
+      button[data-wb-index="0"] {grid-area:a;}
+      button[data-wb-index="1"] {grid-area:b;}
+      button[data-wb-index="2"] {grid-area:c;}
+      button[data-wb-index="3"] {grid-area:d;}
+      button[data-wb-index="4"] {grid-area:e;}
+      button[data-wb-index="5"] {grid-area:f;}
+      button[data-wb-index="6"] {grid-area:g;}
+    }
+  }
+  .wb-action-preview { display:flex;gap:10px;align-items:center;min-width:0;overflow:hidden;pointer-events:none;font:500 22px/1.4 Arial,sans-serif;height:68px;letter-spacing:-.05em }
+  .wb-action-preview > span { white-space:nowrap;text-overflow:ellipsis;overflow:hidden }
+  .wb-action-preview svg { width:1.3em;height:1.3em;flex:none }
+  .wb-action-preview kbd { margin-inline-start:auto;font:12px monospace }
+
+  .wb-context-items button[role] {border-radius:0;border-top:1px solid var(--edge)}
+  .wb-context-items button[role][data-wb-index="0"] {background:none;color:var(--ink)}
+  .wb-context-items button[role] .wb-menu-glyph {transition:translate .25s}
+  .wb-context-items button[role]:is(:hover,:focus-visible,:focus):not([aria-disabled=true]) .wb-menu-glyph {translate:3px 0}
+  .wb-context-panel .wb-action-preview {border-block:2px solid currentColor}
+
+}
+
+.sop-wb.sop-crosshair-action-context[data-wb-kind=contextmenus] .wb-context-target.wb-context-target {
+  grid-template-columns:minmax(0,1fr) 44px;border:0;border-block:2px solid currentColor;border-radius:0;padding:16px 14px;
+  .wb-context-object {display:none} .wb-context-target-copy {grid-column:1} .wb-context-open {grid-column:2} .wb-context-target-copy strong {font:500 clamp(21px,8cqi,38px)/1.15 Arial,sans-serif;letter-spacing:-.055em}
 }

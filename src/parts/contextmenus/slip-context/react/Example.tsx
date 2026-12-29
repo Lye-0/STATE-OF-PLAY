@@ -1,9 +1,9 @@
 import React, {useState} from 'react';
 import SlipContext, {type SlipContextProps} from './SlipContext';
 const initial: SlipContextProps = {
-  "label": "ドキュメントの操作",
-  "targetLabel": "Project notes",
-  "targetDescription": "右クリック、Shift F10、または …",
+  "label": "伝票の操作",
+  "targetLabel": "配送伝票",
+  "targetDescription": "作品の搬入記録",
   "items": [
     {
       "id": "open",

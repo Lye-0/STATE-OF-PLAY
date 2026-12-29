@@ -1,5 +1,5 @@
 @import "../../../shared/workbench/base.css";
-/* 行先を一枚のリボンに沿わせる。現在地の下だけ裏地の色がのぞく。 */
+/* 折り重なる帯で行き先を順に結ぶ。行き先に触れると次の折り目まで光が広がる。 */
 .sop-wb.sop-ribbon-header.sop-ribbon-header{--nt-navigation:1;--wb-bg:#311827;--wb-surface:#311827;--wb-ink:#fff5ee;--wb-muted:#e3c1cc;--wb-accent:#ff9dba;--wb-line:color-mix(in srgb,var(--wb-ink) 17%,var(--wb-bg));--wb-soft:color-mix(in srgb,var(--wb-accent) 10%,var(--wb-bg));--wb-radius:14px;width:100%;min-width:0;container-type:inline-size;color:var(--wb-ink);color-scheme:dark;overflow-wrap:anywhere}
 .sop-wb.sop-ribbon-header.sop-ribbon-header .wb-art{display:none}
 .sop-wb.sop-ribbon-header.sop-ribbon-header .wb-navigation-frame{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 8px;padding:16px;min-height:0;background:var(--wb-bg);border:1px solid var(--wb-line);border-radius:18px;box-shadow:0 10px 24px #0001}
@@ -48,3 +48,25 @@
 @media(prefers-reduced-motion:reduce){.sop-wb.sop-ribbon-header.sop-ribbon-header .wb-nav-desktop *{transition:none!important;translate:none!important;rotate:none!important}}
 @media(forced-colors:active){.sop-wb.sop-ribbon-header.sop-ribbon-header .wb-nav-desktop :is([aria-current=page],[data-current]){outline:2px solid Highlight;outline-offset:-3px}}
 .sop-wb.sop-ribbon-header.sop-ribbon-header .wb-nav-desktop .wb-nav-list>li>:is([aria-current=page],[data-current]){box-shadow:0 1px 4px #0002}
+
+/* 折り重なる帯で行き先を順に結ぶ。行き先に触れると次の折り目まで光が広がる。 */
+.sop-wb.sop-ribbon-header[data-wb-kind]:not([data-wb-layout=mobile]) {
+  @container (min-width:425px) {
+
+    .wb-navigation-frame {padding:15px 9px 10px;border-radius:5px}
+    .wb-nav-brand {padding-left:10px}
+    .wb-nav-desktop > .wb-nav-list {gap:0}
+    .wb-nav-desktop > .wb-nav-list > li > :is(a,button) {padding:6px 9px;font-size:13px;min-height:53px;background:var(--wb-soft);clip-path:polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%,10px 50%);border-radius:0}
+    .wb-nav-desktop > .wb-nav-list > li > :is(a,button):is([aria-current=page],[data-current]) {color:var(--wb-bg);background:var(--wb-ink)}
+    .wb-nav-desktop > .wb-nav-list > li > :is(a,button):is(:hover,:focus-visible):not([aria-current]) {background:color-mix(in srgb,var(--wb-ink) 19%,transparent)}
+    .wb-nav-desktop > .wb-nav-list > li > :is(a,button) > svg {display:none}
+    .wb-nav-desktop > .wb-nav-marker {box-shadow:none;background:transparent}
+  }
+}
+
+.sop-wb.sop-ribbon-header[data-wb-kind] {
+  .wb-nav-dialog {border-radius:6px}
+  .wb-nav-dialog > header {border-left:8px solid var(--wb-accent)}
+  .wb-nav-dialog > header button {color:inherit}
+  .wb-nav-dialog > nav > .wb-nav-list > li {border-top:0}
+}

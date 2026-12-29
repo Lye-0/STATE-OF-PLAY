@@ -1,9 +1,9 @@
 import React, {useState} from 'react';
 import OpenCornerContext, {type OpenCornerContextProps} from './OpenCornerContext';
 const initial: OpenCornerContextProps = {
-  "label": "ドキュメントの操作",
-  "targetLabel": "Project notes",
-  "targetDescription": "右クリック、Shift F10、または …",
+  "label": "構図案の操作",
+  "targetLabel": "Frame 16",
+  "targetDescription": "画角と構図の検討",
   "items": [
     {
       "id": "open",

@@ -3,7 +3,7 @@ import React from 'react';
 import {ContextView,type ContextProps} from '../../../../shared/workbench/context-view';
 import '../styles.css';
 export type { ContextProps as FoldContextProps };
-/** 紙の背を一列に通し、行を選ぶと端から薄い折り目が開く。 */
+/** 封筒のように折った紙面を三段に重ねる。開くと複製を上端の二つの角に置く。 */
 export default function FoldContext(props:ContextProps) {
  return <ContextView {...props} skin="fold-context" />;
 }

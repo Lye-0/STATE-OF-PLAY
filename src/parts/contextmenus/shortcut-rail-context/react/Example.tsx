@@ -1,9 +1,9 @@
 import React, {useState} from 'react';
 import ShortcutRailContext, {type ShortcutRailContextProps} from './ShortcutRailContext';
 const initial: ShortcutRailContextProps = {
-  "label": "ドキュメントの操作",
-  "targetLabel": "Project notes",
-  "targetDescription": "右クリック、Shift F10、または …",
+  "label": "早見表の操作",
+  "targetLabel": "操作早見表",
+  "targetDescription": "編集チーム用",
   "items": [
     {
       "id": "open",

@@ -3,7 +3,7 @@ import React from 'react';
 import {ContextView,type ContextProps} from '../../../../shared/workbench/context-view';
 import '../styles.css';
 export type { ContextProps as SwitchContextProps };
-/** 切り替えを右の独立したスイッチ列に置き、オンの面に色を留める。 */
+/** 右端の縦長の二つのスイッチで設定を確認する。操作列から独立したつまみが左右に動く。 */
 export default function SwitchContext(props:ContextProps) {
  return <ContextView {...props} skin="switch-context" />;
 }

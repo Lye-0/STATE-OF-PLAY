@@ -1,9 +1,9 @@
 import React, {useState} from 'react';
 import SoftResourceContext, {type SoftResourceContextProps} from './SoftResourceContext';
 const initial: SoftResourceContextProps = {
-  "label": "ドキュメントの操作",
-  "targetLabel": "Project notes",
-  "targetDescription": "右クリック、Shift F10、または …",
+  "label": "素材一覧の操作",
+  "targetLabel": "共有リソース",
+  "targetDescription": "公開素材の一覧",
   "items": [
     {
       "id": "open",

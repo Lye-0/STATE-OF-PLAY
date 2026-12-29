@@ -1,5 +1,5 @@
 @import "../../../shared/workbench/base.css";
-/* 小さな接点と行先を横一列にまとめる。選んだ接点だけが点灯する。 */
+/* 横一列の接点を一本の配線で結ぶ。押した接点の周囲にリングが広がり、次の接点へ通電する。 */
 .sop-wb.sop-switchplate-navigation.sop-switchplate-navigation{--nt-navigation:1;--wb-bg:#2b241f;--wb-surface:#2b241f;--wb-ink:#fff7de;--wb-muted:#d1c2ae;--wb-accent:#ffc878;--wb-line:color-mix(in srgb,var(--wb-ink) 17%,var(--wb-bg));--wb-soft:color-mix(in srgb,var(--wb-accent) 10%,var(--wb-bg));--wb-radius:14px;width:100%;min-width:0;container-type:inline-size;color:var(--wb-ink);color-scheme:dark;overflow-wrap:anywhere}
 .sop-wb.sop-switchplate-navigation.sop-switchplate-navigation .wb-art{display:none}
 .sop-wb.sop-switchplate-navigation.sop-switchplate-navigation .wb-navigation-frame{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 8px;padding:16px;min-height:0;background:var(--wb-bg);border:1px solid var(--wb-line);border-radius:18px;box-shadow:0 10px 24px #0001}
@@ -47,3 +47,19 @@
 @media(prefers-reduced-motion:reduce){.sop-wb.sop-switchplate-navigation.sop-switchplate-navigation .wb-nav-desktop *{transition:none!important;translate:none!important;rotate:none!important}}
 @media(forced-colors:active){.sop-wb.sop-switchplate-navigation.sop-switchplate-navigation .wb-nav-desktop :is([aria-current=page],[data-current]){outline:2px solid Highlight;outline-offset:-3px}}
 .sop-wb.sop-switchplate-navigation.sop-switchplate-navigation .wb-nav-desktop button>svg:last-child{display:none}
+
+/* 横一列の接点を一本の配線で結ぶ。押した接点の周囲にリングが広がり、次の接点へ通電する。 */
+.sop-wb.sop-switchplate-navigation[data-wb-kind]:not([data-wb-layout=mobile]) {
+  @container (min-width:425px) {
+
+    .wb-navigation-frame {border-radius:40px;padding:16px 19px}
+    .wb-nav-brand {padding-left:10px}
+    .wb-nav-desktop > .wb-nav-list {gap:0;background:linear-gradient(var(--wb-line),var(--wb-line)) center 19px/75% 1px no-repeat}
+    .wb-nav-desktop > .wb-nav-list > li > :is(a,button) {display:flex;flex-direction:column;gap:12px;padding:14px 2px 4px;font-size:13px}
+    .wb-nav-desktop > .wb-nav-list > li > :is(a,button)::before {content:"";width:11px;height:11px;border-radius:50%;background:var(--wb-line);outline:4px solid var(--wb-bg);transition:box-shadow .35s}
+    .wb-nav-desktop > .wb-nav-list > li > :is(a,button):is([aria-current=page],[data-current])::before {background:var(--wb-accent);box-shadow:0 0 0 7px var(--wb-accent),0 0 23px var(--wb-accent)}
+    .wb-nav-desktop > .wb-nav-list > li > :is(a,button):is(:hover,:focus-visible)::before {box-shadow:0 0 0 6px var(--wb-muted)}
+    .wb-nav-desktop > .wb-nav-list > li > :is(a,button) > svg {display:none}
+    .wb-nav-desktop > .wb-nav-marker {background:none;box-shadow:none}
+  }
+}

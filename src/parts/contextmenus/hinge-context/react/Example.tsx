@@ -1,9 +1,9 @@
 import React, {useState} from 'react';
 import HingeContext, {type HingeContextProps} from './HingeContext';
 const initial: HingeContextProps = {
-  "label": "ドキュメントの操作",
-  "targetLabel": "Project notes",
-  "targetDescription": "右クリック、Shift F10、または …",
+  "label": "断面図の操作",
+  "targetLabel": "Section A",
+  "targetDescription": "扉の金具の断面図",
   "items": [
     {
       "id": "open",

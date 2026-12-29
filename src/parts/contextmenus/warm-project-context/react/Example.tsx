@@ -1,9 +1,9 @@
 import React, {useState} from 'react';
 import WarmProjectContext, {type WarmProjectContextProps} from './WarmProjectContext';
 const initial: WarmProjectContextProps = {
-  "label": "ドキュメントの操作",
-  "targetLabel": "Project notes",
-  "targetDescription": "右クリック、Shift F10、または …",
+  "label": "進行表の操作",
+  "targetLabel": "展示プラン",
+  "targetDescription": "秋の企画展の進行表",
   "items": [
     {
       "id": "open",

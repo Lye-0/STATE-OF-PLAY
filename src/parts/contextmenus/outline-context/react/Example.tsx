@@ -1,9 +1,9 @@
 import React, {useState} from 'react';
 import OutlineContext, {type OutlineContextProps} from './OutlineContext';
 const initial: OutlineContextProps = {
-  "label": "ドキュメントの操作",
-  "targetLabel": "Project notes",
-  "targetDescription": "右クリック、Shift F10、または …",
+  "label": "仕様書の操作",
+  "targetLabel": "要件定義書",
+  "targetDescription": "申請画面の仕様",
   "items": [
     {
       "id": "open",

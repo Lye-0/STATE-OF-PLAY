@@ -1,5 +1,5 @@
 @import "../../../shared/workbench/base.css";
-/* 小さなライム色の窓が横一列の行先を滑る。名前は同じ場所に留まる。 */
+/* 細い格子の中を蛍光色の小窓が移動する。現在の区画番号を左の小さな計器に映す。 */
 .sop-wb.sop-compartment-navigation.sop-compartment-navigation{--nt-navigation:1;--wb-bg:#192423;--wb-surface:#192423;--wb-ink:#effbf5;--wb-muted:#bad1cb;--wb-accent:#76e6c3;--wb-line:color-mix(in srgb,var(--wb-ink) 17%,var(--wb-bg));--wb-soft:color-mix(in srgb,var(--wb-accent) 10%,var(--wb-bg));--wb-radius:14px;width:100%;min-width:0;container-type:inline-size;color:var(--wb-ink);color-scheme:dark;overflow-wrap:anywhere}
 .sop-wb.sop-compartment-navigation.sop-compartment-navigation .wb-art{display:none}
 .sop-wb.sop-compartment-navigation.sop-compartment-navigation .wb-navigation-frame{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 8px;padding:16px;min-height:0;background:var(--wb-bg);border:1px solid var(--wb-line);border-radius:18px;box-shadow:0 10px 24px #0001}
@@ -46,3 +46,18 @@
 @media(prefers-reduced-motion:reduce){.sop-wb.sop-compartment-navigation.sop-compartment-navigation .wb-nav-desktop *{transition:none!important;translate:none!important;rotate:none!important}}
 @media(forced-colors:active){.sop-wb.sop-compartment-navigation.sop-compartment-navigation .wb-nav-desktop :is([aria-current=page],[data-current]){outline:2px solid Highlight;outline-offset:-3px}}
 .sop-wb.sop-compartment-navigation.sop-compartment-navigation .wb-nav-desktop .wb-nav-list>li>:is([aria-current=page],[data-current]){box-shadow:0 1px 4px #0002}
+
+/* 細い格子の中を蛍光色の小窓が移動する。現在の区画番号を左の小さな計器に映す。 */
+.sop-wb.sop-compartment-navigation[data-wb-kind]:not([data-wb-layout=mobile]) {
+  @container (min-width:425px) {
+
+    .wb-navigation-frame {grid-template-columns:92px 1fr;gap:4px 12px;padding:11px;border-radius:8px}
+    .wb-nav-brand {grid-area:1/1/2/3;padding-bottom:6px}
+    .wb-navigation-frame .wb-nav-foot {grid-area:2/1;display:grid;justify-items:center;justify-content:center;gap:3px;padding:8px;background:var(--wb-soft);border-radius:6px;font:11px/1.5 monospace}
+    .wb-nav-foot::before {content:attr(data-chapter);color:var(--wb-accent);font:500 28px/1 monospace}
+    .wb-nav-desktop {grid-area:2/2}
+    .wb-nav-desktop > .wb-nav-list {grid-template-columns:1fr 1fr;gap:3px}
+    .wb-nav-desktop > .wb-nav-list > li > :is(a,button) {border:1px solid var(--wb-line);border-radius:3px}
+    .wb-nav-desktop > .wb-nav-marker {border-radius:3px}
+  }
+}

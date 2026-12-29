@@ -1,9 +1,9 @@
 import React, {useState} from 'react';
 import RailClampContext, {type RailClampContextProps} from './RailClampContext';
 const initial: RailClampContextProps = {
-  "label": "ドキュメントの操作",
-  "targetLabel": "Project notes",
-  "targetDescription": "右クリック、Shift F10、または …",
+  "label": "設計書の操作",
+  "targetLabel": "Mount 02",
+  "targetDescription": "固定具の設計書",
   "items": [
     {
       "id": "open",

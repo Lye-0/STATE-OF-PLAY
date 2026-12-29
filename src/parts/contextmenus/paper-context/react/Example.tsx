@@ -1,9 +1,9 @@
 import React, {useState} from 'react';
 import PaperContext, {type PaperContextProps} from './PaperContext';
 const initial: PaperContextProps = {
-  "label": "ドキュメントの操作",
-  "targetLabel": "Project notes",
-  "targetDescription": "右クリック、Shift F10、または …",
+  "label": "原稿の操作",
+  "targetLabel": "校正原稿",
+  "targetDescription": "第3章の初校",
   "items": [
     {
       "id": "open",

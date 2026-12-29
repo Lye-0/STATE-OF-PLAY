@@ -1,5 +1,5 @@
 @import "../../../shared/workbench/base.css";
-/* 実操作を一枚の静かな切符面へ読むメニュー。控えめな端と活字のリズムを保ち、選択は薄い陰影と短い押し応答で伝える。 */
+/* 切符を左右に分け、右の半券に移動操作を配置する。下半分は状態の確認に使う。 */
 .sop-wb.sop-ticket-context.sop-ticket-context{--paper:#eeece5;--ink:#353d3c;--muted:#5e6967;--accent:#5f7775;--edge:#b7c0ba;--danger:#a3273d;--wb-bg:var(--paper);--wb-surface:var(--paper);--wb-ink:var(--ink);--wb-muted:var(--muted);--wb-accent:var(--accent);--wb-line:var(--edge);--wb-soft:color-mix(in srgb,var(--accent) 12%,var(--paper));--wb-radius:4px;width:100%;max-width:520px;min-width:0;color:var(--ink);color-scheme:light;container-type:inline-size;isolation:isolate;overflow-wrap:anywhere}
 .sop-wb.sop-ticket-context.sop-ticket-context *,.sop-wb.sop-ticket-context.sop-ticket-context *::before,.sop-wb.sop-ticket-context.sop-ticket-context *::after{box-sizing:border-box}
 .sop-wb.sop-ticket-context.sop-ticket-context .wb-art,.sop-wb.sop-ticket-context.sop-ticket-context .wb-context-object i{display:none}
@@ -113,4 +113,37 @@
 .sop-wb.sop-ticket-context.sop-ticket-context[data-wb-kind] .wb-context-items button[role]{min-height:36px;gap:8px;padding:5px 9px}
 .sop-wb.sop-ticket-context.sop-ticket-context[data-wb-kind] .wb-menu-copy strong{font-size:13px;line-height:1.45}
 @media(pointer:coarse){.sop-wb.sop-ticket-context.sop-ticket-context[data-wb-kind] .wb-context-items button[role]{min-height:44px}
+}
+
+/* 切符を左右に分け、右の半券に移動操作を配置する。下半分は状態の確認に使う。 */
+.sop-wb.sop-ticket-context[data-wb-kind] {
+  .wb-context-panel { width:min(300px, calc(100vw - 20px));border-radius:12px;padding:10px }
+  @media (min-width:360px) {
+    .wb-context-items[data-wb-item-count="7"][data-wb-compact=true]:not(:has(.wb-menu-group)) {
+      display:grid; gap:5px; grid-template-columns:repeat(3,minmax(0,1fr));
+      grid-template-areas:
+        "a a c"
+        "b b c"
+        "d d d"
+        "e e e"
+        "f g g";
+      .wb-context-batch {display:contents}
+      .wb-context-separator {display:none}
+      button[role] {height:auto; min-width:0; min-height:44px; gap:5px; padding:6px; grid-template-columns:19px minmax(0,1fr) auto; text-align:start}
+      .wb-menu-copy strong {font-size:12px;line-height:1.45;text-wrap:balance}
+      .wb-menu-copy small {margin:0;line-height:1.4}
+      button[data-wb-index="0"] {grid-area:a;}
+      button[data-wb-index="1"] {grid-area:b;}
+      button[data-wb-index="2"] {grid-area:c; display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:5px;padding:8px 3px}
+      button[data-wb-index="3"] {grid-area:d;}
+      button[data-wb-index="4"] {grid-area:e;}
+      button[data-wb-index="5"] {grid-area:f;}
+      button[data-wb-index="6"] {grid-area:g;}
+    }
+  }
+
+  .wb-context-items button[role][aria-haspopup] {background:var(--wb-surface);border-left:1px dashed var(--wb-muted)}
+  .wb-context-subject {font:600 16px monospace}
+  .wb-context-heading {border-bottom:1px dashed var(--wb-line)}
+
 }

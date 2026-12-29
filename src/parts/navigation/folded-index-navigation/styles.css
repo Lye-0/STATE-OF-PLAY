@@ -34,3 +34,15 @@
 }
 .sop-wb.sop-folded-index-navigation.sop-folded-index-navigation[data-wb-layout=mobile] .wb-nav-desktop{display:none}
 .sop-wb.sop-folded-index-navigation.sop-folded-index-navigation[data-wb-layout=mobile] .wb-nav-mobile-open{display:inline-flex}
+
+/* 折り目を背に上下へ開いた目次。片側に番号を残し、項目名を中央の折り目に寄せる。 */
+.sop-wb.sop-folded-index-navigation[data-wb-kind]:not([data-wb-layout=mobile]) {
+  @container (min-width:425px) {
+
+    .wb-navigation-frame {border-radius:0;background:linear-gradient(90deg,transparent 45%,#0001 49.9%,#fff4 50%,transparent 56%),var(--wb-bg)}
+    .wb-navigation-frame .wb-nav-desktop > .wb-nav-list > li:nth-child(odd) > :is(a,button) {text-align:right;align-items:end;justify-content:end}
+    .wb-navigation-frame .wb-nav-desktop > .wb-nav-list > li:nth-child(odd) .wb-nav-link-copy {text-align:right}
+    .wb-navigation-frame .wb-nav-desktop > .wb-nav-list > li:nth-child(even) > :is(a,button) {text-align:left;align-items:start}
+    .wb-nav-desktop > .wb-nav-list > li > :is(a,button):is([aria-current=page],[data-current]) {box-shadow:inset 0 -2px var(--wb-accent)}
+  }
+}

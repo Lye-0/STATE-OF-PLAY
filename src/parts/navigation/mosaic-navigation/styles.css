@@ -38,3 +38,32 @@
 }
 .sop-wb.sop-mosaic-navigation.sop-mosaic-navigation[data-wb-layout=mobile] .wb-nav-desktop{display:none}
 .sop-wb.sop-mosaic-navigation.sop-mosaic-navigation[data-wb-layout=mobile] .wb-nav-mobile-open{display:inline-flex}
+
+/* 大小のタイルを一つのモザイクに組む。左に主経路を据え、右の短い経路が縦に並ぶ。 */
+.sop-wb.sop-mosaic-navigation[data-wb-kind]:not([data-wb-layout=mobile]) {
+  @container (min-width:425px) {
+
+    .wb-navigation-frame .wb-nav-desktop > .wb-nav-list:has(>li:nth-child(4):last-child) {display:grid;grid-template-columns:1fr 1.15fr;gap:7px}
+    .wb-navigation-frame .wb-nav-desktop > .wb-nav-list:has(>li:nth-child(4):last-child)>li {grid-column:2;grid-row:auto;min-height:0}
+    .wb-navigation-frame .wb-nav-desktop > .wb-nav-list:has(>li:nth-child(4):last-child)>li:first-child {grid-area:1/1/4/2}
+    .wb-nav-desktop > .wb-nav-list > li:first-child > a[data-nav] {height:100%;display:flex;flex-direction:column;align-items:start;justify-content:end}
+    .wb-nav-desktop > .wb-nav-list > li:first-child > a strong {font-size:23px}
+    .wb-nav-desktop > .wb-nav-list > li:first-child .wb-nav-link-icon svg {height:30px;width:30px}
+  }
+}
+
+/* The cover is a tile too. Keep its relief separate from the clickable face. */
+@container (min-width:425px) {
+  .sop-wb.sop-mosaic-navigation .wb-nav-desktop > .wb-nav-list:has(>li:nth-child(4):last-child) {
+    > li:first-child > a[data-nav]::after {
+      content:""; position:absolute; pointer-events:none;
+      inset:16px 16px auto auto; width:46%; aspect-ratio:1;
+      background:radial-gradient(circle at 0 100%,currentColor 69%,transparent 70%) 0 0/50% 50%;
+      opacity:.21; transform:rotate(90deg);
+      transition:transform .55s cubic-bezier(.2,.8,.2,1);
+    }
+    > li:first-child > a[data-nav]:is(:hover,:focus-visible,[aria-current])::after {transform:rotate(0)}
+    > li:not(:first-child) > :is(a,button)[data-nav],
+    > li:not(:first-child) > button[data-nav-group] {min-height:62px; padding-block:9px}
+  }
+}

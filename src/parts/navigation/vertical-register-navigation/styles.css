@@ -1,5 +1,5 @@
 @import "../../../shared/workbench/base.css";
-/* 縦の登録番号と行先を同じ高さに置く。現在地を左の黒い表題部に映す。 */
+/* 縦書きの背にブランドを通し、通し番号と行き先を一行ずつ揃える。現在の番号に黒い活字の印を置く。 */
 .sop-wb.sop-vertical-register-navigation.sop-vertical-register-navigation{--nt-navigation:1;--wb-bg:#161618;--wb-surface:#161618;--wb-ink:#f5f4ef;--wb-muted:#bab9bf;--wb-accent:#e5ff69;--wb-line:color-mix(in srgb,var(--wb-ink) 17%,var(--wb-bg));--wb-soft:color-mix(in srgb,var(--wb-accent) 10%,var(--wb-bg));--wb-radius:14px;width:100%;min-width:0;container-type:inline-size;color:var(--wb-ink);color-scheme:dark;overflow-wrap:anywhere}
 .sop-wb.sop-vertical-register-navigation.sop-vertical-register-navigation .wb-art{display:none}
 .sop-wb.sop-vertical-register-navigation.sop-vertical-register-navigation .wb-navigation-frame{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 8px;padding:16px;min-height:0;background:var(--wb-bg);border:1px solid var(--wb-line);border-radius:18px;box-shadow:0 10px 24px #0001}
@@ -65,3 +65,28 @@
 .sop-wb.sop-vertical-register-navigation.sop-vertical-register-navigation[data-nav-current-presentation=footer] .wb-nav-foot{flex-direction:column;align-items:start;justify-content:end;gap:6px}
 .sop-wb.sop-vertical-register-navigation.sop-vertical-register-navigation .wb-nav-foot::before{content:attr(data-chapter);font:italic 52px/.95 Georgia,serif;letter-spacing:-.075em;opacity:.64;font-variant-numeric:tabular-nums}
 .sop-wb.sop-vertical-register-navigation.sop-vertical-register-navigation .wb-nav-foot::before{font:500 44px/1 monospace}
+
+/* 縦書きの背にブランドを通し、通し番号と行き先を一行ずつ揃える。現在の番号に黒い活字の印を置く。 */
+.sop-wb.sop-vertical-register-navigation[data-wb-kind]:not([data-wb-layout=mobile]) {
+  @container (min-width:425px) {
+
+    .wb-navigation-frame {grid-template-columns:54px minmax(0,1fr);border-radius:0}
+    .wb-nav-brand {grid-area:1/1/3/2;writing-mode:vertical-rl;transform:rotate(180deg);padding:14px;justify-content:center}
+    .wb-navigation-frame .wb-nav-foot {grid-area:1/2;flex-direction:row;align-items:center;justify-content:space-between;padding:12px 18px;font-size:18px}
+    .wb-nav-foot::before {font:500 21px monospace}
+    .wb-nav-desktop {grid-area:2/2;border-radius:0}
+    .wb-nav-desktop > .wb-nav-list > li > :is(a,button)::before {padding:5px 7px;border-radius:4px}
+    .wb-nav-desktop > .wb-nav-list > li > :is(a,button):is([aria-current=page],[data-current])::before {color:var(--wb-bg);background:var(--wb-ink)}
+    .wb-nav-desktop > .wb-nav-marker {background:none;box-shadow:inset 0 -1px var(--wb-line)}
+  }
+}
+
+.sop-wb.sop-vertical-register-navigation[data-wb-kind] {
+  .wb-nav-dialog {border-radius:0}
+  .wb-nav-dialog > header {background:var(--wb-ink);color:var(--wb-bg)}
+  .wb-nav-dialog > header button {color:inherit}
+  .wb-nav-dialog > nav > .wb-nav-list > li {border-top:1px solid var(--wb-ink)}
+  .wb-nav-dialog > nav > .wb-nav-list {counter-reset:chapter}
+  .wb-nav-dialog > nav > .wb-nav-list > li {counter-increment:chapter}
+  .wb-nav-dialog > nav > .wb-nav-list > li > :is(a,button)::before {content:counter(chapter,decimal-leading-zero);font:14px monospace;color:var(--wb-muted)}
+}

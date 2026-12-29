@@ -72,7 +72,7 @@
 .sop-wb.sop-cut-corner-context.sop-cut-corner-context .wb-context-items [aria-checked=true] .wb-menu-glyph{background:color-mix(in srgb,var(--accent) 24%,var(--paper));color:var(--ink);border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);border-radius:5px}
 .sop-wb.sop-cut-corner-context.sop-cut-corner-context .wb-context-separator{background:color-mix(in srgb,var(--ink) 12%,transparent);margin:6px 10px}
 .sop-wb.sop-cut-corner-context.sop-cut-corner-context .wb-menu-group{font-size:8px;letter-spacing:.12em}
-/* 切り落とした角から縁の光が伸びる。一行ごとの高さを保って階層をたどる。 */
+/* 角を切った表札に文書名を掲げる。小さな操作キー三つを左に積み、設定を右側で読む。 */
 .sop-wb.sop-cut-corner-context.sop-cut-corner-context .wb-context-panel{width:min(276px,calc(100vw - 20px));padding:9px;background:var(--paper);border:1px solid var(--edge);border-radius:13px;box-shadow:0 18px 46px #05081338,0 3px 8px #05081320;color:var(--ink);--paper:#112033;--ink:#eaf4ff;--muted:#b4cbe3;--accent:#86cdff;--danger:#ff9d93;--edge:color-mix(in srgb,var(--ink) 15%,var(--paper));--wb-soft:color-mix(in srgb,var(--accent) 10%,var(--paper));--wb-ink:var(--ink);--wb-muted:var(--muted);--wb-accent:var(--accent);--wb-bg:var(--paper);--wb-line:var(--edge);color-scheme:dark}
 .sop-wb.sop-cut-corner-context.sop-cut-corner-context .wb-context-subject{font:600 14px/1.35 Arial,sans-serif;letter-spacing:-.02em;color:var(--ink);padding:4px 8px 0}
 .sop-wb.sop-cut-corner-context.sop-cut-corner-context .wb-context-heading{font:11px/1.4 Arial,sans-serif;min-height:0;margin:0 0 5px;padding:3px 8px 8px;letter-spacing:.03em;border-color:var(--edge)}
@@ -127,4 +127,41 @@
 .sop-wb.sop-cut-corner-context.sop-cut-corner-context[data-wb-kind] .wb-context-object{grid-area:1/1;scale:.82}
 .sop-wb.sop-cut-corner-context.sop-cut-corner-context[data-wb-kind] .wb-context-target-copy{grid-column:2}
 .sop-wb.sop-cut-corner-context.sop-cut-corner-context[data-wb-kind] .wb-context-target-copy strong{font-size:17px}
+}
+
+/* 角を切った表札に文書名を掲げる。小さな操作キー三つを左に積み、設定を右側で読む。 */
+.sop-wb.sop-cut-corner-context[data-wb-kind] {
+  .wb-context-panel { width:min(284px, calc(100vw - 20px));border-radius:0;padding:10px }
+  @media (min-width:360px) {
+    .wb-context-items[data-wb-item-count="7"][data-wb-compact=true]:not(:has(.wb-menu-group)) {
+      display:grid; gap:5px; grid-template-columns:repeat(3,minmax(0,1fr));
+      grid-template-areas:
+        "a b b"
+        "c d d"
+        "e f f"
+        "g g g";
+      .wb-context-batch {display:contents}
+      .wb-context-separator {display:none}
+      button[role] {height:auto; min-width:0; min-height:44px; gap:5px; padding:6px; grid-template-columns:19px minmax(0,1fr) auto; text-align:start}
+      .wb-menu-copy strong {font-size:12px;line-height:1.45;text-wrap:balance}
+      .wb-menu-copy small {margin:0;line-height:1.4}
+      button[data-wb-index="0"] {grid-area:a; display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:5px;padding:8px 3px}
+      button[data-wb-index="1"] {grid-area:b;}
+      button[data-wb-index="2"] {grid-area:c; display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:5px;padding:8px 3px}
+      button[data-wb-index="3"] {grid-area:d;}
+      button[data-wb-index="4"] {grid-area:e; display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:5px;padding:8px 3px}
+      button[data-wb-index="5"] {grid-area:f;}
+      button[data-wb-index="6"] {grid-area:g;}
+    }
+  }
+
+  .wb-context-subject {font:600 17px/1.4 monospace;letter-spacing:-.03em;padding:8px;background:var(--wb-soft);clip-path:polygon(0 0,95% 0,100% 42%,100% 100%,0 100%)}
+  .wb-context-items button[role] {border-radius:0;border-left:2px solid var(--edge)}
+  .wb-context-items button[role]:is(:hover,:focus-visible,:focus):not([aria-disabled=true]) {border-left-color:var(--accent);background:var(--wb-soft)}
+
+}
+
+.sop-wb.sop-cut-corner-context[data-wb-kind=contextmenus] .wb-context-target.wb-context-target {
+  border-radius:0;clip-path:polygon(0 0,calc(100% - 25px) 0,100% 25px,100% 100%,0 100%);
+  .wb-context-object {border-right:1px solid currentColor}
 }

@@ -1,9 +1,9 @@
 import React, {useState} from 'react';
 import CutCornerContext, {type CutCornerContextProps} from './CutCornerContext';
 const initial: CutCornerContextProps = {
-  "label": "ドキュメントの操作",
-  "targetLabel": "Project notes",
-  "targetDescription": "右クリック、Shift F10、または …",
+  "label": "図面の操作",
+  "targetLabel": "AX–06",
+  "targetDescription": "外装パネルの加工図",
   "items": [
     {
       "id": "open",
