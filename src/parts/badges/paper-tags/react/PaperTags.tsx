@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "paper-tags",
   "kind": "badges",
   "variant": "paper",
-  "label": "小さな情報に、個性を。",
+  "label": "選んだ資料",
   "description": "",
   "defaultValue": [
     "ready"
@@ -18,30 +18,28 @@ const config: FoundationConfig = {
   "items": [
     {
       "value": "design",
-      "label": "Design",
-      "badge": "8",
+      "label": "仕様",
       "icon": "spark"
     },
     {
       "value": "motion",
-      "label": "Motion",
-      "badge": "4",
+      "label": "記録",
       "icon": "clock"
     },
     {
       "value": "ready",
-      "label": "Ready",
+      "label": "日報",
       "icon": "check"
     },
     {
       "value": "review",
-      "label": "Review",
+      "label": "月報",
       "icon": "info"
     }
   ]
 };
 export type PaperTagsProps = FoundationProps;
-/** Paper Tags: Bタイプ。元の外観と、ネイティブ操作を保つ独立したDOM領域。 */
+/** 削除キーに余白を確保した資料リスト。 */
 export default forwardRef<HTMLDivElement, PaperTagsProps>(function PaperTags(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBadges} mountContent={mountBadges}/>;
 });

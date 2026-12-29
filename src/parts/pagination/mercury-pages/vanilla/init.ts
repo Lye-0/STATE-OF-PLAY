@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "mercury-pages",
   "kind": "pagination",
   "variant": "mercury",
-  "label": "コレクションをめくる",
+  "label": "水銀標本",
   "description": "",
   "defaultValue": 4,
   "totalPages": 12

@@ -8,38 +8,38 @@ const config: FoundationConfig = {
   "id": "looped-route-trail",
   "kind": "breadcrumbs",
   "variant": "essential",
-  "label": "あなたが、いまいる場所。",
+  "label": "回遊路",
   "description": "",
   "defaultValue": null,
   "items": [
     {
       "value": "home",
-      "label": "Home",
+      "label": "庭園",
       "href": "#home"
     },
     {
       "value": "library",
-      "label": "Library",
+      "label": "桜園",
       "href": "#library"
     },
     {
       "value": "objects",
-      "label": "Objects",
+      "label": "小径",
       "href": "#objects"
     },
     {
       "value": "materials",
-      "label": "Materials",
+      "label": "中庭",
       "href": "#materials"
     },
     {
       "value": "paper",
-      "label": "Paper"
+      "label": "水辺"
     }
   ]
 };
 export type LoopedRouteTrailProps = FoundationProps;
-/** 階層を保持する輪が隣の輪へ連なり、最後の環で現在地を示すパンくず。 */
+/** つながる輪の内側にリンクを置く。 */
 export default forwardRef<HTMLDivElement, LoopedRouteTrailProps>(function LoopedRouteTrail(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBreadcrumbs} mountContent={mountBreadcrumbs}/>;
 });

@@ -4,33 +4,33 @@ const config: FoundationConfig = {
   "id": "perforated-path-trail",
   "kind": "breadcrumbs",
   "variant": "essential",
-  "label": "あなたが、いまいる場所。",
+  "label": "配送記録",
   "description": "",
   "defaultValue": null,
   "items": [
     {
       "value": "home",
-      "label": "Home",
+      "label": "発送",
       "href": "#home"
     },
     {
       "value": "library",
-      "label": "Library",
+      "label": "国内",
       "href": "#library"
     },
     {
       "value": "objects",
-      "label": "Objects",
+      "label": "中継",
       "href": "#objects"
     },
     {
       "value": "materials",
-      "label": "Materials",
+      "label": "青森",
       "href": "#materials"
     },
     {
       "value": "paper",
-      "label": "Paper"
+      "label": "八戸"
     }
   ]
 };

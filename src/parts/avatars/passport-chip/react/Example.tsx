@@ -6,21 +6,21 @@ const initial: PassportChipProps = {
       "id": "sora",
       "name": "Sora Mori",
       "initials": "SM",
-      "subtitle": "Design",
+      "subtitle": "Crew",
       "status": "online"
     },
     {
       "id": "rin",
       "name": "Rin Aoki",
       "initials": "RA",
-      "subtitle": "Engineering",
+      "subtitle": "Crew",
       "status": "away"
     },
     {
       "id": "nao",
       "name": "Nao Ueda",
       "initials": "NU",
-      "subtitle": "Research",
+      "subtitle": "Pilot",
       "status": "offline"
     }
   ],

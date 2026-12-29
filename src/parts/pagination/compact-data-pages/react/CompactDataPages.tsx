@@ -8,14 +8,14 @@ const config: FoundationConfig = {
   "id": "compact-data-pages",
   "kind": "pagination",
   "variant": "essential",
-  "label": "コレクションをめくる",
+  "label": "検索結果",
   "description": "",
   "defaultValue": 4,
   "totalPages": 12,
   "paginationLayout": "anchored"
 };
 export type CompactDataPagesProps = FoundationProps;
-/** 狭幅でも各ページの操作幅を34px以上に保ち、必要に応じて行を折り返す。 */
+/** 総数を右寄せにして一覧の下端に添える。 */
 export default forwardRef<HTMLDivElement, CompactDataPagesProps>(function CompactDataPages(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderPagination} mountContent={mountPagination}/>;
 });

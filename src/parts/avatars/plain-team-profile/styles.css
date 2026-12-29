@@ -1,13 +1,14 @@
 @import "../../../shared/signature/avatar.css";
-/* Plain Team Profile — チーム一覧向けの基本的な丸型。 */
-.sop-sig.sop-plain-team-profile {--sg-bg:#f7f2e8;--sg-ink:#353d45;--sg-muted:#46515d;--sg-a:#3d5b7c;--sg-line:#bbb5a9;--sg-soft:#e9e4d9;--sg-radius:6px;background:#f7f2e8;color-scheme:light;border-radius:5px}.sop-sig.sop-plain-team-profile .sg-art{pointer-events:none}.sop-sig.sop-plain-team-profile .sg-portrait{width:58px;height:58px}.sop-sig.sop-plain-team-profile .sg-portrait-picture{background:#7b8a9b;box-shadow:none}.sop-sig.sop-plain-team-profile .sg-avatar-stage{min-height:160px;padding:22px 10px}
-.sop-sig.sop-plain-team-profile{max-width:100%}.sop-sig.sop-plain-team-profile,.sop-sig.sop-plain-team-profile *{box-sizing:border-box}.sop-sig.sop-plain-team-profile :is(button,input,textarea,a){min-width:0}
-.sop-sig.sop-plain-team-profile:focus-visible,.sop-sig.sop-plain-team-profile :is(button,input,textarea,a,[tabindex]):focus-visible{outline:2px solid var(--sop-focus,#719ad4);outline-offset:3px}
-@media(prefers-reduced-motion:reduce){.sop-sig.sop-plain-team-profile,.sop-sig.sop-plain-team-profile *,.sop-sig.sop-plain-team-profile::before,.sop-sig.sop-plain-team-profile::after,.sop-sig.sop-plain-team-profile *::before,.sop-sig.sop-plain-team-profile *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-.sop-sig.sop-plain-team-profile[data-sop-paused] *,.sop-sig.sop-plain-team-profile[data-paused=true] *,.sop-sig.sop-plain-team-profile[data-motion-running=false] *,.sop-sig.sop-plain-team-profile[data-wb-paused=true] *{animation-play-state:paused!important}
-@media(forced-colors:active){.sop-sig.sop-plain-team-profile{color:CanvasText;background:Canvas;border:1px solid CanvasText;box-shadow:none}.sop-sig.sop-plain-team-profile :is(button,input,textarea,select,a){color:ButtonText;border-color:ButtonText;box-shadow:none}}
-/* Style review refinement */
-/* 人物名・イニシャル・操作領域を固定し、肖像の輪郭だけでhoverを示す。 */
-.sop-sig.sop-plain-team-profile.sop-plain-team-profile .sg-person:is(:hover,:focus-visible) .sg-portrait{transform:none}.sop-sig.sop-plain-team-profile.sop-plain-team-profile .sg-portrait-ring{transition:border-color .24s,box-shadow .24s}.sop-sig.sop-plain-team-profile.sop-plain-team-profile .sg-person:is(:hover,:focus-visible) .sg-portrait-ring{border-color:var(--sg-a);box-shadow:0 0 0 3px color-mix(in srgb,var(--sg-a) 12%,transparent)}
+@import "../../../shared/signature/portrait-set.css";
 
-@media(forced-colors:active){.sop-sig.sop-plain-team-profile.sop-plain-team-profile{--paper:Canvas;--ink:CanvasText;--muted:CanvasText;--accent:Highlight;--edge:ButtonText;--ff-ink:CanvasText;--ff-muted:CanvasText;--sg-bg:Canvas;--sg-ink:CanvasText;--sg-muted:CanvasText;--sg-a:Highlight;--wb-bg:Canvas;--wb-ink:CanvasText;--wb-muted:CanvasText;--wb-accent:Highlight;color:CanvasText;background:Canvas;border-color:ButtonText;box-shadow:none}.sop-sig.sop-plain-team-profile.sop-plain-team-profile :is(button,input,textarea,select,a){color:ButtonText;border-color:ButtonText;box-shadow:none}.sop-sig.sop-plain-team-profile.sop-plain-team-profile :is(button,input,textarea,select,a):focus-visible{outline-color:Highlight}.sop-sig.sop-plain-team-profile.sop-plain-team-profile :is([aria-current=page],[aria-selected=true],[data-selected=true]){color:HighlightText;background:Highlight;border-color:Highlight}}
+/* 役割と氏名を一緒に読める簡素な横並び。 */
+.sop-sig.sop-plain-team-profile.sop-plain-team-profile[data-sg-kind] {
+  --paper:#faf9f5; --ink:#232427; --muted:#62615e; --accent:#232427;
+  --edge:color-mix(in srgb,var(--ink) 20%,var(--paper)); --shade:color-mix(in srgb,var(--ink) 6%,var(--paper)); --wash:color-mix(in srgb,var(--accent) 16%,var(--paper));
+  --sg-bg:var(--paper); --sg-ink:var(--ink); --sg-muted:var(--muted); --sg-a:var(--accent); --sg-line:var(--edge);
+  width:100%;max-width:var(--width,420px);container-type:inline-size;color:var(--ink);background:var(--paper);border-radius:var(--radius,16px);padding:var(--pad,18px);overflow-wrap:anywhere;
+  --size:44px;--letter:16px Georgia;--pad:10px;
+  .sg-person[data-selected=true] .sg-person-name {text-decoration:underline;text-underline-offset:4px}
+  @media(prefers-reduced-motion:reduce){*::before,*::after,* {transition:none!important;animation:none!important}}
+  @media(forced-colors:active){:is([aria-current],[data-selected=true]) {outline:2px solid Highlight;outline-offset:-2px}}
+}

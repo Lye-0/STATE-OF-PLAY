@@ -4,33 +4,33 @@ const config: FoundationConfig = {
   "id": "ledger-margin-trail",
   "kind": "breadcrumbs",
   "variant": "essential",
-  "label": "あなたが、いまいる場所。",
+  "label": "資産台帳",
   "description": "",
   "defaultValue": null,
   "items": [
     {
       "value": "home",
-      "label": "Home",
+      "label": "台帳",
       "href": "#home"
     },
     {
       "value": "library",
-      "label": "Library",
+      "label": "備品",
       "href": "#library"
     },
     {
       "value": "objects",
-      "label": "Objects",
+      "label": "関東",
       "href": "#objects"
     },
     {
       "value": "materials",
-      "label": "Materials",
+      "label": "新宿",
       "href": "#materials"
     },
     {
       "value": "paper",
-      "label": "Paper"
+      "label": "Studio 04"
     }
   ]
 };

@@ -4,9 +4,10 @@ const config: FoundationConfig = {
   "id": "soft-pages",
   "kind": "pagination",
   "variant": "soft",
-  "label": "コレクションをめくる",
+  "label": "ページ",
   "description": "",
   "defaultValue": 4,
-  "totalPages": 12
+  "totalPages": 12,
+  "paginationLayout": "anchored"
 };
 export function init(element: HTMLElement, options: FoundationOptions = {}) { return mountPagination(element, config, options); }

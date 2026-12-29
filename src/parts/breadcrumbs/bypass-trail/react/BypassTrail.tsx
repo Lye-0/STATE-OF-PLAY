@@ -8,38 +8,38 @@ const config: FoundationConfig = {
   "id": "bypass-trail",
   "kind": "breadcrumbs",
   "variant": "essential",
-  "label": "あなたが、いまいる場所。",
+  "label": "迂回路",
   "description": "",
   "defaultValue": null,
   "items": [
     {
       "value": "home",
-      "label": "Home",
+      "label": "起点",
       "href": "#home"
     },
     {
       "value": "library",
-      "label": "Library",
+      "label": "中央",
       "href": "#library"
     },
     {
       "value": "objects",
-      "label": "Objects",
+      "label": "東門",
       "href": "#objects"
     },
     {
       "value": "materials",
-      "label": "Materials",
+      "label": "南口",
       "href": "#materials"
     },
     {
       "value": "paper",
-      "label": "Paper"
+      "label": "港"
     }
   ]
 };
 export type BypassTrailProps = FoundationProps;
-/** Bypass Trail: Aタイプ。元の外観と、ネイティブ操作を保つ独立したDOM領域。 */
+/** 折り畳んだ区間を線路の上へ持ち上げ、展開中は色が反転する。 */
 export default forwardRef<HTMLDivElement, BypassTrailProps>(function BypassTrail(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBreadcrumbs} mountContent={mountBreadcrumbs}/>;
 });

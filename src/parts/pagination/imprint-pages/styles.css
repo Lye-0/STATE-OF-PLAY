@@ -1,30 +1,18 @@
 @import "../../../shared/foundation/base.css";
-/* すべての頁を囲む四角枠をやめ、現在の番号だけが紙へ浅く押された丸い印になる。 */
+@import "../../../shared/foundation/page-strip.css";
 
-.sop-foundation.sop-imprint-pages{--ff-accent:#667453;--ff-ink:#36442f;--ff-muted:#59664e;--ff-panel:#e1e2ce;--ff-base:#d5dbc1;--ff-line:#8d9b77;color-scheme:light;background:#e1e2ce;padding:19px;border-radius:3px;box-shadow:inset 0 1px #f3f1e3}
-.sop-foundation.sop-imprint-pages .ff-pages{background:none;border:0;border-block:1px solid #a8b29288;border-radius:0;padding:13px 0;gap:6px;flex-wrap:wrap}
-.sop-foundation.sop-imprint-pages .ff-pages button,.sop-foundation.sop-imprint-pages .ff-pages a{border:1px solid transparent;background:none;border-radius:50%;min-height:36px;min-width:32px;font:14px/1.2 Georgia,serif;box-shadow:none;padding:8px;color:#4b5c3c;transform:none}
-.sop-foundation.sop-imprint-pages .ff-pages [aria-current]{background:#c5cdaa;color:#2b4227;border-color:#879a70;outline:0;box-shadow:inset 1px 2px 3px #65794b44,0 1px #ffffed}
-.sop-foundation.sop-imprint-pages .ff-pages button:hover,.sop-foundation.sop-imprint-pages .ff-pages a:hover{background:#cfd6b7;transform:none}
-.sop-foundation.sop-imprint-pages :is([data-sg-error],[data-upload-error],[data-danger=true]){color:#8a3f46}
-
-.sop-foundation.sop-imprint-pages:focus-visible,.sop-foundation.sop-imprint-pages :is(button,a,input,textarea,select):focus-visible{outline:2px solid var(--sop-focus,#b8dacb);outline-offset:3px}
-@media(prefers-reduced-motion:reduce){.sop-foundation.sop-imprint-pages,.sop-foundation.sop-imprint-pages *,.sop-foundation.sop-imprint-pages::before,.sop-foundation.sop-imprint-pages::after,.sop-foundation.sop-imprint-pages *::before,.sop-foundation.sop-imprint-pages *::after{transition:none!important;animation:none!important}}
-.sop-foundation.sop-imprint-pages[data-sop-paused] *,.sop-foundation.sop-imprint-pages[data-paused=true] *,.sop-foundation.sop-imprint-pages[data-wb-paused=true] *{animation-play-state:paused!important;transition:none!important}
-@media(forced-colors:active){.sop-foundation.sop-imprint-pages{color:CanvasText;background:Canvas;border:1px solid CanvasText;box-shadow:none}.sop-foundation.sop-imprint-pages :is(button,input,a):focus-visible{outline:2px solid Highlight}.sop-foundation.sop-imprint-pages::before,.sop-foundation.sop-imprint-pages::after{forced-color-adjust:auto}}
-
-/* Per-part density and material state; real labels and targets remain stable. */
-.sop-foundation.sop-imprint-pages.sop-imprint-pages{padding:14px}
-.sop-foundation.sop-imprint-pages.sop-imprint-pages .ff-pages{padding-block:10px;gap:6px}
-.sop-foundation.sop-imprint-pages.sop-imprint-pages .ff-pages :is(button,a){font-size:13px;min-width:36px;min-height:42px}
-.sop-foundation.sop-imprint-pages.sop-imprint-pages .ff-pages [aria-current=page]{font-weight:700;box-shadow:inset 1px 3px 4px #65794b66,0 1px #ffffed;border:2px solid #879a70}
-.sop-foundation.sop-imprint-pages.sop-imprint-pages .ff-page-info{margin-top:6px}
-.sop-foundation.sop-imprint-pages.sop-imprint-pages .ff-page-info strong{font-size:20px}
-
-/* Keep both step controls beside a readable, independently scrolling number window. */
-.sop-foundation.sop-imprint-pages.sop-imprint-pages .ff-pages[data-layout=anchored]{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:6px;align-items:center;min-width:0}
-.sop-foundation.sop-imprint-pages.sop-imprint-pages .ff-pages[data-layout=anchored]>.ff-page-window{display:flex;gap:6px;min-width:0;overflow:auto;overscroll-behavior-x:contain;padding:5px 4px;scrollbar-width:thin}
-.sop-foundation.sop-imprint-pages.sop-imprint-pages .ff-pages[data-layout=anchored]>:is(button,a){width:44px;height:44px;min-width:44px;padding:0}
-.sop-foundation.sop-imprint-pages.sop-imprint-pages .ff-page-window :is(button,a){flex:0 0 auto;min-width:44px;height:44px;padding:8px}
-.sop-foundation.sop-imprint-pages.sop-imprint-pages .ff-page-window .ff-ellipsis{flex:0 0 12px;align-self:center}
-.sop-foundation.sop-imprint-pages.sop-imprint-pages .ff-page-window :is(button,a){width:50px;height:50px;min-width:50px;border-radius:50%;padding:0;display:grid;place-items:center}
+/* 現在番号を二重丸で刻印。候補は細い囲みで示す。 */
+.sop-foundation.sop-imprint-pages.sop-imprint-pages[data-foundation] {
+  --paper:#f6f1e5; --ink:#27251f; --muted:#685f50; --accent:#9d3016;
+  --edge:color-mix(in srgb,var(--ink) 20%,var(--paper)); --shade:color-mix(in srgb,var(--ink) 6%,var(--paper)); --wash:color-mix(in srgb,var(--accent) 16%,var(--paper));
+  --ff-base:var(--paper); --ff-ink:var(--ink); --ff-muted:var(--muted); --ff-accent:var(--accent); --ff-line:var(--edge);
+  .ff-heading {font:600 14px/1.4 Arial,sans-serif;letter-spacing:0;margin:0 0 15px}
+  .ff-eyebrow {display:none}
+  width:100%;max-width:var(--width,420px);container-type:inline-size;color:var(--ink);background:var(--paper);border-radius:var(--radius,16px);padding:var(--pad,18px);overflow-wrap:anywhere;
+  --radius:1px;--type:Georgia;--key:50%;
+  .ff-page-window [aria-current=page] {color:var(--accent);background:none;border:3px double;rotate:-9deg}
+  .ff-page-window [data-page]:hover {outline:1px solid var(--accent)}
+  .ff-page-info {--folio:18px;--rail:1px}
+  @media(prefers-reduced-motion:reduce){*::before,*::after,* {transition:none!important;animation:none!important}}
+  @media(forced-colors:active){:is([aria-current],[data-selected=true]) {outline:2px solid Highlight;outline-offset:-2px}}
+}

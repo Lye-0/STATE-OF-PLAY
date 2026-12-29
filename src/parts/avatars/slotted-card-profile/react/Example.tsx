@@ -6,21 +6,21 @@ const initial: SlottedCardProfileProps = {
       "id": "sora",
       "name": "Sora Mori",
       "initials": "SM",
-      "subtitle": "Design",
+      "subtitle": "Desk A",
       "status": "online"
     },
     {
       "id": "rin",
       "name": "Rin Aoki",
       "initials": "RA",
-      "subtitle": "Engineering",
+      "subtitle": "Desk B",
       "status": "away"
     },
     {
       "id": "nao",
       "name": "Nao Ueda",
       "initials": "NU",
-      "subtitle": "Research",
+      "subtitle": "Desk C",
       "status": "offline"
     }
   ],

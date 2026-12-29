@@ -6,21 +6,21 @@ const initial: BookplateProfileProps = {
       "id": "sora",
       "name": "Sora Mori",
       "initials": "SM",
-      "subtitle": "Design",
+      "subtitle": "監修",
       "status": "online"
     },
     {
       "id": "rin",
       "name": "Rin Aoki",
       "initials": "RA",
-      "subtitle": "Engineering",
+      "subtitle": "著者",
       "status": "away"
     },
     {
       "id": "nao",
       "name": "Nao Ueda",
       "initials": "NU",
-      "subtitle": "Research",
+      "subtitle": "翻訳",
       "status": "offline"
     }
   ],

@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "bookbinding-tags",
   "kind": "badges",
   "variant": "essential",
-  "label": "小さな情報に、個性を。",
+  "label": "索引紙",
   "description": "",
   "defaultValue": [
     "ready"
@@ -18,30 +18,32 @@ const config: FoundationConfig = {
   "items": [
     {
       "value": "design",
-      "label": "Design",
-      "badge": "8",
+      "label": "目次",
+      "badge": "1",
       "icon": "spark"
     },
     {
       "value": "motion",
-      "label": "Motion",
-      "badge": "4",
+      "label": "本文",
+      "badge": "24",
       "icon": "clock"
     },
     {
       "value": "ready",
-      "label": "Ready",
-      "icon": "check"
+      "label": "写真",
+      "icon": "check",
+      "badge": "10"
     },
     {
       "value": "review",
-      "label": "Review",
-      "icon": "info"
+      "label": "注釈",
+      "icon": "info",
+      "badge": "3"
     }
   ]
 };
 export type BookbindingTagsProps = FoundationProps;
-/** 短い綴じ糸が紙片の端を留める、ラベルと件数を一緒に読めるタグ。 */
+/** 索引の耳を揃え、選んだ紙に朱の見出しを挟む。 */
 export default forwardRef<HTMLDivElement, BookbindingTagsProps>(function BookbindingTags(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBadges} mountContent={mountBadges}/>;
 });

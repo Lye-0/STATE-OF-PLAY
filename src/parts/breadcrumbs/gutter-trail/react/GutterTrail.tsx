@@ -8,38 +8,38 @@ const config: FoundationConfig = {
   "id": "gutter-trail",
   "kind": "breadcrumbs",
   "variant": "essential",
-  "label": "あなたが、いまいる場所。",
+  "label": "余白の研究",
   "description": "",
   "defaultValue": null,
   "items": [
     {
       "value": "home",
-      "label": "Home",
+      "label": "研究室",
       "href": "#home"
     },
     {
       "value": "library",
-      "label": "Library",
+      "label": "図案",
       "href": "#library"
     },
     {
       "value": "objects",
-      "label": "Objects",
+      "label": "設計",
       "href": "#objects"
     },
     {
       "value": "materials",
-      "label": "Materials",
+      "label": "組版",
       "href": "#materials"
     },
     {
       "value": "paper",
-      "label": "Paper"
+      "label": "余白"
     }
   ]
 };
 export type GutterTrailProps = FoundationProps;
-/** 外縁だけに浅い溝を残し、連続する経路と現在地を読みやすくしたパンくず。 */
+/** 面の左端を背に見立て、階層に合わせて字下げする。 */
 export default forwardRef<HTMLDivElement, GutterTrailProps>(function GutterTrail(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBreadcrumbs} mountContent={mountBreadcrumbs}/>;
 });

@@ -4,33 +4,33 @@ const config: FoundationConfig = {
   "id": "label-stack-trail",
   "kind": "breadcrumbs",
   "variant": "essential",
-  "label": "あなたが、いまいる場所。",
+  "label": "ラベル台帳",
   "description": "",
   "defaultValue": null,
   "items": [
     {
       "value": "home",
-      "label": "Home",
+      "label": "Stock",
       "href": "#home"
     },
     {
       "value": "library",
-      "label": "Library",
+      "label": "A1",
       "href": "#library"
     },
     {
       "value": "objects",
-      "label": "Objects",
+      "label": "棚",
       "href": "#objects"
     },
     {
       "value": "materials",
-      "label": "Materials",
+      "label": "04",
       "href": "#materials"
     },
     {
       "value": "paper",
-      "label": "Paper"
+      "label": "Parts"
     }
   ]
 };

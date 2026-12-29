@@ -8,38 +8,38 @@ const config: FoundationConfig = {
   "id": "station-label-trail",
   "kind": "breadcrumbs",
   "variant": "essential",
-  "label": "あなたが、いまいる場所。",
+  "label": "駅名標",
   "description": "",
   "defaultValue": null,
   "items": [
     {
       "value": "home",
-      "label": "Home",
+      "label": "西口",
       "href": "#home"
     },
     {
       "value": "library",
-      "label": "Library",
+      "label": "乗換",
       "href": "#library"
     },
     {
       "value": "objects",
-      "label": "Objects",
+      "label": "橋",
       "href": "#objects"
     },
     {
       "value": "materials",
-      "label": "Materials",
+      "label": "南線",
       "href": "#materials"
     },
     {
       "value": "paper",
-      "label": "Paper"
+      "label": "終点"
     }
   ]
 };
 export type StationLabelTrailProps = FoundationProps;
-/** 細い案内線と小さな駅名板で、経路の終着を読み取るパンくず。 */
+/** ターミナル駅の名前を経路の下に掲げる。 */
 export default forwardRef<HTMLDivElement, StationLabelTrailProps>(function StationLabelTrail(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBreadcrumbs} mountContent={mountBreadcrumbs}/>;
 });

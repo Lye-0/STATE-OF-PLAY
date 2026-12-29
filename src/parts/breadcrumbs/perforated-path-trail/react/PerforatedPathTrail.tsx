@@ -8,38 +8,38 @@ const config: FoundationConfig = {
   "id": "perforated-path-trail",
   "kind": "breadcrumbs",
   "variant": "essential",
-  "label": "あなたが、いまいる場所。",
+  "label": "配送記録",
   "description": "",
   "defaultValue": null,
   "items": [
     {
       "value": "home",
-      "label": "Home",
+      "label": "発送",
       "href": "#home"
     },
     {
       "value": "library",
-      "label": "Library",
+      "label": "国内",
       "href": "#library"
     },
     {
       "value": "objects",
-      "label": "Objects",
+      "label": "中継",
       "href": "#objects"
     },
     {
       "value": "materials",
-      "label": "Materials",
+      "label": "青森",
       "href": "#materials"
     },
     {
       "value": "paper",
-      "label": "Paper"
+      "label": "八戸"
     }
   ]
 };
 export type PerforatedPathTrailProps = FoundationProps;
-/** ミシン目で隣の階層を区切る、細いチケット状のパンくず。 */
+/** ミシン目で区切る経路と別刷りの宛先。 */
 export default forwardRef<HTMLDivElement, PerforatedPathTrailProps>(function PerforatedPathTrail(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBreadcrumbs} mountContent={mountBreadcrumbs}/>;
 });

@@ -8,38 +8,38 @@ const config: FoundationConfig = {
   "id": "branch-trail",
   "kind": "breadcrumbs",
   "variant": "essential",
-  "label": "あなたが、いまいる場所。",
+  "label": "ソース管理",
   "description": "",
   "defaultValue": null,
   "items": [
     {
       "value": "home",
-      "label": "Home",
+      "label": "main",
       "href": "#home"
     },
     {
       "value": "library",
-      "label": "Library",
+      "label": "public",
       "href": "#library"
     },
     {
       "value": "objects",
-      "label": "Objects",
+      "label": "app",
       "href": "#objects"
     },
     {
       "value": "materials",
-      "label": "Materials",
+      "label": "src",
       "href": "#materials"
     },
     {
       "value": "paper",
-      "label": "Paper"
+      "label": "index.ts"
     }
   ]
 };
 export type BranchTrailProps = FoundationProps;
-/** 細い幹から分かれる短い横枝で階層を示す、余白を抑えた樹状パンくず。 */
+/** フォルダの親子を罫線で示し、現在のファイルを固定幅の活字で読む。 */
 export default forwardRef<HTMLDivElement, BranchTrailProps>(function BranchTrail(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBreadcrumbs} mountContent={mountBreadcrumbs}/>;
 });

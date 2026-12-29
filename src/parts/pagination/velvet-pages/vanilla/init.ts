@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "velvet-pages",
   "kind": "pagination",
   "variant": "velvet",
-  "label": "コレクションをめくる",
+  "label": "夜の記録",
   "description": "",
   "defaultValue": 4,
   "totalPages": 12

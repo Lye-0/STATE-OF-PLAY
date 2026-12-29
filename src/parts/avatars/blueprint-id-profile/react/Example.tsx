@@ -6,21 +6,21 @@ const initial: BlueprintIdProfileProps = {
       "id": "sora",
       "name": "Sora Mori",
       "initials": "SM",
-      "subtitle": "Design",
+      "subtitle": "CAD",
       "status": "online"
     },
     {
       "id": "rin",
       "name": "Rin Aoki",
       "initials": "RA",
-      "subtitle": "Engineering",
+      "subtitle": "設計",
       "status": "away"
     },
     {
       "id": "nao",
       "name": "Nao Ueda",
       "initials": "NU",
-      "subtitle": "Research",
+      "subtitle": "積算",
       "status": "offline"
     }
   ],

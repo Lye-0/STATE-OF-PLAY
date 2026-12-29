@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "console-pages",
   "kind": "pagination",
   "variant": "essential",
-  "label": "コレクションをめくる",
+  "label": "端末ログ",
   "description": "",
   "defaultValue": 4,
   "totalPages": 12,

@@ -1,9 +1,6 @@
 # Count Chip Tag
 
-タグ名と件数を細い仕切りで分けた、検索や絞込み向けのチップ。
-
-
-タグ名と件数を細い仕切りで分けた、検索や絞込み向けのチップ。onAction(value)で削除を通知します。controlledではitemsを親から更新してください。
+件数を独立した右端の数字で比較。onAction(value)で削除を通知します。controlledではitemsを親から更新してください。
 
 ## 組み込み
 

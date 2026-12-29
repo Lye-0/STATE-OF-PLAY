@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "drafting-note-tags",
   "kind": "badges",
   "variant": "essential",
-  "label": "小さな情報に、個性を。",
+  "label": "寸法注記",
   "description": "",
   "defaultValue": [
     "ready"
@@ -18,30 +18,28 @@ const config: FoundationConfig = {
   "items": [
     {
       "value": "design",
-      "label": "Design",
-      "badge": "8",
+      "label": "mm",
       "icon": "spark"
     },
     {
       "value": "motion",
-      "label": "Motion",
-      "badge": "4",
+      "label": "cm",
       "icon": "clock"
     },
     {
       "value": "ready",
-      "label": "Ready",
+      "label": "pt",
       "icon": "check"
     },
     {
       "value": "review",
-      "label": "Review",
+      "label": "px",
       "icon": "info"
     }
   ]
 };
 export type DraftingNoteTagsProps = FoundationProps;
-/** 外縁の細い製図線と小さな注記面で、文字を主役にしたタグ。 */
+/** 製図の引き出し線のように、下罫の終端を小さな点で止める。 */
 export default forwardRef<HTMLDivElement, DraftingNoteTagsProps>(function DraftingNoteTags(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBadges} mountContent={mountBadges}/>;
 });

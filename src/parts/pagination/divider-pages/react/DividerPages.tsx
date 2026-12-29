@@ -8,13 +8,14 @@ const config: FoundationConfig = {
   "id": "divider-pages",
   "kind": "pagination",
   "variant": "essential",
-  "label": "コレクションをめくる",
+  "label": "記録一覧",
   "description": "",
   "defaultValue": 4,
-  "totalPages": 12
+  "totalPages": 12,
+  "paginationLayout": "anchored"
 };
 export type DividerPagesProps = FoundationProps;
-/** Divider Pages: Bタイプ。元の外観と、ネイティブ操作を保つ独立したDOM領域。 */
+/** 罫線だけで隣の番号と区切る。 */
 export default forwardRef<HTMLDivElement, DividerPagesProps>(function DividerPages(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderPagination} mountContent={mountPagination}/>;
 });

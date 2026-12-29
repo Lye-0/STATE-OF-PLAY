@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "essential-trail",
   "kind": "breadcrumbs",
   "variant": "essential",
-  "label": "あなたが、いまいる場所。",
+  "label": "パンくず",
   "description": "",
   "defaultValue": null,
   "items": [
@@ -19,27 +19,27 @@ const config: FoundationConfig = {
     },
     {
       "value": "library",
-      "label": "Library",
+      "label": "開発",
       "href": "#library"
     },
     {
       "value": "objects",
-      "label": "Objects",
+      "label": "構成",
       "href": "#objects"
     },
     {
       "value": "materials",
-      "label": "Materials",
+      "label": "API",
       "href": "#materials"
     },
     {
       "value": "paper",
-      "label": "Paper"
+      "label": "認証"
     }
   ]
 };
 export type EssentialTrailProps = FoundationProps;
-/** Essential Trail: Bタイプ。元の外観と、ネイティブ操作を保つ独立したDOM領域。 */
+/** 文字と斜線を残し、頻繁な上位移動に絞る。 */
 export default forwardRef<HTMLDivElement, EssentialTrailProps>(function EssentialTrail(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBreadcrumbs} mountContent={mountBreadcrumbs}/>;
 });

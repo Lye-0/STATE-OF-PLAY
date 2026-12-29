@@ -1,4 +1,4 @@
-import {createCore,heading,syncHeading,q,escape,svg,asStrings,uniqueId,makeOverlay,type FoundationConfig,type FoundationOptions,type FoundationController,type FoundationValue} from './core.ts';
+import {createCore,heading,syncHeading,q,escape,svg,asStrings,uniqueId, breadcrumbKeys,makeOverlay,type FoundationConfig,type FoundationOptions,type FoundationController,type FoundationValue} from './core.ts';
 export function pageItems(page:number,total:number):(number|'…')[]{const count=Math.max(1,Math.floor(total)),current=Math.min(count,Math.max(1,Math.floor(page)));if(count<=7)return Array.from({length:count},(_,i)=>i+1);const visible=new Set([1,count,current-1,current,current+1]);if(current<=3)[2,3,4,5].forEach(v=>visible.add(v));if(current>=count-2)[count-4,count-3,count-2,count-1].forEach(v=>visible.add(v));const sorted=[...visible].filter(n=>n>=1&&n<=count).sort((a,b)=>a-b),result:(number|'…')[]=[];sorted.forEach((n,i)=>{if(i&&n-sorted[i-1]>1)result.push('…');result.push(n);});return result;}
 export function renderPagination(o:FoundationOptions):string{return heading(o)+`<nav class="ff-pages" data-pages aria-label="${escape(o.label??'ページ切り替え')}"></nav><div class="ff-page-info" data-page-info></div>`;}
 export function mountPagination(root:HTMLElement,config:FoundationConfig,options:FoundationOptions={}):FoundationController {
@@ -12,9 +12,28 @@ export function mountPagination(root:HTMLElement,config:FoundationConfig,options
   const delta=r.width>right-left?(getComputedStyle(strip).direction==='rtl'?r.right-right:r.left-left):r.left<left?r.left-left:r.right>right?r.right-right:0;
   if(Math.abs(delta)>.5)strip.scrollBy({left:delta/scale,behavior:'instant'});
  };
+ let lastPage:number|undefined;
+ const info=q(root,'[data-page-info]');
+ const seek=document.createElement('input');
+ seek.type='range';seek.className='ff-page-seek';seek.min='1';
+ seek.setAttribute('aria-label','ページへ移動');
+ const display=(page:number,total:number)=>{
+  info.style.setProperty('--position',String(total>1?(page-1)/(total-1):0));
+  info.querySelector('strong')!.textContent=String(page).padStart(2,'0');
+ };
+ c.on(seek,'input',()=>display(seek.valueAsNumber,Number(seek.max)));
+ c.on(seek,'change',()=>{
+  if(!seek.disabled&&seek.isConnected&&Number(c.data)!==seek.valueAsNumber)c.send(seek.valueAsNumber);
+ });
+ c.cleanup(()=>seek.remove());
+ c.on(seek,'pointercancel',()=>{seek.value=String(c.data);display(Number(c.data),Number(seek.max));});
  c.on(nav,'focusin',revealPage);
  const pageObserver=typeof ResizeObserver==='undefined'?null:new ResizeObserver(revealPage);pageObserver?.observe(nav);c.cleanup(()=>pageObserver?.disconnect());
  c.sync=()=>{syncHeading(c);const o=c.options,total=Math.max(1,Math.floor(o.totalPages??12)),page=Number(c.data);
+  if(page!==lastPage){
+   nav.dataset.travel=lastPage===undefined?'initial':page>lastPage?'next':'prev';
+   lastPage=page;
+  }
   const control=(n:number,label:string,body:string,disabled=false)=>o.hrefForPage?`<a ${disabled||o.disabled||o.readOnly?'aria-disabled="true"':`href="${escape(o.hrefForPage(n))}"`} data-page="${n}" aria-label="${escape(label)}" ${n===page&&label===`ページ ${n}`?'aria-current="page"':''}>${body}</a>`:`<button type="button" data-page="${n}" aria-label="${escape(label)}" ${disabled||o.disabled?'disabled':''} ${n===page&&label===`ページ ${n}`?'aria-current="page"':''}>${body}</button>`;
   const focused=nav.contains(document.activeElement)?document.activeElement?.getAttribute('aria-label'):null;
   const items=pageItems(page,total).map(item=>item==='…'?'<span class="ff-ellipsis" aria-hidden="true">…</span>':control(item,`ページ ${item}`,String(item).padStart(2,'0'))).join('');
@@ -25,7 +44,13 @@ export function mountPagination(root:HTMLElement,config:FoundationConfig,options
    target?.focus({preventScroll:true});
   }
   revealPage();
-  q(root,'[data-page-info]').innerHTML=`<strong>${String(page).padStart(2,'0')}</strong><span>/ ${total} PAGES</span>`;
+  if(!info.querySelector('strong'))info.innerHTML='<strong></strong><span></span>';
+  display(page,total);
+  info.querySelector('span')!.textContent='/ '+total+' PAGES';
+  if(o.pageScrubber&&!o.hrefForPage&&total>1){
+   seek.max=String(total);seek.value=String(page);seek.disabled=!!(o.disabled||o.readOnly);
+   if(seek.parentElement!==info)info.append(seek);
+  }else seek.remove();
  };
  c.on(nav,'click',event=>{const e=event as MouseEvent,el=(e.target as Element).closest<HTMLElement>('[data-page]');if(!el)return;if(el.getAttribute('aria-disabled')==='true'||c.options.disabled||c.options.readOnly){e.preventDefault();return;}if(el.tagName==='A'&&(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0))return;if(el.tagName!=='A')c.send(Number(el.dataset.page));else c.options.onDataChange?.(Number(el.dataset.page));});c.sync('initial');return c;
 }
@@ -37,7 +62,8 @@ export function mountBreadcrumbs(root:HTMLElement,config:FoundationConfig,option
   list.innerHTML=items.map((_,i)=>collapse&&i>0&&i<items.length-2?i===1?`<li><button class="ff-crumb-more" type="button" data-crumb-more aria-controls="${panel.id}" aria-label="途中の階層を表示" aria-expanded="false" ${c.options.disabled?'disabled':''}>…</button></li>`:'':`<li>${i===0?svg('home'):''}${link(i)}</li>`).join('');
   panel.innerHTML=collapse?items.slice(1,-2).map((_,i)=>link(i+1)).join(''):'';
  };
- c.on(list,'click',event=>{const button=(event.target as Element).closest<HTMLElement>('[data-crumb-more]');if(button){if(!overlay)overlay=makeOverlay(c,panel,button);if(overlay.open)overlay.hide();else{overlay.show();panel.querySelector<HTMLElement>('a')?.focus();}}const link=(event.target as Element).closest('a[aria-disabled="true"]');if(link)event.preventDefault();});
+ breadcrumbKeys(c,panel);
+  c.on(list,'click',event=>{const button=(event.target as Element).closest<HTMLElement>('[data-crumb-more]');if(button){if(!overlay)overlay=makeOverlay(c,panel,button);if(overlay.open)overlay.hide();else{overlay.show();panel.querySelector<HTMLElement>('a[href]')?.focus({preventScroll:true});}}const link=(event.target as Element).closest('a[aria-disabled="true"]');if(link)event.preventDefault();});
  c.on(document,'pointerdown',event=>{if(overlay?.open&&!root.contains(event.target as Node))overlay.hide();},{capture:true});
  c.on(root,'focusout',event=>{
   clearTimeout(focusTimer);const next=(event as FocusEvent).relatedTarget;
@@ -63,7 +89,7 @@ export function mountBadges(root:HTMLElement,config:FoundationConfig,options:Fou
   for(const item of items){
    let row=rows.get(item.value);
    if(!row){const tag=document.createElement('span'),copy=document.createElement('span');tag.className='ff-tag';row={tag,copy,label:null,input:null,badge:null,remove:null};tag.append(copy);rows.set(item.value,row);}
-   const {tag,copy}=row;tag.dataset.selected=String(asStrings(c.data).includes(item.value));
+   const {tag,copy}=row;tag.dataset.tagDisabled=String(!!(o.disabled||item.disabled));tag.dataset.selected=String(asStrings(c.data).includes(item.value));
    if(o.selectable&&!row.input){row.label=document.createElement('label');row.input=document.createElement('input');row.input.type='checkbox';row.input.dataset.tagSelect=item.value;row.label.append(row.input,copy);tag.prepend(row.label);}
    else if(!o.selectable&&row.input){tag.prepend(copy);row.label!.remove();row.label=null;row.input=null;}
    if(row.input){const input=row.input;input.value=item.value;input.checked=asStrings(c.data).includes(item.value);input.disabled=!!(o.disabled||item.disabled);input.setAttribute('aria-readonly',String(!!o.readOnly));if(o.name)input.name=o.name;else input.removeAttribute('name');}
@@ -73,7 +99,9 @@ export function mountBadges(root:HTMLElement,config:FoundationConfig,options:Fou
    // Keep existing inputs connected on value updates: native focus and label identity survive.
    const next:Element|null=previous?previous.nextElementSibling:body.firstElementChild;if(next!==tag)body.insertBefore(tag,next);previous=tag;
   }
-  q(root,'[data-tags-hint]').textContent=o.removable?'×からタグを取り除けます。':o.selectable?'複数のタグを選択できます。':'状態を、ひと目で。';
+  const hint=q(root,'[data-tags-hint]');
+  hint.textContent=!items.length?'タグはありません':o.selectable?`${asStrings(c.data).length} 選択 / ${items.length} タグ`:o.removable?`${items.length} タグ · × で削除`:'';
+  hint.style.setProperty('--portion',String(items.length?asStrings(c.data).length/items.length:0));
  };
  c.on(body,'change',event=>{const input=event.target;if(input instanceof HTMLInputElement&&input.dataset.tagSelect!==undefined){if(c.options.disabled||c.options.readOnly||input.disabled){c.sync('value');return;}const values=asStrings(c.data);c.send(input.checked?[...values,input.dataset.tagSelect]:values.filter(v=>v!==input.dataset.tagSelect));}});
  c.on(body,'click',event=>{

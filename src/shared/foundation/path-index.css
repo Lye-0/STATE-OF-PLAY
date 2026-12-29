@@ -1,0 +1,22 @@
+.sop-foundation[data-foundation=breadcrumbs]:where(:not([class*="sop-lgc-"]):has(.ff-breadcrumb:not(.wf-trail))) {
+  .ff-breadcrumb {background:none;padding:0;border:none}
+  ol {gap:6px;align-items:stretch;counter-reset:level}
+  li {max-width:100%;font:500 14px/1.4 var(--type,Arial),sans-serif;gap:4px;counter-increment:level;position:relative}
+  li:not(:last-child)::after {content:var(--divide,'/');opacity:.8;color:var(--muted)}
+  li>svg {flex:none;width:16px;height:16px}
+  li :is(a,button,[aria-current]) {border:0;display:flex;align-items:center;justify-content:center;min-height:40px;padding:5px 8px;border-radius:var(--key,6px);color:var(--ink);background:var(--tile,transparent);transition:background .22s,color .22s,box-shadow .25s;position:relative}
+  .ff-crumb-more {min-width:40px;font:600 16px Arial;background:var(--shade)}
+  li [aria-current],.ff-crumb-more[aria-expanded=true] {color:var(--paper);background:var(--accent)}
+  li :is(a,button):is(:focus-visible,:hover):not([aria-expanded=true]) {background:var(--wash);color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+  .ff-crumb-menu {min-width:min(210px,85vw);max-width:min(320px,90vw);padding:6px;background:var(--paper);border:1px solid var(--edge);border-radius:var(--key,12px);box-shadow:0 14px 42px #0003;counter-reset:path;scrollbar-width:thin;scrollbar-color:var(--accent) transparent}
+  .ff-crumb-menu a {display:flex;align-items:center;gap:12px;color:var(--ink);font-size:14px;min-height:42px;padding:8px;overflow-wrap:anywhere;border-radius:var(--key,6px);transition:background .18s;counter-increment:path}
+  .ff-crumb-menu a::before {content:counter(path,decimal-leading-zero);font:11px monospace;color:var(--muted)}
+  .ff-crumb-menu a:is(:hover,:focus-visible){background:var(--wash)}
+  @container(width < 330px){li {font-size:13px}li :is(a,button,[aria-current]) {padding-inline:5px}ol {gap:4px}}
+}
+@media(prefers-reduced-motion:no-preference){
+  .sop-foundation[data-foundation=breadcrumbs]:not([data-paused=true]) .ff-crumb-menu:popover-open {
+    animation:ff-open-path .19s ease-out;
+  }
+}
+@keyframes ff-open-path {from{opacity:0;clip-path:inset(0 0 12% 0 round 6px)}to{opacity:1;clip-path:inset(0)}}

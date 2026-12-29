@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "aurora-tags",
   "kind": "badges",
   "variant": "aurora",
-  "label": "小さな情報に、個性を。",
+  "label": "波長",
   "description": "",
   "defaultValue": [
     "ready"
@@ -18,21 +18,19 @@ const config: FoundationConfig = {
   "items": [
     {
       "value": "design",
-      "label": "Design",
-      "badge": "8"
+      "label": "Blue"
     },
     {
       "value": "motion",
-      "label": "Motion",
-      "badge": "4"
+      "label": "Aqua"
     },
     {
       "value": "ready",
-      "label": "Ready"
+      "label": "UV"
     },
     {
       "value": "review",
-      "label": "Review"
+      "label": "IR"
     }
   ]
 };

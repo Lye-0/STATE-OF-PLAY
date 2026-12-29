@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "warm-book-pages",
   "kind": "pagination",
   "variant": "essential",
-  "label": "コレクションをめくる",
+  "label": "読書ページ",
   "description": "",
   "defaultValue": 4,
   "totalPages": 12,

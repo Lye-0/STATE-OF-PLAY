@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "blueprint-tags",
   "kind": "badges",
   "variant": "blueprint",
-  "label": "小さな情報に、個性を。",
+  "label": "設計レイヤー",
   "description": "",
   "defaultValue": [
     "ready"
@@ -14,21 +14,19 @@ const config: FoundationConfig = {
   "items": [
     {
       "value": "design",
-      "label": "Design",
-      "badge": "8"
+      "label": "平面"
     },
     {
       "value": "motion",
-      "label": "Motion",
-      "badge": "4"
+      "label": "立面"
     },
     {
       "value": "ready",
-      "label": "Ready"
+      "label": "寸法"
     },
     {
       "value": "review",
-      "label": "Review"
+      "label": "補助"
     }
   ]
 };

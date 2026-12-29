@@ -8,38 +8,38 @@ const config: FoundationConfig = {
   "id": "plain-location-trail",
   "kind": "breadcrumbs",
   "variant": "essential",
-  "label": "あなたが、いまいる場所。",
+  "label": "現在地",
   "description": "",
   "defaultValue": null,
   "items": [
     {
       "value": "home",
-      "label": "Home",
+      "label": "一覧",
       "href": "#home"
     },
     {
       "value": "library",
-      "label": "Library",
+      "label": "設計",
       "href": "#library"
     },
     {
       "value": "objects",
-      "label": "Objects",
+      "label": "図面",
       "href": "#objects"
     },
     {
       "value": "materials",
-      "label": "Materials",
+      "label": "平面",
       "href": "#materials"
     },
     {
       "value": "paper",
-      "label": "Paper"
+      "label": "北側"
     }
   ]
 };
 export type PlainLocationTrailProps = FoundationProps;
-/** Plain Location Trail: Bタイプ。元の外観と、ネイティブ操作を保つ独立したDOM領域。 */
+/** 余分な装飾を省き、矢印で読む方向を示す。 */
 export default forwardRef<HTMLDivElement, PlainLocationTrailProps>(function PlainLocationTrail(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBreadcrumbs} mountContent={mountBreadcrumbs}/>;
 });

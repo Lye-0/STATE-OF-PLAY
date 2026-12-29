@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "warm-category-tags",
   "kind": "badges",
   "variant": "essential",
-  "label": "小さな情報に、個性を。",
+  "label": "記事分類",
   "description": "",
   "defaultValue": [
     "ready"
@@ -18,30 +18,28 @@ const config: FoundationConfig = {
   "items": [
     {
       "value": "design",
-      "label": "Design",
-      "badge": "8",
+      "label": "文化",
       "icon": "spark"
     },
     {
       "value": "motion",
-      "label": "Motion",
-      "badge": "4",
+      "label": "生活",
       "icon": "clock"
     },
     {
       "value": "ready",
-      "label": "Ready",
+      "label": "科学",
       "icon": "check"
     },
     {
       "value": "review",
-      "label": "Review",
+      "label": "旅",
       "icon": "info"
     }
   ]
 };
 export type WarmCategoryTagsProps = FoundationProps;
-/** 温かいセリフ体のラベルと件数を同じ行で読む、分類用のタグ。 */
+/** 見出しの下に控えめな分類を置き、本文の読み順を守る。 */
 export default forwardRef<HTMLDivElement, WarmCategoryTagsProps>(function WarmCategoryTags(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBadges} mountContent={mountBadges}/>;
 });

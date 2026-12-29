@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "stitched-index-pages",
   "kind": "pagination",
   "variant": "essential",
-  "label": "コレクションをめくる",
+  "label": "縫製見本",
   "description": "",
   "defaultValue": 4,
   "totalPages": 12,

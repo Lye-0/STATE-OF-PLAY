@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "nixie-tags",
   "kind": "badges",
   "variant": "nixie",
-  "label": "小さな情報に、個性を。",
+  "label": "稼働状態",
   "description": "",
   "defaultValue": [
     "ready"
@@ -14,21 +14,19 @@ const config: FoundationConfig = {
   "items": [
     {
       "value": "design",
-      "label": "Design",
-      "badge": "8"
+      "label": "CPU"
     },
     {
       "value": "motion",
-      "label": "Motion",
-      "badge": "4"
+      "label": "GPU"
     },
     {
       "value": "ready",
-      "label": "Ready"
+      "label": "RAM"
     },
     {
       "value": "review",
-      "label": "Review"
+      "label": "IO"
     }
   ]
 };

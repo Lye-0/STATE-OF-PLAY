@@ -1,9 +1,6 @@
 # Soft Topic Tags
 
-話題を丸いチップでまとめる。
-
-
-話題を丸いチップでまとめる。onAction(value)で削除を通知します。controlledではitemsを親から更新してください。
+興味のあるテーマを穏やかな色の面で選択。onAction(value)で削除を通知します。controlledではitemsを親から更新してください。
 
 ## 組み込み
 

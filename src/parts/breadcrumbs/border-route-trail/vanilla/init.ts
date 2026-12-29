@@ -4,33 +4,33 @@ const config: FoundationConfig = {
   "id": "border-route-trail",
   "kind": "breadcrumbs",
   "variant": "essential",
-  "label": "あなたが、いまいる場所。",
+  "label": "サイトマップ",
   "description": "",
   "defaultValue": null,
   "items": [
     {
       "value": "home",
-      "label": "Home",
+      "label": "Index",
       "href": "#home"
     },
     {
       "value": "library",
-      "label": "Library",
+      "label": "Studio",
       "href": "#library"
     },
     {
       "value": "objects",
-      "label": "Objects",
+      "label": "日本",
       "href": "#objects"
     },
     {
       "value": "materials",
-      "label": "Materials",
+      "label": "Tokyo",
       "href": "#materials"
     },
     {
       "value": "paper",
-      "label": "Paper"
+      "label": "Team"
     }
   ]
 };

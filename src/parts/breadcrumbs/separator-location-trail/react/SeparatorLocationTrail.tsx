@@ -8,38 +8,38 @@ const config: FoundationConfig = {
   "id": "separator-location-trail",
   "kind": "breadcrumbs",
   "variant": "essential",
-  "label": "あなたが、いまいる場所。",
+  "label": "環境設定",
   "description": "",
   "defaultValue": null,
   "items": [
     {
       "value": "home",
-      "label": "Home",
+      "label": "設定",
       "href": "#home"
     },
     {
       "value": "library",
-      "label": "Library",
+      "label": "個人",
       "href": "#library"
     },
     {
       "value": "objects",
-      "label": "Objects",
+      "label": "認証",
       "href": "#objects"
     },
     {
       "value": "materials",
-      "label": "Materials",
+      "label": "管理",
       "href": "#materials"
     },
     {
       "value": "paper",
-      "label": "Paper"
+      "label": "鍵"
     }
   ]
 };
 export type SeparatorLocationTrailProps = FoundationProps;
-/** Separator Location Trail: Bタイプ。元の外観と、ネイティブ操作を保つ独立したDOM領域。 */
+/** 設定の区切りに細い縦線を使う。 */
 export default forwardRef<HTMLDivElement, SeparatorLocationTrailProps>(function SeparatorLocationTrail(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBreadcrumbs} mountContent={mountBreadcrumbs}/>;
 });

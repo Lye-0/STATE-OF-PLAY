@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "outline-tags",
   "kind": "badges",
   "variant": "outline",
-  "label": "小さな情報に、個性を。",
+  "label": "公開範囲",
   "description": "",
   "defaultValue": [
     "ready"
@@ -18,30 +18,28 @@ const config: FoundationConfig = {
   "items": [
     {
       "value": "design",
-      "label": "Design",
-      "badge": "8",
+      "label": "自分",
       "icon": "spark"
     },
     {
       "value": "motion",
-      "label": "Motion",
-      "badge": "4",
+      "label": "社内",
       "icon": "clock"
     },
     {
       "value": "ready",
-      "label": "Ready",
+      "label": "社外",
       "icon": "check"
     },
     {
       "value": "review",
-      "label": "Review",
+      "label": "全体",
       "icon": "info"
     }
   ]
 };
 export type OutlineTagsProps = FoundationProps;
-/** Outline Tags: Bタイプ。元の外観と、ネイティブ操作を保つ独立したDOM領域。 */
+/** 暗い画面でも境界と状態が分かる細い枠。 */
 export default forwardRef<HTMLDivElement, OutlineTagsProps>(function OutlineTags(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBadges} mountContent={mountBadges}/>;
 });

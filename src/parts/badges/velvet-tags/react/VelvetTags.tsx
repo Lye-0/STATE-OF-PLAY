@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "velvet-tags",
   "kind": "badges",
   "variant": "velvet",
-  "label": "小さな情報に、個性を。",
+  "label": "生地見本",
   "description": "",
   "defaultValue": [
     "ready"
@@ -18,21 +18,19 @@ const config: FoundationConfig = {
   "items": [
     {
       "value": "design",
-      "label": "Design",
-      "badge": "8"
+      "label": "深紅"
     },
     {
       "value": "motion",
-      "label": "Motion",
-      "badge": "4"
+      "label": "藍"
     },
     {
       "value": "ready",
-      "label": "Ready"
+      "label": "藤"
     },
     {
       "value": "review",
-      "label": "Review"
+      "label": "墨"
     }
   ]
 };

@@ -4,33 +4,33 @@ const config: FoundationConfig = {
   "id": "rail-stop-trail",
   "kind": "breadcrumbs",
   "variant": "essential",
-  "label": "あなたが、いまいる場所。",
+  "label": "停留所",
   "description": "",
   "defaultValue": null,
   "items": [
     {
       "value": "home",
-      "label": "Home",
+      "label": "起点",
       "href": "#home"
     },
     {
       "value": "library",
-      "label": "Library",
+      "label": "一区",
       "href": "#library"
     },
     {
       "value": "objects",
-      "label": "Objects",
+      "label": "二区",
       "href": "#objects"
     },
     {
       "value": "materials",
-      "label": "Materials",
+      "label": "西口",
       "href": "#materials"
     },
     {
       "value": "paper",
-      "label": "Paper"
+      "label": "中央"
     }
   ]
 };

@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "coin-stack-pages",
   "kind": "pagination",
   "variant": "essential",
-  "label": "コレクションをめくる",
+  "label": "収集品",
   "description": "",
   "defaultValue": 4,
   "totalPages": 12,

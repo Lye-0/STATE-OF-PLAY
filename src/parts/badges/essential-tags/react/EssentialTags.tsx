@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "essential-tags",
   "kind": "badges",
   "variant": "essential",
-  "label": "小さな情報に、個性を。",
+  "label": "対象",
   "description": "",
   "defaultValue": [
     "ready"
@@ -18,30 +18,32 @@ const config: FoundationConfig = {
   "items": [
     {
       "value": "design",
-      "label": "Design",
-      "badge": "8",
+      "label": "個人",
+      "badge": "4",
       "icon": "spark"
     },
     {
       "value": "motion",
-      "label": "Motion",
-      "badge": "4",
+      "label": "法人",
+      "badge": "8",
       "icon": "clock"
     },
     {
       "value": "ready",
-      "label": "Ready",
-      "icon": "check"
+      "label": "学生",
+      "icon": "check",
+      "badge": "2"
     },
     {
       "value": "review",
-      "label": "Review",
-      "icon": "info"
+      "label": "公共",
+      "icon": "info",
+      "badge": "1"
     }
   ]
 };
 export type EssentialTagsProps = FoundationProps;
-/** Essential Tags: Bタイプ。元の外観と、ネイティブ操作を保つ独立したDOM領域。 */
+/** 複数の対象を選び、件数と選択状態を分けて読める。 */
 export default forwardRef<HTMLDivElement, EssentialTagsProps>(function EssentialTags(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBadges} mountContent={mountBadges}/>;
 });

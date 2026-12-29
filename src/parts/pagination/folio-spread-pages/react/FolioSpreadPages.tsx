@@ -8,13 +8,14 @@ const config: FoundationConfig = {
   "id": "folio-spread-pages",
   "kind": "pagination",
   "variant": "essential",
-  "label": "コレクションをめくる",
+  "label": "見開き",
   "description": "",
   "defaultValue": 4,
-  "totalPages": 12
+  "totalPages": 12,
+  "paginationLayout": "anchored"
 };
 export type FolioSpreadPagesProps = FoundationProps;
-/** Folio Spread Pages: Aタイプ。元の外観と、ネイティブ操作を保つ独立したDOM領域。 */
+/** 左右の紙面をまたぐ中央の綴じと大きなノンブル。 */
 export default forwardRef<HTMLDivElement, FolioSpreadPagesProps>(function FolioSpreadPages(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderPagination} mountContent={mountPagination}/>;
 });

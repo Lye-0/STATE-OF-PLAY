@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "letterpress-tags",
   "kind": "badges",
   "variant": "essential",
-  "label": "小さな情報に、個性を。",
+  "label": "活字箱",
   "description": "",
   "defaultValue": [
     "ready"
@@ -18,30 +18,28 @@ const config: FoundationConfig = {
   "items": [
     {
       "value": "design",
-      "label": "Design",
-      "badge": "8",
+      "label": "Aa",
       "icon": "spark"
     },
     {
       "value": "motion",
-      "label": "Motion",
-      "badge": "4",
+      "label": "Bb",
       "icon": "clock"
     },
     {
       "value": "ready",
-      "label": "Ready",
+      "label": "Cc",
       "icon": "check"
     },
     {
       "value": "review",
-      "label": "Review",
+      "label": "Dd",
       "icon": "info"
     }
   ]
 };
 export type LetterpressTagsProps = FoundationProps;
-/** セリフ体の活字と薄い紙端で、小さな分類を読みやすく示すタグ。 */
+/** 太い欧文と細い数字を隣り合わせ、印刷のように反転。 */
 export default forwardRef<HTMLDivElement, LetterpressTagsProps>(function LetterpressTags(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBadges} mountContent={mountBadges}/>;
 });

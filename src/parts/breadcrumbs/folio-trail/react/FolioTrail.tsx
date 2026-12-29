@@ -8,33 +8,33 @@ const config: FoundationConfig = {
   "id": "folio-trail",
   "kind": "breadcrumbs",
   "variant": "folio",
-  "label": "あなたが、いまいる場所。",
+  "label": "書誌",
   "description": "",
   "defaultValue": null,
   "items": [
     {
       "value": "home",
-      "label": "Home",
+      "label": "書庫",
       "href": "#home"
     },
     {
       "value": "library",
-      "label": "Library",
+      "label": "人文",
       "href": "#library"
     },
     {
       "value": "objects",
-      "label": "Objects",
+      "label": "思想",
       "href": "#objects"
     },
     {
       "value": "materials",
-      "label": "Materials",
+      "label": "批評",
       "href": "#materials"
     },
     {
       "value": "paper",
-      "label": "Paper"
+      "label": "美学"
     }
   ]
 };

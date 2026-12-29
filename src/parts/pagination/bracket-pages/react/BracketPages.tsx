@@ -8,13 +8,14 @@ const config: FoundationConfig = {
   "id": "bracket-pages",
   "kind": "pagination",
   "variant": "essential",
-  "label": "コレクションをめくる",
+  "label": "選集",
   "description": "",
   "defaultValue": 4,
-  "totalPages": 12
+  "totalPages": 12,
+  "paginationLayout": "anchored"
 };
 export type BracketPagesProps = FoundationProps;
-/** Bracket Pages: Aタイプ。元の外観と、ネイティブ操作を保つ独立したDOM領域。 */
+/** 二つの角括弧で番号列を囲う。選択番号だけに上下の線が寄る。 */
 export default forwardRef<HTMLDivElement, BracketPagesProps>(function BracketPages(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderPagination} mountContent={mountPagination}/>;
 });

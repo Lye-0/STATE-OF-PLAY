@@ -4,33 +4,33 @@ const config: FoundationConfig = {
   "id": "vertical-location-trail",
   "kind": "breadcrumbs",
   "variant": "essential",
-  "label": "あなたが、いまいる場所。",
+  "label": "階層",
   "description": "",
   "defaultValue": null,
   "items": [
     {
       "value": "home",
-      "label": "Home",
+      "label": "共有",
       "href": "#home"
     },
     {
       "value": "library",
-      "label": "Library",
+      "label": "部署",
       "href": "#library"
     },
     {
       "value": "objects",
-      "label": "Objects",
+      "label": "営業",
       "href": "#objects"
     },
     {
       "value": "materials",
-      "label": "Materials",
+      "label": "支店",
       "href": "#materials"
     },
     {
       "value": "paper",
-      "label": "Paper"
+      "label": "資料"
     }
   ]
 };

@@ -4,33 +4,33 @@ const config: FoundationConfig = {
   "id": "prism-trail",
   "kind": "breadcrumbs",
   "variant": "prism",
-  "label": "あなたが、いまいる場所。",
+  "label": "光学系",
   "description": "",
   "defaultValue": null,
   "items": [
     {
       "value": "home",
-      "label": "Home",
+      "label": "光学",
       "href": "#home"
     },
     {
       "value": "library",
-      "label": "Library",
+      "label": "実験",
       "href": "#library"
     },
     {
       "value": "objects",
-      "label": "Objects",
+      "label": "レンズ",
       "href": "#objects"
     },
     {
       "value": "materials",
-      "label": "Materials",
+      "label": "分光",
       "href": "#materials"
     },
     {
       "value": "paper",
-      "label": "Paper"
+      "label": "紫"
     }
   ]
 };

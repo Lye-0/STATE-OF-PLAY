@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "count-chip-tag",
   "kind": "badges",
   "variant": "essential",
-  "label": "小さな情報に、個性を。",
+  "label": "対応状況",
   "description": "",
   "defaultValue": [
     "ready"
@@ -18,30 +18,32 @@ const config: FoundationConfig = {
   "items": [
     {
       "value": "design",
-      "label": "Design",
-      "badge": "8",
+      "label": "受付",
+      "badge": "12",
       "icon": "spark"
     },
     {
       "value": "motion",
-      "label": "Motion",
-      "badge": "4",
+      "label": "対応",
+      "badge": "7",
       "icon": "clock"
     },
     {
       "value": "ready",
-      "label": "Ready",
-      "icon": "check"
+      "label": "完了",
+      "icon": "check",
+      "badge": "36"
     },
     {
       "value": "review",
-      "label": "Review",
-      "icon": "info"
+      "label": "保留",
+      "icon": "info",
+      "badge": "3"
     }
   ]
 };
 export type CountChipTagProps = FoundationProps;
-/** Count Chip Tag: Bタイプ。元の外観と、ネイティブ操作を保つ独立したDOM領域。 */
+/** 件数を独立した右端の数字で比較。 */
 export default forwardRef<HTMLDivElement, CountChipTagProps>(function CountChipTag(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBadges} mountContent={mountBadges}/>;
 });

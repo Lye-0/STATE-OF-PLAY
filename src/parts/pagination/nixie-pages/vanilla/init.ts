@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "nixie-pages",
   "kind": "pagination",
   "variant": "nixie",
-  "label": "コレクションをめくる",
+  "label": "フレーム",
   "description": "",
   "defaultValue": 4,
   "totalPages": 12

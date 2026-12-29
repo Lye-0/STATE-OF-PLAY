@@ -1,9 +1,6 @@
 # Fold Line Tag
 
-一方の角を折り、削除操作とラベル本文の境界を示す。
-
-
-一方の角を折り、削除操作とラベル本文の境界を示す。onAction(value)で削除を通知します。controlledではitemsを親から更新してください。
+ひだを折った用紙を隙間なくつなぎ、選択面だけを開く。onAction(value)で削除を通知します。controlledではitemsを親から更新してください。
 
 ## 組み込み
 

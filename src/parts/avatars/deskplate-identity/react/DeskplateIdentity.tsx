@@ -3,7 +3,7 @@ import React from 'react';
 import {AvatarView,type AvatarProps} from '../../../../shared/signature/avatar-view';
 import '../styles.css';
 export type { AvatarProps as DeskplateIdentityProps };
-/** 研磨された名札の窓と、押し下がる肖像ボタン。 */
+/** 金属製の卓上名札。足元のプレートに役割を刻む。 */
 export default function DeskplateIdentity(props: AvatarProps) {
   return <AvatarView {...props} skin="deskplate-identity" />;
 }

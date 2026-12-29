@@ -8,33 +8,33 @@ const config: FoundationConfig = {
   "id": "botanical-trail",
   "kind": "breadcrumbs",
   "variant": "botanical",
-  "label": "あなたが、いまいる場所。",
+  "label": "採集記録",
   "description": "",
   "defaultValue": null,
   "items": [
     {
       "value": "home",
-      "label": "Home",
+      "label": "植物",
       "href": "#home"
     },
     {
       "value": "library",
-      "label": "Library",
+      "label": "園内",
       "href": "#library"
     },
     {
       "value": "objects",
-      "label": "Objects",
+      "label": "温室",
       "href": "#objects"
     },
     {
       "value": "materials",
-      "label": "Materials",
+      "label": "羊歯",
       "href": "#materials"
     },
     {
       "value": "paper",
-      "label": "Paper"
+      "label": "シダ"
     }
   ]
 };

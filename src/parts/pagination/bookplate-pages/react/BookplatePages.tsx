@@ -8,14 +8,14 @@ const config: FoundationConfig = {
   "id": "bookplate-pages",
   "kind": "pagination",
   "variant": "essential",
-  "label": "コレクションをめくる",
+  "label": "蔵書目録",
   "description": "",
   "defaultValue": 4,
   "totalPages": 12,
   "paginationLayout": "anchored"
 };
 export type BookplatePagesProps = FoundationProps;
-/** 蔵書票の番号列に、しおりの末端を添えるページ送り。太い額縁を取り去り、現在番号から続く切り込みで位置を示す。 */
+/** 目録の背に朱のしおりを挟む。下端の切り込みが現在の頁を示す。 */
 export default forwardRef<HTMLDivElement, BookplatePagesProps>(function BookplatePages(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderPagination} mountContent={mountPagination}/>;
 });

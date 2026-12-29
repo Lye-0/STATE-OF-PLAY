@@ -1,9 +1,16 @@
 @import "../../../shared/signature/avatar.css";
-/* Lattice Portrait — 角い写真を細い格子の後ろへ置き、選択した人物の枠を開く。 */
-.sop-sig.sop-lattice-portrait{--sg-a:#a8cdd5;--sg-line:#6f99a6;--sg-muted:#9ebbc3}.sop-sig.sop-lattice-portrait .sg-avatar-list{gap:18px}.sop-sig.sop-lattice-portrait .sg-portrait{width:77px;height:77px}.sop-sig.sop-lattice-portrait .sg-portrait-picture{inset:8px;border-radius:2px;background:linear-gradient(145deg,#acc6c5,#476b86)}.sop-sig.sop-lattice-portrait .sg-portrait-ring{inset:0;border-radius:0;border:1px solid #93b2b9;transform:rotate(3deg);box-shadow:inset 0 0 0 3px #172e33}.sop-sig.sop-lattice-portrait .sg-portrait-ring:after{content:"";position:absolute;inset:6px;border:1px solid #b7d3cd;border-left:0;border-right:0;transform:rotate(-6deg)}.sop-sig.sop-lattice-portrait .sg-person[data-selected=true] .sg-portrait-ring{transform:rotate(-5deg);border-width:3px}.sop-sig.sop-lattice-portrait .sg-person-copy{border-left:1px solid #79a1af;padding-left:8px;text-align:left}
-@media(prefers-reduced-motion:reduce){.sop-sig.sop-lattice-portrait,.sop-sig.sop-lattice-portrait *,.sop-sig.sop-lattice-portrait::before,.sop-sig.sop-lattice-portrait::after{animation:none!important;transition:none!important}}
-@media(forced-colors:active){.sop-sig.sop-lattice-portrait{color:CanvasText;background:Canvas;border:1px solid CanvasText;box-shadow:none}.sop-sig.sop-lattice-portrait :is(button,input,a):focus-visible{outline:2px solid Highlight}}
-.sop-sig.sop-lattice-portrait:focus-visible,.sop-sig.sop-lattice-portrait :is(button,input,a):focus-visible{outline:2px solid var(--sop-focus,#b8dacb);outline-offset:4px}
+@import "../../../shared/signature/portrait-set.css";
 
-.sop-sig.sop-lattice-portrait[data-sop-paused] *,.sop-sig.sop-lattice-portrait[data-paused=true] *,.sop-sig.sop-lattice-portrait[data-wb-paused=true] *{animation-play-state:paused!important;transition:none!important}
-.sop-sig.sop-lattice-portrait *{animation-play-state:var(--sg-play,running)!important}
+/* 白いフレームを斜めに重ね、選んだ写真だけ水平に揃える。 */
+.sop-sig.sop-lattice-portrait.sop-lattice-portrait[data-sg-kind] {
+  --paper:#f7f9fc; --ink:#151921; --muted:#4d586b; --accent:#18385a;
+  --edge:color-mix(in srgb,var(--ink) 20%,var(--paper)); --shade:color-mix(in srgb,var(--ink) 6%,var(--paper)); --wash:color-mix(in srgb,var(--accent) 16%,var(--paper));
+  --sg-bg:var(--paper); --sg-ink:var(--ink); --sg-muted:var(--muted); --sg-a:var(--accent); --sg-line:var(--edge);
+  width:100%;max-width:var(--width,420px);container-type:inline-size;color:var(--ink);background:var(--paper);border-radius:var(--radius,16px);padding:var(--pad,18px);overflow-wrap:anywhere;
+  --shape:0;--height:74px;--hover:rotate(0);
+  .sg-portrait-ring {border:3px solid;rotate:-8deg;transition:rotate .4s}
+  .sg-person:nth-child(even) .sg-portrait-ring {rotate:9deg}
+  .sg-person[data-selected=true] .sg-portrait-ring,.sg-person:hover .sg-portrait-ring {rotate:0deg!important}
+  @media(prefers-reduced-motion:reduce){*::before,*::after,* {transition:none!important;animation:none!important}}
+  @media(forced-colors:active){:is([aria-current],[data-selected=true]) {outline:2px solid Highlight;outline-offset:-2px}}
+}

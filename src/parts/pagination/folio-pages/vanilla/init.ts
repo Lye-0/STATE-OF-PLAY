@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "folio-pages",
   "kind": "pagination",
   "variant": "folio",
-  "label": "コレクションをめくる",
+  "label": "随筆",
   "description": "",
   "defaultValue": 4,
   "totalPages": 12

@@ -4,33 +4,33 @@ const config: FoundationConfig = {
   "id": "archive-route-trail",
   "kind": "breadcrumbs",
   "variant": "essential",
-  "label": "あなたが、いまいる場所。",
+  "label": "資料室",
   "description": "",
   "defaultValue": null,
   "items": [
     {
       "value": "home",
-      "label": "Home",
+      "label": "Archive",
       "href": "#home"
     },
     {
       "value": "library",
-      "label": "Library",
+      "label": "室内",
       "href": "#library"
     },
     {
       "value": "objects",
-      "label": "Objects",
+      "label": "建築",
       "href": "#objects"
     },
     {
       "value": "materials",
-      "label": "Materials",
+      "label": "住宅",
       "href": "#materials"
     },
     {
       "value": "paper",
-      "label": "Paper"
+      "label": "Casa"
     }
   ]
 };

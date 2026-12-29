@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "compact-metadata-tags",
   "kind": "badges",
   "variant": "essential",
-  "label": "小さな情報に、個性を。",
+  "label": "形式",
   "description": "",
   "defaultValue": [
     "ready"
@@ -14,25 +14,27 @@ const config: FoundationConfig = {
   "items": [
     {
       "value": "design",
-      "label": "Design",
-      "badge": "8",
+      "label": "PDF",
+      "badge": "27",
       "icon": "spark"
     },
     {
       "value": "motion",
-      "label": "Motion",
-      "badge": "4",
+      "label": "ZIP",
+      "badge": "5",
       "icon": "clock"
     },
     {
       "value": "ready",
-      "label": "Ready",
-      "icon": "check"
+      "label": "JPG",
+      "icon": "check",
+      "badge": "9"
     },
     {
       "value": "review",
-      "label": "Review",
-      "icon": "info"
+      "label": "PNG",
+      "icon": "info",
+      "badge": "2"
     }
   ]
 };

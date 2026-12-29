@@ -8,14 +8,15 @@ const config: FoundationConfig = {
   "id": "perforated-pages",
   "kind": "pagination",
   "variant": "essential",
-  "label": "コレクションをめくる",
+  "label": "入場記録",
   "description": "",
   "defaultValue": 4,
   "totalPages": 12,
-  "paginationLayout": "anchored"
+  "paginationLayout": "anchored",
+  "pageScrubber": true
 };
 export type PerforatedPagesProps = FoundationProps;
-/** 番号の穿孔紙片と実前後操作を、同じ小口と孔のピッチへ揃えるページ送り。元の切離し票を保持し、矢印の矩形枠と競合する点線を撤去する。すべての実票は3pxの紙小口と18pxピッチの2px孔を持ち、現在票だけがその同じ面で濃く変わる。 */
+/** ミシン目に沿って、切り離す位置をつまみで移す。 */
 export default forwardRef<HTMLDivElement, PerforatedPagesProps>(function PerforatedPages(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderPagination} mountContent={mountPagination}/>;
 });

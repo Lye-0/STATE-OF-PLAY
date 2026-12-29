@@ -8,13 +8,14 @@ const config: FoundationConfig = {
   "id": "upper-deck-pages",
   "kind": "pagination",
   "variant": "essential",
-  "label": "コレクションをめくる",
+  "label": "屋上階",
   "description": "",
   "defaultValue": 4,
-  "totalPages": 12
+  "totalPages": 12,
+  "paginationLayout": "anchored"
 };
 export type UpperDeckPagesProps = FoundationProps;
-/** Upper Deck Pages: Aタイプ。元の外観と、ネイティブ操作を保つ独立したDOM領域。 */
+/** 角丸の窓の下に太いフロア表示を通した。 */
 export default forwardRef<HTMLDivElement, UpperDeckPagesProps>(function UpperDeckPages(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderPagination} mountContent={mountPagination}/>;
 });

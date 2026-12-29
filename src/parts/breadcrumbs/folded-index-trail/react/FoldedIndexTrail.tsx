@@ -8,38 +8,38 @@ const config: FoundationConfig = {
   "id": "folded-index-trail",
   "kind": "breadcrumbs",
   "variant": "essential",
-  "label": "あなたが、いまいる場所。",
+  "label": "カタログ",
   "description": "",
   "defaultValue": null,
   "items": [
     {
       "value": "home",
-      "label": "Home",
+      "label": "店舗",
       "href": "#home"
     },
     {
       "value": "library",
-      "label": "Library",
+      "label": "夏物",
       "href": "#library"
     },
     {
       "value": "objects",
-      "label": "Objects",
+      "label": "新作",
       "href": "#objects"
     },
     {
       "value": "materials",
-      "label": "Materials",
+      "label": "バッグ",
       "href": "#materials"
     },
     {
       "value": "paper",
-      "label": "Paper"
+      "label": "Mini"
     }
   ]
 };
 export type FoldedIndexTrailProps = FoundationProps;
-/** 薄い索引紙を蛇腹につなぎ、祖先から現在地までを一枚の帯としてたどるパンくず。 */
+/** 手前に重なる見出しで現在地だけを浮かせる。 */
 export default forwardRef<HTMLDivElement, FoldedIndexTrailProps>(function FoldedIndexTrail(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBreadcrumbs} mountContent={mountBreadcrumbs}/>;
 });

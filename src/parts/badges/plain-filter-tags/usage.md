@@ -1,9 +1,6 @@
 # Plain Filter Tags
 
-絞り込みに使いやすい基本タグ。
-
-
-絞り込みに使いやすい基本タグ。onAction(value)で削除を通知します。controlledではitemsを親から更新してください。
+余分な枠を省き、選択を太い下線で示す。onAction(value)で削除を通知します。controlledではitemsを親から更新してください。
 
 ## 組み込み
 

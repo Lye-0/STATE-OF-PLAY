@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "soft-reading-pages",
   "kind": "pagination",
   "variant": "essential",
-  "label": "コレクションをめくる",
+  "label": "読書位置",
   "description": "",
   "defaultValue": 4,
   "totalPages": 12,

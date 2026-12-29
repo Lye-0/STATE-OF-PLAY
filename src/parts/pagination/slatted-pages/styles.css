@@ -1,61 +1,18 @@
 @import "../../../shared/foundation/base.css";
-/* 薄い縦の羽根を一列に並べるページ送り。厚い階段を廃し、選択した一枚の羽根を濃い面へ切り替える。 */
+@import "../../../shared/foundation/page-strip.css";
 
-.sop-foundation.sop-slatted-pages.sop-slatted-pages{--paper:#f7f1e6;--ink:#554b3e;--muted:#796c59;--accent:#805e3b;--edge:#d5c4a6;--ff-base:var(--paper);--ff-panel:var(--paper);--ff-ink:var(--ink);--ff-muted:var(--muted);--ff-accent:var(--accent);--ff-accent2:var(--accent);--ff-line:var(--edge);color:var(--ink);color-scheme:light;max-width:min(100%,380px);width:100%;min-width:0;background:var(--paper);padding:18px;container-type:inline-size;overflow-wrap:anywhere}
-.sop-foundation.sop-slatted-pages.sop-slatted-pages,.sop-foundation.sop-slatted-pages.sop-slatted-pages *,.sop-foundation.sop-slatted-pages.sop-slatted-pages *::before,.sop-foundation.sop-slatted-pages.sop-slatted-pages *::after{box-sizing:border-box}
-.sop-foundation.sop-slatted-pages.sop-slatted-pages .ff-eyebrow{display:none}
-.sop-foundation.sop-slatted-pages.sop-slatted-pages .ff-heading{font:600 13px/1.6 Arial,"Yu Gothic",sans-serif;min-width:0}
-.sop-foundation.sop-slatted-pages.sop-slatted-pages .ff-description{font:12px/1.8 Arial,"Yu Gothic",sans-serif;color:var(--muted);margin-block:9px 14px}
-.sop-foundation.sop-slatted-pages.sop-slatted-pages .ff-pages[data-layout=anchored]{position:relative;isolation:isolate;display:grid;grid-template-columns:40px minmax(0,1fr) 40px;gap:12px 8px;padding:14px 0 0;align-items:start;background:none;border:0;border-radius:0;overflow:visible}
-.sop-foundation.sop-slatted-pages.sop-slatted-pages .ff-pages[data-layout=anchored]>.ff-page-window{position:relative;isolation:isolate;grid-column:1/-1;grid-row:1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-auto-rows:48px;min-height:48px;gap:4px;align-content:start;padding:0;overflow:visible}
-.sop-foundation.sop-slatted-pages.sop-slatted-pages .ff-pages[data-layout=anchored]>:is(button,a){grid-row:2;width:40px;min-width:0;height:36px;padding:0;margin:0;display:grid;place-items:center;font:20px/1 Arial,sans-serif;border:1px solid var(--edge);border-radius:0;background:var(--paper);color:var(--ink);box-shadow:none;transform:none}
-.sop-foundation.sop-slatted-pages.sop-slatted-pages .ff-pages[data-layout=anchored]>:first-child{grid-column:1}
-.sop-foundation.sop-slatted-pages.sop-slatted-pages .ff-pages[data-layout=anchored]>:last-child{grid-column:3}
-.sop-foundation.sop-slatted-pages.sop-slatted-pages .ff-page-window :is(button,a){position:relative;isolation:isolate;display:grid;place-items:center;width:100%;min-width:0;height:48px;padding:0;margin:0;font:13px/1.4 "Courier New",monospace;font-variant-numeric:tabular-nums;color:var(--ink);border:1px solid var(--edge);border-radius:0;background:#fffbf2;box-shadow:none;transform:none;text-decoration:none}
-.sop-foundation.sop-slatted-pages.sop-slatted-pages .ff-page-window [aria-current=page]{color:#fff;background:var(--accent);border-color:var(--accent);font-weight:700}
-.sop-foundation.sop-slatted-pages.sop-slatted-pages .ff-ellipsis{display:grid;place-items:center;min-width:0;height:48px;font:13px/1.4 Arial,sans-serif;color:var(--muted)}
-.sop-foundation.sop-slatted-pages.sop-slatted-pages .ff-pages :is(button,a)::before,.sop-foundation.sop-slatted-pages.sop-slatted-pages .ff-pages :is(button,a)::after{content:"";position:absolute;pointer-events:none;display:none;z-index:-1}
-.sop-foundation.sop-slatted-pages.sop-slatted-pages .ff-page-info{display:flex;gap:8px;align-items:baseline;justify-content:center;min-height:30px;margin:12px 0 0;color:var(--ink)}
-.sop-foundation.sop-slatted-pages.sop-slatted-pages .ff-page-info strong{font:24px/1.2 "Courier New",monospace;font-variant-numeric:tabular-nums;min-width:0}
-.sop-foundation.sop-slatted-pages.sop-slatted-pages .ff-page-info span{font:10px/1.5 Arial,sans-serif;color:var(--muted)}
-.sop-foundation.sop-slatted-pages.sop-slatted-pages .ff-pages :is(button,a):disabled,.sop-foundation.sop-slatted-pages.sop-slatted-pages .ff-pages [aria-disabled=true]{opacity:.4;cursor:default}
-.sop-foundation.sop-slatted-pages.sop-slatted-pages .ff-pages :is(button,a):hover:not(:disabled):not([aria-disabled=true]):not([aria-current=page]){border-color:var(--accent)}
-.sop-foundation.sop-slatted-pages.sop-slatted-pages .ff-pages :is(button,a):focus-visible{outline:2px solid #2878c7;outline-offset:3px}
-@container(max-width:300px){.sop-foundation.sop-slatted-pages.sop-slatted-pages .ff-pages[data-layout=anchored]>.ff-page-window{grid-template-columns:repeat(4,minmax(0,1fr));min-height:100px}}
-.sop-foundation.sop-slatted-pages.sop-slatted-pages [hidden]{display:none!important}
-@media(prefers-reduced-motion:reduce){.sop-foundation.sop-slatted-pages.sop-slatted-pages,.sop-foundation.sop-slatted-pages.sop-slatted-pages *,.sop-foundation.sop-slatted-pages.sop-slatted-pages *::before,.sop-foundation.sop-slatted-pages.sop-slatted-pages *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-@media(forced-colors:active){.sop-foundation.sop-slatted-pages.sop-slatted-pages{--paper:Canvas;--ink:CanvasText;--muted:CanvasText;--accent:Highlight;--edge:ButtonText;--ff-base:Canvas;--ff-panel:Canvas;--ff-ink:CanvasText;--ff-muted:CanvasText;color:CanvasText!important;background:Canvas!important}.sop-foundation.sop-slatted-pages.sop-slatted-pages .ff-pages :is(button,a){color:ButtonText!important;background:Canvas!important;border:1px solid ButtonText!important;box-shadow:none!important;clip-path:none!important}.sop-foundation.sop-slatted-pages.sop-slatted-pages .ff-page-window [aria-current=page]{color:HighlightText!important;background:Highlight!important;forced-color-adjust:none}.sop-foundation.sop-slatted-pages.sop-slatted-pages .ff-pages::before,.sop-foundation.sop-slatted-pages.sop-slatted-pages .ff-pages::after,.sop-foundation.sop-slatted-pages.sop-slatted-pages .ff-page-window::before,.sop-foundation.sop-slatted-pages.sop-slatted-pages .ff-page-window::after,.sop-foundation.sop-slatted-pages.sop-slatted-pages .ff-pages :is(button,a)::before,.sop-foundation.sop-slatted-pages.sop-slatted-pages .ff-pages :is(button,a)::after{display:none!important}}
-
-.sop-foundation.sop-slatted-pages.sop-slatted-pages .ff-pages[data-layout=anchored]>:is(button,a){position:relative;isolation:isolate}
-.sop-foundation.sop-slatted-pages.sop-slatted-pages .ff-pages::before,.sop-foundation.sop-slatted-pages.sop-slatted-pages .ff-pages::after,.sop-foundation.sop-slatted-pages.sop-slatted-pages .ff-page-window::before,.sop-foundation.sop-slatted-pages.sop-slatted-pages .ff-page-window::after{content:"";position:absolute;display:none;inset:auto;background:none;border:0;border-radius:0;clip-path:none;mask:none;transform:none;pointer-events:none}
-.sop-foundation.sop-slatted-pages.sop-slatted-pages .ff-page-window :is(button,a){white-space:nowrap;font-size:12px}
-
-.sop-foundation.sop-slatted-pages.sop-slatted-pages{--paper:#f1f3e4;--ink:#4f5b39;--muted:#5f684a;--accent:#687a4a;--edge:#c2cda4}
-.sop-foundation.sop-slatted-pages.sop-slatted-pages .ff-pages[data-layout=anchored]>.ff-page-window{grid-template-columns:minmax(0,1fr);grid-auto-rows:54px;gap:4px;min-height:0;padding-inline:16px;background:linear-gradient(90deg,#99ad7b 0 10px,transparent 10px calc(100% - 10px),#8c9f6b calc(100% - 10px))}
-.sop-foundation.sop-slatted-pages.sop-slatted-pages .ff-page-window :is(button,a){height:54px;border:0;border-top:12px solid #e8eddb;border-bottom:10px solid #a6b88a;background:#d3dfbd;color:var(--ink);justify-items:start;padding-inline:14px}
-.sop-foundation.sop-slatted-pages.sop-slatted-pages .ff-page-window [aria-current=page]{border-top-color:#abc18b;border-bottom-color:#4c6132;background:#687a4a;color:#fff}
-.sop-foundation.sop-slatted-pages.sop-slatted-pages .ff-ellipsis{height:54px;background:none}
-.sop-foundation.sop-slatted-pages.sop-slatted-pages .ff-pages[data-layout=anchored]>:is(button,a){border:0;border-top:6px solid #e0e8cf;border-bottom:7px solid #a6b88a;background:#d3dfbd;color:var(--ink)}
-@container(max-width:300px){.sop-foundation.sop-slatted-pages.sop-slatted-pages .ff-pages[data-layout=anchored]>.ff-page-window{grid-template-columns:minmax(0,1fr);min-height:0}}
-.sop-foundation.sop-slatted-pages.sop-slatted-pages .ff-pages[data-layout=anchored]>.ff-page-window{padding-inline:6px}
-
-@media(forced-colors:none){
-
-.sop-foundation.sop-slatted-pages.sop-slatted-pages{--paper:#edf0eb;--ink:#3c4c50;--muted:#5b6b6a;--accent:#4e737c;--edge:#b0c3c4}
-.sop-foundation.sop-slatted-pages.sop-slatted-pages .ff-pages[data-layout=anchored]>.ff-page-window{display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;gap:4px;padding:8px 3px 14px;min-height:0;background:none;border-block:2px solid #a7bdbe;scrollbar-width:thin}
-.sop-foundation.sop-slatted-pages.sop-slatted-pages .ff-page-window :is(button,a){flex:0 0 36px;min-width:36px;width:auto;height:88px;border:0;border-inline:3px solid #c8d7d5;background:linear-gradient(90deg,#e3eae2,#f3f4e9);color:#3c5159;padding:0;justify-items:center;border-radius:0;position:relative;isolation:isolate}
-.sop-foundation.sop-slatted-pages.sop-slatted-pages .ff-page-window [aria-current=page]{background:#4e737c;border-inline-color:#76959d;color:#fff;box-shadow:inset 0 5px #a6bdc2,inset 0 -5px #365660}
-.sop-foundation.sop-slatted-pages.sop-slatted-pages .ff-page-window :is(button,a)::after{content:'';display:block;position:absolute;inset:6px 0 auto;height:1px;background:#a7bdbe;pointer-events:none}
-.sop-foundation.sop-slatted-pages.sop-slatted-pages .ff-ellipsis{flex:0 0 20px;height:88px;min-width:20px}
-.sop-foundation.sop-slatted-pages.sop-slatted-pages .ff-pages[data-layout=anchored]>:is(button,a){border:0;border-inline:3px solid #b6cccd;background:#e0e9e4;color:#42606a}
-
+/* スリット越しにフレーム番号を選ぶ。押し出した白い面に黒で印字する。 */
+.sop-foundation.sop-slatted-pages.sop-slatted-pages[data-foundation] {
+  --paper:#121213; --ink:#f4f4f2; --muted:#b6b6b6; --accent:#f4f4f2;
+  --edge:color-mix(in srgb,var(--ink) 20%,var(--paper)); --shade:color-mix(in srgb,var(--ink) 6%,var(--paper)); --wash:color-mix(in srgb,var(--accent) 16%,var(--paper));
+  --ff-base:var(--paper); --ff-ink:var(--ink); --ff-muted:var(--muted); --ff-accent:var(--accent); --ff-line:var(--edge);
+  .ff-heading {font:600 14px/1.4 Arial,sans-serif;letter-spacing:0;margin:0 0 15px}
+  .ff-eyebrow {display:none}
+  width:100%;max-width:var(--width,420px);container-type:inline-size;color:var(--ink);background:var(--paper);border-radius:var(--radius,16px);padding:var(--pad,18px);overflow-wrap:anywhere;
+  --type:monospace;--radius:0;--key:0;--gap:2px;--tile:#232323;
+  .ff-page-window [data-page] {height:52px}
+  .ff-page-info {--rail:6px;--folio:16px}
+  .ff-heading {letter-spacing:.2em}
+  @media(prefers-reduced-motion:reduce){*::before,*::after,* {transition:none!important;animation:none!important}}
+  @media(forced-colors:active){:is([aria-current],[data-selected=true]) {outline:2px solid Highlight;outline-offset:-2px}}
 }
-
-/* Per-part density and material state; real labels and targets remain stable. */
-.sop-foundation.sop-slatted-pages.sop-slatted-pages .ff-page-window :is(button,a){height:64px;font-size:13px;border-inline-width:2px}
-.sop-foundation.sop-slatted-pages.sop-slatted-pages .ff-page-window :is(button,a)::after{opacity:.45}
-.sop-foundation.sop-slatted-pages.sop-slatted-pages .ff-page-window [aria-current=page]{box-shadow:inset 0 3px #a6bdc2,inset 0 -3px #365660;font-weight:700}
-.sop-foundation.sop-slatted-pages.sop-slatted-pages .ff-ellipsis{height:64px}
-.sop-foundation.sop-slatted-pages.sop-slatted-pages .ff-pages[data-layout=anchored]>.ff-page-window{padding-bottom:8px;border-block-width:1px}
-.sop-foundation.sop-slatted-pages.sop-slatted-pages .ff-page-info{margin-top:6px}
-.sop-foundation.sop-slatted-pages.sop-slatted-pages .ff-page-info strong{font-size:20px}

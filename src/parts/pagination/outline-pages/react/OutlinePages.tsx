@@ -8,13 +8,14 @@ const config: FoundationConfig = {
   "id": "outline-pages",
   "kind": "pagination",
   "variant": "outline",
-  "label": "コレクションをめくる",
+  "label": "ページ番号",
   "description": "",
   "defaultValue": 4,
-  "totalPages": 12
+  "totalPages": 12,
+  "paginationLayout": "anchored"
 };
 export type OutlinePagesProps = FoundationProps;
-/** Outline Pages: Bタイプ。元の外観と、ネイティブ操作を保つ独立したDOM領域。 */
+/** 枠と太さで現在番号を区別する。 */
 export default forwardRef<HTMLDivElement, OutlinePagesProps>(function OutlinePages(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderPagination} mountContent={mountPagination}/>;
 });

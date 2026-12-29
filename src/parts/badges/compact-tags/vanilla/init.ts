@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "compact-tags",
   "kind": "badges",
   "variant": "compact",
-  "label": "小さな情報に、個性を。",
+  "label": "宛先",
   "description": "",
   "defaultValue": [
     "ready"
@@ -14,24 +14,22 @@ const config: FoundationConfig = {
   "items": [
     {
       "value": "design",
-      "label": "Design",
-      "badge": "8",
+      "label": "開発",
       "icon": "spark"
     },
     {
       "value": "motion",
-      "label": "Motion",
-      "badge": "4",
+      "label": "営業",
       "icon": "clock"
     },
     {
       "value": "ready",
-      "label": "Ready",
+      "label": "人事",
       "icon": "check"
     },
     {
       "value": "review",
-      "label": "Review",
+      "label": "企画",
       "icon": "info"
     }
   ]

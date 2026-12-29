@@ -8,38 +8,38 @@ const config: FoundationConfig = {
   "id": "warm-reading-trail",
   "kind": "breadcrumbs",
   "variant": "essential",
-  "label": "あなたが、いまいる場所。",
+  "label": "読書履歴",
   "description": "",
   "defaultValue": null,
   "items": [
     {
       "value": "home",
-      "label": "Home",
+      "label": "蔵書",
       "href": "#home"
     },
     {
       "value": "library",
-      "label": "Library",
+      "label": "英語",
       "href": "#library"
     },
     {
       "value": "objects",
-      "label": "Objects",
+      "label": "小説",
       "href": "#objects"
     },
     {
       "value": "materials",
-      "label": "Materials",
+      "label": "Vol.2",
       "href": "#materials"
     },
     {
       "value": "paper",
-      "label": "Paper"
+      "label": "Part III"
     }
   ]
 };
 export type WarmReadingTrailProps = FoundationProps;
-/** 温かいセリフ体を保ち、現在地を同じ経路に収める読書向けパンくず。 */
+/** 章題を斜体にした静かな書誌。 */
 export default forwardRef<HTMLDivElement, WarmReadingTrailProps>(function WarmReadingTrail(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBreadcrumbs} mountContent={mountBreadcrumbs}/>;
 });

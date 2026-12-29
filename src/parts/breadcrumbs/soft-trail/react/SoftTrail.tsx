@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "soft-trail",
   "kind": "breadcrumbs",
   "variant": "soft",
-  "label": "あなたが、いまいる場所。",
+  "label": "場所",
   "description": "",
   "defaultValue": null,
   "items": [
@@ -19,27 +19,27 @@ const config: FoundationConfig = {
     },
     {
       "value": "library",
-      "label": "Library",
+      "label": "個人",
       "href": "#library"
     },
     {
       "value": "objects",
-      "label": "Objects",
+      "label": "保存",
       "href": "#objects"
     },
     {
       "value": "materials",
-      "label": "Materials",
+      "label": "写真",
       "href": "#materials"
     },
     {
       "value": "paper",
-      "label": "Paper"
+      "label": "旅行"
     }
   ]
 };
 export type SoftTrailProps = FoundationProps;
-/** Soft Trail: Bタイプ。元の外観と、ネイティブ操作を保つ独立したDOM領域。 */
+/** 角を丸めた小さな経路バー。 */
 export default forwardRef<HTMLDivElement, SoftTrailProps>(function SoftTrail(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBreadcrumbs} mountContent={mountBreadcrumbs}/>;
 });

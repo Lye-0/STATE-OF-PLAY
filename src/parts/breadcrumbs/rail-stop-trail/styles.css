@@ -1,13 +1,18 @@
 @import "../../../shared/foundation/base.css";
-/* Rail Stop Trail — 小さな停車点の列を、現在地の幅広いホームへつなげる。 */
-.sop-foundation.sop-rail-stop-trail{--ff-accent:#884d37;--ff-panel:#f3ede2;--ff-base:#f3ede2;--ff-line:#c7b59d}.sop-foundation.sop-rail-stop-trail .ff-breadcrumb ol{padding:15px 0 0;gap:12px;border-top:1px solid #884d37;flex-wrap:wrap}.sop-foundation.sop-rail-stop-trail .ff-breadcrumb li{position:relative;border-left:1px solid #c7b59d;padding:5px 8px}.sop-foundation.sop-rail-stop-trail .ff-breadcrumb li:after{content:"";position:absolute;width:5px;height:5px;border-radius:50%;top:-18px;left:-3px;background:#884d37}.sop-foundation.sop-rail-stop-trail .ff-breadcrumb li+li:before{content:none}.sop-foundation.sop-rail-stop-trail .ff-breadcrumb li:last-child{background:#c7b59d;border-bottom:4px solid #3a322c;color:#3a322c}
-@media(prefers-reduced-motion:reduce){.sop-foundation.sop-rail-stop-trail,.sop-foundation.sop-rail-stop-trail *,.sop-foundation.sop-rail-stop-trail::before,.sop-foundation.sop-rail-stop-trail::after{animation:none!important;transition:none!important}}
-@media(forced-colors:active){.sop-foundation.sop-rail-stop-trail{color:CanvasText;background:Canvas;border:1px solid CanvasText;box-shadow:none}.sop-foundation.sop-rail-stop-trail :is(button,input,a):focus-visible{outline:2px solid Highlight}}
-.sop-foundation.sop-rail-stop-trail:focus-visible,.sop-foundation.sop-rail-stop-trail :is(button,input,a):focus-visible{outline:2px solid var(--sop-focus,#3a322c);outline-offset:4px}
+@import "../../../shared/foundation/path-index.css";
 
-.sop-foundation.sop-rail-stop-trail[data-sop-paused] *,.sop-foundation.sop-rail-stop-trail[data-paused=true] *,.sop-foundation.sop-rail-stop-trail[data-wb-paused=true] *{animation-play-state:paused!important;transition:none!important}
-
-/* 薄い灰色の路線と赤茶の現在地に整理し、緑の大きな土台を軽くする。 */
-.sop-foundation.sop-rail-stop-trail{--ff-base:#f3ede2;--ff-panel:#e9e0d1;--ff-ink:#3a322c;--ff-muted:#75604f;--ff-line:#c7b59d;--ff-accent:#884d37;--ff-accent2:#884d37;color:#3a322c;color-scheme:light;background:#f3ede2;padding:16px;border-radius:4px;}
-.sop-foundation.sop-rail-stop-trail .ff-breadcrumb{background:#f3ede2;border:1px solid #d2c5b3;border-radius:3px} .sop-foundation.sop-rail-stop-trail .ff-breadcrumb ol{border-color:#bfae96} .sop-foundation.sop-rail-stop-trail .ff-breadcrumb li{border-left-color:#c1ad92} .sop-foundation.sop-rail-stop-trail .ff-breadcrumb li:after{background:#8e6d52} .sop-foundation.sop-rail-stop-trail .ff-breadcrumb li:last-child{background:#e5d4bc;color:#553d2e;border-bottom:3px solid #965f41}
-@media(forced-colors:active){.sop-foundation.sop-rail-stop-trail{color:CanvasText;--ff-ink:CanvasText;--ff-muted:CanvasText;--ff-line:CanvasText;--ff-bg:Canvas;--ff-base:Canvas;--ff-panel:Canvas;--ff-surface:Canvas;--ff-accent:Highlight;background:Canvas}.sop-foundation.sop-rail-stop-trail :is(button,input,a):focus-visible{outline:2px solid Highlight}}
+/* 路線番号と駅名を縦に追える停留所の表示。 */
+.sop-foundation.sop-rail-stop-trail.sop-rail-stop-trail[data-foundation] {
+  --paper:#d8f1e7; --ink:#102723; --muted:#375d53; --accent:#085948;
+  --edge:color-mix(in srgb,var(--ink) 20%,var(--paper)); --shade:color-mix(in srgb,var(--ink) 6%,var(--paper)); --wash:color-mix(in srgb,var(--accent) 16%,var(--paper));
+  --ff-base:var(--paper); --ff-ink:var(--ink); --ff-muted:var(--muted); --ff-accent:var(--accent); --ff-line:var(--edge);
+  .ff-heading {font:600 14px/1.4 Arial,sans-serif;letter-spacing:0;margin:0 0 15px}
+  .ff-eyebrow {display:none}
+  width:100%;max-width:var(--width,420px);container-type:inline-size;color:var(--ink);background:var(--paper);border-radius:var(--radius,16px);padding:var(--pad,18px);overflow-wrap:anywhere;
+  --divide:"";--key:24px;ol {display:grid;gap:0}
+  li {border-left:2px solid;margin-left:7px;padding-left:14px}
+  li:before {content:"";width:10px;height:10px;border:2px solid;position:absolute;border-radius:50%;background:var(--paper);left:-8px}
+  .ff-heading {display:none}
+  @media(prefers-reduced-motion:reduce){*::before,*::after,* {transition:none!important;animation:none!important}}
+  @media(forced-colors:active){:is([aria-current],[data-selected=true]) {outline:2px solid Highlight;outline-offset:-2px}}
+}

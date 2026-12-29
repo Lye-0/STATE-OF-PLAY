@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "soft-topic-tags",
   "kind": "badges",
   "variant": "essential",
-  "label": "小さな情報に、個性を。",
+  "label": "話題",
   "description": "",
   "defaultValue": [
     "ready"
@@ -18,30 +18,28 @@ const config: FoundationConfig = {
   "items": [
     {
       "value": "design",
-      "label": "Design",
-      "badge": "8",
+      "label": "映画",
       "icon": "spark"
     },
     {
       "value": "motion",
-      "label": "Motion",
-      "badge": "4",
+      "label": "音楽",
       "icon": "clock"
     },
     {
       "value": "ready",
-      "label": "Ready",
+      "label": "美術",
       "icon": "check"
     },
     {
       "value": "review",
-      "label": "Review",
+      "label": "写真",
       "icon": "info"
     }
   ]
 };
 export type SoftTopicTagsProps = FoundationProps;
-/** Soft Topic Tags: Bタイプ。元の外観と、ネイティブ操作を保つ独立したDOM領域。 */
+/** 興味のあるテーマを穏やかな色の面で選択。 */
 export default forwardRef<HTMLDivElement, SoftTopicTagsProps>(function SoftTopicTags(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBadges} mountContent={mountBadges}/>;
 });

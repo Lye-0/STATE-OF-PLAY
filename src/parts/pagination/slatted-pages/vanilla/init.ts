@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "slatted-pages",
   "kind": "pagination",
   "variant": "essential",
-  "label": "コレクションをめくる",
+  "label": "コマ送り",
   "description": "",
   "defaultValue": 4,
   "totalPages": 12,

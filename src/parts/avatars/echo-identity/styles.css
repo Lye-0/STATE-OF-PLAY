@@ -1,3 +1,19 @@
-/* Echo Identity — 薄い輪郭が肖像から広がり、静かな余韻で戻ってくる。 */
 @import "../../../shared/signature/avatar.css";
-.sop-sig.sop-echo-identity{--sg-a:#c1d5f4;--sg-line:#788b9d}.sop-sig.sop-echo-identity > [data-sg-owned] .sg-avatar-stage{background:radial-gradient(ellipse,#33465840,transparent 70%);padding-top:37px}.sop-sig.sop-echo-identity > [data-sg-owned] .sg-portrait-ring{box-shadow:0 0 0 7px #7da5d216,0 0 0 15px #7da5d209;transition:box-shadow 1s,transform .8s}.sop-sig.sop-echo-identity > [data-sg-owned] .sg-person:hover .sg-portrait-ring,.sop-sig.sop-echo-identity > [data-sg-owned] .sg-person[data-selected=true] .sg-portrait-ring{box-shadow:0 0 0 8px #7da5d232,0 0 0 19px #7da5d214,0 0 0 30px #7da5d208;transform:scale(1.07)}.sop-sig.sop-echo-identity > [data-sg-owned] .sg-portrait-picture{background:linear-gradient(140deg,#b8c5d8,#425b75 40%,#132639);filter:saturate(.65)}.sop-sig.sop-echo-identity > [data-sg-owned] .sg-person-name{letter-spacing:1px;font:14px Georgia}.sop-sig.sop-echo-identity > [data-sg-owned] .sg-person[data-selected=true] .sg-person-copy:after{content:'';height:1px;width:42px;background:linear-gradient(90deg,transparent,#bfcfe1,transparent);display:block;margin-top:8px}
+@import "../../../shared/signature/portrait-set.css";
+
+/* 同心円の残響が選択した人から広がる。 */
+.sop-sig.sop-echo-identity.sop-echo-identity[data-sg-kind] {
+  --paper:#211936; --ink:#f6eeff; --muted:#c6b8e0; --accent:#c4a4ff;
+  --edge:color-mix(in srgb,var(--ink) 20%,var(--paper)); --shade:color-mix(in srgb,var(--ink) 6%,var(--paper)); --wash:color-mix(in srgb,var(--accent) 16%,var(--paper));
+  --sg-bg:var(--paper); --sg-ink:var(--ink); --sg-muted:var(--muted); --sg-a:var(--accent); --sg-line:var(--edge);
+  width:100%;max-width:var(--width,420px);container-type:inline-size;color:var(--ink);background:var(--paper);border-radius:var(--radius,16px);padding:var(--pad,18px);overflow-wrap:anywhere;
+  --size:60px;--inset:18px 2px 9px;--hover:scale(1.18);
+  .sg-person[data-selected=true] .sg-portrait-ring {box-shadow:0 0 0 5px var(--paper),0 0 0 6px var(--accent),0 0 0 12px var(--paper),0 0 0 13px var(--edge)}
+  .sg-person-copy {margin-top:9px}
+  --billing:flex;--seal:repeating-radial-gradient(ellipse 24px 14px,var(--accent) 0 1px,transparent 2px 4px);--byline:italic 32px Georgia,serif;
+  .sg-avatar-baseline::after {border-radius:50%}
+  .sg-avatar-stage {background:radial-gradient(ellipse at 15% 80%,#a059ff24,transparent 72%)}
+  .sg-avatar-stage {display:flex;flex-direction:column-reverse}
+  @media(prefers-reduced-motion:reduce){*::before,*::after,* {transition:none!important;animation:none!important}}
+  @media(forced-colors:active){:is([aria-current],[data-selected=true]) {outline:2px solid Highlight;outline-offset:-2px}}
+}

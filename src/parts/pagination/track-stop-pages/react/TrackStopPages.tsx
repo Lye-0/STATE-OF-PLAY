@@ -8,14 +8,15 @@ const config: FoundationConfig = {
   "id": "track-stop-pages",
   "kind": "pagination",
   "variant": "essential",
-  "label": "コレクションをめくる",
+  "label": "停車駅",
   "description": "",
   "defaultValue": 4,
   "totalPages": 12,
-  "paginationLayout": "anchored"
+  "paginationLayout": "anchored",
+  "pageScrubber": true
 };
 export type TrackStopPagesProps = FoundationProps;
-/** 一本のレールに番号を並べるページ送り。狭幅でも列を折り返さず、選択番号が見える位置へ窓内だけを移動する。 */
+/** 停車駅の印をたどるように、線をドラッグして駅を選ぶ。 */
 export default forwardRef<HTMLDivElement, TrackStopPagesProps>(function TrackStopPages(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderPagination} mountContent={mountPagination}/>;
 });

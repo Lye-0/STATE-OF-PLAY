@@ -4,33 +4,33 @@ const config: FoundationConfig = {
   "id": "gutter-trail",
   "kind": "breadcrumbs",
   "variant": "essential",
-  "label": "あなたが、いまいる場所。",
+  "label": "余白の研究",
   "description": "",
   "defaultValue": null,
   "items": [
     {
       "value": "home",
-      "label": "Home",
+      "label": "研究室",
       "href": "#home"
     },
     {
       "value": "library",
-      "label": "Library",
+      "label": "図案",
       "href": "#library"
     },
     {
       "value": "objects",
-      "label": "Objects",
+      "label": "設計",
       "href": "#objects"
     },
     {
       "value": "materials",
-      "label": "Materials",
+      "label": "組版",
       "href": "#materials"
     },
     {
       "value": "paper",
-      "label": "Paper"
+      "label": "余白"
     }
   ]
 };

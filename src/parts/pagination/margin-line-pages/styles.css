@@ -1,79 +1,23 @@
 @import "../../../shared/foundation/base.css";
-/* 一続きの番号列と欄外の現在位置を分け、紙面の余白で読み順を示すページ送り。 */
+@import "../../../shared/foundation/page-strip.css";
 
-.sop-foundation.sop-margin-line-pages.sop-margin-line-pages{--paper:#f7f1e6;--ink:#554b3e;--muted:#796c59;--accent:#805e3b;--edge:#d5c4a6;--ff-base:var(--paper);--ff-panel:var(--paper);--ff-ink:var(--ink);--ff-muted:var(--muted);--ff-accent:var(--accent);--ff-accent2:var(--accent);--ff-line:var(--edge);color:var(--ink);color-scheme:light;max-width:min(100%,380px);width:100%;min-width:0;background:var(--paper);padding:18px;container-type:inline-size;overflow-wrap:anywhere}
-.sop-foundation.sop-margin-line-pages.sop-margin-line-pages,.sop-foundation.sop-margin-line-pages.sop-margin-line-pages *,.sop-foundation.sop-margin-line-pages.sop-margin-line-pages *::before,.sop-foundation.sop-margin-line-pages.sop-margin-line-pages *::after{box-sizing:border-box}
-.sop-foundation.sop-margin-line-pages.sop-margin-line-pages .ff-eyebrow{display:none}
-.sop-foundation.sop-margin-line-pages.sop-margin-line-pages .ff-heading{font:600 13px/1.6 Arial,"Yu Gothic",sans-serif;min-width:0}
-.sop-foundation.sop-margin-line-pages.sop-margin-line-pages .ff-description{font:12px/1.8 Arial,"Yu Gothic",sans-serif;color:var(--muted);margin-block:9px 14px}
-.sop-foundation.sop-margin-line-pages.sop-margin-line-pages .ff-pages[data-layout=anchored]{position:relative;isolation:isolate;display:grid;grid-template-columns:40px minmax(0,1fr) 40px;gap:12px 8px;padding:14px 0 0;align-items:start;background:none;border:0;border-radius:0;overflow:visible}
-.sop-foundation.sop-margin-line-pages.sop-margin-line-pages .ff-pages[data-layout=anchored]>.ff-page-window{position:relative;isolation:isolate;grid-column:1/-1;grid-row:1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-auto-rows:48px;min-height:48px;gap:4px;align-content:start;padding:0;overflow:visible}
-.sop-foundation.sop-margin-line-pages.sop-margin-line-pages .ff-pages[data-layout=anchored]>:is(button,a){grid-row:2;width:40px;min-width:0;height:36px;padding:0;margin:0;display:grid;place-items:center;font:20px/1 Arial,sans-serif;border:1px solid var(--edge);border-radius:0;background:var(--paper);color:var(--ink);box-shadow:none;transform:none}
-.sop-foundation.sop-margin-line-pages.sop-margin-line-pages .ff-pages[data-layout=anchored]>:first-child{grid-column:1}
-.sop-foundation.sop-margin-line-pages.sop-margin-line-pages .ff-pages[data-layout=anchored]>:last-child{grid-column:3}
-.sop-foundation.sop-margin-line-pages.sop-margin-line-pages .ff-page-window :is(button,a){position:relative;isolation:isolate;display:grid;place-items:center;width:100%;min-width:0;height:48px;padding:0;margin:0;font:13px/1.4 "Courier New",monospace;font-variant-numeric:tabular-nums;color:var(--ink);border:1px solid var(--edge);border-radius:0;background:#fffbf2;box-shadow:none;transform:none;text-decoration:none}
-.sop-foundation.sop-margin-line-pages.sop-margin-line-pages .ff-page-window [aria-current=page]{color:#fff;background:var(--accent);border-color:var(--accent);font-weight:700}
-.sop-foundation.sop-margin-line-pages.sop-margin-line-pages .ff-ellipsis{display:grid;place-items:center;min-width:0;height:48px;font:13px/1.4 Arial,sans-serif;color:var(--muted)}
-.sop-foundation.sop-margin-line-pages.sop-margin-line-pages .ff-pages :is(button,a)::before,.sop-foundation.sop-margin-line-pages.sop-margin-line-pages .ff-pages :is(button,a)::after{content:"";position:absolute;pointer-events:none;display:none;z-index:-1}
-.sop-foundation.sop-margin-line-pages.sop-margin-line-pages .ff-page-info{display:flex;gap:8px;align-items:baseline;justify-content:center;min-height:30px;margin:12px 0 0;color:var(--ink)}
-.sop-foundation.sop-margin-line-pages.sop-margin-line-pages .ff-page-info strong{font:24px/1.2 "Courier New",monospace;font-variant-numeric:tabular-nums;min-width:0}
-.sop-foundation.sop-margin-line-pages.sop-margin-line-pages .ff-page-info span{font:10px/1.5 Arial,sans-serif;color:var(--muted)}
-.sop-foundation.sop-margin-line-pages.sop-margin-line-pages .ff-pages :is(button,a):disabled,.sop-foundation.sop-margin-line-pages.sop-margin-line-pages .ff-pages [aria-disabled=true]{opacity:.4;cursor:default}
-.sop-foundation.sop-margin-line-pages.sop-margin-line-pages .ff-pages :is(button,a):hover:not(:disabled):not([aria-disabled=true]):not([aria-current=page]){border-color:var(--accent)}
-.sop-foundation.sop-margin-line-pages.sop-margin-line-pages .ff-pages :is(button,a):focus-visible{outline:2px solid #2878c7;outline-offset:3px}
-@container(max-width:300px){.sop-foundation.sop-margin-line-pages.sop-margin-line-pages .ff-pages[data-layout=anchored]>.ff-page-window{grid-template-columns:repeat(4,minmax(0,1fr));min-height:100px}}
-.sop-foundation.sop-margin-line-pages.sop-margin-line-pages [hidden]{display:none!important}
-@media(prefers-reduced-motion:reduce){.sop-foundation.sop-margin-line-pages.sop-margin-line-pages,.sop-foundation.sop-margin-line-pages.sop-margin-line-pages *,.sop-foundation.sop-margin-line-pages.sop-margin-line-pages *::before,.sop-foundation.sop-margin-line-pages.sop-margin-line-pages *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-@media(forced-colors:active){.sop-foundation.sop-margin-line-pages.sop-margin-line-pages{--paper:Canvas;--ink:CanvasText;--muted:CanvasText;--accent:Highlight;--edge:ButtonText;--ff-base:Canvas;--ff-panel:Canvas;--ff-ink:CanvasText;--ff-muted:CanvasText;color:CanvasText!important;background:Canvas!important}.sop-foundation.sop-margin-line-pages.sop-margin-line-pages .ff-pages :is(button,a){color:ButtonText!important;background:Canvas!important;border:1px solid ButtonText!important;box-shadow:none!important;clip-path:none!important}.sop-foundation.sop-margin-line-pages.sop-margin-line-pages .ff-page-window [aria-current=page]{color:HighlightText!important;background:Highlight!important;forced-color-adjust:none}.sop-foundation.sop-margin-line-pages.sop-margin-line-pages .ff-pages::before,.sop-foundation.sop-margin-line-pages.sop-margin-line-pages .ff-pages::after,.sop-foundation.sop-margin-line-pages.sop-margin-line-pages .ff-page-window::before,.sop-foundation.sop-margin-line-pages.sop-margin-line-pages .ff-page-window::after,.sop-foundation.sop-margin-line-pages.sop-margin-line-pages .ff-pages :is(button,a)::before,.sop-foundation.sop-margin-line-pages.sop-margin-line-pages .ff-pages :is(button,a)::after{display:none!important}}
-
-.sop-foundation.sop-margin-line-pages.sop-margin-line-pages .ff-pages[data-layout=anchored]>:is(button,a){position:relative;isolation:isolate}
-.sop-foundation.sop-margin-line-pages.sop-margin-line-pages .ff-pages::before,.sop-foundation.sop-margin-line-pages.sop-margin-line-pages .ff-pages::after,.sop-foundation.sop-margin-line-pages.sop-margin-line-pages .ff-page-window::before,.sop-foundation.sop-margin-line-pages.sop-margin-line-pages .ff-page-window::after{content:"";position:absolute;display:none;inset:auto;background:none;border:0;border-radius:0;clip-path:none;mask:none;transform:none;pointer-events:none}
-.sop-foundation.sop-margin-line-pages.sop-margin-line-pages .ff-page-window :is(button,a){white-space:nowrap;font-size:12px}
-
-.sop-foundation.sop-margin-line-pages.sop-margin-line-pages{--paper:#fff2e9;--ink:#805145;--muted:#7e5f56;--accent:#a55b4c;--edge:#dfb8aa}
-.sop-foundation.sop-margin-line-pages.sop-margin-line-pages .ff-pages[data-layout=anchored]>.ff-page-window{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto;gap:0;min-height:0;padding-inline-start:30px;background:linear-gradient(90deg,transparent 0 12px,#b87869 12px 15px,transparent 15px)}
-.sop-foundation.sop-margin-line-pages.sop-margin-line-pages .ff-page-window :is(button,a){height:40px;border:0;border-bottom:1px solid #e6cabc;background:none;color:#805145;justify-items:start;padding:0;font-size:13px}
-.sop-foundation.sop-margin-line-pages.sop-margin-line-pages .ff-page-window [aria-current=page]{height:88px;font-size:44px;font-weight:500;line-height:1;background:none;color:#a55b4c;border-bottom:4px solid #b87869}
-.sop-foundation.sop-margin-line-pages.sop-margin-line-pages .ff-ellipsis{height:32px;justify-content:start}
-.sop-foundation.sop-margin-line-pages.sop-margin-line-pages .ff-page-info strong{font-size:13px}
-.sop-foundation.sop-margin-line-pages.sop-margin-line-pages .ff-page-info{justify-content:flex-start;padding-inline-start:30px}
-.sop-foundation.sop-margin-line-pages.sop-margin-line-pages .ff-pages[data-layout=anchored]>:is(button,a){border:0;border-bottom:3px solid #d2a293;background:none;color:#805145}
-.sop-foundation.sop-margin-line-pages.sop-margin-line-pages:dir(rtl) .ff-page-window{background:linear-gradient(270deg,transparent 0 12px,#b87869 12px 15px,transparent 15px)}
-@container(max-width:300px){.sop-foundation.sop-margin-line-pages.sop-margin-line-pages .ff-pages[data-layout=anchored]>.ff-page-window{grid-template-columns:minmax(0,1fr);min-height:0}}
-.sop-foundation.sop-margin-line-pages.sop-margin-line-pages{--paper:#fff2e9;--ink:#805145;--muted:#7e5f56;--accent:#a55b4c;--edge:#dfb8aa}
-.sop-foundation.sop-margin-line-pages.sop-margin-line-pages .ff-pages[data-layout=anchored]>.ff-page-window{padding:0 0 14px 28px;background:linear-gradient(90deg,transparent 0 28px,#eed9cb 28px);min-height:0;gap:0}
-.sop-foundation.sop-margin-line-pages.sop-margin-line-pages .ff-page-window::before{display:block;inset:0;background:linear-gradient(90deg,#c59d88 0 10px,#dec1af 10px 28px,transparent 28px);border-bottom:14px solid #b88b74;z-index:-1}
-.sop-foundation.sop-margin-line-pages.sop-margin-line-pages .ff-page-window :is(button,a){height:40px;background:none;border:0;border-bottom:3px solid #d7b8a5;font-size:13px;padding-inline:12px;justify-items:start;color:#805145}
-.sop-foundation.sop-margin-line-pages.sop-margin-line-pages .ff-page-window [aria-current=page]{height:100px;background:#f9e9dc;border:0;border-top:14px solid #e5c9b6;border-inline-end:8px solid #c79c85;border-bottom:12px solid #cea58c;padding:0;font-size:44px;color:#a55b4c;justify-items:center}
-.sop-foundation.sop-margin-line-pages.sop-margin-line-pages .ff-ellipsis{height:40px;background:#eed9cb;justify-content:start;padding-inline-start:12px}
-.sop-foundation.sop-margin-line-pages.sop-margin-line-pages .ff-page-info{padding-inline-start:28px}
-.sop-foundation.sop-margin-line-pages.sop-margin-line-pages:dir(rtl) .ff-pages[data-layout=anchored]>.ff-page-window{padding:0 28px 14px 0;background:linear-gradient(270deg,transparent 0 28px,#eed9cb 28px)}
-.sop-foundation.sop-margin-line-pages.sop-margin-line-pages:dir(rtl) .ff-page-window::before{background:linear-gradient(270deg,#c59d88 0 10px,#dec1af 10px 28px,transparent 28px)}
-
-/* Compact pagination: retain material identity without a full-height index. */
-.sop-foundation.sop-margin-line-pages.sop-margin-line-pages .ff-pages[data-layout=anchored]>.ff-page-window{display:flex;align-items:end;gap:4px;padding:0 0 8px 12px;min-height:0;background:transparent;border-inline-start:3px solid #b87869}
-.sop-foundation.sop-margin-line-pages.sop-margin-line-pages .ff-page-window::before{display:none}
-.sop-foundation.sop-margin-line-pages.sop-margin-line-pages .ff-page-window :is(button,a){flex:1 1 0;min-width:24px;height:44px;padding:0;justify-items:center;font-size:13px;border-bottom:1px solid #d7b8a5}
-.sop-foundation.sop-margin-line-pages.sop-margin-line-pages .ff-page-window [aria-current=page]{height:56px;font-size:23px;border:0;border-bottom:4px solid #a55b4c;background:#f9e9dc}
-.sop-foundation.sop-margin-line-pages.sop-margin-line-pages .ff-ellipsis{flex:0 0 12px;height:44px;padding:0;justify-content:center;background:none}
-.sop-foundation.sop-margin-line-pages.sop-margin-line-pages :dir(rtl) .ff-pages[data-layout=anchored]>.ff-page-window{padding:0 12px 8px 0;background:transparent}
-
-/* Independent material structure after design review. */
-.sop-foundation.sop-margin-line-pages.sop-margin-line-pages{display:grid;grid-template-columns:minmax(0,1fr) 58px;column-gap:12px;align-items:center}
-.sop-foundation.sop-margin-line-pages.sop-margin-line-pages .ff-heading,.sop-foundation.sop-margin-line-pages.sop-margin-line-pages .ff-description{grid-column:1/-1}
-.sop-foundation.sop-margin-line-pages.sop-margin-line-pages .ff-pages[data-layout=anchored]{grid-column:1;grid-row:2}
-.sop-foundation.sop-margin-line-pages.sop-margin-line-pages .ff-page-info{grid-column:2;grid-row:2;display:flex;flex-direction:column;align-items:start;border-inline-start:2px solid #b87869;padding:8px!important;margin:0;gap:4px}
-.sop-foundation.sop-margin-line-pages.sop-margin-line-pages .ff-page-info strong{font-size:28px}
-.sop-foundation.sop-margin-line-pages.sop-margin-line-pages .ff-page-info span{font-size:10px}
-.sop-foundation.sop-margin-line-pages.sop-margin-line-pages .ff-pages[data-layout=anchored]>.ff-page-window{flex-wrap:wrap;border-inline-start:0;padding-inline:0!important}
-.sop-foundation.sop-margin-line-pages.sop-margin-line-pages .ff-page-window :is(button,a){flex:1 0 30px;height:40px}
-.sop-foundation.sop-margin-line-pages.sop-margin-line-pages .ff-page-window [aria-current=page]{height:40px;font-size:15px;background:#a55b4c;color:#fff;border-bottom:0}
-.sop-foundation.sop-margin-line-pages.sop-margin-line-pages .ff-ellipsis{height:40px}
-/* Keep the marginal folio readable at four-digit page counts. */
-.sop-foundation.sop-margin-line-pages.sop-margin-line-pages{grid-template-columns:minmax(0,1fr) 88px}
-.sop-foundation.sop-margin-line-pages.sop-margin-line-pages .ff-page-info strong{font-size:24px;white-space:nowrap}
-.sop-foundation.sop-margin-line-pages.sop-margin-line-pages .ff-page-info span{white-space:nowrap;font-size:9px}
-.sop-foundation.sop-margin-line-pages.sop-margin-line-pages:dir(rtl) .ff-pages[data-layout=anchored]>.ff-page-window{background:transparent;padding:0 0 8px}
-/* Preserve numerical reading order beside the marginal folio. */
-.sop-foundation.sop-margin-line-pages.sop-margin-line-pages .ff-pages[data-layout=anchored]>.ff-page-window{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden}
-.sop-foundation.sop-margin-line-pages.sop-margin-line-pages .ff-page-window :is(button,a){flex:1 0 32px}
+/* 欄外の大きな番号と赤い縦罫を索引にする。 */
+.sop-foundation.sop-margin-line-pages.sop-margin-line-pages[data-foundation] {
+  --paper:#f6f1e5; --ink:#27251f; --muted:#685f50; --accent:#9d3016;
+  --edge:color-mix(in srgb,var(--ink) 20%,var(--paper)); --shade:color-mix(in srgb,var(--ink) 6%,var(--paper)); --wash:color-mix(in srgb,var(--accent) 16%,var(--paper));
+  --ff-base:var(--paper); --ff-ink:var(--ink); --ff-muted:var(--muted); --ff-accent:var(--accent); --ff-line:var(--edge);
+  .ff-heading {font:600 14px/1.4 Arial,sans-serif;letter-spacing:0;margin:0 0 15px}
+  .ff-eyebrow {display:none}
+  width:100%;max-width:var(--width,420px);container-type:inline-size;color:var(--ink);background:var(--paper);border-radius:var(--radius,16px);padding:var(--pad,18px);overflow-wrap:anywhere;
+  --radius:0;--key:0;
+  .ff-page-info {border-left:3px solid var(--accent);padding-left:12px;font:italic 16px Georgia;--folio:40px}
+  .ff-pages {border-top:1px solid}
+  @container(width >= 350px) {
+    .ff-pages {margin-inline-end:66px}
+    .ff-page-info {position:absolute;right:12px;bottom:18px;display:grid;gap:2px;padding:0 0 0 9px;margin:0;max-width:68px}
+    .ff-page-info strong {font-size:28px}
+    .ff-page-info span {font-size:10px}
+  }
+  @media(prefers-reduced-motion:reduce){*::before,*::after,* {transition:none!important;animation:none!important}}
+  @media(forced-colors:active){:is([aria-current],[data-selected=true]) {outline:2px solid Highlight;outline-offset:-2px}}
+}

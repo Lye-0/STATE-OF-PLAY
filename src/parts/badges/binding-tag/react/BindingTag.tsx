@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "binding-tag",
   "kind": "badges",
   "variant": "essential",
-  "label": "小さな情報に、個性を。",
+  "label": "製本工房",
   "description": "",
   "defaultValue": [
     "ready"
@@ -18,30 +18,32 @@ const config: FoundationConfig = {
   "items": [
     {
       "value": "design",
-      "label": "Design",
-      "badge": "8",
+      "label": "布",
+      "badge": "6",
       "icon": "spark"
     },
     {
       "value": "motion",
-      "label": "Motion",
-      "badge": "4",
+      "label": "革",
+      "badge": "12",
       "icon": "clock"
     },
     {
       "value": "ready",
-      "label": "Ready",
-      "icon": "check"
+      "label": "箔",
+      "icon": "check",
+      "badge": "4"
     },
     {
       "value": "review",
-      "label": "Review",
-      "icon": "info"
+      "label": "和紙",
+      "icon": "info",
+      "badge": "8"
     }
   ]
 };
 export type BindingTagProps = FoundationProps;
-/** Binding Tag: Aタイプ。元の外観と、ネイティブ操作を保つ独立したDOM領域。 */
+/** 綴じた背表紙に沿って開く二段の見本札。 */
 export default forwardRef<HTMLDivElement, BindingTagProps>(function BindingTag(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBadges} mountContent={mountBadges}/>;
 });

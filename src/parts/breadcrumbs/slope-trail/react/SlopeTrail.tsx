@@ -8,38 +8,38 @@ const config: FoundationConfig = {
   "id": "slope-trail",
   "kind": "breadcrumbs",
   "variant": "essential",
-  "label": "あなたが、いまいる場所。",
+  "label": "山行記録",
   "description": "",
   "defaultValue": null,
   "items": [
     {
       "value": "home",
-      "label": "Home",
+      "label": "登山",
       "href": "#home"
     },
     {
       "value": "library",
-      "label": "Library",
+      "label": "入口",
       "href": "#library"
     },
     {
       "value": "objects",
-      "label": "Objects",
+      "label": "尾根",
       "href": "#objects"
     },
     {
       "value": "materials",
-      "label": "Materials",
+      "label": "峠",
       "href": "#materials"
     },
     {
       "value": "paper",
-      "label": "Paper"
+      "label": "山頂"
     }
   ]
 };
 export type SlopeTrailProps = FoundationProps;
-/** 短い階層を緩やかな段差の連続面に置き、現在地への下りを示すパンくず。 */
+/** 標高が上がるように最後の地点まで緩やかに登る。 */
 export default forwardRef<HTMLDivElement, SlopeTrailProps>(function SlopeTrail(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBreadcrumbs} mountContent={mountBreadcrumbs}/>;
 });

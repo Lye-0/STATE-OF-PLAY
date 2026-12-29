@@ -8,38 +8,38 @@ const config: FoundationConfig = {
   "id": "corner-ribbon-trail",
   "kind": "breadcrumbs",
   "variant": "essential",
-  "label": "あなたが、いまいる場所。",
+  "label": "工房",
   "description": "",
   "defaultValue": null,
   "items": [
     {
       "value": "home",
-      "label": "Home",
+      "label": "工房",
       "href": "#home"
     },
     {
       "value": "library",
-      "label": "Library",
+      "label": "木工",
       "href": "#library"
     },
     {
       "value": "objects",
-      "label": "Objects",
+      "label": "成形",
       "href": "#objects"
     },
     {
       "value": "materials",
-      "label": "Materials",
+      "label": "塗装",
       "href": "#materials"
     },
     {
       "value": "paper",
-      "label": "Paper"
+      "label": "仕上げ"
     }
   ]
 };
 export type CornerRibbonTrailProps = FoundationProps;
-/** 隅の折りを残した薄い案内札と、濃い文字で現在地を示すパンくず。 */
+/** 右端を折った伝票に加工の工程を刻む。 */
 export default forwardRef<HTMLDivElement, CornerRibbonTrailProps>(function CornerRibbonTrail(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBreadcrumbs} mountContent={mountBreadcrumbs}/>;
 });

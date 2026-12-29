@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "soft-tags",
   "kind": "badges",
   "variant": "soft",
-  "label": "小さな情報に、個性を。",
+  "label": "言語",
   "description": "",
   "defaultValue": [
     "ready"
@@ -18,30 +18,28 @@ const config: FoundationConfig = {
   "items": [
     {
       "value": "design",
-      "label": "Design",
-      "badge": "8",
+      "label": "JA",
       "icon": "spark"
     },
     {
       "value": "motion",
-      "label": "Motion",
-      "badge": "4",
+      "label": "EN",
       "icon": "clock"
     },
     {
       "value": "ready",
-      "label": "Ready",
+      "label": "FR",
       "icon": "check"
     },
     {
       "value": "review",
-      "label": "Review",
+      "label": "DE",
       "icon": "info"
     }
   ]
 };
 export type SoftTagsProps = FoundationProps;
-/** Soft Tags: Bタイプ。元の外観と、ネイティブ操作を保つ独立したDOM領域。 */
+/** 小さな丸いラベルを本文に添える。 */
 export default forwardRef<HTMLDivElement, SoftTagsProps>(function SoftTags(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBadges} mountContent={mountBadges}/>;
 });

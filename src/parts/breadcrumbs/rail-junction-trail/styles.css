@@ -1,52 +1,20 @@
 @import "../../../shared/foundation/base.css";
-/* 短い駅名を横へ結ぶ二本の細いレールと、省略階層の分岐標を持つパンくず。 */
+@import "../../../shared/foundation/path-index.css";
 
-.sop-foundation.sop-rail-junction-trail.sop-rail-junction-trail{--paper:#fbf1df;--ink:#735b3c;--muted:#8c7558;--accent:#916e3d;--edge:#d6bd94;--ff-base:var(--paper);--ff-panel:var(--paper);--ff-ink:var(--ink);--ff-muted:var(--muted);--ff-accent:var(--accent);--ff-accent2:var(--accent);--ff-line:var(--edge);color:var(--ink);color-scheme:light;width:100%;min-width:0;max-width:min(100%,380px);padding:16px;background:var(--paper);overflow-wrap:anywhere;container-type:inline-size}
-.sop-foundation.sop-rail-junction-trail.sop-rail-junction-trail,.sop-foundation.sop-rail-junction-trail.sop-rail-junction-trail *,.sop-foundation.sop-rail-junction-trail.sop-rail-junction-trail *::before,.sop-foundation.sop-rail-junction-trail.sop-rail-junction-trail *::after{box-sizing:border-box}
-.sop-foundation.sop-rail-junction-trail.sop-rail-junction-trail .ff-eyebrow{display:none}
-.sop-foundation.sop-rail-junction-trail.sop-rail-junction-trail .ff-heading{font:600 13px/1.6 Arial,"Yu Gothic",sans-serif;min-width:0}
-.sop-foundation.sop-rail-junction-trail.sop-rail-junction-trail .ff-description{font:12px/1.8 Arial,"Yu Gothic",sans-serif;color:var(--muted)}
-.sop-foundation.sop-rail-junction-trail.sop-rail-junction-trail .ff-breadcrumb{position:relative;isolation:isolate;border:0;border-radius:0;background:none;padding:2px 0 0;min-width:0}
-.sop-foundation.sop-rail-junction-trail.sop-rail-junction-trail .ff-breadcrumb ol{position:relative;isolation:isolate;display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0;padding:0;list-style:none;min-width:0}
-.sop-foundation.sop-rail-junction-trail.sop-rail-junction-trail .ff-breadcrumb li{position:relative;isolation:isolate;display:flex;align-items:center;gap:6px;min-width:0;max-width:100%;font:13px/1.7 Arial,"Yu Gothic",sans-serif;padding:0;background:none;border:0}
-.sop-foundation.sop-rail-junction-trail.sop-rail-junction-trail .ff-breadcrumb li::before,.sop-foundation.sop-rail-junction-trail.sop-rail-junction-trail .ff-breadcrumb li::after,.sop-foundation.sop-rail-junction-trail.sop-rail-junction-trail .ff-breadcrumb ol::before,.sop-foundation.sop-rail-junction-trail.sop-rail-junction-trail .ff-breadcrumb ol::after{content:"";position:absolute;display:none;pointer-events:none;z-index:-1}
-.sop-foundation.sop-rail-junction-trail.sop-rail-junction-trail .ff-breadcrumb li>svg{flex:none;width:16px;height:16px;color:var(--muted)}
-.sop-foundation.sop-rail-junction-trail.sop-rail-junction-trail .ff-breadcrumb :is(a,[aria-current=page]){min-width:0;max-width:100%;overflow-wrap:anywhere;font:13px/1.7 Arial,"Yu Gothic",sans-serif;color:var(--ink);border:0;border-radius:0;background:none;min-height:36px;display:flex;align-items:center;text-decoration:none;padding:6px 0;box-shadow:none;transform:none}
-.sop-foundation.sop-rail-junction-trail.sop-rail-junction-trail .ff-breadcrumb [aria-current=page]{font-weight:700;color:var(--accent)}
-.sop-foundation.sop-rail-junction-trail.sop-rail-junction-trail .ff-crumb-more{position:relative;min-width:36px;min-height:36px;border:1px solid var(--edge);border-radius:0;background:var(--paper);color:var(--ink);font:16px/1 Arial,sans-serif;box-shadow:none;transform:none;padding:6px}
-.sop-foundation.sop-rail-junction-trail.sop-rail-junction-trail .ff-crumb-menu{position:fixed;width:min(300px,calc(100vw - 24px));max-width:calc(100vw - 24px);min-width:0;max-height:min(400px,calc(100vh - 24px));background:var(--paper);color:var(--ink);border:1px solid var(--edge);border-radius:0;box-shadow:none;padding:16px;overflow:auto}
-.sop-foundation.sop-rail-junction-trail.sop-rail-junction-trail .ff-crumb-menu a{display:flex;align-items:center;min-height:40px;min-width:0;max-width:100%;font:13px/1.7 Arial,"Yu Gothic",sans-serif;color:var(--ink);padding:10px 0;text-decoration:none;overflow-wrap:anywhere;border-bottom:1px solid var(--edge);border-radius:0;background:none}
-.sop-foundation.sop-rail-junction-trail.sop-rail-junction-trail .ff-crumb-menu a:last-child{border-bottom:0}
-.sop-foundation.sop-rail-junction-trail.sop-rail-junction-trail a[aria-disabled=true]{opacity:.45;cursor:default}
-.sop-foundation.sop-rail-junction-trail.sop-rail-junction-trail :is(a,button):focus-visible{outline:2px solid #2878c7;outline-offset:3px}
-.sop-foundation.sop-rail-junction-trail.sop-rail-junction-trail a:hover:not([aria-disabled=true]){color:var(--accent);text-decoration:underline;text-underline-offset:3px}
-.sop-foundation.sop-rail-junction-trail.sop-rail-junction-trail [hidden]{display:none!important}
-@media(prefers-reduced-motion:reduce){.sop-foundation.sop-rail-junction-trail.sop-rail-junction-trail,.sop-foundation.sop-rail-junction-trail.sop-rail-junction-trail *,.sop-foundation.sop-rail-junction-trail.sop-rail-junction-trail *::before,.sop-foundation.sop-rail-junction-trail.sop-rail-junction-trail *::after{animation:none!important;transition:none!important}}
-@media(forced-colors:active){.sop-foundation.sop-rail-junction-trail.sop-rail-junction-trail{--paper:Canvas;--ink:CanvasText;--muted:CanvasText;--accent:Highlight;--edge:ButtonText;--ff-base:Canvas;--ff-panel:Canvas;--ff-ink:CanvasText;--ff-muted:CanvasText;color:CanvasText!important;background:Canvas!important}.sop-foundation.sop-rail-junction-trail.sop-rail-junction-trail .ff-breadcrumb :is(a,button,[aria-current=page]),.sop-foundation.sop-rail-junction-trail.sop-rail-junction-trail .ff-crumb-menu,.sop-foundation.sop-rail-junction-trail.sop-rail-junction-trail .ff-crumb-menu a{color:CanvasText!important;background:Canvas!important;border-color:ButtonText!important;box-shadow:none!important;clip-path:none!important}.sop-foundation.sop-rail-junction-trail.sop-rail-junction-trail .ff-breadcrumb [aria-current=page]{color:HighlightText!important;background:Highlight!important;forced-color-adjust:none}.sop-foundation.sop-rail-junction-trail.sop-rail-junction-trail .ff-breadcrumb li::before,.sop-foundation.sop-rail-junction-trail.sop-rail-junction-trail .ff-breadcrumb li::after,.sop-foundation.sop-rail-junction-trail.sop-rail-junction-trail .ff-breadcrumb ol::before,.sop-foundation.sop-rail-junction-trail.sop-rail-junction-trail .ff-breadcrumb ol::after{display:none!important}}
-.sop-foundation.sop-rail-junction-trail.sop-rail-junction-trail{--paper:#edf5f6;--ink:#466c7b;--muted:#728c97;--accent:#426e7f;--edge:#b4ced9;max-width:100%;}
-.sop-foundation.sop-rail-junction-trail.sop-rail-junction-trail .ff-breadcrumb ol{gap:2px 8px;align-items:center;}
-.sop-foundation.sop-rail-junction-trail.sop-rail-junction-trail .ff-breadcrumb li{max-width:100%;flex:0 1 auto;}
-.sop-foundation.sop-rail-junction-trail.sop-rail-junction-trail .ff-breadcrumb li:not(:last-child)::after{content:"/";display:block;position:static;z-index:auto;color:var(--muted);font:11px Arial;opacity:.55;}
-.sop-foundation.sop-rail-junction-trail.sop-rail-junction-trail .ff-breadcrumb :is(a,[aria-current=page]){gap:6px;min-height:40px;}
-.sop-foundation.sop-rail-junction-trail.sop-rail-junction-trail .ff-crumb-more{min-height:40px;min-width:40px;}
-.sop-foundation.sop-rail-junction-trail.sop-rail-junction-trail .ff-breadcrumb ol{gap:6px 10px;padding-block-end:9px}
-.sop-foundation.sop-rail-junction-trail.sop-rail-junction-trail .ff-breadcrumb li{padding-inline:2px}
-.sop-foundation.sop-rail-junction-trail.sop-rail-junction-trail .ff-breadcrumb li::before{display:block;inset-inline:0;bottom:-4px;height:4px;border-block:1px solid var(--edge);z-index:-1}
-.sop-foundation.sop-rail-junction-trail.sop-rail-junction-trail .ff-breadcrumb li::after{display:none!important}
-.sop-foundation.sop-rail-junction-trail.sop-rail-junction-trail .ff-breadcrumb li:last-child::before{height:6px;border-color:var(--accent);background:#dcebf0}
-.sop-foundation.sop-rail-junction-trail.sop-rail-junction-trail .ff-crumb-more{border:0;border-inline-start:2px solid var(--edge);background:transparent;transform:none}
-.sop-foundation.sop-rail-junction-trail.sop-rail-junction-trail .ff-breadcrumb li:has([data-crumb-more])::before{bottom:1px;transform:rotate(-12deg)}
-
-/* Material connection */
-.sop-foundation.sop-rail-junction-trail.sop-rail-junction-trail .ff-breadcrumb ol{gap:4px 10px;padding-block-end:12px;background:linear-gradient(#acc9d4,#acc9d4) left calc(100% - 5px)/100% 1px no-repeat,linear-gradient(#b8d3dd,#b8d3dd) left calc(100% - 1px)/100% 1px no-repeat}
-.sop-foundation.sop-rail-junction-trail.sop-rail-junction-trail .ff-breadcrumb li::before{inset-inline-start:50%;inset-inline-end:auto;bottom:-10px;height:8px;width:1px;background:#8eafbf;border:0}
-.sop-foundation.sop-rail-junction-trail.sop-rail-junction-trail .ff-breadcrumb li:last-child::before{height:9px;width:13px;inset-inline-start:calc(50% - 6px);border:1px solid #759aaa;background:#d5e6ed}
-.sop-foundation.sop-rail-junction-trail.sop-rail-junction-trail .ff-breadcrumb li:has([data-crumb-more])::before{bottom:-4px;inset-inline-start:25%;height:1px;width:28px;background:#8eafbf;transform:rotate(14deg);transform-origin:left}
-.sop-foundation.sop-rail-junction-trail.sop-rail-junction-trail .ff-crumb-more{border:0;border-bottom:1px solid #aac6d3;min-height:36px;align-self:start}
-
-.sop-foundation.sop-rail-junction-trail.sop-rail-junction-trail .ff-crumb-more{min-width:40px;min-height:40px;}
-/* Each wrapped row retains the rail beneath its actual stations. */
-.sop-foundation.sop-rail-junction-trail.sop-rail-junction-trail .ff-breadcrumb ol{background:none;align-items:flex-end;row-gap:18px}
-.sop-foundation.sop-rail-junction-trail.sop-rail-junction-trail .ff-breadcrumb li::after{content:"";display:block!important;position:absolute;inset-inline:-5px;bottom:-10px;height:5px;border-block:1px solid #b2ced9;opacity:1;z-index:-1}
-.sop-foundation.sop-rail-junction-trail.sop-rail-junction-trail .ff-breadcrumb li:not(:last-child)::after{content:"";position:absolute;z-index:-1;font-size:0;opacity:1}
-@media(forced-colors:active){.sop-foundation.sop-rail-junction-trail.sop-rail-junction-trail .ff-breadcrumb li::after,.sop-foundation.sop-rail-junction-trail.sop-rail-junction-trail .ff-breadcrumb li:not(:last-child)::after{display:none!important}}
+/* 各駅に丸い印を置き、ホームの線で結ぶ。 */
+.sop-foundation.sop-rail-junction-trail.sop-rail-junction-trail[data-foundation] {
+  --paper:#103ace; --ink:#ffffff; --muted:#dbedff; --accent:#e5ff65;
+  --edge:color-mix(in srgb,var(--ink) 20%,var(--paper)); --shade:color-mix(in srgb,var(--ink) 6%,var(--paper)); --wash:color-mix(in srgb,var(--accent) 16%,var(--paper));
+  --ff-base:var(--paper); --ff-ink:var(--ink); --ff-muted:var(--muted); --ff-accent:var(--accent); --ff-line:var(--edge);
+  .ff-heading {font:600 14px/1.4 Arial,sans-serif;letter-spacing:0;margin:0 0 15px}
+  .ff-eyebrow {display:none}
+  width:100%;max-width:var(--width,420px);container-type:inline-size;color:var(--ink);background:var(--paper);border-radius:var(--radius,16px);padding:var(--pad,18px);overflow-wrap:anywhere;
+  --divide:"";--key:24px;
+  .ff-heading,li>svg {display:none}
+  ol {gap:10px}
+  li {padding-bottom:16px;border-bottom:2px solid}
+  li:before {content:"";position:absolute;bottom:-6px;left:42%;width:10px;height:10px;border-radius:50%;background:var(--ink)}
+  li:last-child:before {background:var(--accent)}
+  @media(prefers-reduced-motion:reduce){*::before,*::after,* {transition:none!important;animation:none!important}}
+  @media(forced-colors:active){:is([aria-current],[data-selected=true]) {outline:2px solid Highlight;outline-offset:-2px}}
+}

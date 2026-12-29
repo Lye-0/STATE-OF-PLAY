@@ -1,33 +1,16 @@
 @import "../../../shared/foundation/base.css";
-/* 温かいセリフ体を保ち、現在地を同じ経路に収める読書向けパンくず。 */
-.sop-foundation.sop-warm-reading-trail {--ff-base:#e6dfd2;--ff-panel:#f6efdf;--ff-ink:#453d32;--ff-muted:#5b4c36;--ff-accent:#745933;--ff-accent2:#745933;--ff-line:#c2b399;--ff-radius:5px;color-scheme:light;background:#e6dfd2;padding:18px;border-radius:4px}.sop-foundation.sop-warm-reading-trail .ff-eyebrow{display:none}.sop-foundation.sop-warm-reading-trail .ff-heading{line-height:1.6;font-size:12px}.sop-foundation.sop-warm-reading-trail .ff-floating{color:var(--ff-ink);background:var(--ff-panel)}.sop-foundation.sop-warm-reading-trail .ff-breadcrumb{border-radius:5px;border-color:#c6b28c;padding:16px}.sop-foundation.sop-warm-reading-trail .ff-breadcrumb li{font-size:11px}
-.sop-foundation.sop-warm-reading-trail{max-width:100%}.sop-foundation.sop-warm-reading-trail,.sop-foundation.sop-warm-reading-trail *{box-sizing:border-box}.sop-foundation.sop-warm-reading-trail :is(button,input,textarea,a){min-width:0}
-.sop-foundation.sop-warm-reading-trail:focus-visible,.sop-foundation.sop-warm-reading-trail :is(button,input,textarea,a,[tabindex]):focus-visible{outline:2px solid var(--sop-focus,#719ad4);outline-offset:3px}
-@media(prefers-reduced-motion:reduce){.sop-foundation.sop-warm-reading-trail,.sop-foundation.sop-warm-reading-trail *,.sop-foundation.sop-warm-reading-trail::before,.sop-foundation.sop-warm-reading-trail::after,.sop-foundation.sop-warm-reading-trail *::before,.sop-foundation.sop-warm-reading-trail *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-.sop-foundation.sop-warm-reading-trail[data-sop-paused] *,.sop-foundation.sop-warm-reading-trail[data-paused=true] *,.sop-foundation.sop-warm-reading-trail[data-motion-running=false] *,.sop-foundation.sop-warm-reading-trail[data-wb-paused=true] *{animation-play-state:paused!important}
-@media(forced-colors:active){.sop-foundation.sop-warm-reading-trail{color:CanvasText;background:Canvas;border:1px solid CanvasText;box-shadow:none}.sop-foundation.sop-warm-reading-trail :is(button,input,textarea,select,a){color:ButtonText;border-color:ButtonText;box-shadow:none}}
+@import "../../../shared/foundation/path-index.css";
 
-@media(forced-colors:none){
-
-.sop-foundation.sop-warm-reading-trail.sop-warm-reading-trail{--ff-base:#f5f0e6;--ff-panel:#fffdf5;--ff-ink:#584b37;--ff-muted:#77674f;--ff-accent:#80643e;--ff-line:#cebea0;background:#fffdf5;padding:22px;border-radius:0}
-.sop-foundation.sop-warm-reading-trail.sop-warm-reading-trail .ff-heading{font:13px/1.7 Georgia,'Yu Mincho',serif}
-.sop-foundation.sop-warm-reading-trail.sop-warm-reading-trail .ff-breadcrumb{padding:12px 0 0;border:0;border-top:1px solid #c1ac89;border-radius:0;background:none}
-.sop-foundation.sop-warm-reading-trail.sop-warm-reading-trail .ff-breadcrumb ol{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:0}
-.sop-foundation.sop-warm-reading-trail.sop-warm-reading-trail .ff-breadcrumb li{font:12px/1.8 Georgia,'Yu Mincho',serif}
-.sop-foundation.sop-warm-reading-trail.sop-warm-reading-trail .ff-breadcrumb li:last-child{flex-basis:100%;margin-top:5px;padding-block:12px;border-bottom:1px solid #d8c9ae}
-.sop-foundation.sop-warm-reading-trail.sop-warm-reading-trail .ff-breadcrumb [aria-current=page]{font:600 23px/1.5 Georgia,'Yu Mincho',serif;color:#584b37}
-.sop-foundation.sop-warm-reading-trail.sop-warm-reading-trail .ff-crumb-more{min-height:30px;border:0;border-bottom:1px solid #baa17b;background:none;border-radius:0;color:#745a36}
-
+/* 章題を斜体にした静かな書誌。 */
+.sop-foundation.sop-warm-reading-trail.sop-warm-reading-trail[data-foundation] {
+  --paper:#f6f1e5; --ink:#27251f; --muted:#685f50; --accent:#9d3016;
+  --edge:color-mix(in srgb,var(--ink) 20%,var(--paper)); --shade:color-mix(in srgb,var(--ink) 6%,var(--paper)); --wash:color-mix(in srgb,var(--accent) 16%,var(--paper));
+  --ff-base:var(--paper); --ff-ink:var(--ink); --ff-muted:var(--muted); --ff-accent:var(--accent); --ff-line:var(--edge);
+  .ff-heading {font:600 14px/1.4 Arial,sans-serif;letter-spacing:0;margin:0 0 15px}
+  .ff-eyebrow {display:none}
+  width:100%;max-width:var(--width,420px);container-type:inline-size;color:var(--ink);background:var(--paper);border-radius:var(--radius,16px);padding:var(--pad,18px);overflow-wrap:anywhere;
+  --type:Georgia;--divide:"·";--radius:2px;[aria-current=page] {font:italic 20px Georgia;color:var(--ink);background:none}
+  .ff-heading {display:none}
+  @media(prefers-reduced-motion:reduce){*::before,*::after,* {transition:none!important;animation:none!important}}
+  @media(forced-colors:active){:is([aria-current],[data-selected=true]) {outline:2px solid Highlight;outline-offset:-2px}}
 }
-
-.sop-foundation.sop-warm-reading-trail.sop-warm-reading-trail .ff-crumb-menu{min-width:0;max-width:calc(100vw - 24px)}.sop-foundation.sop-warm-reading-trail.sop-warm-reading-trail .ff-crumb-menu a{display:block;min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;line-height:1.7}
-
-/* Route density */
-.sop-foundation.sop-warm-reading-trail.sop-warm-reading-trail .ff-breadcrumb{padding-block:5px;border:0}
-.sop-foundation.sop-warm-reading-trail.sop-warm-reading-trail .ff-breadcrumb ol{gap:3px 7px}
-.sop-foundation.sop-warm-reading-trail.sop-warm-reading-trail .ff-breadcrumb li:last-child{flex-basis:auto!important;width:auto;padding:0 0 0 4px;margin:0;border:0}
-.sop-foundation.sop-warm-reading-trail.sop-warm-reading-trail .ff-breadcrumb [aria-current=page]{font-size:15px;min-height:36px}
-.sop-foundation.sop-warm-reading-trail.sop-warm-reading-trail .ff-crumb-more{min-width:30px;min-height:36px}
-
-.sop-foundation.sop-warm-reading-trail.sop-warm-reading-trail .ff-crumb-more{min-width:40px;min-height:40px}
-.sop-foundation.sop-warm-reading-trail.sop-warm-reading-trail .ff-breadcrumb li{font-size:12px}

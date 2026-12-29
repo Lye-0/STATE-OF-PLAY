@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "wide-touch-pages",
   "kind": "pagination",
   "variant": "essential",
-  "label": "コレクションをめくる",
+  "label": "ページ選択",
   "description": "",
   "defaultValue": 4,
   "totalPages": 12,

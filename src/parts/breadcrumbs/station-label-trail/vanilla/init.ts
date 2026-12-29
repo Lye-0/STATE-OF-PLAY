@@ -4,33 +4,33 @@ const config: FoundationConfig = {
   "id": "station-label-trail",
   "kind": "breadcrumbs",
   "variant": "essential",
-  "label": "あなたが、いまいる場所。",
+  "label": "駅名標",
   "description": "",
   "defaultValue": null,
   "items": [
     {
       "value": "home",
-      "label": "Home",
+      "label": "西口",
       "href": "#home"
     },
     {
       "value": "library",
-      "label": "Library",
+      "label": "乗換",
       "href": "#library"
     },
     {
       "value": "objects",
-      "label": "Objects",
+      "label": "橋",
       "href": "#objects"
     },
     {
       "value": "materials",
-      "label": "Materials",
+      "label": "南線",
       "href": "#materials"
     },
     {
       "value": "paper",
-      "label": "Paper"
+      "label": "終点"
     }
   ]
 };

@@ -4,9 +4,10 @@ const config: FoundationConfig = {
   "id": "pinwheel-pages",
   "kind": "pagination",
   "variant": "essential",
-  "label": "コレクションをめくる",
+  "label": "色見本",
   "description": "",
   "defaultValue": 4,
-  "totalPages": 12
+  "totalPages": 12,
+  "paginationLayout": "anchored"
 };
 export function init(element: HTMLElement, options: FoundationOptions = {}) { return mountPagination(element, config, options); }

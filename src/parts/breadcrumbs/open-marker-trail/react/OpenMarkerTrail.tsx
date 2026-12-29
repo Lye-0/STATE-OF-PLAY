@@ -8,38 +8,38 @@ const config: FoundationConfig = {
   "id": "open-marker-trail",
   "kind": "breadcrumbs",
   "variant": "essential",
-  "label": "あなたが、いまいる場所。",
+  "label": "マーカー",
   "description": "",
   "defaultValue": null,
   "items": [
     {
       "value": "home",
-      "label": "Home",
+      "label": "Path",
       "href": "#home"
     },
     {
       "value": "library",
-      "label": "Library",
+      "label": "地域",
       "href": "#library"
     },
     {
       "value": "objects",
-      "label": "Objects",
+      "label": "市内",
       "href": "#objects"
     },
     {
       "value": "materials",
-      "label": "Materials",
+      "label": "東",
       "href": "#materials"
     },
     {
       "value": "paper",
-      "label": "Paper"
+      "label": "X12"
     }
   ]
 };
 export type OpenMarkerTrailProps = FoundationProps;
-/** 祖先の細い経路の先を開いた角括弧で受け、現在地を軽く囲むパンくず。 */
+/** 最終地点を左右から照準で挟み、ホバーで別の地点を試す。 */
 export default forwardRef<HTMLDivElement, OpenMarkerTrailProps>(function OpenMarkerTrail(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBreadcrumbs} mountContent={mountBreadcrumbs}/>;
 });

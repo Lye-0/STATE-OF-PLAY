@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "instrument-tags",
   "kind": "badges",
   "variant": "essential",
-  "label": "小さな情報に、個性を。",
+  "label": "出力チャンネル",
   "description": "",
   "defaultValue": [
     "ready"
@@ -18,30 +18,28 @@ const config: FoundationConfig = {
   "items": [
     {
       "value": "design",
-      "label": "Design",
-      "badge": "8",
+      "label": "AUX",
       "icon": "spark"
     },
     {
       "value": "motion",
-      "label": "Motion",
-      "badge": "4",
+      "label": "Mic",
       "icon": "clock"
     },
     {
       "value": "ready",
-      "label": "Ready",
+      "label": "L",
       "icon": "check"
     },
     {
       "value": "review",
-      "label": "Review",
+      "label": "R",
       "icon": "info"
     }
   ]
 };
 export type InstrumentTagsProps = FoundationProps;
-/** ラベルの隣に小さな件数窓を置く、浅い計器面のタグ。 */
+/** 押し込むキーと小さな通電灯を組み合わせる。 */
 export default forwardRef<HTMLDivElement, InstrumentTagsProps>(function InstrumentTags(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBadges} mountContent={mountBadges}/>;
 });

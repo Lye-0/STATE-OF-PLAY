@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "soft-tags",
   "kind": "badges",
   "variant": "soft",
-  "label": "小さな情報に、個性を。",
+  "label": "言語",
   "description": "",
   "defaultValue": [
     "ready"
@@ -14,24 +14,22 @@ const config: FoundationConfig = {
   "items": [
     {
       "value": "design",
-      "label": "Design",
-      "badge": "8",
+      "label": "JA",
       "icon": "spark"
     },
     {
       "value": "motion",
-      "label": "Motion",
-      "badge": "4",
+      "label": "EN",
       "icon": "clock"
     },
     {
       "value": "ready",
-      "label": "Ready",
+      "label": "FR",
       "icon": "check"
     },
     {
       "value": "review",
-      "label": "Review",
+      "label": "DE",
       "icon": "info"
     }
   ]

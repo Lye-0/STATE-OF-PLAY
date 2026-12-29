@@ -4,33 +4,33 @@ const config: FoundationConfig = {
   "id": "folded-index-trail",
   "kind": "breadcrumbs",
   "variant": "essential",
-  "label": "あなたが、いまいる場所。",
+  "label": "カタログ",
   "description": "",
   "defaultValue": null,
   "items": [
     {
       "value": "home",
-      "label": "Home",
+      "label": "店舗",
       "href": "#home"
     },
     {
       "value": "library",
-      "label": "Library",
+      "label": "夏物",
       "href": "#library"
     },
     {
       "value": "objects",
-      "label": "Objects",
+      "label": "新作",
       "href": "#objects"
     },
     {
       "value": "materials",
-      "label": "Materials",
+      "label": "バッグ",
       "href": "#materials"
     },
     {
       "value": "paper",
-      "label": "Paper"
+      "label": "Mini"
     }
   ]
 };

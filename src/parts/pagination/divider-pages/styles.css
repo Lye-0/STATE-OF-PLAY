@@ -1,8 +1,18 @@
 @import "../../../shared/foundation/base.css";
-/* Divider Pages — 頁番号と前後の操作を、細い縦線で整理した資料用のページ送り。 */
-.sop-foundation.sop-divider-pages{--ff-accent:#c4bed0;--ff-panel:#403b50;--ff-base:#2d2d3d;--ff-line:#8c849f}.sop-foundation.sop-divider-pages .ff-pages{background:none;border:1px solid #8d859e;border-radius:0;padding:0;gap:0;flex-wrap:wrap}.sop-foundation.sop-divider-pages .ff-pages button,.sop-foundation.sop-divider-pages .ff-pages a{border:0;border-right:1px solid #746d88;background:none;border-radius:0;padding:12px 9px;min-height:43px}.sop-foundation.sop-divider-pages .ff-pages [aria-current]{background:#5d5874;box-shadow:inset 0 -3px #c4b8d3}.sop-foundation.sop-divider-pages .ff-pages button:last-child,.sop-foundation.sop-divider-pages .ff-pages a:last-child{border-right:0}
-@media(prefers-reduced-motion:reduce){.sop-foundation.sop-divider-pages,.sop-foundation.sop-divider-pages *,.sop-foundation.sop-divider-pages::before,.sop-foundation.sop-divider-pages::after{animation:none!important;transition:none!important}}
-@media(forced-colors:active){.sop-foundation.sop-divider-pages{color:CanvasText;background:Canvas;border:1px solid CanvasText;box-shadow:none}.sop-foundation.sop-divider-pages :is(button,input,a):focus-visible{outline:2px solid Highlight}}
-.sop-foundation.sop-divider-pages:focus-visible,.sop-foundation.sop-divider-pages :is(button,input,a):focus-visible{outline:2px solid var(--sop-focus,#b8dacb);outline-offset:4px}
+@import "../../../shared/foundation/page-strip.css";
 
-.sop-foundation.sop-divider-pages[data-sop-paused] *,.sop-foundation.sop-divider-pages[data-paused=true] *,.sop-foundation.sop-divider-pages[data-wb-paused=true] *{animation-play-state:paused!important;transition:none!important}
+/* 罫線だけで隣の番号と区切る。 */
+.sop-foundation.sop-divider-pages.sop-divider-pages[data-foundation] {
+  --paper:#faf9f5; --ink:#232427; --muted:#62615e; --accent:#232427;
+  --edge:color-mix(in srgb,var(--ink) 20%,var(--paper)); --shade:color-mix(in srgb,var(--ink) 6%,var(--paper)); --wash:color-mix(in srgb,var(--accent) 16%,var(--paper));
+  --ff-base:var(--paper); --ff-ink:var(--ink); --ff-muted:var(--muted); --ff-accent:var(--accent); --ff-line:var(--edge);
+  .ff-heading {font:600 14px/1.4 Arial,sans-serif;letter-spacing:0;margin:0 0 15px}
+  .ff-eyebrow {display:none}
+  width:100%;max-width:var(--width,420px);container-type:inline-size;color:var(--ink);background:var(--paper);border-radius:var(--radius,16px);padding:var(--pad,18px);overflow-wrap:anywhere;
+  --radius:0;--key:0;--gap:0;--arrow:none;
+  .ff-page-window [data-page] {border-inline-start:1px solid var(--edge)}
+  .ff-page-info {display:none}
+  .ff-pages {border-block:1px solid var(--edge)}
+  @media(prefers-reduced-motion:reduce){*::before,*::after,* {transition:none!important;animation:none!important}}
+  @media(forced-colors:active){:is([aria-current],[data-selected=true]) {outline:2px solid Highlight;outline-offset:-2px}}
+}

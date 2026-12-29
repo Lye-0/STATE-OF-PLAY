@@ -1,6 +1,6 @@
 # Compact Tags
 
-表示タグ・複数選択・削除操作に対応。onAction(value)で削除を通知します。controlledではitemsを親から更新してください。
+取り消す宛先に直接触れる、小さい削除キー付きの札。onAction(value)で削除を通知します。controlledではitemsを親から更新してください。
 
 ## 組み込み
 

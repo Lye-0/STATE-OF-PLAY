@@ -1,8 +1,17 @@
 @import "../../../shared/foundation/base.css";
-/* Riveted Tag — 端の小さな留め具が、硬い識別ラベルを固定する。 */
-.sop-foundation.sop-riveted-tag{--ff-accent:#c8b592;--ff-panel:#493b2f;--ff-base:#2b2b25;--ff-line:#9f8867}.sop-foundation.sop-riveted-tag .ff-tag{border:2px solid #9b8869;border-radius:4px;background:linear-gradient(#78664b,#443c2f);padding:11px 16px;box-shadow:inset 0 1px #e3ce9e44;position:relative}.sop-foundation.sop-riveted-tag .ff-tag:after{content:"";position:absolute;width:3px;height:3px;border-radius:50%;background:#d1bd90;right:4px;top:4px;box-shadow:0 1px #343023}.sop-foundation.sop-riveted-tag .ff-tag[data-selected=true]{background:linear-gradient(#aa916b,#736047);border-color:#d7c196}.sop-foundation.sop-riveted-tag .ff-tag small{background:#332e26;border-radius:2px;padding:2px 4px}
-@media(prefers-reduced-motion:reduce){.sop-foundation.sop-riveted-tag,.sop-foundation.sop-riveted-tag *,.sop-foundation.sop-riveted-tag::before,.sop-foundation.sop-riveted-tag::after{animation:none!important;transition:none!important}}
-@media(forced-colors:active){.sop-foundation.sop-riveted-tag{color:CanvasText;background:Canvas;border:1px solid CanvasText;box-shadow:none}.sop-foundation.sop-riveted-tag :is(button,input,a):focus-visible{outline:2px solid Highlight}}
-.sop-foundation.sop-riveted-tag:focus-visible,.sop-foundation.sop-riveted-tag :is(button,input,a):focus-visible{outline:2px solid var(--sop-focus,#b8dacb);outline-offset:4px}
+@import "../../../shared/foundation/chip-set.css";
 
-.sop-foundation.sop-riveted-tag[data-sop-paused] *,.sop-foundation.sop-riveted-tag[data-paused=true] *,.sop-foundation.sop-riveted-tag[data-wb-paused=true] *{animation-play-state:paused!important;transition:none!important}
+/* 金具を打ったプレートの左端に留め具を置く。 */
+.sop-foundation.sop-riveted-tag.sop-riveted-tag[data-foundation] {
+  --paper:#1e1916; --ink:#fbf3e9; --muted:#c7b4a8; --accent:#ff8956;
+  --edge:color-mix(in srgb,var(--ink) 20%,var(--paper)); --shade:color-mix(in srgb,var(--ink) 6%,var(--paper)); --wash:color-mix(in srgb,var(--accent) 16%,var(--paper));
+  --ff-base:var(--paper); --ff-ink:var(--ink); --ff-muted:var(--muted); --ff-accent:var(--accent); --ff-line:var(--edge);
+  .ff-heading {font:600 14px/1.4 Arial,sans-serif;letter-spacing:0;margin:0 0 15px}
+  .ff-eyebrow {display:none}
+  width:100%;max-width:var(--width,420px);container-type:inline-size;color:var(--ink);background:var(--paper);border-radius:var(--radius,16px);padding:var(--pad,18px);overflow-wrap:anywhere;
+  --type:monospace;--radius:5px;--key:3px;
+  .ff-tag {border:2px solid var(--edge)}
+  .ff-tag label>span:before {box-shadow:inset 0 0 0 2px #0003;background:linear-gradient(135deg,#fff8,#0003)}
+  @media(prefers-reduced-motion:reduce){*::before,*::after,* {transition:none!important;animation:none!important}}
+  @media(forced-colors:active){:is([aria-current],[data-selected=true]) {outline:2px solid Highlight;outline-offset:-2px}}
+}

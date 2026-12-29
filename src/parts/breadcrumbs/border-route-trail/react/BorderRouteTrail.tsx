@@ -8,38 +8,38 @@ const config: FoundationConfig = {
   "id": "border-route-trail",
   "kind": "breadcrumbs",
   "variant": "essential",
-  "label": "あなたが、いまいる場所。",
+  "label": "サイトマップ",
   "description": "",
   "defaultValue": null,
   "items": [
     {
       "value": "home",
-      "label": "Home",
+      "label": "Index",
       "href": "#home"
     },
     {
       "value": "library",
-      "label": "Library",
+      "label": "Studio",
       "href": "#library"
     },
     {
       "value": "objects",
-      "label": "Objects",
+      "label": "日本",
       "href": "#objects"
     },
     {
       "value": "materials",
-      "label": "Materials",
+      "label": "Tokyo",
       "href": "#materials"
     },
     {
       "value": "paper",
-      "label": "Paper"
+      "label": "Team"
     }
   ]
 };
 export type BorderRouteTrailProps = FoundationProps;
-/** 欄外の一本の案内線に沿って、番号を重ねずに経路をたどるパンくず。 */
+/** 横線が触れた階層の下だけに伸びる。 */
 export default forwardRef<HTMLDivElement, BorderRouteTrailProps>(function BorderRouteTrail(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBreadcrumbs} mountContent={mountBreadcrumbs}/>;
 });

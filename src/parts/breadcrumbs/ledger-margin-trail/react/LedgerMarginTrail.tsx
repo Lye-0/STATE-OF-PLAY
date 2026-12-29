@@ -8,38 +8,38 @@ const config: FoundationConfig = {
   "id": "ledger-margin-trail",
   "kind": "breadcrumbs",
   "variant": "essential",
-  "label": "あなたが、いまいる場所。",
+  "label": "資産台帳",
   "description": "",
   "defaultValue": null,
   "items": [
     {
       "value": "home",
-      "label": "Home",
+      "label": "台帳",
       "href": "#home"
     },
     {
       "value": "library",
-      "label": "Library",
+      "label": "備品",
       "href": "#library"
     },
     {
       "value": "objects",
-      "label": "Objects",
+      "label": "関東",
       "href": "#objects"
     },
     {
       "value": "materials",
-      "label": "Materials",
+      "label": "新宿",
       "href": "#materials"
     },
     {
       "value": "paper",
-      "label": "Paper"
+      "label": "Studio 04"
     }
   ]
 };
 export type LedgerMarginTrailProps = FoundationProps;
-/** 帳簿の余白線へ祖先と現在地の活字を結ぶ、コンパクトな二段組のパンくず。 */
+/** 余白に細い縦罫を通し、登録名を別行で読む。 */
 export default forwardRef<HTMLDivElement, LedgerMarginTrailProps>(function LedgerMarginTrail(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBreadcrumbs} mountContent={mountBreadcrumbs}/>;
 });

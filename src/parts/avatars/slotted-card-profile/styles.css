@@ -1,40 +1,19 @@
 @import "../../../shared/signature/avatar.css";
-/* 差込み口の片側から実肖像が張り出す人物の厚い紹介板。普通の名簿を廃し、100×104pxの実写真の終端12pxを、板の前の24pxの露出した保持口へ入れる。写真は口の後、16pxの名前は口の先の同じ板の平面へ置き、人物を囲う写真カードを別に作らない。板の斜めの自由端/7pxの上端/10pxの下端と、12pxの重なりで差込みの前後関係を見せる。在席表示は口に隠れない写真の上隅へ置く。 */
+@import "../../../shared/signature/portrait-set.css";
 
-.sop-sig.sop-slotted-card-profile.sop-slotted-card-profile{--paper:#f5eee5;--ink:#65513c;--muted:#8b7861;--accent:#8d6943;--edge:#d1bb9e;--sg-bg:var(--paper);--sg-panel:var(--paper);--sg-ink:var(--ink);--sg-muted:var(--muted);--sg-a:var(--accent);--sg-line:var(--edge);color:var(--ink);color-scheme:light;background:var(--paper);width:100%;max-width:min(100%,400px);min-width:0;padding:18px;container-type:inline-size;overflow-wrap:anywhere}
-.sop-sig.sop-slotted-card-profile.sop-slotted-card-profile,.sop-sig.sop-slotted-card-profile.sop-slotted-card-profile *,.sop-sig.sop-slotted-card-profile.sop-slotted-card-profile *::before,.sop-sig.sop-slotted-card-profile.sop-slotted-card-profile *::after{box-sizing:border-box}
-.sop-sig.sop-slotted-card-profile.sop-slotted-card-profile .sg-avatar-stage{padding:0;min-height:0;background:none;border:0;border-radius:0;overflow:visible}
-.sop-sig.sop-slotted-card-profile.sop-slotted-card-profile .sg-avatar-orbits,.sop-sig.sop-slotted-card-profile.sop-slotted-card-profile .sg-avatar-baseline,.sop-sig.sop-slotted-card-profile.sop-slotted-card-profile .sg-portrait-blades{display:none}
-.sop-sig.sop-slotted-card-profile.sop-slotted-card-profile .sg-avatar-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:18px;min-width:0;align-items:stretch;justify-content:stretch}
-.sop-sig.sop-slotted-card-profile.sop-slotted-card-profile .sg-person{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:10px;width:100%;max-width:100%;min-width:0;min-height:100px;padding:16px 14px 20px;border:0;border-radius:0;background:none;color:var(--ink);text-align:start;box-shadow:none;transform:none}
-.sop-sig.sop-slotted-card-profile.sop-slotted-card-profile .sg-person::before,.sop-sig.sop-slotted-card-profile.sop-slotted-card-profile .sg-person::after{content:"";display:none;position:absolute;z-index:-1;pointer-events:none}
-.sop-sig.sop-slotted-card-profile.sop-slotted-card-profile .sg-person:disabled{opacity:.5}
-.sop-sig.sop-slotted-card-profile.sop-slotted-card-profile .sg-portrait{position:relative;isolation:isolate;display:block;flex:none;width:76px;height:76px;margin:0;transform:none!important;filter:none!important;transition:none;overflow:visible}
-.sop-sig.sop-slotted-card-profile.sop-slotted-card-profile .sg-portrait-picture{inset:0;display:grid;place-items:center;background:#fdf8ee;border:0;border-radius:50%;box-shadow:none;transform:none!important;overflow:hidden}
-.sop-sig.sop-slotted-card-profile.sop-slotted-card-profile .sg-portrait-picture img{width:100%;height:100%;object-fit:cover;transform:none!important;filter:none!important}
-.sop-sig.sop-slotted-card-profile.sop-slotted-card-profile .sg-initials{font:24px/1 Georgia,"Yu Mincho",serif;letter-spacing:0;color:var(--ink);text-shadow:none}
-.sop-sig.sop-slotted-card-profile.sop-slotted-card-profile .sg-portrait-ring{inset:-4px;border:1px solid var(--edge);border-radius:50%;transform:none;scale:1;box-shadow:none;transition:none}
-.sop-sig.sop-slotted-card-profile.sop-slotted-card-profile .sg-person[data-selected=true] .sg-portrait-ring{border-color:var(--accent)}
-.sop-sig.sop-slotted-card-profile.sop-slotted-card-profile .sg-person-copy{position:relative;min-width:0;width:100%;max-width:100%;display:flex;flex-direction:column;align-items:stretch;gap:4px;text-align:start}
-.sop-sig.sop-slotted-card-profile.sop-slotted-card-profile .sg-person-name{font:600 16px/1.55 Arial,"Yu Gothic",sans-serif;letter-spacing:0;white-space:normal;overflow-wrap:anywhere;color:var(--ink)}
-.sop-sig.sop-slotted-card-profile.sop-slotted-card-profile .sg-person-sub{font:12px/1.7 Arial,"Yu Gothic",sans-serif;letter-spacing:0;white-space:normal;overflow-wrap:anywhere;color:var(--muted)}
-.sop-sig.sop-slotted-card-profile.sop-slotted-card-profile .sg-presence{z-index:4;right:0;bottom:0;width:12px;height:12px;border:2px solid var(--paper);box-shadow:none;border-radius:50%;background:#65707a}
-.sop-sig.sop-slotted-card-profile.sop-slotted-card-profile .sg-presence[data-status=online]{background:#387962}.sop-sig.sop-slotted-card-profile.sop-slotted-card-profile .sg-presence[data-status=away]{background:#a06b25}.sop-sig.sop-slotted-card-profile.sop-slotted-card-profile .sg-presence[data-status=busy]{background:#ae5c58}
-.sop-sig.sop-slotted-card-profile.sop-slotted-card-profile .sg-person:focus-visible{outline:2px solid #2878c7;outline-offset:4px}
-.sop-sig.sop-slotted-card-profile.sop-slotted-card-profile [hidden]{display:none!important}
-@media(prefers-reduced-motion:reduce){.sop-sig.sop-slotted-card-profile.sop-slotted-card-profile,.sop-sig.sop-slotted-card-profile.sop-slotted-card-profile *,.sop-sig.sop-slotted-card-profile.sop-slotted-card-profile *::before,.sop-sig.sop-slotted-card-profile.sop-slotted-card-profile *::after{animation:none!important;transition:none!important}}
-@media(forced-colors:active){.sop-sig.sop-slotted-card-profile.sop-slotted-card-profile{--paper:Canvas;--ink:CanvasText;--muted:CanvasText;--accent:Highlight;--sg-bg:Canvas;--sg-panel:Canvas;--sg-ink:CanvasText;--sg-muted:CanvasText;background:Canvas!important;color:CanvasText!important}.sop-sig.sop-slotted-card-profile.sop-slotted-card-profile .sg-person{background:Canvas!important;color:CanvasText!important;border:1px solid ButtonText!important;box-shadow:none!important}.sop-sig.sop-slotted-card-profile.sop-slotted-card-profile .sg-person[data-selected=true]{background:Highlight!important;color:HighlightText!important;forced-color-adjust:none}.sop-sig.sop-slotted-card-profile.sop-slotted-card-profile .sg-person-copy,.sop-sig.sop-slotted-card-profile.sop-slotted-card-profile .sg-person-name,.sop-sig.sop-slotted-card-profile.sop-slotted-card-profile .sg-person-sub{background:none!important;color:inherit!important}.sop-sig.sop-slotted-card-profile.sop-slotted-card-profile .sg-portrait-picture{background:Canvas!important;border:1px solid ButtonText!important;box-shadow:none!important}.sop-sig.sop-slotted-card-profile.sop-slotted-card-profile .sg-initials{color:CanvasText!important}.sop-sig.sop-slotted-card-profile.sop-slotted-card-profile .sg-presence{background:Canvas!important;border-color:ButtonText!important}.sop-sig.sop-slotted-card-profile.sop-slotted-card-profile .sg-person::before,.sop-sig.sop-slotted-card-profile.sop-slotted-card-profile .sg-person::after,.sop-sig.sop-slotted-card-profile.sop-slotted-card-profile .sg-portrait-ring{display:none!important}.sop-sig.sop-slotted-card-profile.sop-slotted-card-profile .sg-person:focus-visible{outline-color:Highlight}}
-
-.sop-sig.sop-slotted-card-profile.sop-slotted-card-profile{--paper:#edf1f5;--ink:#334d67;--muted:#334d67;--accent:#62809f;--edge:#bccbd8}
-.sop-sig.sop-slotted-card-profile.sop-slotted-card-profile .sg-avatar-list{grid-template-columns:1fr;gap:26px}
-.sop-sig.sop-slotted-card-profile.sop-slotted-card-profile .sg-person{display:grid;grid-template-columns:100px minmax(0,1fr);align-items:center;gap:24px;padding:16px 10px 24px 0;min-height:152px}
-.sop-sig.sop-slotted-card-profile.sop-slotted-card-profile .sg-person::before{display:block;inset:12px 0 8px 76px;background:#dde6ed;border-top:7px solid #f7fcfd;border-bottom:10px solid #a2b8ca;clip-path:polygon(0 0,100% 0,100% calc(100% - 24px),calc(100% - 24px) 100%,0 100%)}
-.sop-sig.sop-slotted-card-profile.sop-slotted-card-profile .sg-person::after{display:block;left:88px;top:28px;width:24px;height:92px;background:#91abc2;border-inline-start:5px solid #d5e4ee;border-inline-end:8px solid #6d8da7;z-index:3}
-.sop-sig.sop-slotted-card-profile.sop-slotted-card-profile .sg-portrait{width:100px;height:104px;z-index:2}
-.sop-sig.sop-slotted-card-profile.sop-slotted-card-profile .sg-portrait-picture{border-radius:0;background:#f5f9fc;border:0}
-.sop-sig.sop-slotted-card-profile.sop-slotted-card-profile .sg-portrait-ring{display:none}
-.sop-sig.sop-slotted-card-profile.sop-slotted-card-profile .sg-presence{left:10px;right:auto;top:10px;bottom:auto}
-.sop-sig.sop-slotted-card-profile.sop-slotted-card-profile .sg-person-copy{padding:12px 0;gap:8px}
-.sop-sig.sop-slotted-card-profile.sop-slotted-card-profile .sg-person[data-selected=true]::after{background:#5c7d9c;border-inline-end-color:#3e617f}
-.sop-sig.sop-slotted-card-profile.sop-slotted-card-profile:dir(rtl) .sg-person{padding:16px 0 24px 10px}.sop-sig.sop-slotted-card-profile.sop-slotted-card-profile:dir(rtl) .sg-person::before{inset:12px 76px 8px 0;transform:scaleX(-1)}.sop-sig.sop-slotted-card-profile.sop-slotted-card-profile:dir(rtl) .sg-person::after{left:auto;right:88px;transform:scaleX(-1)}.sop-sig.sop-slotted-card-profile.sop-slotted-card-profile:dir(rtl) .sg-presence{left:auto;right:10px}
-@container(max-width:280px){.sop-sig.sop-slotted-card-profile.sop-slotted-card-profile .sg-person{grid-template-columns:80px minmax(0,1fr);gap:20px}.sop-sig.sop-slotted-card-profile.sop-slotted-card-profile .sg-portrait{width:80px;height:104px}.sop-sig.sop-slotted-card-profile.sop-slotted-card-profile .sg-person::before{inset-inline-start:60px}.sop-sig.sop-slotted-card-profile.sop-slotted-card-profile .sg-person::after{left:68px;right:auto}.sop-sig.sop-slotted-card-profile.sop-slotted-card-profile:dir(rtl) .sg-person::after{left:auto;right:68px}}
+/* 横長の差込口に名札を留め、選択時は小窓を開く。 */
+.sop-sig.sop-slotted-card-profile.sop-slotted-card-profile[data-sg-kind] {
+  --paper:#222831; --ink:#f9f8f4; --muted:#bec4cd; --accent:#ffc45d;
+  --edge:color-mix(in srgb,var(--ink) 20%,var(--paper)); --shade:color-mix(in srgb,var(--ink) 6%,var(--paper)); --wash:color-mix(in srgb,var(--accent) 16%,var(--paper));
+  --sg-bg:var(--paper); --sg-ink:var(--ink); --sg-muted:var(--muted); --sg-a:var(--accent); --sg-line:var(--edge);
+  width:100%;max-width:var(--width,420px);container-type:inline-size;color:var(--ink);background:var(--paper);border-radius:var(--radius,16px);padding:var(--pad,18px);overflow-wrap:anywhere;
+  --shape:2px;--size:44px;--card:6px;
+  .sg-avatar-list {grid-template-columns:1fr}
+  .sg-person {flex-direction:row;text-align:start;padding:8px 12px}
+  .sg-person-copy {align-items:start}
+  .sg-person {box-shadow:inset 0 1px #fff2,0 3px #0003;background:var(--shade)}
+  .sg-person-copy {padding-left:12px;border-left:4px solid var(--edge)}
+  .sg-person[data-selected=true] .sg-person-copy {border-color:var(--accent)}
+  @media(prefers-reduced-motion:reduce){*::before,*::after,* {transition:none!important;animation:none!important}}
+  @media(forced-colors:active){:is([aria-current],[data-selected=true]) {outline:2px solid Highlight;outline-offset:-2px}}
+}

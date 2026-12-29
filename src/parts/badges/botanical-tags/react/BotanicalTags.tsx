@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "botanical-tags",
   "kind": "badges",
   "variant": "botanical",
-  "label": "小さな情報に、個性を。",
+  "label": "ハーブ",
   "description": "",
   "defaultValue": [
     "ready"
@@ -18,21 +18,19 @@ const config: FoundationConfig = {
   "items": [
     {
       "value": "design",
-      "label": "Design",
-      "badge": "8"
+      "label": "Mint"
     },
     {
       "value": "motion",
-      "label": "Motion",
-      "badge": "4"
+      "label": "Sage"
     },
     {
       "value": "ready",
-      "label": "Ready"
+      "label": "Dill"
     },
     {
       "value": "review",
-      "label": "Review"
+      "label": "Bay"
     }
   ]
 };

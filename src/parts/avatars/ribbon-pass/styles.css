@@ -1,3 +1,20 @@
-/* Ribbon Pass — 肖像を囲む帯が横にほどけ、名前へつながる。 */
 @import "../../../shared/signature/avatar.css";
-.sop-sig.sop-ribbon-pass{--sg-a:#e5b7a2;--sg-line:#79645a}.sop-sig.sop-ribbon-pass > [data-sg-owned] .sg-avatar-list{display:grid;gap:12px}.sop-sig.sop-ribbon-pass > [data-sg-owned] .sg-avatar-stage{padding:8px 12px;min-height:260px}.sop-sig.sop-ribbon-pass > [data-sg-owned] .sg-person{flex-direction:row;max-width:none;width:100%;gap:17px;text-align:left;background:linear-gradient(110deg,#45312c,#292323);padding:8px 16px 8px 7px;border-radius:5px;box-shadow:0 5px 8px #0003}.sop-sig.sop-ribbon-pass > [data-sg-owned] .sg-portrait{width:52px;height:52px}.sop-sig.sop-ribbon-pass > [data-sg-owned] .sg-portrait-picture{border-radius:11px;inset:3px}.sop-sig.sop-ribbon-pass > [data-sg-owned] .sg-portrait-ring{border-radius:5px;inset:0;background:linear-gradient(135deg,#e8bf99,#9f654e);z-index:0;transform:rotate(-8deg)}.sop-sig.sop-ribbon-pass > [data-sg-owned] .sg-person:before{content:'';position:absolute;inset:0 0 0 50px;clip-path:polygon(0 0,100% 0,92% 50%,100% 100%,0 100%);background:linear-gradient(95deg,#c48160,#e9b48c);transform:scaleX(.04);transform-origin:left;transition:transform .65s cubic-bezier(.18,.85,.2,1)}.sop-sig.sop-ribbon-pass > [data-sg-owned] .sg-person[data-selected=true]:before,.sop-sig.sop-ribbon-pass > [data-sg-owned] .sg-person:hover:before{transform:scaleX(1)}.sop-sig.sop-ribbon-pass > [data-sg-owned] .sg-person[data-selected=true] .sg-person-copy{color:#342219}.sop-sig.sop-ribbon-pass > [data-sg-owned] .sg-person[data-selected=true] .sg-person-sub{color:#674c3c}.sop-sig.sop-ribbon-pass > [data-sg-owned] .sg-person-copy{align-items:flex-start;transition:color .4s}.sop-sig.sop-ribbon-pass > [data-sg-owned] .sg-initials{font-size:19px}.sop-sig.sop-ribbon-pass > [data-sg-owned] .sg-presence{width:9px;height:9px;border-width:2px;right:0;bottom:0}
+@import "../../../shared/signature/portrait-set.css";
+
+/* 一枚ずつ横に延びる通行証。選択した帯だけ右の切り口が開く。 */
+.sop-sig.sop-ribbon-pass.sop-ribbon-pass[data-sg-kind] {
+  --paper:#1e1916; --ink:#fbf3e9; --muted:#c7b4a8; --accent:#ff8956;
+  --edge:color-mix(in srgb,var(--ink) 20%,var(--paper)); --shade:color-mix(in srgb,var(--ink) 6%,var(--paper)); --wash:color-mix(in srgb,var(--accent) 16%,var(--paper));
+  --sg-bg:var(--paper); --sg-ink:var(--ink); --sg-muted:var(--muted); --sg-a:var(--accent); --sg-line:var(--edge);
+  width:100%;max-width:var(--width,420px);container-type:inline-size;color:var(--ink);background:var(--paper);border-radius:var(--radius,16px);padding:var(--pad,18px);overflow-wrap:anywhere;
+  --shape:3px;--size:44px;--width:295px;--card:3px;
+  .sg-avatar-list {grid-template-columns:1fr}
+  .sg-person {flex-direction:row;text-align:start;padding:8px 12px}
+  .sg-person-copy {align-items:start}
+  .sg-person {background:var(--shade);padding-right:30px}
+  .sg-person:after {content:"";position:absolute;right:0;height:100%;width:20px;background:var(--paper);clip-path:polygon(100% 0,0 50%,100% 100%);transition:translate .32s}
+  .sg-person[data-selected=true] {background:var(--wash)}
+  .sg-person[data-selected=true]:after {translate:9px}
+  @media(prefers-reduced-motion:reduce){*::before,*::after,* {transition:none!important;animation:none!important}}
+  @media(forced-colors:active){:is([aria-current],[data-selected=true]) {outline:2px solid Highlight;outline-offset:-2px}}
+}

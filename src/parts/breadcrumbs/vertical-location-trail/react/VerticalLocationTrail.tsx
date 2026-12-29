@@ -8,38 +8,38 @@ const config: FoundationConfig = {
   "id": "vertical-location-trail",
   "kind": "breadcrumbs",
   "variant": "essential",
-  "label": "あなたが、いまいる場所。",
+  "label": "階層",
   "description": "",
   "defaultValue": null,
   "items": [
     {
       "value": "home",
-      "label": "Home",
+      "label": "共有",
       "href": "#home"
     },
     {
       "value": "library",
-      "label": "Library",
+      "label": "部署",
       "href": "#library"
     },
     {
       "value": "objects",
-      "label": "Objects",
+      "label": "営業",
       "href": "#objects"
     },
     {
       "value": "materials",
-      "label": "Materials",
+      "label": "支店",
       "href": "#materials"
     },
     {
       "value": "paper",
-      "label": "Paper"
+      "label": "資料"
     }
   ]
 };
 export type VerticalLocationTrailProps = FoundationProps;
-/** 縦方向の階層順を細い案内線と短い行で示す実用的なパンくず。 */
+/** 各段を広い行で押せる縦型の階層表示。 */
 export default forwardRef<HTMLDivElement, VerticalLocationTrailProps>(function VerticalLocationTrail(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBreadcrumbs} mountContent={mountBreadcrumbs}/>;
 });

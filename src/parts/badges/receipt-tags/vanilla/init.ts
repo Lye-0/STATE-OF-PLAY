@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "receipt-tags",
   "kind": "badges",
   "variant": "essential",
-  "label": "小さな情報に、個性を。",
+  "label": "購入明細",
   "description": "",
   "defaultValue": [
     "ready"
@@ -14,25 +14,27 @@ const config: FoundationConfig = {
   "items": [
     {
       "value": "design",
-      "label": "Design",
-      "badge": "8",
+      "label": "書籍",
+      "badge": "2",
       "icon": "spark"
     },
     {
       "value": "motion",
-      "label": "Motion",
-      "badge": "4",
+      "label": "画材",
+      "badge": "3",
       "icon": "clock"
     },
     {
       "value": "ready",
-      "label": "Ready",
-      "icon": "check"
+      "label": "用紙",
+      "icon": "check",
+      "badge": "10"
     },
     {
       "value": "review",
-      "label": "Review",
-      "icon": "info"
+      "label": "包装",
+      "icon": "info",
+      "badge": "1"
     }
   ]
 };

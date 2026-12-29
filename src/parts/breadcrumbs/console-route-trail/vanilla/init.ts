@@ -4,33 +4,33 @@ const config: FoundationConfig = {
   "id": "console-route-trail",
   "kind": "breadcrumbs",
   "variant": "essential",
-  "label": "あなたが、いまいる場所。",
+  "label": "作業ディレクトリ",
   "description": "",
   "defaultValue": null,
   "items": [
     {
       "value": "home",
-      "label": "Home",
+      "label": "root",
       "href": "#home"
     },
     {
       "value": "library",
-      "label": "Library",
+      "label": "etc",
       "href": "#library"
     },
     {
       "value": "objects",
-      "label": "Objects",
+      "label": "lib",
       "href": "#objects"
     },
     {
       "value": "materials",
-      "label": "Materials",
+      "label": "bin",
       "href": "#materials"
     },
     {
       "value": "paper",
-      "label": "Paper"
+      "label": "tools"
     }
   ]
 };

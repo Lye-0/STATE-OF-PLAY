@@ -8,38 +8,38 @@ const config: FoundationConfig = {
   "id": "rail-junction-trail",
   "kind": "breadcrumbs",
   "variant": "essential",
-  "label": "あなたが、いまいる場所。",
+  "label": "乗換案内",
   "description": "",
   "defaultValue": null,
   "items": [
     {
       "value": "home",
-      "label": "Home",
+      "label": "東京",
       "href": "#home"
     },
     {
       "value": "library",
-      "label": "Library",
+      "label": "関東",
       "href": "#library"
     },
     {
       "value": "objects",
-      "label": "Objects",
+      "label": "神奈川",
       "href": "#objects"
     },
     {
       "value": "materials",
-      "label": "Materials",
+      "label": "鎌倉",
       "href": "#materials"
     },
     {
       "value": "paper",
-      "label": "Paper"
+      "label": "長谷"
     }
   ]
 };
 export type RailJunctionTrailProps = FoundationProps;
-/** 短い駅名を横へ結ぶ二本の細いレールと、省略階層の分岐標を持つパンくず。 */
+/** 各駅に丸い印を置き、ホームの線で結ぶ。 */
 export default forwardRef<HTMLDivElement, RailJunctionTrailProps>(function RailJunctionTrail(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBreadcrumbs} mountContent={mountBreadcrumbs}/>;
 });

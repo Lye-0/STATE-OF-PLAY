@@ -8,14 +8,14 @@ const config: FoundationConfig = {
   "id": "slatted-pages",
   "kind": "pagination",
   "variant": "essential",
-  "label": "コレクションをめくる",
+  "label": "コマ送り",
   "description": "",
   "defaultValue": 4,
   "totalPages": 12,
   "paginationLayout": "anchored"
 };
 export type SlattedPagesProps = FoundationProps;
-/** 薄い縦の羽根を一列に並べるページ送り。厚い階段を廃し、選択した一枚の羽根を濃い面へ切り替える。 */
+/** スリット越しにフレーム番号を選ぶ。押し出した白い面に黒で印字する。 */
 export default forwardRef<HTMLDivElement, SlattedPagesProps>(function SlattedPages(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderPagination} mountContent={mountPagination}/>;
 });

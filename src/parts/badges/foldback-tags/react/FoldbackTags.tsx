@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "foldback-tags",
   "kind": "badges",
   "variant": "essential",
-  "label": "小さな情報に、個性を。",
+  "label": "付箋",
   "description": "",
   "defaultValue": [
     "ready"
@@ -18,30 +18,28 @@ const config: FoundationConfig = {
   "items": [
     {
       "value": "design",
-      "label": "Design",
-      "badge": "8",
+      "label": "Today",
       "icon": "spark"
     },
     {
       "value": "motion",
-      "label": "Motion",
-      "badge": "4",
+      "label": "Plan",
       "icon": "clock"
     },
     {
       "value": "ready",
-      "label": "Ready",
+      "label": "Idea",
       "icon": "check"
     },
     {
       "value": "review",
-      "label": "Review",
+      "label": "Next",
       "icon": "info"
     }
   ]
 };
 export type FoldbackTagsProps = FoundationProps;
-/** 文字面の外に小さな折り返しを添えた、薄い紙片のタグ。 */
+/** めくれた紙の端が選択すると小さく畳まれる。 */
 export default forwardRef<HTMLDivElement, FoldbackTagsProps>(function FoldbackTags(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBadges} mountContent={mountBadges}/>;
 });

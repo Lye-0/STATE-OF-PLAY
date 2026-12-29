@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "soft-trail",
   "kind": "breadcrumbs",
   "variant": "soft",
-  "label": "あなたが、いまいる場所。",
+  "label": "場所",
   "description": "",
   "defaultValue": null,
   "items": [
@@ -15,22 +15,22 @@ const config: FoundationConfig = {
     },
     {
       "value": "library",
-      "label": "Library",
+      "label": "個人",
       "href": "#library"
     },
     {
       "value": "objects",
-      "label": "Objects",
+      "label": "保存",
       "href": "#objects"
     },
     {
       "value": "materials",
-      "label": "Materials",
+      "label": "写真",
       "href": "#materials"
     },
     {
       "value": "paper",
-      "label": "Paper"
+      "label": "旅行"
     }
   ]
 };

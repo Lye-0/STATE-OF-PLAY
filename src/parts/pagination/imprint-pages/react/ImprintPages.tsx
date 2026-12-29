@@ -8,14 +8,14 @@ const config: FoundationConfig = {
   "id": "imprint-pages",
   "kind": "pagination",
   "variant": "essential",
-  "label": "コレクションをめくる",
+  "label": "印影集",
   "description": "",
   "defaultValue": 4,
   "totalPages": 12,
   "paginationLayout": "anchored"
 };
 export type ImprintPagesProps = FoundationProps;
-/** Imprint Pages: Aタイプ。元の外観と、ネイティブ操作を保つ独立したDOM領域。 */
+/** 現在番号を二重丸で刻印。候補は細い囲みで示す。 */
 export default forwardRef<HTMLDivElement, ImprintPagesProps>(function ImprintPages(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderPagination} mountContent={mountPagination}/>;
 });

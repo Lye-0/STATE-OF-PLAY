@@ -10,7 +10,7 @@ export interface FoundationOptions {
   min?: number; max?: number; step?: number; unit?: string; range?: boolean;
   items?: readonly Choice[]; multiple?: boolean; placeholder?: string; loading?: boolean; error?: string;
   interactive?: boolean; content?: string; placement?: 'top' | 'bottom';
-  indeterminate?: boolean; paused?: boolean; totalPages?: number; paginationLayout?: 'inline' | 'anchored'; hrefForPage?: (page: number) => string;
+  indeterminate?: boolean; paused?: boolean; totalPages?: number; pageScrubber?: boolean; paginationLayout?: 'inline' | 'anchored'; hrefForPage?: (page: number) => string;
   accept?: string; maxFiles?: number; maxBytes?: number;
   mode?: 'date' | 'range' | 'datetime' | 'time'; minDate?: string; maxDate?: string; isDateDisabled?: (date: string) => boolean;
   duration?: number; maxNotices?: number; removable?: boolean; selectable?: boolean;
@@ -147,4 +147,24 @@ export function comboIndex(root: HTMLElement, items: number, total: number, mess
   const foot = q(root,'[data-result-count]');
   foot.textContent = message || (items ? items + ' 件　 ↑ ↓ 選択　 Enter 決定' : '検索語を変更してください');
   root.style.setProperty('--matches', String(total && !message ? items / total : 0));
+}
+
+/** Move between the real links without intercepting Tab, Enter or browser shortcuts. */
+export function breadcrumbKeys(c:Core,panel:HTMLElement):void {
+  c.on(panel,'keydown',event=>{
+    const e=event as KeyboardEvent;
+    if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+    const links=Array.from(panel.querySelectorAll<HTMLAnchorElement>('a[href]'));
+    const index=links.findIndex(link=>link===document.activeElement);
+    if(index<0)return;
+    const last=links.length-1;
+    switch(e.key){
+      case 'Home': links[0].focus();break;
+      case 'End': links[last].focus();break;
+      case 'ArrowDown': links[index===last?0:index+1].focus();break;
+      case 'ArrowUp': links[index===0?last:index-1].focus();break;
+      default:return;
+    }
+    e.preventDefault();
+  });
 }

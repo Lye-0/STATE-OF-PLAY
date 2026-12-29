@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "copper-pages",
   "kind": "pagination",
   "variant": "copper",
-  "label": "コレクションをめくる",
+  "label": "版画集",
   "description": "",
   "defaultValue": 4,
   "totalPages": 12

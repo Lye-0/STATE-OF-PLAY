@@ -1,27 +1,17 @@
 @import "../../../shared/foundation/base.css";
-/* 隅の折りを残した薄い案内札と、濃い文字で現在地を示すパンくず。 */
-.sop-foundation.sop-corner-ribbon-trail{--ff-accent:#d5c096;--ff-panel:#54462e;--ff-base:#383122;--ff-line:#ad965e}.sop-foundation.sop-corner-ribbon-trail .ff-breadcrumb ol{gap:6px;padding:8px 0;flex-wrap:wrap}.sop-foundation.sop-corner-ribbon-trail .ff-breadcrumb li{position:relative;background:#665334;padding:10px 14px;clip-path:polygon(0 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%)}.sop-foundation.sop-corner-ribbon-trail .ff-breadcrumb li+li:before{content:none}.sop-foundation.sop-corner-ribbon-trail .ff-breadcrumb li:last-child{background:#b8a175;color:#2b2e22;box-shadow:inset 0 2px #dfca9e55}.sop-foundation.sop-corner-ribbon-trail .ff-breadcrumb svg{width:11px;height:11px}
-@media(prefers-reduced-motion:reduce){.sop-foundation.sop-corner-ribbon-trail,.sop-foundation.sop-corner-ribbon-trail *,.sop-foundation.sop-corner-ribbon-trail::before,.sop-foundation.sop-corner-ribbon-trail::after{animation:none!important;transition:none!important}}
-@media(forced-colors:active){.sop-foundation.sop-corner-ribbon-trail{color:CanvasText;background:Canvas;border:1px solid CanvasText;box-shadow:none}.sop-foundation.sop-corner-ribbon-trail :is(button,input,a):focus-visible{outline:2px solid Highlight}}
-.sop-foundation.sop-corner-ribbon-trail:focus-visible,.sop-foundation.sop-corner-ribbon-trail :is(button,input,a):focus-visible{outline:2px solid var(--sop-focus,#b8dacb);outline-offset:4px}
+@import "../../../shared/foundation/path-index.css";
 
-.sop-foundation.sop-corner-ribbon-trail[data-sop-paused] *,.sop-foundation.sop-corner-ribbon-trail[data-paused=true] *,.sop-foundation.sop-corner-ribbon-trail[data-wb-paused=true] *{animation-play-state:paused!important;transition:none!important}
-
-/* Route density */
-.sop-foundation.sop-corner-ribbon-trail.sop-corner-ribbon-trail .ff-breadcrumb li:last-child{background:#e1cca0}
-.sop-foundation.sop-corner-ribbon-trail.sop-corner-ribbon-trail .ff-breadcrumb [aria-current=page]{color:#483c26;font-weight:700}
-.sop-foundation.sop-corner-ribbon-trail.sop-corner-ribbon-trail .ff-breadcrumb a{color:#ece3cd}
-
-.sop-foundation.sop-corner-ribbon-trail.sop-corner-ribbon-trail .ff-crumb-more{min-width:40px;min-height:40px}
-.sop-foundation.sop-corner-ribbon-trail.sop-corner-ribbon-trail .ff-breadcrumb li{font-size:12px}
-/* Keep the four short default levels together without shrinking the touch control. */
-.sop-foundation.sop-corner-ribbon-trail.sop-corner-ribbon-trail .ff-breadcrumb{padding:10px 9px}
-.sop-foundation.sop-corner-ribbon-trail.sop-corner-ribbon-trail .ff-breadcrumb ol{gap:4px;padding:0}
-.sop-foundation.sop-corner-ribbon-trail.sop-corner-ribbon-trail .ff-breadcrumb li{padding:2px 7px;gap:5px}
-.sop-foundation.sop-corner-ribbon-trail.sop-corner-ribbon-trail .ff-breadcrumb :is(a,[aria-current=page]){min-height:40px;display:flex;align-items:center}
-/* Fold the backing, leaving native focus and pointer geometry unclipped. */
-.sop-foundation.sop-corner-ribbon-trail.sop-corner-ribbon-trail .ff-breadcrumb li{clip-path:none;background:none;isolation:isolate}
-.sop-foundation.sop-corner-ribbon-trail.sop-corner-ribbon-trail .ff-breadcrumb li::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:#665334;clip-path:polygon(0 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%)}
-.sop-foundation.sop-corner-ribbon-trail.sop-corner-ribbon-trail .ff-breadcrumb li:last-child{background:none;box-shadow:none}
-.sop-foundation.sop-corner-ribbon-trail.sop-corner-ribbon-trail .ff-breadcrumb li:last-child::before{background:#e1cca0;box-shadow:inset 0 2px #dfca9e55}
-@media(forced-colors:active){.sop-foundation.sop-corner-ribbon-trail.sop-corner-ribbon-trail .ff-breadcrumb li::before{display:none}.sop-foundation.sop-corner-ribbon-trail.sop-corner-ribbon-trail .ff-breadcrumb li{border-bottom:1px solid ButtonText}}
+/* 右端を折った伝票に加工の工程を刻む。 */
+.sop-foundation.sop-corner-ribbon-trail.sop-corner-ribbon-trail[data-foundation] {
+  --paper:#1e1916; --ink:#fbf3e9; --muted:#c7b4a8; --accent:#ff8956;
+  --edge:color-mix(in srgb,var(--ink) 20%,var(--paper)); --shade:color-mix(in srgb,var(--ink) 6%,var(--paper)); --wash:color-mix(in srgb,var(--accent) 16%,var(--paper));
+  --ff-base:var(--paper); --ff-ink:var(--ink); --ff-muted:var(--muted); --ff-accent:var(--accent); --ff-line:var(--edge);
+  .ff-heading {font:600 14px/1.4 Arial,sans-serif;letter-spacing:0;margin:0 0 15px}
+  .ff-eyebrow {display:none}
+  width:100%;max-width:var(--width,420px);container-type:inline-size;color:var(--ink);background:var(--paper);border-radius:var(--radius,16px);padding:var(--pad,18px);overflow-wrap:anywhere;
+  --radius:0 26px 0 0;--tile:var(--shade);--key:2px;--divide:"";
+  .ff-heading {display:none}
+  [aria-current=page] {clip-path:polygon(0 0,85% 0,100% 14px,100% 100%,0 100%);padding-inline:16px}
+  @media(prefers-reduced-motion:reduce){*::before,*::after,* {transition:none!important;animation:none!important}}
+  @media(forced-colors:active){:is([aria-current],[data-selected=true]) {outline:2px solid Highlight;outline-offset:-2px}}
+}
