@@ -61,6 +61,14 @@ try{
       const geometry=await measure();
       assert.deepEqual(geometry.overlaps,[],`${record.id}: overlapping native targets at ${width}px`);
       assert.deepEqual(geometry.textOverflow,[],`${record.id}: labels, descriptions and shortcuts fit their real controls at ${width}px`);
+      if(record.id==='switch-context'){
+        const marks=page.locator('.wb-context-object i[data-checked]');
+        assert.equal(await marks.count(),1);
+        await page.locator('[data-menu-action=notify]').click();
+        assert.equal(await marks.count(),2);
+        await page.locator('[data-menu-action=move]').click();
+        assert.equal(await marks.count(),2,'opening a branch must preserve both launcher switches');
+      }
       if(record.id==='crosshair-action-context'){
         const preview=page.locator('.wb-action-preview');
         const buttons=page.locator('[data-menu-action]');

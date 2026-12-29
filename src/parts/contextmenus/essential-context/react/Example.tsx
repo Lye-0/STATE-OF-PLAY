@@ -1,35 +1,35 @@
 import React, {useState} from 'react';
 import EssentialContext, {type EssentialContextProps} from './EssentialContext';
 const initial: EssentialContextProps = {
-  "label": "ドキュメントの操作",
-  "targetLabel": "Project notes",
-  "targetDescription": "右クリック、Shift F10、または …",
+  "label": "メモを整理",
+  "targetLabel": "議事メモ",
+  "targetDescription": "デザイン定例会",
   "items": [
     {
       "id": "open",
-      "label": "開く",
+      "label": "編集",
       "icon": "file",
       "shortcut": "Enter"
     },
     {
       "id": "copy",
-      "label": "複製",
+      "label": "ノートを複製",
       "icon": "copy",
       "shortcut": "Ctrl D"
     },
     {
       "id": "move",
-      "label": "移動先を選ぶ",
-      "icon": "folder",
+      "label": "移動",
+      "icon": "grid",
       "children": [
         {
           "id": "folder-work",
-          "label": "作業フォルダー",
+          "label": "個人用",
           "icon": "folder"
         },
         {
           "id": "folder-archive",
-          "label": "アーカイブ",
+          "label": "チーム用",
           "icon": "folder"
         }
       ]
@@ -41,14 +41,9 @@ const initial: EssentialContextProps = {
     },
     {
       "id": "pin",
-      "label": "ピン留め",
+      "label": "固定",
       "kind": "checkbox",
       "checked": true
-    },
-    {
-      "id": "notify",
-      "label": "更新を通知",
-      "kind": "checkbox"
     },
     {
       "id": "sep-b",
@@ -60,13 +55,6 @@ const initial: EssentialContextProps = {
       "label": "削除",
       "icon": "trash",
       "danger": true
-    },
-    {
-      "id": "share",
-      "label": "共有リンクを作成",
-      "description": "管理者のみ",
-      "disabled": true,
-      "icon": "arrow"
     }
   ]
 };

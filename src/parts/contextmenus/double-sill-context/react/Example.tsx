@@ -7,29 +7,27 @@ const initial: DoubleSillContextProps = {
   "items": [
     {
       "id": "open",
-      "label": "開く",
-      "icon": "file",
-      "shortcut": "Enter"
+      "label": "左を開く",
+      "icon": "file"
     },
     {
       "id": "copy",
-      "label": "複製",
-      "icon": "copy",
-      "shortcut": "Ctrl D"
+      "label": "左を複製",
+      "icon": "copy"
     },
     {
       "id": "move",
-      "label": "移動先を選ぶ",
-      "icon": "folder",
+      "label": "展示位置",
+      "icon": "grid",
       "children": [
         {
           "id": "folder-work",
-          "label": "作業フォルダー",
+          "label": "正面壁",
           "icon": "folder"
         },
         {
           "id": "folder-archive",
-          "label": "アーカイブ",
+          "label": "側壁",
           "icon": "folder"
         }
       ]
@@ -41,14 +39,9 @@ const initial: DoubleSillContextProps = {
     },
     {
       "id": "pin",
-      "label": "ピン留め",
+      "label": "対で選択",
       "kind": "checkbox",
       "checked": true
-    },
-    {
-      "id": "notify",
-      "label": "更新を通知",
-      "kind": "checkbox"
     },
     {
       "id": "sep-b",
@@ -60,13 +53,6 @@ const initial: DoubleSillContextProps = {
       "label": "削除",
       "icon": "trash",
       "danger": true
-    },
-    {
-      "id": "share",
-      "label": "共有リンクを作成",
-      "description": "管理者のみ",
-      "disabled": true,
-      "icon": "arrow"
     }
   ]
 };

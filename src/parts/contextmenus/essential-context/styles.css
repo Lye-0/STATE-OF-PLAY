@@ -1,25 +1,20 @@
 @import "../../../shared/workbench/base.css";
-/* Essential Menu: 対象だけに反応する、キーボードでも使える操作メニュー。 */
-.sop-wb.sop-essential-context {--wb-bg:#172128;--wb-surface:#26353e;--wb-ink:#e9eee8;--wb-muted:#aab9bb;--wb-accent:#c0d8c9;--wb-line:#718c8c66;}
+@import "../../../shared/workbench/action-edition.css";
 
-@media(prefers-reduced-motion:reduce){.sop-wb.sop-essential-context *,.sop-wb.sop-essential-context *::before,.sop-wb.sop-essential-context *::after{animation:none!important;transition:none!important;}}
-/* 対象と操作の選択 */
-.sop-wb.sop-essential-context.sop-essential-context[data-wb-kind] .wb-context-open{min-width:44px;min-height:44px;transition:background-color .2s,box-shadow .25s}
-.sop-wb.sop-essential-context.sop-essential-context[data-wb-kind] .wb-context-open svg{transition:rotate .34s cubic-bezier(.17,.84,.26,1.14)}
-.sop-wb.sop-essential-context.sop-essential-context[data-wb-kind] .wb-context-open:is(:hover,:focus-visible,[aria-expanded=true]) svg{rotate:90deg}
-.sop-wb.sop-essential-context.sop-essential-context[data-wb-kind] .wb-context-panel{scrollbar-width:thin;scrollbar-color:var(--wb-accent) transparent;overscroll-behavior:contain}
-.sop-wb.sop-essential-context.sop-essential-context[data-wb-kind] .wb-context-target:has([aria-expanded=true]){opacity:.24}
-.sop-wb.sop-essential-context.sop-essential-context[data-wb-kind] .wb-context-target{min-height:0;padding:16px;gap:12px}
-.sop-wb.sop-essential-context.sop-essential-context[data-wb-kind] .wb-context-target-copy{min-width:0}
-.sop-wb.sop-essential-context.sop-essential-context[data-wb-kind] .wb-context-target-copy strong{font-size:17px;font-weight:550;line-height:1.45;letter-spacing:-.02em;margin-block:2px}
-.sop-wb.sop-essential-context.sop-essential-context[data-wb-kind] .wb-context-target-copy .wb-eyebrow{display:none}
-.sop-wb.sop-essential-context.sop-essential-context[data-wb-kind] .wb-context-target-copy small{font-size:12px;line-height:1.5;text-wrap:pretty;margin-top:3px}
-.sop-wb.sop-essential-context.sop-essential-context[data-wb-kind] [data-menu-action]:is(:focus,:hover):not([data-danger=true],[aria-disabled=true]){box-shadow:inset 3px 0 var(--wb-accent);background-color:color-mix(in srgb,var(--wb-accent) 11%,var(--wb-bg))}
-.sop-wb.sop-essential-context.sop-essential-context[data-wb-kind] .wb-context-panel{padding:6px;width:min(258px,calc(100vw - 20px))}
-.sop-wb.sop-essential-context.sop-essential-context[data-wb-kind] .wb-context-subject{margin:0;padding:6px 9px 0;font-size:13px;line-height:1.4;font-weight:600}
-.sop-wb.sop-essential-context.sop-essential-context[data-wb-kind] .wb-context-heading{min-height:0;padding:4px 9px 8px;margin:0 0 4px;font:11px/1.4 Arial,sans-serif;letter-spacing:.02em}
-.sop-wb.sop-essential-context.sop-essential-context[data-wb-kind] .wb-context-separator{margin:4px 8px}
-.sop-wb.sop-essential-context.sop-essential-context[data-wb-kind] .wb-context-items button[role]{min-height:36px;gap:8px;padding:5px 9px}
-.sop-wb.sop-essential-context.sop-essential-context[data-wb-kind] .wb-menu-copy strong{font-size:13px;line-height:1.45}
-@media(pointer:coarse){.sop-wb.sop-essential-context.sop-essential-context[data-wb-kind] .wb-context-items button[role]{min-height:44px}
+/* メモの行頭に編集の目印を置き、固定と削除を本文操作から離す。 */
+.sop-wb.sop-essential-context.wb-edition {
+  --paper:#ffffff; --ink:#181c24; --muted:#556174; --accent:#1749c8; --edge:#dfe3eb; --danger:#b31838;
+  --mark:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Cpath d=%22M10 16H90V25H10ZM10 45H61V54H10ZM10 74H76V83H10Z%22 /%3E%3C/svg%3E");
+  --width:232px; --cover:296px; --radius:12px; --stamp:17px; --title:600 16px Arial; --pose:translateY(calc(var(--wb-current-index,0)*1px));
+
+  .wb-context-object {width:25px}
+  .wb-context-subject {flex-direction:row-reverse;justify-content:start;font-size:14px}
+  .wb-context-items button[role]:not([aria-checked]) .wb-menu-glyph {display:none}
+  .wb-context-items button[role]:is(:hover,:focus):not([aria-disabled=true]) {box-shadow:inset 3px 0 var(--accent);border-radius:3px}
+  .wb-context-items button[role][data-danger=true] {margin-top:6px;border-top:1px solid var(--edge);border-radius:0}
+  @media (prefers-reduced-motion:reduce) {
+    --turn:none; --pose:none;
+    .wb-context-open:is(:hover,:focus-visible,[aria-expanded=true]) svg {rotate:none}
+    .wb-context-open:active {scale:none}
+  }
 }

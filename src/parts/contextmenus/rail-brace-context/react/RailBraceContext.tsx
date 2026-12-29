@@ -3,7 +3,7 @@ import React from 'react';
 import {ContextView,type ContextProps} from '../../../../shared/workbench/context-view';
 import '../styles.css';
 export type { ContextProps as RailBraceContextProps };
-/** スコープの左端に短い括弧を立て、右側の縦長の案内窓へ移動先の操作を集める。 */
+/** 分岐するサイトマップ。階層を開くキーを縦長の枝にして、移動先を右へ示す。 */
 export default function RailBraceContext(props:ContextProps) {
- return <ContextView {...props} skin="rail-brace-context" />;
+ return <ContextView {...props} className={`wb-edition ${props.className??''}`} skin="rail-brace-context" />;
 }

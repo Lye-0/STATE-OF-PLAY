@@ -7,29 +7,27 @@ const initial: ThinStepContextProps = {
   "items": [
     {
       "id": "open",
-      "label": "開く",
-      "icon": "file",
-      "shortcut": "Enter"
+      "label": "図を開く",
+      "icon": "file"
     },
     {
       "id": "copy",
       "label": "複製",
-      "icon": "copy",
-      "shortcut": "Ctrl D"
+      "icon": "copy"
     },
     {
       "id": "move",
-      "label": "移動先を選ぶ",
-      "icon": "folder",
+      "label": "表示階",
+      "icon": "grid",
       "children": [
         {
           "id": "folder-work",
-          "label": "作業フォルダー",
+          "label": "地上階",
           "icon": "folder"
         },
         {
           "id": "folder-archive",
-          "label": "アーカイブ",
+          "label": "地下階",
           "icon": "folder"
         }
       ]
@@ -41,13 +39,13 @@ const initial: ThinStepContextProps = {
     },
     {
       "id": "pin",
-      "label": "ピン留め",
+      "label": "寸法表示",
       "kind": "checkbox",
       "checked": true
     },
     {
       "id": "notify",
-      "label": "更新を通知",
+      "label": "断面を固定",
       "kind": "checkbox"
     },
     {
@@ -60,13 +58,6 @@ const initial: ThinStepContextProps = {
       "label": "削除",
       "icon": "trash",
       "danger": true
-    },
-    {
-      "id": "share",
-      "label": "共有リンクを作成",
-      "description": "管理者のみ",
-      "disabled": true,
-      "icon": "arrow"
     }
   ]
 };

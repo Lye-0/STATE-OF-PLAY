@@ -96,6 +96,15 @@ export function createContextMenu(root:HTMLElement,provided:ContextOptions={},la
  const panelObserver=typeof ResizeObserver!=='undefined'&&getComputedStyle(root).getPropertyValue('--wb-scene').trim()==='1'?new ResizeObserver(()=>{if(isOpen&&!life.dead)position();}):undefined;
  panelObserver?.observe(panel);life.cleanup(()=>panelObserver?.disconnect());
  function render(focusID?:string){
+  // Keep launcher indicators bound to root options even while a submenu is mounted.
+  if(root.classList.contains('wb-switch-preview')){
+   const toggles=items.filter(item=>item.kind==='checkbox');
+   defaultTarget.querySelectorAll<HTMLElement>('.wb-context-object i').forEach((mark,index)=>{
+    const item=toggles[index];
+    mark.hidden=!item;
+    mark.toggleAttribute('data-checked',!!item&&!!(options.checked??checked)[item.id]);
+   });
+  }
   const active=document.activeElement,ownedFocus=active instanceof HTMLElement&&menu.contains(active)?active.closest<HTMLButtonElement>('[data-menu-action]')?.dataset.menuAction:undefined;
   // Decorative layouts use actual action positions, excluding separators.
   if(!options.searchable)query='';

@@ -7,29 +7,27 @@ const initial: TicketContextProps = {
   "items": [
     {
       "id": "open",
-      "label": "開く",
-      "icon": "file",
-      "shortcut": "Enter"
+      "label": "入場券を表示",
+      "icon": "grid"
     },
     {
       "id": "copy",
-      "label": "複製",
-      "icon": "copy",
-      "shortcut": "Ctrl D"
+      "label": "控えを作る",
+      "icon": "copy"
     },
     {
       "id": "move",
-      "label": "移動先を選ぶ",
-      "icon": "folder",
+      "label": "受け取り",
+      "icon": "grid",
       "children": [
         {
           "id": "folder-work",
-          "label": "作業フォルダー",
+          "label": "受付",
           "icon": "folder"
         },
         {
           "id": "folder-archive",
-          "label": "アーカイブ",
+          "label": "郵送",
           "icon": "folder"
         }
       ]
@@ -47,7 +45,7 @@ const initial: TicketContextProps = {
     },
     {
       "id": "notify",
-      "label": "更新を通知",
+      "label": "開演を通知",
       "kind": "checkbox"
     },
     {
@@ -63,8 +61,7 @@ const initial: TicketContextProps = {
     },
     {
       "id": "share",
-      "label": "共有リンクを作成",
-      "description": "管理者のみ",
+      "label": "譲渡",
       "disabled": true,
       "icon": "arrow"
     }

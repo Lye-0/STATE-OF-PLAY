@@ -7,29 +7,27 @@ const initial: CutCornerContextProps = {
   "items": [
     {
       "id": "open",
-      "label": "開く",
-      "icon": "file",
-      "shortcut": "Enter"
+      "label": "加工図を開く",
+      "icon": "grid"
     },
     {
       "id": "copy",
-      "label": "複製",
-      "icon": "copy",
-      "shortcut": "Ctrl D"
+      "label": "図を複製",
+      "icon": "copy"
     },
     {
       "id": "move",
-      "label": "移動先を選ぶ",
-      "icon": "folder",
+      "label": "出力先",
+      "icon": "grid",
       "children": [
         {
           "id": "folder-work",
-          "label": "作業フォルダー",
+          "label": "工房",
           "icon": "folder"
         },
         {
           "id": "folder-archive",
-          "label": "アーカイブ",
+          "label": "本社",
           "icon": "folder"
         }
       ]
@@ -41,13 +39,13 @@ const initial: CutCornerContextProps = {
     },
     {
       "id": "pin",
-      "label": "ピン留め",
+      "label": "寸法線を表示",
       "kind": "checkbox",
       "checked": true
     },
     {
       "id": "notify",
-      "label": "更新を通知",
+      "label": "原点を固定",
       "kind": "checkbox"
     },
     {
@@ -63,8 +61,7 @@ const initial: CutCornerContextProps = {
     },
     {
       "id": "share",
-      "label": "共有リンクを作成",
-      "description": "管理者のみ",
+      "label": "工場に送信",
       "disabled": true,
       "icon": "arrow"
     }

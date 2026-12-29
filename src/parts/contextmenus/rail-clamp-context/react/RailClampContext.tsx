@@ -3,7 +3,7 @@ import React from 'react';
 import {ContextView,type ContextProps} from '../../../../shared/workbench/context-view';
 import '../styles.css';
 export type { ContextProps as RailClampContextProps };
-/** 締め具の両端に主操作と削除を分けた。指を移すと対象の行の両端が同時に締まる。 */
+/** 治具で挟む二つの操作軸。長押しを必要とせず、押すと内側の二辺が狭まる。 */
 export default function RailClampContext(props:ContextProps) {
- return <ContextView {...props} skin="rail-clamp-context" />;
+ return <ContextView {...props} className={`wb-edition ${props.className??''}`} skin="rail-clamp-context" />;
 }

@@ -1,35 +1,33 @@
 import React, {useState} from 'react';
 import CeramicFileContext, {type CeramicFileContextProps} from './CeramicFileContext';
 const initial: CeramicFileContextProps = {
-  "label": "ドキュメントの操作",
-  "targetLabel": "Project notes",
-  "targetDescription": "右クリック、Shift F10、または …",
+  "label": "焼成記録の操作",
+  "targetLabel": "Kiln 07",
+  "targetDescription": "釉薬の試験記録",
   "items": [
     {
       "id": "open",
-      "label": "開く",
-      "icon": "file",
-      "shortcut": "Enter"
+      "label": "記録を開く",
+      "icon": "file"
     },
     {
       "id": "copy",
       "label": "複製",
-      "icon": "copy",
-      "shortcut": "Ctrl D"
+      "icon": "copy"
     },
     {
       "id": "move",
-      "label": "移動先を選ぶ",
-      "icon": "folder",
+      "label": "釉薬の種類",
+      "icon": "grid",
       "children": [
         {
           "id": "folder-work",
-          "label": "作業フォルダー",
+          "label": "透明釉",
           "icon": "folder"
         },
         {
           "id": "folder-archive",
-          "label": "アーカイブ",
+          "label": "灰釉",
           "icon": "folder"
         }
       ]
@@ -41,14 +39,9 @@ const initial: CeramicFileContextProps = {
     },
     {
       "id": "pin",
-      "label": "ピン留め",
+      "label": "見本に固定",
       "kind": "checkbox",
       "checked": true
-    },
-    {
-      "id": "notify",
-      "label": "更新を通知",
-      "kind": "checkbox"
     },
     {
       "id": "sep-b",
@@ -60,13 +53,6 @@ const initial: CeramicFileContextProps = {
       "label": "削除",
       "icon": "trash",
       "danger": true
-    },
-    {
-      "id": "share",
-      "label": "共有リンクを作成",
-      "description": "管理者のみ",
-      "disabled": true,
-      "icon": "arrow"
     }
   ]
 };

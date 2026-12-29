@@ -3,7 +3,7 @@ import React from 'react';
 import {ContextView,type ContextProps} from '../../../../shared/workbench/context-view';
 import '../styles.css';
 export type { ContextProps as FoldedLabelContextProps };
-/** 二枚の値札を中央の切り替え面でつなぐ。右端の折り返しが選択に応じてめくれる。 */
+/** 作品の値札を斜めに切り抜いた入稿用紙。選ぶ行の角がめくれて下地が現れる。 */
 export default function FoldedLabelContext(props:ContextProps) {
- return <ContextView hierarchyPreview {...props} skin="folded-label-context" />;
+ return <ContextView hierarchyPreview {...props} className={`wb-edition ${props.className??''}`} skin="folded-label-context" />;
 }

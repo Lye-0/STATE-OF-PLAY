@@ -7,8 +7,8 @@ const initial: GrooveActionContextProps = {
   "items": [
     {
       "id": "open",
-      "label": "開く",
-      "icon": "file",
+      "label": "配列を開く",
+      "icon": "command",
       "shortcut": "Enter"
     },
     {
@@ -19,17 +19,17 @@ const initial: GrooveActionContextProps = {
     },
     {
       "id": "move",
-      "label": "移動先を選ぶ",
-      "icon": "folder",
+      "label": "切替",
+      "icon": "grid",
       "children": [
         {
           "id": "folder-work",
-          "label": "作業フォルダー",
+          "label": "編集用",
           "icon": "folder"
         },
         {
           "id": "folder-archive",
-          "label": "アーカイブ",
+          "label": "録音用",
           "icon": "folder"
         }
       ]
@@ -41,13 +41,13 @@ const initial: GrooveActionContextProps = {
     },
     {
       "id": "pin",
-      "label": "ピン留め",
+      "label": "キー表示",
       "kind": "checkbox",
       "checked": true
     },
     {
       "id": "notify",
-      "label": "更新を通知",
+      "label": "同期",
       "kind": "checkbox"
     },
     {
@@ -60,13 +60,6 @@ const initial: GrooveActionContextProps = {
       "label": "削除",
       "icon": "trash",
       "danger": true
-    },
-    {
-      "id": "share",
-      "label": "共有リンクを作成",
-      "description": "管理者のみ",
-      "disabled": true,
-      "icon": "arrow"
     }
   ]
 };

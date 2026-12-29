@@ -1,0 +1,117 @@
+/* Shared interaction states. Each edition supplies its surface, mark and composition. */
+.sop-wb.wb-edition {
+  --wb-bg:var(--paper);
+  --wb-surface:var(--shade);
+  --wb-ink:var(--ink);
+  --wb-muted:var(--muted);
+  --wb-accent:var(--accent);
+  --wb-line:var(--edge);
+  --shade:color-mix(in srgb,var(--ink) 6%,var(--paper));
+  --wash:color-mix(in srgb,var(--accent) 14%,var(--paper));
+  --ease:cubic-bezier(.2,.78,.22,1);
+  --wb-scene:1;
+  --wb-reflow:1;
+  --wb-arrival-ms:300;
+  color:var(--ink);
+  overflow-wrap:anywhere;
+  .wb-art,.wb-eyebrow,.wb-context-object > *,.wb-context-key {display:none}
+  .wb-context-target {
+    width:min(100%,var(--cover,380px)); margin-inline:auto; min-height:0;
+    padding:18px; gap:16px; background:var(--paper); color:var(--ink);
+    border:1px solid var(--edge); border-radius:var(--radius,18px);
+    isolation:isolate; transition:opacity .22s;
+  }
+  .wb-context-target:has([aria-expanded=true]) {opacity:.34}
+  .wb-context-object {
+    width:var(--size,58px); height:auto; aspect-ratio:1; border:0; background:none;
+    transform:none; box-shadow:none; pointer-events:none;
+  }
+  .wb-context-object::before,.wb-context-subject::after {
+    content:""; display:block; width:100%; aspect-ratio:1; pointer-events:none;
+    mask:var(--mark) center / contain no-repeat;
+    background:var(--finish,var(--accent));
+    transition:transform .48s var(--ease);
+  }
+  .wb-context-target:is(:hover,:focus-within) .wb-context-object::before {transform:var(--turn,rotate(-14deg))}
+  .wb-context-target-copy strong {font:var(--title,600 21px/1.22 Arial,sans-serif);letter-spacing:-.038em;margin:0;text-wrap:balance}
+  .wb-context-target-copy small {font:12px/1.5 Arial,sans-serif;color:var(--muted);margin-top:5px;text-wrap:pretty}
+  .wb-context-open {
+    width:44px; height:44px; flex:none; background:var(--shade); border:0;
+    border-radius:50%; color:inherit; transition:background-color .22s,color .22s,scale .2s;
+  }
+  .wb-context-open svg {width:21px;height:21px;transition:rotate .36s var(--ease)}
+  .wb-context-open:is(:hover,:focus-visible,[aria-expanded=true]) {background:var(--ink);color:var(--paper)}
+  .wb-context-open:is(:hover,:focus-visible,[aria-expanded=true]) svg {rotate:90deg}
+  .wb-context-open:active {scale:.91}
+  .wb-context-panel {
+    width:var(--width,302px);padding:var(--gutter,10px);
+    background:var(--paper);color:var(--ink);border:1px solid var(--edge);
+    border-radius:var(--radius,18px);box-shadow:0 16px 40px #05071138,0 3px 6px #0507111a;
+    overscroll-behavior:contain;isolation:isolate;
+  }
+  .wb-context-subject {
+    display:flex;justify-content:space-between;align-items:center;gap:10px;
+    font:var(--headline,600 17px/1.3 Arial,sans-serif);letter-spacing:-.03em;
+    color:var(--ink);margin:0 0 8px;padding:5px 9px 12px;
+    border-bottom:1px solid var(--edge);text-wrap:balance;
+  }
+  .wb-context-subject::after {
+    width:var(--stamp,29px);flex:none;
+    transform:var(--pose,rotate(calc(var(--wb-current-index,0)*15deg)));
+  }
+  .wb-context-heading {margin:0 0 6px;padding:0;border:0;font:13px/1.4 Arial,sans-serif;letter-spacing:0}
+  .wb-context-heading button {min-width:44px;min-height:44px}
+  &[data-wb-context-depth="0"] .wb-context-heading {display:none}
+  &:not([data-wb-context-depth="0"]) .wb-context-subject {display:none}
+  .wb-context-items {min-width:0;position:relative}
+  .wb-context-batch {min-width:0}
+  .wb-context-items button[role] {
+    min-height:42px;gap:10px;padding:7px 10px;border:0;border-radius:var(--key,9px);
+    color:var(--ink);--wb-arrive-y:7px;transition-duration:.2s;
+  }
+  .wb-context-items button[role]::before {
+    background:var(--wash);transform:var(--from,scale(.97));opacity:0;
+    transition-property:opacity,transform!important;transition-duration:.18s,.32s;transition-timing-function:var(--ease);
+  }
+  .wb-context-items button[role]:is(:focus,:hover):not([aria-disabled=true])::before {opacity:1;transform:none}
+  .wb-context-items button[role]:active:not([aria-disabled=true])::before {transform:scale(.96)}
+  .wb-context-items button[role]:focus-visible {outline:2px solid var(--accent);outline-offset:-2px}
+  .wb-menu-copy {min-width:0;flex:1}
+  .wb-menu-copy strong {font:500 13px/1.5 Arial,sans-serif;letter-spacing:.01em;text-wrap:balance;color:inherit}
+  .wb-menu-copy small {font:11px/1.4 Arial,sans-serif;display:block;margin:0;color:inherit}
+  .wb-menu-glyph {flex:none;width:20px;height:20px;display:grid;place-items:center;color:inherit}
+  .wb-menu-glyph svg {width:17px;height:17px}
+  [aria-checked] .wb-menu-glyph {width:17px;height:17px;margin-inline:1.5px;border:1px solid var(--muted);border-radius:6px}
+  [aria-checked] .wb-menu-glyph i {display:none}
+  [aria-checked=true] .wb-menu-glyph {background:var(--accent);border-color:transparent;color:var(--paper)}
+  [aria-checked=true] .wb-menu-glyph svg {width:14px;height:14px;stroke-width:2.5}
+  .wb-context-items kbd,.wb-action-preview kbd {
+    font:11px/1.4 ui-monospace,monospace;letter-spacing:0;color:var(--muted);
+    max-width:30%;white-space:normal;overflow-wrap:anywhere;background:none;border:0;padding:0;
+  }
+  .wb-menu-chevron {flex:none;display:grid;place-items:center;transition:translate .25s var(--ease)}
+  .wb-context-items button:is(:hover,:focus) .wb-menu-chevron {translate:2px 0}
+  .wb-context-separator {height:1px;background:var(--edge);margin:5px 10px}
+  .wb-context-items button[data-danger=true] {color:var(--danger);--wash:color-mix(in srgb,var(--danger) 10%,var(--paper))}
+  .wb-context-items button[aria-disabled=true] {color:var(--muted);opacity:.71;cursor:default}
+  .wb-context-items[aria-busy=true] {cursor:progress}
+  .wb-context-status:not(:empty) {font-size:12px;color:var(--danger)}
+  .wb-context-result {font-size:12px;text-align:center}
+  .wb-context-result:empty {display:none}
+  .wb-action-preview {display:flex;align-items:center;min-width:0;gap:10px;pointer-events:none}
+  .wb-action-preview span {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .wb-action-preview svg {width:1.2em;height:1.2em;flex:none}
+  .wb-action-preview kbd {margin-inline-start:auto;color:inherit}
+  @container (width < 350px) {
+    .wb-context-target {padding:14px;gap:10px}
+    .wb-context-object {width:40px}
+    .wb-context-target-copy strong {font-size:18px}
+  }
+  @media(pointer:coarse) { .wb-context-items button[role] {min-height:44px} }
+  @media(forced-colors:active) {
+    --ink:CanvasText!important;--accent:Highlight!important;--paper:Canvas!important;
+    --muted:CanvasText!important;--edge:ButtonText!important;--danger:CanvasText!important;
+    .wb-context-object,.wb-context-subject::after {display:none!important}
+    .wb-context-items [aria-checked=true] {outline:1px solid Highlight;outline-offset:-2px}
+  }
+}

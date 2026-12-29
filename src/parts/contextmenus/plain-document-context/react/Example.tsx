@@ -1,35 +1,33 @@
 import React, {useState} from 'react';
 import PlainDocumentContext, {type PlainDocumentContextProps} from './PlainDocumentContext';
 const initial: PlainDocumentContextProps = {
-  "label": "ドキュメントの操作",
-  "targetLabel": "Project notes",
-  "targetDescription": "右クリック、Shift F10、または …",
+  "label": "請求書の操作",
+  "targetLabel": "Invoice 078",
+  "targetDescription": "請求書  /  7月分",
   "items": [
     {
       "id": "open",
-      "label": "開く",
-      "icon": "file",
-      "shortcut": "Enter"
+      "label": "閲覧",
+      "icon": "file"
     },
     {
       "id": "copy",
-      "label": "複製",
-      "icon": "copy",
-      "shortcut": "Ctrl D"
+      "label": "控えを作成",
+      "icon": "copy"
     },
     {
       "id": "move",
-      "label": "移動先を選ぶ",
-      "icon": "folder",
+      "label": "回覧先",
+      "icon": "grid",
       "children": [
         {
           "id": "folder-work",
-          "label": "作業フォルダー",
+          "label": "経理部",
           "icon": "folder"
         },
         {
           "id": "folder-archive",
-          "label": "アーカイブ",
+          "label": "営業部",
           "icon": "folder"
         }
       ]
@@ -41,14 +39,9 @@ const initial: PlainDocumentContextProps = {
     },
     {
       "id": "pin",
-      "label": "ピン留め",
+      "label": "承認済み",
       "kind": "checkbox",
       "checked": true
-    },
-    {
-      "id": "notify",
-      "label": "更新を通知",
-      "kind": "checkbox"
     },
     {
       "id": "sep-b",
@@ -57,16 +50,9 @@ const initial: PlainDocumentContextProps = {
     },
     {
       "id": "delete",
-      "label": "削除",
+      "label": "破棄",
       "icon": "trash",
       "danger": true
-    },
-    {
-      "id": "share",
-      "label": "共有リンクを作成",
-      "description": "管理者のみ",
-      "disabled": true,
-      "icon": "arrow"
     }
   ]
 };

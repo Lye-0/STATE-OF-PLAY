@@ -7,29 +7,27 @@ const initial: BookplateToolsContextProps = {
   "items": [
     {
       "id": "open",
-      "label": "開く",
-      "icon": "file",
-      "shortcut": "Enter"
+      "label": "本を開く",
+      "icon": "file"
     },
     {
       "id": "copy",
-      "label": "複製",
-      "icon": "copy",
-      "shortcut": "Ctrl D"
+      "label": "書誌を複製",
+      "icon": "copy"
     },
     {
       "id": "move",
-      "label": "移動先を選ぶ",
-      "icon": "folder",
+      "label": "書架へ",
+      "icon": "grid",
       "children": [
         {
           "id": "folder-work",
-          "label": "作業フォルダー",
+          "label": "閲覧室",
           "icon": "folder"
         },
         {
           "id": "folder-archive",
-          "label": "アーカイブ",
+          "label": "収蔵庫",
           "icon": "folder"
         }
       ]
@@ -41,13 +39,13 @@ const initial: BookplateToolsContextProps = {
     },
     {
       "id": "pin",
-      "label": "ピン留め",
+      "label": "蔵書に固定",
       "kind": "checkbox",
       "checked": true
     },
     {
       "id": "notify",
-      "label": "更新を通知",
+      "label": "貸出を通知",
       "kind": "checkbox"
     },
     {
@@ -57,14 +55,13 @@ const initial: BookplateToolsContextProps = {
     },
     {
       "id": "delete",
-      "label": "削除",
+      "label": "除籍",
       "icon": "trash",
       "danger": true
     },
     {
       "id": "share",
-      "label": "共有リンクを作成",
-      "description": "管理者のみ",
+      "label": "貸出申請",
       "disabled": true,
       "icon": "arrow"
     }

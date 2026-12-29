@@ -7,29 +7,27 @@ const initial: SteppedDocumentContextProps = {
   "items": [
     {
       "id": "open",
-      "label": "開く",
-      "icon": "file",
-      "shortcut": "Enter"
+      "label": "見本を開く",
+      "icon": "file"
     },
     {
       "id": "copy",
-      "label": "複製",
-      "icon": "copy",
-      "shortcut": "Ctrl D"
+      "label": "書式を複製",
+      "icon": "copy"
     },
     {
       "id": "move",
-      "label": "移動先を選ぶ",
-      "icon": "folder",
+      "label": "級数を選ぶ",
+      "icon": "grid",
       "children": [
         {
           "id": "folder-work",
-          "label": "作業フォルダー",
+          "label": "本文用",
           "icon": "folder"
         },
         {
           "id": "folder-archive",
-          "label": "アーカイブ",
+          "label": "見出し用",
           "icon": "folder"
         }
       ]
@@ -41,14 +39,9 @@ const initial: SteppedDocumentContextProps = {
     },
     {
       "id": "pin",
-      "label": "ピン留め",
+      "label": "行送りを固定",
       "kind": "checkbox",
       "checked": true
-    },
-    {
-      "id": "notify",
-      "label": "更新を通知",
-      "kind": "checkbox"
     },
     {
       "id": "sep-b",
@@ -60,13 +53,6 @@ const initial: SteppedDocumentContextProps = {
       "label": "削除",
       "icon": "trash",
       "danger": true
-    },
-    {
-      "id": "share",
-      "label": "共有リンクを作成",
-      "description": "管理者のみ",
-      "disabled": true,
-      "icon": "arrow"
     }
   ]
 };

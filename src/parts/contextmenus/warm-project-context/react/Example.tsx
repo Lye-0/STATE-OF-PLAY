@@ -1,35 +1,35 @@
 import React, {useState} from 'react';
 import WarmProjectContext, {type WarmProjectContextProps} from './WarmProjectContext';
 const initial: WarmProjectContextProps = {
-  "label": "進行表の操作",
-  "targetLabel": "展示プラン",
-  "targetDescription": "秋の企画展の進行表",
+  "label": "制作進行表の操作",
+  "targetLabel": "制作進行表",
+  "targetDescription": "プロジェクト管理",
   "items": [
     {
       "id": "open",
-      "label": "開く",
+      "label": "予定を確認",
       "icon": "file",
       "shortcut": "Enter"
     },
     {
       "id": "copy",
-      "label": "複製",
+      "label": "週を複製",
       "icon": "copy",
       "shortcut": "Ctrl D"
     },
     {
       "id": "move",
-      "label": "移動先を選ぶ",
-      "icon": "folder",
+      "label": "表示期間",
+      "icon": "grid",
       "children": [
         {
           "id": "folder-work",
-          "label": "作業フォルダー",
+          "label": "今週",
           "icon": "folder"
         },
         {
           "id": "folder-archive",
-          "label": "アーカイブ",
+          "label": "来週",
           "icon": "folder"
         }
       ]
@@ -41,13 +41,13 @@ const initial: WarmProjectContextProps = {
     },
     {
       "id": "pin",
-      "label": "ピン留め",
+      "label": "休日表示",
       "kind": "checkbox",
       "checked": true
     },
     {
       "id": "notify",
-      "label": "更新を通知",
+      "label": "通知",
       "kind": "checkbox"
     },
     {
@@ -63,8 +63,7 @@ const initial: WarmProjectContextProps = {
     },
     {
       "id": "share",
-      "label": "共有リンクを作成",
-      "description": "管理者のみ",
+      "label": "招待",
       "disabled": true,
       "icon": "arrow"
     }

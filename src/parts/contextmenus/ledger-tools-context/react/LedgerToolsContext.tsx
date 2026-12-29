@@ -3,7 +3,7 @@ import React from 'react';
 import {ContextView,type ContextProps} from '../../../../shared/workbench/context-view';
 import '../styles.css';
 export type { ContextProps as LedgerToolsContextProps };
-/** 操作の通し番号を台帳の左欄に置く。選択行の番号を反転し、右欄のキーと対応させる。 */
+/** 帳簿の行番号を左の細い列に揃える。操作を移ると番号が黒い活字の印に変わる。 */
 export default function LedgerToolsContext(props:ContextProps) {
- return <ContextView {...props} skin="ledger-tools-context" />;
+ return <ContextView {...props} className={`wb-edition ${props.className??''}`} skin="ledger-tools-context" />;
 }

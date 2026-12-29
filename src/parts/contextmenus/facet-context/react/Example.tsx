@@ -7,29 +7,27 @@ const initial: FacetContextProps = {
   "items": [
     {
       "id": "open",
-      "label": "開く",
-      "icon": "file",
-      "shortcut": "Enter"
+      "label": "プレビュー",
+      "icon": "search"
     },
     {
       "id": "copy",
       "label": "複製",
-      "icon": "copy",
-      "shortcut": "Ctrl D"
+      "icon": "copy"
     },
     {
       "id": "move",
-      "label": "移動先を選ぶ",
-      "icon": "folder",
+      "label": "現像設定",
+      "icon": "grid",
       "children": [
         {
           "id": "folder-work",
-          "label": "作業フォルダー",
+          "label": "モノクロ",
           "icon": "folder"
         },
         {
           "id": "folder-archive",
-          "label": "アーカイブ",
+          "label": "カラー",
           "icon": "folder"
         }
       ]
@@ -41,13 +39,13 @@ const initial: FacetContextProps = {
     },
     {
       "id": "pin",
-      "label": "ピン留め",
+      "label": "レンズ補正",
       "kind": "checkbox",
       "checked": true
     },
     {
       "id": "notify",
-      "label": "更新を通知",
+      "label": "位置情報",
       "kind": "checkbox"
     },
     {
@@ -63,8 +61,7 @@ const initial: FacetContextProps = {
     },
     {
       "id": "share",
-      "label": "共有リンクを作成",
-      "description": "管理者のみ",
+      "label": "書き出し",
       "disabled": true,
       "icon": "arrow"
     }

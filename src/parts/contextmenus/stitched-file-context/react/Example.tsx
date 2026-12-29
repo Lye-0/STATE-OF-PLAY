@@ -8,28 +8,26 @@ const initial: StitchedFileContextProps = {
     {
       "id": "open",
       "label": "開く",
-      "icon": "file",
-      "shortcut": "Enter"
+      "icon": "file"
     },
     {
       "id": "copy",
-      "label": "複製",
-      "icon": "copy",
-      "shortcut": "Ctrl D"
+      "label": "控えを作る",
+      "icon": "copy"
     },
     {
       "id": "move",
-      "label": "移動先を選ぶ",
-      "icon": "folder",
+      "label": "用紙",
+      "icon": "grid",
       "children": [
         {
           "id": "folder-work",
-          "label": "作業フォルダー",
+          "label": "上質紙",
           "icon": "folder"
         },
         {
           "id": "folder-archive",
-          "label": "アーカイブ",
+          "label": "再生紙",
           "icon": "folder"
         }
       ]
@@ -41,13 +39,13 @@ const initial: StitchedFileContextProps = {
     },
     {
       "id": "pin",
-      "label": "ピン留め",
+      "label": "見開き",
       "kind": "checkbox",
       "checked": true
     },
     {
       "id": "notify",
-      "label": "更新を通知",
+      "label": "版を固定",
       "kind": "checkbox"
     },
     {
@@ -60,13 +58,6 @@ const initial: StitchedFileContextProps = {
       "label": "削除",
       "icon": "trash",
       "danger": true
-    },
-    {
-      "id": "share",
-      "label": "共有リンクを作成",
-      "description": "管理者のみ",
-      "disabled": true,
-      "icon": "arrow"
     }
   ]
 };

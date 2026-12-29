@@ -3,7 +3,7 @@ import React from 'react';
 import {ContextView,type ContextProps} from '../../../../shared/workbench/context-view';
 import '../styles.css';
 export type { ContextProps as HangerActionContextProps };
-/** 長短の違う三枚の札を吊るす。移動先の札を右に残し、二つの状態を下に揃える。 */
+/** 三枚の生地見本を下げる。色見本を広げるときと同じように、見本の端から操作を選ぶ。 */
 export default function HangerActionContext(props:ContextProps) {
- return <ContextView {...props} skin="hanger-action-context" />;
+ return <ContextView {...props} className={`wb-edition ${props.className??''}`} skin="hanger-action-context" />;
 }

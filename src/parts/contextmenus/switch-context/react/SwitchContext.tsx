@@ -3,7 +3,7 @@ import React from 'react';
 import {ContextView,type ContextProps} from '../../../../shared/workbench/context-view';
 import '../styles.css';
 export type { ContextProps as SwitchContextProps };
-/** 右端の縦長の二つのスイッチで設定を確認する。操作列から独立したつまみが左右に動く。 */
+/** 右手で切り替える更新ログ。二つのスイッチの状態を、閉じた後にもつまみの位置で確認できる。 */
 export default function SwitchContext(props:ContextProps) {
- return <ContextView {...props} skin="switch-context" />;
+ return <ContextView {...props} className={`wb-edition wb-switch-preview ${props.className??''}`} skin="switch-context" />;
 }

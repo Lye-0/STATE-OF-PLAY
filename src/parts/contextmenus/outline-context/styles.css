@@ -1,61 +1,44 @@
 @import "../../../shared/workbench/base.css";
-/* Outline Menu: 一つの枠で設定を囲む。操作名の左側にあるチェック欄をまとめて見渡せる。 */
-.sop-wb.sop-outline-context {--wb-bg:#172128;--wb-surface:#26353e;--wb-ink:#e9eee8;--wb-muted:#aab9bb;--wb-accent:#c0d8c9;--wb-line:#718c8c66;}
-.sop-wb.sop-outline-context .wb-context-target {background:transparent;box-shadow:none}
-.sop-wb.sop-outline-context .wb-context-panel {border-radius:6px}
-.sop-wb.sop-outline-context .wb-context-items button::before {background:transparent}
-.sop-wb.sop-outline-context .wb-context-items button:focus {border-color:var(--wb-accent)}
-@media(prefers-reduced-motion:reduce){.sop-wb.sop-outline-context *,.sop-wb.sop-outline-context *::before,.sop-wb.sop-outline-context *::after{animation:none!important;transition:none!important;}}
-/* 対象と操作の選択 */
-.sop-wb.sop-outline-context.sop-outline-context[data-wb-kind] .wb-context-open{min-width:44px;min-height:44px;transition:background-color .2s,box-shadow .25s}
-.sop-wb.sop-outline-context.sop-outline-context[data-wb-kind] .wb-context-open svg{transition:rotate .34s cubic-bezier(.17,.84,.26,1.14)}
-.sop-wb.sop-outline-context.sop-outline-context[data-wb-kind] .wb-context-open:is(:hover,:focus-visible,[aria-expanded=true]) svg{rotate:90deg}
-.sop-wb.sop-outline-context.sop-outline-context[data-wb-kind] .wb-context-panel{scrollbar-width:thin;scrollbar-color:var(--wb-accent) transparent;overscroll-behavior:contain}
-.sop-wb.sop-outline-context.sop-outline-context[data-wb-kind] .wb-context-target:has([aria-expanded=true]){opacity:.24}
-.sop-wb.sop-outline-context.sop-outline-context[data-wb-kind] .wb-context-target{min-height:0;padding:16px;gap:12px}
-.sop-wb.sop-outline-context.sop-outline-context[data-wb-kind] .wb-context-target-copy{min-width:0}
-.sop-wb.sop-outline-context.sop-outline-context[data-wb-kind] .wb-context-target-copy strong{font-size:17px;font-weight:550;line-height:1.45;letter-spacing:-.02em;margin-block:2px}
-.sop-wb.sop-outline-context.sop-outline-context[data-wb-kind] .wb-context-target-copy .wb-eyebrow{display:none}
-.sop-wb.sop-outline-context.sop-outline-context[data-wb-kind] .wb-context-target-copy small{font-size:12px;line-height:1.5;text-wrap:pretty;margin-top:3px}
-.sop-wb.sop-outline-context.sop-outline-context[data-wb-kind] [data-menu-action]:is(:focus,:hover):not([data-danger=true],[aria-disabled=true]){box-shadow:inset 3px 0 var(--wb-accent);background-color:color-mix(in srgb,var(--wb-accent) 11%,var(--wb-bg))}
-.sop-wb.sop-outline-context.sop-outline-context[data-wb-kind] .wb-context-panel{padding:6px;width:min(258px,calc(100vw - 20px))}
-.sop-wb.sop-outline-context.sop-outline-context[data-wb-kind] .wb-context-subject{margin:0;padding:6px 9px 0;font-size:13px;line-height:1.4;font-weight:600}
-.sop-wb.sop-outline-context.sop-outline-context[data-wb-kind] .wb-context-heading{min-height:0;padding:4px 9px 8px;margin:0 0 4px;font:11px/1.4 Arial,sans-serif;letter-spacing:.02em}
-.sop-wb.sop-outline-context.sop-outline-context[data-wb-kind] .wb-context-separator{margin:4px 8px}
-.sop-wb.sop-outline-context.sop-outline-context[data-wb-kind] .wb-context-items button[role]{min-height:36px;gap:8px;padding:5px 9px}
-.sop-wb.sop-outline-context.sop-outline-context[data-wb-kind] .wb-menu-copy strong{font-size:13px;line-height:1.45}
-@media(pointer:coarse){.sop-wb.sop-outline-context.sop-outline-context[data-wb-kind] .wb-context-items button[role]{min-height:44px}
-}
+@import "../../../shared/workbench/action-edition.css";
 
-/* 一つの枠で設定を囲む。操作名の左側にあるチェック欄をまとめて見渡せる。 */
-.sop-wb.sop-outline-context[data-wb-kind] {
-  .wb-context-panel { width:min(267px, calc(100vw - 20px));border-radius:2px;padding:11px }
+/* 施設の修繕依頼。優先度と連絡を横に並べ、次の担当者へ渡す操作を独立した行にする。 */
+.sop-wb.sop-outline-context.wb-edition {
+  --paper:#1b1d20; --ink:#f8f7f5; --muted:#b4b6bc; --accent:#e1e6ef; --edge:#393c40; --danger:#ff938e;
+  --mark:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Cpath d=%22M46 5H54V95H46ZM5 46H95V54H5Z%22 /%3E%3C/svg%3E");
+  --width:258px; --cover:318px; --radius:10px; --key:6px; --stamp:17px; --title:600 17px Arial; --turn:rotate(90deg);
+
   @media (min-width:360px) {
-    .wb-context-items[data-wb-item-count="7"][data-wb-compact=true]:not(:has(.wb-menu-group)) {
-      display:grid; gap:5px; grid-template-columns:repeat(2,minmax(0,1fr));
+    .wb-context-items[data-wb-compact=true][data-wb-item-count="6"]:not(:has(.wb-menu-group)) {
+      display:grid; gap:5px;
+      grid-template-columns:repeat(2,minmax(0,1fr));
       grid-template-areas:
         "a a"
         "b b"
         "c c"
         "d e"
-        "f f"
-        "g g";
-      .wb-context-batch {display:contents}
-      .wb-context-separator {display:none}
-      button[role] {height:auto; min-width:0; min-height:44px; gap:5px; padding:6px; grid-template-columns:19px minmax(0,1fr) auto; text-align:start}
-      .wb-menu-copy strong {font-size:12px;line-height:1.45;text-wrap:balance}
-      .wb-menu-copy small {margin:0;line-height:1.4}
-      button[data-wb-index="0"] {grid-area:a;}
-      button[data-wb-index="1"] {grid-area:b;}
-      button[data-wb-index="2"] {grid-area:c;}
-      button[data-wb-index="3"] {grid-area:d; display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:5px;padding:8px 3px}
-      button[data-wb-index="4"] {grid-area:e; display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:5px;padding:8px 3px}
-      button[data-wb-index="5"] {grid-area:f;}
-      button[data-wb-index="6"] {grid-area:g;}
+        "f f";
+      .wb-context-batch { display:contents }
+      .wb-context-separator { display:none }
+      button[role] { padding:7px; gap:6px; min-width:0; min-height:44px }
+      .wb-menu-copy strong { font-size:12px }
+      button[data-wb-index="0"] { grid-area:a; }
+      button[data-wb-index="1"] { grid-area:b; }
+      button[data-wb-index="2"] { grid-area:c; }
+      button[data-wb-index="3"] { grid-area:d; }
+      button[data-wb-index="4"] { grid-area:e; }
+      button[data-wb-index="5"] { grid-area:f; }
     }
   }
 
-  .wb-context-items button[role][aria-checked] {outline:1px solid var(--wb-line);outline-offset:-1px;border-radius:2px}
-  .wb-context-items button[role][aria-checked=true] {background:var(--wb-surface)}
-
+  .wb-context-object {width:30px}
+  .wb-context-open {border:1px solid var(--edge);background:none}
+  .wb-context-items button[role][aria-haspopup] {background:var(--ink);color:var(--paper);--wash:#0002}
+  .wb-context-items button[role][aria-checked] {border:1px solid var(--edge)}
+  .wb-context-items button[role][data-danger=true] {justify-content:center}
+  .wb-context-items button[role][data-danger=true] .wb-menu-copy {flex:none;max-width:80%}
+  @media (prefers-reduced-motion:reduce) {
+    --turn:none; --pose:none;
+    .wb-context-open:is(:hover,:focus-visible,[aria-expanded=true]) svg {rotate:none}
+    .wb-context-open:active {scale:none}
+  }
 }

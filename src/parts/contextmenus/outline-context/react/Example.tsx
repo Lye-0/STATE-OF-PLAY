@@ -1,35 +1,33 @@
 import React, {useState} from 'react';
 import OutlineContext, {type OutlineContextProps} from './OutlineContext';
 const initial: OutlineContextProps = {
-  "label": "仕様書の操作",
-  "targetLabel": "要件定義書",
-  "targetDescription": "申請画面の仕様",
+  "label": "依頼の操作",
+  "targetLabel": "修繕依頼",
+  "targetDescription": "施設管理",
   "items": [
     {
       "id": "open",
-      "label": "開く",
-      "icon": "file",
-      "shortcut": "Enter"
+      "label": "詳細を見る",
+      "icon": "file"
     },
     {
       "id": "copy",
-      "label": "複製",
-      "icon": "copy",
-      "shortcut": "Ctrl D"
+      "label": "再申請",
+      "icon": "copy"
     },
     {
       "id": "move",
-      "label": "移動先を選ぶ",
-      "icon": "folder",
+      "label": "引き継ぎ",
+      "icon": "grid",
       "children": [
         {
           "id": "folder-work",
-          "label": "作業フォルダー",
+          "label": "設備担当",
           "icon": "folder"
         },
         {
           "id": "folder-archive",
-          "label": "アーカイブ",
+          "label": "管理室",
           "icon": "folder"
         }
       ]
@@ -41,13 +39,13 @@ const initial: OutlineContextProps = {
     },
     {
       "id": "pin",
-      "label": "ピン留め",
+      "label": "緊急",
       "kind": "checkbox",
       "checked": true
     },
     {
       "id": "notify",
-      "label": "更新を通知",
+      "label": "通知",
       "kind": "checkbox"
     },
     {
@@ -60,13 +58,6 @@ const initial: OutlineContextProps = {
       "label": "削除",
       "icon": "trash",
       "danger": true
-    },
-    {
-      "id": "share",
-      "label": "共有リンクを作成",
-      "description": "管理者のみ",
-      "disabled": true,
-      "icon": "arrow"
     }
   ]
 };

@@ -3,7 +3,7 @@ import React from 'react';
 import {ContextView,type ContextProps} from '../../../../shared/workbench/context-view';
 import '../styles.css';
 export type { ContextProps as SlipcaseContextProps };
-/** 一枚の表紙から二つの操作がのぞく。上端の窓で選択中の操作を読み、下の管理操作と区別する。 */
+/** 作品の表紙から見出しを取り出す。選択された動詞を上端に組み、ページを開く操作を一番大きく扱う。 */
 export default function SlipcaseContext(props:ContextProps) {
- return <ContextView hierarchyPreview {...props} skin="slipcase-context" />;
+ return <ContextView hierarchyPreview {...props} className={`wb-edition ${props.className??''}`} skin="slipcase-context" />;
 }

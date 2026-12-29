@@ -1,35 +1,33 @@
 import React, {useState} from 'react';
 import ClearActionContext, {type ClearActionContextProps} from './ClearActionContext';
 const initial: ClearActionContextProps = {
-  "label": "レポートの操作",
+  "label": "週次レポートの操作",
   "targetLabel": "週次レポート",
-  "targetDescription": "企画チームの共有資料",
+  "targetDescription": "分析チーム",
   "items": [
     {
       "id": "open",
-      "label": "開く",
-      "icon": "file",
-      "shortcut": "Enter"
+      "label": "表示",
+      "icon": "file"
     },
     {
       "id": "copy",
       "label": "複製",
-      "icon": "copy",
-      "shortcut": "Ctrl D"
+      "icon": "copy"
     },
     {
       "id": "move",
-      "label": "移動先を選ぶ",
-      "icon": "folder",
+      "label": "保存先",
+      "icon": "grid",
       "children": [
         {
           "id": "folder-work",
-          "label": "作業フォルダー",
+          "label": "共有",
           "icon": "folder"
         },
         {
           "id": "folder-archive",
-          "label": "アーカイブ",
+          "label": "個人",
           "icon": "folder"
         }
       ]
@@ -41,13 +39,13 @@ const initial: ClearActionContextProps = {
     },
     {
       "id": "pin",
-      "label": "ピン留め",
+      "label": "固定",
       "kind": "checkbox",
       "checked": true
     },
     {
       "id": "notify",
-      "label": "更新を通知",
+      "label": "通知",
       "kind": "checkbox"
     },
     {
@@ -63,8 +61,7 @@ const initial: ClearActionContextProps = {
     },
     {
       "id": "share",
-      "label": "共有リンクを作成",
-      "description": "管理者のみ",
+      "label": "外部公開",
       "disabled": true,
       "icon": "arrow"
     }

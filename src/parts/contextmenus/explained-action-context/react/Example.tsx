@@ -1,35 +1,36 @@
 import React, {useState} from 'react';
 import ExplainedActionContext, {type ExplainedActionContextProps} from './ExplainedActionContext';
 const initial: ExplainedActionContextProps = {
-  "label": "ガイドの操作",
-  "targetLabel": "初回ガイド",
-  "targetDescription": "チームへの参加手順",
+  "label": "記事を管理",
+  "targetLabel": "操作ガイド",
+  "targetDescription": "サポート記事",
   "items": [
     {
       "id": "open",
-      "label": "開く",
+      "label": "記事を開く",
       "icon": "file",
       "shortcut": "Enter"
     },
     {
       "id": "copy",
-      "label": "複製",
+      "label": "下書きに複製",
       "icon": "copy",
-      "shortcut": "Ctrl D"
+      "shortcut": "Ctrl D",
+      "description": "公開中の記事はそのまま残ります"
     },
     {
       "id": "move",
-      "label": "移動先を選ぶ",
-      "icon": "folder",
+      "label": "カテゴリ",
+      "icon": "grid",
       "children": [
         {
           "id": "folder-work",
-          "label": "作業フォルダー",
+          "label": "入門",
           "icon": "folder"
         },
         {
           "id": "folder-archive",
-          "label": "アーカイブ",
+          "label": "応用",
           "icon": "folder"
         }
       ]
@@ -41,13 +42,14 @@ const initial: ExplainedActionContextProps = {
     },
     {
       "id": "pin",
-      "label": "ピン留め",
+      "label": "おすすめに表示",
       "kind": "checkbox",
-      "checked": true
+      "checked": true,
+      "description": "ヘルプの先頭に掲載します"
     },
     {
       "id": "notify",
-      "label": "更新を通知",
+      "label": "変更を通知",
       "kind": "checkbox"
     },
     {
@@ -60,13 +62,6 @@ const initial: ExplainedActionContextProps = {
       "label": "削除",
       "icon": "trash",
       "danger": true
-    },
-    {
-      "id": "share",
-      "label": "共有リンクを作成",
-      "description": "管理者のみ",
-      "disabled": true,
-      "icon": "arrow"
     }
   ]
 };

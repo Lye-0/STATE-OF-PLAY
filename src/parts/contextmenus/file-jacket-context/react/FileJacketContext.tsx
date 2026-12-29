@@ -3,7 +3,7 @@ import React from 'react';
 import {ContextView,type ContextProps} from '../../../../shared/workbench/context-view';
 import '../styles.css';
 export type { ContextProps as FileJacketContextProps };
-/** ファイルの見出しを上端のタブに収める。紙の小口に沿って下の二つの設定を開く。 */
+/** フォルダーのタブを誌名に見立てる。上端を残した紙面から編集操作を選ぶ。 */
 export default function FileJacketContext(props:ContextProps) {
- return <ContextView {...props} skin="file-jacket-context" />;
+ return <ContextView {...props} className={`wb-edition ${props.className??''}`} skin="file-jacket-context" />;
 }

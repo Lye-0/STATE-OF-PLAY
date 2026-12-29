@@ -8,18 +8,16 @@ const initial: HingeContextProps = {
     {
       "id": "open",
       "label": "開く",
-      "icon": "file",
-      "shortcut": "Enter"
+      "icon": "grid"
     },
     {
       "id": "copy",
-      "label": "複製",
-      "icon": "copy",
-      "shortcut": "Ctrl D"
+      "label": "図を複製",
+      "icon": "copy"
     },
     {
       "id": "move",
-      "label": "移動先を選ぶ",
+      "label": "移動先",
       "icon": "folder",
       "children": [
         {
@@ -60,13 +58,6 @@ const initial: HingeContextProps = {
       "label": "削除",
       "icon": "trash",
       "danger": true
-    },
-    {
-      "id": "share",
-      "label": "共有リンクを作成",
-      "description": "管理者のみ",
-      "disabled": true,
-      "icon": "arrow"
     }
   ]
 };

@@ -3,7 +3,7 @@ import React from 'react';
 import {ContextView,type ContextProps} from '../../../../shared/workbench/context-view';
 import '../styles.css';
 export type { ContextProps as PetalContextProps };
-/** 上に二枚、下に三枚の花弁を合わせる。上の二枚は内側に、下の三枚は外側に丸く開く。 */
+/** 花弁の重なりをかたどった操作面。開く前は一輪、選ぶと小さな花が次の角度へ回る。 */
 export default function PetalContext(props:ContextProps) {
- return <ContextView {...props} skin="petal-context" />;
+ return <ContextView {...props} className={`wb-edition ${props.className??''}`} skin="petal-context" />;
 }

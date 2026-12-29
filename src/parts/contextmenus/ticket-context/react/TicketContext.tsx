@@ -3,7 +3,7 @@ import React from 'react';
 import {ContextView,type ContextProps} from '../../../../shared/workbench/context-view';
 import '../styles.css';
 export type { ContextProps as TicketContextProps };
-/** 切符を左右に分け、右の半券に移動操作を配置する。下半分は状態の確認に使う。 */
+/** 半券の端にバーコードを残した入場券。入場時に最初に使う操作を大きな一枚の券にする。 */
 export default function TicketContext(props:ContextProps) {
- return <ContextView {...props} skin="ticket-context" />;
+ return <ContextView {...props} className={`wb-edition ${props.className??''}`} skin="ticket-context" />;
 }

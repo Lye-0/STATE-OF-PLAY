@@ -7,8 +7,8 @@ const initial: ChamferToolContextProps = {
   "items": [
     {
       "id": "open",
-      "label": "開く",
-      "icon": "file",
+      "label": "図面を開く",
+      "icon": "pencil",
       "shortcut": "Enter"
     },
     {
@@ -19,17 +19,17 @@ const initial: ChamferToolContextProps = {
     },
     {
       "id": "move",
-      "label": "移動先を選ぶ",
-      "icon": "folder",
+      "label": "保存先",
+      "icon": "grid",
       "children": [
         {
           "id": "folder-work",
-          "label": "作業フォルダー",
+          "label": "作業中",
           "icon": "folder"
         },
         {
           "id": "folder-archive",
-          "label": "アーカイブ",
+          "label": "完成版",
           "icon": "folder"
         }
       ]
@@ -41,13 +41,13 @@ const initial: ChamferToolContextProps = {
     },
     {
       "id": "pin",
-      "label": "ピン留め",
+      "label": "グリッド",
       "kind": "checkbox",
       "checked": true
     },
     {
       "id": "notify",
-      "label": "更新を通知",
+      "label": "ガイド",
       "kind": "checkbox"
     },
     {
@@ -57,14 +57,13 @@ const initial: ChamferToolContextProps = {
     },
     {
       "id": "delete",
-      "label": "削除",
+      "label": "試作を削除",
       "icon": "trash",
       "danger": true
     },
     {
       "id": "share",
-      "label": "共有リンクを作成",
-      "description": "管理者のみ",
+      "label": "版を公開",
       "disabled": true,
       "icon": "arrow"
     }

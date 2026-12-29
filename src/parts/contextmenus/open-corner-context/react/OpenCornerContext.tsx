@@ -3,7 +3,7 @@ import React from 'react';
 import {ContextView,type ContextProps} from '../../../../shared/workbench/context-view';
 import '../styles.css';
 export type { ContextProps as OpenCornerContextProps };
-/** 四隅に小さな道具を置き、中央の細い光の枠で移動先を捉える。 */
+/** ファインダーの四隅が開閉する。縦の操作一覧から照準を合わせると対象の行だけに枠が現れる。 */
 export default function OpenCornerContext(props:ContextProps) {
- return <ContextView {...props} skin="open-corner-context" />;
+ return <ContextView {...props} className={`wb-edition ${props.className??''}`} skin="open-corner-context" />;
 }
