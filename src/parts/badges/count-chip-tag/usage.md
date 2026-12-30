@@ -1,6 +1,6 @@
 # Count Chip Tag
 
-件数を独立した右端の数字で比較。onAction(value)で削除を通知します。controlledではitemsを親から更新してください。
+受付から完了まで、件数の差を右の数値と下辺の長さで把握する。onAction(value)で削除を通知します。controlledではitemsを親から更新してください。
 
 ## 組み込み
 

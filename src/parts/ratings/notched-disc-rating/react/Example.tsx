@@ -1,7 +1,7 @@
 import React, {useState} from 'react';
 import NotchedDiscRating from './NotchedDiscRating';
 const initial = {
-  "label": "この体験を評価する",
+  "label": "切削精度",
   "defaultValue": 3,
   "max": 5,
   "clearable": true

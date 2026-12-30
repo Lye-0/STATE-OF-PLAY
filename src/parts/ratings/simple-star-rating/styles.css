@@ -1,3 +1,10 @@
 /* Simple Stars — 読みやすい、定番の五つ星。 */
 @import "../../../shared/signature/rating.css";
 .sop-sig.sop-simple-star-rating{--sg-a:#d3c59c}.sop-sig.sop-simple-star-rating > [data-sg-owned] .sg-rating-form{inset:8px 4px 18px}.sop-sig.sop-simple-star-rating > [data-sg-owned] .sg-rating-unit{width:34px}.sop-sig.sop-simple-star-rating > [data-sg-owned] .sg-rating-field{padding:15px 12px}
+
+/* Scale spacing */
+.sop-sig.sop-simple-star-rating[data-sg-kind] {
+  container-type:inline-size;
+  .sg-rating-info {font-size:13px}
+  @container(width < 360px){.sg-rating-scale {column-gap:5px}.sg-rating-unit {max-width:calc(20% - 5px)}}
+}

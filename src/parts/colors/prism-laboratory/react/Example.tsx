@@ -1,15 +1,15 @@
 import React, {useState} from 'react';
 import PrismLaboratory from './PrismLaboratory';
 const initial = {
-  "label": "Color study",
-  "defaultValue": "#A5BCE0",
+  "label": "光の屈折",
+  "defaultValue": "#F18B89",
   "palette": [
-    "#A5BCE0",
-    "#BCACCF",
-    "#E0B494",
-    "#B8CCAE",
-    "#E5DBBF",
-    "#26394B"
+    "#F18B89",
+    "#FFBD6B",
+    "#FBF2DF",
+    "#53295B",
+    "#9948EB",
+    "#F571CB"
   ]
 };
-export default function Example() {const [value,setValue]=useState('#A5BCE0');return <PrismLaboratory {...initial} value={value} onValueChange={setValue} />;}
+export default function Example() {const [value,setValue]=useState('#F18B89');return <PrismLaboratory {...initial} value={value} onValueChange={setValue} />;}

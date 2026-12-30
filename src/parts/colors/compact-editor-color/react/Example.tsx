@@ -1,15 +1,15 @@
 import React, {useState} from 'react';
 import CompactEditorColor from './CompactEditorColor';
 const initial = {
-  "label": "Color study",
-  "defaultValue": "#A5BCE0",
+  "label": "ブロックの背景",
+  "defaultValue": "#84BBFF",
   "palette": [
-    "#A5BCE0",
-    "#BCACCF",
-    "#E0B494",
-    "#B8CCAE",
-    "#E5DBBF",
-    "#26394B"
+    "#84BBFF",
+    "#BEE7FC",
+    "#F9F7EF",
+    "#BFC1CF",
+    "#1E2138",
+    "#2758FF"
   ]
 };
-export default function Example() {const [value,setValue]=useState('#A5BCE0');return <CompactEditorColor {...initial} value={value} onValueChange={setValue} />;}
+export default function Example() {const [value,setValue]=useState('#84BBFF');return <CompactEditorColor {...initial} value={value} onValueChange={setValue} />;}

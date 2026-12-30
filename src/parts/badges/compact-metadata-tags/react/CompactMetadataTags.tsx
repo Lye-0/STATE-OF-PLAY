@@ -43,7 +43,7 @@ const config: FoundationConfig = {
   ]
 };
 export type CompactMetadataTagsProps = FoundationProps;
-/** 件数を含む短い形式名を一つの押下領域にする。 */
+/** 拡張子をタイル上段に、ファイル数を下段に大きく表示。 */
 export default forwardRef<HTMLDivElement, CompactMetadataTagsProps>(function CompactMetadataTags(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBadges} mountContent={mountBadges}/>;
 });

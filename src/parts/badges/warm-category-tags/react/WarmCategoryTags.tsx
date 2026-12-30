@@ -19,27 +19,31 @@ const config: FoundationConfig = {
     {
       "value": "design",
       "label": "文化",
-      "icon": "spark"
+      "icon": "spark",
+      "badge": "36"
     },
     {
       "value": "motion",
       "label": "生活",
-      "icon": "clock"
+      "icon": "clock",
+      "badge": "17"
     },
     {
       "value": "ready",
       "label": "科学",
-      "icon": "check"
+      "icon": "check",
+      "badge": "6"
     },
     {
       "value": "review",
       "label": "旅",
-      "icon": "info"
+      "icon": "info",
+      "badge": "24"
     }
   ]
 };
 export type WarmCategoryTagsProps = FoundationProps;
-/** 見出しの下に控えめな分類を置き、本文の読み順を守る。 */
+/** 分類別の掲載記事数を見出しの肩に置いた雑誌の目次。 */
 export default forwardRef<HTMLDivElement, WarmCategoryTagsProps>(function WarmCategoryTags(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBadges} mountContent={mountBadges}/>;
 });

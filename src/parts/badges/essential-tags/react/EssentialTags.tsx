@@ -43,7 +43,7 @@ const config: FoundationConfig = {
   ]
 };
 export type EssentialTagsProps = FoundationProps;
-/** 複数の対象を選び、件数と選択状態を分けて読める。 */
+/** 項目名と人数の間に仕切りを置いた、複数選択の分類欄。 */
 export default forwardRef<HTMLDivElement, EssentialTagsProps>(function EssentialTags(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBadges} mountContent={mountBadges}/>;
 });

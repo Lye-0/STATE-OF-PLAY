@@ -1,6 +1,6 @@
 # Compact Metadata Tags
 
-件数を含む短い形式名を一つの押下領域にする。onAction(value)で削除を通知します。controlledではitemsを親から更新してください。
+拡張子をタイル上段に、ファイル数を下段に大きく表示。onAction(value)で削除を通知します。controlledではitemsを親から更新してください。
 
 ## 組み込み
 

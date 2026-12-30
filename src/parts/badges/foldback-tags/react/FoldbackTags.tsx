@@ -19,27 +19,31 @@ const config: FoundationConfig = {
     {
       "value": "design",
       "label": "Today",
-      "icon": "spark"
+      "icon": "spark",
+      "badge": "3"
     },
     {
       "value": "motion",
       "label": "Plan",
-      "icon": "clock"
+      "icon": "clock",
+      "badge": "9"
     },
     {
       "value": "ready",
       "label": "Idea",
-      "icon": "check"
+      "icon": "check",
+      "badge": "2"
     },
     {
       "value": "review",
       "label": "Next",
-      "icon": "info"
+      "icon": "info",
+      "badge": "1"
     }
   ]
 };
 export type FoldbackTagsProps = FoundationProps;
-/** めくれた紙の端が選択すると小さく畳まれる。 */
+/** 今日の件数を付箋の角で知らせる。折り返しの手前に数字を残す。 */
 export default forwardRef<HTMLDivElement, FoldbackTagsProps>(function FoldbackTags(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBadges} mountContent={mountBadges}/>;
 });

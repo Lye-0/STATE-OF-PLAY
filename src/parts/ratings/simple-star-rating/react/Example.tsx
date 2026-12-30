@@ -1,7 +1,7 @@
 import React, {useState} from 'react';
 import SimpleStarRating from './SimpleStarRating';
 const initial = {
-  "label": "この体験を評価する",
+  "label": "総合評価",
   "defaultValue": 3,
   "max": 5,
   "clearable": true

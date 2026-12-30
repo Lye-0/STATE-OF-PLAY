@@ -1,11 +1,36 @@
 @import "../../../shared/signature/color.css";
-/* Tint Contact Sheet — 広い色見本の列と、精密な色面を資料のように二段に分ける。 */
-.sop-sig.sop-tint-contact-sheet{--sg-bg:#e0e4c8;--sg-ink:#3d5136;--sg-muted:#586248;--sg-a:#789669;--sg-line:#9bac81;color-scheme:light}.sop-sig.sop-tint-contact-sheet .sg-color-panel{display:flex;flex-direction:column;background:#e4e8d0;border:1px solid #a5b88b;border-radius:0;padding:20px}.sop-sig.sop-tint-contact-sheet .sg-color-heading{order:0}.sop-sig.sop-tint-contact-sheet .sg-color-workspace{order:1;min-height:87px;margin-bottom:12px}.sop-sig.sop-tint-contact-sheet .sg-color-sv{height:87px;border-radius:0;border:3px solid #aabc89}.sop-sig.sop-tint-contact-sheet .sg-color-palette{order:2;display:flex;gap:3px;margin:5px 0 16px}.sop-sig.sop-tint-contact-sheet .sg-color-palette button{flex:1;height:43px;border-radius:0;border:3px solid #eef0d9;border-bottom-width:10px}.sop-sig.sop-tint-contact-sheet .sg-color-controls{order:3}.sop-sig.sop-tint-contact-sheet .sg-color-entry{order:4}.sop-sig.sop-tint-contact-sheet [data-sg-error]{order:5}
-@media(prefers-reduced-motion:reduce){.sop-sig.sop-tint-contact-sheet,.sop-sig.sop-tint-contact-sheet *,.sop-sig.sop-tint-contact-sheet::before,.sop-sig.sop-tint-contact-sheet::after{animation:none!important;transition:none!important}}
-@media(forced-colors:active){.sop-sig.sop-tint-contact-sheet{color:CanvasText;background:Canvas;border:1px solid CanvasText;box-shadow:none}.sop-sig.sop-tint-contact-sheet :is(button,input,a):focus-visible{outline:2px solid Highlight}}
-.sop-sig.sop-tint-contact-sheet:focus-visible,.sop-sig.sop-tint-contact-sheet :is(button,input,a):focus-visible{outline:2px solid var(--sop-focus,#b8dacb);outline-offset:4px}
 
-.sop-sig.sop-tint-contact-sheet :is([data-sg-error],[data-upload-error],.sg-wizard-error,[data-danger=true]){color:#8a3f46}
-
-.sop-sig.sop-tint-contact-sheet[data-sop-paused] *,.sop-sig.sop-tint-contact-sheet[data-paused=true] *,.sop-sig.sop-tint-contact-sheet[data-wb-paused=true] *{animation-play-state:paused!important;transition:none!important}
-.sop-sig.sop-tint-contact-sheet *{animation-play-state:var(--sg-play,running)!important}
+/* Interaction detail */
+.sop-sig.sop-tint-contact-sheet[data-sg-kind] {--sg-bg:#ffffff;--sg-ink:#192235;--sg-muted:#4b5972;--sg-line:color-mix(in srgb,var(--sg-ink) 20%,var(--sg-bg));--sg-a:var(--sg-ink);--sg-soft:var(--sg-line);container-type:inline-size;max-width:var(--width,404px);--key:0;--edge:0;--curve:0;--panel:100px;}
+.sop-sig.sop-tint-contact-sheet[data-sg-kind] .sg-color-panel {padding:var(--inset,18px);border-radius:var(--edge,16px);display:grid;gap:var(--space,14px);grid-template-columns:minmax(0,1fr);}
+.sop-sig.sop-tint-contact-sheet[data-sg-kind] .sg-color-panel>* {margin:0;min-width:0;}
+.sop-sig.sop-tint-contact-sheet[data-sg-kind] .sg-color-heading .sg-label {font-size:15px;letter-spacing:0;}
+.sop-sig.sop-tint-contact-sheet[data-sg-kind] .sg-color-swatch {width:var(--proof,42px);height:var(--proof,42px);border-radius:var(--cut,50%);box-shadow:none;border:1px solid #8886;}
+.sop-sig.sop-tint-contact-sheet[data-sg-kind] .sg-color-swatch i, .sop-sig.sop-tint-contact-sheet[data-sg-kind] .sg-color-palette button span {display:none;}
+.sop-sig.sop-tint-contact-sheet[data-sg-kind] .sg-color-workspace {min-height:0;}
+.sop-sig.sop-tint-contact-sheet[data-sg-kind] .sg-color-sv {height:var(--field,120px);border-radius:var(--curve,6px);box-shadow:none;}
+.sop-sig.sop-tint-contact-sheet[data-sg-kind] .sg-color-palette {gap:var(--gap,6px);}
+.sop-sig.sop-tint-contact-sheet[data-sg-kind] .sg-color-palette button {flex:1 0 28px;min-height:var(--tile,40px);border-radius:var(--key,7px);border:1px solid #8884;}
+.sop-sig.sop-tint-contact-sheet[data-sg-kind] .sg-color-palette button:enabled:hover {box-shadow:inset 0 0 0 2px #fff9;}
+.sop-sig.sop-tint-contact-sheet[data-sg-kind] .sg-color-palette button[aria-pressed=true] {outline:2px solid var(--sg-ink);outline-offset:2px;}
+.sop-sig.sop-tint-contact-sheet[data-sg-kind] .sg-color-entry {padding-top:10px;}
+.sop-sig.sop-tint-contact-sheet[data-sg-kind] .sg-color-entry label {font:12px monospace;}
+.sop-sig.sop-tint-contact-sheet[data-sg-kind] .sg-color-entry [data-native] {width:38px;height:36px;}
+.sop-sig.sop-tint-contact-sheet[data-sg-kind] :is(.sg-rgb-channel,.sg-color-axis) {margin:0;grid-template-columns:40px minmax(0,1fr) 28px;min-height:34px;font:12px monospace;gap:6px;}
+.sop-sig.sop-tint-contact-sheet[data-sg-kind] :is(.sg-rgb-channel,.sg-color-axis) output {text-align:end;color:var(--sg-ink);}
+.sop-sig.sop-tint-contact-sheet[data-sg-kind] :is(.sg-rgb-channel,.sg-color-axis) input {height:12px;cursor:pointer;}
+.sop-sig.sop-tint-contact-sheet[data-sg-kind] .sg-rgb-channel input {background:linear-gradient(to right,#000,var(--rgb));}
+.sop-sig.sop-tint-contact-sheet[data-sg-kind] .sg-rgb-channel {--rgb:#f43;}
+.sop-sig.sop-tint-contact-sheet[data-sg-kind] .sg-rgb-channel:nth-child(2) {--rgb:#3c7;}
+.sop-sig.sop-tint-contact-sheet[data-sg-kind] .sg-rgb-channel:nth-child(3) {--rgb:#46f;}
+.sop-sig.sop-tint-contact-sheet[data-sg-kind] .sg-color-workspace {display:none;}
+.sop-sig.sop-tint-contact-sheet[data-sg-kind] .sg-color-heading {flex-direction:column;align-items:stretch;gap:12px;}
+.sop-sig.sop-tint-contact-sheet[data-sg-kind] .sg-color-swatch {width:100%;height:var(--panel,106px);border-radius:var(--curve,6px);overflow:hidden;background:var(--sg-sample,var(--sg-color));color:var(--sg-proof-ink);}
+.sop-sig.sop-tint-contact-sheet[data-sg-kind] .sg-color-swatch {background:linear-gradient(90deg,#fffb 20%,#fff5 20% 40%,transparent 40% 60%,#0004 60% 80%,#0009 80%),var(--sg-sample,var(--sg-color));}
+.sop-sig.sop-tint-contact-sheet[data-sg-kind] .sg-color-palette {order:-1;}
+@media (prefers-reduced-motion:reduce) {
+.sop-sig.sop-tint-contact-sheet[data-sg-kind] * {transition:none!important;animation:none!important;}
+}
+@media (forced-colors:active) {
+.sop-sig.sop-tint-contact-sheet[data-sg-kind] :is([data-exact=true],[aria-pressed=true],[data-selected=true]) {outline:2px solid Highlight;outline-offset:-2px;}
+}

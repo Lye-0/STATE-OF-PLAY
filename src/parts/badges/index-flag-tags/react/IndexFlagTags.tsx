@@ -43,7 +43,7 @@ const config: FoundationConfig = {
   ]
 };
 export type IndexFlagTagsProps = FoundationProps;
-/** 行頭に色の旗を差し、活字で分類を選ぶ。 */
+/** しおりの横に分類名と蔵書数を揃え、数値を右の背にまとめる。 */
 export default forwardRef<HTMLDivElement, IndexFlagTagsProps>(function IndexFlagTags(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBadges} mountContent={mountBadges}/>;
 });

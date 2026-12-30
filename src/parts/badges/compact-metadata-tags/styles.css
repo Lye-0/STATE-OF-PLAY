@@ -2,17 +2,20 @@
 @import "../../../shared/foundation/chip-set.css";
 
 /* 件数を含む短い形式名を一つの押下領域にする。 */
-.sop-foundation.sop-compact-metadata-tags.sop-compact-metadata-tags[data-foundation] {
-  --paper:#eaf0f6; --ink:#162338; --muted:#4c6079; --accent:#164be0;
-  --edge:color-mix(in srgb,var(--ink) 20%,var(--paper)); --shade:color-mix(in srgb,var(--ink) 6%,var(--paper)); --wash:color-mix(in srgb,var(--accent) 16%,var(--paper));
-  --ff-base:var(--paper); --ff-ink:var(--ink); --ff-muted:var(--muted); --ff-accent:var(--accent); --ff-line:var(--edge);
-  .ff-heading {font:600 14px/1.4 Arial,sans-serif;letter-spacing:0;margin:0 0 15px}
-  .ff-eyebrow {display:none}
-  width:100%;max-width:var(--width,420px);container-type:inline-size;color:var(--ink);background:var(--paper);border-radius:var(--radius,16px);padding:var(--pad,18px);overflow-wrap:anywhere;
-  --pad:12px;--key:5px;
-  .ff-tag label>span {padding:7px;font:600 12px monospace}
-  .ff-tag label>span:before {display:none}
-  .ff-tag {min-height:35px}
-  @media(prefers-reduced-motion:reduce){*::before,*::after,* {transition:none!important;animation:none!important}}
-  @media(forced-colors:active){:is([aria-current],[data-selected=true]) {outline:2px solid Highlight;outline-offset:-2px}}
+.sop-foundation.sop-compact-metadata-tags.sop-compact-metadata-tags[data-foundation] {--paper:#eaf0f6;--ink:#162338;--muted:#4c6079;--accent:#164be0;--edge:color-mix(in srgb,var(--ink) 20%,var(--paper));--shade:color-mix(in srgb,var(--ink) 6%,var(--paper));--wash:color-mix(in srgb,var(--accent) 16%,var(--paper));--ff-base:var(--paper);--ff-ink:var(--ink);--ff-muted:var(--muted);--ff-accent:var(--accent);--ff-line:var(--edge);width:100%;max-width:var(--width,420px);container-type:inline-size;color:var(--ink);background:var(--paper);border-radius:var(--radius,16px);padding:var(--pad,18px);overflow-wrap:anywhere;--pad:12px;--key:5px;}
+.sop-foundation.sop-compact-metadata-tags.sop-compact-metadata-tags[data-foundation] .ff-heading {font:600 14px/1.4 Arial,sans-serif;letter-spacing:0;margin:0 0 15px;}
+.sop-foundation.sop-compact-metadata-tags.sop-compact-metadata-tags[data-foundation] .ff-eyebrow {display:none;}
+.sop-foundation.sop-compact-metadata-tags.sop-compact-metadata-tags[data-foundation] .ff-tag label>span {padding:7px;font:600 12px monospace;}
+.sop-foundation.sop-compact-metadata-tags.sop-compact-metadata-tags[data-foundation] .ff-tag label>span:before {display:none;}
+.sop-foundation.sop-compact-metadata-tags.sop-compact-metadata-tags[data-foundation] .ff-tag {min-height:35px;}
+@media (prefers-reduced-motion:reduce) {
+.sop-foundation.sop-compact-metadata-tags.sop-compact-metadata-tags[data-foundation] *::before, .sop-foundation.sop-compact-metadata-tags.sop-compact-metadata-tags[data-foundation] *::after, .sop-foundation.sop-compact-metadata-tags.sop-compact-metadata-tags[data-foundation] * {transition:none!important;animation:none!important;}
 }
+@media (forced-colors:active) {
+.sop-foundation.sop-compact-metadata-tags.sop-compact-metadata-tags[data-foundation] :is([aria-current],[data-selected=true]) {outline:2px solid Highlight;outline-offset:-2px;}
+}
+
+/* Badge layout */
+.sop-foundation.sop-compact-metadata-tags[data-foundation][data-variant] .ff-tag {flex-direction:column;flex:1 0 48px;gap:0;}
+.sop-foundation.sop-compact-metadata-tags[data-foundation][data-variant] .ff-tag label {justify-content:center;}
+.sop-foundation.sop-compact-metadata-tags[data-foundation][data-variant] .ff-tag small {font:600 22px Arial;letter-spacing:-.04em;max-width:95%;padding:0 0 6px;margin:0;background:none;}

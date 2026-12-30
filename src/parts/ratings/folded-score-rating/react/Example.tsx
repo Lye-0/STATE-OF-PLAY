@@ -1,7 +1,7 @@
 import React, {useState} from 'react';
 import FoldedScoreRating from './FoldedScoreRating';
 const initial = {
-  "label": "この体験を評価する",
+  "label": "折りの精度",
   "defaultValue": 3,
   "max": 5,
   "clearable": true

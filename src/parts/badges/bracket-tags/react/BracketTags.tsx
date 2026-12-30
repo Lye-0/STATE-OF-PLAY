@@ -19,27 +19,31 @@ const config: FoundationConfig = {
     {
       "value": "design",
       "label": "TS",
-      "icon": "spark"
+      "icon": "spark",
+      "badge": "12"
     },
     {
       "value": "motion",
       "label": "JS",
-      "icon": "clock"
+      "icon": "clock",
+      "badge": "8"
     },
     {
       "value": "ready",
       "label": "CSS",
-      "icon": "check"
+      "icon": "check",
+      "badge": "16"
     },
     {
       "value": "review",
       "label": "SQL",
-      "icon": "info"
+      "icon": "info",
+      "badge": "3"
     }
   ]
 };
 export type BracketTagsProps = FoundationProps;
-/** 角括弧を閉じて選んだ言語を囲う。 */
+/** 検索語と一致した件数を括弧内に添える。 */
 export default forwardRef<HTMLDivElement, BracketTagsProps>(function BracketTags(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBadges} mountContent={mountBadges}/>;
 });

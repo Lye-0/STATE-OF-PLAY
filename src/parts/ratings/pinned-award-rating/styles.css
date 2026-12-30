@@ -14,3 +14,10 @@
 @media(prefers-reduced-motion:reduce){.sop-sig.sop-pinned-award-rating,.sop-sig.sop-pinned-award-rating *,.sop-sig.sop-pinned-award-rating::before,.sop-sig.sop-pinned-award-rating::after,.sop-sig.sop-pinned-award-rating *::before,.sop-sig.sop-pinned-award-rating *::after{transition:none!important;animation:none!important}}
 .sop-sig.sop-pinned-award-rating[data-sop-paused] *,.sop-sig.sop-pinned-award-rating[data-paused=true] *,.sop-sig.sop-pinned-award-rating[data-wb-paused=true] *{animation-play-state:paused!important;transition:none!important}
 @media(forced-colors:active){.sop-sig.sop-pinned-award-rating{color:CanvasText;background:Canvas;border:1px solid CanvasText;box-shadow:none}.sop-sig.sop-pinned-award-rating :is(button,input,a):focus-visible{outline:2px solid Highlight}.sop-sig.sop-pinned-award-rating::before,.sop-sig.sop-pinned-award-rating::after{forced-color-adjust:auto}}
+
+/* Scale spacing */
+.sop-sig.sop-pinned-award-rating[data-sg-kind] {
+  container-type:inline-size;
+  .sg-rating-info {font-size:13px}
+  @container(width < 360px){.sg-rating-scale {column-gap:5px}.sg-rating-unit {max-width:calc(20% - 5px)}}
+}

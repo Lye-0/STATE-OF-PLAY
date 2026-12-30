@@ -1,3 +1,10 @@
 /* Dot Rating — 小さな点で、静かに評価する。 */
 @import "../../../shared/signature/rating.css";
 .sop-sig.sop-dot-rating > [data-sg-owned] .sg-rating-star{display:none}.sop-sig.sop-dot-rating > [data-sg-owned] .sg-rating-core{opacity:1;inset:12px;background:transparent;border:1px solid var(--sg-line)}.sop-sig.sop-dot-rating > [data-sg-owned] .sg-rating-unit[data-filled=true] .sg-rating-core{background:var(--sg-a);border-color:var(--sg-a)}.sop-sig.sop-dot-rating > [data-sg-owned] .sg-rating-unit{width:34px;height:54px}.sop-sig.sop-dot-rating > [data-sg-owned] .sg-rating-field{padding:15px 12px}
+
+/* Scale spacing */
+.sop-sig.sop-dot-rating[data-sg-kind] {
+  container-type:inline-size;
+  .sg-rating-info {font-size:13px}
+  @container(width < 360px){.sg-rating-scale {column-gap:5px}.sg-rating-unit {max-width:calc(20% - 5px)}}
+}

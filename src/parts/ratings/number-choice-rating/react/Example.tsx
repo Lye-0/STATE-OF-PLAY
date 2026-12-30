@@ -1,7 +1,7 @@
 import React, {useState} from 'react';
 import NumberChoiceRating from './NumberChoiceRating';
 const initial = {
-  "label": "この体験を評価する",
+  "label": "おすすめ度",
   "defaultValue": 3,
   "max": 5,
   "clearable": true

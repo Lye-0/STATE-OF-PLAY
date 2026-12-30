@@ -15,22 +15,26 @@ const config: FoundationConfig = {
     {
       "value": "design",
       "label": "開発",
-      "icon": "spark"
+      "icon": "spark",
+      "badge": "12"
     },
     {
       "value": "motion",
       "label": "営業",
-      "icon": "clock"
+      "icon": "clock",
+      "badge": "6"
     },
     {
       "value": "ready",
       "label": "人事",
-      "icon": "check"
+      "icon": "check",
+      "badge": "3"
     },
     {
       "value": "review",
       "label": "企画",
-      "icon": "info"
+      "icon": "info",
+      "badge": "9"
     }
   ]
 };

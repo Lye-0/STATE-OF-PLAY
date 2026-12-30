@@ -1,6 +1,6 @@
 # Binding Tag
 
-綴じた背表紙に沿って開く二段の見本札。onAction(value)で削除を通知します。controlledではitemsを親から更新してください。
+装丁材ごとの在庫を背の厚い見本札にまとめ、右端に冊数を刻む。onAction(value)で削除を通知します。controlledではitemsを親から更新してください。
 
 ## 組み込み
 

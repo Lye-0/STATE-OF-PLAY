@@ -1,16 +1,25 @@
 @import "../../../shared/signature/rating.css";
-/* 片側の櫛歯をやめ、先端へ細くなる羽弁と一本の軸で軽さを表す。 */
 
-.sop-sig.sop-plume-score-rating{--sg-a:#dcc6ad;--sg-line:#998b7a}
-.sop-sig.sop-plume-score-rating .sg-rating-star{display:none}.sop-sig.sop-plume-score-rating .sg-rating-form{inset:0 0 17px}
-.sop-sig.sop-plume-score-rating .sg-rating-number{opacity:0;position:absolute;bottom:-15px;font:9px Consolas}
-.sop-sig.sop-plume-score-rating .sg-rating-core{inset:2px 4px auto;height:35px;border:0;border-radius:90% 4% 90% 4%;background:linear-gradient(125deg,#736655,#4c443b);transform:rotate(24deg);opacity:1;transition:background .5s,filter .5s;box-shadow:none}
-.sop-sig.sop-plume-score-rating .sg-rating-core::after{content:"";position:absolute;left:49%;top:9%;height:91%;width:1px;background:#c6b391;transform:rotate(24deg);transform-origin:center;opacity:.6}
-.sop-sig.sop-plume-score-rating .sg-rating-petals{display:none}
-.sop-sig.sop-plume-score-rating .sg-rating-unit[data-filled=true] .sg-rating-core{background:linear-gradient(125deg,#ebd8b9,#b3946b);filter:drop-shadow(0 3px 2px #0003)}
-.sop-sig.sop-plume-score-rating .sg-rating-scale{gap:15px}
-
-.sop-sig.sop-plume-score-rating:focus-visible,.sop-sig.sop-plume-score-rating :is(button,a,input,textarea,select):focus-visible{outline:2px solid var(--sop-focus,#b8dacb);outline-offset:3px}
-@media(prefers-reduced-motion:reduce){.sop-sig.sop-plume-score-rating,.sop-sig.sop-plume-score-rating *,.sop-sig.sop-plume-score-rating::before,.sop-sig.sop-plume-score-rating::after,.sop-sig.sop-plume-score-rating *::before,.sop-sig.sop-plume-score-rating *::after{transition:none!important;animation:none!important}}
-.sop-sig.sop-plume-score-rating[data-sop-paused] *,.sop-sig.sop-plume-score-rating[data-paused=true] *,.sop-sig.sop-plume-score-rating[data-wb-paused=true] *{animation-play-state:paused!important;transition:none!important}
-@media(forced-colors:active){.sop-sig.sop-plume-score-rating{color:CanvasText;background:Canvas;border:1px solid CanvasText;box-shadow:none}.sop-sig.sop-plume-score-rating :is(button,input,a):focus-visible{outline:2px solid Highlight}.sop-sig.sop-plume-score-rating::before,.sop-sig.sop-plume-score-rating::after{forced-color-adjust:auto}}
+/* Interaction detail */
+.sop-sig.sop-plume-score-rating[data-sg-kind] {
+  --sg-bg:#f7f4e9;--sg-ink:#24221c;--sg-muted:#665e51;--sg-a:#b23519;--rule:color-mix(in srgb,var(--sg-ink) 17%,var(--sg-bg));--quiet:color-mix(in srgb,var(--sg-ink) 7%,var(--sg-bg));
+  max-width:var(--width,384px);container-type:inline-size;
+  .sg-rating-field {padding:var(--pad,18px);background:var(--sg-bg);border-radius:var(--corner,16px)}
+  .sg-rating-field legend {font:600 15px/1.45 Arial,sans-serif;margin-bottom:18px}
+  .sg-rating-scale {gap:var(--gap,5px);align-items:end;display:grid;grid-template-columns:repeat(var(--sg-count),minmax(0,1fr))}
+  .sg-rating-unit {width:100%;height:var(--height,62px);min-width:0;--tone:var(--rule);--text:var(--sg-ink)}
+  .sg-rating-unit[data-filled=true] {--tone:var(--sg-a);--text:var(--sg-bg)}
+  .sg-rating-unit .sg-rating-form {inset:0 0 10px;color:var(--text);transition:transform .32s cubic-bezier(.2,.86,.27,1),background-color .22s,color .2s,border-radius .35s;animation:none}
+  .sg-rating-unit:hover .sg-rating-form {transform:none}
+  .sg-rating-star {display:none}
+  .sg-rating-number {font:600 14px/1 monospace;color:inherit;opacity:var(--digits,0)}
+  .sg-rating-tick {position:absolute;width:14px;height:3px;bottom:0;left:50%;margin-left:-7px;transform:none;border:0;background:none}
+  .sg-rating-unit[data-exact=true] .sg-rating-tick {background:var(--sg-a);transform:none}
+  .sg-rating-info {border:0;margin-top:10px;padding:0;color:var(--sg-ink)}
+  .sg-rating-clear {border-radius:20px;color:var(--sg-muted)}
+  @container(width < 400px){.sg-rating-scale:has([data-rank="7"]) {grid-template-columns:repeat(5,minmax(0,1fr))}}
+  .sg-rating-form:before {content:"";width:min(82%,46px);aspect-ratio:1;background:var(--tone);transition:transform .44s cubic-bezier(.22,.85,.24,1),background .24s,border-radius .35s,clip-path .38s;border-radius:100% 0;transform:rotate(-22deg) scaleX(.28)}
+  --corner:0; .sg-rating-unit[data-filled=true] .sg-rating-form:before {transform:rotate(9deg) scaleX(.84)}
+  @media(prefers-reduced-motion:reduce){* {transition:none!important;animation:none!important}}
+  @media(forced-colors:active){:is([data-exact=true],[aria-pressed=true],[data-selected=true]) {outline:2px solid Highlight;outline-offset:-2px}}
+}

@@ -2,17 +2,20 @@
 @import "../../../shared/foundation/chip-set.css";
 
 /* めくれた紙の端が選択すると小さく畳まれる。 */
-.sop-foundation.sop-foldback-tags.sop-foldback-tags[data-foundation] {
-  --paper:#291425; --ink:#fff4f9; --muted:#d9afcb; --accent:#f9a7ac;
-  --edge:color-mix(in srgb,var(--ink) 20%,var(--paper)); --shade:color-mix(in srgb,var(--ink) 6%,var(--paper)); --wash:color-mix(in srgb,var(--accent) 16%,var(--paper));
-  --ff-base:var(--paper); --ff-ink:var(--ink); --ff-muted:var(--muted); --ff-accent:var(--accent); --ff-line:var(--edge);
-  .ff-heading {font:600 14px/1.4 Arial,sans-serif;letter-spacing:0;margin:0 0 15px}
-  .ff-eyebrow {display:none}
-  width:100%;max-width:var(--width,420px);container-type:inline-size;color:var(--ink);background:var(--paper);border-radius:var(--radius,16px);padding:var(--pad,18px);overflow-wrap:anywhere;
-  --key:1px;--tile:#fff2;
-  .ff-tag:after {content:"";position:absolute;right:0;bottom:0;border:7px solid;border-color:#0003 var(--paper) var(--paper) #0003;transform-origin:bottom right;transition:scale .3s}
-  .ff-tag[data-selected=true]:after {scale:.5}
-  .ff-tag label>span:before {display:none}
-  @media(prefers-reduced-motion:reduce){*::before,*::after,* {transition:none!important;animation:none!important}}
-  @media(forced-colors:active){:is([aria-current],[data-selected=true]) {outline:2px solid Highlight;outline-offset:-2px}}
+.sop-foundation.sop-foldback-tags.sop-foldback-tags[data-foundation] {--paper:#291425;--ink:#fff4f9;--muted:#d9afcb;--accent:#f9a7ac;--edge:color-mix(in srgb,var(--ink) 20%,var(--paper));--shade:color-mix(in srgb,var(--ink) 6%,var(--paper));--wash:color-mix(in srgb,var(--accent) 16%,var(--paper));--ff-base:var(--paper);--ff-ink:var(--ink);--ff-muted:var(--muted);--ff-accent:var(--accent);--ff-line:var(--edge);width:100%;max-width:var(--width,420px);container-type:inline-size;color:var(--ink);background:var(--paper);border-radius:var(--radius,16px);padding:var(--pad,18px);overflow-wrap:anywhere;--key:1px;--tile:#fff2;}
+.sop-foundation.sop-foldback-tags.sop-foldback-tags[data-foundation] .ff-heading {font:600 14px/1.4 Arial,sans-serif;letter-spacing:0;margin:0 0 15px;}
+.sop-foundation.sop-foldback-tags.sop-foldback-tags[data-foundation] .ff-eyebrow {display:none;}
+.sop-foundation.sop-foldback-tags.sop-foldback-tags[data-foundation] .ff-tag:after {content:"";position:absolute;right:0;bottom:0;border:7px solid;border-color:#0003 var(--paper) var(--paper) #0003;transform-origin:bottom right;transition:scale .3s;}
+.sop-foundation.sop-foldback-tags.sop-foldback-tags[data-foundation] .ff-tag[data-selected=true]:after {scale:.5;}
+.sop-foundation.sop-foldback-tags.sop-foldback-tags[data-foundation] .ff-tag label>span:before {display:none;}
+@media (prefers-reduced-motion:reduce) {
+.sop-foundation.sop-foldback-tags.sop-foldback-tags[data-foundation] *::before, .sop-foundation.sop-foldback-tags.sop-foldback-tags[data-foundation] *::after, .sop-foundation.sop-foldback-tags.sop-foldback-tags[data-foundation] * {transition:none!important;animation:none!important;}
 }
+@media (forced-colors:active) {
+.sop-foundation.sop-foldback-tags.sop-foldback-tags[data-foundation] :is([aria-current],[data-selected=true]) {outline:2px solid Highlight;outline-offset:-2px;}
+}
+
+/* Badge layout */
+.sop-foundation.sop-foldback-tags[data-foundation][data-variant] .ff-tag {padding-top:10px;min-width:64px;}
+.sop-foundation.sop-foldback-tags[data-foundation][data-variant] .ff-tag small {position:absolute;top:-6px;right:-4px;border-radius:12px;background:var(--ink);color:var(--paper);margin:0;font-weight:bold;padding:2px 5px;box-shadow:0 0 0 2px var(--paper);}
+.sop-foundation.sop-foldback-tags[data-foundation][data-variant] .ff-tags {gap:14px;padding-top:6px;}

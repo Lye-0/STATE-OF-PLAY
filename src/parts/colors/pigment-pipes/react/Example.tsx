@@ -1,15 +1,15 @@
 import React, {useState} from 'react';
 import PigmentPipes from './PigmentPipes';
 const initial = {
-  "label": "Color study",
-  "defaultValue": "#A5BCE0",
+  "label": "発光色",
+  "defaultValue": "#7CEBC5",
   "palette": [
-    "#A5BCE0",
-    "#BCACCF",
-    "#E0B494",
-    "#B8CCAE",
-    "#E5DBBF",
-    "#26394B"
+    "#7CEBC5",
+    "#64A3FF",
+    "#AF82F2",
+    "#FF628B",
+    "#242830",
+    "#C6FE47"
   ]
 };
-export default function Example() {const [value,setValue]=useState('#A5BCE0');return <PigmentPipes {...initial} value={value} onValueChange={setValue} />;}
+export default function Example() {const [value,setValue]=useState('#7CEBC5');return <PigmentPipes {...initial} value={value} onValueChange={setValue} />;}

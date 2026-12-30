@@ -1,3 +1,37 @@
-/* Pigment Reservoir — 大きな色の溜まりと、滴のように切り取られた調整面。 */
 @import "../../../shared/signature/color.css";
-.sop-sig.sop-pigment-reservoir{--sg-a:#d8c6ae;--sg-line:#82776c;--sg-bg:#232729}.sop-sig.sop-pigment-reservoir > [data-sg-owned] .sg-color-panel{padding:25px 23px;background:linear-gradient(145deg,#32302b,#1c2428);border-radius:19px 19px 38px 19px}.sop-sig.sop-pigment-reservoir > [data-sg-owned] .sg-color-heading{align-items:flex-start}.sop-sig.sop-pigment-reservoir > [data-sg-owned] .sg-color-heading .sg-label{font:italic 24px Georgia;max-width:55%}.sop-sig.sop-pigment-reservoir > [data-sg-owned] .sg-color-swatch{width:74px;height:78px;border-radius:46% 54% 57% 43% / 42% 37% 63% 58%;box-shadow:inset 2px 3px 5px #fff8,inset -3px -5px 5px #0003,0 8px 12px #0005;transition:background .25s,border-radius .8s,transform .8s}.sop-sig.sop-pigment-reservoir:focus-within .sg-color-swatch{border-radius:58% 42% 40% 60% / 61% 55% 45% 39%;transform:rotate(16deg)}.sop-sig.sop-pigment-reservoir > [data-sg-owned] .sg-color-sv{border-radius:37% 63% 58% 42% / 15% 22% 78% 85%;height:153px;border:0;box-shadow:inset 0 2px 3px #fff5}.sop-sig.sop-pigment-reservoir > [data-sg-owned] .sg-color-palette button{border-radius:45% 55% 58% 42%}.sop-sig.sop-pigment-reservoir > [data-sg-owned] .sg-color-workspace{margin-bottom:20px}
+
+/* Interaction detail */
+.sop-sig.sop-pigment-reservoir[data-sg-kind] {--sg-bg:#122727;--sg-ink:#edfffb;--sg-muted:#a4cdc5;--sg-line:color-mix(in srgb,var(--sg-ink) 20%,var(--sg-bg));--sg-a:var(--sg-ink);--sg-soft:var(--sg-line);container-type:inline-size;max-width:var(--width,404px);--panel:144px;--edge:36px;--key:40px;}
+.sop-sig.sop-pigment-reservoir[data-sg-kind] .sg-color-panel {padding:var(--inset,18px);border-radius:var(--edge,16px);display:grid;gap:var(--space,14px);grid-template-columns:minmax(0,1fr);}
+.sop-sig.sop-pigment-reservoir[data-sg-kind] .sg-color-panel>* {margin:0;min-width:0;}
+.sop-sig.sop-pigment-reservoir[data-sg-kind] .sg-color-heading .sg-label {font-size:15px;letter-spacing:0;}
+.sop-sig.sop-pigment-reservoir[data-sg-kind] .sg-color-swatch {width:var(--proof,42px);height:var(--proof,42px);border-radius:var(--cut,50%);box-shadow:none;border:1px solid #8886;}
+.sop-sig.sop-pigment-reservoir[data-sg-kind] .sg-color-swatch i, .sop-sig.sop-pigment-reservoir[data-sg-kind] .sg-color-palette button span {display:none;}
+.sop-sig.sop-pigment-reservoir[data-sg-kind] .sg-color-workspace {min-height:0;}
+.sop-sig.sop-pigment-reservoir[data-sg-kind] .sg-color-sv {height:var(--field,120px);border-radius:var(--curve,6px);box-shadow:none;}
+.sop-sig.sop-pigment-reservoir[data-sg-kind] .sg-color-palette {gap:var(--gap,6px);}
+.sop-sig.sop-pigment-reservoir[data-sg-kind] .sg-color-palette button {flex:1 0 28px;min-height:var(--tile,40px);border-radius:var(--key,7px);border:1px solid #8884;}
+.sop-sig.sop-pigment-reservoir[data-sg-kind] .sg-color-palette button:enabled:hover {box-shadow:inset 0 0 0 2px #fff9;}
+.sop-sig.sop-pigment-reservoir[data-sg-kind] .sg-color-palette button[aria-pressed=true] {outline:2px solid var(--sg-ink);outline-offset:2px;}
+.sop-sig.sop-pigment-reservoir[data-sg-kind] .sg-color-entry {padding-top:10px;}
+.sop-sig.sop-pigment-reservoir[data-sg-kind] .sg-color-entry label {font:12px monospace;}
+.sop-sig.sop-pigment-reservoir[data-sg-kind] .sg-color-entry [data-native] {width:38px;height:36px;}
+.sop-sig.sop-pigment-reservoir[data-sg-kind] :is(.sg-rgb-channel,.sg-color-axis) {margin:0;grid-template-columns:40px minmax(0,1fr) 28px;min-height:34px;font:12px monospace;gap:6px;}
+.sop-sig.sop-pigment-reservoir[data-sg-kind] :is(.sg-rgb-channel,.sg-color-axis) output {text-align:end;color:var(--sg-ink);}
+.sop-sig.sop-pigment-reservoir[data-sg-kind] :is(.sg-rgb-channel,.sg-color-axis) input {height:12px;cursor:pointer;}
+.sop-sig.sop-pigment-reservoir[data-sg-kind] .sg-rgb-channel input {background:linear-gradient(to right,#000,var(--rgb));}
+.sop-sig.sop-pigment-reservoir[data-sg-kind] .sg-rgb-channel {--rgb:#f43;}
+.sop-sig.sop-pigment-reservoir[data-sg-kind] .sg-rgb-channel:nth-child(2) {--rgb:#3c7;}
+.sop-sig.sop-pigment-reservoir[data-sg-kind] .sg-rgb-channel:nth-child(3) {--rgb:#46f;}
+.sop-sig.sop-pigment-reservoir[data-sg-kind] .sg-color-workspace {display:none;}
+.sop-sig.sop-pigment-reservoir[data-sg-kind] .sg-color-heading {flex-direction:column;align-items:stretch;gap:12px;}
+.sop-sig.sop-pigment-reservoir[data-sg-kind] .sg-color-swatch {width:100%;height:var(--panel,106px);border-radius:var(--curve,6px);overflow:hidden;background:var(--sg-sample,var(--sg-color));color:var(--sg-proof-ink);}
+.sop-sig.sop-pigment-reservoir[data-sg-kind] .sg-color-swatch {width:144px;align-self:center;border-radius:50%;background:linear-gradient(to bottom,#0e191cc9 var(--sg-v),transparent var(--sg-v)),var(--sg-sample,var(--sg-color));}
+.sop-sig.sop-pigment-reservoir[data-sg-kind] .sg-color-swatch i:first-child {display:block;inset:5px;border:1px solid #fff5;}
+.sop-sig.sop-pigment-reservoir[data-sg-kind] .sg-color-swatch:before {content:"";position:absolute;inset:var(--sg-v) 0 auto;height:1px;background:#fff9;}
+@media (prefers-reduced-motion:reduce) {
+.sop-sig.sop-pigment-reservoir[data-sg-kind] * {transition:none!important;animation:none!important;}
+}
+@media (forced-colors:active) {
+.sop-sig.sop-pigment-reservoir[data-sg-kind] :is([data-exact=true],[aria-pressed=true],[data-selected=true]) {outline:2px solid Highlight;outline-offset:-2px;}
+}

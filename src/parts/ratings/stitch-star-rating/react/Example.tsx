@@ -1,7 +1,7 @@
 import React, {useState} from 'react';
 import StitchStarRating from './StitchStarRating';
 const initial = {
-  "label": "この体験を評価する",
+  "label": "縫製品質",
   "defaultValue": 3,
   "max": 5,
   "clearable": true

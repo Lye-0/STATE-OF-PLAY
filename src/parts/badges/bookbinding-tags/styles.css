@@ -2,17 +2,21 @@
 @import "../../../shared/foundation/chip-set.css";
 
 /* 索引の耳を揃え、選んだ紙に朱の見出しを挟む。 */
-.sop-foundation.sop-bookbinding-tags.sop-bookbinding-tags[data-foundation] {
-  --paper:#f6f1e5; --ink:#27251f; --muted:#685f50; --accent:#9d3016;
-  --edge:color-mix(in srgb,var(--ink) 20%,var(--paper)); --shade:color-mix(in srgb,var(--ink) 6%,var(--paper)); --wash:color-mix(in srgb,var(--accent) 16%,var(--paper));
-  --ff-base:var(--paper); --ff-ink:var(--ink); --ff-muted:var(--muted); --ff-accent:var(--accent); --ff-line:var(--edge);
-  .ff-heading {font:600 14px/1.4 Arial,sans-serif;letter-spacing:0;margin:0 0 15px}
-  .ff-eyebrow {display:none}
-  width:100%;max-width:var(--width,420px);container-type:inline-size;color:var(--ink);background:var(--paper);border-radius:var(--radius,16px);padding:var(--pad,18px);overflow-wrap:anywhere;
-  --radius:0;--key:5px 5px 0 0;--type:Georgia;
-  .ff-tags {border-bottom:3px solid var(--accent);gap:4px}
-  .ff-tag label>span:before {display:none}
-  .ff-tag[data-selected=true] {box-shadow:0 -5px var(--accent)}
-  @media(prefers-reduced-motion:reduce){*::before,*::after,* {transition:none!important;animation:none!important}}
-  @media(forced-colors:active){:is([aria-current],[data-selected=true]) {outline:2px solid Highlight;outline-offset:-2px}}
+.sop-foundation.sop-bookbinding-tags.sop-bookbinding-tags[data-foundation] {--paper:#f6f1e5;--ink:#27251f;--muted:#685f50;--accent:#9d3016;--edge:color-mix(in srgb,var(--ink) 20%,var(--paper));--shade:color-mix(in srgb,var(--ink) 6%,var(--paper));--wash:color-mix(in srgb,var(--accent) 16%,var(--paper));--ff-base:var(--paper);--ff-ink:var(--ink);--ff-muted:var(--muted);--ff-accent:var(--accent);--ff-line:var(--edge);width:100%;max-width:var(--width,420px);container-type:inline-size;color:var(--ink);background:var(--paper);border-radius:var(--radius,16px);padding:var(--pad,18px);overflow-wrap:anywhere;--radius:0;--key:5px 5px 0 0;--type:Georgia;}
+.sop-foundation.sop-bookbinding-tags.sop-bookbinding-tags[data-foundation] .ff-heading {font:600 14px/1.4 Arial,sans-serif;letter-spacing:0;margin:0 0 15px;}
+.sop-foundation.sop-bookbinding-tags.sop-bookbinding-tags[data-foundation] .ff-eyebrow {display:none;}
+.sop-foundation.sop-bookbinding-tags.sop-bookbinding-tags[data-foundation] .ff-tags {border-bottom:3px solid var(--accent);gap:4px;}
+.sop-foundation.sop-bookbinding-tags.sop-bookbinding-tags[data-foundation] .ff-tag label>span:before {display:none;}
+.sop-foundation.sop-bookbinding-tags.sop-bookbinding-tags[data-foundation] .ff-tag[data-selected=true] {box-shadow:0 -5px var(--accent);}
+@media (prefers-reduced-motion:reduce) {
+.sop-foundation.sop-bookbinding-tags.sop-bookbinding-tags[data-foundation] *::before, .sop-foundation.sop-bookbinding-tags.sop-bookbinding-tags[data-foundation] *::after, .sop-foundation.sop-bookbinding-tags.sop-bookbinding-tags[data-foundation] * {transition:none!important;animation:none!important;}
 }
+@media (forced-colors:active) {
+.sop-foundation.sop-bookbinding-tags.sop-bookbinding-tags[data-foundation] :is([aria-current],[data-selected=true]) {outline:2px solid Highlight;outline-offset:-2px;}
+}
+
+/* Badge layout */
+.sop-foundation.sop-bookbinding-tags[data-foundation][data-variant] .ff-tag {flex-direction:column-reverse;flex:1 0 54px;align-items:start;border-top:2px solid;}
+.sop-foundation.sop-bookbinding-tags[data-foundation][data-variant] .ff-tag label>span {padding:5px 9px 10px;}
+.sop-foundation.sop-bookbinding-tags[data-foundation][data-variant] .ff-tag small {background:none;margin:6px 0 0 6px;font:italic 20px Georgia;padding:0 3px;max-width:90%;text-wrap:nowrap;}
+.sop-foundation.sop-bookbinding-tags[data-foundation][data-variant] .ff-tag label>span:before {display:none;}

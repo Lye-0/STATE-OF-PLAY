@@ -2,18 +2,16 @@
 @import "../../../shared/foundation/chip-set.css";
 
 /* ひだを折った用紙を隙間なくつなぎ、選択面だけを開く。 */
-.sop-foundation.sop-fold-line-tag.sop-fold-line-tag[data-foundation] {
-  --paper:#ffece8; --ink:#361923; --muted:#784952; --accent:#922442;
-  --edge:color-mix(in srgb,var(--ink) 20%,var(--paper)); --shade:color-mix(in srgb,var(--ink) 6%,var(--paper)); --wash:color-mix(in srgb,var(--accent) 16%,var(--paper));
-  --ff-base:var(--paper); --ff-ink:var(--ink); --ff-muted:var(--muted); --ff-accent:var(--accent); --ff-line:var(--edge);
-  .ff-heading {font:600 14px/1.4 Arial,sans-serif;letter-spacing:0;margin:0 0 15px}
-  .ff-eyebrow {display:none}
-  width:100%;max-width:var(--width,420px);container-type:inline-size;color:var(--ink);background:var(--paper);border-radius:var(--radius,16px);padding:var(--pad,18px);overflow-wrap:anywhere;
-  --key:0;--radius:0;
-  .ff-tags {gap:0}
-  .ff-tag {background-image:linear-gradient(105deg,#0002,transparent 35%);flex-grow:1}
-  .ff-tag[data-selected=true] {background-image:none}
-  .ff-tag label>span:before {display:none}
-  @media(prefers-reduced-motion:reduce){*::before,*::after,* {transition:none!important;animation:none!important}}
-  @media(forced-colors:active){:is([aria-current],[data-selected=true]) {outline:2px solid Highlight;outline-offset:-2px}}
+.sop-foundation.sop-fold-line-tag.sop-fold-line-tag[data-foundation] {--paper:#ffece8;--ink:#361923;--muted:#784952;--accent:#922442;--edge:color-mix(in srgb,var(--ink) 20%,var(--paper));--shade:color-mix(in srgb,var(--ink) 6%,var(--paper));--wash:color-mix(in srgb,var(--accent) 16%,var(--paper));--ff-base:var(--paper);--ff-ink:var(--ink);--ff-muted:var(--muted);--ff-accent:var(--accent);--ff-line:var(--edge);width:100%;max-width:var(--width,420px);container-type:inline-size;color:var(--ink);background:var(--paper);border-radius:var(--radius,16px);padding:var(--pad,18px);overflow-wrap:anywhere;--key:0;--radius:0;}
+.sop-foundation.sop-fold-line-tag.sop-fold-line-tag[data-foundation] .ff-heading {font:600 14px/1.4 Arial,sans-serif;letter-spacing:0;margin:0 0 15px;}
+.sop-foundation.sop-fold-line-tag.sop-fold-line-tag[data-foundation] .ff-eyebrow {display:none;}
+.sop-foundation.sop-fold-line-tag.sop-fold-line-tag[data-foundation] .ff-tags {gap:0;}
+.sop-foundation.sop-fold-line-tag.sop-fold-line-tag[data-foundation] .ff-tag {background-image:linear-gradient(105deg,#0002,transparent 35%);flex-grow:1;}
+.sop-foundation.sop-fold-line-tag.sop-fold-line-tag[data-foundation] .ff-tag[data-selected=true] {background-image:none;}
+.sop-foundation.sop-fold-line-tag.sop-fold-line-tag[data-foundation] .ff-tag label>span:before {display:none;}
+@media (prefers-reduced-motion:reduce) {
+.sop-foundation.sop-fold-line-tag.sop-fold-line-tag[data-foundation] *::before, .sop-foundation.sop-fold-line-tag.sop-fold-line-tag[data-foundation] *::after, .sop-foundation.sop-fold-line-tag.sop-fold-line-tag[data-foundation] * {transition:none!important;animation:none!important;}
+}
+@media (forced-colors:active) {
+.sop-foundation.sop-fold-line-tag.sop-fold-line-tag[data-foundation] :is([aria-current],[data-selected=true]) {outline:2px solid Highlight;outline-offset:-2px;}
 }

@@ -1,7 +1,7 @@
 import React, {useState} from 'react';
 import StonePipRating from './StonePipRating';
 const initial = {
-  "label": "この体験を評価する",
+  "label": "重み",
   "defaultValue": 3,
   "max": 5,
   "clearable": true

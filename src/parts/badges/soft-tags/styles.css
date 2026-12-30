@@ -2,16 +2,22 @@
 @import "../../../shared/foundation/chip-set.css";
 
 /* 小さな丸いラベルを本文に添える。 */
-.sop-foundation.sop-soft-tags.sop-soft-tags[data-foundation] {
-  --paper:#d8f1e7; --ink:#102723; --muted:#375d53; --accent:#085948;
-  --edge:color-mix(in srgb,var(--ink) 20%,var(--paper)); --shade:color-mix(in srgb,var(--ink) 6%,var(--paper)); --wash:color-mix(in srgb,var(--accent) 16%,var(--paper));
-  --ff-base:var(--paper); --ff-ink:var(--ink); --ff-muted:var(--muted); --ff-accent:var(--accent); --ff-line:var(--edge);
-  .ff-heading {font:600 14px/1.4 Arial,sans-serif;letter-spacing:0;margin:0 0 15px}
-  .ff-eyebrow {display:none}
-  width:100%;max-width:var(--width,420px);container-type:inline-size;color:var(--ink);background:var(--paper);border-radius:var(--radius,16px);padding:var(--pad,18px);overflow-wrap:anywhere;
-  --key:20px;--pad:12px;
-  .ff-tag {background:#fff9;color:var(--ink);min-height:32px}
-  .ff-tag>span {font-size:13px}
-  @media(prefers-reduced-motion:reduce){*::before,*::after,* {transition:none!important;animation:none!important}}
-  @media(forced-colors:active){:is([aria-current],[data-selected=true]) {outline:2px solid Highlight;outline-offset:-2px}}
+.sop-foundation.sop-soft-tags.sop-soft-tags[data-foundation] {--paper:#d8f1e7;--ink:#102723;--muted:#375d53;--accent:#085948;--edge:color-mix(in srgb,var(--ink) 20%,var(--paper));--shade:color-mix(in srgb,var(--ink) 6%,var(--paper));--wash:color-mix(in srgb,var(--accent) 16%,var(--paper));--ff-base:var(--paper);--ff-ink:var(--ink);--ff-muted:var(--muted);--ff-accent:var(--accent);--ff-line:var(--edge);width:100%;max-width:var(--width,420px);container-type:inline-size;color:var(--ink);background:var(--paper);border-radius:var(--radius,16px);padding:var(--pad,18px);overflow-wrap:anywhere;--key:20px;--pad:12px;}
+.sop-foundation.sop-soft-tags.sop-soft-tags[data-foundation] .ff-heading {font:600 14px/1.4 Arial,sans-serif;letter-spacing:0;margin:0 0 15px;}
+.sop-foundation.sop-soft-tags.sop-soft-tags[data-foundation] .ff-eyebrow {display:none;}
+.sop-foundation.sop-soft-tags.sop-soft-tags[data-foundation] .ff-tag {background:#fff9;color:var(--ink);min-height:32px;}
+.sop-foundation.sop-soft-tags.sop-soft-tags[data-foundation] .ff-tag>span {font-size:13px;}
+@media (prefers-reduced-motion:reduce) {
+.sop-foundation.sop-soft-tags.sop-soft-tags[data-foundation] *::before, .sop-foundation.sop-soft-tags.sop-soft-tags[data-foundation] *::after, .sop-foundation.sop-soft-tags.sop-soft-tags[data-foundation] * {transition:none!important;animation:none!important;}
 }
+@media (forced-colors:active) {
+.sop-foundation.sop-soft-tags.sop-soft-tags[data-foundation] :is([aria-current],[data-selected=true]) {outline:2px solid Highlight;outline-offset:-2px;}
+}
+
+/* Badge layout */
+.sop-foundation.sop-soft-tags[data-foundation][data-variant] .ff-tags {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+.sop-foundation.sop-soft-tags[data-foundation][data-variant] .ff-tag {border:none;border-radius:8px;justify-content:space-between;padding:8px;gap:3px;}
+.sop-foundation.sop-soft-tags[data-foundation][data-variant] .ff-tag>span {font:600 15px monospace;padding:0;}
+.sop-foundation.sop-soft-tags[data-foundation][data-variant] .ff-tag small {max-width:72%;font:12px Arial;padding:4px 7px;margin:0;color:#135442;background:#d9f5e7;border-radius:20px;}
+.sop-foundation.sop-soft-tags[data-foundation][data-variant] .ff-tag small[data-badge="確認中"] {color:#783c00;background:#ffead0;}
+.sop-foundation.sop-soft-tags[data-foundation][data-variant] .ff-tag small[data-badge="下書き"] {color:#484959;background:#e6e6ed;}

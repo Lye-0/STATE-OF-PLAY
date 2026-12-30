@@ -15,22 +15,26 @@ const config: FoundationConfig = {
     {
       "value": "design",
       "label": "AUX",
-      "icon": "spark"
+      "icon": "spark",
+      "badge": "−6dB"
     },
     {
       "value": "motion",
       "label": "Mic",
-      "icon": "clock"
+      "icon": "clock",
+      "badge": "−3dB"
     },
     {
       "value": "ready",
       "label": "L",
-      "icon": "check"
+      "icon": "check",
+      "badge": "0dB"
     },
     {
       "value": "review",
       "label": "R",
-      "icon": "info"
+      "icon": "info",
+      "badge": "0dB"
     }
   ]
 };

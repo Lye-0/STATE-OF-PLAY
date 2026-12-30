@@ -1,9 +1,36 @@
 @import "../../../shared/signature/color.css";
-/* Chroma Scaffold — 大きな色の面を左に、読取り軸を右に分けた小さな色の作業台。 */
-.sop-sig.sop-chroma-scaffold{--sg-bg:#1b3443;--sg-line:#78a0b2;--sg-ink:#e0eeea;--sg-muted:#a6bfc5}.sop-sig.sop-chroma-scaffold .sg-color-panel{display:grid;grid-template-columns:minmax(0,1fr) 95px;gap:12px;background:#203e4f;border:2px solid #769bab;border-radius:2px;padding:16px}.sop-sig.sop-chroma-scaffold .sg-color-heading,.sop-sig.sop-chroma-scaffold .sg-color-palette,.sop-sig.sop-chroma-scaffold .sg-color-entry{grid-column:1/-1;margin:0}.sop-sig.sop-chroma-scaffold .sg-color-workspace{grid-column:1;min-height:153px;margin:0}.sop-sig.sop-chroma-scaffold .sg-color-sv{height:153px;border-radius:0}.sop-sig.sop-chroma-scaffold .sg-color-controls{grid-column:2;display:flex;flex-direction:column;justify-content:space-around}.sop-sig.sop-chroma-scaffold .sg-color-axis{grid-template-columns:24px 1fr;gap:5px;font-size:8px}.sop-sig.sop-chroma-scaffold .sg-color-axis output{grid-column:1/-1;text-align:right;border-bottom:1px solid #86aebb55;padding-bottom:6px}.sop-sig.sop-chroma-scaffold .sg-color-palette button{border-radius:1px;width:25px;height:25px}
-@media(prefers-reduced-motion:reduce){.sop-sig.sop-chroma-scaffold,.sop-sig.sop-chroma-scaffold *,.sop-sig.sop-chroma-scaffold::before,.sop-sig.sop-chroma-scaffold::after{animation:none!important;transition:none!important}}
-@media(forced-colors:active){.sop-sig.sop-chroma-scaffold{color:CanvasText;background:Canvas;border:1px solid CanvasText;box-shadow:none}.sop-sig.sop-chroma-scaffold :is(button,input,a):focus-visible{outline:2px solid Highlight}}
-.sop-sig.sop-chroma-scaffold:focus-visible,.sop-sig.sop-chroma-scaffold :is(button,input,a):focus-visible{outline:2px solid var(--sop-focus,#b8dacb);outline-offset:4px}
 
-.sop-sig.sop-chroma-scaffold[data-sop-paused] *,.sop-sig.sop-chroma-scaffold[data-paused=true] *,.sop-sig.sop-chroma-scaffold[data-wb-paused=true] *{animation-play-state:paused!important;transition:none!important}
-.sop-sig.sop-chroma-scaffold *{animation-play-state:var(--sg-play,running)!important}
+/* Interaction detail */
+.sop-sig.sop-chroma-scaffold[data-sg-kind] {--sg-bg:#111216;--sg-ink:#f9f8f4;--sg-muted:#bbbec7;--sg-line:color-mix(in srgb,var(--sg-ink) 20%,var(--sg-bg));--sg-a:var(--sg-ink);--sg-soft:var(--sg-line);container-type:inline-size;max-width:var(--width,404px);--edge:3px;--curve:0;--field:177px;--tile:28px;--key:0;}
+.sop-sig.sop-chroma-scaffold[data-sg-kind] .sg-color-panel {padding:var(--inset,18px);border-radius:var(--edge,16px);display:grid;gap:var(--space,14px);grid-template-columns:minmax(0,1fr);}
+.sop-sig.sop-chroma-scaffold[data-sg-kind] .sg-color-panel>* {margin:0;min-width:0;}
+.sop-sig.sop-chroma-scaffold[data-sg-kind] .sg-color-heading .sg-label {font-size:15px;letter-spacing:0;}
+.sop-sig.sop-chroma-scaffold[data-sg-kind] .sg-color-swatch {width:var(--proof,42px);height:var(--proof,42px);border-radius:var(--cut,50%);box-shadow:none;border:1px solid #8886;}
+.sop-sig.sop-chroma-scaffold[data-sg-kind] .sg-color-swatch i, .sop-sig.sop-chroma-scaffold[data-sg-kind] .sg-color-palette button span {display:none;}
+.sop-sig.sop-chroma-scaffold[data-sg-kind] .sg-color-workspace {min-height:0;}
+.sop-sig.sop-chroma-scaffold[data-sg-kind] .sg-color-sv {height:var(--field,120px);border-radius:var(--curve,6px);box-shadow:none;}
+.sop-sig.sop-chroma-scaffold[data-sg-kind] .sg-color-palette {gap:var(--gap,6px);}
+.sop-sig.sop-chroma-scaffold[data-sg-kind] .sg-color-palette button {flex:1 0 28px;min-height:var(--tile,40px);border-radius:var(--key,7px);border:1px solid #8884;}
+.sop-sig.sop-chroma-scaffold[data-sg-kind] .sg-color-palette button:enabled:hover {box-shadow:inset 0 0 0 2px #fff9;}
+.sop-sig.sop-chroma-scaffold[data-sg-kind] .sg-color-palette button[aria-pressed=true] {outline:2px solid var(--sg-ink);outline-offset:2px;}
+.sop-sig.sop-chroma-scaffold[data-sg-kind] .sg-color-entry {padding-top:10px;}
+.sop-sig.sop-chroma-scaffold[data-sg-kind] .sg-color-entry label {font:12px monospace;}
+.sop-sig.sop-chroma-scaffold[data-sg-kind] .sg-color-entry [data-native] {width:38px;height:36px;}
+.sop-sig.sop-chroma-scaffold[data-sg-kind] :is(.sg-rgb-channel,.sg-color-axis) {margin:0;grid-template-columns:40px minmax(0,1fr) 28px;min-height:34px;font:12px monospace;gap:6px;}
+.sop-sig.sop-chroma-scaffold[data-sg-kind] :is(.sg-rgb-channel,.sg-color-axis) output {text-align:end;color:var(--sg-ink);}
+.sop-sig.sop-chroma-scaffold[data-sg-kind] :is(.sg-rgb-channel,.sg-color-axis) input {height:12px;cursor:pointer;}
+.sop-sig.sop-chroma-scaffold[data-sg-kind] .sg-rgb-channel input {background:linear-gradient(to right,#000,var(--rgb));}
+.sop-sig.sop-chroma-scaffold[data-sg-kind] .sg-rgb-channel {--rgb:#f43;}
+.sop-sig.sop-chroma-scaffold[data-sg-kind] .sg-rgb-channel:nth-child(2) {--rgb:#3c7;}
+.sop-sig.sop-chroma-scaffold[data-sg-kind] .sg-rgb-channel:nth-child(3) {--rgb:#46f;}
+.sop-sig.sop-chroma-scaffold[data-sg-kind] .sg-color-sv-grid {opacity:1;background-size:10% 20%;}
+.sop-sig.sop-chroma-scaffold[data-sg-kind] .sg-color-sv-handle {outline:1px solid black;border-radius:0;}
+.sop-sig.sop-chroma-scaffold[data-sg-kind] .sg-color-swatch {border-radius:0;rotate:45deg;width:24px;height:24px;margin:6px;}
+.sop-sig.sop-chroma-scaffold[data-sg-kind] .sg-color-palette {order:2;}
+.sop-sig.sop-chroma-scaffold[data-sg-kind] .sg-color-entry {border-bottom:1px solid var(--sg-line);padding-block:2px;}
+@media (prefers-reduced-motion:reduce) {
+.sop-sig.sop-chroma-scaffold[data-sg-kind] * {transition:none!important;animation:none!important;}
+}
+@media (forced-colors:active) {
+.sop-sig.sop-chroma-scaffold[data-sg-kind] :is([data-exact=true],[aria-pressed=true],[data-selected=true]) {outline:2px solid Highlight;outline-offset:-2px;}
+}

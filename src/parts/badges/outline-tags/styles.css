@@ -2,16 +2,14 @@
 @import "../../../shared/foundation/chip-set.css";
 
 /* 暗い画面でも境界と状態が分かる細い枠。 */
-.sop-foundation.sop-outline-tags.sop-outline-tags[data-foundation] {
-  --paper:#121213; --ink:#f4f4f2; --muted:#b6b6b6; --accent:#f4f4f2;
-  --edge:color-mix(in srgb,var(--ink) 20%,var(--paper)); --shade:color-mix(in srgb,var(--ink) 6%,var(--paper)); --wash:color-mix(in srgb,var(--accent) 16%,var(--paper));
-  --ff-base:var(--paper); --ff-ink:var(--ink); --ff-muted:var(--muted); --ff-accent:var(--accent); --ff-line:var(--edge);
-  .ff-heading {font:600 14px/1.4 Arial,sans-serif;letter-spacing:0;margin:0 0 15px}
-  .ff-eyebrow {display:none}
-  width:100%;max-width:var(--width,420px);container-type:inline-size;color:var(--ink);background:var(--paper);border-radius:var(--radius,16px);padding:var(--pad,18px);overflow-wrap:anywhere;
-  --tile:none;--key:24px;--pad:12px;
-  .ff-tag label>span:before {display:none}
-  .ff-tag[data-selected=true] {border:2px solid;background:none;color:var(--ink)}
-  @media(prefers-reduced-motion:reduce){*::before,*::after,* {transition:none!important;animation:none!important}}
-  @media(forced-colors:active){:is([aria-current],[data-selected=true]) {outline:2px solid Highlight;outline-offset:-2px}}
+.sop-foundation.sop-outline-tags.sop-outline-tags[data-foundation] {--paper:#121213;--ink:#f4f4f2;--muted:#b6b6b6;--accent:#f4f4f2;--edge:color-mix(in srgb,var(--ink) 20%,var(--paper));--shade:color-mix(in srgb,var(--ink) 6%,var(--paper));--wash:color-mix(in srgb,var(--accent) 16%,var(--paper));--ff-base:var(--paper);--ff-ink:var(--ink);--ff-muted:var(--muted);--ff-accent:var(--accent);--ff-line:var(--edge);width:100%;max-width:var(--width,420px);container-type:inline-size;color:var(--ink);background:var(--paper);border-radius:var(--radius,16px);padding:var(--pad,18px);overflow-wrap:anywhere;--tile:none;--key:24px;--pad:12px;}
+.sop-foundation.sop-outline-tags.sop-outline-tags[data-foundation] .ff-heading {font:600 14px/1.4 Arial,sans-serif;letter-spacing:0;margin:0 0 15px;}
+.sop-foundation.sop-outline-tags.sop-outline-tags[data-foundation] .ff-eyebrow {display:none;}
+.sop-foundation.sop-outline-tags.sop-outline-tags[data-foundation] .ff-tag label>span:before {display:none;}
+.sop-foundation.sop-outline-tags.sop-outline-tags[data-foundation] .ff-tag[data-selected=true] {border:2px solid;background:none;color:var(--ink);}
+@media (prefers-reduced-motion:reduce) {
+.sop-foundation.sop-outline-tags.sop-outline-tags[data-foundation] *::before, .sop-foundation.sop-outline-tags.sop-outline-tags[data-foundation] *::after, .sop-foundation.sop-outline-tags.sop-outline-tags[data-foundation] * {transition:none!important;animation:none!important;}
+}
+@media (forced-colors:active) {
+.sop-foundation.sop-outline-tags.sop-outline-tags[data-foundation] :is([aria-current],[data-selected=true]) {outline:2px solid Highlight;outline-offset:-2px;}
 }

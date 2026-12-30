@@ -15,22 +15,26 @@ const config: FoundationConfig = {
     {
       "value": "design",
       "label": "Jazz",
-      "icon": "spark"
+      "icon": "spark",
+      "badge": "8"
     },
     {
       "value": "motion",
       "label": "Pop",
-      "icon": "clock"
+      "icon": "clock",
+      "badge": "23"
     },
     {
       "value": "ready",
       "label": "Dub",
-      "icon": "check"
+      "icon": "check",
+      "badge": "6"
     },
     {
       "value": "review",
       "label": "Soul",
-      "icon": "info"
+      "icon": "info",
+      "badge": "18"
     }
   ]
 };

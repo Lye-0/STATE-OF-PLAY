@@ -19,27 +19,31 @@ const config: FoundationConfig = {
     {
       "value": "design",
       "label": "JA",
-      "icon": "spark"
+      "icon": "spark",
+      "badge": "公開中"
     },
     {
       "value": "motion",
       "label": "EN",
-      "icon": "clock"
+      "icon": "clock",
+      "badge": "公開中"
     },
     {
       "value": "ready",
       "label": "FR",
-      "icon": "check"
+      "icon": "check",
+      "badge": "確認中"
     },
     {
       "value": "review",
       "label": "DE",
-      "icon": "info"
+      "icon": "info",
+      "badge": "下書き"
     }
   ]
 };
 export type SoftTagsProps = FoundationProps;
-/** 小さな丸いラベルを本文に添える。 */
+/** 言語コードと翻訳状況を一組にし、公開中・レビュー中・下書きを文字でも区別。 */
 export default forwardRef<HTMLDivElement, SoftTagsProps>(function SoftTags(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBadges} mountContent={mountBadges}/>;
 });

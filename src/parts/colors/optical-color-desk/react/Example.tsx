@@ -1,15 +1,15 @@
 import React, {useState} from 'react';
 import OpticalColorDesk from './OpticalColorDesk';
 const initial = {
-  "label": "Color study",
-  "defaultValue": "#A5BCE0",
+  "label": "光学調整",
+  "defaultValue": "#342776",
   "palette": [
-    "#A5BCE0",
-    "#BCACCF",
-    "#E0B494",
-    "#B8CCAE",
-    "#E5DBBF",
-    "#26394B"
+    "#342776",
+    "#171736",
+    "#FF8350",
+    "#FB3C37",
+    "#B93155",
+    "#6A357F"
   ]
 };
-export default function Example() {const [value,setValue]=useState('#A5BCE0');return <OpticalColorDesk {...initial} value={value} onValueChange={setValue} />;}
+export default function Example() {const [value,setValue]=useState('#342776');return <OpticalColorDesk {...initial} value={value} onValueChange={setValue} />;}

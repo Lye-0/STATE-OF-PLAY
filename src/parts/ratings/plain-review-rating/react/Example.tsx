@@ -1,7 +1,7 @@
 import React, {useState} from 'react';
 import PlainReviewRating from './PlainReviewRating';
 const initial = {
-  "label": "この体験を評価する",
+  "label": "使いやすさ",
   "defaultValue": 3,
   "max": 5,
   "clearable": true

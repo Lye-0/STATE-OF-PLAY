@@ -1,7 +1,7 @@
 import React, {useState} from 'react';
 import CeramicScoreRating from './CeramicScoreRating';
 const initial = {
-  "label": "この体験を評価する",
+  "label": "手ざわり",
   "defaultValue": 3,
   "max": 5,
   "clearable": true

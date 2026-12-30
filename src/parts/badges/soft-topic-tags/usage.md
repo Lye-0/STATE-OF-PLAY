@@ -1,6 +1,6 @@
 # Soft Topic Tags
 
-興味のあるテーマを穏やかな色の面で選択。onAction(value)で削除を通知します。controlledではitemsを親から更新してください。
+各話題の投稿数を右の円に収める。選択時は地と文字が入れ替わる。onAction(value)で削除を通知します。controlledではitemsを親から更新してください。
 
 ## 組み込み
 

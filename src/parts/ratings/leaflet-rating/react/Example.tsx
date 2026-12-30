@@ -1,7 +1,7 @@
 import React, {useState} from 'react';
 import LeafletRating from './LeafletRating';
 const initial = {
-  "label": "この体験を評価する",
+  "label": "香りの強さ",
   "defaultValue": 3,
   "max": 5,
   "clearable": true

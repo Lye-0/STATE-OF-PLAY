@@ -11,18 +11,48 @@ export function createColor(root:HTMLElement,provided:ColorOptions={}):Signature
  let options=seed(root,provided),value=normalizeHex(options.value??options.defaultValue??'#A5BCE0')??'#A5BCE0',hsv=rgbToHSV(hexToRGB(value)),valid=true;
  const life=lifecycle(root),host=owned(root),prefix=identity('sg-color');host.innerHTML=colorMarkup(options,prefix);
  const hex=host.querySelector<HTMLInputElement>('[data-hex]')!,hidden=host.querySelector<HTMLInputElement>('[data-color-value]')!,native=host.querySelector<HTMLInputElement>('[data-native]')!,error=host.querySelector<HTMLElement>('[data-sg-error]')!;
+ // Preview a candidate without changing the value submitted by the form.
+ const sample=host.querySelector<HTMLElement>('.sg-color-swatch')!;
+ const swatches=host.querySelector<HTMLElement>('.sg-color-palette')!;
+ function preview(target:EventTarget|null){
+  const button=target instanceof Element?target.closest<HTMLButtonElement>('[data-swatch]'):null;
+  const color=button&&swatches.contains(button)&&!button.disabled?button.dataset.swatch:null;
+  if(color&&color!==value&&normalizeHex(color)){
+   sample.style.setProperty('--sg-sample',color);
+   sample.dataset.sampling='';
+  }else{
+   sample.style.removeProperty('--sg-sample');
+   delete sample.dataset.sampling;
+  }
+ }
+ swatches.addEventListener('pointerover',e=>{if(e.pointerType!=='touch')preview(e.target);},{signal:life.signal});
+ swatches.addEventListener('pointerleave',()=>preview(null),{signal:life.signal});
+ swatches.addEventListener('pointercancel',()=>preview(null),{signal:life.signal});
+ swatches.addEventListener('focusin',e=>preview(e.target),{signal:life.signal});
+ swatches.addEventListener('focusout',()=>preview(null),{signal:life.signal});
  function palette(){const active=document.activeElement instanceof HTMLElement&&host.contains(document.activeElement)?document.activeElement.closest<HTMLButtonElement>('[data-swatch]'):null;const previous=active?.dataset.swatch,ordinal=active?Array.from(host.querySelectorAll('[data-swatch]')).indexOf(active):-1;const list=options.palette??colorPalette;host.querySelector('.sg-color-palette')!.innerHTML=list.map(c=>normalizeHex(c)).filter((c):c is string=>!!c).map(c=>`<button type="button" data-swatch="${c}" style="--swatch:${c}" aria-label="${c}" aria-pressed="${c===value}"><span></span></button>`).join('');if(active&&!options.disabled&&!options.readOnly){const buttons=Array.from(host.querySelectorAll<HTMLButtonElement>('[data-swatch]'));(buttons.find(b=>b.dataset.swatch===previous)??buttons[Math.min(ordinal,buttons.length-1)])?.focus();}}
  function paint(syncText=true){
+  preview(null);
   host.querySelector('.sg-color-heading .sg-label')!.textContent=options.label??'カラー';
   root.style.setProperty('--sg-color',value);root.style.setProperty('--sg-hue',String(hsv[0]));root.style.setProperty('--sg-s',`${hsv[1]*100}%`);root.style.setProperty('--sg-v',`${(1-hsv[2])*100}%`);root.style.setProperty('--sg-color-ink',readableInk(value));
-  const rgb=hexToRGB(value);const channels:Record<string,number>={h:hsv[0],s:hsv[1]*100,v:hsv[2]*100,r:rgb[0],g:rgb[1],b:rgb[2]};
+  const rgb=hexToRGB(value);
+  const [red,green,blue]=rgb.map(v=>v/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4);
+  const luminance=.2126*red+.7152*green+.0722*blue;
+  const dark=(luminance+.05)/.05,light=1.05/(luminance+.05);
+  sample.dataset.ratio=Math.max(dark,light).toFixed(2)+':1';
+  sample.style.setProperty('--sg-proof-ink',dark>light?'#000':'#fff');
+  sample.dataset.proofHex=value;
+  const channels:Record<string,number>={h:hsv[0],s:hsv[1]*100,v:hsv[2]*100,r:rgb[0],g:rgb[1],b:rgb[2]};
   for(const input of host.querySelectorAll<HTMLInputElement>('[data-channel]')){input.value=String(Math.round(channels[input.dataset.channel!]));input.disabled=!!(options.disabled||options.readOnly);host.querySelector<HTMLOutputElement>(`[data-axis=${input.dataset.channel}]`)!.textContent=input.value;}
   if(syncText)hex.value=value;hidden.value=value;native.value=value;hex.disabled=!!options.disabled;hex.readOnly=!!options.readOnly;native.disabled=!!(options.disabled||options.readOnly);hidden.disabled=!!options.disabled;hidden.name=options.name??'';
   host.querySelectorAll<HTMLButtonElement>('[data-swatch]').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.swatch===value));b.disabled=!!(options.disabled||options.readOnly);});
  }
  function commit(next:string,preserveHue=false){const normalized=normalizeHex(next);if(!normalized||options.disabled||options.readOnly)return;valid=true;error.textContent='';hex.removeAttribute('aria-invalid');
-  const requested=normalized;if(options.value===undefined){value=requested;if(!preserveHue){const converted=rgbToHSV(hexToRGB(value));if(converted[1]===0)converted[0]=hsv[0];hsv=converted;}}else hsv=rgbToHSV(hexToRGB(value));
-  options.onValueChange?.(requested);paint();announce(root,{value,requested});
+  const requested=normalized;const requestedHSV=hsv;if(options.value===undefined){value=requested;if(!preserveHue){const converted=rgbToHSV(hexToRGB(value));if(converted[1]===0)converted[0]=hsv[0];hsv=converted;}}else if(preserveHue&&requested!==value){
+   // A controlled owner can accept the colour on the next render or decline it.
+   hsv=rgbToHSV(hexToRGB(value));
+  }
+  options.onValueChange?.(requested);if(preserveHue&&requested===value)hsv=requestedHSV;paint();announce(root,{value,requested});
  }
  host.addEventListener('input',event=>{const input=event.target as HTMLInputElement;if(input===native){commit(input.value);return;}const channel=input.dataset.channel;if(!channel)return;const n=Number(input.value);if(['h','s','v'].includes(channel)){hsv=[...hsv];hsv[channel==='h'?0:channel==='s'?1:2]=channel==='h'?n:n/100;commit(rgbToHex(hsvToRGB(hsv)),true);}else{const rgb=hexToRGB(value);rgb['rgb'.indexOf(channel)]=n;commit(rgbToHex(rgb));}},{signal:life.signal});
  function submitHex(){const n=normalizeHex(hex.value);if(n)commit(n);else{valid=false;hex.setAttribute('aria-invalid','true');error.textContent='#RGB または #RRGGBB で入力してください。';}}

@@ -2,19 +2,21 @@
 @import "../../../shared/foundation/chip-set.css";
 
 /* 角括弧を閉じて選んだ言語を囲う。 */
-.sop-foundation.sop-bracket-tags.sop-bracket-tags[data-foundation] {
-  --paper:#103ace; --ink:#ffffff; --muted:#dbedff; --accent:#e5ff65;
-  --edge:color-mix(in srgb,var(--ink) 20%,var(--paper)); --shade:color-mix(in srgb,var(--ink) 6%,var(--paper)); --wash:color-mix(in srgb,var(--accent) 16%,var(--paper));
-  --ff-base:var(--paper); --ff-ink:var(--ink); --ff-muted:var(--muted); --ff-accent:var(--accent); --ff-line:var(--edge);
-  .ff-heading {font:600 14px/1.4 Arial,sans-serif;letter-spacing:0;margin:0 0 15px}
-  .ff-eyebrow {display:none}
-  width:100%;max-width:var(--width,420px);container-type:inline-size;color:var(--ink);background:var(--paper);border-radius:var(--radius,16px);padding:var(--pad,18px);overflow-wrap:anywhere;
-  --radius:2px;--type:monospace;--key:0;
-  .ff-tag {border:none;background:none}
-  .ff-tag label>span:before,.ff-tag label>span:after {content:"[";border:0;background:none!important;width:auto;height:auto;opacity:.4}
-  .ff-tag label>span:after {content:"]"}
-  .ff-tag[data-selected=true] {color:var(--accent)}
-  .ff-tag[data-selected=true] label>span:before,.ff-tag[data-selected=true] label>span:after {opacity:1}
-  @media(prefers-reduced-motion:reduce){*::before,*::after,* {transition:none!important;animation:none!important}}
-  @media(forced-colors:active){:is([aria-current],[data-selected=true]) {outline:2px solid Highlight;outline-offset:-2px}}
+.sop-foundation.sop-bracket-tags.sop-bracket-tags[data-foundation] {--paper:#103ace;--ink:#ffffff;--muted:#dbedff;--accent:#e5ff65;--edge:color-mix(in srgb,var(--ink) 20%,var(--paper));--shade:color-mix(in srgb,var(--ink) 6%,var(--paper));--wash:color-mix(in srgb,var(--accent) 16%,var(--paper));--ff-base:var(--paper);--ff-ink:var(--ink);--ff-muted:var(--muted);--ff-accent:var(--accent);--ff-line:var(--edge);width:100%;max-width:var(--width,420px);container-type:inline-size;color:var(--ink);background:var(--paper);border-radius:var(--radius,16px);padding:var(--pad,18px);overflow-wrap:anywhere;--radius:2px;--type:monospace;--key:0;}
+.sop-foundation.sop-bracket-tags.sop-bracket-tags[data-foundation] .ff-heading {font:600 14px/1.4 Arial,sans-serif;letter-spacing:0;margin:0 0 15px;}
+.sop-foundation.sop-bracket-tags.sop-bracket-tags[data-foundation] .ff-eyebrow {display:none;}
+.sop-foundation.sop-bracket-tags.sop-bracket-tags[data-foundation] .ff-tag {border:none;background:none;}
+.sop-foundation.sop-bracket-tags.sop-bracket-tags[data-foundation] .ff-tag label>span:before, .sop-foundation.sop-bracket-tags.sop-bracket-tags[data-foundation] .ff-tag label>span:after {content:"[";border:0;background:none!important;width:auto;height:auto;opacity:.4;}
+.sop-foundation.sop-bracket-tags.sop-bracket-tags[data-foundation] .ff-tag label>span:after {content:"]";}
+.sop-foundation.sop-bracket-tags.sop-bracket-tags[data-foundation] .ff-tag[data-selected=true] {color:var(--accent);}
+.sop-foundation.sop-bracket-tags.sop-bracket-tags[data-foundation] .ff-tag[data-selected=true] label>span:before, .sop-foundation.sop-bracket-tags.sop-bracket-tags[data-foundation] .ff-tag[data-selected=true] label>span:after {opacity:1;}
+@media (prefers-reduced-motion:reduce) {
+.sop-foundation.sop-bracket-tags.sop-bracket-tags[data-foundation] *::before, .sop-foundation.sop-bracket-tags.sop-bracket-tags[data-foundation] *::after, .sop-foundation.sop-bracket-tags.sop-bracket-tags[data-foundation] * {transition:none!important;animation:none!important;}
 }
+@media (forced-colors:active) {
+.sop-foundation.sop-bracket-tags.sop-bracket-tags[data-foundation] :is([aria-current],[data-selected=true]) {outline:2px solid Highlight;outline-offset:-2px;}
+}
+
+/* Badge layout */
+.sop-foundation.sop-bracket-tags[data-foundation][data-variant] .ff-tag small {font-size:12px;background:none;padding:0 3px;}
+.sop-foundation.sop-bracket-tags[data-foundation][data-variant] .ff-tag label>span {padding-inline:7px;}

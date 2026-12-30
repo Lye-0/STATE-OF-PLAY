@@ -19,27 +19,31 @@ const config: FoundationConfig = {
     {
       "value": "design",
       "label": "AUX",
-      "icon": "spark"
+      "icon": "spark",
+      "badge": "−6dB"
     },
     {
       "value": "motion",
       "label": "Mic",
-      "icon": "clock"
+      "icon": "clock",
+      "badge": "−3dB"
     },
     {
       "value": "ready",
       "label": "L",
-      "icon": "check"
+      "icon": "check",
+      "badge": "0dB"
     },
     {
       "value": "review",
       "label": "R",
-      "icon": "info"
+      "icon": "info",
+      "badge": "0dB"
     }
   ]
 };
 export type InstrumentTagsProps = FoundationProps;
-/** 押し込むキーと小さな通電灯を組み合わせる。 */
+/** 音声の各系統をレベル表示と一緒に監視できるミキサー。 */
 export default forwardRef<HTMLDivElement, InstrumentTagsProps>(function InstrumentTags(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBadges} mountContent={mountBadges}/>;
 });

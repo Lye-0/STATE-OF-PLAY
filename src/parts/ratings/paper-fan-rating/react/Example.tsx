@@ -1,7 +1,7 @@
 import React, {useState} from 'react';
 import PaperFanRating from './PaperFanRating';
 const initial = {
-  "label": "この体験を評価する",
+  "label": "風の強さ",
   "defaultValue": 3,
   "max": 5,
   "clearable": true

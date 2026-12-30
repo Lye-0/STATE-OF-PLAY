@@ -1,7 +1,7 @@
 import React, {useState} from 'react';
 import SeedpodRating from './SeedpodRating';
 const initial = {
-  "label": "この体験を評価する",
+  "label": "成長の度合い",
   "defaultValue": 3,
   "max": 5,
   "clearable": true

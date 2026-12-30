@@ -43,7 +43,7 @@ const config: FoundationConfig = {
   ]
 };
 export type OutlineFilterTagsProps = FoundationProps;
-/** チェック枠と件数をひとつの条件にまとめる。 */
+/** 受信箱の未読数を先頭に据え、既読・保存・共有と比較する。 */
 export default forwardRef<HTMLDivElement, OutlineFilterTagsProps>(function OutlineFilterTags(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBadges} mountContent={mountBadges}/>;
 });

@@ -19,27 +19,31 @@ const config: FoundationConfig = {
     {
       "value": "design",
       "label": "映画",
-      "icon": "spark"
+      "icon": "spark",
+      "badge": "18"
     },
     {
       "value": "motion",
       "label": "音楽",
-      "icon": "clock"
+      "icon": "clock",
+      "badge": "52"
     },
     {
       "value": "ready",
       "label": "美術",
-      "icon": "check"
+      "icon": "check",
+      "badge": "7"
     },
     {
       "value": "review",
       "label": "写真",
-      "icon": "info"
+      "icon": "info",
+      "badge": "33"
     }
   ]
 };
 export type SoftTopicTagsProps = FoundationProps;
-/** 興味のあるテーマを穏やかな色の面で選択。 */
+/** 各話題の投稿数を右の円に収める。選択時は地と文字が入れ替わる。 */
 export default forwardRef<HTMLDivElement, SoftTopicTagsProps>(function SoftTopicTags(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBadges} mountContent={mountBadges}/>;
 });

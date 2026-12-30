@@ -1,7 +1,7 @@
 import React, {useState} from 'react';
 import CompactScoreRating from './CompactScoreRating';
 const initial = {
-  "label": "この体験を評価する",
+  "label": "満足度",
   "defaultValue": 3,
   "max": 5,
   "clearable": true

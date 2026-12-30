@@ -14,19 +14,23 @@ const config: FoundationConfig = {
   "items": [
     {
       "value": "design",
-      "label": "LAN"
+      "label": "LAN",
+      "badge": "ON"
     },
     {
       "value": "motion",
-      "label": "WiFi"
+      "label": "WiFi",
+      "badge": "ON"
     },
     {
       "value": "ready",
-      "label": "VPN"
+      "label": "VPN",
+      "badge": "OFF"
     },
     {
       "value": "review",
-      "label": "USB"
+      "label": "USB",
+      "badge": "ON"
     }
   ]
 };

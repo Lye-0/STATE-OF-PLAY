@@ -168,3 +168,29 @@ export function breadcrumbKeys(c:Core,panel:HTMLElement):void {
     e.preventDefault();
   });
 }
+
+/** Scale counts against the largest sibling. Status strings keep their original text. */
+export function badgeScale(items:readonly Choice[]){
+  const count=(text:string)=>/^\d+$/.test(text)&&Number.isSafeInteger(Number(text))?Number(text):null;
+  const peak=items.reduce((max,item)=>Math.max(max,count(item.badge??'')??0),1);
+  return (badge:HTMLElement,item:Choice,input?:HTMLInputElement|null)=>{
+    const text=item.badge??'';
+    const value=count(text);
+    badge.hidden=!text;
+    badge.dataset.badge=text;
+    if(value===null)badge.style.removeProperty('--badge-size');
+    else badge.style.setProperty('--badge-size',value/peak*100+'%');
+    if(input){
+      if(text){
+        if(!badge.id)badge.id=uniqueId('badge');
+        input.setAttribute('aria-describedby',badge.id);
+      }else input.removeAttribute('aria-describedby');
+    }
+    if(badge.textContent===text)return;
+    const changed=!!badge.textContent&&!!text;
+    badge.textContent=text;
+    if(changed&&!badge.closest('[data-paused=true]')&&!matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active)').matches){
+      badge.animate([{opacity:.45},{opacity:1}],{duration:190,easing:'ease-out'});
+    }
+  };
+}

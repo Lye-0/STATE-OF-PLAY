@@ -19,27 +19,31 @@ const config: FoundationConfig = {
     {
       "value": "design",
       "label": "Jazz",
-      "icon": "spark"
+      "icon": "spark",
+      "badge": "8"
     },
     {
       "value": "motion",
       "label": "Pop",
-      "icon": "clock"
+      "icon": "clock",
+      "badge": "23"
     },
     {
       "value": "ready",
       "label": "Dub",
-      "icon": "check"
+      "icon": "check",
+      "badge": "6"
     },
     {
       "value": "review",
       "label": "Soul",
-      "icon": "info"
+      "icon": "info",
+      "badge": "18"
     }
   ]
 };
 export type DiscTabTagProps = FoundationProps;
-/** レコードの中心穴が選択時に回転し、短い曲種を添える。 */
+/** レコードの右端に収録数を刻んだジャンル別の選曲リスト。 */
 export default forwardRef<HTMLDivElement, DiscTabTagProps>(function DiscTabTag(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBadges} mountContent={mountBadges}/>;
 });

@@ -1,22 +1,36 @@
 @import "../../../shared/signature/color.css";
-/* 色相の横帯と縦の数値表を、記録用の色面にまとめる。 */
-.sop-sig.sop-spectral-register{--sg-bg:#304632;--sg-line:#94a27b;--sg-ink:#e3e8d2;--sg-muted:#b7c6a3}.sop-sig.sop-spectral-register .sg-color-panel{background:#364b32;border-left:10px solid #8d9e73;border-radius:0;padding:20px}.sop-sig.sop-spectral-register .sg-color-workspace{min-height:100px}.sop-sig.sop-spectral-register .sg-color-sv{height:100px;border-radius:0;border-bottom:4px solid #7f9267}.sop-sig.sop-spectral-register .sg-color-axis{margin:12px 0;font-size:9px;border-bottom:1px solid #8ea47455;padding-bottom:9px}.sop-sig.sop-spectral-register .sg-color-axis input{height:6px;border-radius:0}.sop-sig.sop-spectral-register .sg-color-palette button{border-radius:0;width:29px;height:22px;border:1px solid #bfcca5}.sop-sig.sop-spectral-register .sg-color-entry input[data-hex]{font:17px Georgia}
-@media(prefers-reduced-motion:reduce){.sop-sig.sop-spectral-register,.sop-sig.sop-spectral-register *,.sop-sig.sop-spectral-register::before,.sop-sig.sop-spectral-register::after{animation:none!important;transition:none!important}}
-@media(forced-colors:active){.sop-sig.sop-spectral-register{color:CanvasText;background:Canvas;border:1px solid CanvasText;box-shadow:none}.sop-sig.sop-spectral-register :is(button,input,a):focus-visible{outline:2px solid Highlight}}
-.sop-sig.sop-spectral-register:focus-visible,.sop-sig.sop-spectral-register :is(button,input,a):focus-visible{outline:2px solid var(--sop-focus,#b8dacb);outline-offset:4px}
 
-.sop-sig.sop-spectral-register[data-sop-paused] *,.sop-sig.sop-spectral-register[data-paused=true] *,.sop-sig.sop-spectral-register[data-wb-paused=true] *{animation-play-state:paused!important;transition:none!important}
-.sop-sig.sop-spectral-register *{animation-play-state:var(--sg-play,running)!important}
-
-
-/* Visual review: composition and state separation. */
-.sop-sig.sop-spectral-register .sg-color-panel{display:grid;grid-template-columns:minmax(0,1fr) 48px;gap:18px;padding:20px;border-left:0;border-top:8px solid var(--sg-line);border-bottom:1px solid var(--sg-line);background:transparent}.sop-sig.sop-spectral-register .sg-color-heading{grid-column:1 / -1}.sop-sig.sop-spectral-register .sg-color-workspace{grid-column:1;min-height:155px;height:155px}.sop-sig.sop-spectral-register .sg-color-controls{grid-column:1;grid-row:3}.sop-sig.sop-spectral-register .sg-color-palette{grid-column:2;grid-row:2 / 4;display:flex;flex-direction:column;justify-content:space-between;gap:8px;padding:0;border:0}.sop-sig.sop-spectral-register .sg-color-palette button{width:32px;height:32px;border-radius:50%}.sop-sig.sop-spectral-register .sg-color-entry{grid-column:1 / -1}
-
-.sop-sig.sop-spectral-register .sg-color-workspace .sg-color-sv{height:100%;min-height:0}
-
-/* Density and legibility review; preserve the original visual structure. */
-.sop-sig.sop-spectral-register.sop-spectral-register.sop-spectral-register .sg-color-panel{gap:12px;padding:16px;border-top-width:2px}
-.sop-sig.sop-spectral-register.sop-spectral-register.sop-spectral-register .sg-color-workspace{height:135px;min-height:135px}
-.sop-sig.sop-spectral-register.sop-spectral-register.sop-spectral-register .sg-color-axis{margin:4px 0;padding-bottom:3px;border-bottom:0}
-.sop-sig.sop-spectral-register.sop-spectral-register.sop-spectral-register .sg-color-axis input{height:24px;background-size:100% 5px;background-position:center;background-repeat:no-repeat}
-.sop-sig.sop-spectral-register.sop-spectral-register.sop-spectral-register .sg-color-palette button{width:36px;height:36px}
+/* Interaction detail */
+.sop-sig.sop-spectral-register[data-sg-kind] {--sg-bg:#111216;--sg-ink:#f9f8f4;--sg-muted:#bbbec7;--sg-line:color-mix(in srgb,var(--sg-ink) 20%,var(--sg-bg));--sg-a:var(--sg-ink);--sg-soft:var(--sg-line);container-type:inline-size;max-width:var(--width,404px);--edge:0;--key:0;--proof:24px;}
+.sop-sig.sop-spectral-register[data-sg-kind] .sg-color-panel {padding:var(--inset,18px);border-radius:var(--edge,16px);display:grid;gap:var(--space,14px);grid-template-columns:minmax(0,1fr);}
+.sop-sig.sop-spectral-register[data-sg-kind] .sg-color-panel>* {margin:0;min-width:0;}
+.sop-sig.sop-spectral-register[data-sg-kind] .sg-color-heading .sg-label {font-size:15px;letter-spacing:0;}
+.sop-sig.sop-spectral-register[data-sg-kind] .sg-color-swatch {width:var(--proof,42px);height:var(--proof,42px);border-radius:var(--cut,50%);box-shadow:none;border:1px solid #8886;}
+.sop-sig.sop-spectral-register[data-sg-kind] .sg-color-swatch i, .sop-sig.sop-spectral-register[data-sg-kind] .sg-color-palette button span {display:none;}
+.sop-sig.sop-spectral-register[data-sg-kind] .sg-color-workspace {min-height:0;}
+.sop-sig.sop-spectral-register[data-sg-kind] .sg-color-sv {height:var(--field,120px);border-radius:var(--curve,6px);box-shadow:none;}
+.sop-sig.sop-spectral-register[data-sg-kind] .sg-color-palette {gap:var(--gap,6px);}
+.sop-sig.sop-spectral-register[data-sg-kind] .sg-color-palette button {flex:1 0 28px;min-height:var(--tile,40px);border-radius:var(--key,7px);border:1px solid #8884;}
+.sop-sig.sop-spectral-register[data-sg-kind] .sg-color-palette button:enabled:hover {box-shadow:inset 0 0 0 2px #fff9;}
+.sop-sig.sop-spectral-register[data-sg-kind] .sg-color-palette button[aria-pressed=true] {outline:2px solid var(--sg-ink);outline-offset:2px;}
+.sop-sig.sop-spectral-register[data-sg-kind] .sg-color-entry {padding-top:10px;}
+.sop-sig.sop-spectral-register[data-sg-kind] .sg-color-entry label {font:12px monospace;}
+.sop-sig.sop-spectral-register[data-sg-kind] .sg-color-entry [data-native] {width:38px;height:36px;}
+.sop-sig.sop-spectral-register[data-sg-kind] :is(.sg-rgb-channel,.sg-color-axis) {margin:0;grid-template-columns:40px minmax(0,1fr) 28px;min-height:34px;font:12px monospace;gap:6px;}
+.sop-sig.sop-spectral-register[data-sg-kind] :is(.sg-rgb-channel,.sg-color-axis) output {text-align:end;color:var(--sg-ink);}
+.sop-sig.sop-spectral-register[data-sg-kind] :is(.sg-rgb-channel,.sg-color-axis) input {height:12px;cursor:pointer;}
+.sop-sig.sop-spectral-register[data-sg-kind] .sg-rgb-channel input {background:linear-gradient(to right,#000,var(--rgb));}
+.sop-sig.sop-spectral-register[data-sg-kind] .sg-rgb-channel {--rgb:#f43;}
+.sop-sig.sop-spectral-register[data-sg-kind] .sg-rgb-channel:nth-child(2) {--rgb:#3c7;}
+.sop-sig.sop-spectral-register[data-sg-kind] .sg-rgb-channel:nth-child(3) {--rgb:#46f;}
+.sop-sig.sop-spectral-register[data-sg-kind] .sg-color-workspace, .sop-sig.sop-spectral-register[data-sg-kind] .sg-color-controls {display:none;}
+.sop-sig.sop-spectral-register[data-sg-kind] .sg-color-palette {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr));gap:10px;}
+.sop-sig.sop-spectral-register[data-sg-kind] .sg-color-palette button {width:100%;background:linear-gradient(90deg,var(--swatch) 32px,var(--sg-bg) 32px);text-align:left;padding-left:39px;border:1px solid var(--sg-line);}
+.sop-sig.sop-spectral-register[data-sg-kind] .sg-color-palette button:before {content:attr(data-swatch);font:13px monospace;}
+.sop-sig.sop-spectral-register[data-sg-kind] .sg-color-palette button:enabled:hover {box-shadow:none;border-color:currentColor;}
+@media (prefers-reduced-motion:reduce) {
+.sop-sig.sop-spectral-register[data-sg-kind] * {transition:none!important;animation:none!important;}
+}
+@media (forced-colors:active) {
+.sop-sig.sop-spectral-register[data-sg-kind] :is([data-exact=true],[aria-pressed=true],[data-selected=true]) {outline:2px solid Highlight;outline-offset:-2px;}
+}

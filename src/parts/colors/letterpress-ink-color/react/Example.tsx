@@ -1,15 +1,15 @@
 import React, {useState} from 'react';
 import LetterpressInkColor from './LetterpressInkColor';
 const initial = {
-  "label": "Color study",
-  "defaultValue": "#A5BCE0",
+  "label": "活字のインク",
+  "defaultValue": "#292D3C",
   "palette": [
-    "#A5BCE0",
-    "#BCACCF",
-    "#E0B494",
-    "#B8CCAE",
-    "#E5DBBF",
-    "#26394B"
+    "#292D3C",
+    "#555461",
+    "#84808B",
+    "#C9BFBA",
+    "#D8CCC7",
+    "#FCF9F1"
   ]
 };
-export default function Example() {const [value,setValue]=useState('#A5BCE0');return <LetterpressInkColor {...initial} value={value} onValueChange={setValue} />;}
+export default function Example() {const [value,setValue]=useState('#292D3C');return <LetterpressInkColor {...initial} value={value} onValueChange={setValue} />;}

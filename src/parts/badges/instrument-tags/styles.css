@@ -2,19 +2,23 @@
 @import "../../../shared/foundation/chip-set.css";
 
 /* 押し込むキーと小さな通電灯を組み合わせる。 */
-.sop-foundation.sop-instrument-tags.sop-instrument-tags[data-foundation] {
-  --paper:#222831; --ink:#f9f8f4; --muted:#bec4cd; --accent:#ffc45d;
-  --edge:color-mix(in srgb,var(--ink) 20%,var(--paper)); --shade:color-mix(in srgb,var(--ink) 6%,var(--paper)); --wash:color-mix(in srgb,var(--accent) 16%,var(--paper));
-  --ff-base:var(--paper); --ff-ink:var(--ink); --ff-muted:var(--muted); --ff-accent:var(--accent); --ff-line:var(--edge);
-  .ff-heading {font:600 14px/1.4 Arial,sans-serif;letter-spacing:0;margin:0 0 15px}
-  .ff-eyebrow {display:none}
-  width:100%;max-width:var(--width,420px);container-type:inline-size;color:var(--ink);background:var(--paper);border-radius:var(--radius,16px);padding:var(--pad,18px);overflow-wrap:anywhere;
-  --type:monospace;--key:4px;--radius:8px;
-  .ff-tag label>span {flex-direction:column;width:100%}
-  .ff-tag {box-shadow:0 3px #0d0f11;flex-grow:1}
-  .ff-tag label>span:before {border-radius:2px;width:15px;height:4px}
-  .ff-tag[data-selected=true] {color:var(--accent);background:#101114;box-shadow:inset 0 3px #0004}
-  .ff-tag[data-selected=true] label>span:before {box-shadow:0 0 10px}
-  @media(prefers-reduced-motion:reduce){*::before,*::after,* {transition:none!important;animation:none!important}}
-  @media(forced-colors:active){:is([aria-current],[data-selected=true]) {outline:2px solid Highlight;outline-offset:-2px}}
+.sop-foundation.sop-instrument-tags.sop-instrument-tags[data-foundation] {--paper:#222831;--ink:#f9f8f4;--muted:#bec4cd;--accent:#ffc45d;--edge:color-mix(in srgb,var(--ink) 20%,var(--paper));--shade:color-mix(in srgb,var(--ink) 6%,var(--paper));--wash:color-mix(in srgb,var(--accent) 16%,var(--paper));--ff-base:var(--paper);--ff-ink:var(--ink);--ff-muted:var(--muted);--ff-accent:var(--accent);--ff-line:var(--edge);width:100%;max-width:var(--width,420px);container-type:inline-size;color:var(--ink);background:var(--paper);border-radius:var(--radius,16px);padding:var(--pad,18px);overflow-wrap:anywhere;--type:monospace;--key:4px;--radius:8px;}
+.sop-foundation.sop-instrument-tags.sop-instrument-tags[data-foundation] .ff-heading {font:600 14px/1.4 Arial,sans-serif;letter-spacing:0;margin:0 0 15px;}
+.sop-foundation.sop-instrument-tags.sop-instrument-tags[data-foundation] .ff-eyebrow {display:none;}
+.sop-foundation.sop-instrument-tags.sop-instrument-tags[data-foundation] .ff-tag label>span {flex-direction:column;width:100%;}
+.sop-foundation.sop-instrument-tags.sop-instrument-tags[data-foundation] .ff-tag {box-shadow:0 3px #0d0f11;flex-grow:1;}
+.sop-foundation.sop-instrument-tags.sop-instrument-tags[data-foundation] .ff-tag label>span:before {border-radius:2px;width:15px;height:4px;}
+.sop-foundation.sop-instrument-tags.sop-instrument-tags[data-foundation] .ff-tag[data-selected=true] {color:var(--accent);background:#101114;box-shadow:inset 0 3px #0004;}
+.sop-foundation.sop-instrument-tags.sop-instrument-tags[data-foundation] .ff-tag[data-selected=true] label>span:before {box-shadow:0 0 10px;}
+@media (prefers-reduced-motion:reduce) {
+.sop-foundation.sop-instrument-tags.sop-instrument-tags[data-foundation] *::before, .sop-foundation.sop-instrument-tags.sop-instrument-tags[data-foundation] *::after, .sop-foundation.sop-instrument-tags.sop-instrument-tags[data-foundation] * {transition:none!important;animation:none!important;}
 }
+@media (forced-colors:active) {
+.sop-foundation.sop-instrument-tags.sop-instrument-tags[data-foundation] :is([aria-current],[data-selected=true]) {outline:2px solid Highlight;outline-offset:-2px;}
+}
+
+/* Badge layout */
+.sop-foundation.sop-instrument-tags[data-foundation][data-variant] .ff-tags {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+.sop-foundation.sop-instrument-tags[data-foundation][data-variant] .ff-tag small {font:12px monospace;background:none;margin-left:auto;padding:4px;max-width:50%;}
+.sop-foundation.sop-instrument-tags[data-foundation][data-variant] .ff-tag label>span {align-items:start;}
+.sop-foundation.sop-instrument-tags[data-foundation][data-variant] .ff-tag label>span:before {width:25px;}

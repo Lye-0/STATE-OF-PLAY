@@ -14,19 +14,23 @@ const config: FoundationConfig = {
   "items": [
     {
       "value": "design",
-      "label": "CPU"
+      "label": "CPU",
+      "badge": "42%"
     },
     {
       "value": "motion",
-      "label": "GPU"
+      "label": "GPU",
+      "badge": "67%"
     },
     {
       "value": "ready",
-      "label": "RAM"
+      "label": "RAM",
+      "badge": "38%"
     },
     {
       "value": "review",
-      "label": "IO"
+      "label": "IO",
+      "badge": "9%"
     }
   ]
 };

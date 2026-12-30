@@ -2,18 +2,16 @@
 @import "../../../shared/foundation/chip-set.css";
 
 /* 路線の上に並ぶ駅を複数選び、停車位置を示す。 */
-.sop-foundation.sop-rail-marker-tags.sop-rail-marker-tags[data-foundation] {
-  --paper:#103ace; --ink:#ffffff; --muted:#dbedff; --accent:#e5ff65;
-  --edge:color-mix(in srgb,var(--ink) 20%,var(--paper)); --shade:color-mix(in srgb,var(--ink) 6%,var(--paper)); --wash:color-mix(in srgb,var(--accent) 16%,var(--paper));
-  --ff-base:var(--paper); --ff-ink:var(--ink); --ff-muted:var(--muted); --ff-accent:var(--accent); --ff-line:var(--edge);
-  .ff-heading {font:600 14px/1.4 Arial,sans-serif;letter-spacing:0;margin:0 0 15px}
-  .ff-eyebrow {display:none}
-  width:100%;max-width:var(--width,420px);container-type:inline-size;color:var(--ink);background:var(--paper);border-radius:var(--radius,16px);padding:var(--pad,18px);overflow-wrap:anywhere;
-  --key:20px;--tile:var(--paper);--type:monospace;
-  .ff-tags {background:linear-gradient(var(--ink) 0 0) center/100% 2px no-repeat}
-  .ff-tag {border:1px solid}
-  .ff-tag label>span:before {display:none}
-  .ff-tag[data-selected=true] {border-color:var(--accent)}
-  @media(prefers-reduced-motion:reduce){*::before,*::after,* {transition:none!important;animation:none!important}}
-  @media(forced-colors:active){:is([aria-current],[data-selected=true]) {outline:2px solid Highlight;outline-offset:-2px}}
+.sop-foundation.sop-rail-marker-tags.sop-rail-marker-tags[data-foundation] {--paper:#103ace;--ink:#ffffff;--muted:#dbedff;--accent:#e5ff65;--edge:color-mix(in srgb,var(--ink) 20%,var(--paper));--shade:color-mix(in srgb,var(--ink) 6%,var(--paper));--wash:color-mix(in srgb,var(--accent) 16%,var(--paper));--ff-base:var(--paper);--ff-ink:var(--ink);--ff-muted:var(--muted);--ff-accent:var(--accent);--ff-line:var(--edge);width:100%;max-width:var(--width,420px);container-type:inline-size;color:var(--ink);background:var(--paper);border-radius:var(--radius,16px);padding:var(--pad,18px);overflow-wrap:anywhere;--key:20px;--tile:var(--paper);--type:monospace;}
+.sop-foundation.sop-rail-marker-tags.sop-rail-marker-tags[data-foundation] .ff-heading {font:600 14px/1.4 Arial,sans-serif;letter-spacing:0;margin:0 0 15px;}
+.sop-foundation.sop-rail-marker-tags.sop-rail-marker-tags[data-foundation] .ff-eyebrow {display:none;}
+.sop-foundation.sop-rail-marker-tags.sop-rail-marker-tags[data-foundation] .ff-tags {background:linear-gradient(var(--ink) 0 0) center/100% 2px no-repeat;}
+.sop-foundation.sop-rail-marker-tags.sop-rail-marker-tags[data-foundation] .ff-tag {border:1px solid;}
+.sop-foundation.sop-rail-marker-tags.sop-rail-marker-tags[data-foundation] .ff-tag label>span:before {display:none;}
+.sop-foundation.sop-rail-marker-tags.sop-rail-marker-tags[data-foundation] .ff-tag[data-selected=true] {border-color:var(--accent);}
+@media (prefers-reduced-motion:reduce) {
+.sop-foundation.sop-rail-marker-tags.sop-rail-marker-tags[data-foundation] *::before, .sop-foundation.sop-rail-marker-tags.sop-rail-marker-tags[data-foundation] *::after, .sop-foundation.sop-rail-marker-tags.sop-rail-marker-tags[data-foundation] * {transition:none!important;animation:none!important;}
+}
+@media (forced-colors:active) {
+.sop-foundation.sop-rail-marker-tags.sop-rail-marker-tags[data-foundation] :is([aria-current],[data-selected=true]) {outline:2px solid Highlight;outline-offset:-2px;}
 }

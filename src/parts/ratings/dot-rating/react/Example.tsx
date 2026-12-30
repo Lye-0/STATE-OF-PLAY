@@ -1,7 +1,7 @@
 import React, {useState} from 'react';
 import DotRating from './DotRating';
 const initial = {
-  "label": "この体験を評価する",
+  "label": "混み具合",
   "defaultValue": 3,
   "max": 5,
   "clearable": true

@@ -1,7 +1,7 @@
 import React, {useState} from 'react';
 import LetterpressScoreRating from './LetterpressScoreRating';
 const initial = {
-  "label": "この体験を評価する",
+  "label": "印象の強さ",
   "defaultValue": 3,
   "max": 5,
   "clearable": true

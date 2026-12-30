@@ -1,15 +1,15 @@
 import React, {useState} from 'react';
 import RgbColor from './RgbColor';
 const initial = {
-  "label": "Color study",
-  "defaultValue": "#A5BCE0",
+  "label": "RGB",
+  "defaultValue": "#BEE7FC",
   "palette": [
-    "#A5BCE0",
-    "#BCACCF",
-    "#E0B494",
-    "#B8CCAE",
-    "#E5DBBF",
-    "#26394B"
+    "#BEE7FC",
+    "#F9F7EF",
+    "#BFC1CF",
+    "#1E2138",
+    "#2758FF",
+    "#84BBFF"
   ]
 };
-export default function Example() {const [value,setValue]=useState('#A5BCE0');return <RgbColor {...initial} value={value} onValueChange={setValue} />;}
+export default function Example() {const [value,setValue]=useState('#BEE7FC');return <RgbColor {...initial} value={value} onValueChange={setValue} />;}

@@ -1,7 +1,7 @@
 import React, {useState} from 'react';
 import GemVote from './GemVote';
 const initial = {
-  "label": "この体験を評価する",
+  "label": "輝き",
   "defaultValue": 3,
   "max": 5,
   "clearable": true

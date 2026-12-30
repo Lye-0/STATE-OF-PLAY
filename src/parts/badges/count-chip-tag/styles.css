@@ -2,18 +2,22 @@
 @import "../../../shared/foundation/chip-set.css";
 
 /* 件数を独立した右端の数字で比較。 */
-.sop-foundation.sop-count-chip-tag.sop-count-chip-tag[data-foundation] {
-  --paper:#f7f9fc; --ink:#151921; --muted:#4d586b; --accent:#18385a;
-  --edge:color-mix(in srgb,var(--ink) 20%,var(--paper)); --shade:color-mix(in srgb,var(--ink) 6%,var(--paper)); --wash:color-mix(in srgb,var(--accent) 16%,var(--paper));
-  --ff-base:var(--paper); --ff-ink:var(--ink); --ff-muted:var(--muted); --ff-accent:var(--accent); --ff-line:var(--edge);
-  .ff-heading {font:600 14px/1.4 Arial,sans-serif;letter-spacing:0;margin:0 0 15px}
-  .ff-eyebrow {display:none}
-  width:100%;max-width:var(--width,420px);container-type:inline-size;color:var(--ink);background:var(--paper);border-radius:var(--radius,16px);padding:var(--pad,18px);overflow-wrap:anywhere;
-  --key:10px;
-  .ff-tags {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-  .ff-tag {justify-content:space-between}
-  .ff-tag label>span:before {display:none}
-  .ff-tag small {font-weight:700;border-radius:18px}
-  @media(prefers-reduced-motion:reduce){*::before,*::after,* {transition:none!important;animation:none!important}}
-  @media(forced-colors:active){:is([aria-current],[data-selected=true]) {outline:2px solid Highlight;outline-offset:-2px}}
+.sop-foundation.sop-count-chip-tag.sop-count-chip-tag[data-foundation] {--paper:#f7f9fc;--ink:#151921;--muted:#4d586b;--accent:#18385a;--edge:color-mix(in srgb,var(--ink) 20%,var(--paper));--shade:color-mix(in srgb,var(--ink) 6%,var(--paper));--wash:color-mix(in srgb,var(--accent) 16%,var(--paper));--ff-base:var(--paper);--ff-ink:var(--ink);--ff-muted:var(--muted);--ff-accent:var(--accent);--ff-line:var(--edge);width:100%;max-width:var(--width,420px);container-type:inline-size;color:var(--ink);background:var(--paper);border-radius:var(--radius,16px);padding:var(--pad,18px);overflow-wrap:anywhere;--key:10px;}
+.sop-foundation.sop-count-chip-tag.sop-count-chip-tag[data-foundation] .ff-heading {font:600 14px/1.4 Arial,sans-serif;letter-spacing:0;margin:0 0 15px;}
+.sop-foundation.sop-count-chip-tag.sop-count-chip-tag[data-foundation] .ff-eyebrow {display:none;}
+.sop-foundation.sop-count-chip-tag.sop-count-chip-tag[data-foundation] .ff-tags {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));}
+.sop-foundation.sop-count-chip-tag.sop-count-chip-tag[data-foundation] .ff-tag {justify-content:space-between;}
+.sop-foundation.sop-count-chip-tag.sop-count-chip-tag[data-foundation] .ff-tag label>span:before {display:none;}
+.sop-foundation.sop-count-chip-tag.sop-count-chip-tag[data-foundation] .ff-tag small {font-weight:700;border-radius:18px;}
+@media (prefers-reduced-motion:reduce) {
+.sop-foundation.sop-count-chip-tag.sop-count-chip-tag[data-foundation] *::before, .sop-foundation.sop-count-chip-tag.sop-count-chip-tag[data-foundation] *::after, .sop-foundation.sop-count-chip-tag.sop-count-chip-tag[data-foundation] * {transition:none!important;animation:none!important;}
 }
+@media (forced-colors:active) {
+.sop-foundation.sop-count-chip-tag.sop-count-chip-tag[data-foundation] :is([aria-current],[data-selected=true]) {outline:2px solid Highlight;outline-offset:-2px;}
+}
+
+/* Badge layout */
+.sop-foundation.sop-count-chip-tag[data-foundation][data-variant] .ff-tag {align-items:center;padding-bottom:6px;min-height:62px;}
+.sop-foundation.sop-count-chip-tag[data-foundation][data-variant] .ff-tag label>span {padding:9px;}
+.sop-foundation.sop-count-chip-tag[data-foundation][data-variant] .ff-tag small {font:600 clamp(17px,6cqi,25px) Arial;letter-spacing:-.05em;background:none;padding:0 2px;}
+.sop-foundation.sop-count-chip-tag[data-foundation][data-variant] .ff-tag small:after {content:"";position:absolute;pointer-events:none;left:8px;bottom:5px;height:3px;width:calc(100% - 16px);background:linear-gradient(currentColor 0 0) left/var(--badge-size,0%) 100% no-repeat;color:inherit;transition:background-size .34s;}

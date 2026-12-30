@@ -3,7 +3,7 @@ import React from 'react';
 import {ColorView,type ColorProps} from '../../../../shared/signature/color-view';
 import '../styles.css';
 export type { ColorProps as ChromaticWindowpaneProps };
-/** 細い桟で分けた色面と、下の二段の読取り軸を持つ窓。 */
+/** 窓枠で光を分け、選んだ色の透過と影を一度に見る。 */
 export default function ChromaticWindowpane(props: ColorProps) {
   return <ColorView {...props} skin="chromatic-windowpane" />;
 }

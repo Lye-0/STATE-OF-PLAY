@@ -43,7 +43,7 @@ const config: FoundationConfig = {
   ]
 };
 export type CountChipTagProps = FoundationProps;
-/** 件数を独立した右端の数字で比較。 */
+/** 受付から完了まで、件数の差を右の数値と下辺の長さで把握する。 */
 export default forwardRef<HTMLDivElement, CountChipTagProps>(function CountChipTag(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBadges} mountContent={mountBadges}/>;
 });

@@ -1,6 +1,6 @@
 # Disc Tab Tag
 
-レコードの中心穴が選択時に回転し、短い曲種を添える。onAction(value)で削除を通知します。controlledではitemsを親から更新してください。
+レコードの右端に収録数を刻んだジャンル別の選曲リスト。onAction(value)で削除を通知します。controlledではitemsを親から更新してください。
 
 ## 組み込み
 

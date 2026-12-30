@@ -43,7 +43,7 @@ const config: FoundationConfig = {
   ]
 };
 export type BindingTagProps = FoundationProps;
-/** 綴じた背表紙に沿って開く二段の見本札。 */
+/** 装丁材ごとの在庫を背の厚い見本札にまとめ、右端に冊数を刻む。 */
 export default forwardRef<HTMLDivElement, BindingTagProps>(function BindingTag(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBadges} mountContent={mountBadges}/>;
 });

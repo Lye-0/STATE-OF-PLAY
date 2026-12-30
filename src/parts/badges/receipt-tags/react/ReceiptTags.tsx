@@ -43,7 +43,7 @@ const config: FoundationConfig = {
   ]
 };
 export type ReceiptTagsProps = FoundationProps;
-/** 明細を縦に読み、選択した行の右端に数量を残す。 */
+/** 購入明細の品目と数量を左右に揃え、点線の間隔で読み分ける。 */
 export default forwardRef<HTMLDivElement, ReceiptTagsProps>(function ReceiptTags(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBadges} mountContent={mountBadges}/>;
 });

@@ -15,22 +15,26 @@ const config: FoundationConfig = {
     {
       "value": "design",
       "label": "Today",
-      "icon": "spark"
+      "icon": "spark",
+      "badge": "3"
     },
     {
       "value": "motion",
       "label": "Plan",
-      "icon": "clock"
+      "icon": "clock",
+      "badge": "9"
     },
     {
       "value": "ready",
       "label": "Idea",
-      "icon": "check"
+      "icon": "check",
+      "badge": "2"
     },
     {
       "value": "review",
       "label": "Next",
-      "icon": "info"
+      "icon": "info",
+      "badge": "1"
     }
   ]
 };

@@ -1,9 +1,36 @@
 @import "../../../shared/signature/color.css";
-/* Inkwell Mixer — 丸いインク壺の色印と、横の大きな色面を組み合わせる。 */
-.sop-sig.sop-inkwell-mixer{--sg-bg:#362335;--sg-line:#a481a1;--sg-ink:#eee0ed;--sg-muted:#bda4bf}.sop-sig.sop-inkwell-mixer .sg-color-panel{background:#473047;border:1px solid #a181a5;border-radius:28px 4px 4px 4px;padding:22px}.sop-sig.sop-inkwell-mixer .sg-color-swatch{width:58px;height:58px;border:4px solid #a888a7;box-shadow:inset 0 4px 8px #30223977,0 5px #1a162777}.sop-sig.sop-inkwell-mixer .sg-color-heading{align-items:flex-end;border-bottom:1px solid #96709a;padding-bottom:14px}.sop-sig.sop-inkwell-mixer .sg-color-workspace{min-height:111px}.sop-sig.sop-inkwell-mixer .sg-color-sv{height:111px;border-radius:1px;border-left:7px solid #876189}.sop-sig.sop-inkwell-mixer .sg-color-axis input{height:4px;border-radius:0}.sop-sig.sop-inkwell-mixer .sg-color-palette{gap:10px}.sop-sig.sop-inkwell-mixer .sg-color-palette button{width:30px;height:21px;border-radius:2px}
-@media(prefers-reduced-motion:reduce){.sop-sig.sop-inkwell-mixer,.sop-sig.sop-inkwell-mixer *,.sop-sig.sop-inkwell-mixer::before,.sop-sig.sop-inkwell-mixer::after{animation:none!important;transition:none!important}}
-@media(forced-colors:active){.sop-sig.sop-inkwell-mixer{color:CanvasText;background:Canvas;border:1px solid CanvasText;box-shadow:none}.sop-sig.sop-inkwell-mixer :is(button,input,a):focus-visible{outline:2px solid Highlight}}
-.sop-sig.sop-inkwell-mixer:focus-visible,.sop-sig.sop-inkwell-mixer :is(button,input,a):focus-visible{outline:2px solid var(--sop-focus,#b8dacb);outline-offset:4px}
 
-.sop-sig.sop-inkwell-mixer[data-sop-paused] *,.sop-sig.sop-inkwell-mixer[data-paused=true] *,.sop-sig.sop-inkwell-mixer[data-wb-paused=true] *{animation-play-state:paused!important;transition:none!important}
-.sop-sig.sop-inkwell-mixer *{animation-play-state:var(--sg-play,running)!important}
+/* Interaction detail */
+.sop-sig.sop-inkwell-mixer[data-sg-kind] {--sg-bg:#272323;--sg-ink:#fff9df;--sg-muted:#e1c7bc;--sg-line:color-mix(in srgb,var(--sg-ink) 20%,var(--sg-bg));--sg-a:var(--sg-ink);--sg-soft:var(--sg-line);container-type:inline-size;max-width:var(--width,404px);--proof:132px;--edge:42px;--key:32px;}
+.sop-sig.sop-inkwell-mixer[data-sg-kind] .sg-color-panel {padding:var(--inset,18px);border-radius:var(--edge,16px);display:grid;gap:var(--space,14px);grid-template-columns:minmax(0,1fr);}
+.sop-sig.sop-inkwell-mixer[data-sg-kind] .sg-color-panel>* {margin:0;min-width:0;}
+.sop-sig.sop-inkwell-mixer[data-sg-kind] .sg-color-heading .sg-label {font-size:15px;letter-spacing:0;}
+.sop-sig.sop-inkwell-mixer[data-sg-kind] .sg-color-swatch {width:var(--proof,42px);height:var(--proof,42px);border-radius:var(--cut,50%);box-shadow:none;border:1px solid #8886;}
+.sop-sig.sop-inkwell-mixer[data-sg-kind] .sg-color-swatch i, .sop-sig.sop-inkwell-mixer[data-sg-kind] .sg-color-palette button span {display:none;}
+.sop-sig.sop-inkwell-mixer[data-sg-kind] .sg-color-workspace {min-height:0;}
+.sop-sig.sop-inkwell-mixer[data-sg-kind] .sg-color-sv {height:var(--field,120px);border-radius:var(--curve,6px);box-shadow:none;}
+.sop-sig.sop-inkwell-mixer[data-sg-kind] .sg-color-palette {gap:var(--gap,6px);}
+.sop-sig.sop-inkwell-mixer[data-sg-kind] .sg-color-palette button {flex:1 0 28px;min-height:var(--tile,40px);border-radius:var(--key,7px);border:1px solid #8884;}
+.sop-sig.sop-inkwell-mixer[data-sg-kind] .sg-color-palette button:enabled:hover {box-shadow:inset 0 0 0 2px #fff9;}
+.sop-sig.sop-inkwell-mixer[data-sg-kind] .sg-color-palette button[aria-pressed=true] {outline:2px solid var(--sg-ink);outline-offset:2px;}
+.sop-sig.sop-inkwell-mixer[data-sg-kind] .sg-color-entry {padding-top:10px;}
+.sop-sig.sop-inkwell-mixer[data-sg-kind] .sg-color-entry label {font:12px monospace;}
+.sop-sig.sop-inkwell-mixer[data-sg-kind] .sg-color-entry [data-native] {width:38px;height:36px;}
+.sop-sig.sop-inkwell-mixer[data-sg-kind] :is(.sg-rgb-channel,.sg-color-axis) {margin:0;grid-template-columns:40px minmax(0,1fr) 28px;min-height:34px;font:12px monospace;gap:6px;}
+.sop-sig.sop-inkwell-mixer[data-sg-kind] :is(.sg-rgb-channel,.sg-color-axis) output {text-align:end;color:var(--sg-ink);}
+.sop-sig.sop-inkwell-mixer[data-sg-kind] :is(.sg-rgb-channel,.sg-color-axis) input {height:12px;cursor:pointer;}
+.sop-sig.sop-inkwell-mixer[data-sg-kind] .sg-rgb-channel input {background:linear-gradient(to right,#000,var(--rgb));}
+.sop-sig.sop-inkwell-mixer[data-sg-kind] .sg-rgb-channel {--rgb:#f43;}
+.sop-sig.sop-inkwell-mixer[data-sg-kind] .sg-rgb-channel:nth-child(2) {--rgb:#3c7;}
+.sop-sig.sop-inkwell-mixer[data-sg-kind] .sg-rgb-channel:nth-child(3) {--rgb:#46f;}
+.sop-sig.sop-inkwell-mixer[data-sg-kind] .sg-color-workspace {display:none;}
+.sop-sig.sop-inkwell-mixer[data-sg-kind] .sg-color-heading {justify-content:center;flex-direction:column;}
+.sop-sig.sop-inkwell-mixer[data-sg-kind] .sg-color-swatch {box-shadow:inset 1px 9px 16px #0006,0 0 0 6px #ffffff14,0 0 0 7px #0006;}
+.sop-sig.sop-inkwell-mixer[data-sg-kind] .sg-color-swatch i:first-child {display:block;inset:8px;border-top:4px solid #ffffff78;}
+.sop-sig.sop-inkwell-mixer[data-sg-kind] .sg-color-palette {margin-block:8px;}
+@media (prefers-reduced-motion:reduce) {
+.sop-sig.sop-inkwell-mixer[data-sg-kind] * {transition:none!important;animation:none!important;}
+}
+@media (forced-colors:active) {
+.sop-sig.sop-inkwell-mixer[data-sg-kind] :is([data-exact=true],[aria-pressed=true],[data-selected=true]) {outline:2px solid Highlight;outline-offset:-2px;}
+}

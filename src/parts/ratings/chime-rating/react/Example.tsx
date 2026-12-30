@@ -1,7 +1,7 @@
 import React, {useState} from 'react';
 import ChimeRating from './ChimeRating';
 const initial = {
-  "label": "この体験を評価する",
+  "label": "音の余韻",
   "defaultValue": 3,
   "max": 5,
   "clearable": true

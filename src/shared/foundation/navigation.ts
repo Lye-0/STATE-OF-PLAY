@@ -1,4 +1,4 @@
-import {createCore,heading,syncHeading,q,escape,svg,asStrings,uniqueId, breadcrumbKeys,makeOverlay,type FoundationConfig,type FoundationOptions,type FoundationController,type FoundationValue} from './core.ts';
+import {badgeScale,createCore,heading,syncHeading,q,escape,svg,asStrings,uniqueId, breadcrumbKeys,makeOverlay,type FoundationConfig,type FoundationOptions,type FoundationController,type FoundationValue} from './core.ts';
 export function pageItems(page:number,total:number):(number|'…')[]{const count=Math.max(1,Math.floor(total)),current=Math.min(count,Math.max(1,Math.floor(page)));if(count<=7)return Array.from({length:count},(_,i)=>i+1);const visible=new Set([1,count,current-1,current,current+1]);if(current<=3)[2,3,4,5].forEach(v=>visible.add(v));if(current>=count-2)[count-4,count-3,count-2,count-1].forEach(v=>visible.add(v));const sorted=[...visible].filter(n=>n>=1&&n<=count).sort((a,b)=>a-b),result:(number|'…')[]=[];sorted.forEach((n,i)=>{if(i&&n-sorted[i-1]>1)result.push('…');result.push(n);});return result;}
 export function renderPagination(o:FoundationOptions):string{return heading(o)+`<nav class="ff-pages" data-pages aria-label="${escape(o.label??'ページ切り替え')}"></nav><div class="ff-page-info" data-page-info></div>`;}
 export function mountPagination(root:HTMLElement,config:FoundationConfig,options:FoundationOptions={}):FoundationController {
@@ -85,6 +85,7 @@ export function mountBadges(root:HTMLElement,config:FoundationConfig,options:Fou
   syncHeading(c);const o=c.options;if(o.items!==itemsRef||reason==='reset'){items=[...(o.items??[])];itemsRef=o.items;}
   c.data=normalize(c.data,o).filter(v=>items.some(i=>i.value===v));
   const retained=new Set(items.map(i=>i.value));for(const[value,row]of rows)if(!retained.has(value)){row.tag.remove();rows.delete(value);}
+  const updateBadge=badgeScale(items);
   let previous:HTMLElement|null=null;
   for(const item of items){
    let row=rows.get(item.value);
@@ -94,7 +95,12 @@ export function mountBadges(root:HTMLElement,config:FoundationConfig,options:Fou
    else if(!o.selectable&&row.input){tag.prepend(copy);row.label!.remove();row.label=null;row.input=null;}
    if(row.input){const input=row.input;input.value=item.value;input.checked=asStrings(c.data).includes(item.value);input.disabled=!!(o.disabled||item.disabled);input.setAttribute('aria-readonly',String(!!o.readOnly));if(o.name)input.name=o.name;else input.removeAttribute('name');}
    const markup=svg(item.icon??'spark')+escape(item.label);if(copy.innerHTML!==markup)copy.innerHTML=markup;
-   if(item.badge){if(!row.badge){row.badge=document.createElement('small');tag.append(row.badge);}row.badge.textContent=item.badge;}else{row.badge?.remove();row.badge=null;}
+   if(item.badge){
+    if(!row.badge){row.badge=document.createElement('small');tag.insertBefore(row.badge,row.remove);}
+    updateBadge(row.badge,item,row.input);
+   }else{
+    row.input?.removeAttribute('aria-describedby');row.badge?.remove();row.badge=null;
+   }
    if(o.removable){if(!row.remove){row.remove=document.createElement('button');row.remove.type='button';row.remove.dataset.tagRemove=item.value;row.remove.innerHTML=svg('close');tag.append(row.remove);}row.remove.setAttribute('aria-label',item.label+' を削除');row.remove.disabled=!!(o.disabled||o.readOnly||item.disabled);}else{row.remove?.remove();row.remove=null;}
    // Keep existing inputs connected on value updates: native focus and label identity survive.
    const next:Element|null=previous?previous.nextElementSibling:body.firstElementChild;if(next!==tag)body.insertBefore(tag,next);previous=tag;

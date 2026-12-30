@@ -1,7 +1,7 @@
 import React, {useState} from 'react';
 import CrescentScoreRating from './CrescentScoreRating';
 const initial = {
-  "label": "この体験を評価する",
+  "label": "夜の明るさ",
   "defaultValue": 3,
   "max": 5,
   "clearable": true

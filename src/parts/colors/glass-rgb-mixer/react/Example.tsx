@@ -1,15 +1,15 @@
 import React, {useState} from 'react';
 import GlassRgbMixer from './GlassRgbMixer';
 const initial = {
-  "label": "Color study",
-  "defaultValue": "#A5BCE0",
+  "label": "ガラスの透過色",
+  "defaultValue": "#64A3FF",
   "palette": [
-    "#A5BCE0",
-    "#BCACCF",
-    "#E0B494",
-    "#B8CCAE",
-    "#E5DBBF",
-    "#26394B"
+    "#64A3FF",
+    "#AF82F2",
+    "#FF628B",
+    "#242830",
+    "#C6FE47",
+    "#7CEBC5"
   ]
 };
-export default function Example() {const [value,setValue]=useState('#A5BCE0');return <GlassRgbMixer {...initial} value={value} onValueChange={setValue} />;}
+export default function Example() {const [value,setValue]=useState('#64A3FF');return <GlassRgbMixer {...initial} value={value} onValueChange={setValue} />;}

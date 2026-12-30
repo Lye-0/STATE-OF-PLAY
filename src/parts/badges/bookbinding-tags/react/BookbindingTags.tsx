@@ -43,7 +43,7 @@ const config: FoundationConfig = {
   ]
 };
 export type BookbindingTagsProps = FoundationProps;
-/** 索引の耳を揃え、選んだ紙に朱の見出しを挟む。 */
+/** 各章の開始ページを見出しの上に組み、索引紙をめくるように選ぶ。 */
 export default forwardRef<HTMLDivElement, BookbindingTagsProps>(function BookbindingTags(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBadges} mountContent={mountBadges}/>;
 });

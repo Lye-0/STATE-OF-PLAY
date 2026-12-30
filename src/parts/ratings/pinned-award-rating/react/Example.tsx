@@ -1,7 +1,7 @@
 import React, {useState} from 'react';
 import PinnedAwardRating from './PinnedAwardRating';
 const initial = {
-  "label": "この体験を評価する",
+  "label": "受賞候補",
   "defaultValue": 3,
   "max": 5,
   "clearable": true

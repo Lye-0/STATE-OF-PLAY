@@ -14,19 +14,23 @@ const config: FoundationConfig = {
   "items": [
     {
       "value": "design",
-      "label": "北口"
+      "label": "北口",
+      "badge": "9:20"
     },
     {
       "value": "motion",
-      "label": "南口"
+      "label": "南口",
+      "badge": "9:38"
     },
     {
       "value": "ready",
-      "label": "東口"
+      "label": "東口",
+      "badge": "9:50"
     },
     {
       "value": "review",
-      "label": "西口"
+      "label": "西口",
+      "badge": "10:12"
     }
   ]
 };

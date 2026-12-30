@@ -1,15 +1,15 @@
 import React, {useState} from 'react';
 import TintContactSheet from './TintContactSheet';
 const initial = {
-  "label": "Color study",
-  "defaultValue": "#A5BCE0",
+  "label": "濃淡の比較",
+  "defaultValue": "#C9BFBA",
   "palette": [
-    "#A5BCE0",
-    "#BCACCF",
-    "#E0B494",
-    "#B8CCAE",
-    "#E5DBBF",
-    "#26394B"
+    "#C9BFBA",
+    "#D8CCC7",
+    "#FCF9F1",
+    "#292D3C",
+    "#555461",
+    "#84808B"
   ]
 };
-export default function Example() {const [value,setValue]=useState('#A5BCE0');return <TintContactSheet {...initial} value={value} onValueChange={setValue} />;}
+export default function Example() {const [value,setValue]=useState('#C9BFBA');return <TintContactSheet {...initial} value={value} onValueChange={setValue} />;}

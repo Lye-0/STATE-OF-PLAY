@@ -1,15 +1,15 @@
 import React, {useState} from 'react';
 import ChromaticOrbit from './ChromaticOrbit';
 const initial = {
-  "label": "Color study",
+  "label": "色相環",
   "defaultValue": "#A5BCE0",
   "palette": [
     "#A5BCE0",
-    "#BCACCF",
-    "#E0B494",
-    "#B8CCAE",
-    "#E5DBBF",
-    "#26394B"
+    "#84BBFF",
+    "#BEE7FC",
+    "#F9F7EF",
+    "#BFC1CF",
+    "#1E2138"
   ]
 };
 export default function Example() {const [value,setValue]=useState('#A5BCE0');return <ChromaticOrbit {...initial} value={value} onValueChange={setValue} />;}

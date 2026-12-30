@@ -1,15 +1,15 @@
 import React, {useState} from 'react';
 import CompactSplitColor from './CompactSplitColor';
 const initial = {
-  "label": "Color study",
-  "defaultValue": "#A5BCE0",
+  "label": "配色の分割",
+  "defaultValue": "#16AC97",
   "palette": [
-    "#A5BCE0",
-    "#BCACCF",
-    "#E0B494",
-    "#B8CCAE",
-    "#E5DBBF",
-    "#26394B"
+    "#16AC97",
+    "#92DBBA",
+    "#C9F3DF",
+    "#EAEBAF",
+    "#F29D61",
+    "#123438"
   ]
 };
-export default function Example() {const [value,setValue]=useState('#A5BCE0');return <CompactSplitColor {...initial} value={value} onValueChange={setValue} />;}
+export default function Example() {const [value,setValue]=useState('#16AC97');return <CompactSplitColor {...initial} value={value} onValueChange={setValue} />;}

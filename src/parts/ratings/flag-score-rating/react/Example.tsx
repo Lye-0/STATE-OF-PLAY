@@ -1,7 +1,7 @@
 import React, {useState} from 'react';
 import FlagScoreRating from './FlagScoreRating';
 const initial = {
-  "label": "この体験を評価する",
+  "label": "チェックポイント",
   "defaultValue": 3,
   "max": 5,
   "clearable": true

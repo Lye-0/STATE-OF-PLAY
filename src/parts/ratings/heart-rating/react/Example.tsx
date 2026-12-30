@@ -1,7 +1,7 @@
 import React, {useState} from 'react';
 import HeartRating from './HeartRating';
 const initial = {
-  "label": "この体験を評価する",
+  "label": "お気に入り度",
   "defaultValue": 3,
   "max": 5,
   "clearable": true

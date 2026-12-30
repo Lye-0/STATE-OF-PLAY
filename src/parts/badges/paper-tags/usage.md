@@ -1,6 +1,6 @@
 # Paper Tags
 
-削除キーに余白を確保した資料リスト。onAction(value)で削除を通知します。controlledではitemsを親から更新してください。
+資料を外す前に添付ページ数を確認できる紙片。onAction(value)で削除を通知します。controlledではitemsを親から更新してください。
 
 ## 組み込み
 

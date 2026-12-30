@@ -2,18 +2,16 @@
 @import "../../../shared/foundation/chip-set.css";
 
 /* 角を切り落とした操作面に加工方法を刻み、下端の線で選択数を示す。 */
-.sop-foundation.sop-chamfered-tag.sop-chamfered-tag[data-foundation] {
-  --paper:#16171b; --ink:#f6f7f9; --muted:#b1b5be; --accent:#b2ff52;
-  --edge:color-mix(in srgb,var(--ink) 20%,var(--paper)); --shade:color-mix(in srgb,var(--ink) 6%,var(--paper)); --wash:color-mix(in srgb,var(--accent) 16%,var(--paper));
-  --ff-base:var(--paper); --ff-ink:var(--ink); --ff-muted:var(--muted); --ff-accent:var(--accent); --ff-line:var(--edge);
-  .ff-heading {font:600 14px/1.4 Arial,sans-serif;letter-spacing:0;margin:0 0 15px}
-  .ff-eyebrow {display:none}
-  width:100%;max-width:var(--width,420px);container-type:inline-size;color:var(--ink);background:var(--paper);border-radius:var(--radius,16px);padding:var(--pad,18px);overflow-wrap:anywhere;
-  --radius:0;--type:monospace;--key:0;
-  .ff-tag {clip-path:polygon(0 0,calc(100% - 11px) 0,100% 11px,100% 100%,0 100%)}
-  .ff-tag label>span:before {display:none}
-  [data-tags-hint]:after {content:"";height:4px;flex:1;background:linear-gradient(to right,var(--accent) calc(100% * var(--portion)),var(--edge) 0)}
-  .ff-tag:has(:focus-visible) {outline-offset:-4px;outline-color:currentColor}
-  @media(prefers-reduced-motion:reduce){*::before,*::after,* {transition:none!important;animation:none!important}}
-  @media(forced-colors:active){:is([aria-current],[data-selected=true]) {outline:2px solid Highlight;outline-offset:-2px}}
+.sop-foundation.sop-chamfered-tag.sop-chamfered-tag[data-foundation] {--paper:#16171b;--ink:#f6f7f9;--muted:#b1b5be;--accent:#b2ff52;--edge:color-mix(in srgb,var(--ink) 20%,var(--paper));--shade:color-mix(in srgb,var(--ink) 6%,var(--paper));--wash:color-mix(in srgb,var(--accent) 16%,var(--paper));--ff-base:var(--paper);--ff-ink:var(--ink);--ff-muted:var(--muted);--ff-accent:var(--accent);--ff-line:var(--edge);width:100%;max-width:var(--width,420px);container-type:inline-size;color:var(--ink);background:var(--paper);border-radius:var(--radius,16px);padding:var(--pad,18px);overflow-wrap:anywhere;--radius:0;--type:monospace;--key:0;}
+.sop-foundation.sop-chamfered-tag.sop-chamfered-tag[data-foundation] .ff-heading {font:600 14px/1.4 Arial,sans-serif;letter-spacing:0;margin:0 0 15px;}
+.sop-foundation.sop-chamfered-tag.sop-chamfered-tag[data-foundation] .ff-eyebrow {display:none;}
+.sop-foundation.sop-chamfered-tag.sop-chamfered-tag[data-foundation] .ff-tag {clip-path:polygon(0 0,calc(100% - 11px) 0,100% 11px,100% 100%,0 100%);}
+.sop-foundation.sop-chamfered-tag.sop-chamfered-tag[data-foundation] .ff-tag label>span:before {display:none;}
+.sop-foundation.sop-chamfered-tag.sop-chamfered-tag[data-foundation] [data-tags-hint]:after {content:"";height:4px;flex:1;background:linear-gradient(to right,var(--accent) calc(100% * var(--portion)),var(--edge) 0);}
+.sop-foundation.sop-chamfered-tag.sop-chamfered-tag[data-foundation] .ff-tag:has(:focus-visible) {outline-offset:-4px;outline-color:currentColor;}
+@media (prefers-reduced-motion:reduce) {
+.sop-foundation.sop-chamfered-tag.sop-chamfered-tag[data-foundation] *::before, .sop-foundation.sop-chamfered-tag.sop-chamfered-tag[data-foundation] *::after, .sop-foundation.sop-chamfered-tag.sop-chamfered-tag[data-foundation] * {transition:none!important;animation:none!important;}
+}
+@media (forced-colors:active) {
+.sop-foundation.sop-chamfered-tag.sop-chamfered-tag[data-foundation] :is([aria-current],[data-selected=true]) {outline:2px solid Highlight;outline-offset:-2px;}
 }
