@@ -23,3 +23,35 @@
 @keyframes sg-once-event{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
 /* Records are readable immediately; motion belongs to the surrounding material. */
 .sop-sig[data-sg-kind=timelines]:not([class*="sop-lgc-"]) .sg-event details[open] .sg-event-body{animation:none!important;transform:none!important;opacity:1}
+
+.sop-sig[data-sg-kind=timelines] :is(.sg-kicker,.sg-event-time,.sg-event-meta){
+  overflow-wrap:anywhere;
+  min-width:0;
+  font-variant-numeric:tabular-nums;
+}
+.sop-sig[data-sg-kind=timelines] .sg-timeline-head{gap:12px}
+.sop-sig[data-sg-kind=timelines] .sg-event summary{
+  min-block-size:44px;
+  outline-offset:-2px;
+  transition:background-color .18s ease-out;
+}
+.sop-sig[data-sg-kind=timelines] summary[aria-disabled=true]{cursor:default}
+@media(hover:hover){
+  .sop-sig[data-sg-kind=timelines] summary:not([aria-disabled=true]):hover{background-color:color-mix(in srgb,currentColor 6%,transparent)}
+}
+.sop-sig[data-sg-kind=timelines] .sg-event-heading{text-wrap:pretty}
+.sop-sig[data-sg-kind=timelines] .sg-event-body p{font-size:13px;line-height:1.75}
+.sop-sig[data-sg-kind=timelines] .sg-event :is(.sg-event-status,.sg-event-meta){font-size:11px}
+.sop-sig[data-sg-kind=timelines] .sg-event .sg-event-time{font-size:12px}
+.sop-sig[data-sg-kind=timelines] .sg-timeline-list{scrollbar-width:thin;scrollbar-color:var(--sg-line) transparent}
+@supports (interpolate-size:allow-keywords) and selector(details::details-content){
+  @media(prefers-reduced-motion:no-preference){
+    .sop-sig[data-sg-kind=timelines]:not([data-sg-paused=true]) details::details-content{
+      interpolate-size:allow-keywords;
+      block-size:0;
+      overflow:clip;
+      transition:block-size .25s cubic-bezier(.2,.68,.3,1),content-visibility .25s allow-discrete;
+    }
+    .sop-sig[data-sg-kind=timelines]:not([data-sg-paused=true]) details[open]::details-content{block-size:auto;overflow-clip-margin:3px}
+  }
+}

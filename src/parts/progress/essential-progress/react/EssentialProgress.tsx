@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "essential-progress",
   "kind": "progress",
   "variant": "essential",
-  "label": "ここまでの歩みを。",
+  "label": "添付資料の送信",
   "description": "",
   "defaultValue": 72,
   "min": 0,

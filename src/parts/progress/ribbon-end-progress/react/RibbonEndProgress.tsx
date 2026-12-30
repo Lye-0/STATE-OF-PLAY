@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "ribbon-end-progress",
   "kind": "progress",
   "variant": "essential",
-  "label": "ここまでの歩みを。",
+  "label": "目標まで",
   "description": "",
   "defaultValue": 72,
   "min": 0,

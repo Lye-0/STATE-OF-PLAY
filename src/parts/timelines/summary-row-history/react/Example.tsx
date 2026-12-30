@@ -1,37 +1,37 @@
 import React, {useState} from 'react';
 import SummaryRowHistory, {type SummaryRowHistoryProps} from './SummaryRowHistory';
 const initial: SummaryRowHistoryProps = {
-  "label": "PROJECT HISTORY / サンプル",
+  "label": "更新概要",
   "defaultExpanded": [
     "review"
   ],
   "items": [
     {
       "id": "idea",
-      "title": "構想をまとめる",
-      "description": "目的と使う場面を整理。小さく試せる形にする。",
+      "title": "下書き",
+      "description": "更新内容を三項目に整理しました。",
       "date": "09.12",
       "dateTime": "2026-09-12",
       "status": "done",
-      "meta": "NOTES / 01"
+      "meta": "第3版・記録"
     },
     {
       "id": "review",
-      "title": "デザインを確かめる",
-      "description": "画面と操作の両方を確認する。\n見た目だけでなく、使った後の感覚まで。",
+      "title": "レビュー",
+      "description": "変更点を担当者が確認しています。",
       "date": "09.18",
       "dateTime": "2026-09-18",
       "status": "active",
-      "meta": "REVIEW / 02"
+      "meta": "第3版"
     },
     {
       "id": "release",
-      "title": "次の人へ届ける",
-      "description": "利用例と必要なファイルを揃えて、公開の準備をする。",
+      "title": "承認",
+      "description": "確認後に次の版として確定します。",
       "date": "09.24",
       "dateTime": "2026-09-24",
       "status": "pending",
-      "meta": "RELEASE / 03"
+      "meta": "第3版・予定"
     }
   ]
 };

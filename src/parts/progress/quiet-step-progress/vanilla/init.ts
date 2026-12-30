@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "quiet-step-progress",
   "kind": "progress",
   "variant": "essential",
-  "label": "ここまでの歩みを。",
+  "label": "導入手順",
   "description": "",
   "defaultValue": 72,
   "min": 0,

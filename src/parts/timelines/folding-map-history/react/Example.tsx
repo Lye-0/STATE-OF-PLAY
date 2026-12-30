@@ -1,37 +1,37 @@
 import React, {useState} from 'react';
 import FoldingMapHistory, {type FoldingMapHistoryProps} from './FoldingMapHistory';
 const initial: FoldingMapHistoryProps = {
-  "label": "PROJECT HISTORY / サンプル",
+  "label": "街歩き",
   "defaultExpanded": [
     "review"
   ],
   "items": [
     {
       "id": "idea",
-      "title": "構想をまとめる",
-      "description": "目的と使う場面を整理。小さく試せる形にする。",
-      "date": "09.12",
-      "dateTime": "2026-09-12",
+      "title": "石橋",
+      "description": "橋のたもとの案内板を出発。",
+      "date": "09:05",
+      "dateTime": "09:05",
       "status": "done",
-      "meta": "NOTES / 01"
+      "meta": "徒歩8分・記録"
     },
     {
       "id": "review",
-      "title": "デザインを確かめる",
-      "description": "画面と操作の両方を確認する。\n見た目だけでなく、使った後の感覚まで。",
-      "date": "09.18",
-      "dateTime": "2026-09-18",
+      "title": "市場広場",
+      "description": "時計塔の足元で左に曲がる。",
+      "date": "09:32",
+      "dateTime": "09:32",
       "status": "active",
-      "meta": "REVIEW / 02"
+      "meta": "徒歩8分"
     },
     {
       "id": "release",
-      "title": "次の人へ届ける",
-      "description": "利用例と必要なファイルを揃えて、公開の準備をする。",
-      "date": "09.24",
-      "dateTime": "2026-09-24",
+      "title": "旧運河",
+      "description": "水門の跡から舟着き場へ向かう。",
+      "date": "10:18",
+      "dateTime": "10:18",
       "status": "pending",
-      "meta": "RELEASE / 03"
+      "meta": "徒歩8分・予定"
     }
   ]
 };

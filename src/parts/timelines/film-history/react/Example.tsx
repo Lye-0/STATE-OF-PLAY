@@ -1,37 +1,37 @@
 import React, {useState} from 'react';
 import FilmHistory, {type FilmHistoryProps} from './FilmHistory';
 const initial: FilmHistoryProps = {
-  "label": "PROJECT HISTORY / サンプル",
+  "label": "編集室",
   "defaultExpanded": [
     "review"
   ],
   "items": [
     {
       "id": "idea",
-      "title": "構想をまとめる",
-      "description": "目的と使う場面を整理。小さく試せる形にする。",
+      "title": "素材を取込",
+      "description": "二台のカメラの時刻を同期しました。",
       "date": "09.12",
       "dateTime": "2026-09-12",
       "status": "done",
-      "meta": "NOTES / 01"
+      "meta": "Reel02・記録"
     },
     {
       "id": "review",
-      "title": "デザインを確かめる",
-      "description": "画面と操作の両方を確認する。\n見た目だけでなく、使った後の感覚まで。",
+      "title": "粗編集",
+      "description": "夜明けのカットを冒頭に移動。",
       "date": "09.18",
       "dateTime": "2026-09-18",
       "status": "active",
-      "meta": "REVIEW / 02"
+      "meta": "Reel02"
     },
     {
       "id": "release",
-      "title": "次の人へ届ける",
-      "description": "利用例と必要なファイルを揃えて、公開の準備をする。",
+      "title": "色調整",
+      "description": "朝と夕方の空の色をシーンごとに補正。",
       "date": "09.24",
       "dateTime": "2026-09-24",
       "status": "pending",
-      "meta": "RELEASE / 03"
+      "meta": "Reel02・予定"
     }
   ]
 };

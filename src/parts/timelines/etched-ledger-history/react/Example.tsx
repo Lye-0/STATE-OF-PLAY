@@ -1,37 +1,37 @@
 import React, {useState} from 'react';
 import EtchedLedgerHistory, {type EtchedLedgerHistoryProps} from './EtchedLedgerHistory';
 const initial: EtchedLedgerHistoryProps = {
-  "label": "PROJECT HISTORY / サンプル",
+  "label": "修理台帳",
   "defaultExpanded": [
     "review"
   ],
   "items": [
     {
       "id": "idea",
-      "title": "構想をまとめる",
-      "description": "目的と使う場面を整理。小さく試せる形にする。",
+      "title": "お預かり",
+      "description": "時計の外装と動作を写真で記録。",
       "date": "09.12",
       "dateTime": "2026-09-12",
       "status": "done",
-      "meta": "NOTES / 01"
+      "meta": "工房A・記録"
     },
     {
       "id": "review",
-      "title": "デザインを確かめる",
-      "description": "画面と操作の両方を確認する。\n見た目だけでなく、使った後の感覚まで。",
+      "title": "部品交換",
+      "description": "摩耗した歯車を同じ規格の新品に交換。",
       "date": "09.18",
       "dateTime": "2026-09-18",
       "status": "active",
-      "meta": "REVIEW / 02"
+      "meta": "工房A"
     },
     {
       "id": "release",
-      "title": "次の人へ届ける",
-      "description": "利用例と必要なファイルを揃えて、公開の準備をする。",
+      "title": "動作検査",
+      "description": "針の進みを一日かけて測定します。",
       "date": "09.24",
       "dateTime": "2026-09-24",
       "status": "pending",
-      "meta": "RELEASE / 03"
+      "meta": "工房A・予定"
     }
   ]
 };

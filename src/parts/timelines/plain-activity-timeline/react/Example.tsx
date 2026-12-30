@@ -1,37 +1,37 @@
 import React, {useState} from 'react';
 import PlainActivityTimeline, {type PlainActivityTimelineProps} from './PlainActivityTimeline';
 const initial: PlainActivityTimelineProps = {
-  "label": "PROJECT HISTORY / サンプル",
+  "label": "チームの更新",
   "defaultExpanded": [
     "review"
   ],
   "items": [
     {
       "id": "idea",
-      "title": "構想をまとめる",
-      "description": "目的と使う場面を整理。小さく試せる形にする。",
+      "title": "課題を作成",
+      "description": "検討事項と背景資料を共有しました。",
       "date": "09.12",
       "dateTime": "2026-09-12",
       "status": "done",
-      "meta": "NOTES / 01"
+      "meta": "設計班・記録"
     },
     {
       "id": "review",
-      "title": "デザインを確かめる",
-      "description": "画面と操作の両方を確認する。\n見た目だけでなく、使った後の感覚まで。",
+      "title": "担当者を変更",
+      "description": "進行役を佐藤さんに変更しました。",
       "date": "09.18",
       "dateTime": "2026-09-18",
       "status": "active",
-      "meta": "REVIEW / 02"
+      "meta": "設計班"
     },
     {
       "id": "release",
-      "title": "次の人へ届ける",
-      "description": "利用例と必要なファイルを揃えて、公開の準備をする。",
+      "title": "作業報告",
+      "description": "検証結果を次の定例会で共有します。",
       "date": "09.24",
       "dateTime": "2026-09-24",
       "status": "pending",
-      "meta": "RELEASE / 03"
+      "meta": "設計班・予定"
     }
   ]
 };

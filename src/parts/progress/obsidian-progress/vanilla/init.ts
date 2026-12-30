@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "obsidian-progress",
   "kind": "progress",
   "variant": "obsidian",
-  "label": "ここまでの歩みを。",
+  "label": "黒曜石の研削",
   "description": "",
   "defaultValue": 72,
   "min": 0,

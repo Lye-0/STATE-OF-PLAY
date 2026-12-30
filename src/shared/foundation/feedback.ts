@@ -1,3 +1,4 @@
+import {progressRange,progressFraction,progressPercent} from './progress-range.ts';
 import {createCore,heading,syncHeading,q,escape,svg,uniqueId,makeOverlay,prepareHintPanel,type FoundationConfig,type FoundationOptions,type FoundationController} from './core.ts';
 import {createToast} from './notice.ts';
 export {renderToast} from './notice.ts';
@@ -47,7 +48,25 @@ export function mountHint(root:HTMLElement,config:FoundationConfig,options:Found
 export function renderProgress(o:FoundationOptions):string {return heading(o)+`<div class="ff-progress-visual"><div class="ff-progress-track" aria-hidden="true"><span class="ff-progress-fill"></span></div><div class="ff-progress-ring" aria-hidden="true"><svg viewBox="0 0 120 120"><circle class="ff-ring-base" cx="60" cy="60" r="51"/><circle class="ff-ring-value" cx="60" cy="60" r="51" pathLength="100"/></svg></div><output class="ff-reading" data-progress-reading>0<small>%</small></output></div><progress data-progress max="100" value="0" class="ff-sr" aria-label="${escape(o.label)}"></progress><div class="ff-process-steps" aria-hidden="true"><span>01 準備</span><span>02 処理</span><span>03 完了</span></div>`;}
 export function mountProgress(root:HTMLElement,config:FoundationConfig,options:FoundationOptions={}):FoundationController {
  const c=createCore(root,config,options,v=>typeof v==='number'&&Number.isFinite(v)?v:0);if(!root.querySelector('[data-progress]'))root.innerHTML=renderProgress(c.options);
- c.sync=()=>{syncHeading(c);const o=c.options,min=o.min??0,max=Math.max(min+0.00001,o.max??100),n=Math.max(min,Math.min(max,Number(c.data))),p=100*(n-min)/(max-min);root.style.setProperty('--ff-progress',String(p));root.dataset.indeterminate=String(!!o.indeterminate);const progress=q<HTMLProgressElement>(root,'[data-progress]');progress.max=max-min;progress.setAttribute('aria-label',o.label??'進捗');if(o.indeterminate)progress.removeAttribute('value');else progress.value=n-min;const text=q(root,'[data-progress-reading]');text.innerHTML=o.indeterminate?'…':`${Math.round(p)}<small>%</small>`;root.querySelectorAll<HTMLElement>('.ff-process-steps span').forEach((step,i)=>step.dataset.active=String(p>=[0,35,100][i]));};c.sync('initial');return c;
+ const progress=q<HTMLProgressElement>(root,'[data-progress]');
+ const text=q(root,'[data-progress-reading]');
+ const steps=root.querySelectorAll<HTMLElement>('.ff-process-steps span');
+ c.sync=()=>{
+  syncHeading(c);
+  const o=c.options,[min,max]=progressRange(o),fraction=progressFraction(c.data,o);
+  root.dataset.indeterminate=String(!!o.indeterminate);
+  root.dataset.complete=String(!o.indeterminate&&fraction===1);
+  root.style.setProperty('--ff-progress',String(o.indeterminate?0:fraction*100));
+  progress.max=max-min;
+  progress.setAttribute('aria-label',o.label??'進捗');
+  if(o.indeterminate)progress.removeAttribute('value');
+  else progress.value=fraction*(max-min);
+  text.innerHTML=o.indeterminate?'…':`${progressPercent(fraction)}<small>%</small>`;
+  steps.forEach((step,i)=>{
+   step.dataset.active=String(!o.indeterminate&&fraction>=[0,.35,1][i]);
+  });
+ };
+ c.sync('initial');return c;
 }
 export function renderLoader(o:FoundationOptions):string {return heading(o)+`<div class="ff-loader-art" aria-hidden="true"><div class="ff-orbit o1"></div><div class="ff-orbit o2"></div><div class="ff-orbit o3"></div><span class="ff-loader-core"></span><div class="ff-loader-bars">${Array.from({length:12},(_,i)=>`<i style="--i:${i}"></i>`).join('')}</div></div><span class="ff-loader-label" role="status" data-loader-label>${escape(o.content??'読み込み中…')}</span>`;}
 export function mountLoader(root:HTMLElement,config:FoundationConfig,options:FoundationOptions={}):FoundationController {const c=createCore(root,config,options);if(!root.querySelector('[data-loader-label]'))root.innerHTML=renderLoader(c.options);c.sync=()=>{syncHeading(c);q(root,'[data-loader-label]').textContent=c.options.content??'読み込み中…';root.setAttribute('aria-busy',String(!c.options.paused));};c.sync('initial');return c;}

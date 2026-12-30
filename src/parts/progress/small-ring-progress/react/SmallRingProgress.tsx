@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "small-ring-progress",
   "kind": "progress",
   "variant": "essential",
-  "label": "ここまでの歩みを。",
+  "label": "受講状況",
   "description": "",
   "defaultValue": 72,
   "min": 0,

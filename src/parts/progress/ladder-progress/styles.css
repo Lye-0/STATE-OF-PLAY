@@ -1,8 +1,33 @@
 @import "../../../shared/foundation/base.css";
-/* Ladder Progress — 小さな横桟の連なりを、進捗の面が順番に通過する。 */
-.sop-foundation.sop-ladder-progress{--ff-accent:#c8c49c;--ff-accent2:#82875a;--ff-base:#30392b;--ff-panel:#3b4830;--ff-line:#9da779}.sop-foundation.sop-ladder-progress .ff-progress-visual{border:0;border-left:3px solid #8f9f67;border-right:3px solid #8f9f67;border-radius:0;background:none;padding:18px 10px}.sop-foundation.sop-ladder-progress .ff-progress-track{height:41px;border:0;border-radius:0;background:repeating-linear-gradient(90deg,#72835a33 0 9%,transparent 9% 10%);position:relative}.sop-foundation.sop-ladder-progress .ff-progress-track:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 9%,#203724 9% 10%)}.sop-foundation.sop-ladder-progress .ff-progress-fill{background:#b4bf80;box-shadow:none}.sop-foundation.sop-ladder-progress .ff-progress-ring{display:none}.sop-foundation.sop-ladder-progress .ff-reading{text-align:center;font:27px Georgia}
-@media(prefers-reduced-motion:reduce){.sop-foundation.sop-ladder-progress,.sop-foundation.sop-ladder-progress *,.sop-foundation.sop-ladder-progress::before,.sop-foundation.sop-ladder-progress::after{animation:none!important;transition:none!important}}
-@media(forced-colors:active){.sop-foundation.sop-ladder-progress{color:CanvasText;background:Canvas;border:1px solid CanvasText;box-shadow:none}.sop-foundation.sop-ladder-progress :is(button,input,a):focus-visible{outline:2px solid Highlight}}
-.sop-foundation.sop-ladder-progress:focus-visible,.sop-foundation.sop-ladder-progress :is(button,input,a):focus-visible{outline:2px solid var(--sop-focus,#b8dacb);outline-offset:4px}
 
-.sop-foundation.sop-ladder-progress[data-sop-paused] *,.sop-foundation.sop-ladder-progress[data-paused=true] *,.sop-foundation.sop-ladder-progress[data-wb-paused=true] *{animation-play-state:paused!important;transition:none!important}
+/* Interaction detail */
+.sop-foundation.sop-ladder-progress[data-foundation][data-variant] {--ff-base:#1a2925;--ff-panel:var(--ff-base);--ff-ink:#f0f4df;--ff-accent:#ddfa90;--ff-accent2:var(--ff-accent);--ff-line:color-mix(in srgb,var(--ff-ink) 18%,transparent);--ff-muted:color-mix(in srgb,var(--ff-ink) 76%,var(--ff-base));color:var(--ff-ink);background:var(--ff-base);padding:18px;container-type:inline-size;}
+.sop-foundation.sop-ladder-progress[data-foundation][data-variant] .ff-heading {font-size:13px;margin:0 0 12px;}
+.sop-foundation.sop-ladder-progress[data-foundation][data-variant] .ff-eyebrow {display:none;}
+.sop-foundation.sop-ladder-progress[data-foundation][data-variant] .ff-process-steps {display:none;font-size:10px;}
+.sop-foundation.sop-ladder-progress[data-foundation][data-variant] .ff-progress-visual {padding:0;border:0;background:none;border-radius:0;}
+.sop-foundation.sop-ladder-progress[data-foundation][data-variant] .ff-progress-track {border:0;margin:0;background:var(--ff-line);border-radius:0;}
+.sop-foundation.sop-ladder-progress[data-foundation][data-variant] .ff-progress-fill {box-shadow:none;background:var(--ff-accent);}
+.sop-foundation.sop-ladder-progress[data-foundation][data-variant] .ff-reading {font:500 26px/1.15 var(--ff-mono);color:var(--ff-ink);}
+.sop-foundation.sop-ladder-progress[data-foundation][data-variant] .ff-reading small {font:12px var(--ff-mono);letter-spacing:0;margin-inline-start:3px;}
+.sop-foundation.sop-ladder-progress[data-foundation][data-variant] .ff-progress-visual {display:flex;justify-content:space-between;align-items:end;padding:12px 10px;isolation:isolate;background:radial-gradient(circle at 78% 22%,#f6e5b8 0 12px,transparent 12.5px),linear-gradient(#263c38,#668070);border-bottom:1px solid var(--ff-line);}
+.sop-foundation.sop-ladder-progress[data-foundation][data-variant] .ff-progress-track {height:144px;width:50px;mask:repeating-linear-gradient(to top,#000 0 5px,transparent 5px 9px);position:relative;}
+.sop-foundation.sop-ladder-progress[data-foundation][data-variant] .ff-progress-fill {position:absolute;bottom:0;width:100%;height:calc(var(--ff-progress)*1%);transition:height .55s cubic-bezier(.18,.76,.26,1);}
+.sop-foundation.sop-ladder-progress[data-foundation][data-variant] .ff-reading {font:italic clamp(30px,16cqi,54px) Georgia;}
+@media (prefers-reduced-motion:reduce) {
+.sop-foundation.sop-ladder-progress[data-foundation][data-variant] * {transition:none!important;animation:none!important;}
+}
+@media (forced-colors:active) {
+.sop-foundation.sop-ladder-progress[data-foundation][data-variant] .ff-progress-fill {outline:2px solid Highlight;outline-offset:-2px;}
+}
+.sop-foundation.sop-ladder-progress .ff-progress-visual::before,
+.sop-foundation.sop-ladder-progress[data-indeterminate=false] .ff-progress-visual::after{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(112deg,#688577 40%,#455f53 40%);
+  clip-path:polygon(0 58%,14% 44%,24% 56%,41% 18%,52% 38%,57% 35%,64% 49%,84% 33%,100% 53%,100% 100%,0 100%);
+}
+.sop-foundation.sop-ladder-progress[data-indeterminate=false] .ff-progress-visual::after{
+  background:linear-gradient(#304c41,#142720);
+  clip-path:polygon(0 50%,17% 60%,22% 58%,43% 75%,62% 52%,69% 57%,100% 35%,100% 100%,0 100%);
+}
+.sop-foundation.sop-ladder-progress .ff-progress-visual .ff-progress-track{background:#18241c69}

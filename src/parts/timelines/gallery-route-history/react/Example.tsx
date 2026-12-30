@@ -1,37 +1,37 @@
 import React, {useState} from 'react';
 import GalleryRouteHistory, {type GalleryRouteHistoryProps} from './GalleryRouteHistory';
 const initial: GalleryRouteHistoryProps = {
-  "label": "PROJECT HISTORY / サンプル",
+  "label": "企画展示",
   "defaultExpanded": [
     "review"
   ],
   "items": [
     {
       "id": "idea",
-      "title": "構想をまとめる",
-      "description": "目的と使う場面を整理。小さく試せる形にする。",
-      "date": "09.12",
-      "dateTime": "2026-09-12",
+      "title": "序室",
+      "description": "作家の手帳と制作当時の映像を紹介。",
+      "date": "09:05",
+      "dateTime": "09:05",
       "status": "done",
-      "meta": "NOTES / 01"
+      "meta": "展示室B・記録"
     },
     {
       "id": "review",
-      "title": "デザインを確かめる",
-      "description": "画面と操作の両方を確認する。\n見た目だけでなく、使った後の感覚まで。",
-      "date": "09.18",
-      "dateTime": "2026-09-18",
+      "title": "光の部屋",
+      "description": "薄い膜を通した自然光のインスタレーション。",
+      "date": "09:32",
+      "dateTime": "09:32",
       "status": "active",
-      "meta": "REVIEW / 02"
+      "meta": "展示室B"
     },
     {
       "id": "release",
-      "title": "次の人へ届ける",
-      "description": "利用例と必要なファイルを揃えて、公開の準備をする。",
-      "date": "09.24",
-      "dateTime": "2026-09-24",
+      "title": "中庭",
+      "description": "外光の下で屋外彫刻を鑑賞できます。",
+      "date": "10:18",
+      "dateTime": "10:18",
       "status": "pending",
-      "meta": "RELEASE / 03"
+      "meta": "展示室B・予定"
     }
   ]
 };

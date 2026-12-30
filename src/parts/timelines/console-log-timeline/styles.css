@@ -1,60 +1,26 @@
 @import "../../../shared/signature/timeline.css";
-/* 日時とログ本文を浅い表示窓へ収め、接点と桁の揃いで順序を示すタイムライン。 */
-.sop-sig.sop-console-log-timeline.sop-console-log-timeline{--paper:#e8eff5;--ink:#334b63;--muted:#50677f;--accent:#7797b8;--edge:#a9bdd1;background:transparent;--sg-bg:var(--paper);--sg-ink:var(--ink);--sg-muted:var(--muted);--sg-a:var(--accent);--sg-line:var(--edge);width:100%;max-width:100%;min-width:0;color:var(--ink);background:var(--paper);color-scheme:light;container-type:inline-size;isolation:isolate;overflow-wrap:anywhere;font:13px/1.65 Arial,"Yu Gothic",sans-serif}
-.sop-sig.sop-console-log-timeline.sop-console-log-timeline *{box-sizing:border-box}
-.sop-sig.sop-console-log-timeline.sop-console-log-timeline .sg-timeline{padding:16px;background:none;border:0;min-width:0}
-.sop-sig.sop-console-log-timeline.sop-console-log-timeline .sg-timeline-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 0 10px;margin:0 0 14px;border-bottom:1px solid color-mix(in srgb,var(--edge),transparent 45%);min-width:0}
-.sop-sig.sop-console-log-timeline.sop-console-log-timeline .sg-kicker,.sop-sig.sop-console-log-timeline.sop-console-log-timeline .sg-timeline-count{font:10px/1.5 ui-monospace,monospace;letter-spacing:.04em;color:var(--muted);overflow-wrap:anywhere}
-.sop-sig.sop-console-log-timeline.sop-console-log-timeline .sg-timeline-list{position:relative;display:flex;flex-direction:column;gap:0;list-style:none;padding:0;margin:0;min-width:0}
-.sop-sig.sop-console-log-timeline.sop-console-log-timeline .sg-event{position:relative;isolation:isolate;display:grid;grid-template-columns:50px minmax(0,1fr);gap:12px;padding:0 0 16px;min-width:0;margin:0;background:none;border:0}
-.sop-sig.sop-console-log-timeline.sop-console-log-timeline .sg-event:last-child{padding-bottom:0}
-.sop-sig.sop-console-log-timeline.sop-console-log-timeline .sg-event-time{position:relative;align-self:start;min-width:0;max-width:100%;width:auto;padding:8px 0;background:none;color:var(--ink);font:12px/1.6 ui-monospace,monospace;writing-mode:horizontal-tb;clip-path:none;transform:none;white-space:normal}
-.sop-sig.sop-console-log-timeline.sop-console-log-timeline .sg-event-main{position:relative;isolation:isolate;min-width:0;margin:0;padding:0;background:none;border:0;min-height:0}
-.sop-sig.sop-console-log-timeline.sop-console-log-timeline .sg-event-main::before,.sop-sig.sop-console-log-timeline.sop-console-log-timeline .sg-event-main::after,.sop-sig.sop-console-log-timeline.sop-console-log-timeline .sg-event-time::before,.sop-sig.sop-console-log-timeline.sop-console-log-timeline .sg-event-time::after{content:"";display:none;position:absolute;pointer-events:none;z-index:-1}
-.sop-sig.sop-console-log-timeline.sop-console-log-timeline summary{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 20px;align-items:center;gap:2px 10px;min-width:0;min-height:44px;padding:5px 0;background:none;border:0;list-style:none;cursor:pointer;transform:none}
-.sop-sig.sop-console-log-timeline.sop-console-log-timeline summary::-webkit-details-marker{display:none}
-.sop-sig.sop-console-log-timeline.sop-console-log-timeline .sg-event-heading{grid-column:1;grid-row:1;min-width:0;font:600 14px/1.6 Arial,"Yu Gothic",sans-serif;color:var(--ink);overflow-wrap:anywhere}
-.sop-sig.sop-console-log-timeline.sop-console-log-timeline .sg-event-status{grid-column:1;grid-row:2;min-width:0;font:11px/1.6 Arial,"Yu Gothic",sans-serif;color:var(--muted);width:max-content;max-width:100%;padding:0;border:0;background:none;white-space:normal}
-.sop-sig.sop-console-log-timeline.sop-console-log-timeline .sg-event[data-status=active] .sg-event-status{color:var(--ink);font-weight:600}
-.sop-sig.sop-console-log-timeline.sop-console-log-timeline .sg-event-chevron{grid-column:2;grid-row:1/3;align-self:center;width:20px;font:19px/1 Arial;color:var(--ink);transition:transform .18s;transform:none}
-.sop-sig.sop-console-log-timeline.sop-console-log-timeline details[open] .sg-event-chevron{transform:rotate(45deg)}
-.sop-sig.sop-console-log-timeline.sop-console-log-timeline .sg-event-body{min-width:0;padding:7px 0 10px;border:0;background:none;animation:none;transform:none;opacity:1}
-.sop-sig.sop-console-log-timeline.sop-console-log-timeline .sg-event-body p{margin:0;font:13px/1.8 Arial,"Yu Gothic",sans-serif;white-space:pre-line;overflow-wrap:anywhere;color:var(--ink)}
-.sop-sig.sop-console-log-timeline.sop-console-log-timeline .sg-event-meta{display:block;margin:8px 0 0;font:10px/1.6 ui-monospace,monospace;color:var(--muted);overflow-wrap:anywhere}
-.sop-sig.sop-console-log-timeline.sop-console-log-timeline .sg-event-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;max-width:100%;font:12px/1.6 Arial,"Yu Gothic",sans-serif;color:var(--ink);padding:4px 0;overflow-wrap:anywhere}
-.sop-sig.sop-console-log-timeline.sop-console-log-timeline .sg-event-route{position:absolute;inset-inline-start:0;top:15px;bottom:-16px;width:10px;pointer-events:none;z-index:-1}
-.sop-sig.sop-console-log-timeline.sop-console-log-timeline .sg-event-route::after{content:"";position:absolute;inset-inline-start:4px;top:0;bottom:0;border:0;border-inline-start:1px solid var(--edge)}
-.sop-sig.sop-console-log-timeline.sop-console-log-timeline .sg-event-route i{position:absolute;inset-inline-start:1px;top:-3px;width:7px;height:7px;border:1px solid var(--accent);border-radius:50%;background:var(--paper);animation:none;transform:none}
-.sop-sig.sop-console-log-timeline.sop-console-log-timeline .sg-event-route b{display:none}
-.sop-sig.sop-console-log-timeline.sop-console-log-timeline .sg-event[data-status=done] .sg-event-route i{background:var(--accent)}
-.sop-sig.sop-console-log-timeline.sop-console-log-timeline .sg-event[data-status=active] .sg-event-route i{background:var(--paper);border-width:2px;outline:0}
-.sop-sig.sop-console-log-timeline.sop-console-log-timeline .sg-event:last-child .sg-event-route::after{display:none}
-.sop-sig.sop-console-log-timeline.sop-console-log-timeline summary[aria-disabled=true]{cursor:default;opacity:.6}
-.sop-sig.sop-console-log-timeline.sop-console-log-timeline :is(summary,a,[tabindex]):focus-visible{outline:2px solid #2878c7;outline-offset:4px}
-.sop-sig.sop-console-log-timeline.sop-console-log-timeline [hidden]{display:none!important}
-.sop-sig.sop-console-log-timeline.sop-console-log-timeline .sg-event{grid-template-columns:42px minmax(0,1fr);gap:8px;padding-inline-start:10px}
-.sop-sig.sop-console-log-timeline.sop-console-log-timeline .sg-event-route{inset-inline-start:0;width:5px}
-.sop-sig.sop-console-log-timeline.sop-console-log-timeline .sg-event-route i{width:4px;height:4px;border-radius:0;inset-inline-start:0}
-.sop-sig.sop-console-log-timeline.sop-console-log-timeline .sg-event-route::after{inset-inline-start:1px}
-.sop-sig.sop-console-log-timeline.sop-console-log-timeline .sg-event-time{font-size:11px}
-.sop-sig.sop-console-log-timeline.sop-console-log-timeline .sg-event-main{padding-inline:9px;background:#f6fbfd;border:1px solid #c7dbe4;box-shadow:0 1px 0 #a3c2d0}
-.sop-sig.sop-console-log-timeline.sop-console-log-timeline .sg-event-heading{font-size:13px}
-.sop-sig.sop-console-log-timeline.sop-console-log-timeline .sg-event-body{border-top:1px dashed #c2d5de}
-@media(prefers-reduced-motion:reduce){.sop-sig.sop-console-log-timeline.sop-console-log-timeline *,.sop-sig.sop-console-log-timeline.sop-console-log-timeline *::before,.sop-sig.sop-console-log-timeline.sop-console-log-timeline *::after{animation:none!important;transition:none!important}}
-@media(forced-colors:active){.sop-sig.sop-console-log-timeline.sop-console-log-timeline{--paper:Canvas!important;--ink:CanvasText!important;--muted:CanvasText!important;--accent:Highlight!important;--edge:ButtonText!important}.sop-sig.sop-console-log-timeline.sop-console-log-timeline .sg-event-main::before,.sop-sig.sop-console-log-timeline.sop-console-log-timeline .sg-event-main::after,.sop-sig.sop-console-log-timeline.sop-console-log-timeline .sg-event-time::before,.sop-sig.sop-console-log-timeline.sop-console-log-timeline .sg-event-time::after{display:none!important}.sop-sig.sop-console-log-timeline.sop-console-log-timeline .sg-event-main,.sop-sig.sop-console-log-timeline.sop-console-log-timeline .sg-event-time,.sop-sig.sop-console-log-timeline.sop-console-log-timeline summary,.sop-sig.sop-console-log-timeline.sop-console-log-timeline .sg-event-status,.sop-sig.sop-console-log-timeline.sop-console-log-timeline .sg-event-body{background:Canvas!important;color:CanvasText!important;box-shadow:none!important;border-color:ButtonText!important}.sop-sig.sop-console-log-timeline.sop-console-log-timeline .sg-event-route i{border-color:ButtonText!important;forced-color-adjust:auto}.sop-sig.sop-console-log-timeline.sop-console-log-timeline :is(summary,a,[tabindex]):focus-visible{outline-color:Highlight!important}}
 
-/* Small material support */
-.sop-sig.sop-console-log-timeline.sop-console-log-timeline .sg-timeline-list{padding-inline-start:12px;border-inline-start:2px solid #b4cbd6}
-.sop-sig.sop-console-log-timeline.sop-console-log-timeline .sg-event{padding-inline-start:0;grid-template-columns:42px minmax(0,1fr);gap:8px}
-.sop-sig.sop-console-log-timeline.sop-console-log-timeline .sg-event-route{inset-inline-start:-15px;width:6px;top:12px}
-.sop-sig.sop-console-log-timeline.sop-console-log-timeline .sg-event-route::after{inset-inline-start:2px;border-inline-start:1px solid #94b2c3}
-.sop-sig.sop-console-log-timeline.sop-console-log-timeline .sg-event-route i{width:6px;height:6px;border-radius:0;border-color:#7ea0b3}
-.sop-sig.sop-console-log-timeline.sop-console-log-timeline .sg-event-time{padding:5px 3px;background:#d8e8ef;border-block:1px solid #bdd2df;font-size:11px;box-shadow:0 2px 0 #a4c0cf}
-.sop-sig.sop-console-log-timeline.sop-console-log-timeline .sg-event-time::before{display:block;inset-inline-start:-12px;top:9px;width:12px;height:2px;background:#9dbbc9}
-.sop-sig.sop-console-log-timeline.sop-console-log-timeline .sg-event-main{padding:0 8px;background:#f4fafc;border:0;border-top:2px solid #bdcfd9;box-shadow:0 1px 0 #a8c2cf}
-.sop-sig.sop-console-log-timeline.sop-console-log-timeline .sg-event-main::before{display:block;inset-inline-start:-8px;top:-2px;width:8px;height:6px;border-top:2px solid #bdcfd9;border-inline-start:1px solid #a8c2cf}
-.sop-sig.sop-console-log-timeline.sop-console-log-timeline .sg-event[data-status=active] .sg-event-time{border-block-color:#7497aa;box-shadow:0 2px 0 #7497aa}
-.sop-sig.sop-console-log-timeline.sop-console-log-timeline .sg-event[data-status=active] .sg-event-main{border-top-color:#8aabba}
-.sop-sig.sop-console-log-timeline.sop-console-log-timeline .sg-event-meta{font-variant-numeric:tabular-nums;letter-spacing:.03em}
-
-.sop-sig.sop-console-log-timeline.sop-console-log-timeline .sg-event details[open] .sg-event-body{animation:none;transform:none;opacity:1}
+/* Interaction detail */
+.sop-sig.sop-console-log-timeline[data-sg-kind] {--sg-bg:#101916;--sg-ink:#edffef;--sg-a:#8bffbd;--sg-muted:#a2bdab;--sg-line:color-mix(in srgb,var(--sg-ink) 20%,transparent);--sg-soft:color-mix(in srgb,var(--sg-a) 10%,transparent);background:var(--sg-bg);color:var(--sg-ink);container-type:inline-size;}
+.sop-sig.sop-console-log-timeline[data-sg-kind] .sg-timeline {padding:18px;}
+.sop-sig.sop-console-log-timeline[data-sg-kind] .sg-event {grid-template-columns:50px minmax(0,1fr);padding-bottom:12px;gap:10px;}
+.sop-sig.sop-console-log-timeline[data-sg-kind] .sg-event-route {top:22px;bottom:-22px;}
+.sop-sig.sop-console-log-timeline[data-sg-kind] .sg-event .sg-event-time {padding-top:13px;font:12px/1.5 ui-monospace,monospace;}
+.sop-sig.sop-console-log-timeline[data-sg-kind] .sg-event-heading {font-size:14px;font-weight:600;}
+.sop-sig.sop-console-log-timeline[data-sg-kind] .sg-kicker {font-size:12px;letter-spacing:.08em;}
+.sop-sig.sop-console-log-timeline[data-sg-kind] .sg-event-meta {color:var(--sg-a);}
+.sop-sig.sop-console-log-timeline[data-sg-kind] .sg-timeline {font-family:ui-monospace,monospace;background:linear-gradient(90deg,var(--sg-soft) 42px,transparent 42px);}
+.sop-sig.sop-console-log-timeline[data-sg-kind] .sg-event {grid-template-columns:1fr 42px;padding-left:36px;gap:4px;}
+.sop-sig.sop-console-log-timeline[data-sg-kind] .sg-event-time {grid-area:1/2;text-align:right;}
+.sop-sig.sop-console-log-timeline[data-sg-kind] .sg-event-route i {border-radius:1px;width:9px;height:9px;}
+.sop-sig.sop-console-log-timeline[data-sg-kind] .sg-event-status {position:absolute;clip-path:inset(100%);}
+.sop-sig.sop-console-log-timeline[data-sg-kind] .sg-event-body {border-left:2px solid var(--sg-a);padding:4px 10px;background:var(--sg-soft);}
+.sop-sig.sop-console-log-timeline[data-sg-kind] .sg-event-meta {font-family:inherit;}
+.sop-sig.sop-console-log-timeline[data-sg-kind] .sg-event[data-status=active] .sg-event-heading:after {content:"";display:inline-block;width:7px;height:1em;background:var(--sg-a);margin-left:6px;vertical-align:middle;transition:transform .24s;transform-origin:bottom;}
+.sop-sig.sop-console-log-timeline[data-sg-kind] .sg-event:has([open]) .sg-event-heading:after {transform:scaleY(.2);}
+@media (prefers-reduced-motion:reduce) {
+.sop-sig.sop-console-log-timeline[data-sg-kind] * {transition:none!important;animation:none!important;}
+}
+@media (forced-colors:active) {
+.sop-sig.sop-console-log-timeline[data-sg-kind] summary:focus-visible {outline:2px solid Highlight;outline-offset:-2px;}
+}

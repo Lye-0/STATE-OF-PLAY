@@ -366,3 +366,32 @@
 /* Keep the native radio over the visible label, including its empty space. */
 .sop-foundation[data-foundation=radios] .ff-choice input[type=radio]{inset:0;position:absolute;width:100%;height:100%;margin:0;opacity:0;cursor:inherit;z-index:4}
 .sop-foundation[data-foundation=radios] .ff-choice-copy{overflow-wrap:anywhere}
+
+/* A measuring state must never show a previous value or a completed stage. */
+.sop-foundation[data-foundation=progress] .ff-heading .ff-eyebrow{display:none}
+.sop-foundation[data-foundation=progress] [data-ff-label]{min-width:0;overflow-wrap:anywhere;text-wrap:pretty}
+.sop-foundation[data-foundation=progress] [data-progress-reading]{font-variant-numeric:tabular-nums;white-space:nowrap}
+.sop-foundation[data-foundation=progress] .ff-process-steps{font-size:10px;gap:4px}
+.sop-foundation[data-foundation=progress][data-indeterminate=true] :is(.ff-process-steps,.ff-progress-track,.ff-progress-ring,.ct-meter-scene){visibility:hidden}
+.sop-foundation[data-foundation=progress][data-indeterminate=true] .ff-progress-visual::after{
+  content:"";position:absolute;inset:auto 10% 1px;height:3px;
+  background:repeating-linear-gradient(90deg,currentColor 0 2px,transparent 2px 9px);
+}
+.sop-foundation[data-foundation=progress][data-complete=true] .ff-process-steps span:last-child{font-weight:bold}
+.sop-foundation[data-foundation=progress] .ff-process-steps span:last-child::before{content:"✓ ";opacity:0;transition:opacity .2s}
+.sop-foundation[data-foundation=progress][data-complete=true] .ff-process-steps span:last-child::before{opacity:1}
+.sop-foundation[data-foundation=progress][data-indeterminate=true] .ct-progress-stage::after{
+  content:"";position:absolute;inset:50% 10% auto;height:12px;
+  background:repeating-linear-gradient(90deg,currentColor 0 2px,transparent 2px 9px);
+  mask:linear-gradient(90deg,transparent,currentColor,transparent);
+}
+@media(prefers-reduced-motion:no-preference){
+  .sop-foundation[data-foundation=progress][data-indeterminate=true]:not([data-paused=true],[data-sop-paused]) :is(.ct-progress-stage,.ff-progress-visual)::after{
+    animation:sop-meter-wait .72s linear infinite;
+  }
+}
+@keyframes sop-meter-wait{to{background-position:9px 0}}
+@media(forced-colors:active){
+  .sop-foundation[data-foundation=progress] .ff-progress-ring circle{stroke:CanvasText}
+  .sop-foundation[data-foundation=progress] .ff-progress-ring .ff-ring-value{stroke:Highlight}
+}

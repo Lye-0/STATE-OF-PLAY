@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "segmented-ruler-progress",
   "kind": "progress",
   "variant": "essential",
-  "label": "ここまでの歩みを。",
+  "label": "寸法の測定",
   "description": "",
   "defaultValue": 72,
   "min": 0,

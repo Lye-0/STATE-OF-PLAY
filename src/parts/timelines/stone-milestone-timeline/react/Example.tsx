@@ -1,37 +1,37 @@
 import React, {useState} from 'react';
 import StoneMilestoneTimeline, {type StoneMilestoneTimelineProps} from './StoneMilestoneTimeline';
 const initial: StoneMilestoneTimelineProps = {
-  "label": "PROJECT HISTORY / サンプル",
+  "label": "石畳の復元",
   "defaultExpanded": [
     "review"
   ],
   "items": [
     {
       "id": "idea",
-      "title": "構想をまとめる",
-      "description": "目的と使う場面を整理。小さく試せる形にする。",
+      "title": "石材を回収",
+      "description": "敷石に番号を付けて取り外しました。",
       "date": "09.12",
       "dateTime": "2026-09-12",
       "status": "done",
-      "meta": "NOTES / 01"
+      "meta": "南門前・記録"
     },
     {
       "id": "review",
-      "title": "デザインを確かめる",
-      "description": "画面と操作の両方を確認する。\n見た目だけでなく、使った後の感覚まで。",
+      "title": "敷き直し",
+      "description": "旧道の傾斜に沿って石を戻す。",
       "date": "09.18",
       "dateTime": "2026-09-18",
       "status": "active",
-      "meta": "REVIEW / 02"
+      "meta": "南門前"
     },
     {
       "id": "release",
-      "title": "次の人へ届ける",
-      "description": "利用例と必要なファイルを揃えて、公開の準備をする。",
+      "title": "通行再開",
+      "description": "目地が安定してから柵を撤去します。",
       "date": "09.24",
       "dateTime": "2026-09-24",
       "status": "pending",
-      "meta": "RELEASE / 03"
+      "meta": "南門前・予定"
     }
   ]
 };

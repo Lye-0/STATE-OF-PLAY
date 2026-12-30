@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "warm-reading-progress",
   "kind": "progress",
   "variant": "essential",
-  "label": "ここまでの歩みを。",
+  "label": "章の読了率",
   "description": "",
   "defaultValue": 72,
   "min": 0,

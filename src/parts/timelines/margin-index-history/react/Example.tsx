@@ -1,37 +1,37 @@
 import React, {useState} from 'react';
 import MarginIndexHistory, {type MarginIndexHistoryProps} from './MarginIndexHistory';
 const initial: MarginIndexHistoryProps = {
-  "label": "PROJECT HISTORY / サンプル",
+  "label": "校正履歴",
   "defaultExpanded": [
     "review"
   ],
   "items": [
     {
       "id": "idea",
-      "title": "構想をまとめる",
-      "description": "目的と使う場面を整理。小さく試せる形にする。",
+      "title": "素読み",
+      "description": "固有名詞の表記ゆれを修正。",
       "date": "09.12",
       "dateTime": "2026-09-12",
       "status": "done",
-      "meta": "NOTES / 01"
+      "meta": "二校・記録"
     },
     {
       "id": "review",
-      "title": "デザインを確かめる",
-      "description": "画面と操作の両方を確認する。\n見た目だけでなく、使った後の感覚まで。",
+      "title": "赤字照合",
+      "description": "図表の参照先を本文と突き合わせる。",
       "date": "09.18",
       "dateTime": "2026-09-18",
       "status": "active",
-      "meta": "REVIEW / 02"
+      "meta": "二校"
     },
     {
       "id": "release",
-      "title": "次の人へ届ける",
-      "description": "利用例と必要なファイルを揃えて、公開の準備をする。",
+      "title": "責了",
+      "description": "著者の最終確認後に印刷所へ渡す。",
       "date": "09.24",
       "dateTime": "2026-09-24",
       "status": "pending",
-      "meta": "RELEASE / 03"
+      "meta": "二校・予定"
     }
   ]
 };

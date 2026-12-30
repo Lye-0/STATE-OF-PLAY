@@ -57,6 +57,7 @@ export function lifecycle(root: HTMLElement) {
     const paused = manual || !visible || document.hidden || query.matches;
     root.style.setProperty('--sg-play', paused ? 'paused' : 'running');
     root.dataset.sgReduced = String(query.matches);
+    if(root.dataset.sgKind==='timelines')root.dataset.sgPaused=String(paused);
   }
   const observer = typeof IntersectionObserver === 'function' ? new IntersectionObserver(entries => { visible = entries[0]?.isIntersecting ?? true; sync(); }) : undefined;
   observer?.observe(root);

@@ -1,26 +1,26 @@
 @import "../../../shared/signature/timeline.css";
-/* 大きな時刻の印と小さな状態文字を分離し、日付を軸に記録を読む。 */
-.sop-sig.sop-dialmark-history{--sg-a:#884d37;--sg-line:#c7b59d;--sg-bg:#f3ede2;--sg-muted:#884d37}.sop-sig.sop-dialmark-history .sg-timeline{padding:21px 10px;background:#f3ede2;border-top:1px solid #884d37}.sop-sig.sop-dialmark-history .sg-event{grid-template-columns:61px 1fr;gap:17px;padding-left:0;padding-bottom:28px}.sop-sig.sop-dialmark-history .sg-event-route{display:none}.sop-sig.sop-dialmark-history .sg-event-time{font:18px Georgia;border:1px solid #c7b59d;border-radius:50%;width:59px;height:59px;display:grid;place-items:center;padding:0;background:#e9e0d1}.sop-sig.sop-dialmark-history .sg-event-main{border-left:1px solid #c7b59d;padding-left:13px}.sop-sig.sop-dialmark-history .sg-event[data-status=active] .sg-event-time{background:#c7b59d;color:#f3ede2;border-color:#884d37}
-@media(prefers-reduced-motion:reduce){.sop-sig.sop-dialmark-history,.sop-sig.sop-dialmark-history *,.sop-sig.sop-dialmark-history::before,.sop-sig.sop-dialmark-history::after{animation:none!important;transition:none!important}}
-@media(forced-colors:active){.sop-sig.sop-dialmark-history{color:CanvasText;background:Canvas;border:1px solid CanvasText;box-shadow:none}.sop-sig.sop-dialmark-history :is(button,input,a):focus-visible{outline:2px solid Highlight}}
-.sop-sig.sop-dialmark-history:focus-visible,.sop-sig.sop-dialmark-history :is(button,input,a):focus-visible{outline:2px solid var(--sop-focus,#3a322c);outline-offset:4px}
 
-.sop-sig.sop-dialmark-history[data-sop-paused] *,.sop-sig.sop-dialmark-history[data-paused=true] *,.sop-sig.sop-dialmark-history[data-wb-paused=true] *{animation-play-state:paused!important;transition:none!important}
-.sop-sig.sop-dialmark-history *{animation-play-state:var(--sg-play,running)!important}
-
-/* 暗い面を生成りへ変え、日付をインク色の円盤として際立たせる。 */
-.sop-sig.sop-dialmark-history{--sg-bg:#f3ede2;--sg-ink:#3a322c;--sg-muted:#75604f;--sg-line:#c7b59d;--sg-a:#884d37;--sg-soft:#e9e0d1;color:#3a322c;color-scheme:light;}
-.sop-sig.sop-dialmark-history .sg-timeline{padding:24px 18px;border:0} .sop-sig.sop-dialmark-history .sg-event-time{background:#eee2d0;border:1px solid #bca082;box-shadow:inset 0 0 0 4px #f3ede2;color:#79573a} .sop-sig.sop-dialmark-history .sg-event[data-status=active] .sg-event-time{background:#413931;color:#f8eddb;border-color:#413931;box-shadow:inset 0 0 0 4px #635242} .sop-sig.sop-dialmark-history .sg-event-main{border-left-color:#c7b59d}
-.sop-sig.sop-dialmark-history .sg-loaded-content{background:#f3ede2;color:#3a322c}
-@media(forced-colors:active){.sop-sig.sop-dialmark-history{color:CanvasText;--sg-ink:CanvasText;--sg-muted:CanvasText;--sg-line:CanvasText;--sg-bg:Canvas;--sg-base:Canvas;--sg-panel:Canvas;--sg-surface:Canvas;--sg-a:Highlight;background:Canvas}.sop-sig.sop-dialmark-history :is(button,input,a):focus-visible{outline:2px solid Highlight}}
-
-/* Information density without moving the text or the control. */
-.sop-sig.sop-dialmark-history.sop-dialmark-history.sop-dialmark-history .sg-timeline{padding:16px 12px}
-.sop-sig.sop-dialmark-history.sop-dialmark-history.sop-dialmark-history .sg-event{grid-template-columns:46px minmax(0,1fr);gap:10px;padding-bottom:17px}
-.sop-sig.sop-dialmark-history.sop-dialmark-history.sop-dialmark-history .sg-event-time{width:45px;height:auto;min-height:45px;aspect-ratio:1;font:13px/1.5 Georgia,serif;padding:4px;box-shadow:inset 0 0 0 2px #f3ede2}
-.sop-sig.sop-dialmark-history.sop-dialmark-history.sop-dialmark-history .sg-event-main{padding-inline-start:9px}
-.sop-sig.sop-dialmark-history.sop-dialmark-history.sop-dialmark-history .sg-event-heading{font-size:15px}
-.sop-sig.sop-dialmark-history.sop-dialmark-history.sop-dialmark-history .sg-event summary{min-height:44px}
-.sop-sig.sop-dialmark-history.sop-dialmark-history.sop-dialmark-history .sg-event details[open] .sg-event-body{animation:none;transform:none;opacity:1}
-/* The date grows with actual text; its rounded ends keep fixed clearance. */
-.sop-sig.sop-dialmark-history.sop-dialmark-history.sop-dialmark-history .sg-event-time{display:block;aspect-ratio:auto;height:max-content;min-height:45px;max-height:none;padding:12px 4px;border-radius:18px;text-align:center;white-space:normal;overflow-wrap:anywhere}
+/* Interaction detail */
+.sop-sig.sop-dialmark-history[data-sg-kind] {--sg-bg:#111928;--sg-ink:#f6f6fb;--sg-a:#fbe4b5;--sg-muted:#c0cbde;--sg-line:color-mix(in srgb,var(--sg-ink) 20%,transparent);--sg-soft:color-mix(in srgb,var(--sg-a) 10%,transparent);background:var(--sg-bg);color:var(--sg-ink);container-type:inline-size;}
+.sop-sig.sop-dialmark-history[data-sg-kind] .sg-timeline {padding:18px;}
+.sop-sig.sop-dialmark-history[data-sg-kind] .sg-event {grid-template-columns:50px minmax(0,1fr);padding-bottom:12px;gap:10px;}
+.sop-sig.sop-dialmark-history[data-sg-kind] .sg-event-route {top:22px;bottom:-22px;}
+.sop-sig.sop-dialmark-history[data-sg-kind] .sg-event .sg-event-time {padding-top:13px;font:12px/1.5 ui-monospace,monospace;}
+.sop-sig.sop-dialmark-history[data-sg-kind] .sg-event-heading {font-size:14px;font-weight:600;}
+.sop-sig.sop-dialmark-history[data-sg-kind] .sg-kicker {font-size:12px;letter-spacing:.08em;}
+.sop-sig.sop-dialmark-history[data-sg-kind] .sg-event-meta {color:var(--sg-a);}
+.sop-sig.sop-dialmark-history[data-sg-kind] .sg-timeline {background:radial-gradient(ellipse at 0 40%,#30415a,transparent 73%);}
+.sop-sig.sop-dialmark-history[data-sg-kind] .sg-event {grid-template-columns:64px 1fr;gap:14px;padding:0 0 18px;min-height:92px;}
+.sop-sig.sop-dialmark-history[data-sg-kind] .sg-event-route {inset:4px auto auto 14px;width:36px;height:36px;border-radius:50%;overflow:hidden;background:#121c2e;box-shadow:0 0 0 1px #eddfb94a;}
+.sop-sig.sop-dialmark-history[data-sg-kind] .sg-event .sg-event-route i {inset:0;border:0;background:var(--sg-a);width:100%;height:100%;transform:translateX(-75%);transition:transform .55s cubic-bezier(.2,.8,.2,1);}
+.sop-sig.sop-dialmark-history[data-sg-kind] .sg-event:has([open]) .sg-event-route i {transform:none;}
+.sop-sig.sop-dialmark-history[data-sg-kind] .sg-event-route:after {display:none;}
+.sop-sig.sop-dialmark-history[data-sg-kind] .sg-event .sg-event-time {padding-top:48px;text-align:center;color:var(--sg-a);}
+.sop-sig.sop-dialmark-history[data-sg-kind] .sg-event-heading {font:21px/1.4 Georgia,"Yu Mincho",serif;}
+.sop-sig.sop-dialmark-history[data-sg-kind] .sg-event-main {border-top:1px solid var(--sg-line);}
+@media (prefers-reduced-motion:reduce) {
+.sop-sig.sop-dialmark-history[data-sg-kind] * {transition:none!important;animation:none!important;}
+}
+@media (forced-colors:active) {
+.sop-sig.sop-dialmark-history[data-sg-kind] summary:focus-visible {outline:2px solid Highlight;outline-offset:-2px;}
+}

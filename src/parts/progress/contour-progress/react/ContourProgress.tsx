@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "contour-progress",
   "kind": "progress",
   "variant": "contour",
-  "label": "ここまでの歩みを。",
+  "label": "等高線の抽出",
   "description": "",
   "defaultValue": 72,
   "min": 0,

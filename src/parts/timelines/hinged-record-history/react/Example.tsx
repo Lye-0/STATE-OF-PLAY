@@ -1,37 +1,37 @@
 import React, {useState} from 'react';
 import HingedRecordHistory, {type HingedRecordHistoryProps} from './HingedRecordHistory';
 const initial: HingedRecordHistoryProps = {
-  "label": "PROJECT HISTORY / サンプル",
+  "label": "家具製作",
   "defaultExpanded": [
     "review"
   ],
   "items": [
     {
       "id": "idea",
-      "title": "構想をまとめる",
-      "description": "目的と使う場面を整理。小さく試せる形にする。",
+      "title": "木取り",
+      "description": "木目の向きを確認して板を切り分ける。",
       "date": "09.12",
       "dateTime": "2026-09-12",
       "status": "done",
-      "meta": "NOTES / 01"
+      "meta": "作業台3・記録"
     },
     {
       "id": "review",
-      "title": "デザインを確かめる",
-      "description": "画面と操作の両方を確認する。\n見た目だけでなく、使った後の感覚まで。",
+      "title": "仮組み",
+      "description": "引き出しと枠の隙間を合わせる。",
       "date": "09.18",
       "dateTime": "2026-09-18",
       "status": "active",
-      "meta": "REVIEW / 02"
+      "meta": "作業台3"
     },
     {
       "id": "release",
-      "title": "次の人へ届ける",
-      "description": "利用例と必要なファイルを揃えて、公開の準備をする。",
+      "title": "仕上げ",
+      "description": "木肌を磨き、薄くオイルを塗ります。",
       "date": "09.24",
       "dateTime": "2026-09-24",
       "status": "pending",
-      "meta": "RELEASE / 03"
+      "meta": "作業台3・予定"
     }
   ]
 };

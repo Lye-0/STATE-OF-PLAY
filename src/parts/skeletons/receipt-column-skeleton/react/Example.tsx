@@ -7,5 +7,5 @@ const initial = {
 };
 export default function Example() {
  const [loading,setLoading]=useState(true);
- return <><button type="button" onClick={()=>setLoading(v=>!v)}>読み込み状態を切り替える（デモ）</button><ReceiptColumnSkeleton {...initial} loading={loading}><article className="sg-loaded-content"><span className="sg-kicker">READY / サンプル</span><h3>次のアイデアへ。</h3><p>実際のコンテンツは、ここへ配置します。</p></article></ReceiptColumnSkeleton></>;
+ return <><button type="button" onClick={()=>setLoading(v=>!v)}>読み込み状態を切り替える（デモ）</button><ReceiptColumnSkeleton {...initial} loading={loading}><article className="sg-sample" data-format="sheet"><small>BILL</small><h3>お会計</h3><p>珈琲とトースト　合計980円</p></article></ReceiptColumnSkeleton></>;
 }

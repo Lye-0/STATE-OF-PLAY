@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "nixie-progress",
   "kind": "progress",
   "variant": "nixie",
-  "label": "ここまでの歩みを。",
+  "label": "信号の校正",
   "description": "",
   "defaultValue": 72,
   "min": 0,

@@ -1,37 +1,37 @@
 import React, {useState} from 'react';
 import SoftStoryTimeline, {type SoftStoryTimelineProps} from './SoftStoryTimeline';
 const initial: SoftStoryTimelineProps = {
-  "label": "PROJECT HISTORY / サンプル",
+  "label": "アルバム",
   "defaultExpanded": [
     "review"
   ],
   "items": [
     {
       "id": "idea",
-      "title": "構想をまとめる",
-      "description": "目的と使う場面を整理。小さく試せる形にする。",
+      "title": "選定",
+      "description": "旅の写真から二十四枚を選びました。",
       "date": "09.12",
       "dateTime": "2026-09-12",
       "status": "done",
-      "meta": "NOTES / 01"
+      "meta": "見開き・記録"
     },
     {
       "id": "review",
-      "title": "デザインを確かめる",
-      "description": "画面と操作の両方を確認する。\n見た目だけでなく、使った後の感覚まで。",
+      "title": "写真を配置",
+      "description": "街の写真を時間の順に並べています。",
       "date": "09.18",
       "dateTime": "2026-09-18",
       "status": "active",
-      "meta": "REVIEW / 02"
+      "meta": "見開き"
     },
     {
       "id": "release",
-      "title": "次の人へ届ける",
-      "description": "利用例と必要なファイルを揃えて、公開の準備をする。",
+      "title": "印刷",
+      "description": "マット紙に試し刷りして濃度を確認。",
       "date": "09.24",
       "dateTime": "2026-09-24",
       "status": "pending",
-      "meta": "RELEASE / 03"
+      "meta": "見開き・予定"
     }
   ]
 };

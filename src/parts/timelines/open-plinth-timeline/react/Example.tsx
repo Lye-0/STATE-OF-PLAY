@@ -1,37 +1,37 @@
 import React, {useState} from 'react';
 import OpenPlinthTimeline, {type OpenPlinthTimelineProps} from './OpenPlinthTimeline';
 const initial: OpenPlinthTimelineProps = {
-  "label": "PROJECT HISTORY / サンプル",
+  "label": "彫刻展",
   "defaultExpanded": [
     "review"
   ],
   "items": [
     {
       "id": "idea",
-      "title": "構想をまとめる",
-      "description": "目的と使う場面を整理。小さく試せる形にする。",
+      "title": "搬入",
+      "description": "木箱を開梱し、作品の状態を確認。",
       "date": "09.12",
       "dateTime": "2026-09-12",
       "status": "done",
-      "meta": "NOTES / 01"
+      "meta": "彫刻棟・記録"
     },
     {
       "id": "review",
-      "title": "デザインを確かめる",
-      "description": "画面と操作の両方を確認する。\n見た目だけでなく、使った後の感覚まで。",
+      "title": "台座を設置",
+      "description": "入り口から作品の横顔が見える向きに。",
       "date": "09.18",
       "dateTime": "2026-09-18",
       "status": "active",
-      "meta": "REVIEW / 02"
+      "meta": "彫刻棟"
     },
     {
       "id": "release",
-      "title": "次の人へ届ける",
-      "description": "利用例と必要なファイルを揃えて、公開の準備をする。",
+      "title": "照明合わせ",
+      "description": "影が通路に落ちないよう角度を決めます。",
       "date": "09.24",
       "dateTime": "2026-09-24",
       "status": "pending",
-      "meta": "RELEASE / 03"
+      "meta": "彫刻棟・予定"
     }
   ]
 };

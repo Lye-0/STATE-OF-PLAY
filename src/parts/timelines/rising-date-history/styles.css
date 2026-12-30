@@ -1,9 +1,25 @@
 @import "../../../shared/signature/timeline.css";
-/* Rising Date History — 現在の出来事の番号面が一段上がり、時刻と説明の読み順を保つ。 */
-.sop-sig.sop-rising-date-history{--sg-a:#c3c8df;--sg-line:#868fab;--sg-bg:#2e344c;--sg-muted:#b1b9d2}.sop-sig.sop-rising-date-history .sg-timeline{padding:20px 12px;background:#303b53;border:1px solid #8291af;border-radius:4px}.sop-sig.sop-rising-date-history .sg-event{grid-template-columns:45px 1fr;gap:14px;padding:13px 0 22px}.sop-sig.sop-rising-date-history .sg-event-route{display:none}.sop-sig.sop-rising-date-history .sg-event-time{font:12px Consolas;background:#4b5b78;border:1px solid #899db9;border-radius:2px;padding:9px 4px;text-align:center;align-self:start;box-shadow:0 3px #1a2b4277}.sop-sig.sop-rising-date-history .sg-event-main{border-bottom:1px solid #8a9cb966;padding-bottom:12px}.sop-sig.sop-rising-date-history .sg-event[data-status=active] .sg-event-time{transform:translateY(-4px);background:#90a6bf;color:#223b51;box-shadow:0 7px #1a2b4277}
-@media(prefers-reduced-motion:reduce){.sop-sig.sop-rising-date-history,.sop-sig.sop-rising-date-history *,.sop-sig.sop-rising-date-history::before,.sop-sig.sop-rising-date-history::after{animation:none!important;transition:none!important}}
-@media(forced-colors:active){.sop-sig.sop-rising-date-history{color:CanvasText;background:Canvas;border:1px solid CanvasText;box-shadow:none}.sop-sig.sop-rising-date-history :is(button,input,a):focus-visible{outline:2px solid Highlight}}
-.sop-sig.sop-rising-date-history:focus-visible,.sop-sig.sop-rising-date-history :is(button,input,a):focus-visible{outline:2px solid var(--sop-focus,#b8dacb);outline-offset:4px}
 
-.sop-sig.sop-rising-date-history[data-sop-paused] *,.sop-sig.sop-rising-date-history[data-paused=true] *,.sop-sig.sop-rising-date-history[data-wb-paused=true] *{animation-play-state:paused!important;transition:none!important}
-.sop-sig.sop-rising-date-history *{animation-play-state:var(--sg-play,running)!important}
+/* Interaction detail */
+.sop-sig.sop-rising-date-history[data-sg-kind] {--sg-bg:#172421;--sg-ink:#eff6e6;--sg-a:#cbeb88;--sg-muted:#bcc6cc;--sg-line:color-mix(in srgb,var(--sg-ink) 20%,transparent);--sg-soft:color-mix(in srgb,var(--sg-a) 10%,transparent);background:var(--sg-bg);color:var(--sg-ink);container-type:inline-size;}
+.sop-sig.sop-rising-date-history[data-sg-kind] .sg-timeline {padding:18px;}
+.sop-sig.sop-rising-date-history[data-sg-kind] .sg-event {grid-template-columns:50px minmax(0,1fr);padding-bottom:12px;gap:10px;}
+.sop-sig.sop-rising-date-history[data-sg-kind] .sg-event-route {top:22px;bottom:-22px;}
+.sop-sig.sop-rising-date-history[data-sg-kind] .sg-event .sg-event-time {padding-top:13px;font:12px/1.5 ui-monospace,monospace;}
+.sop-sig.sop-rising-date-history[data-sg-kind] .sg-event-heading {font-size:14px;font-weight:600;}
+.sop-sig.sop-rising-date-history[data-sg-kind] .sg-kicker {font-size:12px;letter-spacing:.08em;}
+.sop-sig.sop-rising-date-history[data-sg-kind] .sg-event-meta {color:var(--sg-a);}
+.sop-sig.sop-rising-date-history[data-sg-kind] .sg-event {margin-left:min(calc(var(--event)*5cqi),18%);grid-template-columns:1fr;padding:0 0 16px 18px;border-left:1px solid var(--sg-line);gap:0;}
+.sop-sig.sop-rising-date-history[data-sg-kind] .sg-event .sg-event-time {padding:0;color:var(--sg-a);}
+.sop-sig.sop-rising-date-history[data-sg-kind] .sg-event-route {inset:0 auto auto 0;width:12px;border-top:1px solid var(--sg-a);transition:width .4s;}
+.sop-sig.sop-rising-date-history[data-sg-kind] .sg-event:has([open]) .sg-event-route {width:100%;}
+.sop-sig.sop-rising-date-history[data-sg-kind] .sg-event-route i {left:-4px;transform:rotate(45deg);border-radius:1px;}
+.sop-sig.sop-rising-date-history[data-sg-kind] .sg-event-route:after {display:none;}
+.sop-sig.sop-rising-date-history[data-sg-kind] .sg-event-heading {font-size:19px;}
+.sop-sig.sop-rising-date-history[data-sg-kind] .sg-event .sg-event-time {padding-top:8px;}
+@media (prefers-reduced-motion:reduce) {
+.sop-sig.sop-rising-date-history[data-sg-kind] * {transition:none!important;animation:none!important;}
+}
+@media (forced-colors:active) {
+.sop-sig.sop-rising-date-history[data-sg-kind] summary:focus-visible {outline:2px solid Highlight;outline-offset:-2px;}
+}

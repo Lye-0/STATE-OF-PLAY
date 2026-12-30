@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "prism-progress",
   "kind": "progress",
   "variant": "prism",
-  "label": "ここまでの歩みを。",
+  "label": "結晶の生成",
   "description": "",
   "defaultValue": 72,
   "min": 0,

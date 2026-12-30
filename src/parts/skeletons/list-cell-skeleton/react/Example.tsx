@@ -7,5 +7,5 @@ const initial = {
 };
 export default function Example() {
  const [loading,setLoading]=useState(true);
- return <><button type="button" onClick={()=>setLoading(v=>!v)}>読み込み状態を切り替える（デモ）</button><ListCellSkeleton {...initial} loading={loading}><article className="sg-loaded-content"><span className="sg-kicker">READY / サンプル</span><h3>次のアイデアへ。</h3><p>実際のコンテンツは、ここへ配置します。</p></article></ListCellSkeleton></>;
+ return <><button type="button" onClick={()=>setLoading(v=>!v)}>読み込み状態を切り替える（デモ）</button><ListCellSkeleton {...initial} loading={loading}><article className="sg-sample" data-format="inline"><small>AUDIO</small><h3>雨の路面電車</h3><p>環境音・04分38秒</p></article></ListCellSkeleton></>;
 }

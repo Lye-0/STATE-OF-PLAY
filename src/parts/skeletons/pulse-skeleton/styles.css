@@ -1,3 +1,21 @@
-/* Pulse Skeleton — 柔らかな明暗で待機を示す。 */
 @import "../../../shared/signature/skeleton.css";
-.sop-sig.sop-pulse-skeleton > [data-sg-owned] .sg-sk-beam{display:none}.sop-sig.sop-pulse-skeleton > [data-sg-owned] .sg-skeleton-frame>div:not(.sg-sk-film){animation:sg-sk-pulse 2s ease-in-out infinite;animation-play-state:var(--sg-play)}.sop-sig.sop-pulse-skeleton > [data-sg-owned] .sg-skeleton-frame{border-radius:9px}
+
+/* Interaction detail */
+.sop-sig.sop-pulse-skeleton[data-sg-kind] {--sg-bg:#162327;--sg-ink:#e3f3ea;--sg-a:#9de8ca;--sg-line:color-mix(in srgb,var(--sg-a) 36%,var(--sg-bg));--sg-soft:color-mix(in srgb,var(--sg-a) 10%,transparent);}
+.sop-sig.sop-pulse-skeleton[data-sg-kind] .sg-skeleton-frame {--sk-tone:color-mix(in srgb,var(--sg-a) 25%,var(--sg-bg));min-height:0;}
+.sop-sig.sop-pulse-skeleton[data-sg-kind] .sg-sk-hero {display:none;}
+.sop-sig.sop-pulse-skeleton[data-sg-kind] .sg-sk-beam {display:none;}
+.sop-sig.sop-pulse-skeleton[data-sg-kind] .sg-sk-tiles {display:none;}
+.sop-sig.sop-pulse-skeleton[data-sg-kind] .sg-skeleton-frame {display:flex;align-items:center;gap:20px;padding:18px;border-radius:10px;}
+.sop-sig.sop-pulse-skeleton[data-sg-kind] .sg-sk-lines {display:flex;align-items:center;gap:4px;}
+.sop-sig.sop-pulse-skeleton[data-sg-kind] .sg-sk-lines i {width:6px;height:16px;border-radius:6px;animation:sg-sk-pulse 1.4s calc(var(--line)*.11s) infinite;background:var(--sg-a);animation-play-state:var(--sg-play);}
+.sop-sig.sop-pulse-skeleton[data-sg-kind] .sg-sk-lines i:nth-child(even) {height:26px;}
+.sop-sig.sop-pulse-skeleton[data-sg-kind] .sg-sk-profile {flex:1;margin:0;order:2;}
+.sop-sig.sop-pulse-skeleton[data-sg-kind] .sg-sk-profile span {display:none;}
+.sop-sig.sop-pulse-skeleton[data-sg-kind] .sg-sk-profile i {width:86%;}
+@media (prefers-reduced-motion:reduce) {
+.sop-sig.sop-pulse-skeleton[data-sg-kind] * {transition:none!important;animation:none!important;}
+}
+@media (forced-colors:active) {
+.sop-sig.sop-pulse-skeleton[data-sg-kind] .sg-sk-lines>i {outline:2px solid Highlight;outline-offset:-2px;}
+}

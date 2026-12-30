@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "channel-fill-progress",
   "kind": "progress",
   "variant": "essential",
-  "label": "ここまでの歩みを。",
+  "label": "水路の充填",
   "description": "",
   "defaultValue": 72,
   "min": 0,

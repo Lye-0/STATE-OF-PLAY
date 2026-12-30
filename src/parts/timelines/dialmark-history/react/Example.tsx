@@ -1,37 +1,37 @@
 import React, {useState} from 'react';
 import DialmarkHistory, {type DialmarkHistoryProps} from './DialmarkHistory';
 const initial: DialmarkHistoryProps = {
-  "label": "PROJECT HISTORY / サンプル",
+  "label": "星の観測",
   "defaultExpanded": [
     "review"
   ],
   "items": [
     {
       "id": "idea",
-      "title": "構想をまとめる",
-      "description": "目的と使う場面を整理。小さく試せる形にする。",
-      "date": "09.12",
-      "dateTime": "2026-09-12",
+      "title": "日没",
+      "description": "太陽が西の山に沈みました。",
+      "date": "17:24",
+      "dateTime": "17:24",
       "status": "done",
-      "meta": "NOTES / 01"
+      "meta": "観測台・記録"
     },
     {
       "id": "review",
-      "title": "デザインを確かめる",
-      "description": "画面と操作の両方を確認する。\n見た目だけでなく、使った後の感覚まで。",
-      "date": "09.18",
-      "dateTime": "2026-09-18",
+      "title": "月の出",
+      "description": "東の空に月が昇り、稜線を照らします。",
+      "date": "18:43",
+      "dateTime": "18:43",
       "status": "active",
-      "meta": "REVIEW / 02"
+      "meta": "観測台"
     },
     {
       "id": "release",
-      "title": "次の人へ届ける",
-      "description": "利用例と必要なファイルを揃えて、公開の準備をする。",
-      "date": "09.24",
-      "dateTime": "2026-09-24",
+      "title": "南中",
+      "description": "月が南の空で最も高くなります。",
+      "date": "23:56",
+      "dateTime": "23:56",
       "status": "pending",
-      "meta": "RELEASE / 03"
+      "meta": "観測台・予定"
     }
   ]
 };

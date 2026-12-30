@@ -1,3 +1,24 @@
-/* Compact Timeline — 一覧の密度を上げた、短い履歴。 */
 @import "../../../shared/signature/timeline.css";
-.sop-sig.sop-compact-timeline > [data-sg-owned] .sg-event{grid-template-columns:40px 1fr;padding-bottom:10px;gap:10px}.sop-sig.sop-compact-timeline > [data-sg-owned] .sg-event-heading{font-size:11px}.sop-sig.sop-compact-timeline > [data-sg-owned] .sg-event-status{font-size:7px}.sop-sig.sop-compact-timeline > [data-sg-owned] .sg-timeline{padding:8px 0}
+
+/* Interaction detail */
+.sop-sig.sop-compact-timeline[data-sg-kind] {--sg-bg:#171b20;--sg-ink:#faf6ea;--sg-a:#b5debd;--sg-muted:#bcc6cc;--sg-line:color-mix(in srgb,var(--sg-ink) 20%,transparent);--sg-soft:color-mix(in srgb,var(--sg-a) 10%,transparent);background:var(--sg-bg);color:var(--sg-ink);container-type:inline-size;}
+.sop-sig.sop-compact-timeline[data-sg-kind] .sg-timeline {padding:18px;}
+.sop-sig.sop-compact-timeline[data-sg-kind] .sg-event {grid-template-columns:50px minmax(0,1fr);padding-bottom:12px;gap:10px;}
+.sop-sig.sop-compact-timeline[data-sg-kind] .sg-event-route {top:22px;bottom:-22px;}
+.sop-sig.sop-compact-timeline[data-sg-kind] .sg-event .sg-event-time {padding-top:13px;font:12px/1.5 ui-monospace,monospace;}
+.sop-sig.sop-compact-timeline[data-sg-kind] .sg-event-heading {font-size:14px;font-weight:600;}
+.sop-sig.sop-compact-timeline[data-sg-kind] .sg-kicker {font-size:12px;letter-spacing:.08em;}
+.sop-sig.sop-compact-timeline[data-sg-kind] .sg-event-meta {color:var(--sg-a);}
+.sop-sig.sop-compact-timeline[data-sg-kind] .sg-timeline {padding:10px 12px;}
+.sop-sig.sop-compact-timeline[data-sg-kind] .sg-event {padding:0;grid-template-columns:46px 1fr;border-bottom:1px solid var(--sg-line);}
+.sop-sig.sop-compact-timeline[data-sg-kind] .sg-event-route {inset:auto 0 0;width:100%;height:2px;transform:scaleX(0);background:var(--sg-a);transform-origin:left;transition:transform .28s;}
+.sop-sig.sop-compact-timeline[data-sg-kind] .sg-event:has([open]) .sg-event-route {transform:scaleX(1);}
+.sop-sig.sop-compact-timeline[data-sg-kind] .sg-event-route i, .sop-sig.sop-compact-timeline[data-sg-kind] .sg-event-route:after {display:none;}
+.sop-sig.sop-compact-timeline[data-sg-kind] .sg-event-heading {font-size:13px;}
+.sop-sig.sop-compact-timeline[data-sg-kind] .sg-timeline-head {margin-bottom:4px;border:0;}
+@media (prefers-reduced-motion:reduce) {
+.sop-sig.sop-compact-timeline[data-sg-kind] * {transition:none!important;animation:none!important;}
+}
+@media (forced-colors:active) {
+.sop-sig.sop-compact-timeline[data-sg-kind] summary:focus-visible {outline:2px solid Highlight;outline-offset:-2px;}
+}

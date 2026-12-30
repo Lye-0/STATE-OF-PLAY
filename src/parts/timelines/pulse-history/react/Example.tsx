@@ -1,37 +1,37 @@
 import React, {useState} from 'react';
 import PulseHistory, {type PulseHistoryProps} from './PulseHistory';
 const initial: PulseHistoryProps = {
-  "label": "PROJECT HISTORY / サンプル",
+  "label": "稼働状況",
   "defaultExpanded": [
     "review"
   ],
   "items": [
     {
       "id": "idea",
-      "title": "構想をまとめる",
-      "description": "目的と使う場面を整理。小さく試せる形にする。",
-      "date": "09.12",
-      "dateTime": "2026-09-12",
+      "title": "検知",
+      "description": "一部の拠点で接続の遅延を検知。",
+      "date": "09:05",
+      "dateTime": "09:05",
       "status": "done",
-      "meta": "NOTES / 01"
+      "meta": "東拠点・記録"
     },
     {
       "id": "review",
-      "title": "デザインを確かめる",
-      "description": "画面と操作の両方を確認する。\n見た目だけでなく、使った後の感覚まで。",
-      "date": "09.18",
-      "dateTime": "2026-09-18",
+      "title": "復旧作業",
+      "description": "予備回線へ順に切り替えています。",
+      "date": "09:32",
+      "dateTime": "09:32",
       "status": "active",
-      "meta": "REVIEW / 02"
+      "meta": "東拠点"
     },
     {
       "id": "release",
-      "title": "次の人へ届ける",
-      "description": "利用例と必要なファイルを揃えて、公開の準備をする。",
-      "date": "09.24",
-      "dateTime": "2026-09-24",
+      "title": "経過観察",
+      "description": "切替後の応答時間を三十分監視します。",
+      "date": "10:18",
+      "dateTime": "10:18",
       "status": "pending",
-      "meta": "RELEASE / 03"
+      "meta": "東拠点・予定"
     }
   ]
 };

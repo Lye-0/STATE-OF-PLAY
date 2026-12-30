@@ -1,37 +1,37 @@
 import React, {useState} from 'react';
 import RailwayLogTimeline, {type RailwayLogTimelineProps} from './RailwayLogTimeline';
 const initial: RailwayLogTimelineProps = {
-  "label": "PROJECT HISTORY / サンプル",
+  "label": "運行案内",
   "defaultExpanded": [
     "review"
   ],
   "items": [
     {
       "id": "idea",
-      "title": "構想をまとめる",
-      "description": "目的と使う場面を整理。小さく試せる形にする。",
-      "date": "09.12",
-      "dateTime": "2026-09-12",
+      "title": "港中央を出発",
+      "description": "定刻に始発駅を出ました。",
+      "date": "09:05",
+      "dateTime": "09:05",
       "status": "done",
-      "meta": "NOTES / 01"
+      "meta": "2番線・記録"
     },
     {
       "id": "review",
-      "title": "デザインを確かめる",
-      "description": "画面と操作の両方を確認する。\n見た目だけでなく、使った後の感覚まで。",
-      "date": "09.18",
-      "dateTime": "2026-09-18",
+      "title": "青葉台に停車",
+      "description": "快速列車の通過を待って発車します。",
+      "date": "09:32",
+      "dateTime": "09:32",
       "status": "active",
-      "meta": "REVIEW / 02"
+      "meta": "2番線"
     },
     {
       "id": "release",
-      "title": "次の人へ届ける",
-      "description": "利用例と必要なファイルを揃えて、公開の準備をする。",
-      "date": "09.24",
-      "dateTime": "2026-09-24",
+      "title": "北町に到着",
+      "description": "地下鉄へは中央改札が便利です。",
+      "date": "10:18",
+      "dateTime": "10:18",
       "status": "pending",
-      "meta": "RELEASE / 03"
+      "meta": "2番線・予定"
     }
   ]
 };

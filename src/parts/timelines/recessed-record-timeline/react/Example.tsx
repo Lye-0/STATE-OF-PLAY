@@ -1,37 +1,37 @@
 import React, {useState} from 'react';
 import RecessedRecordTimeline, {type RecessedRecordTimelineProps} from './RecessedRecordTimeline';
 const initial: RecessedRecordTimelineProps = {
-  "label": "PROJECT HISTORY / サンプル",
+  "label": "収蔵品の修復",
   "defaultExpanded": [
     "review"
   ],
   "items": [
     {
       "id": "idea",
-      "title": "構想をまとめる",
-      "description": "目的と使う場面を整理。小さく試せる形にする。",
+      "title": "状態を撮影",
+      "description": "側面の細かな傷を拡大して記録。",
       "date": "09.12",
       "dateTime": "2026-09-12",
       "status": "done",
-      "meta": "NOTES / 01"
+      "meta": "保存室・記録"
     },
     {
       "id": "review",
-      "title": "デザインを確かめる",
-      "description": "画面と操作の両方を確認する。\n見た目だけでなく、使った後の感覚まで。",
+      "title": "洗浄",
+      "description": "表面のほこりを柔らかな刷毛で落とす。",
       "date": "09.18",
       "dateTime": "2026-09-18",
       "status": "active",
-      "meta": "REVIEW / 02"
+      "meta": "保存室"
     },
     {
       "id": "release",
-      "title": "次の人へ届ける",
-      "description": "利用例と必要なファイルを揃えて、公開の準備をする。",
+      "title": "保存処置",
+      "description": "湿度を調整した保管箱に戻します。",
       "date": "09.24",
       "dateTime": "2026-09-24",
       "status": "pending",
-      "meta": "RELEASE / 03"
+      "meta": "保存室・予定"
     }
   ]
 };

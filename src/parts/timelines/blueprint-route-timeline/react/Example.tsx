@@ -1,37 +1,37 @@
 import React, {useState} from 'react';
 import BlueprintRouteTimeline, {type BlueprintRouteTimelineProps} from './BlueprintRouteTimeline';
 const initial: BlueprintRouteTimelineProps = {
-  "label": "PROJECT HISTORY / サンプル",
+  "label": "配線工事",
   "defaultExpanded": [
     "review"
   ],
   "items": [
     {
       "id": "idea",
-      "title": "構想をまとめる",
-      "description": "目的と使う場面を整理。小さく試せる形にする。",
+      "title": "配管を設置",
+      "description": "天井裏に通信ケーブル用の管を固定。",
       "date": "09.12",
       "dateTime": "2026-09-12",
       "status": "done",
-      "meta": "NOTES / 01"
+      "meta": "幹線02・記録"
     },
     {
       "id": "review",
-      "title": "デザインを確かめる",
-      "description": "画面と操作の両方を確認する。\n見た目だけでなく、使った後の感覚まで。",
+      "title": "回線を接続",
+      "description": "東棟から中庭を経由して西棟へ。",
       "date": "09.18",
       "dateTime": "2026-09-18",
       "status": "active",
-      "meta": "REVIEW / 02"
+      "meta": "幹線02"
     },
     {
       "id": "release",
-      "title": "次の人へ届ける",
-      "description": "利用例と必要なファイルを揃えて、公開の準備をする。",
+      "title": "通信試験",
+      "description": "各部屋の端子で接続速度を測定します。",
       "date": "09.24",
       "dateTime": "2026-09-24",
       "status": "pending",
-      "meta": "RELEASE / 03"
+      "meta": "幹線02・予定"
     }
   ]
 };

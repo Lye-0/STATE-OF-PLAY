@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "transit-progress",
   "kind": "progress",
   "variant": "transit",
-  "label": "ここまでの歩みを。",
+  "label": "区間の通過",
   "description": "",
   "defaultValue": 72,
   "min": 0,

@@ -17,6 +17,29 @@ export function createTimeline(root:HTMLElement,provided:TimelineOptions={}):Sig
  const rows=[...host.querySelectorAll<HTMLElement>('[data-event]')],same=rows.find(e=>e.dataset.event===previous?.dataset.event),next=same??rows[Math.min(Math.max(0,ordinal),rows.length-1)],target=options.disabled?null:wasLink&&same?same.querySelector<HTMLElement>('.sg-event-link')??same.querySelector<HTMLElement>('summary'):next?.querySelector<HTMLElement>('summary');
  if(target&&!wasHead)target.focus({preventScroll:true});else{const heading=host.querySelector<HTMLElement>('.sg-timeline-head');if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true});}}
 }
+ // Move between records without opening them or stealing link keystrokes.
+ host.addEventListener('keydown',event=>{
+  if(options.disabled||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey)return;
+  const target=event.target;
+  if(!(target instanceof HTMLElement)||!target.matches('summary'))return;
+  const rows=[...host.querySelectorAll<HTMLElement>('.sg-event summary')];
+  const index=rows.indexOf(target);
+  const horizontal=target.closest('.sg-timeline-list')!;
+  const sideways=horizontal.scrollWidth>horizontal.clientWidth+1;
+  const direction=getComputedStyle(horizontal).direction==='rtl'?-1:1;
+  let next=index;
+  switch(event.key){
+   case 'Home':next=0;break;
+   case 'End':next=rows.length-1;break;
+   case 'ArrowUp':next--;break;
+   case 'ArrowDown':next++;break;
+   case 'ArrowLeft':if(!sideways)return;next-=direction;break;
+   case 'ArrowRight':if(!sideways)return;next+=direction;break;
+   default:return;
+  }
+  event.preventDefault();
+  rows[next]?.focus();
+ },{signal:life.signal});
  host.addEventListener('click',event=>{const target=(event.target as Element).closest('summary');if(!target)return;if(options.disabled){event.preventDefault();return;}event.preventDefault();const id=target.closest<HTMLElement>('[data-event]')!.dataset.event!;const next=expanded.includes(id)?expanded.filter(x=>x!==id):[...expanded,id];if(options.expanded===undefined)expanded=next;options.onExpandedChange?.(next);paint();pulse(root,'event');announce(root,{expanded:[...expanded],requested:next});},{signal:life.signal});
  // A partially visible native focus target may not trigger browser scrolling.
  // Reveal it inside a horizontal history without scrolling the surrounding page.

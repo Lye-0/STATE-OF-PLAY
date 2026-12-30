@@ -1,8 +1,24 @@
 @import "../../../shared/foundation/base.css";
-/* Compact Transfer Progress — 転送状態の小さな数値と線。 */
-.sop-foundation.sop-compact-transfer-progress {--ff-base:#dce5ec;--ff-panel:#f3f7fa;--ff-ink:#293c50;--ff-muted:#40576b;--ff-accent:#355a7c;--ff-accent2:#355a7c;--ff-line:#a7bacb;--ff-radius:5px;color-scheme:light;background:#dce5ec;padding:18px;border-radius:4px}.sop-foundation.sop-compact-transfer-progress .ff-eyebrow{display:none}.sop-foundation.sop-compact-transfer-progress .ff-heading{line-height:1.6;font-size:12px}.sop-foundation.sop-compact-transfer-progress .ff-floating{color:var(--ff-ink);background:var(--ff-panel)}.sop-foundation.sop-compact-transfer-progress .ff-progress-visual{padding:12px;border-radius:4px}.sop-foundation.sop-compact-transfer-progress .ff-progress-track{height:4px;border:0;margin-bottom:10px}.sop-foundation.sop-compact-transfer-progress .ff-reading{font-size:21px}.sop-foundation.sop-compact-transfer-progress .ff-progress-fill{box-shadow:none}
-.sop-foundation.sop-compact-transfer-progress{max-width:100%}.sop-foundation.sop-compact-transfer-progress,.sop-foundation.sop-compact-transfer-progress *{box-sizing:border-box}.sop-foundation.sop-compact-transfer-progress :is(button,input,textarea,a){min-width:0}
-.sop-foundation.sop-compact-transfer-progress:focus-visible,.sop-foundation.sop-compact-transfer-progress :is(button,input,textarea,a,[tabindex]):focus-visible{outline:2px solid var(--sop-focus,#719ad4);outline-offset:3px}
-@media(prefers-reduced-motion:reduce){.sop-foundation.sop-compact-transfer-progress,.sop-foundation.sop-compact-transfer-progress *,.sop-foundation.sop-compact-transfer-progress::before,.sop-foundation.sop-compact-transfer-progress::after,.sop-foundation.sop-compact-transfer-progress *::before,.sop-foundation.sop-compact-transfer-progress *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-.sop-foundation.sop-compact-transfer-progress[data-sop-paused] *,.sop-foundation.sop-compact-transfer-progress[data-paused=true] *,.sop-foundation.sop-compact-transfer-progress[data-motion-running=false] *,.sop-foundation.sop-compact-transfer-progress[data-wb-paused=true] *{animation-play-state:paused!important}
-@media(forced-colors:active){.sop-foundation.sop-compact-transfer-progress{color:CanvasText;background:Canvas;border:1px solid CanvasText;box-shadow:none}.sop-foundation.sop-compact-transfer-progress :is(button,input,textarea,select,a){color:ButtonText;border-color:ButtonText;box-shadow:none}}
+
+/* Interaction detail */
+.sop-foundation.sop-compact-transfer-progress[data-foundation][data-variant] {--ff-base:#eaf1f7;--ff-panel:var(--ff-base);--ff-ink:#142839;--ff-accent:#005897;--ff-accent2:var(--ff-accent);--ff-line:color-mix(in srgb,var(--ff-ink) 18%,transparent);--ff-muted:color-mix(in srgb,var(--ff-ink) 76%,var(--ff-base));color:var(--ff-ink);background:var(--ff-base);padding:18px;container-type:inline-size;}
+.sop-foundation.sop-compact-transfer-progress[data-foundation][data-variant] .ff-heading {font-size:13px;margin:0 0 12px;}
+.sop-foundation.sop-compact-transfer-progress[data-foundation][data-variant] .ff-eyebrow {display:none;}
+.sop-foundation.sop-compact-transfer-progress[data-foundation][data-variant] .ff-process-steps {display:none;font-size:10px;}
+.sop-foundation.sop-compact-transfer-progress[data-foundation][data-variant] .ff-progress-visual {padding:0;border:0;background:none;border-radius:0;}
+.sop-foundation.sop-compact-transfer-progress[data-foundation][data-variant] .ff-progress-track {border:0;margin:0;background:var(--ff-line);border-radius:0;}
+.sop-foundation.sop-compact-transfer-progress[data-foundation][data-variant] .ff-progress-fill {box-shadow:none;background:var(--ff-accent);}
+.sop-foundation.sop-compact-transfer-progress[data-foundation][data-variant] .ff-reading {font:500 26px/1.15 var(--ff-mono);color:var(--ff-ink);}
+.sop-foundation.sop-compact-transfer-progress[data-foundation][data-variant] .ff-reading small {font:12px var(--ff-mono);letter-spacing:0;margin-inline-start:3px;}
+.sop-foundation.sop-compact-transfer-progress[data-foundation][data-variant] .ff-progress-visual {display:flex;flex-direction:column-reverse;gap:12px;padding:0 6px 8px;}
+.sop-foundation.sop-compact-transfer-progress[data-foundation][data-variant] .ff-progress-track {height:2px;overflow:visible;}
+.sop-foundation.sop-compact-transfer-progress[data-foundation][data-variant] .ff-progress-fill {position:relative;}
+.sop-foundation.sop-compact-transfer-progress[data-foundation][data-variant] .ff-progress-fill:after {content:"";position:absolute;right:-5px;top:-4px;width:10px;height:10px;background:var(--ff-accent);border-radius:50%;box-shadow:0 0 0 4px #00589720;}
+.sop-foundation.sop-compact-transfer-progress[data-foundation][data-variant] .ff-reading {font-size:26px;}
+.sop-foundation.sop-compact-transfer-progress[data-foundation][data-variant] .ff-progress-visual:before {content:"";position:absolute;bottom:1px;right:0;width:13px;height:16px;border:1px solid currentColor;border-radius:3px;}
+@media (prefers-reduced-motion:reduce) {
+.sop-foundation.sop-compact-transfer-progress[data-foundation][data-variant] * {transition:none!important;animation:none!important;}
+}
+@media (forced-colors:active) {
+.sop-foundation.sop-compact-transfer-progress[data-foundation][data-variant] .ff-progress-fill {outline:2px solid Highlight;outline-offset:-2px;}
+}

@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "mercury-progress",
   "kind": "progress",
   "variant": "mercury",
-  "label": "ここまでの歩みを。",
+  "label": "金属の鋳造",
   "description": "",
   "defaultValue": 72,
   "min": 0,

@@ -1,37 +1,37 @@
 import React, {useState} from 'react';
 import BookRibbonTimeline, {type BookRibbonTimelineProps} from './BookRibbonTimeline';
 const initial: BookRibbonTimelineProps = {
-  "label": "PROJECT HISTORY / サンプル",
+  "label": "読書記録",
   "defaultExpanded": [
     "review"
   ],
   "items": [
     {
       "id": "idea",
-      "title": "構想をまとめる",
-      "description": "目的と使う場面を整理。小さく試せる形にする。",
+      "title": "水源の村",
+      "description": "地図の一番上、小さな泉から旅が始まる。",
       "date": "09.12",
       "dateTime": "2026-09-12",
       "status": "done",
-      "meta": "NOTES / 01"
+      "meta": "84頁・記録"
     },
     {
       "id": "review",
-      "title": "デザインを確かめる",
-      "description": "画面と操作の両方を確認する。\n見た目だけでなく、使った後の感覚まで。",
+      "title": "川の分岐",
+      "description": "第四章の地図を手がかりに旧流路を辿る。",
       "date": "09.18",
       "dateTime": "2026-09-18",
       "status": "active",
-      "meta": "REVIEW / 02"
+      "meta": "84頁"
     },
     {
       "id": "release",
-      "title": "次の人へ届ける",
-      "description": "利用例と必要なファイルを揃えて、公開の準備をする。",
+      "title": "海へ",
+      "description": "水平線にたどり着くまでの最終章。",
       "date": "09.24",
       "dateTime": "2026-09-24",
       "status": "pending",
-      "meta": "RELEASE / 03"
+      "meta": "84頁・予定"
     }
   ]
 };

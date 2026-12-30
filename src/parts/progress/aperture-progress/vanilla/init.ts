@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "aperture-progress",
   "kind": "progress",
   "variant": "aperture",
-  "label": "ここまでの歩みを。",
+  "label": "露出の合成",
   "description": "",
   "defaultValue": 72,
   "min": 0,

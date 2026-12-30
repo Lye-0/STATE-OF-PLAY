@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "crescent-meter",
   "kind": "progress",
   "variant": "essential",
-  "label": "ここまでの歩みを。",
+  "label": "目標の達成率",
   "description": "",
   "defaultValue": 72,
   "min": 0,

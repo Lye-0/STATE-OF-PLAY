@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "folding-ruler-progress",
   "kind": "progress",
   "variant": "essential",
-  "label": "ここまでの歩みを。",
+  "label": "生地の裁断",
   "description": "",
   "defaultValue": 72,
   "min": 0,

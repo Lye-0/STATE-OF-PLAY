@@ -1,37 +1,37 @@
 import React, {useState} from 'react';
 import ActivityTimeline, {type ActivityTimelineProps} from './ActivityTimeline';
 const initial: ActivityTimelineProps = {
-  "label": "PROJECT HISTORY / サンプル",
+  "label": "共同編集",
   "defaultExpanded": [
     "review"
   ],
   "items": [
     {
       "id": "idea",
-      "title": "構想をまとめる",
-      "description": "目的と使う場面を整理。小さく試せる形にする。",
-      "date": "09.12",
-      "dateTime": "2026-09-12",
+      "title": "招待を送信",
+      "description": "参加用リンクを共同執筆者の二人に送りました。",
+      "date": "09:05",
+      "dateTime": "09:05",
       "status": "done",
-      "meta": "NOTES / 01"
+      "meta": "編集部・記録"
     },
     {
       "id": "review",
-      "title": "デザインを確かめる",
-      "description": "画面と操作の両方を確認する。\n見た目だけでなく、使った後の感覚まで。",
-      "date": "09.18",
-      "dateTime": "2026-09-18",
+      "title": "原稿にコメント",
+      "description": "第二段落に出典を追記。",
+      "date": "09:32",
+      "dateTime": "09:32",
       "status": "active",
-      "meta": "REVIEW / 02"
+      "meta": "編集部"
     },
     {
       "id": "release",
-      "title": "次の人へ届ける",
-      "description": "利用例と必要なファイルを揃えて、公開の準備をする。",
-      "date": "09.24",
-      "dateTime": "2026-09-24",
+      "title": "校正を依頼",
+      "description": "誤記の修正後に編集長へ回覧します。",
+      "date": "10:18",
+      "dateTime": "10:18",
       "status": "pending",
-      "meta": "RELEASE / 03"
+      "meta": "編集部・予定"
     }
   ]
 };

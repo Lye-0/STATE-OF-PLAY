@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "relay-progress",
   "kind": "progress",
   "variant": "relay",
-  "label": "ここまでの歩みを。",
+  "label": "回路の接続",
   "description": "",
   "defaultValue": 72,
   "min": 0,

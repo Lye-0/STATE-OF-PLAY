@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "split-summary-progress",
   "kind": "progress",
   "variant": "essential",
-  "label": "ここまでの歩みを。",
+  "label": "書き出し",
   "description": "",
   "defaultValue": 72,
   "min": 0,

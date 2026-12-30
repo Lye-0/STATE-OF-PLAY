@@ -1,37 +1,37 @@
 import React, {useState} from 'react';
 import StrataTimeline, {type StrataTimelineProps} from './StrataTimeline';
 const initial: StrataTimelineProps = {
-  "label": "PROJECT HISTORY / サンプル",
+  "label": "地質調査",
   "defaultExpanded": [
     "review"
   ],
   "items": [
     {
       "id": "idea",
-      "title": "構想をまとめる",
-      "description": "目的と使う場面を整理。小さく試せる形にする。",
+      "title": "掘削",
+      "description": "試料を一メートルずつ採取。",
       "date": "09.12",
       "dateTime": "2026-09-12",
       "status": "done",
-      "meta": "NOTES / 01"
+      "meta": "深度8m・記録"
     },
     {
       "id": "review",
-      "title": "デザインを確かめる",
-      "description": "画面と操作の両方を確認する。\n見た目だけでなく、使った後の感覚まで。",
+      "title": "地層を記録",
+      "description": "火山灰層の厚さを測っています。",
       "date": "09.18",
       "dateTime": "2026-09-18",
       "status": "active",
-      "meta": "REVIEW / 02"
+      "meta": "深度8m"
     },
     {
       "id": "release",
-      "title": "次の人へ届ける",
-      "description": "利用例と必要なファイルを揃えて、公開の準備をする。",
+      "title": "分析",
+      "description": "粒の大きさと組成を比較します。",
       "date": "09.24",
       "dateTime": "2026-09-24",
       "status": "pending",
-      "meta": "RELEASE / 03"
+      "meta": "深度8m・予定"
     }
   ]
 };

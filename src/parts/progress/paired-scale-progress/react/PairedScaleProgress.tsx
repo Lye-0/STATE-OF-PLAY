@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "paired-scale-progress",
   "kind": "progress",
   "variant": "essential",
-  "label": "ここまでの歩みを。",
+  "label": "基準値との照合",
   "description": "",
   "defaultValue": 72,
   "min": 0,

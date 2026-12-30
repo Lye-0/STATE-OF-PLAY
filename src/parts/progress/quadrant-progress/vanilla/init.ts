@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "quadrant-progress",
   "kind": "progress",
   "variant": "essential",
-  "label": "ここまでの歩みを。",
+  "label": "四半期の経過",
   "description": "",
   "defaultValue": 72,
   "min": 0,

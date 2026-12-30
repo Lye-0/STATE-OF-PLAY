@@ -1,3 +1,20 @@
-/* Wireframe Ghost — 面を塗らず、細い輪郭だけが息をするように現れる。 */
 @import "../../../shared/signature/skeleton.css";
-.sop-sig.sop-wireframe-skeleton{--sg-bg:#1c2226;--sg-a:#cbd7d5;--sg-line:#70807e}.sop-sig.sop-wireframe-skeleton > [data-sg-owned] .sg-skeleton-frame{background:transparent;border:1px dashed #64746f77;--sk-tone:transparent;transform:perspective(700px) rotateY(-4deg)}.sop-sig.sop-wireframe-skeleton > [data-sg-owned] .sg-sk-hero,.sop-sig.sop-wireframe-skeleton > [data-sg-owned] .sg-sk-tiles>i,.sop-sig.sop-wireframe-skeleton > [data-sg-owned] .sg-sk-profile>span{border:1px solid #95b2aa66;animation:sg-sk-pulse 4s ease-in-out infinite;animation-play-state:var(--sg-play)}.sop-sig.sop-wireframe-skeleton > [data-sg-owned] .sg-sk-lines>i,.sop-sig.sop-wireframe-skeleton > [data-sg-owned] .sg-sk-profile i{border-bottom:1px solid #88a29a77;height:3px;animation:sg-sk-draw 3s ease-in-out infinite;animation-play-state:var(--sg-play);transform-origin:left;animation-delay:calc(var(--line,0)*170ms)}.sop-sig.sop-wireframe-skeleton > [data-sg-owned] .sg-sk-beam{display:none}
+
+/* Interaction detail */
+.sop-sig.sop-wireframe-skeleton[data-sg-kind] {--sg-bg:#171d24;--sg-ink:#ebede7;--sg-a:#ccdfb6;--sg-line:color-mix(in srgb,var(--sg-a) 36%,var(--sg-bg));--sg-soft:color-mix(in srgb,var(--sg-a) 10%,transparent);}
+.sop-sig.sop-wireframe-skeleton[data-sg-kind] .sg-skeleton-frame {--sk-tone:color-mix(in srgb,var(--sg-a) 25%,var(--sg-bg));min-height:0;}
+.sop-sig.sop-wireframe-skeleton[data-sg-kind] .sg-sk-hero {display:none;}
+.sop-sig.sop-wireframe-skeleton[data-sg-kind] .sg-sk-tiles {display:none;}
+.sop-sig.sop-wireframe-skeleton[data-sg-kind] .sg-sk-profile {display:none;}
+.sop-sig.sop-wireframe-skeleton[data-sg-kind] .sg-skeleton-frame {padding:24px;background-image:linear-gradient(90deg,var(--sg-soft) 1px,transparent 1px),linear-gradient(var(--sg-soft) 1px,transparent 1px);background-size:20px 20px;border-radius:0;}
+.sop-sig.sop-wireframe-skeleton[data-sg-kind] .sg-sk-lines {grid-template-columns:2fr 1fr;gap:6px;}
+.sop-sig.sop-wireframe-skeleton[data-sg-kind] .sg-sk-lines i {height:44px;width:100%;border:1px solid var(--sg-line);background:none;border-radius:0;}
+.sop-sig.sop-wireframe-skeleton[data-sg-kind] .sg-sk-lines i:first-child {grid-row:span 2;height:94px;}
+.sop-sig.sop-wireframe-skeleton[data-sg-kind] .sg-sk-lines i:last-child {grid-column:1/-1;height:12px;border-width:0 1px;background:linear-gradient(var(--sg-line) 0 0) center/100% 1px no-repeat;}
+.sop-sig.sop-wireframe-skeleton[data-sg-kind] .sg-sk-film {inset:8px;border:1px solid currentColor;mask:linear-gradient(90deg,#000 10px,transparent 10px calc(100% - 10px),#000 0),linear-gradient(#000 10px,transparent 10px calc(100% - 10px),#000 0);mask-composite:intersect;}
+@media (prefers-reduced-motion:reduce) {
+.sop-sig.sop-wireframe-skeleton[data-sg-kind] * {transition:none!important;animation:none!important;}
+}
+@media (forced-colors:active) {
+.sop-sig.sop-wireframe-skeleton[data-sg-kind] .sg-sk-lines>i {outline:2px solid Highlight;outline-offset:-2px;}
+}

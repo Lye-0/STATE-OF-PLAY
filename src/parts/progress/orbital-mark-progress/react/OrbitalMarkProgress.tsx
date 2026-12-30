@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "orbital-mark-progress",
   "kind": "progress",
   "variant": "essential",
-  "label": "ここまでの歩みを。",
+  "label": "周回の記録",
   "description": "",
   "defaultValue": 72,
   "min": 0,

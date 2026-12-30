@@ -14,3 +14,58 @@
 @keyframes sg-sk-fold{0%,100%{transform:rotateY(-20deg) rotateX(10deg)}50%{transform:rotateY(20deg) rotateX(-10deg)}}
 @keyframes sg-sk-radar{to{transform:rotate(360deg)}}
 .sop-sig[data-sg-reduced=true] .sg-sk-beam{display:none}
+
+/* Reserve both footprints for the supplied samples only. Arbitrary slot children
+   still use the native hidden/inert lifecycle, including form controls. */
+.sop-sig[data-sg-kind=skeletons]:has(> [data-sg-slot] > .sg-sample:only-child){
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+}
+.sop-sig[data-sg-kind=skeletons]:has(> [data-sg-slot] > .sg-sample:only-child) > :is([data-sg-owned],[data-sg-slot]){
+  grid-area:1/1;
+  min-width:0;
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr);
+}
+.sop-sig[data-sg-kind=skeletons]:has(> [data-sg-slot] > .sg-sample:only-child) > [hidden]{
+  visibility:hidden;
+  pointer-events:none;
+}
+.sop-sig[data-sg-kind=skeletons] .sg-sample{
+  display:grid;
+  align-content:center;
+  gap:8px;
+  min-width:0;
+  padding:18px;
+  color:var(--sg-ink);
+  background:var(--sg-bg);
+  border-radius:var(--sg-radius);
+  overflow-wrap:anywhere;
+}
+.sop-sig .sg-sample small{font:600 10px/1.4 ui-monospace,monospace;letter-spacing:.12em}
+.sop-sig .sg-sample h3{font:500 20px/1.35 Georgia,"Yu Mincho",serif;margin:0;text-wrap:balance}
+.sop-sig .sg-sample p{font-size:13px;line-height:1.65;margin:0}
+.sop-sig .sg-sample-art{
+  background:radial-gradient(circle at 68% 35%,currentColor 0 7%,transparent 7.5%),
+    linear-gradient(155deg,transparent 52%,var(--sg-a) 52.5%),
+    linear-gradient(25deg,var(--sg-line,currentColor) 48%,var(--sg-soft) 49%);
+  min-height:62px;
+}
+.sop-sig .sg-sample[data-format=cover]{grid-template-columns:30% 1fr;column-gap:18px}
+.sop-sig .sg-sample[data-format=cover] .sg-sample-art{grid-row:1/4}
+.sop-sig .sg-sample[data-format=sheet]{background-image:repeating-linear-gradient(0deg,transparent 0 25px,var(--sg-soft) 25px 26px)}
+.sop-sig .sg-sample[data-format=sheet] h3{font:600 16px/1.6 ui-monospace,monospace}
+.sop-sig .sg-sample[data-format=inline]{grid-template-columns:auto 1fr;align-items:center;padding:12px;gap:4px 12px}
+.sop-sig .sg-sample[data-format=inline] h3{font:600 14px/1.4 Arial,sans-serif}
+.sop-sig .sg-sample[data-format=inline] p{grid-column:2;font-size:12px}
+.sop-sig .sg-sample[data-format=gallery] .sg-sample-art{background-size:33.333% 100%;mask:repeating-linear-gradient(90deg,#000 0 32%,transparent 32% 33.333%)}
+@media(prefers-reduced-motion:no-preference){
+  .sop-sig[data-sg-loading=false] .sg-sample{transition:opacity .24s ease-out}
+  .sop-sig[data-sg-loading=false] .sg-sample-art{transition:clip-path .38s cubic-bezier(.17,.8,.24,1);clip-path:inset(0)}
+  .sop-sig[data-sg-loading=true] .sg-sample{opacity:.25}
+  .sop-sig[data-sg-loading=true] .sg-sample-art{clip-path:inset(0 85% 0 0)}
+}
+.sop-sig .sg-sample[data-format=chat] h3,.sop-sig .sg-sample[data-format=chat] p{background:var(--sg-soft);padding:10px 16px;border-radius:16px 16px 16px 3px;font:14px/1.6 Arial,sans-serif;justify-self:start}
+.sop-sig .sg-sample[data-format=chat] p{justify-self:end;border-radius:16px 16px 3px 16px;border:1px solid var(--sg-line)}
+/* Vanilla markup can paint before its module runs. */
+.sop-sig[data-sg-kind=skeletons]:not([data-sg-loading]) > [data-sg-slot] > .sg-sample{visibility:hidden}

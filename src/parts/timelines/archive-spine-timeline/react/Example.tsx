@@ -1,37 +1,37 @@
 import React, {useState} from 'react';
 import ArchiveSpineTimeline, {type ArchiveSpineTimelineProps} from './ArchiveSpineTimeline';
 const initial: ArchiveSpineTimelineProps = {
-  "label": "PROJECT HISTORY / サンプル",
+  "label": "写真の整理",
   "defaultExpanded": [
     "review"
   ],
   "items": [
     {
       "id": "idea",
-      "title": "構想をまとめる",
-      "description": "目的と使う場面を整理。小さく試せる形にする。",
+      "title": "ネガを受領",
+      "description": "封筒ごとに仮の整理番号を付与。",
       "date": "09.12",
       "dateTime": "2026-09-12",
       "status": "done",
-      "meta": "NOTES / 01"
+      "meta": "資料室・記録"
     },
     {
       "id": "review",
-      "title": "デザインを確かめる",
-      "description": "画面と操作の両方を確認する。\n見た目だけでなく、使った後の感覚まで。",
+      "title": "年代を照合",
+      "description": "裏面の消印と撮影場所を確認中。",
       "date": "09.18",
       "dateTime": "2026-09-18",
       "status": "active",
-      "meta": "REVIEW / 02"
+      "meta": "資料室"
     },
     {
       "id": "release",
-      "title": "次の人へ届ける",
-      "description": "利用例と必要なファイルを揃えて、公開の準備をする。",
+      "title": "台帳へ登録",
+      "description": "撮影日順に並べて検索用の索引を作成。",
       "date": "09.24",
       "dateTime": "2026-09-24",
       "status": "pending",
-      "meta": "RELEASE / 03"
+      "meta": "資料室・予定"
     }
   ]
 };

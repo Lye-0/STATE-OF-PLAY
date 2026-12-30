@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "aurora-progress",
   "kind": "progress",
   "variant": "aurora",
-  "label": "ここまでの歩みを。",
+  "label": "極光の解析",
   "description": "",
   "defaultValue": 72,
   "min": 0,

@@ -1,37 +1,37 @@
 import React, {useState} from 'react';
 import LedgerTimeline, {type LedgerTimelineProps} from './LedgerTimeline';
 const initial: LedgerTimelineProps = {
-  "label": "PROJECT HISTORY / サンプル",
+  "label": "仕入帳",
   "defaultExpanded": [
     "review"
   ],
   "items": [
     {
       "id": "idea",
-      "title": "構想をまとめる",
-      "description": "目的と使う場面を整理。小さく試せる形にする。",
+      "title": "見積り",
+      "description": "必要な分量を二社に照会。",
       "date": "09.12",
       "dateTime": "2026-09-12",
       "status": "done",
-      "meta": "NOTES / 01"
+      "meta": "染色室・記録"
     },
     {
       "id": "review",
-      "title": "デザインを確かめる",
-      "description": "画面と操作の両方を確認する。\n見た目だけでなく、使った後の感覚まで。",
+      "title": "発注",
+      "description": "藍の染料と麻糸を追加で注文。",
       "date": "09.18",
       "dateTime": "2026-09-18",
       "status": "active",
-      "meta": "REVIEW / 02"
+      "meta": "染色室"
     },
     {
       "id": "release",
-      "title": "次の人へ届ける",
-      "description": "利用例と必要なファイルを揃えて、公開の準備をする。",
+      "title": "入荷",
+      "description": "納品時に染料の色番を照合します。",
       "date": "09.24",
       "dateTime": "2026-09-24",
       "status": "pending",
-      "meta": "RELEASE / 03"
+      "meta": "染色室・予定"
     }
   ]
 };
