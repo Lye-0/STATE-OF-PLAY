@@ -28,7 +28,8 @@ try {
     if(file.type==='asset'&&file.fileName.endsWith('.css'))await page.addStyleTag({content:String(file.source)});
     if(file.type==='chunk'&&file.isEntry)await page.addScriptTag({content:file.code});
   }
-  assert.equal(parts.length,100);
+  assert.equal(parts.filter(p=>p.category==='toggles').length,50);
+  assert.equal(parts.filter(p=>p.category==='loaders').length,52);
   await page.setViewportSize({width:320,height:620});
   for(const [index,part] of parts.entries()){
     const {id,html,category}=part;
@@ -131,5 +132,5 @@ try {
   }
   console.log(errors);
   assert.deepEqual(errors,[]);
-  console.log('PASS 50 toggles and 50 loaders');
+  console.log('PASS 50 toggles and 52 loaders');
 }finally{await browser.close()}
