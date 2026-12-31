@@ -13,16 +13,27 @@ function ease(t) {
 function pulse(t, center, width) {
   return Math.exp(-((mod(t-center+.5)-.5)**2)/(width*width));
 }
+// A stumble every other beat, mirrored when turning back.
+function stumble(t) {
+  const u = mod(t,2);
+  const direction = mod(t,4)<2 ? 1 : -1;
+  const bump = (center,width) => Math.cos(Math.min(1,Math.abs(u-center)/width)*Math.PI/2)**2;
+  return {
+    tip: direction*(bump(.74,.47)-.51*bump(1.18,.27)+.20*bump(1.45,.17)),
+    sink: bump(.98,.19)+.5*bump(1.34,.15),
+  };
+}
 function pose(t) {
+  const {tip,sink} = stumble(t);
   const x = 160 + 29*Math.sin(TAU*t/4);
-  const lean = 6*Math.cos(TAU*t/4) + 4*Math.sin(TAU*(t-.18));
-  const y = 130 + 2*Math.cos(2*TAU*t) + 3*pulse(t,.51,.07);
+  const lean = 19*tip + 6*Math.cos(TAU*t/4) + 4*Math.sin(TAU*(t-.18));
+  const y = 130 + 7*sink + 2*Math.cos(2*TAU*t) + 4*pulse(t,.49,.053);
   const head = [x+lean,y];
   // Each palm dips under the catch, then rises before release.
-  const left = [head[0]-64 + 6*pulse(t,.12,.11),
-    y+23 + 10*pulse(t,.72,.085) - 16*pulse(t,.16,.10)];
-  const right = [head[0]+64 - 5*pulse(t,.32,.12),
-    y+23 + 10*pulse(t,.87,.09) - 21*pulse(t,.35,.105)];
+  const left = [head[0]-64 + 6*pulse(t,.20,.11),
+    y+23 - 10*tip + 10*pulse(t,.72,.085) - 16*pulse(t,.23,.10)];
+  const right = [head[0]+64 - 5*pulse(t,.28,.12),
+    y+23 + 10*tip + 10*pulse(t,.87,.09) - 21*pulse(t,.31,.105)];
   return {x,head,left,right};
 }
 function arc(a,b,t,lift) {
@@ -34,24 +45,25 @@ function ball(time,id) {
   const start = time-t;
   const at = u => pose(start+u);
   const {head,left,right} = pose(time);
-  if (t < .12) return left;
+  if (t < .20) return left;
   if (t < .39) {
     const [x,y] = at(.39).head;
-    return arc(at(.12).left,[x-28,y],(t-.12)/.27,10);
+    return arc(at(.20).left,[x-28,y],(t-.20)/.19,7);
   }
-  if (t < .65) {
-    const u = (t-.39)/.26;
-    return [head[0]-28*(1-u)**1.3,head[1]-2*Math.sin(Math.PI*u)];
+  // Seat the incoming ball in 120 ms. The old head takes the impulse.
+  if (t < .49) {
+    const u = (t-.39)/.10;
+    return [head[0]-28*(1-u)*(1-.5*u*u),head[1]-3*Math.sin(Math.PI*u)];
   }
   if (t < 1.39) return head;
   if (t < 1.82) {
     const u = (t-1.39)/.43;
     const end = at(1.82);
-    const [,y] = arc(at(1.39).head,end.right,u,22);
-    return [head[0]+(end.right[0]-end.head[0])*u,y];
+    const [,y] = arc(at(1.39).head,end.right,u,25);
+    return [head[0]+(end.right[0]-end.head[0])*(1-(1-u)**2.65),y];
   }
-  if (t < 2.32) return right;
-  if (t < 3.65) return arc(at(2.32).right,at(3.65).left,(t-2.32)/1.33,100);
+  if (t < 2.28) return right;
+  if (t < 3.65) return arc(at(2.28).right,at(3.65).left,(t-2.28)/1.37,100);
   return left;
 }
 function line(points,width=6,color='#f4f1e9') {
@@ -67,7 +79,13 @@ function oval(x,y,w,h,color) {
   ctx.fillStyle=color;
   ctx.fill();
 }
+// Start, duration (beats), displacement and lift. The strides close the loop.
+const steps = [
+  [0,.37,34,11], [.60,.34,26,18],
+  [1.63,.36,-20,9], [2.36,.22,-24,10], [2.97,.31,-16,15],
+];
 function draw(t) {
+  const {sink} = stumble(t);
   ctx.setTransform(3,0,0,3,0,0);
   ctx.fillStyle='#101217';
   ctx.fillRect(0,0,320,320);
@@ -77,15 +95,17 @@ function draw(t) {
   const shoulder = [mix(x,hx,.77),hy+26];
   oval(160,256,89,4,'#1c2028');
   for (const side of [-1,1]) {
-    // Alternate stepping feet. The planted one stays pinned in world space.
-    const u = mod(t+(side === 1 ? .5 : 0));
-    const last = t-u;
-    const from = pose(last-.25).x;
-    const to = pose(last+.75).x;
-    const foot = mix(from,to,ease(u*2))+side*18;
-    const lift = u<.5 ? 11*Math.sin(TAU*u)**2 : 0;
-    const knee = [mix(x,foot,.55)+side*6+(to-from)*lift*.02,hy+96-lift*.6];
-    line([hip,knee,[foot,251-lift],[foot+side*8,251-lift]],6.5);
+    // Reach out, plant, then bring the trailing foot in with a quick hop.
+    const u = mod(t+(side===1 ? 0 : 2),4);
+    let foot = -8, lift = 0;
+    for (const [start, duration, distance, height] of steps) {
+      const f = ease((u-start)/duration);
+      foot += distance*f;
+      lift += height*4*f*(1-f);
+    }
+    foot = 160 + side*foot;
+    const knee = [mix(x,foot,.52)+side*(6+lift*.35+sink*5),hy+96-lift*.55];
+    line([hip,knee,[foot,251-lift],[foot+side*8,251-lift*.78]],6.5);
   }
   line([hip,shoulder,[hx,hy+10]],7);
   for(const side of [-1,1]) {
@@ -99,8 +119,8 @@ function draw(t) {
     oval(bx,by,14,14,colors[id]);
     // The eyes travel a short way with the outgoing head before blinking out.
     const age = mod(t-id,4);
-    if(age>.49 && age<1.48) {
-      const blink=ease((age-.49)/.08)*ease((1.48-age)/.11);
+    if(age>.449 && age<1.425) {
+      const blink=ease((age-.449)/.045)*ease((1.425-age)/.055);
       const gaze=2.25*Math.sin(TAU*(age-.55));
       for(const dx of [-4,4]) oval(bx+dx+gaze,by,1.5,2.45*blink,'#161821');
     }
