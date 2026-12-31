@@ -110,7 +110,7 @@ function leg(t,side,[x,y]) {
   const flex = Math.atan2(bend,length/2);
   // Blend joint angles so the shin follows the thigh without a knee flip.
   const thigh = mix(axis+flex,side*(1.28-.24*tuck),balance);
-  const shin = mix(axis-flex,side*(.64-.18*tuck),balance);
+  const shin = mix(axis-flex,side*(.41-.18*tuck),balance);
   const bone = mix(Math.hypot(length/2,bend),29,balance);
   const knee = [x+bone*Math.sin(thigh),y+bone*Math.cos(thigh)];
   // The knee turns toward the viewer, foreshortening the shin.
