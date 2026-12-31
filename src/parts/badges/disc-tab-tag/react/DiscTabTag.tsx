@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "disc-tab-tag",
   "kind": "badges",
   "variant": "essential",
-  "label": "小さな情報に、個性を。",
+  "label": "プレイリスト",
   "description": "",
   "defaultValue": [
     "ready"
@@ -18,30 +18,32 @@ const config: FoundationConfig = {
   "items": [
     {
       "value": "design",
-      "label": "Design",
-      "badge": "8",
-      "icon": "spark"
+      "label": "Jazz",
+      "icon": "spark",
+      "badge": "8"
     },
     {
       "value": "motion",
-      "label": "Motion",
-      "badge": "4",
-      "icon": "clock"
+      "label": "Pop",
+      "icon": "clock",
+      "badge": "23"
     },
     {
       "value": "ready",
-      "label": "Ready",
-      "icon": "check"
+      "label": "Dub",
+      "icon": "check",
+      "badge": "6"
     },
     {
       "value": "review",
-      "label": "Review",
-      "icon": "info"
+      "label": "Soul",
+      "icon": "info",
+      "badge": "18"
     }
   ]
 };
 export type DiscTabTagProps = FoundationProps;
-/** Disc Tab Tag: Aタイプ。元の外観と、ネイティブ操作を保つ独立したDOM領域。 */
+/** レコードの右端に収録数を刻んだジャンル別の選曲リスト。 */
 export default forwardRef<HTMLDivElement, DiscTabTagProps>(function DiscTabTag(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBadges} mountContent={mountBadges}/>;
 });

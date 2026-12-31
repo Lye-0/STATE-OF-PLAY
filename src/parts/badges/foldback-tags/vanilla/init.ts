@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "foldback-tags",
   "kind": "badges",
   "variant": "essential",
-  "label": "小さな情報に、個性を。",
+  "label": "付箋",
   "description": "",
   "defaultValue": [
     "ready"
@@ -14,25 +14,27 @@ const config: FoundationConfig = {
   "items": [
     {
       "value": "design",
-      "label": "Design",
-      "badge": "8",
-      "icon": "spark"
+      "label": "Today",
+      "icon": "spark",
+      "badge": "3"
     },
     {
       "value": "motion",
-      "label": "Motion",
-      "badge": "4",
-      "icon": "clock"
+      "label": "Plan",
+      "icon": "clock",
+      "badge": "9"
     },
     {
       "value": "ready",
-      "label": "Ready",
-      "icon": "check"
+      "label": "Idea",
+      "icon": "check",
+      "badge": "2"
     },
     {
       "value": "review",
-      "label": "Review",
-      "icon": "info"
+      "label": "Next",
+      "icon": "info",
+      "badge": "1"
     }
   ]
 };

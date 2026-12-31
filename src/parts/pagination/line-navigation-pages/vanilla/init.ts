@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "line-navigation-pages",
   "kind": "pagination",
   "variant": "essential",
-  "label": "コレクションをめくる",
+  "label": "記事一覧",
   "description": "",
   "defaultValue": 4,
   "totalPages": 12,

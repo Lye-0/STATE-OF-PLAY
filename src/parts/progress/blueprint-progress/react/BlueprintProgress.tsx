@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "blueprint-progress",
   "kind": "progress",
   "variant": "blueprint",
-  "label": "ここまでの歩みを。",
+  "label": "軌道計算",
   "description": "",
   "defaultValue": 72,
   "min": 0,

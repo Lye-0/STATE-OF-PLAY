@@ -3,5 +3,5 @@ import React,{useId} from 'react';
 import NotchRouteLink from './NotchRouteLink';
 export default function Example(){
  const target=useId();
- return <div><NotchRouteLink href={`#${target}`}>詳しく見る</NotchRouteLink><section id={target} tabIndex={-1} style={{marginTop:120,padding:24,border:'1px solid #727d76'}}><h2>リンク先</h2><p>hrefを実際のページやアンカーに変更して使います。</p></section></div>;
+ return <div><NotchRouteLink href={`#${target}`}>予約の詳細</NotchRouteLink><section id={target} tabIndex={-1} style={{marginTop:120,padding:24,border:'1px solid #727d76'}}><h2>リンク先</h2><p>hrefを実際のページやアンカーに変更して使います。</p></section></div>;
 }

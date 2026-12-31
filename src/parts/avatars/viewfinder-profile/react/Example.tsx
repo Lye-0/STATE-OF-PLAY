@@ -6,21 +6,21 @@ const initial: ViewfinderProfileProps = {
       "id": "sora",
       "name": "Sora Mori",
       "initials": "SM",
-      "subtitle": "Design",
+      "subtitle": "Model",
       "status": "online"
     },
     {
       "id": "rin",
       "name": "Rin Aoki",
       "initials": "RA",
-      "subtitle": "Engineering",
+      "subtitle": "Camera",
       "status": "away"
     },
     {
       "id": "nao",
       "name": "Nao Ueda",
       "initials": "NU",
-      "subtitle": "Research",
+      "subtitle": "Light",
       "status": "offline"
     }
   ],

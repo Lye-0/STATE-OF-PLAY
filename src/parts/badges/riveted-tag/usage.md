@@ -1,9 +1,6 @@
 # Riveted Tag
 
-端の小さな留め具が、硬い識別ラベルを固定する。
-
-
-端の小さな留め具が、硬い識別ラベルを固定する。onAction(value)で削除を通知します。controlledではitemsを親から更新してください。
+金具を打ったプレートの左端に留め具を置く。onAction(value)で削除を通知します。controlledではitemsを親から更新してください。
 
 ## 組み込み
 

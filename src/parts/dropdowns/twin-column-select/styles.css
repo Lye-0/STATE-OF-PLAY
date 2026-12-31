@@ -1,48 +1,9 @@
 @import "../../../shared/select-base.css";
-/* レシートの本文と、切取り線で接続した独立の打刻半券を組む選択票。端の二つの切欠きが接合を示し、確定印は半券の中へ押す。選択後も切取り線と本文の列を維持する。 */
-
-.sop-select.sop-twin-column-select.sop-twin-column-select{--sel-bg:#f3f1e9;--sel-panel:#ece9e0;--sel-ink:#29343c;--sel-muted:#53606a;--sel-accent:#8e4d38;--sel-line:#acaea9;--sel-hover:#dce4e8;--sel-radius:0px;--sel-shadow:none;max-width:380px;color-scheme:light}
-.sop-select.sop-twin-column-select.sop-twin-column-select .sop-select-caption{color:#dbe1e4;mix-blend-mode:normal;flex-wrap:wrap}
-.sop-select.sop-twin-column-select.sop-twin-column-select .sop-select-trigger{min-height:82px;padding:20px;box-shadow:none;border-radius:0;transform:none;transition:border-color .2s;background:var(--sel-bg)}
-.sop-select.sop-twin-column-select.sop-twin-column-select .sop-select-value{gap:12px;position:relative;z-index:1}
-.sop-select.sop-twin-column-select.sop-twin-column-select .sop-select-chevron{position:relative;z-index:1}
-.sop-select.sop-twin-column-select.sop-twin-column-select .sop-select-icon{width:30px;height:30px;background:transparent;border:0;border-radius:0;color:var(--sel-accent);font:11px/1 Consolas,monospace}
-.sop-select.sop-twin-column-select.sop-twin-column-select .sop-select-popup{border:0;border-radius:0;padding:14px;background:var(--sel-panel);box-shadow:0 10px 24px #0003;animation:none;transform:none;overflow-x:hidden}
-.sop-select.sop-twin-column-select.sop-twin-column-select .sop-select-menu-heading{padding:10px 6px 14px;font-size:10px;letter-spacing:.4px;border-color:var(--sel-line)}
-.sop-select.sop-twin-column-select.sop-twin-column-select .sop-select-menu-footer{padding:12px 6px 4px;gap:12px;flex-wrap:wrap;color:var(--sel-muted);border-color:var(--sel-line)}
-.sop-select.sop-twin-column-select.sop-twin-column-select .sop-select-option{min-height:72px;padding:15px 12px;gap:10px;margin:0;border-radius:0;isolation:isolate;transform:none;border:1px solid transparent;background:transparent;transition:background .2s,border-color .2s}
-.sop-select.sop-twin-column-select.sop-twin-column-select .sop-select-option>*{position:relative;z-index:1;min-width:0}
-.sop-select.sop-twin-column-select.sop-twin-column-select .sop-select-option-copy b{font-size:14px;font-weight:500;line-height:1.5;color:var(--sel-ink)}
-.sop-select.sop-twin-column-select.sop-twin-column-select .sop-select-option-copy small{font-size:11px;color:var(--sel-muted);opacity:1;line-height:1.6}
-.sop-select.sop-twin-column-select.sop-twin-column-select .sop-select-option[data-active=true]{outline:2px solid var(--sel-accent);outline-offset:-2px}
-.sop-select.sop-twin-column-select.sop-twin-column-select .sop-select-badge{max-width:25%;white-space:normal;overflow-wrap:anywhere;flex:none}
-.sop-select.sop-twin-column-select.sop-twin-column-select .sop-select-check{width:14px;flex:none;color:var(--sel-accent)}
-.sop-select.sop-twin-column-select.sop-twin-column-select .sop-select-trigger::before,.sop-select.sop-twin-column-select.sop-twin-column-select .sop-select-trigger::after,.sop-select.sop-twin-column-select.sop-twin-column-select .sop-select-popup::before,.sop-select.sop-twin-column-select.sop-twin-column-select .sop-select-popup::after,.sop-select.sop-twin-column-select.sop-twin-column-select .sop-select-option::before,.sop-select.sop-twin-column-select.sop-twin-column-select .sop-select-option::after{content:"";position:absolute;pointer-events:none;box-sizing:border-box}
-.sop-select.sop-twin-column-select.sop-twin-column-select [hidden]{display:none!important}
-
-.sop-select.sop-twin-column-select.sop-twin-column-select{--sel-bg:#fbf8ee;--sel-panel:#e3e0d5;--sel-ink:#354449;--sel-muted:#5a6c73;--sel-accent:#8b4d36;--sel-line:#b9c1c0;--sel-font:Consolas,"Yu Gothic",monospace}
-.sop-select.sop-twin-column-select.sop-twin-column-select .sop-select-trigger{border:0;border-bottom:1px dashed #899ca2;padding:21px 22px;box-shadow:inset 3px 0 #869a9e}
-.sop-select.sop-twin-column-select.sop-twin-column-select .sop-select-trigger::after{right:0;top:0;bottom:0;width:5px;background:radial-gradient(circle at 100% 50%,#e3e0d5 0 2px,transparent 2.5px) 0 0/5px 8px}
-.sop-select.sop-twin-column-select.sop-twin-column-select .sop-select-popup{padding:14px;background:#fbf8ee;border-left:3px solid #869a9e}
-.sop-select.sop-twin-column-select.sop-twin-column-select .sop-select-option{border:0;border-bottom:1px dashed #9caaa9;padding:20px 57px 20px 8px;margin-bottom:5px;min-height:80px;background:#fbf8ee}
-.sop-select.sop-twin-column-select.sop-twin-column-select .sop-select-option::before{inset:0;background:radial-gradient(circle at calc(100% - 45px) 0,#e3e0d5 0 5px,transparent 5.5px),radial-gradient(circle at calc(100% - 45px) 100%,#e3e0d5 0 5px,transparent 5.5px);z-index:2}
-.sop-select.sop-twin-column-select.sop-twin-column-select .sop-select-option::after{right:0;top:6px;bottom:6px;width:45px;background:#e7dabf;border-left:1px dashed #84938d;border-bottom:2px solid #bba986;clip-path:polygon(0 0,calc(100% - 4px) 0,100% 4px,100% 100%,0 100%);box-shadow:inset 2px 0 #d7c7aa}
-.sop-select.sop-twin-column-select.sop-twin-column-select .sop-select-icon{width:22px;min-height:39px;border-right:1px solid #b8c0bc;color:#677e87}
-.sop-select.sop-twin-column-select.sop-twin-column-select .sop-select-check{position:absolute;right:6px;top:calc(50% - 14px);width:30px;height:28px;opacity:0;color:transparent;line-height:26px;text-align:center;font-size:17px;transform:none;border:0;background:transparent;z-index:3}
-.sop-select.sop-twin-column-select.sop-twin-column-select .sop-select-option[aria-selected=true] .sop-select-check{opacity:1;color:#754027;border:1px solid #a26b4c;box-shadow:inset 0 0 0 2px #efe2c8;transform:rotate(-8deg)}
-.sop-select.sop-twin-column-select.sop-twin-column-select .sop-select-option[aria-selected=true]{background:#fbf8ee;border-bottom-color:#9caaa9}
-.sop-select.sop-twin-column-select.sop-twin-column-select .sop-select-option-copy b{font-size:13px}
-
-
-@media(prefers-reduced-motion:reduce){.sop-select.sop-twin-column-select.sop-twin-column-select,.sop-select.sop-twin-column-select.sop-twin-column-select *,.sop-select.sop-twin-column-select.sop-twin-column-select *::before,.sop-select.sop-twin-column-select.sop-twin-column-select *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-@media(forced-colors:active){.sop-select.sop-twin-column-select.sop-twin-column-select{--sel-bg:Canvas;--sel-panel:Canvas;--sel-ink:CanvasText;--sel-muted:CanvasText;--sel-accent:Highlight;--sel-line:ButtonText;--sel-hover:Canvas;color:CanvasText}
-.sop-select.sop-twin-column-select.sop-twin-column-select .sop-select-caption{color:CanvasText}.sop-select.sop-twin-column-select.sop-twin-column-select .sop-select-trigger,.sop-select.sop-twin-column-select.sop-twin-column-select .sop-select-popup{background:Canvas;border:1px solid ButtonText;box-shadow:none}
-.sop-select.sop-twin-column-select.sop-twin-column-select .sop-select-trigger::before,.sop-select.sop-twin-column-select.sop-twin-column-select .sop-select-trigger::after,.sop-select.sop-twin-column-select.sop-twin-column-select .sop-select-popup::before,.sop-select.sop-twin-column-select.sop-twin-column-select .sop-select-popup::after,.sop-select.sop-twin-column-select.sop-twin-column-select .sop-select-option::before,.sop-select.sop-twin-column-select.sop-twin-column-select .sop-select-option::after{display:none!important}
-.sop-select.sop-twin-column-select.sop-twin-column-select .sop-select-option{background:Canvas;border-color:ButtonText;box-shadow:none}
-.sop-select.sop-twin-column-select.sop-twin-column-select .sop-select-option[aria-selected=true]{background:Canvas;color:CanvasText;outline:3px double Highlight;outline-offset:-4px}
-.sop-select.sop-twin-column-select.sop-twin-column-select .sop-select-option[aria-selected=true] :is(.sop-select-option-copy b,.sop-select-option-copy small,.sop-select-icon,.sop-select-check,.sop-select-badge){background:transparent;color:CanvasText}
-.sop-select.sop-twin-column-select.sop-twin-column-select .sop-select-option[data-active=true]{outline:2px dashed Highlight;outline-offset:-2px}
-.sop-select.sop-twin-column-select.sop-twin-column-select .sop-select-option-copy,.sop-select.sop-twin-column-select.sop-twin-column-select .sop-select-check,.sop-select.sop-twin-column-select.sop-twin-column-select .sop-select-icon{box-shadow:none;background:transparent;border-color:ButtonText}
-.sop-select.sop-twin-column-select.sop-twin-column-select .sop-select-option[aria-selected=true][data-active=true]{outline:3px double Highlight;outline-offset:-4px}
-.sop-select.sop-twin-column-select.sop-twin-column-select .sop-select-option-copy::before,.sop-select.sop-twin-column-select.sop-twin-column-select .sop-select-option-copy::after,.sop-select.sop-twin-column-select.sop-twin-column-select .sop-select-value::before,.sop-select.sop-twin-column-select.sop-twin-column-select .sop-select-value::after{display:none!important}
-.sop-select.sop-twin-column-select.sop-twin-column-select :focus-visible{outline:2px solid Highlight;outline-offset:3px}}
+@import "../../../shared/select-print.css";
+/* 比率と用途を二段組で照合する写真フォーマット */
+.sop-select.sop-twin-column-select{--print-time:320ms;--sel-bg:#19191c;--sel-panel:#19191c;--sel-accent:#e1d7ff;--sel-muted:#bfbfc5;--sel-ink:#f8f8fa;--sel-radius:0px;--sel-line:color-mix(in srgb,var(--sel-ink) 22%,transparent);--sel-hover:color-mix(in srgb,var(--sel-accent) 8%,var(--sel-bg))}
+.sop-select.sop-twin-column-select .sop-select-icon{font:24px Georgia;width:34%;border-radius:0;background:none;border:0;border-right:1px solid var(--sel-line)}
+.sop-select.sop-twin-column-select .sop-select-option[data-active=true] .sop-select-icon{border-color:var(--sel-accent);transform:scale(1.08)}
+.sop-select.sop-twin-column-select .sop-select-trigger{border-top:3px solid}
+@media(prefers-reduced-motion:reduce){.sop-select.sop-twin-column-select .sop-select-icon{transition:none}}
+@media(forced-colors:active){.sop-select.sop-twin-column-select .sop-select-option[data-active=true]{outline:2px solid Highlight}}

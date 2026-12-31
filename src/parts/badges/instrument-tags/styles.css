@@ -1,41 +1,24 @@
 @import "../../../shared/foundation/base.css";
-/* ラベルの隣に小さな件数窓を置く、浅い計器面のタグ。 */
+@import "../../../shared/foundation/chip-set.css";
 
-.sop-foundation.sop-instrument-tags.sop-instrument-tags{--paper:#f4ede5;--ink:#645548;--muted:#8b7e70;--accent:#89674a;--edge:#d2bda7;--ff-base:var(--paper);--ff-panel:var(--paper);--ff-ink:var(--ink);--ff-muted:var(--muted);--ff-accent:var(--accent);--ff-line:var(--edge);color:var(--ink);color-scheme:light;width:100%;min-width:0;max-width:min(100%,400px);padding:18px;background:var(--paper);overflow-wrap:anywhere;container-type:inline-size}
-.sop-foundation.sop-instrument-tags.sop-instrument-tags,.sop-foundation.sop-instrument-tags.sop-instrument-tags *,.sop-foundation.sop-instrument-tags.sop-instrument-tags *::before,.sop-foundation.sop-instrument-tags.sop-instrument-tags *::after{box-sizing:border-box}
-.sop-foundation.sop-instrument-tags.sop-instrument-tags .ff-eyebrow{display:none}
-.sop-foundation.sop-instrument-tags.sop-instrument-tags .ff-heading{font:600 13px/1.6 Arial,"Yu Gothic",sans-serif;min-width:0}
-.sop-foundation.sop-instrument-tags.sop-instrument-tags .ff-description,.sop-foundation.sop-instrument-tags.sop-instrument-tags .ff-footnote{font:12px/1.8 Arial,"Yu Gothic",sans-serif;color:var(--muted)}
-.sop-foundation.sop-instrument-tags.sop-instrument-tags .ff-tags{position:relative;isolation:isolate;display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:center;gap:14px;padding:24px 0;min-width:0}
-.sop-foundation.sop-instrument-tags.sop-instrument-tags .ff-tag{position:relative;isolation:isolate;display:flex;align-items:center;gap:10px;min-width:0;max-width:100%;min-height:54px;padding:10px 14px;background:none;border:0;border-radius:0;color:var(--ink);box-shadow:none;transition:none;transform:none}
-.sop-foundation.sop-instrument-tags.sop-instrument-tags .ff-tag::before,.sop-foundation.sop-instrument-tags.sop-instrument-tags .ff-tag::after,.sop-foundation.sop-instrument-tags.sop-instrument-tags .ff-tags::before,.sop-foundation.sop-instrument-tags.sop-instrument-tags .ff-tags::after{content:"";display:none;position:absolute;pointer-events:none;z-index:-1}
-.sop-foundation.sop-instrument-tags.sop-instrument-tags .ff-tag label{display:flex;align-items:center;flex:1;min-width:0;min-height:34px;max-width:100%;cursor:pointer}
-.sop-foundation.sop-instrument-tags.sop-instrument-tags .ff-tag label>span,.sop-foundation.sop-instrument-tags.sop-instrument-tags .ff-tag>span{display:flex;align-items:center;gap:8px;min-width:0;font:13px/1.6 Arial,"Yu Gothic",sans-serif;overflow-wrap:anywhere}
-.sop-foundation.sop-instrument-tags.sop-instrument-tags .ff-tag svg{width:15px;height:15px;flex:none}
-.sop-foundation.sop-instrument-tags.sop-instrument-tags .ff-tag small{font:12px/1.5 Arial,sans-serif;color:inherit;opacity:1;flex:none;max-width:40%;overflow-wrap:anywhere;min-width:0;padding:0;border:0}
-.sop-foundation.sop-instrument-tags.sop-instrument-tags .ff-tag button{position:relative;flex:none;width:28px;height:28px;min-width:28px;min-height:28px;border:0;background:none;color:inherit;opacity:1;margin:0;padding:4px;transform:none;box-shadow:none}
-.sop-foundation.sop-instrument-tags.sop-instrument-tags .ff-tag:has(input:disabled){opacity:.55}
-.sop-foundation.sop-instrument-tags.sop-instrument-tags .ff-tag:has(input:focus-visible),.sop-foundation.sop-instrument-tags.sop-instrument-tags .ff-tag:has(button:focus-visible){outline:2px solid #2878c7;outline-offset:4px}
-.sop-foundation.sop-instrument-tags.sop-instrument-tags .ff-tag input:focus-visible{outline:0}
-.sop-foundation.sop-instrument-tags.sop-instrument-tags .ff-tag[data-selected=true]{background:none;color:var(--accent);box-shadow:none}
-.sop-foundation.sop-instrument-tags.sop-instrument-tags [hidden]{display:none!important}
-@media(prefers-reduced-motion:reduce){.sop-foundation.sop-instrument-tags.sop-instrument-tags,.sop-foundation.sop-instrument-tags.sop-instrument-tags *,.sop-foundation.sop-instrument-tags.sop-instrument-tags *::before,.sop-foundation.sop-instrument-tags.sop-instrument-tags *::after{animation:none!important;transition:none!important}}
-@media(forced-colors:active){.sop-foundation.sop-instrument-tags.sop-instrument-tags{--paper:Canvas;--ink:CanvasText;--muted:CanvasText;--accent:Highlight;--ff-base:Canvas;--ff-panel:Canvas;--ff-ink:CanvasText;--ff-muted:CanvasText;color:CanvasText!important;background:Canvas!important}.sop-foundation.sop-instrument-tags.sop-instrument-tags .ff-tag{color:CanvasText!important;background:Canvas!important;border:1px solid ButtonText!important;box-shadow:none!important}.sop-foundation.sop-instrument-tags.sop-instrument-tags .ff-tag[data-selected=true]{color:HighlightText!important;background:Highlight!important;forced-color-adjust:none}.sop-foundation.sop-instrument-tags.sop-instrument-tags .ff-tag button{color:inherit!important}.sop-foundation.sop-instrument-tags.sop-instrument-tags .ff-tag::before,.sop-foundation.sop-instrument-tags.sop-instrument-tags .ff-tag::after,.sop-foundation.sop-instrument-tags.sop-instrument-tags .ff-tags::before,.sop-foundation.sop-instrument-tags.sop-instrument-tags .ff-tags::after{display:none!important}.sop-foundation.sop-instrument-tags.sop-instrument-tags .ff-tag:has(input:focus-visible),.sop-foundation.sop-instrument-tags.sop-instrument-tags .ff-tag:has(button:focus-visible){outline-color:Highlight}}
-.sop-foundation.sop-instrument-tags.sop-instrument-tags{--paper:#eef3f3;--ink:#354e5b;--muted:#556d78;--accent:#416c80;--edge:#b2c7ce;padding:16px;max-width:100%;}
-.sop-foundation.sop-instrument-tags.sop-instrument-tags .ff-tags{gap:10px 9px;padding:6px 0;align-items:center}
-.sop-foundation.sop-instrument-tags.sop-instrument-tags .ff-tag{min-height:40px;max-width:100%;padding:2px 9px;gap:6px}
-.sop-foundation.sop-instrument-tags.sop-instrument-tags .ff-tag label{min-height:36px;flex:0 1 auto;gap:3px}
-.sop-foundation.sop-instrument-tags.sop-instrument-tags .ff-tag label>span,.sop-foundation.sop-instrument-tags.sop-instrument-tags .ff-tag>span{gap:5px;font-size:13px}
-.sop-foundation.sop-instrument-tags.sop-instrument-tags .ff-tag svg{width:13px;height:13px}
-.sop-foundation.sop-instrument-tags.sop-instrument-tags .ff-tag small{font-size:11px;border-inline-start:1px solid var(--edge);padding-inline-start:6px;max-width:45%}
-.sop-foundation.sop-instrument-tags.sop-instrument-tags .ff-tag[data-selected=true]{font-weight:600}
-.sop-foundation.sop-instrument-tags.sop-instrument-tags .ff-tag button{width:32px;height:32px;min-width:32px;min-height:32px}
-.sop-foundation.sop-instrument-tags.sop-instrument-tags .ff-footnote{margin-top:12px;font-size:11px}
-.sop-foundation.sop-instrument-tags.sop-instrument-tags .ff-tag{background:#e7f0f3;border:1px solid #c4d5dc;box-shadow:inset 0 1px 0 #fff9;padding-inline:9px}
-.sop-foundation.sop-instrument-tags.sop-instrument-tags .ff-tag small{background:#f9fcfd;border:1px solid #b8cdd6;border-top-color:#7d9cab;padding:1px 5px;font-variant-numeric:tabular-nums}
-.sop-foundation.sop-instrument-tags.sop-instrument-tags .ff-tag[data-selected=true]{background:#d2e4eb;border-bottom-color:var(--accent);border-bottom-width:2px}
-.sop-foundation.sop-instrument-tags.sop-instrument-tags .ff-tag[data-selected=true] label>span{font-weight:600}
+/* 押し込むキーと小さな通電灯を組み合わせる。 */
+.sop-foundation.sop-instrument-tags.sop-instrument-tags[data-foundation] {--paper:#222831;--ink:#f9f8f4;--muted:#bec4cd;--accent:#ffc45d;--edge:color-mix(in srgb,var(--ink) 20%,var(--paper));--shade:color-mix(in srgb,var(--ink) 6%,var(--paper));--wash:color-mix(in srgb,var(--accent) 16%,var(--paper));--ff-base:var(--paper);--ff-ink:var(--ink);--ff-muted:var(--muted);--ff-accent:var(--accent);--ff-line:var(--edge);width:100%;max-width:var(--width,420px);container-type:inline-size;color:var(--ink);background:var(--paper);border-radius:var(--radius,16px);padding:var(--pad,18px);overflow-wrap:anywhere;--type:monospace;--key:4px;--radius:8px;}
+.sop-foundation.sop-instrument-tags.sop-instrument-tags[data-foundation] .ff-heading {font:600 14px/1.4 Arial,sans-serif;letter-spacing:0;margin:0 0 15px;}
+.sop-foundation.sop-instrument-tags.sop-instrument-tags[data-foundation] .ff-eyebrow {display:none;}
+.sop-foundation.sop-instrument-tags.sop-instrument-tags[data-foundation] .ff-tag label>span {flex-direction:column;width:100%;}
+.sop-foundation.sop-instrument-tags.sop-instrument-tags[data-foundation] .ff-tag {box-shadow:0 3px #0d0f11;flex-grow:1;}
+.sop-foundation.sop-instrument-tags.sop-instrument-tags[data-foundation] .ff-tag label>span:before {border-radius:2px;width:15px;height:4px;}
+.sop-foundation.sop-instrument-tags.sop-instrument-tags[data-foundation] .ff-tag[data-selected=true] {color:var(--accent);background:#101114;box-shadow:inset 0 3px #0004;}
+.sop-foundation.sop-instrument-tags.sop-instrument-tags[data-foundation] .ff-tag[data-selected=true] label>span:before {box-shadow:0 0 10px;}
+@media (prefers-reduced-motion:reduce) {
+.sop-foundation.sop-instrument-tags.sop-instrument-tags[data-foundation] *::before, .sop-foundation.sop-instrument-tags.sop-instrument-tags[data-foundation] *::after, .sop-foundation.sop-instrument-tags.sop-instrument-tags[data-foundation] * {transition:none!important;animation:none!important;}
+}
+@media (forced-colors:active) {
+.sop-foundation.sop-instrument-tags.sop-instrument-tags[data-foundation] :is([aria-current],[data-selected=true]) {outline:2px solid Highlight;outline-offset:-2px;}
+}
 
-/* Selected text remains readable */
-.sop-foundation.sop-instrument-tags.sop-instrument-tags .ff-tag[data-selected=true]{color:var(--ink)}
-.sop-foundation.sop-instrument-tags.sop-instrument-tags .ff-footnote{color:var(--ink)}
+/* Badge layout */
+.sop-foundation.sop-instrument-tags[data-foundation][data-variant] .ff-tags {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+.sop-foundation.sop-instrument-tags[data-foundation][data-variant] .ff-tag small {font:12px monospace;background:none;margin-left:auto;padding:4px;max-width:50%;}
+.sop-foundation.sop-instrument-tags[data-foundation][data-variant] .ff-tag label>span {align-items:start;}
+.sop-foundation.sop-instrument-tags[data-foundation][data-variant] .ff-tag label>span:before {width:25px;}

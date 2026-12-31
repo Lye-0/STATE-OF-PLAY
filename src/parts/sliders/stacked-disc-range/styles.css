@@ -1,35 +1,10 @@
 @import "../../../shared/foundation/base.css";
-/* 三つの薄い円板の小口を、一本の軌道へ積むスライダー。元の積層のつまみを残し、横の単なる縞をやめる。各円板の楕円上面と左右の小さい段差を実際の外形へ合わせ、三つの断面の厚みを静かに読む。 */
-
-.sop-foundation.sop-stacked-disc-range.sop-stacked-disc-range{--ff-base:var(--surface);--ff-panel:var(--paper);--ff-ink:var(--ink);--ff-muted:var(--muted);--ff-accent:var(--accent);--ff-accent2:var(--accent);--ff-line:var(--edge);--ff-radius:0px;color:var(--ink);color-scheme:light;max-width:min(100%,380px);min-width:0;padding:22px;background:var(--surface);border:0;box-shadow:none;box-sizing:border-box;overflow-wrap:anywhere}
-.sop-foundation.sop-stacked-disc-range.sop-stacked-disc-range,.sop-foundation.sop-stacked-disc-range.sop-stacked-disc-range *,.sop-foundation.sop-stacked-disc-range.sop-stacked-disc-range *::before,.sop-foundation.sop-stacked-disc-range.sop-stacked-disc-range *::after{box-sizing:border-box}
-.sop-foundation.sop-stacked-disc-range.sop-stacked-disc-range .ff-heading{font:14px/1.5 Arial,"Yu Gothic",sans-serif}
-.sop-foundation.sop-stacked-disc-range.sop-stacked-disc-range .ff-eyebrow{display:none}
-.sop-foundation.sop-stacked-disc-range.sop-stacked-disc-range .ff-reading{font:46px/1.3 ui-monospace,monospace;margin:18px 0;color:var(--ink)}
-.sop-foundation.sop-stacked-disc-range.sop-stacked-disc-range .ff-reading small{font-size:12px}
-.sop-foundation.sop-stacked-disc-range.sop-stacked-disc-range .ff-slider{height:72px;margin:5px 0 12px}
-.sop-foundation.sop-stacked-disc-range.sop-stacked-disc-range .ff-rail{left:calc(var(--renewal-thumb-width)/2);right:calc(var(--renewal-thumb-width)/2);top:33px;height:6px;background:var(--edge);border:0;border-radius:0;box-shadow:none;overflow:visible}
-.sop-foundation.sop-stacked-disc-range.sop-stacked-disc-range .ff-fill{background:var(--accent);border-radius:0;box-shadow:none}
-.sop-foundation.sop-stacked-disc-range.sop-stacked-disc-range .ff-ticks{display:none}
-.sop-foundation.sop-stacked-disc-range.sop-stacked-disc-range .ff-rail::before,.sop-foundation.sop-stacked-disc-range.sop-stacked-disc-range .ff-rail::after{position:absolute;pointer-events:none;content:"";display:none}
-.sop-foundation.sop-stacked-disc-range.sop-stacked-disc-range [data-range]{height:72px;background:transparent;border:0}
-.sop-foundation.sop-stacked-disc-range.sop-stacked-disc-range [data-range]::-webkit-slider-thumb{width:var(--renewal-thumb-width);height:44px;margin-top:-14px;border:0;box-shadow:none;background:var(--paper);border-radius:0;transition:none}
-.sop-foundation.sop-stacked-disc-range.sop-stacked-disc-range [data-range]:active::-webkit-slider-thumb{box-shadow:none}
-.sop-foundation.sop-stacked-disc-range.sop-stacked-disc-range [data-range]::-moz-range-thumb{width:var(--renewal-thumb-width);height:44px;border:0;box-shadow:none;background:var(--paper);border-radius:0;transition:none}
-.sop-foundation.sop-stacked-disc-range.sop-stacked-disc-range .ff-scale{font:11px/1.5 Consolas,monospace;color:var(--muted);gap:8px;letter-spacing:0;flex-wrap:wrap}
-.sop-foundation.sop-stacked-disc-range.sop-stacked-disc-range .ff-scale [data-step]{opacity:1}
-.sop-foundation.sop-stacked-disc-range.sop-stacked-disc-range:dir(rtl) .ff-fill{left:calc(100% - var(--ff-end,62%));right:var(--ff-start,0%)}
-.sop-foundation.sop-stacked-disc-range.sop-stacked-disc-range [hidden]{display:none!important}
-.sop-foundation.sop-stacked-disc-range.sop-stacked-disc-range [data-range]:focus-visible{outline:2px solid #2878c7;outline-offset:4px}
-@media(prefers-reduced-motion:reduce){.sop-foundation.sop-stacked-disc-range.sop-stacked-disc-range,.sop-foundation.sop-stacked-disc-range.sop-stacked-disc-range *{transition:none!important;animation:none!important}}
-@media(forced-colors:active){.sop-foundation.sop-stacked-disc-range.sop-stacked-disc-range{--surface:Canvas;--paper:Canvas;--ink:CanvasText;--muted:CanvasText;--accent:Highlight;--edge:ButtonText;background:Canvas;color:CanvasText}.sop-foundation.sop-stacked-disc-range.sop-stacked-disc-range .ff-reading,.sop-foundation.sop-stacked-disc-range.sop-stacked-disc-range .ff-heading,.sop-foundation.sop-stacked-disc-range.sop-stacked-disc-range .ff-scale{color:CanvasText}.sop-foundation.sop-stacked-disc-range.sop-stacked-disc-range .ff-rail{background:ButtonText}.sop-foundation.sop-stacked-disc-range.sop-stacked-disc-range .ff-fill{background:Highlight}.sop-foundation.sop-stacked-disc-range.sop-stacked-disc-range .ff-rail::before,.sop-foundation.sop-stacked-disc-range.sop-stacked-disc-range .ff-rail::after{display:none!important}.sop-foundation.sop-stacked-disc-range.sop-stacked-disc-range [data-range]{appearance:auto;background:transparent}.sop-foundation.sop-stacked-disc-range.sop-stacked-disc-range [data-range]::-webkit-slider-thumb{clip-path:none}.sop-foundation.sop-stacked-disc-range.sop-stacked-disc-range [data-range]::-moz-range-thumb{clip-path:none}}
-
-.sop-foundation.sop-stacked-disc-range.sop-stacked-disc-range{--surface:#e9dbe2;--paper:#ddc3d0;--ink:#644d65;--muted:#947d92;--accent:#92627f;--edge:#c8abba;--renewal-thumb-width:44px}
-.sop-foundation.sop-stacked-disc-range.sop-stacked-disc-range .ff-rail{top:35px;height:3px;background:#c0a1b5}
-
-.sop-foundation.sop-stacked-disc-range.sop-stacked-disc-range [data-range]::-webkit-slider-thumb{border-radius:50%/7px;clip-path:polygon(0 0,100% 0,100% 11px,calc(100% - 3px) 13px,100% 15px,100% 25px,calc(100% - 3px) 27px,100% 29px,100% 100%,0 100%,0 29px,3px 27px,0 25px,0 15px,3px 13px,0 11px);background:radial-gradient(ellipse 22px 6px at 50% 5px,#ead7df 90%,transparent 96%),radial-gradient(ellipse 22px 6px at 50% 19px,#dec4d3 90%,transparent 96%),radial-gradient(ellipse 22px 6px at 50% 33px,#d4b5c8 90%,transparent 96%),linear-gradient(#a98199 0 14px,#956c89 14px 28px,#825c78 28px);}
-.sop-foundation.sop-stacked-disc-range.sop-stacked-disc-range [data-range]::-moz-range-thumb{border-radius:50%/7px;clip-path:polygon(0 0,100% 0,100% 11px,calc(100% - 3px) 13px,100% 15px,100% 25px,calc(100% - 3px) 27px,100% 29px,100% 100%,0 100%,0 29px,3px 27px,0 25px,0 15px,3px 13px,0 11px);background:radial-gradient(ellipse 22px 6px at 50% 5px,#ead7df 90%,transparent 96%),radial-gradient(ellipse 22px 6px at 50% 19px,#dec4d3 90%,transparent 96%),radial-gradient(ellipse 22px 6px at 50% 33px,#d4b5c8 90%,transparent 96%),linear-gradient(#a98199 0 14px,#956c89 14px 28px,#825c78 28px);}
-
-@media(forced-colors:active){.sop-foundation.sop-stacked-disc-range.sop-stacked-disc-range [data-range]::-webkit-slider-thumb{clip-path:none;background:ButtonFace;border-color:ButtonText}.sop-foundation.sop-stacked-disc-range.sop-stacked-disc-range [data-range]::-moz-range-thumb{clip-path:none;background:ButtonFace;border-color:ButtonText}}
-
-@media(forced-colors:active){.sop-foundation.sop-stacked-disc-range.sop-stacked-disc-range [data-range]::-webkit-slider-thumb{all:revert;margin-top:0}.sop-foundation.sop-stacked-disc-range.sop-stacked-disc-range [data-range]::-moz-range-thumb{all:revert;margin:0}}
+@import "../../../shared/foundation/instrument.css";
+/* 積層した楕円の断面がつまみを中心にせり上がる */
+.sop-foundation[data-foundation=sliders].sop-stacked-disc-range{--ff-panel:#271e2e;--ff-ink:#fff2ff;--ff-muted:#e1bedf;--ff-accent:#ffadcf;--ff-line:color-mix(in srgb,var(--ff-ink) 18%,var(--ff-panel));--ff-radius:28px}
+.sop-foundation[data-foundation=sliders].sop-stacked-disc-range{--score:stack;--depth:94px;--track:0px;--stroke:10px;--length:68px}
+.sop-foundation[data-foundation=sliders].sop-stacked-disc-range .ff-score i{transform:scaleY(calc(.22 + var(--near)*.74))}
+.sop-foundation[data-foundation=sliders].sop-stacked-disc-range .ff-score i{border-radius:50%;border:1px solid var(--ff-panel)}
+.sop-foundation[data-foundation=sliders].sop-stacked-disc-range .ff-reading{font-weight:bold;justify-content:center}
+@media(prefers-reduced-motion:reduce){.sop-foundation[data-foundation=sliders].sop-stacked-disc-range *{transition:none;animation:none}}
+@media(forced-colors:active){.sop-foundation[data-foundation=sliders].sop-stacked-disc-range button{border:1px solid ButtonText}}

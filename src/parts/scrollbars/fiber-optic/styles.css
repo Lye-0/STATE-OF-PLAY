@@ -1,3 +1,12 @@
 @import '../../../shared/kinetic-scroll.css';
 .sop-scroll-area.sop-kinetic-scroll.sop-fiber-optic{--sop-handle-width:22px;--sop-scroll-accent:#bcebdc;
 }.sop-scroll-area.sop-kinetic-scroll.sop-fiber-optic > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle{border-radius:8px;background:linear-gradient(90deg,#e4fcf4b0,#5090973b 35%,#10545c88 75%,#c1e2e8ab);border-color:#d6f4f0ba;backdrop-filter:blur(1px);box-shadow:inset 1px 0 2px #e4fff5,0 4px 8px #0009;}.sop-scroll-area.sop-kinetic-scroll.sop-fiber-optic > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip{height:1px;top:50%;background:#cffff0;box-shadow:0 0 8px #9affe6;}
+
+/* 光の束を三本の独立した細線に分ける */
+.sop-scroll-area.sop-kinetic-scroll.sop-fiber-optic > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle{background:linear-gradient(90deg,transparent 15%,#61e4fa 16% 21%,transparent 22% 44%,#fff 45% 55%,transparent 56% 79%,#bb91fb 80% 85%,transparent 86%);border:0;box-shadow:none}
+.sop-scroll-area.sop-kinetic-scroll.sop-fiber-optic > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip{opacity:0;transition:opacity .2s}
+.sop-scroll-area.sop-kinetic-scroll.sop-fiber-optic > .sop-scroll-rail:is(:hover,:focus-visible) > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip{opacity:.85}
+
+/* 光ファイバーの束を青い光の芯へ絞る */
+.sop-scroll-area.sop-fiber-optic.sop-kinetic-scroll > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle { background:repeating-linear-gradient(90deg,#53dbff 0 1px,#112c43 1px 4px);border-radius:16px;border:0;box-shadow:0 0 calc(2px + var(--kin-energy)*9px) #4daff560 }
+.sop-scroll-area.sop-fiber-optic.sop-kinetic-scroll > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle::before { display:none }

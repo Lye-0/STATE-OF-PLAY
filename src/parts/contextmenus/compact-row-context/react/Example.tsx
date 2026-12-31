@@ -1,35 +1,33 @@
 import React, {useState} from 'react';
 import CompactRowContext, {type CompactRowContextProps} from './CompactRowContext';
 const initial: CompactRowContextProps = {
-  "label": "ドキュメントの操作",
-  "targetLabel": "Project notes",
-  "targetDescription": "右クリック、Shift F10、または …",
+  "label": "交通費の操作",
+  "targetLabel": "交通費",
+  "targetDescription": "経費明細",
   "items": [
     {
       "id": "open",
-      "label": "開く",
-      "icon": "file",
-      "shortcut": "Enter"
+      "label": "編集",
+      "icon": "file"
     },
     {
       "id": "copy",
-      "label": "複製",
-      "icon": "copy",
-      "shortcut": "Ctrl D"
+      "label": "複写",
+      "icon": "copy"
     },
     {
       "id": "move",
-      "label": "移動先を選ぶ",
-      "icon": "folder",
+      "label": "費目",
+      "icon": "grid",
       "children": [
         {
           "id": "folder-work",
-          "label": "作業フォルダー",
+          "label": "旅費",
           "icon": "folder"
         },
         {
           "id": "folder-archive",
-          "label": "アーカイブ",
+          "label": "通勤費",
           "icon": "folder"
         }
       ]
@@ -41,13 +39,13 @@ const initial: CompactRowContextProps = {
     },
     {
       "id": "pin",
-      "label": "ピン留め",
+      "label": "精算済み",
       "kind": "checkbox",
       "checked": true
     },
     {
       "id": "notify",
-      "label": "更新を通知",
+      "label": "通知",
       "kind": "checkbox"
     },
     {
@@ -63,8 +61,7 @@ const initial: CompactRowContextProps = {
     },
     {
       "id": "share",
-      "label": "共有リンクを作成",
-      "description": "管理者のみ",
+      "label": "承認依頼",
       "disabled": true,
       "icon": "arrow"
     }

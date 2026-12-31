@@ -1,6 +1,6 @@
 # Linen Tab Accordion
 
-上の綴じ棒をまたぐ麻布の番号タブ。折り返しと両側の縫い目、燕尾の下端を番号専用の列へまとめ、本文を隣の紙へ置く。展開時は布の端だけがゆるみ、番号と見出しは固定する。
+織りの違いを布端のタブから展開。
 
 ## 内容の差し替え
 Reactではitemsのcontentへ文章・図・フォーム等のReactNodeを渡します。Vanillaでは各.sop-accordion-content内を置き換えます。data-valueは同一個体内で一意にしてください。

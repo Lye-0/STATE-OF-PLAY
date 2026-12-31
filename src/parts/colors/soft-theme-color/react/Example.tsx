@@ -1,15 +1,15 @@
 import React, {useState} from 'react';
 import SoftThemeColor from './SoftThemeColor';
 const initial = {
-  "label": "Color study",
-  "defaultValue": "#A5BCE0",
+  "label": "テーマカラー",
+  "defaultValue": "#F571CB",
   "palette": [
-    "#A5BCE0",
-    "#BCACCF",
-    "#E0B494",
-    "#B8CCAE",
-    "#E5DBBF",
-    "#26394B"
+    "#F571CB",
+    "#F18B89",
+    "#FFBD6B",
+    "#FBF2DF",
+    "#53295B",
+    "#9948EB"
   ]
 };
-export default function Example() {const [value,setValue]=useState('#A5BCE0');return <SoftThemeColor {...initial} value={value} onValueChange={setValue} />;}
+export default function Example() {const [value,setValue]=useState('#F571CB');return <SoftThemeColor {...initial} value={value} onValueChange={setValue} />;}

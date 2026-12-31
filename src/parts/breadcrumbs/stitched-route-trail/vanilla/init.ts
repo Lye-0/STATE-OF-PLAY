@@ -4,33 +4,33 @@ const config: FoundationConfig = {
   "id": "stitched-route-trail",
   "kind": "breadcrumbs",
   "variant": "essential",
-  "label": "あなたが、いまいる場所。",
+  "label": "仕立て",
   "description": "",
   "defaultValue": null,
   "items": [
     {
       "value": "home",
-      "label": "Home",
+      "label": "工房",
       "href": "#home"
     },
     {
       "value": "library",
-      "label": "Library",
+      "label": "服飾",
       "href": "#library"
     },
     {
       "value": "objects",
-      "label": "Objects",
+      "label": "布地",
       "href": "#objects"
     },
     {
       "value": "materials",
-      "label": "Materials",
+      "label": "綿",
       "href": "#materials"
     },
     {
       "value": "paper",
-      "label": "Paper"
+      "label": "白"
     }
   ]
 };

@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "pinstripe-range",
   "kind": "sliders",
   "variant": "essential",
-  "label": "値を、ちょうどよく。",
+  "label": "斜線の傾き",
   "description": "",
   "defaultValue": 62,
   "min": 0,

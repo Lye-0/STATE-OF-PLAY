@@ -8,38 +8,38 @@ const config: FoundationConfig = {
   "id": "caption-route-trail",
   "kind": "breadcrumbs",
   "variant": "essential",
-  "label": "あなたが、いまいる場所。",
+  "label": "写真集",
   "description": "",
   "defaultValue": null,
   "items": [
     {
       "value": "home",
-      "label": "Home",
+      "label": "Atlas",
       "href": "#home"
     },
     {
       "value": "library",
-      "label": "Library",
+      "label": "Europe",
       "href": "#library"
     },
     {
       "value": "objects",
-      "label": "Objects",
+      "label": "Italy",
       "href": "#objects"
     },
     {
       "value": "materials",
-      "label": "Materials",
+      "label": "Liguria",
       "href": "#materials"
     },
     {
       "value": "paper",
-      "label": "Paper"
+      "label": "Genova"
     }
   ]
 };
 export type CaptionRouteTrailProps = FoundationProps;
-/** 祖先の小さなキャプションを、現在地を記す脚注紙へ添えたパンくず。 */
+/** キャプションの下に大きな地名を組む。 */
 export default forwardRef<HTMLDivElement, CaptionRouteTrailProps>(function CaptionRouteTrail(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBreadcrumbs} mountContent={mountBreadcrumbs}/>;
 });

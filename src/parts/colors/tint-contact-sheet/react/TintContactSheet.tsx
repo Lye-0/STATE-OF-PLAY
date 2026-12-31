@@ -3,7 +3,7 @@ import React from 'react';
 import {ColorView,type ColorProps} from '../../../../shared/signature/color-view';
 import '../styles.css';
 export type { ColorProps as TintContactSheetProps };
-/** 広い色見本の列と、精密な色面を資料のように二段に分ける。 */
+/** 選んだ色に白と黒を混ぜ、五段階の明暗を同時に比較。 */
 export default function TintContactSheet(props: ColorProps) {
   return <ColorView {...props} skin="tint-contact-sheet" />;
 }

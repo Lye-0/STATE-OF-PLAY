@@ -8,36 +8,36 @@ const config: FoundationConfig = {
   "id": "saddle-choice",
   "kind": "radios",
   "variant": "soft",
-  "label": "あなたの制作モード",
+  "label": "座席の位置",
   "description": "",
   "defaultValue": "cloud",
   "required": true,
   "items": [
     {
       "value": "local",
-      "label": "Local",
-      "description": "手元の環境で、静かに。",
+      "label": "窓側",
+      "description": "風景",
       "badge": "01",
       "icon": "file"
     },
     {
       "value": "cloud",
-      "label": "Cloud",
-      "description": "どこからでも、つながる。",
+      "label": "中央",
+      "description": "連席",
       "badge": "02",
       "icon": "spark"
     },
     {
       "value": "hybrid",
-      "label": "Hybrid",
-      "description": "両方のよさを、ひとつに。",
+      "label": "通路側",
+      "description": "移動",
       "badge": "03",
       "icon": "home"
     }
   ]
 };
 export type SaddleChoiceProps = FoundationProps;
-/** Saddle Choice: Aタイプ。元の外観と、ネイティブ操作を保つ独立したDOM領域。 */
+/** 座席の背が起きて選択を支える。 */
 export default forwardRef<HTMLDivElement, SaddleChoiceProps>(function SaddleChoice(props, ref) {
-  return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderRadio} mountContent={mountRadio}/>;
+  return <FoundationWidget {...props} data-sheet="" ref={ref} config={config} renderContent={renderRadio} mountContent={mountRadio}/>;
 });

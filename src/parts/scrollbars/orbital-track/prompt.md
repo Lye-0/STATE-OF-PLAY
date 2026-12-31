@@ -1,10 +1,10 @@
 # Orbital Track — 面・比率・動きの仕様（STATE OF PLAY v4.3.0）
 
-11pxの静かな軌道と16pxの丸みのある操作面。掴むと輪郭の外側へ細い光が一枚だけ浮かぶ。
+月の明るい面がスクロールに合わせて欠け、細い星図の上を進む。
 
 ## 面と比率
-11pxの静かな軌道と16pxの丸みのある操作面。掴むと輪郭の外側へ細い光が一枚だけ浮かぶ。
-レールは9〜12px、つまみは15〜18pxを中心とする。触れる領域は通常34px、タッチ用44pxを確保する。見た目の太さとヒット領域は分離する。正確な寸法・反射・色・境界・短い変化は下記の固有CSSを正本とし、共有のscrollbar-sculpted.cssも保持する。
+月の明るい面がスクロールに合わせて欠け、細い星図の上を進む。
+レールとつまみの線幅は固有CSSに合わせる。中央の印はscroll-jewel.cssの配置とsop-reading-railクラスを保持する。触れる領域は通常34px、タッチ用44pxを確保する。見た目の太さとヒット領域は分離する。正確な寸法・反射・色・境界・短い変化は下記の固有CSSを正本とし、共有のscrollbar-sculpted.cssも保持する。
 
 ## 動きと意味
 スクロール位置とつまみ位置はブラウザーのネイティブスクロールから即時に決まる。表面の変化はスクロール・ドラッグ中に限り、停止すると短く落ち着く。`--sop-scroll-progress`は現在のスクロール位置を0〜1で表す。進捗面を持つスキンだけ`--rail-wake`が正の値となり、前後のレールの色・質感を分ける。これは実際に読んだ内容の履歴や既読確認を表すものではない。
@@ -24,11 +24,12 @@ contentを利用先の内容へ差し替え、制約された高さを持つコ�
 
 ```css
 @import "../../../shared/scrollbar-sculpted.css";
-/* orbital-track — proportion, surface, response. v4.3.0 */
-.sop-scroll-area.sop-scroll-sculpted.sop-orbital-track{--sop-scroll-width:11px;--sop-handle-width:16px;--sop-scroll-accent:#c6c2dc;--rail-surface:linear-gradient(var(--rail-cross),#46405422,#9da1c518,#46405422);--rail-edge:#d2d1e326;}
-.sop-scroll-area.sop-scroll-sculpted.sop-orbital-track > .sop-scroll-rail > .sop-scroll-track{box-shadow:inset 1px 0 #f1f1fa10;}
-.sop-scroll-area.sop-scroll-sculpted.sop-orbital-track > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle{background:linear-gradient(var(--rail-cross),#8a839c,#d2cce1 22%,#a69dbd 58%,#c7c2d7 88%);border:1px solid #e4dfed80;border-radius:50% / 18%;box-shadow:inset 1px 0 #ffffff75,0 2px 4px #0004;}
-.sop-scroll-area.sop-scroll-sculpted.sop-orbital-track > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle::before{inset:3px;border:1px solid #fff9f52b;background:linear-gradient(var(--rail-along),#ffffff28,transparent);}
-.sop-scroll-area.sop-scroll-sculpted.sop-orbital-track > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle::after{inset:-3px;border:1px solid #d7dcf354;background:none;opacity:0;border-radius:50% / 18%;}
-.sop-scroll-area.sop-scroll-sculpted.sop-orbital-track[data-dragging=true] > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle::after{opacity:1;}
+@import "../../../shared/scroll-jewel.css";
+.sop-scroll-area.sop-scroll-sculpted.sop-orbital-track{--sop-scroll-width:11px;--sop-handle-width:16px;--sop-scroll-accent:#c6c6ff;--rail-surface:linear-gradient(var(--rail-cross),#46405422,#9da1c518,#46405422);--rail-edge:#d2d1e326;}
+
+/* 月の明るい面がスクロールに合わせて欠け、細い星図の上を進む */
+.sop-scroll-area.sop-scroll-sculpted.sop-orbital-track > .sop-scroll-rail > .sop-scroll-track { background:radial-gradient(circle,#aaa9d0 1px,transparent 1.5px) center/10px 20px,linear-gradient(var(--rail-cross),transparent 45%,#85859777 45% 55%,transparent 55%) }
+.sop-scroll-area.sop-scroll-sculpted.sop-orbital-track > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle { background:linear-gradient(var(--rail-along),transparent,#c2c5ff77,transparent) }
+.sop-scroll-area.sop-scroll-sculpted.sop-orbital-track > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip { width:27px;height:27px;background:#191c31;border:1px solid #a5afe899;border-radius:50%;box-shadow:0 0 12px #9193ff33 }
+.sop-scroll-area.sop-scroll-sculpted.sop-orbital-track > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip::before { width:17px;height:17px;background:#fff6cc;border-radius:50%;box-shadow:inset calc(17px * var(--sop-scroll-progress) - 13px) 0 #343858;rotate:155deg }
 ```

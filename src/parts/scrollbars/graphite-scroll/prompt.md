@@ -1,6 +1,6 @@
 # Graphite Scroll — 再現仕様
 
-ダークな管理画面に似合う、精密なマットグレー。
+黒鉛の軸に明度差をつけて暗い本文でも見失いにくくする。
 
 タイプB: 控えめな装飾と実用性を優先する。粒子や常時光るループを追加しない。
 
@@ -17,6 +17,7 @@
 
 ## 固有スタイル（設計値）
 ```css
+@import "../../../shared/scrollbar-base.css";
 /* Graphite Scroll — ESSENTIAL / GRAPHITE / B */
 
 .sop-scroll-area.sop-graphite-scroll{--sop-scroll-gutter:34px;--sop-scroll-width:12px;--sop-scroll-track:#101519;--sop-scroll-thumb:#75818a;--sop-scroll-accent:#cad5dc;--sop-scroll-radius:4px}
@@ -24,4 +25,19 @@
 .sop-scroll-area.sop-graphite-scroll > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle{border:1px solid #a5b0b63b;background:linear-gradient(90deg,#697783,#8e99a1)}
 .sop-scroll-area.sop-graphite-scroll > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip{inset:40% 3px;border-top:1px solid #222e3880;border-bottom:1px solid #d8e5ea66}
 .sop-scroll-area.sop-graphite-scroll > .sop-scroll-rail > .sop-scroll-track > .sop-scroll-fill{display:none}
+
+/* 黒鉛の細い面を少しずつ広げる */
+.sop-scroll-area.sop-graphite-scroll > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle{scale:.7 1;transition:scale .23s}
+.sop-scroll-area.sop-graphite-scroll[data-orientation=horizontal] > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle{scale:1 .7}
+.sop-scroll-area.sop-graphite-scroll > .sop-scroll-rail:is(:hover,:focus-visible) .sop-scroll-handle{scale:1}
+.sop-scroll-area.sop-graphite-scroll[data-scrolling=true] > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle{scale:1}
+
+/* 黒鉛の軸に明度差をつけて暗い本文でも見失いにくくする */
+.sop-scroll-area.sop-graphite-scroll { --sop-handle-width:8px;--sop-scroll-thumb:#aeb2b5 }
+.sop-scroll-area.sop-graphite-scroll > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle { transition:scale .26s ease,filter .2s }
+@media(prefers-reduced-motion:no-preference){
+.sop-scroll-area.sop-graphite-scroll > .sop-scroll-rail:is(:hover,:focus-visible) > .sop-scroll-thumb > .sop-scroll-handle { scale:1.24 1 }
+.sop-scroll-area.sop-graphite-scroll[data-orientation=horizontal] > .sop-scroll-rail:is(:hover,:focus-visible) > .sop-scroll-thumb > .sop-scroll-handle { scale:1 1.24 }
+.sop-scroll-area.sop-graphite-scroll[data-orientation][data-dragging=true] > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle { scale:.96 }
+}
 ```

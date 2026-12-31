@@ -8,38 +8,38 @@ const config: FoundationConfig = {
   "id": "stone-path-trail",
   "kind": "breadcrumbs",
   "variant": "essential",
-  "label": "あなたが、いまいる場所。",
+  "label": "石畳",
   "description": "",
   "defaultValue": null,
   "items": [
     {
       "value": "home",
-      "label": "Home",
+      "label": "街道",
       "href": "#home"
     },
     {
       "value": "library",
-      "label": "Library",
+      "label": "旧道",
       "href": "#library"
     },
     {
       "value": "objects",
-      "label": "Objects",
+      "label": "林道",
       "href": "#objects"
     },
     {
       "value": "materials",
-      "label": "Materials",
+      "label": "坂",
       "href": "#materials"
     },
     {
       "value": "paper",
-      "label": "Paper"
+      "label": "町"
     }
   ]
 };
 export type StonePathTrailProps = FoundationProps;
-/** 薄い石の足場を経路順に渡り、現在地の石だけを浅く沈めるパンくず。 */
+/** 不揃いの石をつなぎ、小道の先を示す。 */
 export default forwardRef<HTMLDivElement, StonePathTrailProps>(function StonePathTrail(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBreadcrumbs} mountContent={mountBreadcrumbs}/>;
 });

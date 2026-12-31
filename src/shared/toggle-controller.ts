@@ -1,3 +1,4 @@
+import { bindSpace } from './toggle-keyboard';
 import { Spring, isDrag, dragValue } from './motion';
 import { ObjectRenderer } from './renderer';
 export interface ToggleConfig {
@@ -53,6 +54,7 @@ export function createToggleController(button: HTMLButtonElement, config: Toggle
     if (!(button instanceof HTMLButtonElement))
         throw new TypeError('A button element is required.');
     const events = new AbortController();
+    bindSpace(button, events.signal);
     const media = window.matchMedia('(prefers-reduced-motion: reduce)');
     let reduced = media.matches;
     let checked = options.checked ?? config.initial;
@@ -101,13 +103,13 @@ export function createToggleController(button: HTMLButtonElement, config: Toggle
         checked = value;
         if (options.manageAria !== false)
             button.setAttribute('aria-checked', String(checked));
-        if (reduced || immediate || !visible)
+        if (reduced || paused || immediate || !visible)
             spring.snap(checked ? 1 : 0);
         else
             spring.setTarget(checked ? 1 : 0);
         if (changed)
             renderer.trigger(checked, reduced);
-        if (reduced || immediate || !visible)
+        if (reduced || paused || immediate || !visible)
             render();
         requestFrame();
     }
@@ -127,6 +129,8 @@ export function createToggleController(button: HTMLButtonElement, config: Toggle
     }
     function cancelInteraction() {
         if (pointer) {
+            // A cancelled drag may still synthesize a click on release.
+            suppressClick = true;
             const id = pointer.id;
             pointer = null;
             try {
@@ -206,11 +210,12 @@ export function createToggleController(button: HTMLButtonElement, config: Toggle
         button.style.setProperty('--press', '0');
         if (dragged) {
             suppressClick = true;
-            requestChange(spring.value >= .5);
+            if (button.disabled) cancelInteraction();
+            else requestChange(spring.value >= .5);
         }
     }, { signal: events.signal });
-    button.addEventListener('pointercancel', cancelInteraction, { signal: events.signal });
-    button.addEventListener('lostpointercapture', () => { if (pointer)
+    button.addEventListener('pointercancel', e => { if (pointer?.id === e.pointerId) cancelInteraction(); }, { signal: events.signal });
+    button.addEventListener('lostpointercapture', e => { if (pointer?.id === e.pointerId)
         cancelInteraction(); }, { signal: events.signal });
     media.addEventListener('change', () => {
         reduced = media.matches;

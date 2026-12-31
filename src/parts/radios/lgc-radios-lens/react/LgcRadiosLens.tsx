@@ -8,29 +8,29 @@ const config: FoundationConfig = {
   "id": "lgc-radios-lens",
   "kind": "radios",
   "variant": "essential",
-  "label": "あなたの制作モード",
+  "label": "ガラスの仕上げ",
   "description": "",
   "defaultValue": "cloud",
   "required": true,
   "items": [
     {
       "value": "local",
-      "label": "Local",
-      "description": "手元の環境で、静かに。",
+      "label": "Clear",
+      "description": "透明",
       "badge": "01",
       "icon": "file"
     },
     {
       "value": "cloud",
-      "label": "Cloud",
-      "description": "どこからでも、つながる。",
+      "label": "Frost",
+      "description": "すりガラス",
       "badge": "02",
       "icon": "spark"
     },
     {
       "value": "hybrid",
-      "label": "Hybrid",
-      "description": "両方のよさを、ひとつに。",
+      "label": "Smoke",
+      "description": "着色",
       "badge": "03",
       "icon": "home"
     }

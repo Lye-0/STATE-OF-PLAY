@@ -1,17 +1,13 @@
 @import "../../../shared/accordion-base.css";
-@import "../../../shared/panel-content.css";
-/* 左右の厚い側板を薄い折り返しへ置き換え、紙面が連続する蛇腹にする。 */
-
-.sop-accordion.sop-concertina-accordion{--acc-bg:#dedccd;--acc-ink:#354039;--acc-accent:#506856;--acc-muted:#5e685b;--acc-radius:0;padding:0 5px;filter:drop-shadow(0 8px 9px #0002)}
-.sop-accordion.sop-concertina-accordion .sop-accordion-item{overflow:visible;margin:0;border:0;border-radius:0;background:linear-gradient(90deg,#c1c5b1 0,#e6e4d6 9%,#e6e4d6 92%,#d5d7c7);box-shadow:inset 0 1px #faf8e9,inset 0 -1px #abb39e;clip-path:none;position:relative}
-.sop-accordion.sop-concertina-accordion .sop-accordion-item:nth-child(even){background:linear-gradient(90deg,#dbddcd,#cdd2bc 92%,#b5bea5);box-shadow:inset 0 1px #f4f5e199,inset 0 -1px #8f9d82}
-.sop-accordion.sop-concertina-accordion .sop-accordion-item::before{content:"";position:absolute;left:-4px;top:0;bottom:0;width:4px;background:#b2bba3;transform:skewY(-30deg);transform-origin:right;pointer-events:none}
-.sop-accordion.sop-concertina-accordion .sop-accordion-item:nth-child(even)::before{transform:skewY(30deg);background:#d4dac7}
-.sop-accordion.sop-concertina-accordion .sop-accordion-trigger{padding:20px 24px}
-.sop-accordion.sop-concertina-accordion .sop-accordion-item[data-open=true]{background:linear-gradient(90deg,#d6d9c7,#edeadd 12%,#edeadd 94%,#e0e1d1)}
-.sop-accordion.sop-concertina-accordion .sop-accordion-content{padding-inline:24px}
-
-.sop-accordion.sop-concertina-accordion:focus-visible,.sop-accordion.sop-concertina-accordion :is(button,a,input,textarea,select):focus-visible{outline:2px solid var(--sop-focus,#b8dacb);outline-offset:3px}
-@media(prefers-reduced-motion:reduce){.sop-accordion.sop-concertina-accordion,.sop-accordion.sop-concertina-accordion *,.sop-accordion.sop-concertina-accordion::before,.sop-accordion.sop-concertina-accordion::after,.sop-accordion.sop-concertina-accordion *::before,.sop-accordion.sop-concertina-accordion *::after{transition:none!important;animation:none!important}}
-.sop-accordion.sop-concertina-accordion[data-sop-paused] *,.sop-accordion.sop-concertina-accordion[data-paused=true] *,.sop-accordion.sop-concertina-accordion[data-wb-paused=true] *{animation-play-state:paused!important;transition:none!important}
-@media(forced-colors:active){.sop-accordion.sop-concertina-accordion{color:CanvasText;background:Canvas;border:1px solid CanvasText;box-shadow:none}.sop-accordion.sop-concertina-accordion :is(button,input,a):focus-visible{outline:2px solid Highlight}.sop-accordion.sop-concertina-accordion::before,.sop-accordion.sop-concertina-accordion::after{forced-color-adjust:auto}}
+@import "../../../shared/accordion-study.css";
+/* 蛇腹の折り目が開いて曲目を見せる */
+.sop-accordion.sop-concertina-accordion{--acc-ink:#392319;--acc-muted:#694330;--acc-accent:#8d300f;--acc-line:color-mix(in srgb,#392319 23%,#ffdbad);--acc-radius:0px;--acc-bg:#ffdbad}
+.sop-accordion.sop-concertina-accordion .sop-accordion-title small{font-size:11px}
+.sop-accordion.sop-concertina-accordion .sop-accordion-content{font-size:13px}
+.sop-accordion.sop-concertina-accordion .sop-accordion-item{margin-bottom:2px;border:0}
+.sop-accordion.sop-concertina-accordion .sop-accordion-index{font:24px Georgia}
+.sop-accordion.sop-concertina-accordion .sop-accordion-title b{font:20px serif}
+.sop-accordion.sop-concertina-accordion .sop-accordion-trigger{background:repeating-linear-gradient(90deg,#70310d10 0 2px,transparent 2px 11px) left/22% 100% no-repeat;transition:background-size .45s}
+.sop-accordion.sop-concertina-accordion .sop-accordion-item[data-open=true] .sop-accordion-trigger{background-size:100% 100%}
+@media(prefers-reduced-motion:reduce){.sop-accordion.sop-concertina-accordion *,.sop-accordion.sop-concertina-accordion *::before,.sop-accordion.sop-concertina-accordion *::after{transition:none!important;animation:none!important}}
+@media(forced-colors:active){.sop-accordion.sop-concertina-accordion :focus-visible{outline:2px solid Highlight}}

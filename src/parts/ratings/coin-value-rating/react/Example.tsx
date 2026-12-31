@@ -1,7 +1,7 @@
 import React, {useState} from 'react';
 import CoinValueRating from './CoinValueRating';
 const initial = {
-  "label": "この体験を評価する",
+  "label": "コストに見合うか",
   "defaultValue": 3,
   "max": 5,
   "clearable": true

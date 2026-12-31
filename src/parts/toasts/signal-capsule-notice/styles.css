@@ -1,52 +1,10 @@
 @import "../../../shared/foundation/base.css";
-/* 丸い信号端子と薄い読み取り面を接続した通知。状態の記号を端子へ収め、本文と操作は無地の面へ置く。 */
-
-.sop-foundation.sop-signal-capsule-notice.sop-signal-capsule-notice{--paper:#faf0da;--ink:#70543c;--muted:#866c54;--accent:#a98352;--ff-ink:var(--ink);--ff-muted:var(--muted);--ff-panel:var(--paper);--ff-line:#c2a580;--ff-accent:var(--accent);--ff-radius:0;color:var(--ink);color-scheme:light;max-width:100%;min-width:0;background:transparent;overflow-wrap:anywhere}
-.sop-foundation.sop-signal-capsule-notice.sop-signal-capsule-notice,.sop-foundation.sop-signal-capsule-notice.sop-signal-capsule-notice *,.sop-foundation.sop-signal-capsule-notice.sop-signal-capsule-notice *::before,.sop-foundation.sop-signal-capsule-notice.sop-signal-capsule-notice *::after{box-sizing:border-box}
-.sop-foundation.sop-signal-capsule-notice.sop-signal-capsule-notice .ff-toast-stack{width:min(410px,calc(100vw - 32px));max-height:calc(100vh - 40px);background:transparent;padding:8px;border:0;inset:auto 16px 16px auto;overflow-x:hidden;overflow-y:auto}
-.sop-foundation.sop-signal-capsule-notice.sop-signal-capsule-notice .ff-notice{position:relative;isolation:isolate;display:flex;align-items:flex-start;gap:12px;padding:28px 16px 30px 16px;margin:0;border:0;border-radius:0;background:transparent;box-shadow:none;min-height:120px;overflow:visible;transform:none;animation:none}
-.sop-foundation.sop-signal-capsule-notice.sop-signal-capsule-notice .ff-notice::before,.sop-foundation.sop-signal-capsule-notice.sop-signal-capsule-notice .ff-notice::after{content:"";position:absolute;pointer-events:none;box-sizing:border-box}
-.sop-foundation.sop-signal-capsule-notice.sop-signal-capsule-notice .ff-notice::before{inset:8px 0 8px 35px;background:var(--paper);border-block:3px solid #d8bf95;clip-path:polygon(0 0,100% 0,calc(100% - 7px) 14px,100% 28px,calc(100% - 7px) 42px,100% 56px,100% 100%,0 100%);z-index:-1}
-.sop-foundation.sop-signal-capsule-notice.sop-signal-capsule-notice .ff-notice::after{inset-block:0;inset-inline-start:0;width:60px;border-radius:50% / 12px;background:linear-gradient(90deg,#b5966c 0 8px,#e0c49b 16px,#cfaf80 40px,#937047 60px);border-block:9px solid #ae8b5d;z-index:-2}
-.sop-foundation.sop-signal-capsule-notice.sop-signal-capsule-notice .ff-notice-icon{width:38px;height:38px;display:grid;place-items:center;flex:none;border:3px double #ac8857;border-radius:50%;background:#ead2ab;color:#8d693b;padding:0}
-.sop-foundation.sop-signal-capsule-notice.sop-signal-capsule-notice .ff-notice strong{font:600 14px/1.5 Arial,"Yu Gothic",sans-serif;color:var(--ink);overflow-wrap:anywhere}
-.sop-foundation.sop-signal-capsule-notice.sop-signal-capsule-notice .ff-notice p{font:11px/1.7 Arial,"Yu Gothic",sans-serif;color:var(--muted);overflow-wrap:anywhere}
-.sop-foundation.sop-signal-capsule-notice.sop-signal-capsule-notice .ff-notice-copy{flex:1;min-width:0;text-align:start}
-.sop-foundation.sop-signal-capsule-notice.sop-signal-capsule-notice .ff-inline-action{font:12px/1.6 Arial,"Yu Gothic",sans-serif;color:#876438;padding:5px 0;border:0;border-bottom:1px solid #a98352;min-height:34px;background:transparent;max-width:100%;overflow-wrap:anywhere}
-.sop-foundation.sop-signal-capsule-notice.sop-signal-capsule-notice [data-notice-close]{width:34px;height:34px;flex:none;min-width:0;color:var(--ink)}
-.sop-foundation.sop-signal-capsule-notice.sop-signal-capsule-notice :is(button,a):focus-visible{outline:2px solid #2878c7;outline-offset:3px}
-.sop-foundation.sop-signal-capsule-notice.sop-signal-capsule-notice .ff-notice[data-tone=error]{--paper:#fbede0;--ink:#8b4c3e}
-.sop-foundation.sop-signal-capsule-notice.sop-signal-capsule-notice .ff-notice[data-tone=warning]{--paper:#fff1ce;--ink:#806238}
-.sop-foundation.sop-signal-capsule-notice.sop-signal-capsule-notice .ff-notice[data-tone=success]{--paper:#edf2db;--ink:#647542}
-.sop-foundation.sop-signal-capsule-notice.sop-signal-capsule-notice [hidden]{display:none!important}
-@media(prefers-reduced-motion:reduce){.sop-foundation.sop-signal-capsule-notice.sop-signal-capsule-notice,.sop-foundation.sop-signal-capsule-notice.sop-signal-capsule-notice *,.sop-foundation.sop-signal-capsule-notice.sop-signal-capsule-notice *::before,.sop-foundation.sop-signal-capsule-notice.sop-signal-capsule-notice *::after{animation:none!important;transition:none!important}}
-@media(forced-colors:active){.sop-foundation.sop-signal-capsule-notice.sop-signal-capsule-notice{--ink:CanvasText;--muted:CanvasText;--paper:Canvas;--accent:Highlight;color:CanvasText}.sop-foundation.sop-signal-capsule-notice.sop-signal-capsule-notice .ff-notice,.sop-foundation.sop-signal-capsule-notice.sop-signal-capsule-notice .ff-notice[data-tone]{--ink:CanvasText;--muted:CanvasText;color:CanvasText;background:Canvas;border:1px solid ButtonText;padding:18px;clip-path:none}.sop-foundation.sop-signal-capsule-notice.sop-signal-capsule-notice .ff-notice::before,.sop-foundation.sop-signal-capsule-notice.sop-signal-capsule-notice .ff-notice::after{display:none!important}.sop-foundation.sop-signal-capsule-notice.sop-signal-capsule-notice .ff-notice-icon,.sop-foundation.sop-signal-capsule-notice.sop-signal-capsule-notice .ff-inline-action,.sop-foundation.sop-signal-capsule-notice.sop-signal-capsule-notice [data-notice-close]{color:ButtonText;background:Canvas;border-color:ButtonText}}
-
-.sop-foundation.sop-signal-capsule-notice.sop-signal-capsule-notice .ff-notice{padding:26px 20px;min-height:112px}
-.sop-foundation.sop-signal-capsule-notice.sop-signal-capsule-notice .ff-notice::before{inset:0;background:var(--paper);border:0;clip-path:none;border-radius:0;box-shadow:none}
-.sop-foundation.sop-signal-capsule-notice.sop-signal-capsule-notice .ff-notice::after{display:none;inset:0;width:auto;height:auto;border:0;border-radius:0;background:none;clip-path:none;box-shadow:none;z-index:-2}
-.sop-foundation.sop-signal-capsule-notice.sop-signal-capsule-notice .ff-notice-icon{position:relative;width:32px;height:32px;border:0;background:none;box-shadow:none;border-radius:0;z-index:1;color:var(--accent)}
-.sop-foundation.sop-signal-capsule-notice.sop-signal-capsule-notice [data-notice-close]{position:relative;z-index:2}
-@media(forced-colors:active){.sop-foundation.sop-signal-capsule-notice.sop-signal-capsule-notice .ff-notice,.sop-foundation.sop-signal-capsule-notice.sop-signal-capsule-notice .ff-notice[data-tone]{padding:18px!important;color:CanvasText!important;background:Canvas!important;border:1px solid ButtonText!important;box-shadow:none!important;clip-path:none!important}.sop-foundation.sop-signal-capsule-notice.sop-signal-capsule-notice .ff-notice-icon{position:relative!important;inset:auto!important;transform:none!important;border:0!important;color:CanvasText!important}.sop-foundation.sop-signal-capsule-notice.sop-signal-capsule-notice .ff-notice-icon::before,.sop-foundation.sop-signal-capsule-notice.sop-signal-capsule-notice .ff-notice-icon::after{display:none!important}.sop-foundation.sop-signal-capsule-notice.sop-signal-capsule-notice .ff-notice-copy{color:CanvasText}.sop-foundation.sop-signal-capsule-notice.sop-signal-capsule-notice [data-notice-close]{position:relative!important;inset:auto!important}}
-
-.sop-foundation.sop-signal-capsule-notice.sop-signal-capsule-notice{--paper:#eff4e6;--ink:#5a6d4c;--muted:#70805e;--accent:#8a9a62}
-.sop-foundation.sop-signal-capsule-notice.sop-signal-capsule-notice .ff-notice{padding:28px 22px;min-height:110px}
-.sop-foundation.sop-signal-capsule-notice.sop-signal-capsule-notice .ff-notice::before{border-radius:40px;border:4px solid #c9d3b0;box-shadow:inset 0 2px #fff8,inset 0 -3px #99a77d}
-.sop-foundation.sop-signal-capsule-notice.sop-signal-capsule-notice .ff-notice-icon{width:36px;height:36px;border:2px solid #a7b987;border-radius:50%;background:#e7efdb}
-.sop-foundation.sop-signal-capsule-notice.sop-signal-capsule-notice .ff-inline-action{color:#73884b;border-color:#a1b179}
-.sop-foundation.sop-signal-capsule-notice.sop-signal-capsule-notice [data-notice-close]{border-radius:50%;background:#dce6cc}
-
-@media(forced-colors:none){
-
-.sop-foundation.sop-signal-capsule-notice.sop-signal-capsule-notice{--paper:#f6f3e9;--ink:#35464c;--muted:#57656a;--accent:#416b7c}
-.sop-foundation.sop-signal-capsule-notice.sop-signal-capsule-notice .ff-notice{padding:22px 14px 22px 18px;gap:12px;min-height:108px}
-.sop-foundation.sop-signal-capsule-notice.sop-signal-capsule-notice .ff-notice::before{inset:0 0 0 52px;border:1px solid #a6b5b8;border-inline-start:0;border-radius:0 9px 9px 0;background:var(--paper);clip-path:none;box-shadow:inset 0 -4px #dde3df}
-.sop-foundation.sop-signal-capsule-notice.sop-signal-capsule-notice .ff-notice::after{display:block;inset:0 auto 0 0;width:53px;border:0;border-radius:28px 0 0 28px;background:linear-gradient(90deg,#748e96,#b3c3c3 12px,#d4dfd9 100%);box-shadow:inset 1px 0 #e6ede5;clip-path:none}
-.sop-foundation.sop-signal-capsule-notice.sop-signal-capsule-notice .ff-notice-icon{width:32px;height:32px;border:1px solid #77929a;border-radius:50%;background:#eff3e9;color:#335d6d;box-shadow:0 2px 0 #6c8993}
-.sop-foundation.sop-signal-capsule-notice.sop-signal-capsule-notice .ff-notice p{font-size:12px}.sop-foundation.sop-signal-capsule-notice.sop-signal-capsule-notice .ff-inline-action{color:#365d6b;border-color:#829ba2}
-.sop-foundation.sop-signal-capsule-notice.sop-signal-capsule-notice:dir(rtl) .ff-notice::before{inset:0 52px 0 0;border-radius:9px 0 0 9px}
-.sop-foundation.sop-signal-capsule-notice.sop-signal-capsule-notice:dir(rtl) .ff-notice::after{left:auto;right:0;border-radius:0 28px 28px 0}
-
-}
-
-@media(forced-colors:none){.sop-foundation.sop-signal-capsule-notice.sop-signal-capsule-notice .ff-notice[data-tone]{--paper:#f6f3e9;--ink:#35464c;--muted:#57656a}.sop-foundation.sop-signal-capsule-notice.sop-signal-capsule-notice .ff-notice[data-tone=success] .ff-notice-icon{color:#38654d}.sop-foundation.sop-signal-capsule-notice.sop-signal-capsule-notice .ff-notice[data-tone=warning] .ff-notice-icon{color:#80601f}.sop-foundation.sop-signal-capsule-notice.sop-signal-capsule-notice .ff-notice[data-tone=error] .ff-notice-icon{color:#8c3f37}}
+@import "../../../shared/foundation/dispatch.css";
+/* 発信源の周囲に広がる同心円 */
+.sop-foundation[data-foundation=toasts].sop-signal-capsule-notice{--ff-panel:#112d30;--ff-ink:#f2fff9;--ff-muted:#b2d6d3;--ff-accent:#7be5bb;--ff-line:color-mix(in srgb,var(--ff-ink) 18%,var(--ff-panel));--ff-radius:26px}
+.sop-foundation[data-foundation=toasts].sop-signal-capsule-notice{--arrival:scale(.92)}
+.sop-foundation[data-foundation=toasts].sop-signal-capsule-notice .ff-notice{background:repeating-radial-gradient(circle at 36px 38px,#8dffbb11 0 1px,transparent 2px 16px),var(--ff-panel)}
+.sop-foundation[data-foundation=toasts].sop-signal-capsule-notice .ff-notice-icon{box-shadow:0 0 0 7px var(--ff-line)}
+.sop-foundation[data-foundation=toasts].sop-signal-capsule-notice .ff-inline-action{border-radius:24px}
+@media(prefers-reduced-motion:reduce){.sop-foundation[data-foundation=toasts].sop-signal-capsule-notice *{transition:none;animation:none}}
+@media(forced-colors:active){.sop-foundation[data-foundation=toasts].sop-signal-capsule-notice button{border:1px solid ButtonText}}

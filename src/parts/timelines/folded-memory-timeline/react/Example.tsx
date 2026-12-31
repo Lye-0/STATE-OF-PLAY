@@ -1,37 +1,37 @@
 import React, {useState} from 'react';
 import FoldedMemoryTimeline, {type FoldedMemoryTimelineProps} from './FoldedMemoryTimeline';
 const initial: FoldedMemoryTimelineProps = {
-  "label": "PROJECT HISTORY / サンプル",
+  "label": "旅の記録",
   "defaultExpanded": [
     "review"
   ],
   "items": [
     {
       "id": "idea",
-      "title": "構想をまとめる",
-      "description": "目的と使う場面を整理。小さく試せる形にする。",
+      "title": "峠を越える",
+      "description": "林道を抜けて旧道の分岐へ。",
       "date": "09.12",
       "dateTime": "2026-09-12",
       "status": "done",
-      "meta": "NOTES / 01"
+      "meta": "北岸・記録"
     },
     {
       "id": "review",
-      "title": "デザインを確かめる",
-      "description": "画面と操作の両方を確認する。\n見た目だけでなく、使った後の感覚まで。",
+      "title": "湖のほとり",
+      "description": "林の中に残る古い道標を探す。",
       "date": "09.18",
       "dateTime": "2026-09-18",
       "status": "active",
-      "meta": "REVIEW / 02"
+      "meta": "北岸"
     },
     {
       "id": "release",
-      "title": "次の人へ届ける",
-      "description": "利用例と必要なファイルを揃えて、公開の準備をする。",
+      "title": "谷へ下る",
+      "description": "川沿いの遊歩道を通って宿へ向かう。",
       "date": "09.24",
       "dateTime": "2026-09-24",
       "status": "pending",
-      "meta": "RELEASE / 03"
+      "meta": "北岸・予定"
     }
   ]
 };

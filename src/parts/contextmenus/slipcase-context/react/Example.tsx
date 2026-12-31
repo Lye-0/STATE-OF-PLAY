@@ -1,35 +1,33 @@
 import React, {useState} from 'react';
 import SlipcaseContext, {type SlipcaseContextProps} from './SlipcaseContext';
 const initial: SlipcaseContextProps = {
-  "label": "ドキュメントの操作",
-  "targetLabel": "Project notes",
-  "targetDescription": "右クリック、Shift F10、または …",
+  "label": "作品集の操作",
+  "targetLabel": "Portfolio",
+  "targetDescription": "作品集の見本版",
   "items": [
     {
       "id": "open",
-      "label": "開く",
-      "icon": "file",
-      "shortcut": "Enter"
+      "label": "鑑賞する",
+      "icon": "search"
     },
     {
       "id": "copy",
       "label": "複製",
-      "icon": "copy",
-      "shortcut": "Ctrl D"
+      "icon": "copy"
     },
     {
       "id": "move",
-      "label": "移動先を選ぶ",
-      "icon": "folder",
+      "label": "収録先",
+      "icon": "grid",
       "children": [
         {
           "id": "folder-work",
-          "label": "作業フォルダー",
+          "label": "作品集",
           "icon": "folder"
         },
         {
           "id": "folder-archive",
-          "label": "アーカイブ",
+          "label": "展示用",
           "icon": "folder"
         }
       ]
@@ -41,13 +39,13 @@ const initial: SlipcaseContextProps = {
     },
     {
       "id": "pin",
-      "label": "ピン留め",
+      "label": "表紙を固定",
       "kind": "checkbox",
       "checked": true
     },
     {
       "id": "notify",
-      "label": "更新を通知",
+      "label": "ページ番号",
       "kind": "checkbox"
     },
     {
@@ -60,15 +58,9 @@ const initial: SlipcaseContextProps = {
       "label": "削除",
       "icon": "trash",
       "danger": true
-    },
-    {
-      "id": "share",
-      "label": "共有リンクを作成",
-      "description": "管理者のみ",
-      "disabled": true,
-      "icon": "arrow"
     }
-  ]
+  ],
+  "hierarchyPreview": true
 };
 export default function Example() {
  const [message,setMessage]=useState('');

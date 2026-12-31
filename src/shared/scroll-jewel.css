@@ -1,0 +1,19 @@
+/* The rail owns hit testing. The centred decoration never resizes the thumb. */
+.sop-scroll-area.sop-reading-rail > .sop-scroll-rail > .sop-scroll-track,
+.sop-scroll-area.sop-reading-rail > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle {
+ border:none;box-shadow:none;
+}
+.sop-scroll-area.sop-reading-rail > .sop-scroll-rail .sop-scroll-handle::before,
+.sop-scroll-area.sop-reading-rail > .sop-scroll-rail .sop-scroll-handle::after {display:none}
+.sop-scroll-area.sop-reading-rail > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip {
+ display:grid;place-items:center;inset:50% auto auto 50%;translate:-50% -50%;
+ box-sizing:border-box;font-style:normal;transition:scale .32s cubic-bezier(.18,.85,.28,1.25),box-shadow .3s;
+}
+.sop-scroll-area.sop-reading-rail > .sop-scroll-rail .sop-scroll-grip::before,
+.sop-scroll-area.sop-reading-rail > .sop-scroll-rail .sop-scroll-grip::after {
+ content:"";position:absolute;box-sizing:border-box;transition:translate .32s,opacity .22s,scale .25s;
+}
+@media(prefers-reduced-motion:no-preference){
+ .sop-scroll-area.sop-reading-rail > .sop-scroll-rail:is(:hover,:focus-visible) .sop-scroll-grip{scale:1.06}
+ .sop-scroll-area.sop-reading-rail[data-dragging=true] > .sop-scroll-rail .sop-scroll-grip{scale:.94}
+}

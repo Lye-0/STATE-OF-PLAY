@@ -1,8 +1,11 @@
 @import "../../../shared/navigation-link-base.css";
-/* Louver Link — 文字の下の細いルーバーが、先端へ向かって順に傾く。 */
-.sop-link.sop-louver-link{--sop-link-ink:#d9e4d0;padding:18px 15px;background:#253829;gap:14px;border:1px solid #75926c}.sop-link.sop-louver-link .sop-link-art{position:absolute;left:12px;right:12px;bottom:4px;height:7px;display:flex;gap:8px}.sop-link.sop-louver-link .sop-link-art i{height:5px;flex:1;background:#8bb07c;transform:skewX(-25deg);transition:transform .5s}.sop-link.sop-louver-link:hover .sop-link-art i{transform:skewX(25deg)}.sop-link.sop-louver-link .sop-link-icon{transform:rotate(45deg)}
-@media(prefers-reduced-motion:reduce){.sop-link.sop-louver-link,.sop-link.sop-louver-link *,.sop-link.sop-louver-link::before,.sop-link.sop-louver-link::after{animation:none!important;transition:none!important}}
-@media(forced-colors:active){.sop-link.sop-louver-link{color:CanvasText;background:Canvas;border:1px solid CanvasText;box-shadow:none}.sop-link.sop-louver-link :is(button,input,a):focus-visible{outline:2px solid Highlight}}
-.sop-link.sop-louver-link:focus-visible,.sop-link.sop-louver-link :is(button,input,a):focus-visible{outline:2px solid var(--sop-focus,#b8dacb);outline-offset:4px}
-
-.sop-link.sop-louver-link[data-sop-paused] *,.sop-link.sop-louver-link[data-paused=true] *,.sop-link.sop-louver-link[data-wb-paused=true] *{animation-play-state:paused!important;transition:none!important}
+/* ブラインドが開いて夕景のグラデーションが見える */
+.sop-link.sop-louver-link { padding-left:78px;color:#ffe8d4;min-height:60px }
+.sop-link.sop-louver-link .sop-link-icon { width:23px;height:23px }
+.sop-link.sop-louver-link .sop-link-art { width:63px;border-radius:4px;background:linear-gradient(#6662b9,#ff9363 67%,#2a2137 68%) }
+.sop-link.sop-louver-link .sop-link-art i { background:#201932cc;width:100%;height:12px;transition:scale .5s;transform-origin:top }
+.sop-link.sop-louver-link .sop-link-art i:nth-child(1) { top:0%;transition-delay:0ms }
+.sop-link.sop-louver-link .sop-link-art i:nth-child(2) { top:25%;transition-delay:38ms }
+.sop-link.sop-louver-link .sop-link-art i:nth-child(3) { top:50%;transition-delay:76ms }
+.sop-link.sop-louver-link .sop-link-art i:nth-child(4) { top:75%;transition-delay:114ms }
+.sop-link.sop-louver-link:is(:hover,:focus-visible) .sop-link-art i { scale:1 .18 }

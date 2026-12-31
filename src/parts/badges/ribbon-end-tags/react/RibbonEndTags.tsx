@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "ribbon-end-tags",
   "kind": "badges",
   "variant": "essential",
-  "label": "小さな情報に、個性を。",
+  "label": "表彰",
   "description": "",
   "defaultValue": [
     "ready"
@@ -18,30 +18,32 @@ const config: FoundationConfig = {
   "items": [
     {
       "value": "design",
-      "label": "Design",
-      "badge": "8",
-      "icon": "spark"
+      "label": "金賞",
+      "icon": "spark",
+      "badge": "1"
     },
     {
       "value": "motion",
-      "label": "Motion",
-      "badge": "4",
-      "icon": "clock"
+      "label": "銀賞",
+      "icon": "clock",
+      "badge": "2"
     },
     {
       "value": "ready",
-      "label": "Ready",
-      "icon": "check"
+      "label": "銅賞",
+      "icon": "check",
+      "badge": "3"
     },
     {
       "value": "review",
-      "label": "Review",
-      "icon": "info"
+      "label": "特別",
+      "icon": "info",
+      "badge": "5"
     }
   ]
 };
 export type RibbonEndTagsProps = FoundationProps;
-/** 短いラベルの外側だけにリボンの尾を残す、薄い帯のタグ。 */
+/** 表彰リボンに受賞数を小さく添え、賞ごとの件数を見渡す。 */
 export default forwardRef<HTMLDivElement, RibbonEndTagsProps>(function RibbonEndTags(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBadges} mountContent={mountBadges}/>;
 });

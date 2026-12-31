@@ -9,13 +9,13 @@ const config: FoundationConfig = {
   "id": "open-jaw-number",
   "kind": "numbers",
   "variant": "essential",
-  "label": "必要な量を、ちょうどよく。",
+  "label": "開き幅",
   "description": "",
   "defaultValue": 3,
   "min": 0,
   "max": 24,
   "step": 1,
-  "unit": "UNITS"
+  "unit": "mm"
 };
 export type OpenJawNumberProps = FoundationProps;
 /** 上下の顎と左右の増減キーで数値面を囲む数量入力。狭幅でもキーを下段へ分離せず、枠と操作を連続させる。 */

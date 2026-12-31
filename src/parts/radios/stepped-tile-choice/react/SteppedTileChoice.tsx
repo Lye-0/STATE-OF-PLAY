@@ -8,36 +8,36 @@ const config: FoundationConfig = {
   "id": "stepped-tile-choice",
   "kind": "radios",
   "variant": "soft",
-  "label": "あなたの制作モード",
+  "label": "展示フロア",
   "description": "",
   "defaultValue": "cloud",
   "required": true,
   "items": [
     {
       "value": "local",
-      "label": "Local",
-      "description": "手元の環境で、静かに。",
+      "label": "1F",
+      "description": "写真",
       "badge": "01",
       "icon": "file"
     },
     {
       "value": "cloud",
-      "label": "Cloud",
-      "description": "どこからでも、つながる。",
+      "label": "2F",
+      "description": "彫刻",
       "badge": "02",
       "icon": "spark"
     },
     {
       "value": "hybrid",
-      "label": "Hybrid",
-      "description": "両方のよさを、ひとつに。",
+      "label": "3F",
+      "description": "映像",
       "badge": "03",
       "icon": "home"
     }
   ]
 };
 export type SteppedTileChoiceProps = FoundationProps;
-/** 上と下に実段を持つ厚いタイルの単一選択。薄い四角の行と下線をやめ、24pxの上段と14pxの下段を、右12px・下14pxの同じ切断面へ連続させる。選択した石の面だけ明るくし、nativeの文字・丸印・ヒット領域を固定する。 */
+/** 階ごとに異なる高さの窓が点灯。 */
 export default forwardRef<HTMLDivElement, SteppedTileChoiceProps>(function SteppedTileChoice(props, ref) {
-  return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderRadio} mountContent={mountRadio}/>;
+  return <FoundationWidget {...props} data-sheet="" ref={ref} config={config} renderContent={renderRadio} mountContent={mountRadio}/>;
 });

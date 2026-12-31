@@ -8,14 +8,14 @@ const config: FoundationConfig = {
   "id": "line-navigation-pages",
   "kind": "pagination",
   "variant": "essential",
-  "label": "コレクションをめくる",
+  "label": "記事一覧",
   "description": "",
   "defaultValue": 4,
   "totalPages": 12,
   "paginationLayout": "anchored"
 };
 export type LineNavigationPagesProps = FoundationProps;
-/** 前後操作・番号・現在位置を一つの細いツールバーへまとめるページ送り。狭い操作領域へ組み込みやすくする。 */
+/** 余白の中に短い現在線を置く。 */
 export default forwardRef<HTMLDivElement, LineNavigationPagesProps>(function LineNavigationPages(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderPagination} mountContent={mountPagination}/>;
 });

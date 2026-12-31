@@ -3,7 +3,7 @@ import React from 'react';
 import {ContextView,type ContextProps} from '../../../../shared/workbench/context-view';
 import '../styles.css';
 export type { ContextProps as LedgerSpurContextProps };
-/** 検索した実候補を小さな照合紙面へ組み直す。選択の焦点が紙片の本文を起こし、同じ欄外でショートカットを照合できる。 */
+/** 検索欄の直下で操作と状態を左右に読み分ける。絞り込み後は一列の索引へ戻る。 */
 export default function LedgerSpurContext(props:ContextProps) {
  return <ContextView searchable {...props} skin="ledger-spur-context" />;
 }

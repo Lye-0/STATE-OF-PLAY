@@ -1,5 +1,5 @@
 # Text Arrow Link — 再現と組み込みの仕様
-文章に添えやすい、控えめな右矢印付きリンク。
+線の細い矢印を文字とひとまとまりにする。
 意図はタイプB（実用重視。寸法・可読性・低い演出量を維持。）です。ギャラリーのカードではなく、このパーツ単体を実装してください。
 
 ## 正本の構造と外観
@@ -14,8 +14,14 @@ markup.htmlおよびReact実装の.sop-link内の順序を保ちます。固有�
 
 ## 固有スキンの数値（参照CSS）
 ```css
+@import "../../../shared/navigation-link-base.css";
+/* Text Arrow Link — B. 文章に添えやすい、控えめな右矢印付きリンク。 */
+
 .sop-link.sop-text-arrow-link{gap:9px;color:#bad3e6;font-size:14px;}
 .sop-link.sop-text-arrow-link .sop-link-icon{width:18px;height:18px;transform:rotate(45deg);}
 .sop-link.sop-text-arrow-link:hover .sop-link-label{text-decoration:underline;text-underline-offset:4px;}
 .sop-link.sop-text-arrow-link:hover .sop-link-icon{transform:translateX(3px) rotate(45deg);}
+
+/* 線の細い矢印を文字とひとまとまりにする */
+.sop-link.sop-text-arrow-link { gap:9px;min-height:44px;letter-spacing:.02em }
 ```

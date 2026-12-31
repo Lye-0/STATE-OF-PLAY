@@ -8,38 +8,38 @@ const config: FoundationConfig = {
   "id": "current-location-trail",
   "kind": "breadcrumbs",
   "variant": "essential",
-  "label": "あなたが、いまいる場所。",
+  "label": "現在の場所",
   "description": "",
   "defaultValue": null,
   "items": [
     {
       "value": "home",
-      "label": "Home",
+      "label": "ホーム",
       "href": "#home"
     },
     {
       "value": "library",
-      "label": "Library",
+      "label": "制作",
       "href": "#library"
     },
     {
       "value": "objects",
-      "label": "Objects",
+      "label": "素材",
       "href": "#objects"
     },
     {
       "value": "materials",
-      "label": "Materials",
+      "label": "音楽",
       "href": "#materials"
     },
     {
       "value": "paper",
-      "label": "Paper"
+      "label": "原曲"
     }
   ]
 };
 export type CurrentLocationTrailProps = FoundationProps;
-/** 二重の囲いを整理し、同じ経路の末尾を太字と短い標識で示すパンくず。 */
+/** ホームから現在地へ、最後の行だけ淡い面で支える。 */
 export default forwardRef<HTMLDivElement, CurrentLocationTrailProps>(function CurrentLocationTrail(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBreadcrumbs} mountContent={mountBreadcrumbs}/>;
 });

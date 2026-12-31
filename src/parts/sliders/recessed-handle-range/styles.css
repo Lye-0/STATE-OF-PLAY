@@ -1,46 +1,9 @@
 @import "../../../shared/foundation/base.css";
-/* 幅56pxの深い持ち手を、28px高の凹んだ長溝へ通すスライダー。丸い普通のつまみをやめ、低い縁の内側へ20px高の指の置き場を彫る。幅広の持ち手の実移動範囲と溝の端を揃え、読む数字とnativeの操作を固定する。 */
-
-.sop-foundation.sop-recessed-handle-range.sop-recessed-handle-range{--ff-base:var(--surface);--ff-panel:var(--paper);--ff-ink:var(--ink);--ff-muted:var(--muted);--ff-accent:var(--accent);--ff-accent2:var(--accent);--ff-line:var(--edge);--ff-radius:0px;color:var(--ink);color-scheme:light;max-width:min(100%,380px);min-width:0;padding:22px;background:var(--surface);border:0;box-shadow:none;box-sizing:border-box;overflow-wrap:anywhere}
-.sop-foundation.sop-recessed-handle-range.sop-recessed-handle-range,.sop-foundation.sop-recessed-handle-range.sop-recessed-handle-range *,.sop-foundation.sop-recessed-handle-range.sop-recessed-handle-range *::before,.sop-foundation.sop-recessed-handle-range.sop-recessed-handle-range *::after{box-sizing:border-box}
-.sop-foundation.sop-recessed-handle-range.sop-recessed-handle-range .ff-heading{font:14px/1.5 Arial,"Yu Gothic",sans-serif}
-.sop-foundation.sop-recessed-handle-range.sop-recessed-handle-range .ff-eyebrow{display:none}
-.sop-foundation.sop-recessed-handle-range.sop-recessed-handle-range .ff-reading{font:46px/1.3 ui-monospace,monospace;margin:18px 0;color:var(--ink)}
-.sop-foundation.sop-recessed-handle-range.sop-recessed-handle-range .ff-reading small{font-size:12px}
-.sop-foundation.sop-recessed-handle-range.sop-recessed-handle-range .ff-slider{height:72px;margin:5px 0 12px}
-.sop-foundation.sop-recessed-handle-range.sop-recessed-handle-range .ff-rail{left:calc(var(--renewal-thumb-width)/2);right:calc(var(--renewal-thumb-width)/2);top:33px;height:6px;background:var(--edge);border:0;border-radius:0;box-shadow:none;overflow:visible}
-.sop-foundation.sop-recessed-handle-range.sop-recessed-handle-range .ff-fill{background:var(--accent);border-radius:0;box-shadow:none}
-.sop-foundation.sop-recessed-handle-range.sop-recessed-handle-range .ff-ticks{display:none}
-.sop-foundation.sop-recessed-handle-range.sop-recessed-handle-range .ff-rail::before,.sop-foundation.sop-recessed-handle-range.sop-recessed-handle-range .ff-rail::after{position:absolute;pointer-events:none;content:"";display:none}
-.sop-foundation.sop-recessed-handle-range.sop-recessed-handle-range [data-range]{height:72px;background:transparent;border:0}
-.sop-foundation.sop-recessed-handle-range.sop-recessed-handle-range [data-range]::-webkit-slider-thumb{width:var(--renewal-thumb-width);height:44px;margin-top:-14px;border:0;box-shadow:none;background:var(--paper);border-radius:0;transition:none}
-.sop-foundation.sop-recessed-handle-range.sop-recessed-handle-range [data-range]:active::-webkit-slider-thumb{box-shadow:none}
-.sop-foundation.sop-recessed-handle-range.sop-recessed-handle-range [data-range]::-moz-range-thumb{width:var(--renewal-thumb-width);height:44px;border:0;box-shadow:none;background:var(--paper);border-radius:0;transition:none}
-.sop-foundation.sop-recessed-handle-range.sop-recessed-handle-range .ff-scale{font:11px/1.5 Consolas,monospace;color:var(--muted);gap:8px;letter-spacing:0;flex-wrap:wrap}
-.sop-foundation.sop-recessed-handle-range.sop-recessed-handle-range .ff-scale [data-step]{opacity:1}
-.sop-foundation.sop-recessed-handle-range.sop-recessed-handle-range:dir(rtl) .ff-fill{left:calc(100% - var(--ff-end,62%));right:var(--ff-start,0%)}
-.sop-foundation.sop-recessed-handle-range.sop-recessed-handle-range [hidden]{display:none!important}
-.sop-foundation.sop-recessed-handle-range.sop-recessed-handle-range [data-range]:focus-visible{outline:2px solid #2878c7;outline-offset:4px}
-@media(prefers-reduced-motion:reduce){.sop-foundation.sop-recessed-handle-range.sop-recessed-handle-range,.sop-foundation.sop-recessed-handle-range.sop-recessed-handle-range *{transition:none!important;animation:none!important}}
-@media(forced-colors:active){.sop-foundation.sop-recessed-handle-range.sop-recessed-handle-range{--surface:Canvas;--paper:Canvas;--ink:CanvasText;--muted:CanvasText;--accent:Highlight;--edge:ButtonText;background:Canvas;color:CanvasText}.sop-foundation.sop-recessed-handle-range.sop-recessed-handle-range .ff-reading,.sop-foundation.sop-recessed-handle-range.sop-recessed-handle-range .ff-heading,.sop-foundation.sop-recessed-handle-range.sop-recessed-handle-range .ff-scale{color:CanvasText}.sop-foundation.sop-recessed-handle-range.sop-recessed-handle-range .ff-rail{background:ButtonText}.sop-foundation.sop-recessed-handle-range.sop-recessed-handle-range .ff-fill{background:Highlight}.sop-foundation.sop-recessed-handle-range.sop-recessed-handle-range .ff-rail::before,.sop-foundation.sop-recessed-handle-range.sop-recessed-handle-range .ff-rail::after{display:none!important}.sop-foundation.sop-recessed-handle-range.sop-recessed-handle-range [data-range]{appearance:auto;background:transparent}.sop-foundation.sop-recessed-handle-range.sop-recessed-handle-range [data-range]::-webkit-slider-thumb{clip-path:none}.sop-foundation.sop-recessed-handle-range.sop-recessed-handle-range [data-range]::-moz-range-thumb{clip-path:none}}
-
-.sop-foundation.sop-recessed-handle-range.sop-recessed-handle-range{--surface:#e1e8e1;--paper:#c4d9d0;--ink:#3e605b;--muted:#79978a;--accent:#54847a;--edge:#b6ccc1;--renewal-thumb-width:56px}
-.sop-foundation.sop-recessed-handle-range.sop-recessed-handle-range .ff-rail{top:22px;height:28px;border-top:3px solid #a3beb3;border-bottom:3px solid #edf4e8;border-radius:10px;background:#bdd1c4}
-.sop-foundation.sop-recessed-handle-range.sop-recessed-handle-range .ff-fill{top:9px;bottom:9px;background:#609384;border-radius:0}
-
-.sop-foundation.sop-recessed-handle-range.sop-recessed-handle-range [data-range]::-webkit-slider-thumb{border:5px solid #739c90;border-top-color:#b4d0c1;border-bottom-color:#466e66;border-radius:13px;background:linear-gradient(#426d64 0 5px,#6b9487 5px calc(100% - 3px),#c2d8c9 calc(100% - 3px));box-shadow:inset 3px 0 #4e776d,inset -3px 0 #4e776d;}
-.sop-foundation.sop-recessed-handle-range.sop-recessed-handle-range [data-range]::-moz-range-thumb{border:5px solid #739c90;border-top-color:#b4d0c1;border-bottom-color:#466e66;border-radius:13px;background:linear-gradient(#426d64 0 5px,#6b9487 5px calc(100% - 3px),#c2d8c9 calc(100% - 3px));box-shadow:inset 3px 0 #4e776d,inset -3px 0 #4e776d;}
-
-@media(forced-colors:active){.sop-foundation.sop-recessed-handle-range.sop-recessed-handle-range [data-range]::-webkit-slider-thumb{clip-path:none;background:ButtonFace;border-color:ButtonText}.sop-foundation.sop-recessed-handle-range.sop-recessed-handle-range [data-range]::-moz-range-thumb{clip-path:none;background:ButtonFace;border-color:ButtonText}}
-
-@media(forced-colors:active){.sop-foundation.sop-recessed-handle-range.sop-recessed-handle-range [data-range]::-webkit-slider-thumb{all:revert;margin-top:0}.sop-foundation.sop-recessed-handle-range.sop-recessed-handle-range [data-range]::-moz-range-thumb{all:revert;margin:0}}
-
-/* Independent review: real shoulders and full-travel trough */
-
-.sop-foundation.sop-recessed-handle-range.sop-recessed-handle-range{--renewal-thumb-width:64px}
-.sop-foundation.sop-recessed-handle-range.sop-recessed-handle-range .ff-slider::before{content:"";position:absolute;left:0;right:0;top:16px;height:40px;background:linear-gradient(#9bb9ac 0 4px,#bdcfc0 4px calc(100% - 4px),#ecf2e2 calc(100% - 4px));clip-path:polygon(0 4px,8px 4px,8px 0,calc(100% - 8px) 0,calc(100% - 8px) 4px,100% 4px,100% calc(100% - 4px),calc(100% - 8px) calc(100% - 4px),calc(100% - 8px) 100%,8px 100%,8px calc(100% - 4px),0 calc(100% - 4px));pointer-events:none}
-.sop-foundation.sop-recessed-handle-range.sop-recessed-handle-range .ff-rail{top:34px;height:4px;left:32px;right:32px;border:0;border-radius:0;background:#a2bcb0;z-index:1}
-.sop-foundation.sop-recessed-handle-range.sop-recessed-handle-range .ff-fill{top:0;bottom:0;background:#5b897d}
-.sop-foundation.sop-recessed-handle-range.sop-recessed-handle-range [data-range]::-webkit-slider-thumb{width:64px;height:52px;margin-top:-18px;border:0;border-radius:0;box-shadow:none;clip-path:polygon(6px 0,100% 0,100% 10px,54px 10px,48px 42px,58px 42px,58px 100%,0 100%,0 42px,10px 42px,16px 10px,6px 10px);background:linear-gradient(#d4e4d5,#d4e4d5) top/100% 8px no-repeat,linear-gradient(#466c61,#466c61) bottom/100% 8px no-repeat,linear-gradient(#395e55 0 5px,#6f998a 5px calc(100% - 3px),#b8d0bd calc(100% - 3px)) 17px 12px/28px 28px no-repeat,linear-gradient(90deg,#78998b 0 7px,#c1d7c8 7px 49px,#6d8d7f 49px)}
-.sop-foundation.sop-recessed-handle-range.sop-recessed-handle-range [data-range]::-moz-range-thumb{width:64px;height:52px;border:0;border-radius:0;box-shadow:none;clip-path:polygon(6px 0,100% 0,100% 10px,54px 10px,48px 42px,58px 42px,58px 100%,0 100%,0 42px,10px 42px,16px 10px,6px 10px);background:linear-gradient(#d4e4d5,#d4e4d5) top/100% 8px no-repeat,linear-gradient(#466c61,#466c61) bottom/100% 8px no-repeat,linear-gradient(#395e55 0 5px,#6f998a 5px calc(100% - 3px),#b8d0bd calc(100% - 3px)) 17px 12px/28px 28px no-repeat,linear-gradient(90deg,#78998b 0 7px,#c1d7c8 7px 49px,#6d8d7f 49px)}
-@media(forced-colors:active){.sop-foundation.sop-recessed-handle-range.sop-recessed-handle-range .ff-slider::before{display:none}.sop-foundation.sop-recessed-handle-range.sop-recessed-handle-range [data-range]::-webkit-slider-thumb{all:revert;margin-top:0}.sop-foundation.sop-recessed-handle-range.sop-recessed-handle-range [data-range]::-moz-range-thumb{all:revert;margin:0}}
+@import "../../../shared/foundation/instrument.css";
+/* 握りの両側で溝が広がり、中心に空間が生まれる */
+.sop-foundation[data-foundation=sliders].sop-recessed-handle-range{--ff-panel:#112d30;--ff-ink:#f2fff9;--ff-muted:#b2d6d3;--ff-accent:#7be5bb;--ff-line:color-mix(in srgb,var(--ff-ink) 18%,var(--ff-panel));--ff-radius:12px}
+.sop-foundation[data-foundation=sliders].sop-recessed-handle-range{--score:handle;--depth:94px;--track:0px;--stroke:4px;--round:9px;--handle:34px;--knob:repeating-linear-gradient(90deg,#9feaca 0 3px,#629387 3px 4px)}
+.sop-foundation[data-foundation=sliders].sop-recessed-handle-range .ff-score i{transform:scaleY(calc(1 - .82*var(--near)))}
+.sop-foundation[data-foundation=sliders].sop-recessed-handle-range .ff-slider{background:#0003;border-radius:12px;height:68px}
+@media(prefers-reduced-motion:reduce){.sop-foundation[data-foundation=sliders].sop-recessed-handle-range *{transition:none;animation:none}}
+@media(forced-colors:active){.sop-foundation[data-foundation=sliders].sop-recessed-handle-range button{border:1px solid ButtonText}}

@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "tide-range",
   "kind": "sliders",
   "variant": "tide",
-  "label": "値を、ちょうどよく。",
+  "label": "周波数帯",
   "description": "",
   "defaultValue": [
     24,

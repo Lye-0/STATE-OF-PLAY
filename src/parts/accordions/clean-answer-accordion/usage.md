@@ -1,9 +1,6 @@
 # Clean Answer Accordion
 
-質問と本文を余白で区切る、説明ページ向けの基本アコーディオン。
-
-
-質問と本文を余白で区切る、説明ページ向けの基本アコーディオン。
+予約の疑問を項目ごとに解決。
 
 ## 内容の差し替え
 Reactではitemsのcontentへ文章・図・フォーム等のReactNodeを渡します。Vanillaでは各.sop-accordion-content内を置き換えます。data-valueは同一個体内で一意にしてください。

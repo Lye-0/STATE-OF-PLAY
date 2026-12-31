@@ -1,7 +1,7 @@
 import React, {useState} from 'react';
 import EmberVote from './EmberVote';
 const initial = {
-  "label": "この体験を評価する",
+  "label": "辛さ",
   "defaultValue": 3,
   "max": 5,
   "clearable": true

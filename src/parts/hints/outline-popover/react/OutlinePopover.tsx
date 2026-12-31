@@ -8,11 +8,11 @@ const config: FoundationConfig = {
   "id": "outline-popover",
   "kind": "hints",
   "variant": "outline",
-  "label": "詳しく見る",
+  "label": "閲覧権限",
   "description": "",
   "defaultValue": null,
   "interactive": true,
-  "content": "必要な情報を、必要な場所に。選択の前に、意図と使い方を確認できます。"
+  "content": "閲覧者は内容を読めます。編集には追加の権限が必要です。"
 };
 export type OutlinePopoverProps = FoundationProps;
 /** Outline Popover: Bタイプ。元の外観と、ネイティブ操作を保つ独立したDOM領域。 */

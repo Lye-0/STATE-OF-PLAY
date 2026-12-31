@@ -4,10 +4,10 @@ const config: FoundationConfig = {
   "id": "archive-label-hint",
   "kind": "hints",
   "variant": "essential",
-  "label": "詳しく見る",
+  "label": "保管期限",
   "description": "",
   "defaultValue": null,
   "interactive": true,
-  "content": "必要な情報を、必要な場所に。選択の前に、意図と使い方を確認できます。"
+  "content": "期限の前日に、所有者へ更新の案内を送ります。"
 };
 export function init(element: HTMLElement, options: FoundationOptions = {}) { return mountHint(element, config, options); }

@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "soft-topic-tags",
   "kind": "badges",
   "variant": "essential",
-  "label": "小さな情報に、個性を。",
+  "label": "話題",
   "description": "",
   "defaultValue": [
     "ready"
@@ -14,25 +14,27 @@ const config: FoundationConfig = {
   "items": [
     {
       "value": "design",
-      "label": "Design",
-      "badge": "8",
-      "icon": "spark"
+      "label": "映画",
+      "icon": "spark",
+      "badge": "18"
     },
     {
       "value": "motion",
-      "label": "Motion",
-      "badge": "4",
-      "icon": "clock"
+      "label": "音楽",
+      "icon": "clock",
+      "badge": "52"
     },
     {
       "value": "ready",
-      "label": "Ready",
-      "icon": "check"
+      "label": "美術",
+      "icon": "check",
+      "badge": "7"
     },
     {
       "value": "review",
-      "label": "Review",
-      "icon": "info"
+      "label": "写真",
+      "icon": "info",
+      "badge": "33"
     }
   ]
 };

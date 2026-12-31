@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "terraced-progress",
   "kind": "progress",
   "variant": "essential",
-  "label": "ここまでの歩みを。",
+  "label": "テラスの施工",
   "description": "",
   "defaultValue": 72,
   "min": 0,

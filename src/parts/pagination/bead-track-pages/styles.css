@@ -1,14 +1,19 @@
 @import "../../../shared/foundation/base.css";
-/* Bead Track Pages — 小さな頁の玉を直線の軌道に置き、選んだ玉だけを大きく読む。 */
-.sop-foundation.sop-bead-track-pages{--ff-accent:#b3d5d0;--ff-panel:#315c5e;--ff-base:#1f4148;--ff-line:#7ca4a5}.sop-foundation.sop-bead-track-pages .ff-pages{border:0;border-radius:0;background:linear-gradient(transparent 47%,#679b9a 47% 50%,transparent 50%);padding:14px 0;gap:7px;flex-wrap:wrap}.sop-foundation.sop-bead-track-pages .ff-pages button,.sop-foundation.sop-bead-track-pages .ff-pages a{border:1px solid #a0c0b7;background:#305d61;border-radius:50%;min-height:35px;min-width:35px;padding:7px;font:10px Georgia}.sop-foundation.sop-bead-track-pages .ff-pages [aria-current]{background:#9cbdac;color:#1b3d3f;border-width:3px;box-shadow:0 5px 9px #00182455}
-@media(prefers-reduced-motion:reduce){.sop-foundation.sop-bead-track-pages,.sop-foundation.sop-bead-track-pages *,.sop-foundation.sop-bead-track-pages::before,.sop-foundation.sop-bead-track-pages::after{animation:none!important;transition:none!important}}
-@media(forced-colors:active){.sop-foundation.sop-bead-track-pages{color:CanvasText;background:Canvas;border:1px solid CanvasText;box-shadow:none}.sop-foundation.sop-bead-track-pages :is(button,input,a):focus-visible{outline:2px solid Highlight}}
-.sop-foundation.sop-bead-track-pages:focus-visible,.sop-foundation.sop-bead-track-pages :is(button,input,a):focus-visible{outline:2px solid var(--sop-focus,#b8dacb);outline-offset:4px}
+@import "../../../shared/foundation/page-strip.css";
 
-.sop-foundation.sop-bead-track-pages[data-sop-paused] *,.sop-foundation.sop-bead-track-pages[data-paused=true] *,.sop-foundation.sop-bead-track-pages[data-wb-paused=true] *{animation-play-state:paused!important;transition:none!important}
-
-/* Design review: readable page keys and a material-specific committed state. */
-.sop-foundation.sop-bead-track-pages.sop-bead-track-pages .ff-pages{gap:5px;padding-block:14px}
-.sop-foundation.sop-bead-track-pages.sop-bead-track-pages .ff-pages :is(button,a){font-size:13px;min-width:36px;min-height:40px;padding:6px;color:#e0f0e9}
-.sop-foundation.sop-bead-track-pages.sop-bead-track-pages .ff-pages [aria-current=page]{position:relative;background:#bad8c8;color:#173c3e;border:3px solid #d8eee0;box-shadow:0 3px #13353d;font-weight:700}
-.sop-foundation.sop-bead-track-pages.sop-bead-track-pages .ff-pages [aria-current=page]::after{content:"";position:absolute;bottom:-8px;left:calc(50% - 1px);width:2px;height:7px;background:#b5d6c9;pointer-events:none}
+/* 一本のワイヤ上を玉が進む。下のつまみでも遠くの番号へ移れる。 */
+.sop-foundation.sop-bead-track-pages.sop-bead-track-pages[data-foundation] {
+  --paper:#092727; --ink:#e7faf6; --muted:#a4ccc0; --accent:#67f7cf;
+  --edge:color-mix(in srgb,var(--ink) 20%,var(--paper)); --shade:color-mix(in srgb,var(--ink) 6%,var(--paper)); --wash:color-mix(in srgb,var(--accent) 16%,var(--paper));
+  --ff-base:var(--paper); --ff-ink:var(--ink); --ff-muted:var(--muted); --ff-accent:var(--accent); --ff-line:var(--edge);
+  .ff-heading {font:600 14px/1.4 Arial,sans-serif;letter-spacing:0;margin:0 0 15px}
+  .ff-eyebrow {display:none}
+  width:100%;max-width:var(--width,420px);container-type:inline-size;color:var(--ink);background:var(--paper);border-radius:var(--radius,16px);padding:var(--pad,18px);overflow-wrap:anywhere;
+  --radius:40px;--key:50%;--tile:var(--paper);--arrow:var(--accent);
+  .ff-pages {background:linear-gradient(var(--edge) 0 0) center/100% 2px no-repeat}
+  .ff-page-window [data-page] {border:1px solid var(--edge);height:36px}
+  .ff-pages[data-layout=anchored]>[data-page] {color:var(--paper)}
+  .ff-page-seek {order:-1}
+  @media(prefers-reduced-motion:reduce){*::before,*::after,* {transition:none!important;animation:none!important}}
+  @media(forced-colors:active){:is([aria-current],[data-selected=true]) {outline:2px solid Highlight;outline-offset:-2px}}
+}

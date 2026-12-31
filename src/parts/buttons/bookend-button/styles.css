@@ -1,29 +1,10 @@
 @import "../../../shared/action-button-base.css";
-/* 明るい紙の操作面を、左右のL字のブックエンドで支える。縦の支え・外へ張った足・下の紙束を分け、ホバーでは両端の支持具だけが内へ寄る。 */
-.sop-action.sop-bookend-button{position:relative;isolation:isolate;display:inline-grid;grid-template-columns:minmax(0,1fr) 20px;align-items:center;justify-content:center;gap:18px;min-height:72px;min-width:200px;max-width:100%;padding:23px 30px;border:0;border-radius:3px;background:transparent;color:var(--button-ink,#293b49);font:600 14px/1.4 system-ui;letter-spacing:.025em;box-shadow:none;overflow:visible;transform:none;--sop-action-accent:#90b9df}
-.sop-action.sop-bookend-button,.sop-action.sop-bookend-button *,.sop-action.sop-bookend-button *::before,.sop-action.sop-bookend-button *::after{box-sizing:border-box}
-.sop-action.sop-bookend-button .sop-action-art{position:absolute;inset:0;z-index:0;overflow:visible;pointer-events:none;opacity:1}
-.sop-action.sop-bookend-button .sop-action-art i{position:absolute;display:block;pointer-events:none;transition:transform .5s cubic-bezier(.22,.8,.2,1),background-position .5s,border-radius .5s}
-.sop-action.sop-bookend-button .sop-action-art i::before,.sop-action.sop-bookend-button .sop-action-art i::after{content:"";position:absolute;pointer-events:none}
-.sop-action.sop-bookend-button .sop-action-label{position:relative;grid-column:1;grid-row:1;z-index:2;min-width:0;padding:0;background:none;overflow-wrap:anywhere}
-.sop-action.sop-bookend-button .sop-action-icon{position:relative;grid-column:2;grid-row:1;z-index:2;width:20px;height:20px;margin:0;transform:none}
-.sop-action.sop-bookend-button .sop-action-spinner{position:relative;right:auto;top:auto;grid-column:2;grid-row:1;justify-self:center;z-index:3}
-.sop-action.sop-bookend-button:not(:disabled):not([aria-disabled=true]):is(:hover,:active){transform:none}
-.sop-action.sop-bookend-button[aria-busy=true] .sop-action-art{opacity:1}
-.sop-action.sop-bookend-button:focus-visible{outline:2px solid var(--sop-focus,#90b9df);outline-offset:4px}
-.sop-action.sop-bookend-button:disabled,.sop-action.sop-bookend-button[aria-disabled=true]:not([aria-busy=true]){opacity:.48;cursor:not-allowed}
-
-.sop-action.sop-bookend-button{padding-inline:35px;--button-ink:#3e4249}
-.sop-action.sop-bookend-button .sop-action-art i:first-child{inset:8px 16px 9px;background:#eee8db;border:1px solid #b7b1a5;border-radius:1px}
-.sop-action.sop-bookend-button .sop-action-art i:nth-child(2),.sop-action.sop-bookend-button .sop-action-art i:nth-child(3){top:0;bottom:0;width:7px;background:linear-gradient(90deg,#63778d,#8f9dac);border:1px solid #aab7c1;border-radius:2px 2px 0 0}
-.sop-action.sop-bookend-button .sop-action-art i:nth-child(2){left:6px}.sop-action.sop-bookend-button .sop-action-art i:nth-child(3){right:6px}
-.sop-action.sop-bookend-button .sop-action-art i:nth-child(4),.sop-action.sop-bookend-button .sop-action-art i:nth-child(5){bottom:0;width:34px;height:7px;background:#64778a;border-top:1px solid #aab7c1}
-.sop-action.sop-bookend-button .sop-action-art i:nth-child(4){left:0}.sop-action.sop-bookend-button .sop-action-art i:nth-child(5){right:0}
-.sop-action.sop-bookend-button .sop-action-art i:nth-child(6){left:17px;right:17px;bottom:5px;height:3px;background:repeating-linear-gradient(0deg,#d0c9b9 0 1px,#a5a191 1px 2px)}
-.sop-action.sop-bookend-button:not(:disabled):not([aria-disabled=true]):is(:hover,:focus-visible) .sop-action-art i:nth-child(2),.sop-action.sop-bookend-button:not(:disabled):not([aria-disabled=true]):is(:hover,:focus-visible) .sop-action-art i:nth-child(4){transform:translateX(2px)}
-.sop-action.sop-bookend-button:not(:disabled):not([aria-disabled=true]):is(:hover,:focus-visible) .sop-action-art i:nth-child(3),.sop-action.sop-bookend-button:not(:disabled):not([aria-disabled=true]):is(:hover,:focus-visible) .sop-action-art i:nth-child(5){transform:translateX(-2px)}
-
-@media(prefers-reduced-motion:reduce){.sop-action.sop-bookend-button,.sop-action.sop-bookend-button *,.sop-action.sop-bookend-button::before,.sop-action.sop-bookend-button::after,.sop-action.sop-bookend-button *::before,.sop-action.sop-bookend-button *::after{transition:none!important;animation:none!important}}
-@media(forced-colors:active){.sop-action.sop-bookend-button{color:ButtonText;background:ButtonFace;border:1px solid ButtonText;box-shadow:none}.sop-action.sop-bookend-button .sop-action-art,.sop-action.sop-bookend-button::before,.sop-action.sop-bookend-button::after{display:none}.sop-action.sop-bookend-button:focus-visible{outline-color:Highlight}}
-
-@media(forced-colors:active){.sop-action.sop-bookend-button .sop-action-spinner{border-right-style:none}}
+/* 本棚の端で傾いていた一冊がほかの背表紙の隣に収まる */
+.sop-action.sop-bookend-button { background:#f7eedb;color:#333024;border-radius:6px 18px 18px 6px;border:none;box-shadow:inset 4px 0 #ac6245;padding-left:65px }
+.sop-action.sop-bookend-button .sop-action-art i { bottom:calc(50% - 11px);width:6px;border-radius:1px;transform-origin:bottom;transition:rotate .45s }
+.sop-action.sop-bookend-button .sop-action-art i:nth-child(1) { left:20px;height:22px;background:#943d30;rotate:0deg }
+.sop-action.sop-bookend-button .sop-action-art i:nth-child(2) { left:28px;height:18px;background:#cc923e;rotate:0deg }
+.sop-action.sop-bookend-button .sop-action-art i:nth-child(3) { left:36px;height:21px;background:#354e3e;rotate:23deg }
+.sop-action.sop-bookend-button:enabled:not([aria-disabled=true]):is(:hover,:focus-visible) .sop-action-art i:nth-child(1) { rotate:0deg }
+.sop-action.sop-bookend-button:enabled:not([aria-disabled=true]):is(:hover,:focus-visible) .sop-action-art i:nth-child(2) { rotate:0deg }
+.sop-action.sop-bookend-button:enabled:not([aria-disabled=true]):is(:hover,:focus-visible) .sop-action-art i:nth-child(3) { rotate:0deg }

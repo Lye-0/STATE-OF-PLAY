@@ -4,29 +4,29 @@ const config: FoundationConfig = {
   "id": "windowed-choice",
   "kind": "radios",
   "variant": "soft",
-  "label": "あなたの制作モード",
+  "label": "撮影比率",
   "description": "",
   "defaultValue": "cloud",
   "required": true,
   "items": [
     {
       "value": "local",
-      "label": "Local",
-      "description": "手元の環境で、静かに。",
+      "label": "1:1",
+      "description": "正方形",
       "badge": "01",
       "icon": "file"
     },
     {
       "value": "cloud",
-      "label": "Cloud",
-      "description": "どこからでも、つながる。",
+      "label": "4:5",
+      "description": "縦長",
       "badge": "02",
       "icon": "spark"
     },
     {
       "value": "hybrid",
-      "label": "Hybrid",
-      "description": "両方のよさを、ひとつに。",
+      "label": "3:2",
+      "description": "横長",
       "badge": "03",
       "icon": "home"
     }

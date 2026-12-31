@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "reservoir-progress",
   "kind": "progress",
   "variant": "essential",
-  "label": "ここまでの歩みを。",
+  "label": "貯水率",
   "description": "",
   "defaultValue": 72,
   "min": 0,

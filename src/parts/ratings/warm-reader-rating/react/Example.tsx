@@ -1,7 +1,7 @@
 import React, {useState} from 'react';
 import WarmReaderRating from './WarmReaderRating';
 const initial = {
-  "label": "この体験を評価する",
+  "label": "読後の満足度",
   "defaultValue": 3,
   "max": 5,
   "clearable": true

@@ -4,10 +4,10 @@ const config: FoundationConfig = {
   "id": "annotation-leaf-hint",
   "kind": "hints",
   "variant": "essential",
-  "label": "詳しく見る",
+  "label": "校正メモ",
   "description": "",
   "defaultValue": null,
   "interactive": true,
-  "content": "必要な情報を、必要な場所に。選択の前に、意図と使い方を確認できます。"
+  "content": "選択した文章にコメントを添えると、変更後も元の箇所をたどれます。"
 };
 export function init(element: HTMLElement, options: FoundationOptions = {}) { return mountHint(element, config, options); }

@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "obsidian-tags",
   "kind": "badges",
   "variant": "obsidian",
-  "label": "小さな情報に、個性を。",
+  "label": "岩石標本",
   "description": "",
   "defaultValue": [
     "ready"
@@ -18,21 +18,19 @@ const config: FoundationConfig = {
   "items": [
     {
       "value": "design",
-      "label": "Design",
-      "badge": "8"
+      "label": "玄武"
     },
     {
       "value": "motion",
-      "label": "Motion",
-      "badge": "4"
+      "label": "石英"
     },
     {
       "value": "ready",
-      "label": "Ready"
+      "label": "雲母"
     },
     {
       "value": "review",
-      "label": "Review"
+      "label": "砂岩"
     }
   ]
 };

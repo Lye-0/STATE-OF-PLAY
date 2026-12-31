@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "obsidian-pages",
   "kind": "pagination",
   "variant": "obsidian",
-  "label": "コレクションをめくる",
+  "label": "黒曜石",
   "description": "",
   "defaultValue": 4,
   "totalPages": 12

@@ -1,6 +1,6 @@
 # Essential Popover — 再現仕様
 
-落ち着いた、汎用性のあるBタイプです。迷わない、基本形。
+自動保存の説明を左基準にする。
 
 interactive=falseは説明用tooltip、trueは操作できるpopoverです。表示内容はcontentで変更します。
 

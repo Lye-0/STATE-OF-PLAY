@@ -4,12 +4,12 @@ const config: FoundationConfig = {
   "id": "plain-quantity-number",
   "kind": "numbers",
   "variant": "essential",
-  "label": "必要な量を、ちょうどよく。",
+  "label": "セット数",
   "description": "",
   "defaultValue": 3,
   "min": 0,
   "max": 24,
   "step": 1,
-  "unit": "UNITS"
+  "unit": "組"
 };
 export function init(element: HTMLElement, options: FoundationOptions = {}) { return mountNumber(element, config, options); }

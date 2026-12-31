@@ -1,5 +1,5 @@
 # Inline Link — 再現と組み込みの仕様
-本文中でも使える、読みやすい色と下線のリンク。
+本文から青と下線の二つで区別する。
 意図はタイプB（実用重視。寸法・可読性・低い演出量を維持。）です。ギャラリーのカードではなく、このパーツ単体を実装してください。
 
 ## 正本の構造と外観
@@ -14,8 +14,14 @@ markup.htmlおよびReact実装の.sop-link内の順序を保ちます。固有�
 
 ## 固有スキンの数値（参照CSS）
 ```css
+@import "../../../shared/navigation-link-base.css";
+/* Inline Link — B. 本文中でも使える、読みやすい色と下線のリンク。 */
+
 .sop-link.sop-inline-link{min-height:0;display:inline-flex;padding:3px 0;font-size:15px;color:#b2cfff;gap:0;}
 .sop-link.sop-inline-link .sop-link-label{text-decoration:underline;text-decoration-color:#88a8d28a;text-underline-offset:4px;}
 .sop-link.sop-inline-link .sop-link-icon{display:none;}
 .sop-link.sop-inline-link:hover .sop-link-label{text-decoration-color:currentColor;}
+
+/* 本文から青と下線の二つで区別する */
+.sop-link.sop-inline-link { color:#a9caff;text-decoration:underline;text-underline-offset:.28em }
 ```

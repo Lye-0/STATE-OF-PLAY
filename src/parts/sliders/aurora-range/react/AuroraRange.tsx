@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "aurora-range",
   "kind": "sliders",
   "variant": "aurora",
-  "label": "値を、ちょうどよく。",
+  "label": "彩度",
   "description": "",
   "defaultValue": 62,
   "min": 0,

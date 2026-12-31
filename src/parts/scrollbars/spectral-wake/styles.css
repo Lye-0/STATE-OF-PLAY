@@ -1,3 +1,12 @@
 @import '../../../shared/kinetic-scroll.css';
 .sop-scroll-area.sop-kinetic-scroll.sop-spectral-wake{--sop-handle-width:20px;--sop-scroll-accent:#cec4e8;
 }.sop-scroll-area.sop-kinetic-scroll.sop-spectral-wake > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle{border-radius:4px;clip-path:polygon(50% 0,100% 9px,100% calc(100% - 9px),50% 100%,0 calc(100% - 9px),0 9px);background:conic-gradient(from 10deg at 45% 35%,#d1eee6,#7e92bd,#c3abca,#e5dcc5,#6ba6a0,#d2eddd);border-color:#e4e9ff;}.sop-scroll-area.sop-kinetic-scroll.sop-spectral-wake > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip{display:none;}
+
+/* 光跡の中心で反射色を進捗に合わせて回す */
+.sop-scroll-area.sop-kinetic-scroll.sop-spectral-wake > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle{background:conic-gradient(from calc(var(--sop-scroll-progress)*1turn),#feaadb,#c5bdfe,#7bebd6,#fff7bd,#feaadb);border-radius:40% 60%}
+.sop-scroll-area.sop-kinetic-scroll.sop-spectral-wake > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip{opacity:0;transition:opacity .2s}
+.sop-scroll-area.sop-kinetic-scroll.sop-spectral-wake > .sop-scroll-rail:is(:hover,:focus-visible) > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip{opacity:.85}
+
+/* 光跡の先で紫から桃色へ光る小さなカプセルを動かす */
+.sop-scroll-area.sop-spectral-wake.sop-kinetic-scroll > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle { background:linear-gradient(145deg,#f2a9ee,#948cff);border-radius:24px;border:0;box-shadow:0 0 calc(2px + var(--kin-energy)*9px) #948cff60 }
+.sop-scroll-area.sop-spectral-wake.sop-kinetic-scroll > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle::before { display:none }

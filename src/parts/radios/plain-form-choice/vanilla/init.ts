@@ -4,29 +4,29 @@ const config: FoundationConfig = {
   "id": "plain-form-choice",
   "kind": "radios",
   "variant": "soft",
-  "label": "あなたの制作モード",
+  "label": "連絡方法",
   "description": "",
   "defaultValue": "cloud",
   "required": true,
   "items": [
     {
       "value": "local",
-      "label": "Local",
-      "description": "手元の環境で、静かに。",
+      "label": "メール",
+      "description": "登録先",
       "badge": "01",
       "icon": "file"
     },
     {
       "value": "cloud",
-      "label": "Cloud",
-      "description": "どこからでも、つながる。",
+      "label": "電話",
+      "description": "携帯番号",
       "badge": "02",
       "icon": "spark"
     },
     {
       "value": "hybrid",
-      "label": "Hybrid",
-      "description": "両方のよさを、ひとつに。",
+      "label": "郵送",
+      "description": "自宅",
       "badge": "03",
       "icon": "home"
     }

@@ -1,9 +1,6 @@
 # Compact Metadata Tags
 
-補足情報を密度よく並べる。
-
-
-補足情報を密度よく並べる。onAction(value)で削除を通知します。controlledではitemsを親から更新してください。
+拡張子をタイル上段に、ファイル数を下段に大きく表示。onAction(value)で削除を通知します。controlledではitemsを親から更新してください。
 
 ## 組み込み
 

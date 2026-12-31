@@ -3,7 +3,7 @@ import BrushedCaseDialog from './BrushedCaseDialog';
 /** Content example. Buttons close locally; attach your own application operation explicitly. */
 export default function Example(){
   const [open,setOpen]=useState(false);const paletteName=useId();
-  return <BrushedCaseDialog title="変更を確認しますか？" description="現在の設定を確認してから、次へ進んでください。" kicker="CONFIRMATION" triggerLabel="Open Brushed Case Dialog" open={open} onOpenChange={setOpen} confirmLabel="確認する" cancelLabel="戻る">
-    <div className="pp-callout"><b>変更内容のプレビュー</b><br/>ここに確認が必要な情報を表示します。操作はデモです。</div>
+  return <BrushedCaseDialog title="撮影キット" description="屋外撮影に持ち出す機材を確認してください。" kicker="CASE" triggerLabel="機材を確認" open={open} onOpenChange={setOpen} confirmLabel="点検を終える" cancelLabel="戻る">
+    <div className="pp-study" aria-hidden="true"><i></i><i></i><i></i></div><fieldset className="pp-options"><legend>持ち物</legend><label><input type="checkbox" value="カメラ本体"/><span>カメラ本体</span></label><label><input type="checkbox" value="交換レンズ"/><span>交換レンズ</span></label><label><input type="checkbox" value="予備電池"/><span>予備電池</span></label></fieldset>
   </BrushedCaseDialog>;
 }

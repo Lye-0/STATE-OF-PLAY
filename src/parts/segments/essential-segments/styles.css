@@ -1,5 +1,9 @@
-@import '../../../shared/selection-base.css';
-/* Essential Segments: ニュートラルな設定用セグメント。日常の画面に。 */
-.sop-essential-segments{--choice-base:#202826;--choice-line:#414c46;--choice-marker:#d5e5dc;--choice-on:#1a2a21;--choice-accent:#b9d5c4;--choice-radius:10px;}
-.sop-essential-segments > .sop-choice-list > .sop-choice-item{min-height:44px}.sop-essential-segments > .sop-choice-list > .sop-choice-item .sop-choice-icon, .sop-essential-segments > .sop-choice-list > .sop-choice-item .sop-choice-dot{display:none}.sop-essential-segments > .sop-choice-list > .sop-choice-marker{box-shadow:0 1px 3px #0002}.sop-essential-segments > .sop-choice-panels > .sop-choice-panel{background:#1b2220}
-
+@import "../../../shared/selection-base.css";
+@import "../../../shared/selection-press.css";
+/* 文字サイズの現在値を細い枠で保つ */
+.sop-choice.sop-essential-segments[data-edition][data-orientation]{--choice-base:#eeeeea;--choice-ink:#1e2327;--choice-muted:#55595b;--choice-accent:#263233;--choice-on:#1e2327;--choice-line:color-mix(in srgb,var(--choice-ink) 24%,var(--choice-base));--choice-radius:10px;}
+.sop-choice.sop-essential-segments[data-edition][data-orientation]{--seat:6px;--pad:4px;--key:44px}
+.sop-choice.sop-essential-segments[data-edition][data-orientation] .sop-choice-marker{border:1px solid var(--choice-accent)}
+.sop-choice.sop-essential-segments[data-edition][data-orientation] .sop-choice-marker::after{display:none}
+@media(prefers-reduced-motion:reduce){.sop-choice.sop-essential-segments[data-edition][data-orientation] .sop-choice-marker{transition:none}}
+@media(forced-colors:active){.sop-choice.sop-essential-segments[data-edition][data-orientation] [data-selected=true]{outline:2px solid Highlight;outline-offset:-2px}}

@@ -1,42 +1,14 @@
 @import "../../../shared/foundation/base.css";
-/* 丸い選択点を、縦のレールの実支点へ接続する単一選択。元の支点から行への構図を保ち、7pxの縦レールと8pxの横の座を同じ軸へ接続する。本文の大きい面に対して支持の厚みを明快にし、読む面と選択点を動かさない。 */
+@import "../../../shared/foundation/choice-sheet.css";
+/* 時刻に沿って路線の駅が点灯する */
+.sop-foundation.sop-rail-seat-choice{--ff-ink:#f2fff9;--ff-muted:#b2d6d3;--ff-accent:#7be5bb;--ff-line:color-mix(in srgb,#f2fff9 23%,#112d30);--ff-radius:12px;--ff-base:#112d30;--ff-panel:#112d30}
+.sop-foundation.sop-rail-seat-choice .ff-choice-copy strong{font:24px monospace;letter-spacing:-.05em}
+.sop-foundation.sop-rail-seat-choice .ff-choice-copy{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.sop-foundation.sop-rail-seat-choice .ff-choice-check{order:-1;z-index:1}
+.sop-foundation.sop-rail-seat-choice .ff-choice-badge{display:none}
+.sop-foundation.sop-rail-seat-choice .ff-choice{padding-left:19px}
+.sop-foundation.sop-rail-seat-choice .ff-choice::before{inset:0 auto 0 26px;width:2px;opacity:.3;transform:scaleY(.45)}
+@media(prefers-reduced-motion:reduce){.sop-foundation.sop-rail-seat-choice *,.sop-foundation.sop-rail-seat-choice *::before,.sop-foundation.sop-rail-seat-choice *::after{transition:none!important;animation:none!important}}
+@media(forced-colors:active){.sop-foundation.sop-rail-seat-choice :focus-visible{outline:2px solid Highlight}}
 
-.sop-foundation.sop-rail-seat-choice.sop-rail-seat-choice{--ff-base:var(--paper);--ff-panel:var(--paper);--ff-ink:var(--ink);--ff-muted:var(--muted);--ff-accent:var(--accent);--ff-accent2:var(--accent);--ff-line:var(--edge);color:var(--ink);color-scheme:light;background:var(--surface);padding:18px;max-width:min(100%,400px);min-width:0;box-sizing:border-box;overflow-wrap:anywhere;text-align:start;container-type:inline-size;contain-intrinsic-inline-size:364px}
-.sop-foundation.sop-rail-seat-choice.sop-rail-seat-choice,.sop-foundation.sop-rail-seat-choice.sop-rail-seat-choice *,.sop-foundation.sop-rail-seat-choice.sop-rail-seat-choice *::before,.sop-foundation.sop-rail-seat-choice.sop-rail-seat-choice *::after{box-sizing:border-box}
-.sop-foundation.sop-rail-seat-choice.sop-rail-seat-choice .ff-choice-set{border:0;padding:0;margin:0;min-width:0}
-.sop-foundation.sop-rail-seat-choice.sop-rail-seat-choice legend{font:14px/1.5 Arial,"Yu Gothic",sans-serif}
-.sop-foundation.sop-rail-seat-choice.sop-rail-seat-choice .ff-choices{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:16px;padding:8px 6px}
-.sop-foundation.sop-rail-seat-choice.sop-rail-seat-choice .ff-choice{position:relative;isolation:isolate;display:flex;align-items:center;gap:10px;min-height:90px;min-width:0;padding:24px 20px;background:transparent;border:0;border-radius:0;box-shadow:none;overflow:visible;transform:none!important;transition:none}
-.sop-foundation.sop-rail-seat-choice.sop-rail-seat-choice .ff-choice[data-selected=true]{background:transparent;border:0;box-shadow:none}
-.sop-foundation.sop-rail-seat-choice.sop-rail-seat-choice .ff-choice::before,.sop-foundation.sop-rail-seat-choice.sop-rail-seat-choice .ff-choice::after{content:"";position:absolute;pointer-events:none;box-sizing:border-box}
-.sop-foundation.sop-rail-seat-choice.sop-rail-seat-choice .ff-choice::before{inset:0;background:var(--paper);z-index:-1}
-.sop-foundation.sop-rail-seat-choice.sop-rail-seat-choice .ff-choice::after{display:none;z-index:-2}
-.sop-foundation.sop-rail-seat-choice.sop-rail-seat-choice .ff-choice-copy{flex:1;min-width:0}
-.sop-foundation.sop-rail-seat-choice.sop-rail-seat-choice .ff-choice-copy strong{font:600 14px/1.5 Arial,"Yu Gothic",sans-serif;overflow-wrap:anywhere}
-.sop-foundation.sop-rail-seat-choice.sop-rail-seat-choice .ff-choice-copy small{font:11px/1.6 Arial,"Yu Gothic",sans-serif;overflow-wrap:anywhere;color:var(--muted)}
-.sop-foundation.sop-rail-seat-choice.sop-rail-seat-choice .ff-choice-icon{border:0;background:none;color:var(--accent);width:28px;height:28px;flex:none}
-.sop-foundation.sop-rail-seat-choice.sop-rail-seat-choice .ff-choice-badge{font:11px/1.5 Consolas,monospace;letter-spacing:0;color:var(--muted);flex:none}
-.sop-foundation.sop-rail-seat-choice.sop-rail-seat-choice .ff-choice-check{position:relative;width:24px;height:24px;flex:none;order:-1;border:2px solid var(--accent);border-radius:50%;background:var(--paper)}
-.sop-foundation.sop-rail-seat-choice.sop-rail-seat-choice .ff-choice-check svg{display:none}
-.sop-foundation.sop-rail-seat-choice.sop-rail-seat-choice .ff-choice-check::after{content:"";position:absolute;inset:5px;background:var(--accent);border-radius:50%;scale:0}
-.sop-foundation.sop-rail-seat-choice.sop-rail-seat-choice .ff-choice[data-selected=true] .ff-choice-check{background:var(--paper);border-color:var(--accent)}
-.sop-foundation.sop-rail-seat-choice.sop-rail-seat-choice .ff-choice[data-selected=true] .ff-choice-check::after{scale:1}
-.sop-foundation.sop-rail-seat-choice.sop-rail-seat-choice .ff-choice[data-selected=true]::before{background:var(--selected)}
-.sop-foundation.sop-rail-seat-choice.sop-rail-seat-choice .ff-choice input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;z-index:3;cursor:pointer}
-.sop-foundation.sop-rail-seat-choice.sop-rail-seat-choice .ff-choice:has(input:focus-visible){outline:2px solid #2878c7;outline-offset:4px}
-.sop-foundation.sop-rail-seat-choice.sop-rail-seat-choice .ff-choice:has(input:disabled){opacity:.55;cursor:not-allowed}
-@container(max-width:300px){.sop-foundation.sop-rail-seat-choice.sop-rail-seat-choice .ff-choice{gap:8px}.sop-foundation.sop-rail-seat-choice.sop-rail-seat-choice .ff-choice-icon,.sop-foundation.sop-rail-seat-choice.sop-rail-seat-choice .ff-choice-badge{display:none}}
-.sop-foundation.sop-rail-seat-choice.sop-rail-seat-choice [hidden]{display:none!important}
-@media(prefers-reduced-motion:reduce){.sop-foundation.sop-rail-seat-choice.sop-rail-seat-choice,.sop-foundation.sop-rail-seat-choice.sop-rail-seat-choice *,.sop-foundation.sop-rail-seat-choice.sop-rail-seat-choice *::before,.sop-foundation.sop-rail-seat-choice.sop-rail-seat-choice *::after{animation:none!important;transition:none!important}}
-@media(forced-colors:active){.sop-foundation.sop-rail-seat-choice.sop-rail-seat-choice{--paper:Canvas;--selected:Canvas;--ink:CanvasText;--muted:CanvasText;--accent:Highlight;--ff-ink:CanvasText;--ff-muted:CanvasText;--ff-base:Canvas;--ff-panel:Canvas;color:CanvasText;background:Canvas}.sop-foundation.sop-rail-seat-choice.sop-rail-seat-choice .ff-choice::before,.sop-foundation.sop-rail-seat-choice.sop-rail-seat-choice .ff-choice::after,.sop-foundation.sop-rail-seat-choice.sop-rail-seat-choice .ff-choices::before,.sop-foundation.sop-rail-seat-choice.sop-rail-seat-choice .ff-choices::after,.sop-foundation.sop-rail-seat-choice.sop-rail-seat-choice .ff-choice-check{display:none!important}.sop-foundation.sop-rail-seat-choice.sop-rail-seat-choice .ff-choice,.sop-foundation.sop-rail-seat-choice.sop-rail-seat-choice .ff-choice[data-selected=true]{background:Canvas!important;color:CanvasText;border:1px solid ButtonText!important;padding:22px!important;margin-inline:0!important}.sop-foundation.sop-rail-seat-choice.sop-rail-seat-choice .ff-choice input{position:relative;inset:auto;width:24px;height:24px;opacity:1;appearance:auto;order:-1;flex:none}.sop-foundation.sop-rail-seat-choice.sop-rail-seat-choice .ff-choice-badge{position:static!important;color:CanvasText}.sop-foundation.sop-rail-seat-choice.sop-rail-seat-choice .ff-choice-icon{color:CanvasText}}
-
-.sop-foundation.sop-rail-seat-choice.sop-rail-seat-choice{--surface:#e0ecef;--paper:#f2f7f3;--selected:#f5fbf5;--ink:#3d6575;--muted:#4e666d;--accent:#52879a;--edge:#a6c4cc}
-.sop-foundation.sop-rail-seat-choice.sop-rail-seat-choice .ff-choices{padding-inline-start:26px;gap:18px}
-.sop-foundation.sop-rail-seat-choice.sop-rail-seat-choice .ff-choices::before{content:"";position:absolute;inset-block:0;inset-inline-start:8px;width:7px;background:linear-gradient(90deg,#7da4b1 0 2px,#c2d7d9 2px 5px,#547e91 5px)}
-.sop-foundation.sop-rail-seat-choice.sop-rail-seat-choice .ff-choice{padding-inline:20px;border-radius:9px}
-.sop-foundation.sop-rail-seat-choice.sop-rail-seat-choice .ff-choice::before{border:1px solid #aac7cc;border-radius:9px}
-.sop-foundation.sop-rail-seat-choice.sop-rail-seat-choice .ff-choice::after{display:block;top:calc(50% - 4px);inset-inline-start:-15px;width:48px;height:8px;background:#8dabb6;z-index:0}
-.sop-foundation.sop-rail-seat-choice.sop-rail-seat-choice .ff-choice-check{z-index:1}
-.sop-foundation.sop-rail-seat-choice.sop-rail-seat-choice .ff-choice[data-selected=true]::after{background:#4c8095}
-.sop-foundation.sop-rail-seat-choice.sop-rail-seat-choice .ff-choice[data-selected=true]::before{border-color:#688f9e}
-@container(max-width:300px){.sop-foundation.sop-rail-seat-choice.sop-rail-seat-choice .ff-choice{padding-inline:16px}.sop-foundation.sop-rail-seat-choice.sop-rail-seat-choice .ff-choice::after{width:44px}}
+.sop-foundation.sop-rail-seat-choice .ff-choice-check{background:var(--ff-base)}

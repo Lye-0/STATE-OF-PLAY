@@ -8,33 +8,33 @@ const config: FoundationConfig = {
   "id": "blueprint-trail",
   "kind": "breadcrumbs",
   "variant": "blueprint",
-  "label": "あなたが、いまいる場所。",
+  "label": "図面",
   "description": "",
   "defaultValue": null,
   "items": [
     {
       "value": "home",
-      "label": "Home",
+      "label": "CAD",
       "href": "#home"
     },
     {
       "value": "library",
-      "label": "Library",
+      "label": "図面",
       "href": "#library"
     },
     {
       "value": "objects",
-      "label": "Objects",
+      "label": "本館",
       "href": "#objects"
     },
     {
       "value": "materials",
-      "label": "Materials",
+      "label": "2F",
       "href": "#materials"
     },
     {
       "value": "paper",
-      "label": "Paper"
+      "label": "西棟"
     }
   ]
 };

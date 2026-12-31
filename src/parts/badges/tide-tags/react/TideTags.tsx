@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "tide-tags",
   "kind": "badges",
   "variant": "tide",
-  "label": "小さな情報に、個性を。",
+  "label": "潮位",
   "description": "",
   "defaultValue": [
     "ready"
@@ -18,21 +18,19 @@ const config: FoundationConfig = {
   "items": [
     {
       "value": "design",
-      "label": "Design",
-      "badge": "8"
+      "label": "満潮"
     },
     {
       "value": "motion",
-      "label": "Motion",
-      "badge": "4"
+      "label": "干潮"
     },
     {
       "value": "ready",
-      "label": "Ready"
+      "label": "大潮"
     },
     {
       "value": "review",
-      "label": "Review"
+      "label": "若潮"
     }
   ]
 };

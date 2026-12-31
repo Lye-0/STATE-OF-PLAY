@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "prism-tags",
   "kind": "badges",
   "variant": "prism",
-  "label": "小さな情報に、個性を。",
+  "label": "屈折光",
   "description": "",
   "defaultValue": [
     "ready"
@@ -14,21 +14,19 @@ const config: FoundationConfig = {
   "items": [
     {
       "value": "design",
-      "label": "Design",
-      "badge": "8"
+      "label": "青"
     },
     {
       "value": "motion",
-      "label": "Motion",
-      "badge": "4"
+      "label": "緑"
     },
     {
       "value": "ready",
-      "label": "Ready"
+      "label": "紫"
     },
     {
       "value": "review",
-      "label": "Review"
+      "label": "赤"
     }
   ]
 };

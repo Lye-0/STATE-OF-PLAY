@@ -4,33 +4,33 @@ const config: FoundationConfig = {
   "id": "tunnel-trail",
   "kind": "breadcrumbs",
   "variant": "essential",
-  "label": "あなたが、いまいる場所。",
+  "label": "アーチ",
   "description": "",
   "defaultValue": null,
   "items": [
     {
       "value": "home",
-      "label": "Home",
+      "label": "街区",
       "href": "#home"
     },
     {
       "value": "library",
-      "label": "Library",
+      "label": "通路",
       "href": "#library"
     },
     {
       "value": "objects",
-      "label": "Objects",
+      "label": "西門",
       "href": "#objects"
     },
     {
       "value": "materials",
-      "label": "Materials",
+      "label": "回廊",
       "href": "#materials"
     },
     {
       "value": "paper",
-      "label": "Paper"
+      "label": "広場"
     }
   ]
 };

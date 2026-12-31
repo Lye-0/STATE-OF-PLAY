@@ -1,10 +1,10 @@
 # Ember Rail — 面・比率・動きの仕様（STATE OF PLAY v4.3.0）
 
-ニュートラルな軌道に淡い銅色が残る。つまみは16pxのサテン面で、操作中だけ光が走る。
+橙の残光を引く彗星が夜の点列を渡る。
 
 ## 面と比率
-ニュートラルな軌道に淡い銅色が残る。つまみは16pxのサテン面で、操作中だけ光が走る。
-レールは9〜12px、つまみは15〜18pxを中心とする。触れる領域は通常34px、タッチ用44pxを確保する。見た目の太さとヒット領域は分離する。正確な寸法・反射・色・境界・短い変化は下記の固有CSSを正本とし、共有のscrollbar-sculpted.cssも保持する。
+橙の残光を引く彗星が夜の点列を渡る。
+レールとつまみの線幅は固有CSSに合わせる。中央の印はscroll-jewel.cssの配置とsop-reading-railクラスを保持する。触れる領域は通常34px、タッチ用44pxを確保する。見た目の太さとヒット領域は分離する。正確な寸法・反射・色・境界・短い変化は下記の固有CSSを正本とし、共有のscrollbar-sculpted.cssも保持する。
 
 ## 動きと意味
 スクロール位置とつまみ位置はブラウザーのネイティブスクロールから即時に決まる。表面の変化はスクロール・ドラッグ中に限り、停止すると短く落ち着く。`--sop-scroll-progress`は現在のスクロール位置を0〜1で表す。進捗面を持つスキンだけ`--rail-wake`が正の値となり、前後のレールの色・質感を分ける。これは実際に読んだ内容の履歴や既読確認を表すものではない。
@@ -24,10 +24,13 @@ contentを利用先の内容へ差し替え、制約された高さを持つコ�
 
 ```css
 @import "../../../shared/scrollbar-sculpted.css";
-/* ember-rail — proportion, surface, response. v4.3.0 */
-.sop-scroll-area.sop-scroll-sculpted.sop-ember-rail{--sop-scroll-width:10px;--sop-handle-width:16px;--rail-radius:8px;--sop-scroll-accent:#e0b49e;--rail-surface:linear-gradient(var(--rail-cross),#202224,#333132,#222527);--rail-edge:#beb4a820;--rail-wake:.55;}
-.sop-scroll-area.sop-scroll-sculpted.sop-ember-rail > .sop-scroll-rail > .sop-scroll-track > .sop-scroll-fill{background:linear-gradient(var(--rail-along),#bd897350,#e6b09080);}
-.sop-scroll-area.sop-scroll-sculpted.sop-ember-rail > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle{background:linear-gradient(var(--rail-cross),#8c6960,#d8b7a2 20%,#b18b7b 62%,#d2aa8f 90%);border-color:#e9c8a16b;box-shadow:inset 1px 0 #ffe5c565,0 2px 4px #0004;}
-.sop-scroll-area.sop-scroll-sculpted.sop-ember-rail > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle::before{inset:2px;background:linear-gradient(var(--rail-along),#fff0d220,transparent 45%,#3f201518);}
-.sop-scroll-area.sop-scroll-sculpted.sop-ember-rail > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle::after{inset:0;background:linear-gradient(var(--rail-along),transparent,#ffe5c055,transparent);opacity:0;}
+@import "../../../shared/scroll-jewel.css";
+.sop-scroll-area.sop-scroll-sculpted.sop-ember-rail{--sop-scroll-width:10px;--sop-handle-width:16px;--rail-radius:8px;--sop-scroll-accent:#ffad72;--rail-surface:linear-gradient(var(--rail-cross),#202224,#333132,#222527);--rail-edge:#beb4a820;--rail-wake:.55;}
+
+/* 橙の残光を引く彗星が夜の点列を渡る */
+.sop-scroll-area.sop-scroll-sculpted.sop-ember-rail > .sop-scroll-rail > .sop-scroll-track { background:repeating-linear-gradient(var(--rail-along),#af766e 0 1px,transparent 1px 9px);border-radius:0 }
+.sop-scroll-area.sop-scroll-sculpted.sop-ember-rail > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle { background:linear-gradient(var(--rail-along),transparent,#ff4c10 48%,transparent) }
+.sop-scroll-area.sop-scroll-sculpted.sop-ember-rail > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip { border-radius:50%;width:16px;height:16px;background:#ffe299;box-shadow:0 0 9px #fb6022,0 0 18px #ff571088 }
+.sop-scroll-area.sop-scroll-sculpted.sop-ember-rail > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip::before { width:6px;height:6px;background:white;border-radius:50% }
+.sop-scroll-area.sop-scroll-sculpted.sop-ember-rail > .sop-scroll-rail > .sop-scroll-track > .sop-scroll-fill { background:linear-gradient(var(--rail-cross),transparent calc(50% - 1.0px),#ff724c 0 calc(50% + 1.0px),transparent 0);opacity:1 }
 ```

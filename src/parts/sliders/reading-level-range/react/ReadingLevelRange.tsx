@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "reading-level-range",
   "kind": "sliders",
   "variant": "essential",
-  "label": "値を、ちょうどよく。",
+  "label": "読み上げ速度",
   "description": "",
   "defaultValue": 62,
   "min": 0,

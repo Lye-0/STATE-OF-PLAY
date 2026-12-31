@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "porcelain-channel-range",
   "kind": "sliders",
   "variant": "essential",
-  "label": "値を、ちょうどよく。",
+  "label": "水位",
   "description": "",
   "defaultValue": 62,
   "min": 0,

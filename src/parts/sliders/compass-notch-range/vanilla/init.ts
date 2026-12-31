@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "compass-notch-range",
   "kind": "sliders",
   "variant": "essential",
-  "label": "値を、ちょうどよく。",
+  "label": "方位補正",
   "description": "",
   "defaultValue": 62,
   "min": 0,

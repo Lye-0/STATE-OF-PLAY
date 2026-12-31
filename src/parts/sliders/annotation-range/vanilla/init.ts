@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "annotation-range",
   "kind": "sliders",
   "variant": "essential",
-  "label": "値を、ちょうどよく。",
+  "label": "注釈の濃度",
   "description": "",
   "defaultValue": 62,
   "min": 0,

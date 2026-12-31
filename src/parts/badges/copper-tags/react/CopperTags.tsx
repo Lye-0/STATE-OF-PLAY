@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "copper-tags",
   "kind": "badges",
   "variant": "copper",
-  "label": "小さな情報に、個性を。",
+  "label": "金属見本",
   "description": "",
   "defaultValue": [
     "ready"
@@ -18,21 +18,19 @@ const config: FoundationConfig = {
   "items": [
     {
       "value": "design",
-      "label": "Design",
-      "badge": "8"
+      "label": "磨き"
     },
     {
       "value": "motion",
-      "label": "Motion",
-      "badge": "4"
+      "label": "鋳造"
     },
     {
       "value": "ready",
-      "label": "Ready"
+      "label": "箔"
     },
     {
       "value": "review",
-      "label": "Review"
+      "label": "線"
     }
   ]
 };

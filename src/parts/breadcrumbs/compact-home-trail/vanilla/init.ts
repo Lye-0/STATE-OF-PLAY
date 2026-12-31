@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "compact-home-trail",
   "kind": "breadcrumbs",
   "variant": "essential",
-  "label": "あなたが、いまいる場所。",
+  "label": "ファイル",
   "description": "",
   "defaultValue": null,
   "items": [
@@ -15,22 +15,22 @@ const config: FoundationConfig = {
     },
     {
       "value": "library",
-      "label": "Library",
+      "label": "user",
       "href": "#library"
     },
     {
       "value": "objects",
-      "label": "Objects",
+      "label": "work",
       "href": "#objects"
     },
     {
       "value": "materials",
-      "label": "Materials",
+      "label": "仕事",
       "href": "#materials"
     },
     {
       "value": "paper",
-      "label": "Paper"
+      "label": "契約"
     }
   ]
 };

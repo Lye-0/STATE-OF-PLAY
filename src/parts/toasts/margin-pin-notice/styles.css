@@ -1,38 +1,10 @@
 @import "../../../shared/foundation/base.css";
-/* 余白の二つの切込みへ、大きいC形の留め線を通す通知。元の左のクリップを保持し、全高に応じる38px幅・4pxの留め線と、読む紙の二つの実横穴へ接続する。通知記号は留め具から離して本文の意味として表示し、本文と操作を固定する。 */
-
-.sop-foundation.sop-margin-pin-notice.sop-margin-pin-notice{--paper:#faf0da;--ink:#70543c;--muted:#866c54;--accent:#a98352;--ff-ink:var(--ink);--ff-muted:var(--muted);--ff-panel:var(--paper);--ff-line:#c2a580;--ff-accent:var(--accent);--ff-radius:0;color:var(--ink);color-scheme:light;max-width:100%;min-width:0;background:transparent;overflow-wrap:anywhere}
-.sop-foundation.sop-margin-pin-notice.sop-margin-pin-notice,.sop-foundation.sop-margin-pin-notice.sop-margin-pin-notice *,.sop-foundation.sop-margin-pin-notice.sop-margin-pin-notice *::before,.sop-foundation.sop-margin-pin-notice.sop-margin-pin-notice *::after{box-sizing:border-box}
-.sop-foundation.sop-margin-pin-notice.sop-margin-pin-notice .ff-toast-stack{width:min(410px,calc(100vw - 32px));max-height:calc(100vh - 40px);background:transparent;padding:8px;border:0;inset:auto 16px 16px auto;overflow-x:hidden;overflow-y:auto}
-.sop-foundation.sop-margin-pin-notice.sop-margin-pin-notice .ff-notice{position:relative;isolation:isolate;display:flex;align-items:flex-start;gap:12px;padding:28px 16px 30px 16px;margin:0;border:0;border-radius:0;background:transparent;box-shadow:none;min-height:120px;overflow:visible;transform:none;animation:none}
-.sop-foundation.sop-margin-pin-notice.sop-margin-pin-notice .ff-notice::before,.sop-foundation.sop-margin-pin-notice.sop-margin-pin-notice .ff-notice::after{content:"";position:absolute;pointer-events:none;box-sizing:border-box}
-.sop-foundation.sop-margin-pin-notice.sop-margin-pin-notice .ff-notice::before{inset:8px 0 8px 35px;background:var(--paper);border-block:3px solid #d8bf95;clip-path:polygon(0 0,100% 0,calc(100% - 7px) 14px,100% 28px,calc(100% - 7px) 42px,100% 56px,100% 100%,0 100%);z-index:-1}
-.sop-foundation.sop-margin-pin-notice.sop-margin-pin-notice .ff-notice::after{inset-block:0;inset-inline-start:0;width:60px;border-radius:50% / 12px;background:linear-gradient(90deg,#b5966c 0 8px,#e0c49b 16px,#cfaf80 40px,#937047 60px);border-block:9px solid #ae8b5d;z-index:-2}
-.sop-foundation.sop-margin-pin-notice.sop-margin-pin-notice .ff-notice-icon{width:38px;height:38px;display:grid;place-items:center;flex:none;border:3px double #ac8857;border-radius:50%;background:#ead2ab;color:#8d693b;padding:0}
-.sop-foundation.sop-margin-pin-notice.sop-margin-pin-notice .ff-notice strong{font:600 14px/1.5 Arial,"Yu Gothic",sans-serif;color:var(--ink);overflow-wrap:anywhere}
-.sop-foundation.sop-margin-pin-notice.sop-margin-pin-notice .ff-notice p{font:11px/1.7 Arial,"Yu Gothic",sans-serif;color:var(--muted);overflow-wrap:anywhere}
-.sop-foundation.sop-margin-pin-notice.sop-margin-pin-notice .ff-notice-copy{flex:1;min-width:0;text-align:start}
-.sop-foundation.sop-margin-pin-notice.sop-margin-pin-notice .ff-inline-action{font:12px/1.6 Arial,"Yu Gothic",sans-serif;color:#876438;padding:5px 0;border:0;border-bottom:1px solid #a98352;min-height:34px;background:transparent;max-width:100%;overflow-wrap:anywhere}
-.sop-foundation.sop-margin-pin-notice.sop-margin-pin-notice [data-notice-close]{width:34px;height:34px;flex:none;min-width:0;color:var(--ink)}
-.sop-foundation.sop-margin-pin-notice.sop-margin-pin-notice :is(button,a):focus-visible{outline:2px solid #2878c7;outline-offset:3px}
-.sop-foundation.sop-margin-pin-notice.sop-margin-pin-notice .ff-notice[data-tone=error]{--paper:#fbede0;--ink:#8b4c3e}
-.sop-foundation.sop-margin-pin-notice.sop-margin-pin-notice .ff-notice[data-tone=warning]{--paper:#fff1ce;--ink:#806238}
-.sop-foundation.sop-margin-pin-notice.sop-margin-pin-notice .ff-notice[data-tone=success]{--paper:#edf2db;--ink:#647542}
-.sop-foundation.sop-margin-pin-notice.sop-margin-pin-notice [hidden]{display:none!important}
-@media(prefers-reduced-motion:reduce){.sop-foundation.sop-margin-pin-notice.sop-margin-pin-notice,.sop-foundation.sop-margin-pin-notice.sop-margin-pin-notice *,.sop-foundation.sop-margin-pin-notice.sop-margin-pin-notice *::before,.sop-foundation.sop-margin-pin-notice.sop-margin-pin-notice *::after{animation:none!important;transition:none!important}}
-@media(forced-colors:active){.sop-foundation.sop-margin-pin-notice.sop-margin-pin-notice{--ink:CanvasText;--muted:CanvasText;--paper:Canvas;--accent:Highlight;color:CanvasText}.sop-foundation.sop-margin-pin-notice.sop-margin-pin-notice .ff-notice,.sop-foundation.sop-margin-pin-notice.sop-margin-pin-notice .ff-notice[data-tone]{--ink:CanvasText;--muted:CanvasText;color:CanvasText;background:Canvas;border:1px solid ButtonText;padding:18px;clip-path:none}.sop-foundation.sop-margin-pin-notice.sop-margin-pin-notice .ff-notice::before,.sop-foundation.sop-margin-pin-notice.sop-margin-pin-notice .ff-notice::after{display:none!important}.sop-foundation.sop-margin-pin-notice.sop-margin-pin-notice .ff-notice-icon,.sop-foundation.sop-margin-pin-notice.sop-margin-pin-notice .ff-inline-action,.sop-foundation.sop-margin-pin-notice.sop-margin-pin-notice [data-notice-close]{color:ButtonText;background:Canvas;border-color:ButtonText}}
-
-.sop-foundation.sop-margin-pin-notice.sop-margin-pin-notice .ff-notice{padding:26px 20px;min-height:112px}
-.sop-foundation.sop-margin-pin-notice.sop-margin-pin-notice .ff-notice::before{inset:0;background:var(--paper);border:0;clip-path:none;border-radius:0;box-shadow:none}
-.sop-foundation.sop-margin-pin-notice.sop-margin-pin-notice .ff-notice::after{display:none;inset:0;width:auto;height:auto;border:0;border-radius:0;background:none;clip-path:none;box-shadow:none;z-index:-2}
-.sop-foundation.sop-margin-pin-notice.sop-margin-pin-notice .ff-notice-icon{position:relative;width:32px;height:32px;border:0;background:none;box-shadow:none;border-radius:0;z-index:1;color:var(--accent)}
-.sop-foundation.sop-margin-pin-notice.sop-margin-pin-notice [data-notice-close]{position:relative;z-index:2}
-@media(forced-colors:active){.sop-foundation.sop-margin-pin-notice.sop-margin-pin-notice .ff-notice,.sop-foundation.sop-margin-pin-notice.sop-margin-pin-notice .ff-notice[data-tone]{padding:18px!important;color:CanvasText!important;background:Canvas!important;border:1px solid ButtonText!important;box-shadow:none!important;clip-path:none!important}.sop-foundation.sop-margin-pin-notice.sop-margin-pin-notice .ff-notice-icon{position:relative!important;inset:auto!important;transform:none!important;border:0!important;color:CanvasText!important}.sop-foundation.sop-margin-pin-notice.sop-margin-pin-notice .ff-notice-icon::before,.sop-foundation.sop-margin-pin-notice.sop-margin-pin-notice .ff-notice-icon::after{display:none!important}.sop-foundation.sop-margin-pin-notice.sop-margin-pin-notice .ff-notice-copy{color:CanvasText}.sop-foundation.sop-margin-pin-notice.sop-margin-pin-notice [data-notice-close]{position:relative!important;inset:auto!important}}
-
-.sop-foundation.sop-margin-pin-notice.sop-margin-pin-notice{--paper:#f6edf2;--ink:#76566d;--muted:#896e81;--accent:#a57599}
-.sop-foundation.sop-margin-pin-notice.sop-margin-pin-notice .ff-notice{padding:30px 20px 30px 46px;min-height:124px}
-.sop-foundation.sop-margin-pin-notice.sop-margin-pin-notice .ff-notice::before{inset-inline-start:18px;inset-inline-end:0;border-block:3px solid #d6bacf;mask:linear-gradient(#000 0 0),linear-gradient(#000 0 0) 6px 24px/20px 4px no-repeat,linear-gradient(#000 0 0) 6px calc(100% - 24px)/20px 4px no-repeat;mask-composite:exclude}
-.sop-foundation.sop-margin-pin-notice.sop-margin-pin-notice .ff-notice::after{display:block;inset-inline-start:0;inset-inline-end:auto;top:24px;bottom:24px;width:38px;border-inline-start:4px solid #ab879f;border-block:4px solid #ab879f;border-radius:19px 0 0 19px;background:none;z-index:0}
-.sop-foundation.sop-margin-pin-notice.sop-margin-pin-notice:dir(rtl) .ff-notice{padding-inline:46px 20px}
-.sop-foundation.sop-margin-pin-notice.sop-margin-pin-notice:dir(rtl) .ff-notice::before{left:0;right:18px;transform:scaleX(-1)}
-.sop-foundation.sop-margin-pin-notice.sop-margin-pin-notice:dir(rtl) .ff-notice::after{border-radius:0 19px 19px 0}
+@import "../../../shared/foundation/dispatch.css";
+/* 余白の縦罫にピンで留めた欄外注 */
+.sop-foundation[data-foundation=toasts].sop-margin-pin-notice{color-scheme:light;--error:#ae1624;--warning:#864600;--ff-panel:#f7f3e9;--ff-ink:#22241f;--ff-muted:#545949;--ff-accent:#b74524;--ff-line:color-mix(in srgb,var(--ff-ink) 18%,var(--ff-panel));--ff-radius:4px}
+.sop-foundation[data-foundation=toasts].sop-margin-pin-notice{--arrival:rotate(2deg)}
+.sop-foundation[data-foundation=toasts].sop-margin-pin-notice .ff-notice{padding-left:46px;background:linear-gradient(90deg,transparent 29px,var(--tone) 29px 30px,transparent 30px),var(--ff-panel)}
+.sop-foundation[data-foundation=toasts].sop-margin-pin-notice .ff-notice-icon{position:absolute;top:16px;left:15px;width:28px;height:28px}
+.sop-foundation[data-foundation=toasts].sop-margin-pin-notice .ff-notice strong{font:600 18px serif}
+@media(prefers-reduced-motion:reduce){.sop-foundation[data-foundation=toasts].sop-margin-pin-notice *{transition:none;animation:none}}
+@media(forced-colors:active){.sop-foundation[data-foundation=toasts].sop-margin-pin-notice button{border:1px solid ButtonText}}

@@ -8,27 +8,27 @@ const config: FoundationConfig = {
   "id": "aurora-choice",
   "kind": "radios",
   "variant": "aurora",
-  "label": "あなたの制作モード",
+  "label": "夜空の撮影地",
   "description": "",
   "defaultValue": "cloud",
   "required": true,
   "items": [
     {
       "value": "local",
-      "label": "Local",
-      "description": "手元の環境で、静かに。",
+      "label": "Tromsø",
+      "description": "海辺の灯り",
       "badge": "01"
     },
     {
       "value": "cloud",
-      "label": "Cloud",
-      "description": "どこからでも、つながる。",
+      "label": "Abisko",
+      "description": "湖の反射",
       "badge": "02"
     },
     {
       "value": "hybrid",
-      "label": "Hybrid",
-      "description": "両方のよさを、ひとつに。",
+      "label": "Kiruna",
+      "description": "雪原",
       "badge": "03"
     }
   ]

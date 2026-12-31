@@ -1,35 +1,33 @@
 import React, {useState} from 'react';
 import PetrolLabelContext, {type PetrolLabelContextProps} from './PetrolLabelContext';
 const initial: PetrolLabelContextProps = {
-  "label": "ドキュメントの操作",
-  "targetLabel": "Project notes",
-  "targetDescription": "右クリック、Shift F10、または …",
+  "label": "配線図の操作",
+  "targetLabel": "STUDIO B",
+  "targetDescription": "録音設備の配線図",
   "items": [
     {
       "id": "open",
-      "label": "開く",
-      "icon": "file",
-      "shortcut": "Enter"
+      "label": "再生",
+      "icon": "bolt"
     },
     {
       "id": "copy",
       "label": "複製",
-      "icon": "copy",
-      "shortcut": "Ctrl D"
+      "icon": "copy"
     },
     {
       "id": "move",
-      "label": "移動先を選ぶ",
-      "icon": "folder",
+      "label": "出力先",
+      "icon": "grid",
       "children": [
         {
           "id": "folder-work",
-          "label": "作業フォルダー",
+          "label": "モニター",
           "icon": "folder"
         },
         {
           "id": "folder-archive",
-          "label": "アーカイブ",
+          "label": "ヘッドホン",
           "icon": "folder"
         }
       ]
@@ -41,13 +39,13 @@ const initial: PetrolLabelContextProps = {
     },
     {
       "id": "pin",
-      "label": "ピン留め",
+      "label": "モニター",
       "kind": "checkbox",
       "checked": true
     },
     {
       "id": "notify",
-      "label": "更新を通知",
+      "label": "ループ",
       "kind": "checkbox"
     },
     {
@@ -60,13 +58,6 @@ const initial: PetrolLabelContextProps = {
       "label": "削除",
       "icon": "trash",
       "danger": true
-    },
-    {
-      "id": "share",
-      "label": "共有リンクを作成",
-      "description": "管理者のみ",
-      "disabled": true,
-      "icon": "arrow"
     }
   ]
 };

@@ -1,39 +1,11 @@
 @import "../../../shared/foundation/base.css";
-/* 実際の吊穴と留め輪から、補足用の大きいタグを下げる表示。右の小さい折線を廃し、左右44pxの斜め肩と20pxの実円孔を全輪郭に作る。30×48pxの留め輪は孔へ通り、見出しと詳細と適用をタグの中央へ固定する。タグ全体を回したり文字を揺らしたりしない。 */
-
-.sop-foundation.sop-folded-tag-hint.sop-folded-tag-hint{--paper:#faf1db;--ink:#715739;--muted:#866e50;--accent:#9d7a49;--edge:#d2bd98;--ff-base:var(--paper);--ff-panel:var(--paper);--ff-ink:var(--ink);--ff-muted:var(--muted);--ff-accent:var(--accent);--ff-line:var(--edge);--ff-radius:0;color:var(--ink);color-scheme:light;max-width:100%;min-width:0;background:transparent;overflow-wrap:anywhere}
-.sop-foundation.sop-folded-tag-hint.sop-folded-tag-hint,.sop-foundation.sop-folded-tag-hint.sop-folded-tag-hint *,.sop-foundation.sop-folded-tag-hint.sop-folded-tag-hint *::before,.sop-foundation.sop-folded-tag-hint.sop-folded-tag-hint *::after{box-sizing:border-box}
-.sop-foundation.sop-folded-tag-hint.sop-folded-tag-hint .ff-eyebrow{display:none}
-.sop-foundation.sop-folded-tag-hint.sop-folded-tag-hint .ff-heading{font:600 13px/1.6 Arial,"Yu Gothic",sans-serif}
-.sop-foundation.sop-folded-tag-hint.sop-folded-tag-hint .ff-description{font:12px/1.7 Arial,"Yu Gothic",sans-serif}
-.sop-foundation.sop-folded-tag-hint.sop-folded-tag-hint .ff-hint-trigger{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;gap:12px;min-height:52px;max-width:100%;padding:12px 24px;border:0;border-radius:0;box-shadow:none;background:var(--paper);color:var(--ink);transform:none;font:600 13px/1.5 Arial,"Yu Gothic",sans-serif;overflow-wrap:anywhere}
-.sop-foundation.sop-folded-tag-hint.sop-folded-tag-hint .ff-hint-trigger>span{min-width:0}
-.sop-foundation.sop-folded-tag-hint.sop-folded-tag-hint .ff-hint-trigger>svg{width:20px;height:20px;flex:none;color:var(--accent)}
-.sop-foundation.sop-folded-tag-hint.sop-folded-tag-hint .ff-hint-trigger>svg:last-child{display:none}
-.sop-foundation.sop-folded-tag-hint.sop-folded-tag-hint .ff-floating.ff-hint-panel{position:fixed;isolation:isolate;background:transparent;color:var(--ink);border:0;border-radius:0;box-shadow:none;padding:24px;overflow:hidden!important}
-.sop-foundation.sop-folded-tag-hint.sop-folded-tag-hint .ff-hint-panel::before,.sop-foundation.sop-folded-tag-hint.sop-folded-tag-hint .ff-hint-panel::after{content:"";position:absolute;pointer-events:none;z-index:-1}
-.sop-foundation.sop-folded-tag-hint.sop-folded-tag-hint .ff-hint-panel::before{inset:0;background:var(--paper)}
-.sop-foundation.sop-folded-tag-hint.sop-folded-tag-hint .ff-hint-panel::after{display:none}
-.sop-foundation.sop-folded-tag-hint.sop-folded-tag-hint .ff-hint-panel>.ff-hint-content{position:relative;z-index:1;min-width:0;overflow-x:hidden;overflow-y:auto;max-height:max(0px,calc(var(--ff-overlay-max-height,420px) - 48px));scrollbar-color:var(--accent) transparent}
-.sop-foundation.sop-folded-tag-hint.sop-folded-tag-hint .ff-hint-heading{font:600 15px/1.5 Arial,"Yu Gothic",sans-serif;color:var(--ink);gap:10px;align-items:flex-start}
-.sop-foundation.sop-folded-tag-hint.sop-folded-tag-hint .ff-hint-heading strong{min-width:0;overflow-wrap:anywhere}
-.sop-foundation.sop-folded-tag-hint.sop-folded-tag-hint .ff-hint-heading svg{width:20px;height:20px;flex:none;color:var(--accent)}
-.sop-foundation.sop-folded-tag-hint.sop-folded-tag-hint .ff-hint-panel p{font:12px/1.85 Arial,"Yu Gothic",sans-serif;margin-block:14px;color:var(--muted);overflow-wrap:anywhere}
-.sop-foundation.sop-folded-tag-hint.sop-folded-tag-hint .ff-hint-facts{font:12px/1.7 Arial,"Yu Gothic",sans-serif;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;padding-block:14px;border-color:var(--edge)}
-.sop-foundation.sop-folded-tag-hint.sop-folded-tag-hint .ff-hint-facts strong{text-align:end;font-weight:600;min-width:0;color:var(--ink);overflow-wrap:anywhere}
-.sop-foundation.sop-folded-tag-hint.sop-folded-tag-hint .ff-hint-checkbox{font:12px/1.6 Arial,"Yu Gothic",sans-serif;min-height:34px;gap:8px;overflow-wrap:anywhere}
-.sop-foundation.sop-folded-tag-hint.sop-folded-tag-hint .ff-hint-checkbox input{flex:none;width:18px;height:18px}
-.sop-foundation.sop-folded-tag-hint.sop-folded-tag-hint .ff-hint-panel .ff-action{font:600 13px/1.6 Arial,"Yu Gothic",sans-serif;min-height:44px;padding:9px 14px;border:1px solid var(--accent);border-radius:0;box-shadow:none;background:color-mix(in srgb,var(--paper) 80%,var(--edge));color:var(--ink);transform:none;overflow-wrap:anywhere}
-.sop-foundation.sop-folded-tag-hint.sop-folded-tag-hint :is(button,input,[tabindex]):focus-visible{outline:2px solid #2878c7;outline-offset:3px}
-.sop-foundation.sop-folded-tag-hint.sop-folded-tag-hint [hidden]{display:none!important}
-@media(prefers-reduced-motion:reduce){.sop-foundation.sop-folded-tag-hint.sop-folded-tag-hint,.sop-foundation.sop-folded-tag-hint.sop-folded-tag-hint *,.sop-foundation.sop-folded-tag-hint.sop-folded-tag-hint *::before,.sop-foundation.sop-folded-tag-hint.sop-folded-tag-hint *::after{animation:none!important;transition:none!important}}
-@media(forced-colors:active){.sop-foundation.sop-folded-tag-hint.sop-folded-tag-hint{--paper:Canvas;--ink:CanvasText;--muted:CanvasText;--accent:Highlight;--edge:ButtonText;color:CanvasText}.sop-foundation.sop-folded-tag-hint.sop-folded-tag-hint .ff-floating.ff-hint-panel{padding:20px!important;color:CanvasText!important;background:Canvas!important;border:1px solid ButtonText!important;box-shadow:none!important}.sop-foundation.sop-folded-tag-hint.sop-folded-tag-hint .ff-hint-panel::before,.sop-foundation.sop-folded-tag-hint.sop-folded-tag-hint .ff-hint-panel::after,.sop-foundation.sop-folded-tag-hint.sop-folded-tag-hint .ff-hint-heading::before,.sop-foundation.sop-folded-tag-hint.sop-folded-tag-hint .ff-hint-heading::after,.sop-foundation.sop-folded-tag-hint.sop-folded-tag-hint .ff-hint-panel p::before,.sop-foundation.sop-folded-tag-hint.sop-folded-tag-hint .ff-hint-panel p::after,.sop-foundation.sop-folded-tag-hint.sop-folded-tag-hint .ff-hint-facts::before,.sop-foundation.sop-folded-tag-hint.sop-folded-tag-hint .ff-hint-facts::after,.sop-foundation.sop-folded-tag-hint.sop-folded-tag-hint .ff-hint-trigger::before,.sop-foundation.sop-folded-tag-hint.sop-folded-tag-hint .ff-hint-trigger::after{display:none!important}.sop-foundation.sop-folded-tag-hint.sop-folded-tag-hint .ff-hint-panel>.ff-hint-content{max-height:max(0px,calc(var(--ff-overlay-max-height,420px) - 40px))!important}.sop-foundation.sop-folded-tag-hint.sop-folded-tag-hint .ff-hint-panel :is(.ff-hint-heading,p,.ff-hint-facts){color:CanvasText!important;background:Canvas!important;border-color:ButtonText!important;clip-path:none!important}.sop-foundation.sop-folded-tag-hint.sop-folded-tag-hint .ff-hint-panel :is(button,input),.sop-foundation.sop-folded-tag-hint.sop-folded-tag-hint .ff-hint-trigger{background:Canvas!important;color:ButtonText!important;border:1px solid ButtonText!important;mask:none!important;clip-path:none!important;transform:none!important}}
-
-.sop-foundation.sop-folded-tag-hint.sop-folded-tag-hint{--paper:#f8eaf1;--ink:#79536c;--muted:#8d6d82;--accent:#ad789a;--edge:#cfabc0}
-.sop-foundation.sop-folded-tag-hint.sop-folded-tag-hint .ff-floating.ff-hint-panel{padding:78px 24px 30px}
-.sop-foundation.sop-folded-tag-hint.sop-folded-tag-hint .ff-hint-panel>.ff-hint-content{max-height:max(0px,calc(var(--ff-overlay-max-height,420px) - 108px))}
-.sop-foundation.sop-folded-tag-hint.sop-folded-tag-hint .ff-hint-panel::before{top:16px;border-bottom:7px solid #c6a0b9;clip-path:polygon(44px 0,calc(100% - 44px) 0,100% 44px,100% 100%,0 100%,0 44px);mask:radial-gradient(circle at 50% 24px,transparent 10px,#000 10.5px)}
-.sop-foundation.sop-folded-tag-hint.sop-folded-tag-hint .ff-hint-panel::after{display:block;top:0;inset-inline-start:calc(50% - 15px);width:30px;height:48px;border:5px solid #a47792;border-radius:50%;background:none;z-index:0;clip-path:polygon(0 0,100% 0,100% 100%,calc(50% + 5px) 100%,calc(50% + 5px) calc(100% - 14px),calc(50% - 5px) calc(100% - 14px),calc(50% - 5px) 100%,0 100%)}
-.sop-foundation.sop-folded-tag-hint.sop-folded-tag-hint .ff-hint-heading{border-block:1px solid #ceabc1;padding-block:12px;letter-spacing:.03em}
-.sop-foundation.sop-folded-tag-hint.sop-folded-tag-hint .ff-hint-facts{border:0;border-bottom:3px double #c6a2bb}
-.sop-foundation.sop-folded-tag-hint.sop-folded-tag-hint .ff-hint-trigger{padding-inline:30px;background:#e9cbdc;clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 12px,100% 100%,0 100%,0 12px);border-bottom:5px solid #b88fa8}
+@import "../../../shared/foundation/annotations.css";
+/* 荷札の穴を残して本文が回り込む */
+.sop-foundation[data-foundation=hints].sop-folded-tag-hint{color-scheme:light;--error:#ae1624;--warning:#864600;--ff-panel:#fce2ed;--ff-ink:#392539;--ff-muted:#724366;--ff-accent:#9a245c;--ff-line:color-mix(in srgb,var(--ff-ink) 18%,var(--ff-panel));--ff-radius:8px}
+.sop-foundation[data-foundation=hints].sop-folded-tag-hint .ff-hint-trigger:before{content:"";width:10px;height:10px;border:2px solid;border-radius:50%}
+.sop-foundation[data-foundation=hints].sop-folded-tag-hint .ff-hint-trigger svg:first-child{display:none}
+.sop-foundation[data-foundation=hints].sop-folded-tag-hint .ff-hint-trigger{border-radius:32px 5px 5px 32px}
+.sop-foundation[data-foundation=hints].sop-folded-tag-hint .ff-floating.ff-hint-panel{--open:rotate(-4deg) scale(.96)}
+.sop-foundation[data-foundation=hints].sop-folded-tag-hint .ff-hint-heading{font-weight:600;letter-spacing:.12em}
+@media(prefers-reduced-motion:reduce){.sop-foundation[data-foundation=hints].sop-folded-tag-hint *{transition:none;animation:none}}
+@media(forced-colors:active){.sop-foundation[data-foundation=hints].sop-folded-tag-hint button{border:1px solid ButtonText}}

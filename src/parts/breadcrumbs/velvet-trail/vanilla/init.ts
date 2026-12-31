@@ -4,33 +4,33 @@ const config: FoundationConfig = {
   "id": "velvet-trail",
   "kind": "breadcrumbs",
   "variant": "velvet",
-  "label": "あなたが、いまいる場所。",
+  "label": "舞台",
   "description": "",
   "defaultValue": null,
   "items": [
     {
       "value": "home",
-      "label": "Home",
+      "label": "劇場",
       "href": "#home"
     },
     {
       "value": "library",
-      "label": "Library",
+      "label": "客席",
       "href": "#library"
     },
     {
       "value": "objects",
-      "label": "Objects",
+      "label": "二階",
       "href": "#objects"
     },
     {
       "value": "materials",
-      "label": "Materials",
+      "label": "南側",
       "href": "#materials"
     },
     {
       "value": "paper",
-      "label": "Paper"
+      "label": "A席"
     }
   ]
 };

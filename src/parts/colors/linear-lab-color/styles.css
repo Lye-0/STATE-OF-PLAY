@@ -1,78 +1,35 @@
 @import "../../../shared/signature/color.css";
-/* 縦のSV面と三つの目盛付き読み取り行を並べ、実入力と測定値の関係を示すカラーピッカー。 */
-.sop-sig.sop-linear-lab-color.sop-linear-lab-color{--paper:#edf3f5;--ink:#294655;--accent:#477f99;--edge:#afc8d2;--sg-bg:var(--paper);--sg-panel:var(--paper);--sg-ink:var(--ink);--sg-muted:var(--muted);--sg-a:var(--accent);--sg-line:var(--edge);color:var(--ink);color-scheme:light;container-type:inline-size;max-width:100%;width:100%;min-width:0;background:var(--paper);overflow-wrap:anywhere;font:12px/1.6 Arial,"Yu Gothic",sans-serif;isolation:isolate}
-.sop-sig.sop-linear-lab-color.sop-linear-lab-color *{box-sizing:border-box}
-.sop-sig.sop-linear-lab-color.sop-linear-lab-color .sg-color-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(114px,.9fr);gap:12px;position:relative;isolation:isolate;min-width:0;padding:16px;border:0;border-radius:0;background:var(--paper);overflow:visible}
-.sop-sig.sop-linear-lab-color.sop-linear-lab-color .sg-color-panel::before,.sop-sig.sop-linear-lab-color.sop-linear-lab-color .sg-color-panel::after{content:"";display:none;position:absolute;z-index:-1;pointer-events:none}
-.sop-sig.sop-linear-lab-color.sop-linear-lab-color .sg-color-heading{grid-column:1/3;grid-row:1;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0;min-width:0}
-.sop-sig.sop-linear-lab-color.sop-linear-lab-color .sg-label{font:600 12px/1.6 Arial,"Yu Gothic",sans-serif;color:var(--ink);overflow-wrap:anywhere}
-.sop-sig.sop-linear-lab-color.sop-linear-lab-color .sg-color-swatch{display:block;position:relative;width:25px;height:25px;border-radius:4px;background:var(--sg-color);border:1px solid #ffffff99;box-shadow:0 1px 2px #26323d22;flex:none}
-.sop-sig.sop-linear-lab-color.sop-linear-lab-color .sg-color-swatch i{display:none}
-.sop-sig.sop-linear-lab-color.sop-linear-lab-color .sg-color-workspace{grid-column:1;grid-row:2;position:relative;min-height:116px;height:100%;min-width:0;margin:0;padding:0;border:0;background:none}
-.sop-sig.sop-linear-lab-color.sop-linear-lab-color .sg-color-workspace::before,.sop-sig.sop-linear-lab-color.sop-linear-lab-color .sg-color-workspace::after{content:"";display:none;position:absolute;pointer-events:none;z-index:-1}
-.sop-sig.sop-linear-lab-color.sop-linear-lab-color .sg-color-sv{position:absolute;inset:0;min-width:0;width:100%;height:100%;background:linear-gradient(to top,#000,transparent),linear-gradient(to right,#fff,transparent),hsl(var(--sg-hue,220) 100% 50%);border:1px solid #a1aab94a;border-radius:3px;touch-action:none;cursor:crosshair;box-shadow:none;transform:none}
-.sop-sig.sop-linear-lab-color.sop-linear-lab-color .sg-color-sv::before,.sop-sig.sop-linear-lab-color.sop-linear-lab-color .sg-color-sv::after,.sop-sig.sop-linear-lab-color.sop-linear-lab-color .sg-color-sv-grid{display:none}
-.sop-sig.sop-linear-lab-color.sop-linear-lab-color .sg-color-sv-handle{width:12px;height:12px;border:2px solid #fff;border-radius:50%;left:var(--sg-s);top:var(--sg-v);transform:translate(-50%,-50%);box-shadow:0 0 0 1px #0009;pointer-events:none}
-.sop-sig.sop-linear-lab-color.sop-linear-lab-color .sg-hue-disc,.sop-sig.sop-linear-lab-color.sop-linear-lab-color .sg-color-spectrum{display:none}
-.sop-sig.sop-linear-lab-color.sop-linear-lab-color .sg-color-controls,.sop-sig.sop-linear-lab-color.sop-linear-lab-color .sg-color-rgb{grid-column:2;grid-row:2;min-width:0;padding:0;margin:0;background:none;border:0}
-.sop-sig.sop-linear-lab-color.sop-linear-lab-color .sg-color-controls{display:grid;align-content:space-between;gap:0}
-.sop-sig.sop-linear-lab-color.sop-linear-lab-color .sg-color-rgb{display:none;align-content:space-between;gap:0}
-.sop-sig.sop-linear-lab-color.sop-linear-lab-color .sg-color-axis,.sop-sig.sop-linear-lab-color.sop-linear-lab-color .sg-rgb-channel{display:grid;grid-template-columns:25px minmax(0,1fr) 25px;gap:5px;align-items:center;min-width:0;min-height:36px;margin:0;padding:0;background:none;border:0;font:10px/1.4 ui-monospace,monospace;color:var(--ink)}
-.sop-sig.sop-linear-lab-color.sop-linear-lab-color .sg-color-axis input,.sop-sig.sop-linear-lab-color.sop-linear-lab-color .sg-rgb-channel input{appearance:none;-webkit-appearance:none;min-width:0;width:100%;height:32px;margin:0;border:0;padding:0;border-radius:0;background-color:transparent;background-size:100% 5px;background-position:center;background-repeat:no-repeat;touch-action:pan-y;direction:ltr}
-.sop-sig.sop-linear-lab-color.sop-linear-lab-color input[data-channel=h]{background-image:linear-gradient(90deg,red,#ff0,#0f0,#0ff,#00f,#f0f,red)}
-.sop-sig.sop-linear-lab-color.sop-linear-lab-color input[data-channel=s]{background-image:linear-gradient(90deg,#aaa,hsl(var(--sg-hue) 100% 50%))}
-.sop-sig.sop-linear-lab-color.sop-linear-lab-color input[data-channel=v]{background-image:linear-gradient(90deg,#080a0c,var(--sg-color))}
-.sop-sig.sop-linear-lab-color.sop-linear-lab-color input[data-channel=r]{background-image:linear-gradient(90deg,#d6d9d6,#b95857)}
-.sop-sig.sop-linear-lab-color.sop-linear-lab-color input[data-channel=g]{background-image:linear-gradient(90deg,#d6d9d6,#648963)}
-.sop-sig.sop-linear-lab-color.sop-linear-lab-color input[data-channel=b]{background-image:linear-gradient(90deg,#d6d9d6,#628cb1)}
-.sop-sig.sop-linear-lab-color.sop-linear-lab-color .sg-color-axis input::-webkit-slider-thumb,.sop-sig.sop-linear-lab-color.sop-linear-lab-color .sg-rgb-channel input::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:14px;height:14px;border:2px solid var(--paper);border-radius:50%;background:var(--ink);box-shadow:0 0 0 1px var(--edge);cursor:ew-resize}
-.sop-sig.sop-linear-lab-color.sop-linear-lab-color .sg-color-axis input::-moz-range-thumb,.sop-sig.sop-linear-lab-color.sop-linear-lab-color .sg-rgb-channel input::-moz-range-thumb{width:12px;height:12px;border:2px solid var(--paper);border-radius:50%;background:var(--ink);box-shadow:0 0 0 1px var(--edge)}
-.sop-sig.sop-linear-lab-color.sop-linear-lab-color output{min-width:0;text-align:end;font:10px/1.4 ui-monospace,monospace;color:var(--ink);font-variant-numeric:tabular-nums}
-.sop-sig.sop-linear-lab-color.sop-linear-lab-color .sg-color-palette{grid-column:1/3;grid-row:3;display:flex;flex-wrap:wrap;align-items:center;gap:7px;min-width:0;margin:0;padding:0;border:0;background:none}
-.sop-sig.sop-linear-lab-color.sop-linear-lab-color .sg-color-palette button{position:relative;isolation:isolate;width:34px;min-width:34px;max-width:100%;height:36px;min-height:36px;padding:0;border:1px solid color-mix(in srgb,var(--ink),transparent 78%);border-radius:3px;background:var(--swatch);transform:none;box-shadow:none;transition:none;cursor:pointer}
-.sop-sig.sop-linear-lab-color.sop-linear-lab-color .sg-color-palette button span{position:absolute;inset:3px;border:0;border-top:1px solid #fffc;border-radius:inherit;pointer-events:none}
-.sop-sig.sop-linear-lab-color.sop-linear-lab-color .sg-color-palette button::before,.sop-sig.sop-linear-lab-color.sop-linear-lab-color .sg-color-palette button::after{content:"";display:none;position:absolute;pointer-events:none}
-.sop-sig.sop-linear-lab-color.sop-linear-lab-color .sg-color-palette button:hover{transform:none;box-shadow:0 0 0 1px var(--ink)}
-.sop-sig.sop-linear-lab-color.sop-linear-lab-color .sg-color-palette button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:2px;transform:none}
-.sop-sig.sop-linear-lab-color.sop-linear-lab-color .sg-color-palette button[aria-pressed=true] span{border-bottom:2px solid #fff9;box-shadow:0 1px 0 #0004}
-.sop-sig.sop-linear-lab-color.sop-linear-lab-color .sg-color-entry{grid-column:1/3;grid-row:4;display:grid;grid-template-columns:30px minmax(0,1fr) 34px;align-items:center;gap:8px;min-width:0;min-height:40px;margin:0;padding:6px 0 0;border:0;border-top:1px solid var(--edge);background:none}
-.sop-sig.sop-linear-lab-color.sop-linear-lab-color .sg-color-entry>label{font:10px/1.5 ui-monospace,monospace;color:var(--ink);letter-spacing:.03em}
-.sop-sig.sop-linear-lab-color.sop-linear-lab-color input[data-hex]{min-width:0;width:100%;height:36px;padding:5px 6px;border:1px solid transparent;border-radius:2px;background:#ffffff55;color:var(--ink);font:13px/1.5 ui-monospace,monospace}
-.sop-sig.sop-linear-lab-color.sop-linear-lab-color input[data-native]{width:34px;min-width:34px;height:36px;border:1px solid var(--edge);border-radius:2px;padding:2px;background:var(--paper);cursor:pointer}
-.sop-sig.sop-linear-lab-color.sop-linear-lab-color [data-sg-error]{grid-column:1/3;grid-row:5;margin:0;padding:0;font:12px/1.7 Arial,"Yu Gothic",sans-serif;color:#8b3d48;overflow-wrap:anywhere}
-.sop-sig.sop-linear-lab-color.sop-linear-lab-color [data-sg-error]:empty{display:none}
-.sop-sig.sop-linear-lab-color.sop-linear-lab-color :is(input,button):focus-visible{outline:2px solid #2878c7;outline-offset:3px}
-.sop-sig.sop-linear-lab-color.sop-linear-lab-color input:disabled,.sop-sig.sop-linear-lab-color.sop-linear-lab-color button:disabled{cursor:default;opacity:.55}
-.sop-sig.sop-linear-lab-color.sop-linear-lab-color .sg-color-panel{border-inline-start:2px solid #a9c0cc;background:#f2f7f9}
-.sop-sig.sop-linear-lab-color.sop-linear-lab-color .sg-color-controls{border-top:1px solid #c6d9e3}
-.sop-sig.sop-linear-lab-color.sop-linear-lab-color .sg-color-axis output{padding-block:3px;border-bottom:1px solid #bed1dd}
-.sop-sig.sop-linear-lab-color.sop-linear-lab-color .sg-color-sv{border-radius:0}
-.sop-sig.sop-linear-lab-color.sop-linear-lab-color .sg-color-palette button{border-radius:0;border-inline:2px solid #f2f7f9}
-@media(prefers-reduced-motion:reduce){.sop-sig.sop-linear-lab-color.sop-linear-lab-color *,.sop-sig.sop-linear-lab-color.sop-linear-lab-color *::before,.sop-sig.sop-linear-lab-color.sop-linear-lab-color *::after{animation:none!important;transition:none!important}}
-@media(forced-colors:active){.sop-sig.sop-linear-lab-color.sop-linear-lab-color{--paper:Canvas!important;--ink:CanvasText!important;--muted:CanvasText!important;--accent:Highlight!important;--edge:ButtonText!important}.sop-sig.sop-linear-lab-color.sop-linear-lab-color .sg-color-panel::before,.sop-sig.sop-linear-lab-color.sop-linear-lab-color .sg-color-panel::after,.sop-sig.sop-linear-lab-color.sop-linear-lab-color .sg-color-workspace::before,.sop-sig.sop-linear-lab-color.sop-linear-lab-color .sg-color-workspace::after{display:none!important}.sop-sig.sop-linear-lab-color.sop-linear-lab-color .sg-color-panel,.sop-sig.sop-linear-lab-color.sop-linear-lab-color .sg-color-controls,.sop-sig.sop-linear-lab-color.sop-linear-lab-color .sg-color-rgb,.sop-sig.sop-linear-lab-color.sop-linear-lab-color .sg-color-entry{background:Canvas!important;border-color:ButtonText!important;box-shadow:none!important}.sop-sig.sop-linear-lab-color.sop-linear-lab-color .sg-color-sv,.sop-sig.sop-linear-lab-color.sop-linear-lab-color .sg-hue-disc,.sop-sig.sop-linear-lab-color.sop-linear-lab-color .sg-color-palette button,.sop-sig.sop-linear-lab-color.sop-linear-lab-color .sg-color-swatch{forced-color-adjust:none}.sop-sig.sop-linear-lab-color.sop-linear-lab-color input[data-hex],.sop-sig.sop-linear-lab-color.sop-linear-lab-color output,.sop-sig.sop-linear-lab-color.sop-linear-lab-color .sg-color-entry>label{color:CanvasText!important;background:Canvas!important}.sop-sig.sop-linear-lab-color.sop-linear-lab-color .sg-color-palette button[aria-pressed=true]{outline:2px solid Highlight!important}.sop-sig.sop-linear-lab-color.sop-linear-lab-color :is(input,button):focus-visible{outline-color:Highlight!important}}
 
-/* Structure follows the editing and comparison operation. */
-.sop-sig.sop-linear-lab-color.sop-linear-lab-color .sg-color-axis,.sop-sig.sop-linear-lab-color.sop-linear-lab-color .sg-rgb-channel{grid-template-columns:32px minmax(0,1fr) 24px}
-.sop-sig.sop-linear-lab-color.sop-linear-lab-color .sg-color-axis>span,.sop-sig.sop-linear-lab-color.sop-linear-lab-color .sg-rgb-channel>span{white-space:nowrap;overflow-wrap:normal}
-.sop-sig.sop-linear-lab-color.sop-linear-lab-color .sg-color-palette button{min-height:40px}
-.sop-sig.sop-linear-lab-color.sop-linear-lab-color input[data-hex]{height:40px}
-.sop-sig.sop-linear-lab-color.sop-linear-lab-color input[data-native]{height:40px}
-.sop-sig.sop-linear-lab-color.sop-linear-lab-color .sg-color-workspace{grid-column:1/3;grid-row:2;height:88px;min-height:88px;border-block:1px solid #9bb9c9}
-.sop-sig.sop-linear-lab-color.sop-linear-lab-color .sg-color-controls{grid-column:1/3;grid-row:3;gap:0;padding-inline-start:6px;border-inline-start:1px solid #b5cbd7}
-.sop-sig.sop-linear-lab-color.sop-linear-lab-color .sg-color-axis{grid-template-columns:40px minmax(0,1fr) 28px;border-bottom:1px solid #d8e5eb}
-.sop-sig.sop-linear-lab-color.sop-linear-lab-color .sg-color-axis output{border-inline-start:1px solid #c1d6e0;padding-inline-start:4px}
-.sop-sig.sop-linear-lab-color.sop-linear-lab-color .sg-color-palette{grid-row:4;gap:8px}
-.sop-sig.sop-linear-lab-color.sop-linear-lab-color .sg-color-palette button{border-radius:0;border-bottom:3px solid #adc4d1}
-.sop-sig.sop-linear-lab-color.sop-linear-lab-color .sg-color-entry{grid-row:5}
-.sop-sig.sop-linear-lab-color.sop-linear-lab-color [data-sg-error]{grid-row:6}
-
-.sop-sig.sop-linear-lab-color.sop-linear-lab-color .sg-color-panel{grid-template-columns:minmax(72px,1fr) minmax(0,1.8fr);gap:13px 14px}
-.sop-sig.sop-linear-lab-color.sop-linear-lab-color .sg-color-workspace{grid-column:1;grid-row:2;height:178px;min-height:178px;border:1px solid #adc6d4;align-self:stretch}
-.sop-sig.sop-linear-lab-color.sop-linear-lab-color .sg-color-controls{grid-column:2;grid-row:2;display:grid;gap:5px;padding:0;border:0}
-.sop-sig.sop-linear-lab-color.sop-linear-lab-color .sg-color-axis{position:relative;grid-template-columns:minmax(0,1fr) 28px;gap:0 4px;padding:4px 0 6px;border-bottom:1px solid #bed2dd}
-.sop-sig.sop-linear-lab-color.sop-linear-lab-color .sg-color-axis input{grid-column:1/3;grid-row:2;position:relative;z-index:1;background-size:100% 4px;height:32px}
-.sop-sig.sop-linear-lab-color.sop-linear-lab-color .sg-color-axis output{grid-column:2;grid-row:1;border:0}
-.sop-sig.sop-linear-lab-color.sop-linear-lab-color .sg-color-axis::after{content:"";position:absolute;inset-inline:0;bottom:4px;height:5px;background:repeating-linear-gradient(90deg,#8faebf 0 1px,transparent 1px 10%);pointer-events:none}
-.sop-sig.sop-linear-lab-color.sop-linear-lab-color .sg-color-palette{grid-column:1/3;grid-row:3;justify-content:space-between}
-.sop-sig.sop-linear-lab-color.sop-linear-lab-color .sg-color-entry{grid-row:4}
-.sop-sig.sop-linear-lab-color.sop-linear-lab-color [data-sg-error]{grid-row:5}
+/* Interaction detail */
+.sop-sig.sop-linear-lab-color[data-sg-kind] {--sg-bg:#111216;--sg-ink:#f9f8f4;--sg-muted:#bbbec7;--sg-line:color-mix(in srgb,var(--sg-ink) 20%,var(--sg-bg));--sg-a:var(--sg-ink);--sg-soft:var(--sg-line);container-type:inline-size;max-width:var(--width,404px);--field:74px;--edge:0;--curve:0;--tile:28px;--key:0;}
+.sop-sig.sop-linear-lab-color[data-sg-kind] .sg-color-panel {padding:var(--inset,18px);border-radius:var(--edge,16px);display:grid;gap:var(--space,14px);grid-template-columns:minmax(0,1fr);}
+.sop-sig.sop-linear-lab-color[data-sg-kind] .sg-color-panel>* {margin:0;min-width:0;}
+.sop-sig.sop-linear-lab-color[data-sg-kind] .sg-color-heading .sg-label {font-size:15px;letter-spacing:0;}
+.sop-sig.sop-linear-lab-color[data-sg-kind] .sg-color-swatch {width:var(--proof,42px);height:var(--proof,42px);border-radius:var(--cut,50%);box-shadow:none;border:1px solid #8886;}
+.sop-sig.sop-linear-lab-color[data-sg-kind] .sg-color-swatch i, .sop-sig.sop-linear-lab-color[data-sg-kind] .sg-color-palette button span {display:none;}
+.sop-sig.sop-linear-lab-color[data-sg-kind] .sg-color-workspace {min-height:0;}
+.sop-sig.sop-linear-lab-color[data-sg-kind] .sg-color-sv {height:var(--field,120px);border-radius:var(--curve,6px);box-shadow:none;}
+.sop-sig.sop-linear-lab-color[data-sg-kind] .sg-color-palette {gap:var(--gap,6px);}
+.sop-sig.sop-linear-lab-color[data-sg-kind] .sg-color-palette button {flex:1 0 28px;min-height:var(--tile,40px);border-radius:var(--key,7px);border:1px solid #8884;}
+.sop-sig.sop-linear-lab-color[data-sg-kind] .sg-color-palette button:enabled:hover {box-shadow:inset 0 0 0 2px #fff9;}
+.sop-sig.sop-linear-lab-color[data-sg-kind] .sg-color-palette button[aria-pressed=true] {outline:2px solid var(--sg-ink);outline-offset:2px;}
+.sop-sig.sop-linear-lab-color[data-sg-kind] .sg-color-entry {padding-top:10px;}
+.sop-sig.sop-linear-lab-color[data-sg-kind] .sg-color-entry label {font:12px monospace;}
+.sop-sig.sop-linear-lab-color[data-sg-kind] .sg-color-entry [data-native] {width:38px;height:36px;}
+.sop-sig.sop-linear-lab-color[data-sg-kind] :is(.sg-rgb-channel,.sg-color-axis) {margin:0;grid-template-columns:40px minmax(0,1fr) 28px;min-height:34px;font:12px monospace;gap:6px;}
+.sop-sig.sop-linear-lab-color[data-sg-kind] :is(.sg-rgb-channel,.sg-color-axis) output {text-align:end;color:var(--sg-ink);}
+.sop-sig.sop-linear-lab-color[data-sg-kind] :is(.sg-rgb-channel,.sg-color-axis) input {height:12px;cursor:pointer;}
+.sop-sig.sop-linear-lab-color[data-sg-kind] .sg-rgb-channel input {background:linear-gradient(to right,#000,var(--rgb));}
+.sop-sig.sop-linear-lab-color[data-sg-kind] .sg-rgb-channel {--rgb:#f43;}
+.sop-sig.sop-linear-lab-color[data-sg-kind] .sg-rgb-channel:nth-child(2) {--rgb:#3c7;}
+.sop-sig.sop-linear-lab-color[data-sg-kind] .sg-rgb-channel:nth-child(3) {--rgb:#46f;}
+.sop-sig.sop-linear-lab-color[data-sg-kind] .sg-color-sv-grid {opacity:1;background:repeating-linear-gradient(90deg,#fff8 0 1px,transparent 1px 5%) top/100% 10px no-repeat;}
+.sop-sig.sop-linear-lab-color[data-sg-kind] .sg-color-heading {font-family:monospace;}
+.sop-sig.sop-linear-lab-color[data-sg-kind] .sg-color-swatch {width:44%;border-radius:0;height:14px;}
+.sop-sig.sop-linear-lab-color[data-sg-kind] .sg-color-controls {display:grid;gap:6px;}
+@media (prefers-reduced-motion:reduce) {
+.sop-sig.sop-linear-lab-color[data-sg-kind] * {transition:none!important;animation:none!important;}
+}
+@media (forced-colors:active) {
+.sop-sig.sop-linear-lab-color[data-sg-kind] :is([data-exact=true],[aria-pressed=true],[data-selected=true]) {outline:2px solid Highlight;outline-offset:-2px;}
+}

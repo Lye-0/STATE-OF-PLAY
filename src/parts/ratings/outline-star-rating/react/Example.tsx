@@ -1,7 +1,7 @@
 import React, {useState} from 'react';
 import OutlineStarRating from './OutlineStarRating';
 const initial = {
-  "label": "この体験を評価する",
+  "label": "レビュー",
   "defaultValue": 3,
   "max": 5,
   "clearable": true

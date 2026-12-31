@@ -1,15 +1,15 @@
 import React, {useState} from 'react';
 import ArchiveInkColor from './ArchiveInkColor';
 const initial = {
-  "label": "Color study",
-  "defaultValue": "#A5BCE0",
+  "label": "保存インク",
+  "defaultValue": "#B24234",
   "palette": [
-    "#A5BCE0",
-    "#BCACCF",
-    "#E0B494",
-    "#B8CCAE",
-    "#E5DBBF",
-    "#26394B"
+    "#B24234",
+    "#E6AB6D",
+    "#FFF1D3",
+    "#A4AF82",
+    "#497772",
+    "#473435"
   ]
 };
-export default function Example() {const [value,setValue]=useState('#A5BCE0');return <ArchiveInkColor {...initial} value={value} onValueChange={setValue} />;}
+export default function Example() {const [value,setValue]=useState('#B24234');return <ArchiveInkColor {...initial} value={value} onValueChange={setValue} />;}

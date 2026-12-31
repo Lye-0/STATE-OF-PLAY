@@ -4,33 +4,33 @@ const config: FoundationConfig = {
   "id": "copper-trail",
   "kind": "breadcrumbs",
   "variant": "copper",
-  "label": "あなたが、いまいる場所。",
+  "label": "銅版画",
   "description": "",
   "defaultValue": null,
   "items": [
     {
       "value": "home",
-      "label": "Home",
+      "label": "版画",
       "href": "#home"
     },
     {
       "value": "library",
-      "label": "Library",
+      "label": "銅版",
       "href": "#library"
     },
     {
       "value": "objects",
-      "label": "Objects",
+      "label": "風景",
       "href": "#objects"
     },
     {
       "value": "materials",
-      "label": "Materials",
+      "label": "秋",
       "href": "#materials"
     },
     {
       "value": "paper",
-      "label": "Paper"
+      "label": "夕景"
     }
   ]
 };

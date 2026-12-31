@@ -1,27 +1,18 @@
 @import "../../../shared/foundation/base.css";
-/* Wide Touch Pages — 番号の操作面を広く取り、狭い画面では自然に折り返す。 */
-.sop-foundation.sop-wide-touch-pages{--ff-accent:#bfd4c0;--ff-panel:#2f4d37;--ff-base:#263d2b;--ff-line:#79987a}.sop-foundation.sop-wide-touch-pages .ff-pages{background:none;border:0;border-radius:0;padding:6px 0;gap:7px;flex-wrap:wrap}.sop-foundation.sop-wide-touch-pages .ff-pages button,.sop-foundation.sop-wide-touch-pages .ff-pages a{border:1px solid #7d9e7b;background:#35593b;border-radius:5px;min-width:38px;min-height:43px;padding:9px}.sop-foundation.sop-wide-touch-pages .ff-pages [aria-current]{background:#b0c7a2;color:#203d26;border-color:#d5e6c4}.sop-foundation.sop-wide-touch-pages .ff-page-info{padding-top:10px;border-top:1px solid #637f60}
-@media(prefers-reduced-motion:reduce){.sop-foundation.sop-wide-touch-pages,.sop-foundation.sop-wide-touch-pages *,.sop-foundation.sop-wide-touch-pages::before,.sop-foundation.sop-wide-touch-pages::after{animation:none!important;transition:none!important}}
-@media(forced-colors:active){.sop-foundation.sop-wide-touch-pages{color:CanvasText;background:Canvas;border:1px solid CanvasText;box-shadow:none}.sop-foundation.sop-wide-touch-pages :is(button,input,a):focus-visible{outline:2px solid Highlight}}
-.sop-foundation.sop-wide-touch-pages:focus-visible,.sop-foundation.sop-wide-touch-pages :is(button,input,a):focus-visible{outline:2px solid var(--sop-focus,#b8dacb);outline-offset:4px}
+@import "../../../shared/foundation/page-strip.css";
 
-.sop-foundation.sop-wide-touch-pages[data-sop-paused] *,.sop-foundation.sop-wide-touch-pages[data-paused=true] *,.sop-foundation.sop-wide-touch-pages[data-wb-paused=true] *{animation-play-state:paused!important;transition:none!important}
-
-/* UI review: preserve readable content and stable interaction geometry. */
-.sop-foundation.sop-wide-touch-pages .ff-pages{display:flex;flex-wrap:nowrap;gap:3px;padding:6px 0}
-.sop-foundation.sop-wide-touch-pages .ff-pages button,.sop-foundation.sop-wide-touch-pages .ff-pages a{flex:1 1 0;min-width:0;min-height:44px;padding:8px 2px}
-.sop-foundation.sop-wide-touch-pages .ff-ellipsis{flex:0 0 8px;text-align:center}
-
-/* Per-part density and material state; real labels and targets remain stable. */
-.sop-foundation.sop-wide-touch-pages.sop-wide-touch-pages .ff-pages{gap:5px}
-.sop-foundation.sop-wide-touch-pages.sop-wide-touch-pages .ff-pages :is(button,a){font-size:13px;min-width:44px;min-height:44px;background:#2b3f31;border-color:#637d66}
-.sop-foundation.sop-wide-touch-pages.sop-wide-touch-pages .ff-pages [aria-current=page]{background:#d0dfc9;color:#203825;border:2px solid #edf4e8;font-weight:700}
-.sop-foundation.sop-wide-touch-pages.sop-wide-touch-pages .ff-page-info{padding-top:6px}
-.sop-foundation.sop-wide-touch-pages.sop-wide-touch-pages .ff-page-info strong{font-size:20px}
-
-/* Keep both step controls beside a readable, independently scrolling number window. */
-.sop-foundation.sop-wide-touch-pages.sop-wide-touch-pages .ff-pages[data-layout=anchored]{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:6px;align-items:center;min-width:0}
-.sop-foundation.sop-wide-touch-pages.sop-wide-touch-pages .ff-pages[data-layout=anchored]>.ff-page-window{display:flex;gap:6px;min-width:0;overflow:auto;overscroll-behavior-x:contain;padding:5px 4px;scrollbar-width:thin}
-.sop-foundation.sop-wide-touch-pages.sop-wide-touch-pages .ff-pages[data-layout=anchored]>:is(button,a){width:44px;height:44px;min-width:44px;padding:0}
-.sop-foundation.sop-wide-touch-pages.sop-wide-touch-pages .ff-page-window :is(button,a){flex:0 0 auto;min-width:44px;height:44px;padding:8px}
-.sop-foundation.sop-wide-touch-pages.sop-wide-touch-pages .ff-page-window .ff-ellipsis{flex:0 0 12px;align-self:center}
+/* タッチ用の大きなキーを保ち、長い列は中央だけスクロールする。 */
+.sop-foundation.sop-wide-touch-pages.sop-wide-touch-pages[data-foundation] {
+  --paper:#222831; --ink:#f9f8f4; --muted:#bec4cd; --accent:#ffc45d;
+  --edge:color-mix(in srgb,var(--ink) 20%,var(--paper)); --shade:color-mix(in srgb,var(--ink) 6%,var(--paper)); --wash:color-mix(in srgb,var(--accent) 16%,var(--paper));
+  --ff-base:var(--paper); --ff-ink:var(--ink); --ff-muted:var(--muted); --ff-accent:var(--accent); --ff-line:var(--edge);
+  .ff-heading {font:600 14px/1.4 Arial,sans-serif;letter-spacing:0;margin:0 0 15px}
+  .ff-eyebrow {display:none}
+  width:100%;max-width:var(--width,420px);container-type:inline-size;color:var(--ink);background:var(--paper);border-radius:var(--radius,16px);padding:var(--pad,18px);overflow-wrap:anywhere;
+  --key:12px;--tile:#ffffff12;--cap:12px;--gap:6px;
+  .ff-page-window [data-page] {min-width:44px;height:48px}
+  .ff-pages[data-layout=anchored]>[data-page] {height:48px}
+  .ff-page-info {display:none}
+  @media(prefers-reduced-motion:reduce){*::before,*::after,* {transition:none!important;animation:none!important}}
+  @media(forced-colors:active){:is([aria-current],[data-selected=true]) {outline:2px solid Highlight;outline-offset:-2px}}
+}

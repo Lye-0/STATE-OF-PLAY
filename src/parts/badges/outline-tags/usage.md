@@ -1,6 +1,6 @@
 # Outline Tags
 
-表示タグ・複数選択・削除操作に対応。onAction(value)で削除を通知します。controlledではitemsを親から更新してください。
+暗い画面でも境界と状態が分かる細い枠。onAction(value)で削除を通知します。controlledではitemsを親から更新してください。
 
 ## 組み込み
 

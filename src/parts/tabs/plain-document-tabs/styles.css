@@ -1,9 +1,10 @@
-@import '../../../shared/selection-base.css';
-@import '../../../shared/selection-content.css';
-/* Plain Document Tabs — 読みやすい細い下線の文書タブ。 */
-.sop-choice.sop-plain-document-tabs {--choice-ink:#323b48;--choice-muted:#59616b;--choice-base:#e7e5df;--choice-line:#babdc0;--choice-on:#26313e;--choice-accent:#516c90;--choice-marker:#faf9f5;--choice-radius:5px}.sop-choice.sop-plain-document-tabs .sop-choice-item{transform:none!important}.sop-choice.sop-plain-document-tabs .sop-choice-panels{background:#f1efe9;color:#303b47;border:1px solid #c4c3c0;padding:6px}.sop-choice.sop-plain-document-tabs .sop-choice-demo{color:#303b47}.sop-choice.sop-plain-document-tabs .sop-choice-demo-kicker,.sop-choice.sop-plain-document-tabs .sop-choice-demo-footer{color:#646b73}.sop-choice.sop-plain-document-tabs .sop-choice-demo em{color:#576b87}.sop-choice.sop-plain-document-tabs .sop-choice-list{background:#f1efe9;border:0;border-bottom:1px solid #b9bec5;border-radius:0;padding:0}.sop-choice.sop-plain-document-tabs .sop-choice-marker{background:linear-gradient(transparent calc(100% - 2px),#526984 0);border-radius:0}.sop-choice.sop-plain-document-tabs .sop-choice-panels{--choice-ink:#303b47;--choice-muted:#536171;--choice-accent:#48617f}
-.sop-choice.sop-plain-document-tabs{max-width:100%}.sop-choice.sop-plain-document-tabs,.sop-choice.sop-plain-document-tabs *{box-sizing:border-box}.sop-choice.sop-plain-document-tabs :is(button,input,textarea,a){min-width:0}
-.sop-choice.sop-plain-document-tabs:focus-visible,.sop-choice.sop-plain-document-tabs :is(button,input,textarea,a,[tabindex]):focus-visible{outline:2px solid var(--sop-focus,#719ad4);outline-offset:3px}
-@media(prefers-reduced-motion:reduce){.sop-choice.sop-plain-document-tabs,.sop-choice.sop-plain-document-tabs *,.sop-choice.sop-plain-document-tabs::before,.sop-choice.sop-plain-document-tabs::after,.sop-choice.sop-plain-document-tabs *::before,.sop-choice.sop-plain-document-tabs *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-.sop-choice.sop-plain-document-tabs[data-sop-paused] *,.sop-choice.sop-plain-document-tabs[data-paused=true] *,.sop-choice.sop-plain-document-tabs[data-motion-running=false] *,.sop-choice.sop-plain-document-tabs[data-wb-paused=true] *{animation-play-state:paused!important}
-@media(forced-colors:active){.sop-choice.sop-plain-document-tabs{color:CanvasText;background:Canvas;border:1px solid CanvasText;box-shadow:none}.sop-choice.sop-plain-document-tabs :is(button,input,textarea,select,a){color:ButtonText;border-color:ButtonText;box-shadow:none}}
+@import "../../../shared/selection-base.css";
+@import "../../../shared/selection-press.css";
+@import "../../../shared/selection-content.css";
+/* 原稿の版面に細い罫線で接続する */
+.sop-choice.sop-plain-document-tabs[data-edition][data-orientation]{--choice-base:#eeeeea;--choice-ink:#1e2327;--choice-muted:#55595b;--choice-accent:#263233;--choice-on:#1e2327;--choice-line:color-mix(in srgb,var(--choice-ink) 24%,var(--choice-base));--choice-radius:2px;}
+.sop-choice.sop-plain-document-tabs[data-edition][data-orientation]{--pad:0px;--seat:0px;--key:44px}
+.sop-choice.sop-plain-document-tabs[data-edition][data-orientation] .sop-choice-marker::after{inset:auto 0 0;height:2px}
+.sop-choice.sop-plain-document-tabs[data-edition][data-orientation] .sop-choice-panel{border-top:0;margin-top:-12px}
+@media(prefers-reduced-motion:reduce){.sop-choice.sop-plain-document-tabs[data-edition][data-orientation] .sop-choice-marker{transition:none}}
+@media(forced-colors:active){.sop-choice.sop-plain-document-tabs[data-edition][data-orientation] [data-selected=true]{outline:2px solid Highlight;outline-offset:-2px}}

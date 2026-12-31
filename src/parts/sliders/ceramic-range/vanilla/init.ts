@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "ceramic-range",
   "kind": "sliders",
   "variant": "ceramic",
-  "label": "値を、ちょうどよく。",
+  "label": "光沢",
   "description": "",
   "defaultValue": 62,
   "min": 0,

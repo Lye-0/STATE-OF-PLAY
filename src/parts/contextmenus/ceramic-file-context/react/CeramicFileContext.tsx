@@ -3,7 +3,7 @@ import React from 'react';
 import {ContextView,type ContextProps} from '../../../../shared/workbench/context-view';
 import '../styles.css';
 export type { ContextProps as CeramicFileContextProps };
-/** 広さの異なる実操作片が、一つの釉薬面を作る。選択した片から小さな弾性が周囲へ伝わり、保持した状態は受けへ沈む。 */
+/** 四枚の陶片がかみ合う窯出しの記録。角の向きが違う釉薬の面を押すと内側に光が差す。 */
 export default function CeramicFileContext(props:ContextProps) {
- return <ContextView {...props} skin="ceramic-file-context" />;
+ return <ContextView {...props} className={`wb-edition ${props.className??''}`} skin="ceramic-file-context" />;
 }

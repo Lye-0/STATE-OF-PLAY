@@ -1,28 +1,6 @@
 @import "../../../shared/action-button-base.css";
-/* 左側の革のループを二つの小さな留めで紙布の面へ縫い付ける。ループの穴・縫い目・取り付け点を分け、ホバーでは革だけがしなる。 */
-.sop-action.sop-stitched-loop-button{position:relative;isolation:isolate;display:inline-grid;grid-template-columns:minmax(0,1fr) 20px;align-items:center;justify-content:center;gap:18px;min-height:72px;min-width:200px;max-width:100%;padding:23px 30px;border:0;border-radius:3px;background:transparent;color:var(--button-ink,#293b49);font:600 14px/1.4 system-ui;letter-spacing:.025em;box-shadow:none;overflow:visible;transform:none;--sop-action-accent:#90b9df}
-.sop-action.sop-stitched-loop-button,.sop-action.sop-stitched-loop-button *,.sop-action.sop-stitched-loop-button *::before,.sop-action.sop-stitched-loop-button *::after{box-sizing:border-box}
-.sop-action.sop-stitched-loop-button .sop-action-art{position:absolute;inset:0;z-index:0;overflow:visible;pointer-events:none;opacity:1}
-.sop-action.sop-stitched-loop-button .sop-action-art i{position:absolute;display:block;pointer-events:none;transition:transform .5s cubic-bezier(.22,.8,.2,1),background-position .5s,border-radius .5s}
-.sop-action.sop-stitched-loop-button .sop-action-art i::before,.sop-action.sop-stitched-loop-button .sop-action-art i::after{content:"";position:absolute;pointer-events:none}
-.sop-action.sop-stitched-loop-button .sop-action-label{position:relative;grid-column:1;grid-row:1;z-index:2;min-width:0;padding:0;background:none;overflow-wrap:anywhere}
-.sop-action.sop-stitched-loop-button .sop-action-icon{position:relative;grid-column:2;grid-row:1;z-index:2;width:20px;height:20px;margin:0;transform:none}
-.sop-action.sop-stitched-loop-button .sop-action-spinner{position:relative;right:auto;top:auto;grid-column:2;grid-row:1;justify-self:center;z-index:3}
-.sop-action.sop-stitched-loop-button:not(:disabled):not([aria-disabled=true]):is(:hover,:active){transform:none}
-.sop-action.sop-stitched-loop-button[aria-busy=true] .sop-action-art{opacity:1}
-.sop-action.sop-stitched-loop-button:focus-visible{outline:2px solid var(--sop-focus,#90b9df);outline-offset:4px}
-.sop-action.sop-stitched-loop-button:disabled,.sop-action.sop-stitched-loop-button[aria-disabled=true]:not([aria-busy=true]){opacity:.48;cursor:not-allowed}
-
-.sop-action.sop-stitched-loop-button{padding-left:48px;--button-ink:#4a3c37}
-.sop-action.sop-stitched-loop-button .sop-action-art i:first-child{inset:0 0 0 26px;background:#e8dfd1;border:1px solid #b6a58d;border-radius:3px 8px 8px 3px}
-.sop-action.sop-stitched-loop-button .sop-action-art i:nth-child(2){left:0;top:12px;bottom:12px;width:44px;border:10px solid #8c6c55;border-radius:25px 3px 3px 25px;transform-origin:right center;box-shadow:inset 1px 1px #5e493a,0 1px #c6ab87}
-.sop-action.sop-stitched-loop-button .sop-action-art i:nth-child(3){left:5px;top:17px;bottom:17px;width:34px;border:1px dashed #ddc29f;border-radius:20px 2px 2px 20px;transform-origin:39px center}
-.sop-action.sop-stitched-loop-button .sop-action-art i:nth-child(4){left:29px;top:5px;bottom:5px;width:2px;background:repeating-linear-gradient(0deg,#91745b 0 2px,transparent 2px 5px)}
-.sop-action.sop-stitched-loop-button .sop-action-art i:nth-child(5),.sop-action.sop-stitched-loop-button .sop-action-art i:nth-child(6){left:27px;width:15px;height:9px;border:1px solid #997954;background:#b49a75;border-radius:2px}
-.sop-action.sop-stitched-loop-button .sop-action-art i:nth-child(5){top:10px}.sop-action.sop-stitched-loop-button .sop-action-art i:nth-child(6){bottom:10px}
-.sop-action.sop-stitched-loop-button:not(:disabled):not([aria-disabled=true]):is(:hover,:focus-visible) .sop-action-art i:nth-child(2),.sop-action.sop-stitched-loop-button:not(:disabled):not([aria-disabled=true]):is(:hover,:focus-visible) .sop-action-art i:nth-child(3){transform:rotate(-5deg)}
-
-@media(prefers-reduced-motion:reduce){.sop-action.sop-stitched-loop-button,.sop-action.sop-stitched-loop-button *,.sop-action.sop-stitched-loop-button::before,.sop-action.sop-stitched-loop-button::after,.sop-action.sop-stitched-loop-button *::before,.sop-action.sop-stitched-loop-button *::after{transition:none!important;animation:none!important}}
-@media(forced-colors:active){.sop-action.sop-stitched-loop-button{color:ButtonText;background:ButtonFace;border:1px solid ButtonText;box-shadow:none}.sop-action.sop-stitched-loop-button .sop-action-art,.sop-action.sop-stitched-loop-button::before,.sop-action.sop-stitched-loop-button::after{display:none}.sop-action.sop-stitched-loop-button:focus-visible{outline-color:Highlight}}
-
-@media(forced-colors:active){.sop-action.sop-stitched-loop-button .sop-action-spinner{border-right-style:none}}
+/* 赤い糸で留めた栞が紙の上に下りてくる */
+.sop-action.sop-stitched-loop-button { background:#eae4d9;color:#352d24;border:none;border-radius:4px 14px 14px 4px;padding-left:58px }
+.sop-action.sop-stitched-loop-button .sop-action-art::before { content:"";position:absolute;top:0;left:21px;width:19px;height:48%;background:#b23928;clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%);transition:height .42s }
+.sop-action.sop-stitched-loop-button:enabled:not([aria-disabled=true]):is(:hover,:focus-visible) .sop-action-art::before { height:81% }
+.sop-action.sop-stitched-loop-button .sop-action-art::after { content:"";position:absolute;left:10px;top:0;bottom:0;border-left:1px dashed #a99b88 }

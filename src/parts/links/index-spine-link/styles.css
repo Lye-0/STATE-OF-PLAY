@@ -1,34 +1,13 @@
 @import "../../../shared/navigation-link-base.css";
-/* 落ち着いた青灰の布張りの丸背に、薄い縫いバンドと紙の切断面を接続する。文字を固定し、下の紙の層だけが静かに開く。 */
-
-.sop-link.sop-index-spine-link.sop-index-spine-link{--sop-link-ink:#344753;--sop-link-accent:#4a778d;position:relative;isolation:isolate;display:inline-grid;grid-template-columns:minmax(0,1fr) 32px;align-items:center;gap:18px;width:min(100%,320px);min-width:0;min-height:86px;padding:23px 25px;background:transparent;border:0;box-shadow:none;color:var(--sop-link-ink);font:500 15px/1.5 Arial,"Yu Gothic",sans-serif;text-decoration:none;transform:none}
-.sop-link.sop-index-spine-link.sop-index-spine-link:hover,.sop-link.sop-index-spine-link.sop-index-spine-link:active{color:var(--sop-link-ink);opacity:1;transform:none}
-.sop-link.sop-index-spine-link.sop-index-spine-link .sop-link-copy,.sop-link.sop-index-spine-link.sop-index-spine-link .sop-link-label{min-width:0;position:relative;z-index:2;overflow-wrap:anywhere;transform:none}
-.sop-link.sop-index-spine-link.sop-index-spine-link .sop-link-eyebrow{color:inherit;opacity:1;font:10px/1.5 Consolas,monospace;letter-spacing:.05em;overflow-wrap:anywhere}
-.sop-link.sop-index-spine-link.sop-index-spine-link .sop-link-icon{width:32px;height:32px;background:none;border:0;box-shadow:none;transform:none;translate:none;color:inherit;position:relative;z-index:2}
-.sop-link.sop-index-spine-link.sop-index-spine-link .sop-link-icon svg{width:32px;height:32px;transform:none;translate:none;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
-.sop-link.sop-index-spine-link.sop-index-spine-link .sop-link-art{overflow:visible;position:absolute;inset:0;z-index:-1;pointer-events:none}
-.sop-link.sop-index-spine-link.sop-index-spine-link .sop-link-art i{position:absolute;display:block;box-sizing:border-box;pointer-events:none;transition:transform .4s cubic-bezier(.2,.8,.2,1),background .3s}
-.sop-link.sop-index-spine-link.sop-index-spine-link .sop-link-art i::before,.sop-link.sop-index-spine-link.sop-index-spine-link .sop-link-art i::after{box-sizing:border-box;pointer-events:none;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
-.sop-link.sop-index-spine-link.sop-index-spine-link:focus-visible{outline:2px solid var(--sop-link-accent);outline-offset:4px;border-radius:0}
-@media(prefers-reduced-motion:reduce){.sop-link.sop-index-spine-link.sop-index-spine-link,.sop-link.sop-index-spine-link.sop-index-spine-link *,.sop-link.sop-index-spine-link.sop-index-spine-link *::before,.sop-link.sop-index-spine-link.sop-index-spine-link *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-@media(forced-colors:active){.sop-link.sop-index-spine-link.sop-index-spine-link{color:LinkText!important;background:Canvas!important;border:1px solid LinkText;box-shadow:none!important}.sop-link.sop-index-spine-link.sop-index-spine-link .sop-link-art{display:none!important}.sop-link.sop-index-spine-link.sop-index-spine-link .sop-link-label{text-decoration:underline!important}.sop-link.sop-index-spine-link.sop-index-spine-link .sop-link-icon{color:LinkText!important;background:Canvas!important}.sop-link.sop-index-spine-link.sop-index-spine-link:focus-visible{outline-color:Highlight!important}}
-
-.sop-link.sop-index-spine-link.sop-index-spine-link{--sop-link-ink:#4c3026;--sop-link-accent:#9c563e;min-height:101px;padding:26px 35px 34px;margin-block:7px}
-.sop-link.sop-index-spine-link.sop-index-spine-link .sop-link-label{font:500 17px/1.45 Georgia,"Yu Mincho",serif}
-.sop-link.sop-index-spine-link.sop-index-spine-link .sop-link-art i:first-child{left:23px;right:23px;bottom:0;height:15px;background:repeating-linear-gradient(0deg,#c3b293 0 1px,#efe6cf 1px 3px);border-bottom:3px solid #815037;border-radius:0 0 5px 5px;transform:scaleY(.65);transform-origin:top}
-.sop-link.sop-index-spine-link.sop-index-spine-link .sop-link-art i:nth-child(2){inset:0 0 11px;background:linear-gradient(0deg,#b8855d 0,#d2a272 17%,#e6be8c 48%,#d4a171 80%,#b27c55 100%);border-radius:28px;border-block:1px solid #ad7954;box-shadow:inset 0 3px 0 #f0d2a644,inset 0 -3px 0 #89543e22;z-index:1}
-.sop-link.sop-index-spine-link.sop-index-spine-link .sop-link-art i:nth-child(2)::before,.sop-link.sop-index-spine-link.sop-index-spine-link .sop-link-art i:nth-child(2)::after{content:"";position:absolute;top:0;bottom:0;width:18px;border-radius:50%;background:linear-gradient(90deg,#b78358,#d2a270 65%,#a97550);border:1px solid #a16a49}
-.sop-link.sop-index-spine-link.sop-index-spine-link .sop-link-art i:nth-child(2)::before{left:0}.sop-link.sop-index-spine-link.sop-index-spine-link .sop-link-art i:nth-child(2)::after{right:0;transform:scaleX(-1)}
-.sop-link.sop-index-spine-link.sop-index-spine-link .sop-link-art i:nth-child(3),.sop-link.sop-index-spine-link.sop-index-spine-link .sop-link-art i:nth-child(4){top:0;bottom:11px;width:7px;background:linear-gradient(0deg,#916146,#c59568 24%,#e3b786 48%,#c18e61 80%,#89583d);border-inline:1px solid #ae7a54;border-radius:3px;z-index:2}
-.sop-link.sop-index-spine-link.sop-index-spine-link .sop-link-art i:nth-child(3){left:22px}.sop-link.sop-index-spine-link.sop-index-spine-link .sop-link-art i:nth-child(4){right:22px}
-.sop-link.sop-index-spine-link.sop-index-spine-link:is(:hover,:focus-visible) .sop-link-art i:first-child{transform:scaleY(1)}
-
-/* Matte bookcloth and a single light edge replace the heavy gold bevels. */
-.sop-link.sop-index-spine-link.sop-index-spine-link{--sop-link-ink:#f3eee3;--sop-link-accent:#9fbdce;min-height:91px;padding:23px 29px 30px}
-.sop-link.sop-index-spine-link.sop-index-spine-link .sop-link-art i:nth-child(2){background:linear-gradient(0deg,#394f5d,#516b79 58%,#597381);border-radius:17px;border-block:1px solid #6d8793;box-shadow:inset 0 1px #a3b7bd55}
-.sop-link.sop-index-spine-link.sop-index-spine-link .sop-link-art i:nth-child(2)::before,.sop-link.sop-index-spine-link.sop-index-spine-link .sop-link-art i:nth-child(2)::after{width:8px;background:#334b5a;border:1px solid #718b96;box-shadow:none}
-.sop-link.sop-index-spine-link.sop-index-spine-link .sop-link-art i:nth-child(3),.sop-link.sop-index-spine-link.sop-index-spine-link .sop-link-art i:nth-child(4){width:4px;background:#354e5e;border:0;border-left:1px solid #91a8b1;border-radius:1px}
-.sop-link.sop-index-spine-link.sop-index-spine-link .sop-link-art i:nth-child(3){left:17px}.sop-link.sop-index-spine-link.sop-index-spine-link .sop-link-art i:nth-child(4){right:17px}
-.sop-link.sop-index-spine-link.sop-index-spine-link .sop-link-art i:first-child{left:17px;right:17px;height:13px;border-bottom:2px solid #314858}
-
+/* 色の異なる本の背から一冊が抜け出す */
+.sop-link.sop-index-spine-link { color:#e9dfbd;padding-left:56px;min-height:55px;gap:24px }
+.sop-link.sop-index-spine-link .sop-link-icon { width:23px;height:23px }
+.sop-link.sop-index-spine-link .sop-link-art i { width:8px;bottom:8px;border-radius:1px;box-shadow:inset 0 5px #ffffff22;transition:translate .46s,rotate .46s }
+.sop-link.sop-index-spine-link .sop-link-art i:nth-child(1) { left:1px;height:32px;background:#a9b8bc }
+.sop-link.sop-index-spine-link .sop-link-art i:nth-child(2) { left:11px;height:37px;background:#e2c095 }
+.sop-link.sop-index-spine-link .sop-link-art i:nth-child(3) { left:21px;height:30px;background:#ce6b4b }
+.sop-link.sop-index-spine-link .sop-link-art i:nth-child(4) { left:31px;height:35px;background:#7fa396 }
+.sop-link.sop-index-spine-link:is(:hover,:focus-visible) .sop-link-art i:nth-child(1) { translate:0 2px }
+.sop-link.sop-index-spine-link:is(:hover,:focus-visible) .sop-link-art i:nth-child(2) { translate:0 2px }
+.sop-link.sop-index-spine-link:is(:hover,:focus-visible) .sop-link-art i:nth-child(3) { translate:0 -9px;rotate:5deg }
+.sop-link.sop-index-spine-link:is(:hover,:focus-visible) .sop-link-art i:nth-child(4) { translate:0 2px }

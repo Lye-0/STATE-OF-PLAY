@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "compact-tags",
   "kind": "badges",
   "variant": "compact",
-  "label": "小さな情報に、個性を。",
+  "label": "宛先",
   "description": "",
   "defaultValue": [
     "ready"
@@ -18,30 +18,32 @@ const config: FoundationConfig = {
   "items": [
     {
       "value": "design",
-      "label": "Design",
-      "badge": "8",
-      "icon": "spark"
+      "label": "開発",
+      "icon": "spark",
+      "badge": "12"
     },
     {
       "value": "motion",
-      "label": "Motion",
-      "badge": "4",
-      "icon": "clock"
+      "label": "営業",
+      "icon": "clock",
+      "badge": "6"
     },
     {
       "value": "ready",
-      "label": "Ready",
-      "icon": "check"
+      "label": "人事",
+      "icon": "check",
+      "badge": "3"
     },
     {
       "value": "review",
-      "label": "Review",
-      "icon": "info"
+      "label": "企画",
+      "icon": "info",
+      "badge": "9"
     }
   ]
 };
 export type CompactTagsProps = FoundationProps;
-/** Compact Tags: Bタイプ。元の外観と、ネイティブ操作を保つ独立したDOM領域。 */
+/** 宛先名と人数を一体にした配信グループ。一人ずつの削除と混同しないよう、解除ボタンを離す。 */
 export default forwardRef<HTMLDivElement, CompactTagsProps>(function CompactTags(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBadges} mountContent={mountBadges}/>;
 });

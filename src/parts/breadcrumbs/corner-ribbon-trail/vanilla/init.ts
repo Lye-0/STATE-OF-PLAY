@@ -4,33 +4,33 @@ const config: FoundationConfig = {
   "id": "corner-ribbon-trail",
   "kind": "breadcrumbs",
   "variant": "essential",
-  "label": "あなたが、いまいる場所。",
+  "label": "工房",
   "description": "",
   "defaultValue": null,
   "items": [
     {
       "value": "home",
-      "label": "Home",
+      "label": "工房",
       "href": "#home"
     },
     {
       "value": "library",
-      "label": "Library",
+      "label": "木工",
       "href": "#library"
     },
     {
       "value": "objects",
-      "label": "Objects",
+      "label": "成形",
       "href": "#objects"
     },
     {
       "value": "materials",
-      "label": "Materials",
+      "label": "塗装",
       "href": "#materials"
     },
     {
       "value": "paper",
-      "label": "Paper"
+      "label": "仕上げ"
     }
   ]
 };

@@ -1,3 +1,18 @@
-/* Outline User — 細い枠と、小さな写真だけで構成。 */
 @import "../../../shared/signature/avatar.css";
-.sop-sig.sop-outline-user-chip > [data-sg-owned] .sg-avatar-list{display:grid;gap:12px}.sop-sig.sop-outline-user-chip > [data-sg-owned] .sg-person{max-width:none;border:1px solid var(--sg-line);border-radius:30px;padding:5px 20px 5px 5px;flex-direction:row;gap:12px;text-align:left}.sop-sig.sop-outline-user-chip > [data-sg-owned] .sg-portrait{width:36px;height:36px}.sop-sig.sop-outline-user-chip > [data-sg-owned] .sg-portrait-picture{inset:0}.sop-sig.sop-outline-user-chip > [data-sg-owned] .sg-portrait-ring{display:none}.sop-sig.sop-outline-user-chip > [data-sg-owned] .sg-person-copy{align-items:flex-start}.sop-sig.sop-outline-user-chip > [data-sg-owned] .sg-person-sub{font-size:8px}.sop-sig.sop-outline-user-chip > [data-sg-owned] .sg-person[data-selected=true]{border-color:var(--sg-a);background:var(--sg-soft)}.sop-sig.sop-outline-user-chip > [data-sg-owned] .sg-avatar-stage{padding:0 10px}
+@import "../../../shared/signature/portrait-set.css";
+
+/* 通話参加者を横長の小さなチップで選ぶ。 */
+.sop-sig.sop-outline-user-chip.sop-outline-user-chip[data-sg-kind] {
+  --paper:#121213; --ink:#f4f4f2; --muted:#b6b6b6; --accent:#f4f4f2;
+  --edge:color-mix(in srgb,var(--ink) 20%,var(--paper)); --shade:color-mix(in srgb,var(--ink) 6%,var(--paper)); --wash:color-mix(in srgb,var(--accent) 16%,var(--paper));
+  --sg-bg:var(--paper); --sg-ink:var(--ink); --sg-muted:var(--muted); --sg-a:var(--accent); --sg-line:var(--edge);
+  width:100%;max-width:var(--width,420px);container-type:inline-size;color:var(--ink);background:var(--paper);border-radius:var(--radius,16px);padding:var(--pad,18px);overflow-wrap:anywhere;
+  --width:235px;--size:38px;--letter:600 12px Arial;--card:30px;--pad:10px;
+  .sg-avatar-list {grid-template-columns:1fr}
+  .sg-person {flex-direction:row;text-align:start;padding:8px 12px}
+  .sg-person-copy {align-items:start}
+  .sg-person {padding:4px 7px;border:1px solid var(--edge)}
+  .sg-person[data-selected=true] {background:var(--shade);border-color:var(--accent)}
+  @media(prefers-reduced-motion:reduce){*::before,*::after,* {transition:none!important;animation:none!important}}
+  @media(forced-colors:active){:is([aria-current],[data-selected=true]) {outline:2px solid Highlight;outline-offset:-2px}}
+}

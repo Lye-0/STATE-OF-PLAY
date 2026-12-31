@@ -8,13 +8,13 @@ const config: FoundationConfig = {
   "id": "aurora-stepper",
   "kind": "numbers",
   "variant": "aurora",
-  "label": "必要な量を、ちょうどよく。",
+  "label": "光の強さ",
   "description": "",
   "defaultValue": 3,
   "min": 0,
   "max": 24,
   "step": 1,
-  "unit": "UNITS"
+  "unit": "Lv"
 };
 export type AuroraStepperProps = FoundationProps;
 /** Aurora Stepper: Aタイプ。元の外観と、ネイティブ操作を保つ独立したDOM領域。 */

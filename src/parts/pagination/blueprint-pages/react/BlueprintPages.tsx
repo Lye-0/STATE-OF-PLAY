@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "blueprint-pages",
   "kind": "pagination",
   "variant": "blueprint",
-  "label": "コレクションをめくる",
+  "label": "図面の索引",
   "description": "",
   "defaultValue": 4,
   "totalPages": 12

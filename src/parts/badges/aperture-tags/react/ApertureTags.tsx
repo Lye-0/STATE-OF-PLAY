@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "aperture-tags",
   "kind": "badges",
   "variant": "aperture",
-  "label": "小さな情報に、個性を。",
+  "label": "撮影設定",
   "description": "",
   "defaultValue": [
     "ready"
@@ -18,21 +18,19 @@ const config: FoundationConfig = {
   "items": [
     {
       "value": "design",
-      "label": "Design",
-      "badge": "8"
+      "label": "RAW"
     },
     {
       "value": "motion",
-      "label": "Motion",
-      "badge": "4"
+      "label": "HDR"
     },
     {
       "value": "ready",
-      "label": "Ready"
+      "label": "Auto"
     },
     {
       "value": "review",
-      "label": "Review"
+      "label": "ISO"
     }
   ]
 };

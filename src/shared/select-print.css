@@ -1,0 +1,9 @@
+/* The trigger keeps its own caption. A second heading adds no information. */
+.sop-select[data-print] .sop-select-caption{display:block;width:fit-content;margin:0 0 6px;padding:4px 10px;font:500 12px/1.5 Arial,sans-serif;color:var(--sel-ink);background:var(--sel-bg);border-radius:min(9px,var(--sel-radius))}
+.sop-select[data-print] :is(.sop-select-caption span,.sop-select-menu-heading,.sop-select-menu-footer){display:none}
+.sop-select[data-print] .sop-select-icon{transition:transform var(--print-time) cubic-bezier(.2,.8,.22,1),color .2s,background-color .2s,box-shadow .28s}
+.sop-select[data-print] .sop-select-option-copy small{font-size:12px;line-height:1.5;color:var(--sel-muted)}
+.sop-select[data-print] .sop-select-option[data-active=true]{border-color:var(--sel-accent)}
+.sop-select[data-print] .sop-select-option[aria-selected=true] .sop-select-check{transition:opacity .18s}
+.sop-select[data-print] .sop-select-trigger:active:not(:disabled){box-shadow:inset 0 0 0 2px var(--sel-line)}
+@media(prefers-reduced-motion:reduce){.sop-select[data-print] *{transition:none!important}}

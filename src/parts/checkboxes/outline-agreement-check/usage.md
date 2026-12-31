@@ -1,8 +1,6 @@
 # Outline Agreement Check
 
-契約や同意の文章に添える輪郭。
-
-契約や同意の文章に添える輪郭。
+署名欄を意識した一行の確認枠。
 
 本物のinput[type=checkbox]です。label全体をクリックでき、Space・Tab・FormData・required・fieldsetのdisabledはネイティブのままです。複数の独立したチェックで複数選択を作れます。独自のキーイベントでSpaceを二重処理しません。
 

@@ -4,33 +4,33 @@ const config: FoundationConfig = {
   "id": "open-marker-trail",
   "kind": "breadcrumbs",
   "variant": "essential",
-  "label": "あなたが、いまいる場所。",
+  "label": "マーカー",
   "description": "",
   "defaultValue": null,
   "items": [
     {
       "value": "home",
-      "label": "Home",
+      "label": "Path",
       "href": "#home"
     },
     {
       "value": "library",
-      "label": "Library",
+      "label": "地域",
       "href": "#library"
     },
     {
       "value": "objects",
-      "label": "Objects",
+      "label": "市内",
       "href": "#objects"
     },
     {
       "value": "materials",
-      "label": "Materials",
+      "label": "東",
       "href": "#materials"
     },
     {
       "value": "paper",
-      "label": "Paper"
+      "label": "X12"
     }
   ]
 };

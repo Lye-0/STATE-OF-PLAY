@@ -3,7 +3,7 @@ import React from 'react';
 import { useScrollArea, type ScrollAreaProps } from '../../../../shared/use-scroll-area';
 import '../styles.css';
 export type { ScrollAreaProps } from '../../../../shared/use-scroll-area';
-/** 枠の端に沿う細い直線で、密度の高い一覧を邪魔しない。 Native scroll content with a skinned, proportional rail. */
+/** 端に沿う平らな面と掴む側の曲面を保つ。 Native scroll content with a skinned, proportional rail. */
 export default function FlushEdgeScroll(props: ScrollAreaProps) {
   const { children, orientation = 'vertical', viewportLabel = 'スクロールする内容', scrollbarLabel = 'コンテンツのスクロール位置', onProgressChange: _onProgressChange, className = '', ...attributes } = props;
   const {root, viewportId} = useScrollArea(props);

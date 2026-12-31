@@ -4,33 +4,33 @@ const config: FoundationConfig = {
   "id": "compact-workspace-trail",
   "kind": "breadcrumbs",
   "variant": "essential",
-  "label": "あなたが、いまいる場所。",
+  "label": "共有フォルダ",
   "description": "",
   "defaultValue": null,
   "items": [
     {
       "value": "home",
-      "label": "Home",
+      "label": "共有",
       "href": "#home"
     },
     {
       "value": "library",
-      "label": "Library",
+      "label": "企画",
       "href": "#library"
     },
     {
       "value": "objects",
-      "label": "Objects",
+      "label": "春期",
       "href": "#objects"
     },
     {
       "value": "materials",
-      "label": "Materials",
+      "label": "制作",
       "href": "#materials"
     },
     {
       "value": "paper",
-      "label": "Paper"
+      "label": "画像"
     }
   ]
 };

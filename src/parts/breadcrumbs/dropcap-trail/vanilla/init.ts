@@ -4,33 +4,33 @@ const config: FoundationConfig = {
   "id": "dropcap-trail",
   "kind": "breadcrumbs",
   "variant": "essential",
-  "label": "あなたが、いまいる場所。",
+  "label": "文芸誌",
   "description": "",
   "defaultValue": null,
   "items": [
     {
       "value": "home",
-      "label": "Home",
+      "label": "Review",
       "href": "#home"
     },
     {
       "value": "library",
-      "label": "Library",
+      "label": "Art",
       "href": "#library"
     },
     {
       "value": "objects",
-      "label": "Objects",
+      "label": "Issue",
       "href": "#objects"
     },
     {
       "value": "materials",
-      "label": "Materials",
+      "label": "Vol.3",
       "href": "#materials"
     },
     {
       "value": "paper",
-      "label": "Paper"
+      "label": "Essay"
     }
   ]
 };

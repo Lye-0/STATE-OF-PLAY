@@ -8,11 +8,11 @@ const config: FoundationConfig = {
   "id": "botanical-popover",
   "kind": "hints",
   "variant": "botanical",
-  "label": "詳しく見る",
+  "label": "水やりの目安",
   "description": "",
   "defaultValue": null,
   "interactive": true,
-  "content": "必要な情報を、必要な場所に。選択の前に、意図と使い方を確認できます。"
+  "content": "表面が乾いてから、鉢底から水が流れるまで与えます。"
 };
 export type BotanicalPopoverProps = FoundationProps;
 /** RESONANCE: presentation stays below real, editable input and live content. */

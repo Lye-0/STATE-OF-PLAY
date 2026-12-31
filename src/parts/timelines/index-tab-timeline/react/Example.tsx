@@ -1,37 +1,37 @@
 import React, {useState} from 'react';
 import IndexTabTimeline, {type IndexTabTimelineProps} from './IndexTabTimeline';
 const initial: IndexTabTimelineProps = {
-  "label": "PROJECT HISTORY / サンプル",
+  "label": "議事録",
   "defaultExpanded": [
     "review"
   ],
   "items": [
     {
       "id": "idea",
-      "title": "構想をまとめる",
-      "description": "目的と使う場面を整理。小さく試せる形にする。",
+      "title": "課題を共有",
+      "description": "事前アンケートの要点を読み合わせ。",
       "date": "09.12",
       "dateTime": "2026-09-12",
       "status": "done",
-      "meta": "NOTES / 01"
+      "meta": "分科会・記録"
     },
     {
       "id": "review",
-      "title": "デザインを確かめる",
-      "description": "画面と操作の両方を確認する。\n見た目だけでなく、使った後の感覚まで。",
+      "title": "方針を協議",
+      "description": "試行期間をひと月延長する案を検討。",
       "date": "09.18",
       "dateTime": "2026-09-18",
       "status": "active",
-      "meta": "REVIEW / 02"
+      "meta": "分科会"
     },
     {
       "id": "release",
-      "title": "次の人へ届ける",
-      "description": "利用例と必要なファイルを揃えて、公開の準備をする。",
+      "title": "次回までの作業",
+      "description": "各担当が試行期間の費用を見積もります。",
       "date": "09.24",
       "dateTime": "2026-09-24",
       "status": "pending",
-      "meta": "RELEASE / 03"
+      "meta": "分科会・予定"
     }
   ]
 };

@@ -1,15 +1,15 @@
 import React, {useState} from 'react';
 import PaletteColor from './PaletteColor';
 const initial = {
-  "label": "Color study",
-  "defaultValue": "#A5BCE0",
+  "label": "プリセット",
+  "defaultValue": "#A4AF82",
   "palette": [
-    "#A5BCE0",
-    "#BCACCF",
-    "#E0B494",
-    "#B8CCAE",
-    "#E5DBBF",
-    "#26394B"
+    "#A4AF82",
+    "#497772",
+    "#473435",
+    "#B24234",
+    "#E6AB6D",
+    "#FFF1D3"
   ]
 };
-export default function Example() {const [value,setValue]=useState('#A5BCE0');return <PaletteColor {...initial} value={value} onValueChange={setValue} />;}
+export default function Example() {const [value,setValue]=useState('#A4AF82');return <PaletteColor {...initial} value={value} onValueChange={setValue} />;}

@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "binding-tag",
   "kind": "badges",
   "variant": "essential",
-  "label": "小さな情報に、個性を。",
+  "label": "製本工房",
   "description": "",
   "defaultValue": [
     "ready"
@@ -14,25 +14,27 @@ const config: FoundationConfig = {
   "items": [
     {
       "value": "design",
-      "label": "Design",
-      "badge": "8",
+      "label": "布",
+      "badge": "6",
       "icon": "spark"
     },
     {
       "value": "motion",
-      "label": "Motion",
-      "badge": "4",
+      "label": "革",
+      "badge": "12",
       "icon": "clock"
     },
     {
       "value": "ready",
-      "label": "Ready",
-      "icon": "check"
+      "label": "箔",
+      "icon": "check",
+      "badge": "4"
     },
     {
       "value": "review",
-      "label": "Review",
-      "icon": "info"
+      "label": "和紙",
+      "icon": "info",
+      "badge": "8"
     }
   ]
 };

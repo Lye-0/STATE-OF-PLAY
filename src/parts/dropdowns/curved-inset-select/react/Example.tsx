@@ -4,27 +4,27 @@ import CurvedInsetSelect from './CurvedInsetSelect';
 const items=[
   {
     "value": "draft",
-    "label": "下書き",
-    "description": "編集を続けられます",
-    "icon": "D",
+    "label": "スタジオ",
+    "description": "近い響き",
+    "icon": "S",
     "badge": ""
   },
   {
     "value": "review",
-    "label": "レビュー待ち",
-    "description": "内容を確認しています",
-    "icon": "R",
+    "label": "ホール",
+    "description": "豊かな余韻",
+    "icon": "M",
     "badge": ""
   },
   {
     "value": "published",
-    "label": "公開済み",
-    "description": "閲覧できる状態です",
-    "icon": "P",
+    "label": "大聖堂",
+    "description": "長い残響",
+    "icon": "L",
     "badge": ""
   }
 ];
 export default function Example(){
  const [value,setValue]=useState(items[0].value);
- return <CurvedInsetSelect label="STATUS / ステータス" name="choice" items={items} value={value} onValueChange={setValue}/>;
+ return <CurvedInsetSelect label="空間の響き" name="choice" items={items} value={value} onValueChange={setValue}/>;
 }

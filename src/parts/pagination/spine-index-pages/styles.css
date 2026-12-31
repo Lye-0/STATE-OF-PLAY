@@ -1,57 +1,19 @@
 @import "../../../shared/foundation/base.css";
-/* 本の小口に並んだ葉から、現在のページだけが背より高く抜ける索引。 */
+@import "../../../shared/foundation/page-strip.css";
 
-.sop-foundation.sop-spine-index-pages.sop-spine-index-pages{--paper:#f7f1e6;--ink:#554b3e;--muted:#796c59;--accent:#805e3b;--edge:#d5c4a6;--ff-base:var(--paper);--ff-panel:var(--paper);--ff-ink:var(--ink);--ff-muted:var(--muted);--ff-accent:var(--accent);--ff-accent2:var(--accent);--ff-line:var(--edge);color:var(--ink);color-scheme:light;max-width:min(100%,380px);width:100%;min-width:0;background:var(--paper);padding:18px;container-type:inline-size;overflow-wrap:anywhere}
-.sop-foundation.sop-spine-index-pages.sop-spine-index-pages,.sop-foundation.sop-spine-index-pages.sop-spine-index-pages *,.sop-foundation.sop-spine-index-pages.sop-spine-index-pages *::before,.sop-foundation.sop-spine-index-pages.sop-spine-index-pages *::after{box-sizing:border-box}
-.sop-foundation.sop-spine-index-pages.sop-spine-index-pages .ff-eyebrow{display:none}
-.sop-foundation.sop-spine-index-pages.sop-spine-index-pages .ff-heading{font:600 13px/1.6 Arial,"Yu Gothic",sans-serif;min-width:0}
-.sop-foundation.sop-spine-index-pages.sop-spine-index-pages .ff-description{font:12px/1.8 Arial,"Yu Gothic",sans-serif;color:var(--muted);margin-block:9px 14px}
-.sop-foundation.sop-spine-index-pages.sop-spine-index-pages .ff-pages[data-layout=anchored]{position:relative;isolation:isolate;display:grid;grid-template-columns:40px minmax(0,1fr) 40px;gap:12px 8px;padding:14px 0 0;align-items:start;background:none;border:0;border-radius:0;overflow:visible}
-.sop-foundation.sop-spine-index-pages.sop-spine-index-pages .ff-pages[data-layout=anchored]>.ff-page-window{position:relative;isolation:isolate;grid-column:1/-1;grid-row:1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-auto-rows:48px;min-height:48px;gap:4px;align-content:start;padding:0;overflow:visible}
-.sop-foundation.sop-spine-index-pages.sop-spine-index-pages .ff-pages[data-layout=anchored]>:is(button,a){grid-row:2;width:40px;min-width:0;height:36px;padding:0;margin:0;display:grid;place-items:center;font:20px/1 Arial,sans-serif;border:1px solid var(--edge);border-radius:0;background:var(--paper);color:var(--ink);box-shadow:none;transform:none}
-.sop-foundation.sop-spine-index-pages.sop-spine-index-pages .ff-pages[data-layout=anchored]>:first-child{grid-column:1}
-.sop-foundation.sop-spine-index-pages.sop-spine-index-pages .ff-pages[data-layout=anchored]>:last-child{grid-column:3}
-.sop-foundation.sop-spine-index-pages.sop-spine-index-pages .ff-page-window :is(button,a){position:relative;isolation:isolate;display:grid;place-items:center;width:100%;min-width:0;height:48px;padding:0;margin:0;font:13px/1.4 "Courier New",monospace;font-variant-numeric:tabular-nums;color:var(--ink);border:1px solid var(--edge);border-radius:0;background:#fffbf2;box-shadow:none;transform:none;text-decoration:none}
-.sop-foundation.sop-spine-index-pages.sop-spine-index-pages .ff-page-window [aria-current=page]{color:#fff;background:var(--accent);border-color:var(--accent);font-weight:700}
-.sop-foundation.sop-spine-index-pages.sop-spine-index-pages .ff-ellipsis{display:grid;place-items:center;min-width:0;height:48px;font:13px/1.4 Arial,sans-serif;color:var(--muted)}
-.sop-foundation.sop-spine-index-pages.sop-spine-index-pages .ff-pages :is(button,a)::before,.sop-foundation.sop-spine-index-pages.sop-spine-index-pages .ff-pages :is(button,a)::after{content:"";position:absolute;pointer-events:none;display:none;z-index:-1}
-.sop-foundation.sop-spine-index-pages.sop-spine-index-pages .ff-page-info{display:flex;gap:8px;align-items:baseline;justify-content:center;min-height:30px;margin:12px 0 0;color:var(--ink)}
-.sop-foundation.sop-spine-index-pages.sop-spine-index-pages .ff-page-info strong{font:24px/1.2 "Courier New",monospace;font-variant-numeric:tabular-nums;min-width:0}
-.sop-foundation.sop-spine-index-pages.sop-spine-index-pages .ff-page-info span{font:10px/1.5 Arial,sans-serif;color:var(--muted)}
-.sop-foundation.sop-spine-index-pages.sop-spine-index-pages .ff-pages :is(button,a):disabled,.sop-foundation.sop-spine-index-pages.sop-spine-index-pages .ff-pages [aria-disabled=true]{opacity:.4;cursor:default}
-.sop-foundation.sop-spine-index-pages.sop-spine-index-pages .ff-pages :is(button,a):hover:not(:disabled):not([aria-disabled=true]):not([aria-current=page]){border-color:var(--accent)}
-.sop-foundation.sop-spine-index-pages.sop-spine-index-pages .ff-pages :is(button,a):focus-visible{outline:2px solid #2878c7;outline-offset:3px}
-@container(max-width:300px){.sop-foundation.sop-spine-index-pages.sop-spine-index-pages .ff-pages[data-layout=anchored]>.ff-page-window{grid-template-columns:repeat(4,minmax(0,1fr));min-height:100px}}
-.sop-foundation.sop-spine-index-pages.sop-spine-index-pages [hidden]{display:none!important}
-@media(prefers-reduced-motion:reduce){.sop-foundation.sop-spine-index-pages.sop-spine-index-pages,.sop-foundation.sop-spine-index-pages.sop-spine-index-pages *,.sop-foundation.sop-spine-index-pages.sop-spine-index-pages *::before,.sop-foundation.sop-spine-index-pages.sop-spine-index-pages *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-@media(forced-colors:active){.sop-foundation.sop-spine-index-pages.sop-spine-index-pages{--paper:Canvas;--ink:CanvasText;--muted:CanvasText;--accent:Highlight;--edge:ButtonText;--ff-base:Canvas;--ff-panel:Canvas;--ff-ink:CanvasText;--ff-muted:CanvasText;color:CanvasText!important;background:Canvas!important}.sop-foundation.sop-spine-index-pages.sop-spine-index-pages .ff-pages :is(button,a){color:ButtonText!important;background:Canvas!important;border:1px solid ButtonText!important;box-shadow:none!important;clip-path:none!important}.sop-foundation.sop-spine-index-pages.sop-spine-index-pages .ff-page-window [aria-current=page]{color:HighlightText!important;background:Highlight!important;forced-color-adjust:none}.sop-foundation.sop-spine-index-pages.sop-spine-index-pages .ff-pages::before,.sop-foundation.sop-spine-index-pages.sop-spine-index-pages .ff-pages::after,.sop-foundation.sop-spine-index-pages.sop-spine-index-pages .ff-page-window::before,.sop-foundation.sop-spine-index-pages.sop-spine-index-pages .ff-page-window::after,.sop-foundation.sop-spine-index-pages.sop-spine-index-pages .ff-pages :is(button,a)::before,.sop-foundation.sop-spine-index-pages.sop-spine-index-pages .ff-pages :is(button,a)::after{display:none!important}}
-
-
-.sop-foundation.sop-spine-index-pages.sop-spine-index-pages .ff-pages[data-layout=anchored]>:is(button,a){position:relative;isolation:isolate}
-.sop-foundation.sop-spine-index-pages.sop-spine-index-pages .ff-pages::before,.sop-foundation.sop-spine-index-pages.sop-spine-index-pages .ff-pages::after,.sop-foundation.sop-spine-index-pages.sop-spine-index-pages .ff-page-window::before,.sop-foundation.sop-spine-index-pages.sop-spine-index-pages .ff-page-window::after{content:"";position:absolute;inset:auto;display:none;z-index:-1;pointer-events:none;background:none;border:0;border-radius:0;box-shadow:none;clip-path:none;mask:none;transform:none}
-
-.sop-foundation.sop-spine-index-pages.sop-spine-index-pages{--paper:#f6eddc;--ink:#63492d;--muted:#80684b;--accent:#805e3b;--edge:#cdb38c}
-.sop-foundation.sop-spine-index-pages.sop-spine-index-pages .ff-pages[data-layout=anchored]>.ff-page-window{grid-template-columns:minmax(0,1fr);grid-auto-rows:40px;gap:3px;min-height:0;padding-inline-start:22px}
-.sop-foundation.sop-spine-index-pages.sop-spine-index-pages .ff-page-window::before{content:"";display:block;position:absolute;inset-block:0;inset-inline-start:0;width:18px;background:linear-gradient(90deg,#9c7646 0 5px,#d1b383 5px 13px,#b28b55 13px);border-radius:12px 0 0 12px;z-index:-2;pointer-events:none}
-.sop-foundation.sop-spine-index-pages.sop-spine-index-pages .ff-page-window :is(button,a){height:40px;border:0;background:none;padding-inline:28px 12px;justify-items:start;font-size:15px}
-.sop-foundation.sop-spine-index-pages.sop-spine-index-pages .ff-page-window :is(button,a)::before{display:block;inset-block:0;inset-inline-start:-10px;inset-inline-end:0;background:#fff8e8;border-bottom:4px solid #dac19b;clip-path:polygon(0 50%,24px 0,100% 0,100% 100%,24px 100%)}
-.sop-foundation.sop-spine-index-pages.sop-spine-index-pages .ff-page-window [aria-current=page]{color:#fff;background:none}
-.sop-foundation.sop-spine-index-pages.sop-spine-index-pages .ff-page-window [aria-current=page]::before{background:#805e3b;border-bottom-color:#604125}
-.sop-foundation.sop-spine-index-pages.sop-spine-index-pages .ff-ellipsis{height:40px;justify-content:start;padding-inline-start:28px}
-.sop-foundation.sop-spine-index-pages.sop-spine-index-pages .ff-pages[data-layout=anchored]>:is(button,a){border:0;border-bottom:4px solid #c6a774;background:#fff5df;color:#63492d}
-.sop-foundation.sop-spine-index-pages.sop-spine-index-pages:dir(rtl) .ff-page-window::before,.sop-foundation.sop-spine-index-pages.sop-spine-index-pages:dir(rtl) .ff-page-window :is(button,a)::before{transform:scaleX(-1)}
-.sop-foundation.sop-spine-index-pages.sop-spine-index-pages .ff-page-window :is(button,a){white-space:nowrap;font-size:12px}
-
-/* Compact pagination: retain material identity without a full-height index. */
-.sop-foundation.sop-spine-index-pages.sop-spine-index-pages .ff-pages[data-layout=anchored]>.ff-page-window{display:flex;align-items:stretch;gap:3px;padding:10px 0 0;min-height:0;overflow-x:auto;overflow-y:hidden;border-top:6px solid #b28b55}
-.sop-foundation.sop-spine-index-pages.sop-spine-index-pages .ff-page-window::before{display:none}
-.sop-foundation.sop-spine-index-pages.sop-spine-index-pages .ff-page-window :is(button,a){flex:1 0 32px;width:auto;height:48px;padding:0;justify-items:center;font-size:13px}
-.sop-foundation.sop-spine-index-pages.sop-spine-index-pages .ff-page-window :is(button,a)::before{inset:0;clip-path:polygon(0 0,100% 0,100% calc(100% - 7px),50% 100%,0 calc(100% - 7px))}
-.sop-foundation.sop-spine-index-pages.sop-spine-index-pages .ff-ellipsis{flex:0 0 16px;height:48px;padding:0;justify-content:center}
-
-/* Independent material structure after design review. */
-.sop-foundation.sop-spine-index-pages.sop-spine-index-pages .ff-pages[data-layout=anchored]>.ff-page-window{border-top:0;border-bottom:9px solid #b28b55;padding:14px 0 0;align-items:end;gap:2px}
-.sop-foundation.sop-spine-index-pages.sop-spine-index-pages .ff-page-window :is(button,a){height:48px;border-inline:1px solid #d2b58d;background:linear-gradient(90deg,#ead8b9,#fff9eb 45%,#e0c59b);color:#63492d;transition:height .2s}
-.sop-foundation.sop-spine-index-pages.sop-spine-index-pages .ff-page-window :is(button,a)::before{display:none}
-.sop-foundation.sop-spine-index-pages.sop-spine-index-pages .ff-page-window [aria-current=page]{height:62px;background:linear-gradient(90deg,#74512f,#886039 45%,#634125);color:#fff;border-top:5px solid #d4b581}
-.sop-foundation.sop-spine-index-pages.sop-spine-index-pages .ff-ellipsis{height:48px;background:#efe1c8}
+/* 厚みの違う本の背を下揃えにし、選択した冊子を引き出す。 */
+.sop-foundation.sop-spine-index-pages.sop-spine-index-pages[data-foundation] {
+  --paper:#17271b; --ink:#f1f4e6; --muted:#bbd0ad; --accent:#d6ed7a;
+  --edge:color-mix(in srgb,var(--ink) 20%,var(--paper)); --shade:color-mix(in srgb,var(--ink) 6%,var(--paper)); --wash:color-mix(in srgb,var(--accent) 16%,var(--paper));
+  --ff-base:var(--paper); --ff-ink:var(--ink); --ff-muted:var(--muted); --ff-accent:var(--accent); --ff-line:var(--edge);
+  .ff-heading {font:600 14px/1.4 Arial,sans-serif;letter-spacing:0;margin:0 0 15px}
+  .ff-eyebrow {display:none}
+  width:100%;max-width:var(--width,420px);container-type:inline-size;color:var(--ink);background:var(--paper);border-radius:var(--radius,16px);padding:var(--pad,18px);overflow-wrap:anywhere;
+  --key:3px;--tile:var(--shade);--type:Georgia;
+  .ff-page-window {min-height:70px;align-items:end;border-bottom:3px solid var(--muted)}
+  .ff-page-window [data-page]:nth-child(odd) {height:49px}
+  .ff-page-window [aria-current=page] {box-shadow:0 -7px var(--accent)}
+  .ff-page-info {display:none}
+  @media(prefers-reduced-motion:reduce){*::before,*::after,* {transition:none!important;animation:none!important}}
+  @media(forced-colors:active){:is([aria-current],[data-selected=true]) {outline:2px solid Highlight;outline-offset:-2px}}
+}

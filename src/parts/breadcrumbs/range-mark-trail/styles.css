@@ -1,8 +1,16 @@
 @import "../../../shared/foundation/base.css";
-/* Range Mark Trail — 経路の始点と終点を括る二つの印で、現在の深さを見せる。 */
-.sop-foundation.sop-range-mark-trail{--ff-accent:#dcbdb2;--ff-panel:#543d39;--ff-base:#362a2b;--ff-line:#a68073}.sop-foundation.sop-range-mark-trail .ff-breadcrumb ol{border-left:3px solid #ba9580;border-right:3px solid #ba9580;padding:11px 12px;gap:10px;flex-wrap:wrap;background:#6f483b22}.sop-foundation.sop-range-mark-trail .ff-breadcrumb li{padding:6px 0}.sop-foundation.sop-range-mark-trail .ff-breadcrumb li+li:before{content:"—";color:#a27b6e}.sop-foundation.sop-range-mark-trail .ff-breadcrumb li:last-child{border-bottom:2px solid #d4aa95;color:#f2dac8}
-@media(prefers-reduced-motion:reduce){.sop-foundation.sop-range-mark-trail,.sop-foundation.sop-range-mark-trail *,.sop-foundation.sop-range-mark-trail::before,.sop-foundation.sop-range-mark-trail::after{animation:none!important;transition:none!important}}
-@media(forced-colors:active){.sop-foundation.sop-range-mark-trail{color:CanvasText;background:Canvas;border:1px solid CanvasText;box-shadow:none}.sop-foundation.sop-range-mark-trail :is(button,input,a):focus-visible{outline:2px solid Highlight}}
-.sop-foundation.sop-range-mark-trail:focus-visible,.sop-foundation.sop-range-mark-trail :is(button,input,a):focus-visible{outline:2px solid var(--sop-focus,#b8dacb);outline-offset:4px}
+@import "../../../shared/foundation/path-index.css";
 
-.sop-foundation.sop-range-mark-trail[data-sop-paused] *,.sop-foundation.sop-range-mark-trail[data-paused=true] *,.sop-foundation.sop-range-mark-trail[data-wb-paused=true] *{animation-play-state:paused!important;transition:none!important}
+/* 経路全体の左右に計測器の目盛りを入れる。 */
+.sop-foundation.sop-range-mark-trail.sop-range-mark-trail[data-foundation] {
+  --paper:#222831; --ink:#f9f8f4; --muted:#bec4cd; --accent:#ffc45d;
+  --edge:color-mix(in srgb,var(--ink) 20%,var(--paper)); --shade:color-mix(in srgb,var(--ink) 6%,var(--paper)); --wash:color-mix(in srgb,var(--accent) 16%,var(--paper));
+  --ff-base:var(--paper); --ff-ink:var(--ink); --ff-muted:var(--muted); --ff-accent:var(--accent); --ff-line:var(--edge);
+  .ff-heading {font:600 14px/1.4 Arial,sans-serif;letter-spacing:0;margin:0 0 15px}
+  .ff-eyebrow {display:none}
+  width:100%;max-width:var(--width,420px);container-type:inline-size;color:var(--ink);background:var(--paper);border-radius:var(--radius,16px);padding:var(--pad,18px);overflow-wrap:anywhere;
+  --type:monospace;--key:0;--divide:"+";ol {border-inline:2px solid var(--accent);padding-inline:10px}
+  [aria-current=page] {font-size:24px}
+  @media(prefers-reduced-motion:reduce){*::before,*::after,* {transition:none!important;animation:none!important}}
+  @media(forced-colors:active){:is([aria-current],[data-selected=true]) {outline:2px solid Highlight;outline-offset:-2px}}
+}

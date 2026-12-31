@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "compact-attachment-upload",
   "kind": "uploads",
   "variant": "essential",
-  "label": "アイデアの素材を、ここに。",
+  "label": "ファイルの添付",
   "description": "",
   "defaultValue": [],
   "multiple": true,

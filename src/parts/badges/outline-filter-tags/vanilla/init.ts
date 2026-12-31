@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "outline-filter-tags",
   "kind": "badges",
   "variant": "essential",
-  "label": "小さな情報に、個性を。",
+  "label": "絞り込み",
   "description": "",
   "defaultValue": [
     "ready"
@@ -14,25 +14,27 @@ const config: FoundationConfig = {
   "items": [
     {
       "value": "design",
-      "label": "Design",
-      "badge": "8",
+      "label": "未読",
+      "badge": "9",
       "icon": "spark"
     },
     {
       "value": "motion",
-      "label": "Motion",
-      "badge": "4",
+      "label": "既読",
+      "badge": "28",
       "icon": "clock"
     },
     {
       "value": "ready",
-      "label": "Ready",
-      "icon": "check"
+      "label": "保存",
+      "icon": "check",
+      "badge": "6"
     },
     {
       "value": "review",
-      "label": "Review",
-      "icon": "info"
+      "label": "共有",
+      "icon": "info",
+      "badge": "3"
     }
   ]
 };

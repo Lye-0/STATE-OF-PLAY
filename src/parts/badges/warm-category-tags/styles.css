@@ -1,29 +1,20 @@
 @import "../../../shared/foundation/base.css";
-/* 温かいセリフ体のラベルと件数を同じ行で読む、分類用のタグ。 */
-.sop-foundation.sop-warm-category-tags {--ff-base:#e6dfd2;--ff-panel:#f6efdf;--ff-ink:#453d32;--ff-muted:#5b4c36;--ff-accent:#745933;--ff-accent2:#745933;--ff-line:#c2b399;--ff-radius:5px;color-scheme:light;background:#e6dfd2;padding:18px;border-radius:4px}.sop-foundation.sop-warm-category-tags .ff-eyebrow{display:none}.sop-foundation.sop-warm-category-tags .ff-heading{line-height:1.6;font-size:12px}.sop-foundation.sop-warm-category-tags .ff-floating{color:var(--ff-ink);background:var(--ff-panel)}.sop-foundation.sop-warm-category-tags .ff-tag{border-radius:4px;padding:7px 11px;border-color:#c8b58f}
-.sop-foundation.sop-warm-category-tags{max-width:100%}.sop-foundation.sop-warm-category-tags,.sop-foundation.sop-warm-category-tags *{box-sizing:border-box}.sop-foundation.sop-warm-category-tags :is(button,input,textarea,a){min-width:0}
-.sop-foundation.sop-warm-category-tags:focus-visible,.sop-foundation.sop-warm-category-tags :is(button,input,textarea,a,[tabindex]):focus-visible{outline:2px solid var(--sop-focus,#719ad4);outline-offset:3px}
-@media(prefers-reduced-motion:reduce){.sop-foundation.sop-warm-category-tags,.sop-foundation.sop-warm-category-tags *,.sop-foundation.sop-warm-category-tags::before,.sop-foundation.sop-warm-category-tags::after,.sop-foundation.sop-warm-category-tags *::before,.sop-foundation.sop-warm-category-tags *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-.sop-foundation.sop-warm-category-tags[data-sop-paused] *,.sop-foundation.sop-warm-category-tags[data-paused=true] *,.sop-foundation.sop-warm-category-tags[data-motion-running=false] *,.sop-foundation.sop-warm-category-tags[data-wb-paused=true] *{animation-play-state:paused!important}
-@media(forced-colors:active){.sop-foundation.sop-warm-category-tags{color:CanvasText;background:Canvas;border:1px solid CanvasText;box-shadow:none}.sop-foundation.sop-warm-category-tags :is(button,input,textarea,select,a){color:ButtonText;border-color:ButtonText;box-shadow:none}}
+@import "../../../shared/foundation/chip-set.css";
 
-@media(forced-colors:none){
-
-.sop-foundation.sop-warm-category-tags.sop-warm-category-tags{--ff-base:#f6f1e7;--ff-panel:#fffdf4;--ff-ink:#5b4c35;--ff-muted:#79684e;--ff-accent:#806239;--ff-line:#cbb996;background:#fffdf4;padding:20px;border-radius:0}
-.sop-foundation.sop-warm-category-tags.sop-warm-category-tags .ff-tags{display:flex;flex-wrap:wrap;gap:0 16px}
-.sop-foundation.sop-warm-category-tags.sop-warm-category-tags .ff-tag{border:0;border-radius:0;border-bottom:1px solid #cbb996;padding:10px 0;gap:9px;background:none;min-height:44px}
-.sop-foundation.sop-warm-category-tags.sop-warm-category-tags .ff-tag label>span,.sop-foundation.sop-warm-category-tags.sop-warm-category-tags .ff-tag>span{font:15px/1.7 Georgia,'Yu Mincho',serif}
-.sop-foundation.sop-warm-category-tags.sop-warm-category-tags .ff-tag small{font:11px/1.6 ui-monospace,monospace;color:#756246}
-.sop-foundation.sop-warm-category-tags.sop-warm-category-tags .ff-tag[data-selected=true]{background:#f2e8d4;color:#5b4c35;border-bottom:2px solid #806239}
-.sop-foundation.sop-warm-category-tags.sop-warm-category-tags .ff-tag button{width:28px;height:28px;color:#79684e}
-
+/* 見出しの下に控えめな分類を置き、本文の読み順を守る。 */
+.sop-foundation.sop-warm-category-tags.sop-warm-category-tags[data-foundation] {--paper:#f6f1e5;--ink:#27251f;--muted:#685f50;--accent:#9d3016;--edge:color-mix(in srgb,var(--ink) 20%,var(--paper));--shade:color-mix(in srgb,var(--ink) 6%,var(--paper));--wash:color-mix(in srgb,var(--accent) 16%,var(--paper));--ff-base:var(--paper);--ff-ink:var(--ink);--ff-muted:var(--muted);--ff-accent:var(--accent);--ff-line:var(--edge);width:100%;max-width:var(--width,420px);container-type:inline-size;color:var(--ink);background:var(--paper);border-radius:var(--radius,16px);padding:var(--pad,18px);overflow-wrap:anywhere;--key:2px;--radius:0;--tile:none;}
+.sop-foundation.sop-warm-category-tags.sop-warm-category-tags[data-foundation] .ff-heading {font:600 14px/1.4 Arial,sans-serif;letter-spacing:0;margin:0 0 15px;}
+.sop-foundation.sop-warm-category-tags.sop-warm-category-tags[data-foundation] .ff-eyebrow {display:none;}
+.sop-foundation.sop-warm-category-tags.sop-warm-category-tags[data-foundation] .ff-tag {border:0;}
+.sop-foundation.sop-warm-category-tags.sop-warm-category-tags[data-foundation] .ff-tag label>span:before {display:none;}
+.sop-foundation.sop-warm-category-tags.sop-warm-category-tags[data-foundation] .ff-tag[data-selected=true] {color:var(--accent);background:none;text-decoration:underline;text-underline-offset:5px;}
+@media (prefers-reduced-motion:reduce) {
+.sop-foundation.sop-warm-category-tags.sop-warm-category-tags[data-foundation] *::before, .sop-foundation.sop-warm-category-tags.sop-warm-category-tags[data-foundation] *::after, .sop-foundation.sop-warm-category-tags.sop-warm-category-tags[data-foundation] * {transition:none!important;animation:none!important;}
+}
+@media (forced-colors:active) {
+.sop-foundation.sop-warm-category-tags.sop-warm-category-tags[data-foundation] :is([aria-current],[data-selected=true]) {outline:2px solid Highlight;outline-offset:-2px;}
 }
 
-.sop-foundation.sop-warm-category-tags.sop-warm-category-tags .ff-tag{min-width:0;max-width:100%;flex-wrap:wrap}.sop-foundation.sop-warm-category-tags.sop-warm-category-tags .ff-tag label,.sop-foundation.sop-warm-category-tags.sop-warm-category-tags .ff-tag label>span,.sop-foundation.sop-warm-category-tags.sop-warm-category-tags .ff-tag>span{min-width:0;max-width:100%;overflow-wrap:anywhere}.sop-foundation.sop-warm-category-tags.sop-warm-category-tags .ff-tag label{flex:1 1 100%}.sop-foundation.sop-warm-category-tags.sop-warm-category-tags .ff-tag button{flex:none}@media(forced-colors:none){.sop-foundation.sop-warm-category-tags.sop-warm-category-tags .ff-tag small{opacity:1;color:#685438}}
-
-/* Label priority */
-.sop-foundation.sop-warm-category-tags.sop-warm-category-tags .ff-tags{gap:8px 14px;justify-content:flex-start;padding-block:8px}
-.sop-foundation.sop-warm-category-tags.sop-warm-category-tags .ff-tag{flex-wrap:nowrap;gap:6px;padding:4px 5px;min-height:40px}
-.sop-foundation.sop-warm-category-tags.sop-warm-category-tags .ff-tag label{flex:0 1 auto}
-.sop-foundation.sop-warm-category-tags.sop-warm-category-tags .ff-tag label>span,.sop-foundation.sop-warm-category-tags.sop-warm-category-tags .ff-tag>span{font-size:13px}
-.sop-foundation.sop-warm-category-tags.sop-warm-category-tags .ff-tag small{border-inline-start:1px solid #cbb996;border-left:0;padding-inline:6px 0;flex:none}
+/* Badge layout */
+.sop-foundation.sop-warm-category-tags[data-foundation][data-variant] .ff-tag small {align-self:flex-start;background:none;padding:2px 0;font:italic 14px Georgia;}
+.sop-foundation.sop-warm-category-tags[data-foundation][data-variant] .ff-tag label>span {padding-inline:7px;}

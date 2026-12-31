@@ -1,38 +1,10 @@
 @import "../../../shared/foundation/base.css";
-/* 三つの切断面を持つ一つの石柱へ、通知の標石を留めるデザイン。丸いアイコンと角丸箱を廃止し、46pxの五角の石柱と、8px重なる横の標石、上4px/下6pxの小口を作る。通知記号は柱へ刻み、本文と操作は標石の面へ固定する。 */
-
-.sop-foundation.sop-stone-marker-notice.sop-stone-marker-notice{--paper:#faf0da;--ink:#70543c;--muted:#866c54;--accent:#a98352;--ff-ink:var(--ink);--ff-muted:var(--muted);--ff-panel:var(--paper);--ff-line:#c2a580;--ff-accent:var(--accent);--ff-radius:0;color:var(--ink);color-scheme:light;max-width:100%;min-width:0;background:transparent;overflow-wrap:anywhere}
-.sop-foundation.sop-stone-marker-notice.sop-stone-marker-notice,.sop-foundation.sop-stone-marker-notice.sop-stone-marker-notice *,.sop-foundation.sop-stone-marker-notice.sop-stone-marker-notice *::before,.sop-foundation.sop-stone-marker-notice.sop-stone-marker-notice *::after{box-sizing:border-box}
-.sop-foundation.sop-stone-marker-notice.sop-stone-marker-notice .ff-toast-stack{width:min(410px,calc(100vw - 32px));max-height:calc(100vh - 40px);background:transparent;padding:8px;border:0;inset:auto 16px 16px auto;overflow-x:hidden;overflow-y:auto}
-.sop-foundation.sop-stone-marker-notice.sop-stone-marker-notice .ff-notice{position:relative;isolation:isolate;display:flex;align-items:flex-start;gap:12px;padding:28px 16px 30px 16px;margin:0;border:0;border-radius:0;background:transparent;box-shadow:none;min-height:120px;overflow:visible;transform:none;animation:none}
-.sop-foundation.sop-stone-marker-notice.sop-stone-marker-notice .ff-notice::before,.sop-foundation.sop-stone-marker-notice.sop-stone-marker-notice .ff-notice::after{content:"";position:absolute;pointer-events:none;box-sizing:border-box}
-.sop-foundation.sop-stone-marker-notice.sop-stone-marker-notice .ff-notice::before{inset:8px 0 8px 35px;background:var(--paper);border-block:3px solid #d8bf95;clip-path:polygon(0 0,100% 0,calc(100% - 7px) 14px,100% 28px,calc(100% - 7px) 42px,100% 56px,100% 100%,0 100%);z-index:-1}
-.sop-foundation.sop-stone-marker-notice.sop-stone-marker-notice .ff-notice::after{inset-block:0;inset-inline-start:0;width:60px;border-radius:50% / 12px;background:linear-gradient(90deg,#b5966c 0 8px,#e0c49b 16px,#cfaf80 40px,#937047 60px);border-block:9px solid #ae8b5d;z-index:-2}
-.sop-foundation.sop-stone-marker-notice.sop-stone-marker-notice .ff-notice-icon{width:38px;height:38px;display:grid;place-items:center;flex:none;border:3px double #ac8857;border-radius:50%;background:#ead2ab;color:#8d693b;padding:0}
-.sop-foundation.sop-stone-marker-notice.sop-stone-marker-notice .ff-notice strong{font:600 14px/1.5 Arial,"Yu Gothic",sans-serif;color:var(--ink);overflow-wrap:anywhere}
-.sop-foundation.sop-stone-marker-notice.sop-stone-marker-notice .ff-notice p{font:11px/1.7 Arial,"Yu Gothic",sans-serif;color:var(--muted);overflow-wrap:anywhere}
-.sop-foundation.sop-stone-marker-notice.sop-stone-marker-notice .ff-notice-copy{flex:1;min-width:0;text-align:start}
-.sop-foundation.sop-stone-marker-notice.sop-stone-marker-notice .ff-inline-action{font:12px/1.6 Arial,"Yu Gothic",sans-serif;color:#876438;padding:5px 0;border:0;border-bottom:1px solid #a98352;min-height:34px;background:transparent;max-width:100%;overflow-wrap:anywhere}
-.sop-foundation.sop-stone-marker-notice.sop-stone-marker-notice [data-notice-close]{width:34px;height:34px;flex:none;min-width:0;color:var(--ink)}
-.sop-foundation.sop-stone-marker-notice.sop-stone-marker-notice :is(button,a):focus-visible{outline:2px solid #2878c7;outline-offset:3px}
-.sop-foundation.sop-stone-marker-notice.sop-stone-marker-notice .ff-notice[data-tone=error]{--paper:#fbede0;--ink:#8b4c3e}
-.sop-foundation.sop-stone-marker-notice.sop-stone-marker-notice .ff-notice[data-tone=warning]{--paper:#fff1ce;--ink:#806238}
-.sop-foundation.sop-stone-marker-notice.sop-stone-marker-notice .ff-notice[data-tone=success]{--paper:#edf2db;--ink:#647542}
-.sop-foundation.sop-stone-marker-notice.sop-stone-marker-notice [hidden]{display:none!important}
-@media(prefers-reduced-motion:reduce){.sop-foundation.sop-stone-marker-notice.sop-stone-marker-notice,.sop-foundation.sop-stone-marker-notice.sop-stone-marker-notice *,.sop-foundation.sop-stone-marker-notice.sop-stone-marker-notice *::before,.sop-foundation.sop-stone-marker-notice.sop-stone-marker-notice *::after{animation:none!important;transition:none!important}}
-@media(forced-colors:active){.sop-foundation.sop-stone-marker-notice.sop-stone-marker-notice{--ink:CanvasText;--muted:CanvasText;--paper:Canvas;--accent:Highlight;color:CanvasText}.sop-foundation.sop-stone-marker-notice.sop-stone-marker-notice .ff-notice,.sop-foundation.sop-stone-marker-notice.sop-stone-marker-notice .ff-notice[data-tone]{--ink:CanvasText;--muted:CanvasText;color:CanvasText;background:Canvas;border:1px solid ButtonText;padding:18px;clip-path:none}.sop-foundation.sop-stone-marker-notice.sop-stone-marker-notice .ff-notice::before,.sop-foundation.sop-stone-marker-notice.sop-stone-marker-notice .ff-notice::after{display:none!important}.sop-foundation.sop-stone-marker-notice.sop-stone-marker-notice .ff-notice-icon,.sop-foundation.sop-stone-marker-notice.sop-stone-marker-notice .ff-inline-action,.sop-foundation.sop-stone-marker-notice.sop-stone-marker-notice [data-notice-close]{color:ButtonText;background:Canvas;border-color:ButtonText}}
-
-.sop-foundation.sop-stone-marker-notice.sop-stone-marker-notice .ff-notice{padding:26px 20px;min-height:112px}
-.sop-foundation.sop-stone-marker-notice.sop-stone-marker-notice .ff-notice::before{inset:0;background:var(--paper);border:0;clip-path:none;border-radius:0;box-shadow:none}
-.sop-foundation.sop-stone-marker-notice.sop-stone-marker-notice .ff-notice::after{display:none;inset:0;width:auto;height:auto;border:0;border-radius:0;background:none;clip-path:none;box-shadow:none;z-index:-2}
-.sop-foundation.sop-stone-marker-notice.sop-stone-marker-notice .ff-notice-icon{position:relative;width:32px;height:32px;border:0;background:none;box-shadow:none;border-radius:0;z-index:1;color:var(--accent)}
-.sop-foundation.sop-stone-marker-notice.sop-stone-marker-notice [data-notice-close]{position:relative;z-index:2}
-@media(forced-colors:active){.sop-foundation.sop-stone-marker-notice.sop-stone-marker-notice .ff-notice,.sop-foundation.sop-stone-marker-notice.sop-stone-marker-notice .ff-notice[data-tone]{padding:18px!important;color:CanvasText!important;background:Canvas!important;border:1px solid ButtonText!important;box-shadow:none!important;clip-path:none!important}.sop-foundation.sop-stone-marker-notice.sop-stone-marker-notice .ff-notice-icon{position:relative!important;inset:auto!important;transform:none!important;border:0!important;color:CanvasText!important}.sop-foundation.sop-stone-marker-notice.sop-stone-marker-notice .ff-notice-icon::before,.sop-foundation.sop-stone-marker-notice.sop-stone-marker-notice .ff-notice-icon::after{display:none!important}.sop-foundation.sop-stone-marker-notice.sop-stone-marker-notice .ff-notice-copy{color:CanvasText}.sop-foundation.sop-stone-marker-notice.sop-stone-marker-notice [data-notice-close]{position:relative!important;inset:auto!important}}
-
-.sop-foundation.sop-stone-marker-notice.sop-stone-marker-notice{--paper:#eaf0f1;--ink:#436472;--muted:#657f89;--accent:#6a8b9b}
-.sop-foundation.sop-stone-marker-notice.sop-stone-marker-notice .ff-notice{padding:34px 20px 30px 12px;min-height:140px}
-.sop-foundation.sop-stone-marker-notice.sop-stone-marker-notice .ff-notice::before{inset:18px 0 12px 38px;border-top:4px solid #bdcdd0;border-bottom:6px solid #a3b8c0;clip-path:polygon(0 0,calc(100% - 15px) 0,100% 15px,100% 100%,0 100%)}
-.sop-foundation.sop-stone-marker-notice.sop-stone-marker-notice .ff-notice::after{display:block;inset-inline-start:0;inset-inline-end:auto;width:46px;background:linear-gradient(90deg,#b6c6ca 0 12px,#8ba4b0 12px 34px,#5d7d8b 34px);clip-path:polygon(50% 0,100% 22px,100% 100%,0 100%,0 22px);z-index:0}
-.sop-foundation.sop-stone-marker-notice.sop-stone-marker-notice .ff-notice-icon{width:32px;height:32px;color:#446778;z-index:1}
-.sop-foundation.sop-stone-marker-notice.sop-stone-marker-notice:dir(rtl) .ff-notice{padding-inline:12px 20px}
-.sop-foundation.sop-stone-marker-notice.sop-stone-marker-notice:dir(rtl) .ff-notice::before{left:0;right:38px;transform:scaleX(-1)}
+@import "../../../shared/foundation/dispatch.css";
+/* 石に彫ったような窪みが状態を伝える */
+.sop-foundation[data-foundation=toasts].sop-stone-marker-notice{color-scheme:light;--error:#ae1624;--warning:#864600;--ff-panel:#eeeeea;--ff-ink:#1e2327;--ff-muted:#55595b;--ff-accent:#263233;--ff-line:color-mix(in srgb,var(--ff-ink) 18%,var(--ff-panel));--ff-radius:32px}
+.sop-foundation[data-foundation=toasts].sop-stone-marker-notice{--arrival:translateY(-9px)}
+.sop-foundation[data-foundation=toasts].sop-stone-marker-notice .ff-notice-icon{box-shadow:inset 0 4px 7px #0007,0 2px 0 white;border-radius:43% 57% 45% 55%;align-self:center}
+.sop-foundation[data-foundation=toasts].sop-stone-marker-notice .ff-notice strong{font-weight:500;font-size:17px}
+.sop-foundation[data-foundation=toasts].sop-stone-marker-notice .ff-inline-action{border-radius:30px}
+@media(prefers-reduced-motion:reduce){.sop-foundation[data-foundation=toasts].sop-stone-marker-notice *{transition:none;animation:none}}
+@media(forced-colors:active){.sop-foundation[data-foundation=toasts].sop-stone-marker-notice button{border:1px solid ButtonText}}

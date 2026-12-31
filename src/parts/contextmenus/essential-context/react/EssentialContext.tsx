@@ -3,7 +3,7 @@ import React from 'react';
 import {ContextView,type ContextProps} from '../../../../shared/workbench/context-view';
 import '../styles.css';
 export type { ContextProps as EssentialContextProps };
-/** 対象だけに反応する、キーボードでも使える操作メニュー。 */
+/** メモの行頭に編集の目印を置き、固定と削除を本文操作から離す。 */
 export default function EssentialContext(props:ContextProps) {
- return <ContextView {...props} skin="essential-context" />;
+ return <ContextView {...props} className={`wb-edition ${props.className??''}`} skin="essential-context" />;
 }

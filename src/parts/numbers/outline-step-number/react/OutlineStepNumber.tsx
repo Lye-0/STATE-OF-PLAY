@@ -8,13 +8,13 @@ const config: FoundationConfig = {
   "id": "outline-step-number",
   "kind": "numbers",
   "variant": "essential",
-  "label": "必要な量を、ちょうどよく。",
+  "label": "発注数",
   "description": "",
   "defaultValue": 3,
   "min": 0,
   "max": 24,
   "step": 1,
-  "unit": "UNITS"
+  "unit": "個"
 };
 export type OutlineStepNumberProps = FoundationProps;
 /** Outline Step Number: Bタイプ。元の外観と、ネイティブ操作を保つ独立したDOM領域。 */

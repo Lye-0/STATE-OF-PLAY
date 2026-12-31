@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "plain-result-pages",
   "kind": "pagination",
   "variant": "essential",
-  "label": "コレクションをめくる",
+  "label": "一覧のページ",
   "description": "",
   "defaultValue": 4,
   "totalPages": 12,

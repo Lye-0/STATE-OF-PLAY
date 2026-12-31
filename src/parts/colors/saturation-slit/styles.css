@@ -1,9 +1,33 @@
 @import "../../../shared/signature/color.css";
-/* Saturation Slit — 横に長い色の細窓と、大きなHEXの読取欄を持つ色調整器。 */
-.sop-sig.sop-saturation-slit{--sg-bg:#1c3943;--sg-line:#719eaa;--sg-ink:#d8ece6;--sg-muted:#a0c0c1}.sop-sig.sop-saturation-slit .sg-color-panel{background:#264d55;border:0;border-top:3px solid #8bb0b7;border-bottom:1px solid #82acae;border-radius:0;padding:21px}.sop-sig.sop-saturation-slit .sg-color-workspace{min-height:66px;border-top:1px solid #7a9fa9;border-bottom:1px solid #7a9fa9;padding:5px 0}.sop-sig.sop-saturation-slit .sg-color-sv{height:56px;border-radius:0}.sop-sig.sop-saturation-slit .sg-color-axis{grid-template-columns:32px 1fr 31px;gap:13px;margin:16px 0}.sop-sig.sop-saturation-slit .sg-color-axis input{height:3px;border-radius:0}.sop-sig.sop-saturation-slit .sg-color-entry input[data-hex]{font:24px Consolas;letter-spacing:2px}.sop-sig.sop-saturation-slit .sg-color-palette button{width:22px;height:22px;border-radius:3px}
-@media(prefers-reduced-motion:reduce){.sop-sig.sop-saturation-slit,.sop-sig.sop-saturation-slit *,.sop-sig.sop-saturation-slit::before,.sop-sig.sop-saturation-slit::after{animation:none!important;transition:none!important}}
-@media(forced-colors:active){.sop-sig.sop-saturation-slit{color:CanvasText;background:Canvas;border:1px solid CanvasText;box-shadow:none}.sop-sig.sop-saturation-slit :is(button,input,a):focus-visible{outline:2px solid Highlight}}
-.sop-sig.sop-saturation-slit:focus-visible,.sop-sig.sop-saturation-slit :is(button,input,a):focus-visible{outline:2px solid var(--sop-focus,#b8dacb);outline-offset:4px}
 
-.sop-sig.sop-saturation-slit[data-sop-paused] *,.sop-sig.sop-saturation-slit[data-paused=true] *,.sop-sig.sop-saturation-slit[data-wb-paused=true] *{animation-play-state:paused!important;transition:none!important}
-.sop-sig.sop-saturation-slit *{animation-play-state:var(--sg-play,running)!important}
+/* Interaction detail */
+.sop-sig.sop-saturation-slit[data-sg-kind] {--sg-bg:#122727;--sg-ink:#edfffb;--sg-muted:#a4cdc5;--sg-line:color-mix(in srgb,var(--sg-ink) 20%,var(--sg-bg));--sg-a:var(--sg-ink);--sg-soft:var(--sg-line);container-type:inline-size;max-width:var(--width,404px);--field:64px;--curve:32px;--edge:30px;--proof:32px;}
+.sop-sig.sop-saturation-slit[data-sg-kind] .sg-color-panel {padding:var(--inset,18px);border-radius:var(--edge,16px);display:grid;gap:var(--space,14px);grid-template-columns:minmax(0,1fr);}
+.sop-sig.sop-saturation-slit[data-sg-kind] .sg-color-panel>* {margin:0;min-width:0;}
+.sop-sig.sop-saturation-slit[data-sg-kind] .sg-color-heading .sg-label {font-size:15px;letter-spacing:0;}
+.sop-sig.sop-saturation-slit[data-sg-kind] .sg-color-swatch {width:var(--proof,42px);height:var(--proof,42px);border-radius:var(--cut,50%);box-shadow:none;border:1px solid #8886;}
+.sop-sig.sop-saturation-slit[data-sg-kind] .sg-color-swatch i, .sop-sig.sop-saturation-slit[data-sg-kind] .sg-color-palette button span {display:none;}
+.sop-sig.sop-saturation-slit[data-sg-kind] .sg-color-workspace {min-height:0;}
+.sop-sig.sop-saturation-slit[data-sg-kind] .sg-color-sv {height:var(--field,120px);border-radius:var(--curve,6px);box-shadow:none;}
+.sop-sig.sop-saturation-slit[data-sg-kind] .sg-color-palette {gap:var(--gap,6px);}
+.sop-sig.sop-saturation-slit[data-sg-kind] .sg-color-palette button {flex:1 0 28px;min-height:var(--tile,40px);border-radius:var(--key,7px);border:1px solid #8884;}
+.sop-sig.sop-saturation-slit[data-sg-kind] .sg-color-palette button:enabled:hover {box-shadow:inset 0 0 0 2px #fff9;}
+.sop-sig.sop-saturation-slit[data-sg-kind] .sg-color-palette button[aria-pressed=true] {outline:2px solid var(--sg-ink);outline-offset:2px;}
+.sop-sig.sop-saturation-slit[data-sg-kind] .sg-color-entry {padding-top:10px;}
+.sop-sig.sop-saturation-slit[data-sg-kind] .sg-color-entry label {font:12px monospace;}
+.sop-sig.sop-saturation-slit[data-sg-kind] .sg-color-entry [data-native] {width:38px;height:36px;}
+.sop-sig.sop-saturation-slit[data-sg-kind] :is(.sg-rgb-channel,.sg-color-axis) {margin:0;grid-template-columns:40px minmax(0,1fr) 28px;min-height:34px;font:12px monospace;gap:6px;}
+.sop-sig.sop-saturation-slit[data-sg-kind] :is(.sg-rgb-channel,.sg-color-axis) output {text-align:end;color:var(--sg-ink);}
+.sop-sig.sop-saturation-slit[data-sg-kind] :is(.sg-rgb-channel,.sg-color-axis) input {height:12px;cursor:pointer;}
+.sop-sig.sop-saturation-slit[data-sg-kind] .sg-rgb-channel input {background:linear-gradient(to right,#000,var(--rgb));}
+.sop-sig.sop-saturation-slit[data-sg-kind] .sg-rgb-channel {--rgb:#f43;}
+.sop-sig.sop-saturation-slit[data-sg-kind] .sg-rgb-channel:nth-child(2) {--rgb:#3c7;}
+.sop-sig.sop-saturation-slit[data-sg-kind] .sg-rgb-channel:nth-child(3) {--rgb:#46f;}
+.sop-sig.sop-saturation-slit[data-sg-kind] .sg-color-palette {display:none;}
+.sop-sig.sop-saturation-slit[data-sg-kind] .sg-color-controls .sg-color-axis:nth-child(2) input {height:24px;border-radius:20px;}
+@media (prefers-reduced-motion:reduce) {
+.sop-sig.sop-saturation-slit[data-sg-kind] * {transition:none!important;animation:none!important;}
+}
+@media (forced-colors:active) {
+.sop-sig.sop-saturation-slit[data-sg-kind] :is([data-exact=true],[aria-pressed=true],[data-selected=true]) {outline:2px solid Highlight;outline-offset:-2px;}
+}

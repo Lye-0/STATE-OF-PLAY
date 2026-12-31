@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "mercury-tags",
   "kind": "badges",
   "variant": "mercury",
-  "label": "小さな情報に、個性を。",
+  "label": "金属元素",
   "description": "",
   "defaultValue": [
     "ready"
@@ -18,21 +18,19 @@ const config: FoundationConfig = {
   "items": [
     {
       "value": "design",
-      "label": "Design",
-      "badge": "8"
+      "label": "Hg"
     },
     {
       "value": "motion",
-      "label": "Motion",
-      "badge": "4"
+      "label": "Fe"
     },
     {
       "value": "ready",
-      "label": "Ready"
+      "label": "Cu"
     },
     {
       "value": "review",
-      "label": "Review"
+      "label": "Al"
     }
   ]
 };

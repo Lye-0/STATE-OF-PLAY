@@ -22,6 +22,7 @@ export function mountPopupSample(root:HTMLElement, _part:PartPreview) {
   const window = root.querySelector<HTMLDialogElement>(':scope > dialog')!;
   const sample = document.createElement('div');
   sample.className = root.className+' sop-popup-thumbnail';
+  if(root.dataset.transitPopup)sample.dataset.transitPopup=root.dataset.transitPopup;
   sample.setAttribute('aria-hidden','true'); sample.inert = true;
   const miniature = document.createElement('div');miniature.className='sop-popup-window';
   miniature.append(window.firstElementChild!.cloneNode(true));

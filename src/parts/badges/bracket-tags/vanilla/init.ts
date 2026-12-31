@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "bracket-tags",
   "kind": "badges",
   "variant": "essential",
-  "label": "小さな情報に、個性を。",
+  "label": "検索条件",
   "description": "",
   "defaultValue": [
     "ready"
@@ -14,25 +14,27 @@ const config: FoundationConfig = {
   "items": [
     {
       "value": "design",
-      "label": "Design",
-      "badge": "8",
-      "icon": "spark"
+      "label": "TS",
+      "icon": "spark",
+      "badge": "12"
     },
     {
       "value": "motion",
-      "label": "Motion",
-      "badge": "4",
-      "icon": "clock"
+      "label": "JS",
+      "icon": "clock",
+      "badge": "8"
     },
     {
       "value": "ready",
-      "label": "Ready",
-      "icon": "check"
+      "label": "CSS",
+      "icon": "check",
+      "badge": "16"
     },
     {
       "value": "review",
-      "label": "Review",
-      "icon": "info"
+      "label": "SQL",
+      "icon": "info",
+      "badge": "3"
     }
   ]
 };

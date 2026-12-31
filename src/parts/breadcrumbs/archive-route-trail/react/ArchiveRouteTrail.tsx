@@ -8,38 +8,38 @@ const config: FoundationConfig = {
   "id": "archive-route-trail",
   "kind": "breadcrumbs",
   "variant": "essential",
-  "label": "あなたが、いまいる場所。",
+  "label": "資料室",
   "description": "",
   "defaultValue": null,
   "items": [
     {
       "value": "home",
-      "label": "Home",
+      "label": "Archive",
       "href": "#home"
     },
     {
       "value": "library",
-      "label": "Library",
+      "label": "室内",
       "href": "#library"
     },
     {
       "value": "objects",
-      "label": "Objects",
+      "label": "建築",
       "href": "#objects"
     },
     {
       "value": "materials",
-      "label": "Materials",
+      "label": "住宅",
       "href": "#materials"
     },
     {
       "value": "paper",
-      "label": "Paper"
+      "label": "Casa"
     }
   ]
 };
 export type ArchiveRouteTrailProps = FoundationProps;
-/** 薄い書庫の棚に沿って祖先をたどり、現在地だけを小さな索引タブにするパンくず。 */
+/** 箱の見出しから一段下の資料名へ視線を送る。 */
 export default forwardRef<HTMLDivElement, ArchiveRouteTrailProps>(function ArchiveRouteTrail(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBreadcrumbs} mountContent={mountBreadcrumbs}/>;
 });

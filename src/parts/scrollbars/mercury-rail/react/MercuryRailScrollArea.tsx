@@ -3,7 +3,7 @@ import React from 'react';
 import { useKineticScroll, type ScrollAreaProps } from '../../../../shared/use-kinetic-scroll';
 import '../styles.css';
 export type { ScrollAreaProps } from '../../../../shared/use-kinetic-scroll';
-/** 液体金属の首がつまみに吸い付き、速度に応じて伸びる。移動位置は遅延させない。 */
+/** 鏡面の反射を細くし水銀の輪郭を際立たせる。 */
 export default function MercuryRailScrollArea(props: ScrollAreaProps) {
   const { children, orientation = 'vertical', viewportLabel = 'スクロールする内容', scrollbarLabel = 'コンテンツのスクロール位置', onProgressChange: _onProgressChange, className = '', ...attributes } = props;
   const {root, viewportId} = useKineticScroll('mercury',props);

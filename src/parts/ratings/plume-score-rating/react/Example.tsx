@@ -1,7 +1,7 @@
 import React, {useState} from 'react';
 import PlumeScoreRating from './PlumeScoreRating';
 const initial = {
-  "label": "この体験を評価する",
+  "label": "筆の運び",
   "defaultValue": 3,
   "max": 5,
   "clearable": true

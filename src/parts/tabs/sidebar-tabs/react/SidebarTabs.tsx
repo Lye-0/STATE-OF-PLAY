@@ -3,5 +3,5 @@ import React from 'react';
 import {TabsView,type TabsProps} from '../../../../shared/tabs-view';
 import '../styles.css';
 export type {TabsProps,TabItem} from '../../../../shared/tabs-view';
-/** 横に並べるだけではない、縦型ナビゲーションのタブ。 */
-export default function SidebarTabs({orientation='vertical',className='',...props}:TabsProps){return <TabsView {...props} orientation={orientation} className={`sop-sidebar-tabs ${className}`}/>;}
+/** 左側の選択位置と右側の内容の起点を合わせる。 */
+export default function SidebarTabs({orientation='vertical',className='',...props}:TabsProps){return <TabsView {...props} data-edition="sidebar" orientation={orientation} className={`sop-sidebar-tabs ${className}`}/>;}

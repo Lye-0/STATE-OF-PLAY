@@ -1,21 +1,9 @@
 @import "../../../shared/foundation/base.css";
-.sop-foundation.sop-compact-choice{--ff-accent:#c8c8ce;--ff-accent2:#c8c8ce;--ff-base:#222228;--ff-panel:#292930;--ff-line:color-mix(in srgb,#c8c8ce 30%,#222228);--ff-ink:#eeeede;--ff-muted:#94949e;--ff-radius:5px;}
-.sop-foundation.sop-compact-choice .ff-choice,.sop-foundation.sop-compact-choice .ff-combo-shell,.sop-foundation.sop-compact-choice .ff-stepper,.sop-foundation.sop-compact-choice .ff-progress-visual,.sop-foundation.sop-compact-choice .ff-notice,.sop-foundation.sop-compact-choice .ff-pages,.sop-foundation.sop-compact-choice .ff-dropzone{box-shadow:none;}
-.sop-foundation.sop-compact-choice .ff-eyebrow{display:none;}
-.sop-foundation.sop-compact-choice .ff-choice-icon{display:none;}
-.sop-foundation.sop-compact-choice .ff-choice{min-height:53px;}
-.sop-foundation.sop-compact-choice .ff-choice-copy small{font-size:10px;}
-.sop-foundation.sop-compact-choice .ff-ticks{display:none;}
-.sop-foundation.sop-compact-choice .ff-rail{height:5px;top:18px;border:0;box-shadow:none;}
-.sop-foundation.sop-compact-choice [data-range]::-webkit-slider-thumb{width:21px;height:21px;margin-top:-3px;background:var(--ff-accent);border:3px solid var(--ff-panel);box-shadow:0 0 0 1px var(--ff-accent),0 2px 5px #0003;}
-.sop-foundation.sop-compact-choice .ff-reading{font-size:28px;}
-.sop-foundation.sop-compact-choice .ff-stepper{min-height:53px;}
-.sop-foundation.sop-compact-choice [data-number]{font-size:23px;}
-.sop-foundation.sop-compact-choice .ff-choice:hover{transform:none;}
-.sop-foundation.sop-compact-choice .ff-progress-track{height:7px;border:0;border-radius:8px;}
-.sop-foundation.sop-compact-choice .ff-progress-visual{padding:15px;}
-.sop-foundation.sop-compact-choice .ff-progress-fill{box-shadow:none;}
-.sop-foundation.sop-compact-choice .ff-choice,.sop-foundation.sop-compact-choice .ff-option{padding:8px;min-height:46px;}
-.sop-foundation.sop-compact-choice .ff-reading{margin-bottom:12px;}
-.sop-foundation.sop-compact-choice .ff-tags{gap:5px;}
-.sop-foundation.sop-compact-choice .ff-tag{min-height:28px;padding:4px 7px;}
+@import "../../../shared/foundation/choice-sheet.css";
+/* 行間の選択肢をコンパクトに比較 */
+.sop-foundation.sop-compact-choice{--ff-ink:#f8f8fa;--ff-muted:#bfbfc5;--ff-accent:#e1d7ff;--ff-line:color-mix(in srgb,#f8f8fa 23%,#19191c);--ff-radius:8px;--ff-base:#19191c;--ff-panel:#19191c}
+.sop-foundation.sop-compact-choice .ff-choice{min-height:46px;padding:8px 12px}
+.sop-foundation.sop-compact-choice .ff-choice-badge{display:none}
+.sop-foundation.sop-compact-choice .ff-choice-copy{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+@media(prefers-reduced-motion:reduce){.sop-foundation.sop-compact-choice *,.sop-foundation.sop-compact-choice *::before,.sop-foundation.sop-compact-choice *::after{transition:none!important;animation:none!important}}
+@media(forced-colors:active){.sop-foundation.sop-compact-choice :focus-visible{outline:2px solid Highlight}}

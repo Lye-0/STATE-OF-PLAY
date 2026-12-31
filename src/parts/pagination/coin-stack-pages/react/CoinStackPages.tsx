@@ -8,14 +8,14 @@ const config: FoundationConfig = {
   "id": "coin-stack-pages",
   "kind": "pagination",
   "variant": "essential",
-  "label": "コレクションをめくる",
+  "label": "収集品",
   "description": "",
   "defaultValue": 4,
   "totalPages": 12,
   "paginationLayout": "anchored"
 };
 export type CoinStackPagesProps = FoundationProps;
-/** 硬貨を一列に整列させたページ送り。省略記号も同じ軸に置き、薄い段差で現在の硬貨を読み分ける。 */
+/** 円い硬貨を横から重ね、選択した一枚の縁だけに段差をつける。 */
 export default forwardRef<HTMLDivElement, CoinStackPagesProps>(function CoinStackPages(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderPagination} mountContent={mountPagination}/>;
 });

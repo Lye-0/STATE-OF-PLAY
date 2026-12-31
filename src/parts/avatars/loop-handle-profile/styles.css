@@ -1,49 +1,15 @@
 @import "../../../shared/signature/avatar.css";
-/* 肖像を大きい取っ手の輪へ収め、実人物名を下の同じ握り面へ記すプロフィール。左上の13pxの小ループ付きカードを廃し、全札の60pxの曲がる上面、高さ88pxの真の空隙、84pxの肖像が輪の内へ入る一体の大きい輪郭にする。名前の握り面と肖像の間は30pxの開きで区別し、実名前/所属の長さが一体材を伸ばす。選択でも写真と文字のnative位置を動かさない。 */
+@import "../../../shared/signature/portrait-set.css";
 
-.sop-sig.sop-loop-handle-profile.sop-loop-handle-profile{--paper:#f5eee5;--ink:#65513c;--muted:#8b7861;--accent:#8d6943;--edge:#d1bb9e;--sg-bg:var(--paper);--sg-panel:var(--paper);--sg-ink:var(--ink);--sg-muted:var(--muted);--sg-a:var(--accent);--sg-line:var(--edge);color:var(--ink);color-scheme:light;background:var(--paper);width:100%;max-width:min(100%,400px);min-width:0;padding:18px;container-type:inline-size;overflow-wrap:anywhere}
-.sop-sig.sop-loop-handle-profile.sop-loop-handle-profile,.sop-sig.sop-loop-handle-profile.sop-loop-handle-profile *,.sop-sig.sop-loop-handle-profile.sop-loop-handle-profile *::before,.sop-sig.sop-loop-handle-profile.sop-loop-handle-profile *::after{box-sizing:border-box}
-.sop-sig.sop-loop-handle-profile.sop-loop-handle-profile .sg-avatar-stage{padding:0;min-height:0;background:none;border:0;border-radius:0;overflow:visible}
-.sop-sig.sop-loop-handle-profile.sop-loop-handle-profile .sg-avatar-orbits,.sop-sig.sop-loop-handle-profile.sop-loop-handle-profile .sg-avatar-baseline,.sop-sig.sop-loop-handle-profile.sop-loop-handle-profile .sg-portrait-blades{display:none}
-.sop-sig.sop-loop-handle-profile.sop-loop-handle-profile .sg-avatar-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:18px;min-width:0;align-items:stretch;justify-content:stretch}
-.sop-sig.sop-loop-handle-profile.sop-loop-handle-profile .sg-person{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:10px;width:100%;max-width:100%;min-width:0;min-height:100px;padding:16px 14px 20px;border:0;border-radius:0;background:none;color:var(--ink);text-align:start;box-shadow:none;transform:none}
-.sop-sig.sop-loop-handle-profile.sop-loop-handle-profile .sg-person::before,.sop-sig.sop-loop-handle-profile.sop-loop-handle-profile .sg-person::after{content:"";display:none;position:absolute;z-index:-1;pointer-events:none}
-.sop-sig.sop-loop-handle-profile.sop-loop-handle-profile .sg-person:disabled{opacity:.5}
-.sop-sig.sop-loop-handle-profile.sop-loop-handle-profile .sg-portrait{position:relative;isolation:isolate;display:block;flex:none;width:76px;height:76px;margin:0;transform:none!important;filter:none!important;transition:none;overflow:visible}
-.sop-sig.sop-loop-handle-profile.sop-loop-handle-profile .sg-portrait-picture{inset:0;display:grid;place-items:center;background:#fdf8ee;border:0;border-radius:50%;box-shadow:none;transform:none!important;overflow:hidden}
-.sop-sig.sop-loop-handle-profile.sop-loop-handle-profile .sg-portrait-picture img{width:100%;height:100%;object-fit:cover;transform:none!important;filter:none!important}
-.sop-sig.sop-loop-handle-profile.sop-loop-handle-profile .sg-initials{font:24px/1 Georgia,"Yu Mincho",serif;letter-spacing:0;color:var(--ink);text-shadow:none}
-.sop-sig.sop-loop-handle-profile.sop-loop-handle-profile .sg-portrait-ring{inset:-4px;border:1px solid var(--edge);border-radius:50%;transform:none;scale:1;box-shadow:none;transition:none}
-.sop-sig.sop-loop-handle-profile.sop-loop-handle-profile .sg-person[data-selected=true] .sg-portrait-ring{border-color:var(--accent)}
-.sop-sig.sop-loop-handle-profile.sop-loop-handle-profile .sg-person-copy{position:relative;min-width:0;width:100%;max-width:100%;display:flex;flex-direction:column;align-items:stretch;gap:4px;text-align:start}
-.sop-sig.sop-loop-handle-profile.sop-loop-handle-profile .sg-person-name{font:600 16px/1.55 Arial,"Yu Gothic",sans-serif;letter-spacing:0;white-space:normal;overflow-wrap:anywhere;color:var(--ink)}
-.sop-sig.sop-loop-handle-profile.sop-loop-handle-profile .sg-person-sub{font:12px/1.7 Arial,"Yu Gothic",sans-serif;letter-spacing:0;white-space:normal;overflow-wrap:anywhere;color:var(--muted)}
-.sop-sig.sop-loop-handle-profile.sop-loop-handle-profile .sg-presence{z-index:4;right:0;bottom:0;width:12px;height:12px;border:2px solid var(--paper);box-shadow:none;border-radius:50%;background:#65707a}
-.sop-sig.sop-loop-handle-profile.sop-loop-handle-profile .sg-presence[data-status=online]{background:#387962}.sop-sig.sop-loop-handle-profile.sop-loop-handle-profile .sg-presence[data-status=away]{background:#a06b25}.sop-sig.sop-loop-handle-profile.sop-loop-handle-profile .sg-presence[data-status=busy]{background:#ae5c58}
-.sop-sig.sop-loop-handle-profile.sop-loop-handle-profile .sg-person:focus-visible{outline:2px solid #2878c7;outline-offset:4px}
-.sop-sig.sop-loop-handle-profile.sop-loop-handle-profile [hidden]{display:none!important}
-@media(prefers-reduced-motion:reduce){.sop-sig.sop-loop-handle-profile.sop-loop-handle-profile,.sop-sig.sop-loop-handle-profile.sop-loop-handle-profile *,.sop-sig.sop-loop-handle-profile.sop-loop-handle-profile *::before,.sop-sig.sop-loop-handle-profile.sop-loop-handle-profile *::after{animation:none!important;transition:none!important}}
-@media(forced-colors:active){.sop-sig.sop-loop-handle-profile.sop-loop-handle-profile{--paper:Canvas;--ink:CanvasText;--muted:CanvasText;--accent:Highlight;--sg-bg:Canvas;--sg-panel:Canvas;--sg-ink:CanvasText;--sg-muted:CanvasText;background:Canvas!important;color:CanvasText!important}.sop-sig.sop-loop-handle-profile.sop-loop-handle-profile .sg-person{background:Canvas!important;color:CanvasText!important;border:1px solid ButtonText!important;box-shadow:none!important}.sop-sig.sop-loop-handle-profile.sop-loop-handle-profile .sg-person[data-selected=true]{background:Highlight!important;color:HighlightText!important;forced-color-adjust:none}.sop-sig.sop-loop-handle-profile.sop-loop-handle-profile .sg-person-copy,.sop-sig.sop-loop-handle-profile.sop-loop-handle-profile .sg-person-name,.sop-sig.sop-loop-handle-profile.sop-loop-handle-profile .sg-person-sub{background:none!important;color:inherit!important}.sop-sig.sop-loop-handle-profile.sop-loop-handle-profile .sg-portrait-picture{background:Canvas!important;border:1px solid ButtonText!important;box-shadow:none!important}.sop-sig.sop-loop-handle-profile.sop-loop-handle-profile .sg-initials{color:CanvasText!important}.sop-sig.sop-loop-handle-profile.sop-loop-handle-profile .sg-presence{background:Canvas!important;border-color:ButtonText!important}.sop-sig.sop-loop-handle-profile.sop-loop-handle-profile .sg-person::before,.sop-sig.sop-loop-handle-profile.sop-loop-handle-profile .sg-person::after,.sop-sig.sop-loop-handle-profile.sop-loop-handle-profile .sg-portrait-ring{display:none!important}.sop-sig.sop-loop-handle-profile.sop-loop-handle-profile .sg-person:focus-visible{outline-color:Highlight}}
-
-.sop-sig.sop-loop-handle-profile.sop-loop-handle-profile{--paper:#f5edf3;--ink:#735069;--muted:#94778b;--accent:#936880;--edge:#d8b9cc}
-.sop-sig.sop-loop-handle-profile.sop-loop-handle-profile .sg-person{padding:22px 16px 24px;gap:30px;min-height:202px}
-.sop-sig.sop-loop-handle-profile.sop-loop-handle-profile .sg-person::before{display:block;inset:0;background:#c69fb7;border-top:9px solid #ecd2e3;border-bottom:14px solid #a77b96;border-radius:48% 48% 16px 16px/60px 60px 16px 16px;mask:radial-gradient(ellipse 52px 48px at 50% 60px,transparent 98%,#000 100%)}
-.sop-sig.sop-loop-handle-profile.sop-loop-handle-profile .sg-portrait{width:84px;height:84px}
-.sop-sig.sop-loop-handle-profile.sop-loop-handle-profile .sg-portrait-picture{background:#f9edf4;border:5px solid #dabacd}
-.sop-sig.sop-loop-handle-profile.sop-loop-handle-profile .sg-portrait-ring{display:none}
-.sop-sig.sop-loop-handle-profile.sop-loop-handle-profile .sg-person-copy{padding:12px 6px 0;border-top:5px solid #edcedf}
-.sop-sig.sop-loop-handle-profile.sop-loop-handle-profile .sg-person-name,.sop-sig.sop-loop-handle-profile.sop-loop-handle-profile .sg-person-sub{color:#392334}
-.sop-sig.sop-loop-handle-profile.sop-loop-handle-profile .sg-person[data-selected=true]::before{background:#b991aa;border-bottom-color:#986f89}
-
-@media(forced-colors:none){.sop-sig.sop-loop-handle-profile.sop-loop-handle-profile{--ink:#392334;--muted:#392334}}
-
-.sop-sig.sop-loop-handle-profile.sop-loop-handle-profile .sg-person{padding-inline:0;container-type:inline-size}
-.sop-sig.sop-loop-handle-profile.sop-loop-handle-profile .sg-person::before{inset:0 0 auto;height:144px;background:none;border:0;border-inline:16px solid #c69fb7;border-top:9px solid #ecd2e3;border-radius:48% 48% 0 0/60px 60px 0 0;mask:none}
-.sop-sig.sop-loop-handle-profile.sop-loop-handle-profile .sg-person::after{display:block;inset:128px 0 0;background:#c69fb7;border-bottom:14px solid #a77b96;border-radius:0 0 16px 16px}
-.sop-sig.sop-loop-handle-profile.sop-loop-handle-profile .sg-portrait::before,.sop-sig.sop-loop-handle-profile.sop-loop-handle-profile .sg-portrait::after{content:"";position:absolute;top:calc(50% - 4px);width:calc((100cqi - 84px)/2 - 16px);height:8px;background:#c69fb7;border-top:2px solid #edcedf;border-bottom:2px solid #a77b96;z-index:-1;pointer-events:none}
-.sop-sig.sop-loop-handle-profile.sop-loop-handle-profile .sg-portrait::before{left:calc((84px - 100cqi)/2 + 16px)}
-.sop-sig.sop-loop-handle-profile.sop-loop-handle-profile .sg-portrait::after{right:calc((84px - 100cqi)/2 + 16px)}
-.sop-sig.sop-loop-handle-profile.sop-loop-handle-profile .sg-person-copy{padding-inline:16px;border-top:0}
-.sop-sig.sop-loop-handle-profile.sop-loop-handle-profile .sg-person[data-selected=true]::before{background:none;border-inline-color:#b991aa}
-.sop-sig.sop-loop-handle-profile.sop-loop-handle-profile .sg-person[data-selected=true]::after,.sop-sig.sop-loop-handle-profile.sop-loop-handle-profile .sg-person[data-selected=true] .sg-portrait::before,.sop-sig.sop-loop-handle-profile.sop-loop-handle-profile .sg-person[data-selected=true] .sg-portrait::after{background:#b991aa;border-bottom-color:#986f89}
-@media(forced-colors:active){.sop-sig.sop-loop-handle-profile.sop-loop-handle-profile .sg-portrait::before,.sop-sig.sop-loop-handle-profile.sop-loop-handle-profile .sg-portrait::after{display:none!important}}
+/* 小さな持ち手の付いたケース。選択すると持ち手が上がる。 */
+.sop-sig.sop-loop-handle-profile.sop-loop-handle-profile[data-sg-kind] {
+  --paper:#211936; --ink:#f6eeff; --muted:#c6b8e0; --accent:#c4a4ff;
+  --edge:color-mix(in srgb,var(--ink) 20%,var(--paper)); --shade:color-mix(in srgb,var(--ink) 6%,var(--paper)); --wash:color-mix(in srgb,var(--accent) 16%,var(--paper));
+  --sg-bg:var(--paper); --sg-ink:var(--ink); --sg-muted:var(--muted); --sg-a:var(--accent); --sg-line:var(--edge);
+  width:100%;max-width:var(--width,420px);container-type:inline-size;color:var(--ink);background:var(--paper);border-radius:var(--radius,16px);padding:var(--pad,18px);overflow-wrap:anywhere;
+  --shape:20px;--card:20px;--inset:22px 3px 12px;
+  .sg-portrait-ring:before {content:"";position:absolute;width:40%;height:30%;top:-16%;left:30%;border:2px solid var(--edge);border-radius:30px;z-index:-1;transition:translate .35s}
+  .sg-person[data-selected=true] .sg-portrait-ring:before {translate:0 -5px;border-color:var(--accent)}
+  @media(prefers-reduced-motion:reduce){*::before,*::after,* {transition:none!important;animation:none!important}}
+  @media(forced-colors:active){:is([aria-current],[data-selected=true]) {outline:2px solid Highlight;outline-offset:-2px}}
+}

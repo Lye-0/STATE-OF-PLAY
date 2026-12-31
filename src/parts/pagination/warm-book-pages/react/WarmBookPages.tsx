@@ -8,14 +8,14 @@ const config: FoundationConfig = {
   "id": "warm-book-pages",
   "kind": "pagination",
   "variant": "essential",
-  "label": "コレクションをめくる",
+  "label": "読書ページ",
   "description": "",
   "defaultValue": 4,
   "totalPages": 12,
   "paginationLayout": "anchored"
 };
 export type WarmBookPagesProps = FoundationProps;
-/** 本文の書体に馴染むノンブル型のページ送り。番号列の下に前後操作を置き、現在位置を大きな明朝数字で示す。 */
+/** 本文の組み幅に合わせて細い上下罫で挟む。 */
 export default forwardRef<HTMLDivElement, WarmBookPagesProps>(function WarmBookPages(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderPagination} mountContent={mountPagination}/>;
 });

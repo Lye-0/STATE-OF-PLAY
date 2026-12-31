@@ -1,22 +1,37 @@
 @import "../../../shared/signature/color.css";
-/* 細い桟で分けた色面と、下の二段の読取り軸を持つ窓。 */
-.sop-sig.sop-chromatic-windowpane{--sg-bg:#223b4b;--sg-line:#7a9caa;--sg-ink:#e6efea;--sg-muted:#abc1c8}.sop-sig.sop-chromatic-windowpane .sg-color-panel{background:#294454;border:5px solid #7897a1;border-radius:4px;padding:16px}.sop-sig.sop-chromatic-windowpane .sg-color-workspace{min-height:166px;border:1px solid #b0c7c2;padding:5px;background:#152e40}.sop-sig.sop-chromatic-windowpane .sg-color-sv{height:154px;border-radius:0;border:1px solid #a1c0bb}.sop-sig.sop-chromatic-windowpane .sg-color-sv-grid{opacity:.8;background-image:linear-gradient(#b6d9d244 1px,transparent 1px),linear-gradient(90deg,#b6d9d244 1px,transparent 1px);background-size:50% 50%}.sop-sig.sop-chromatic-windowpane .sg-color-controls{padding:5px;background:#152b3b;border:1px solid #6c94a7}.sop-sig.sop-chromatic-windowpane .sg-color-axis{grid-template-columns:30px 1fr 27px}.sop-sig.sop-chromatic-windowpane .sg-color-palette button{border-radius:1px;width:23px;height:23px}
-@media(prefers-reduced-motion:reduce){.sop-sig.sop-chromatic-windowpane,.sop-sig.sop-chromatic-windowpane *,.sop-sig.sop-chromatic-windowpane::before,.sop-sig.sop-chromatic-windowpane::after{animation:none!important;transition:none!important}}
-@media(forced-colors:active){.sop-sig.sop-chromatic-windowpane{color:CanvasText;background:Canvas;border:1px solid CanvasText;box-shadow:none}.sop-sig.sop-chromatic-windowpane :is(button,input,a):focus-visible{outline:2px solid Highlight}}
-.sop-sig.sop-chromatic-windowpane:focus-visible,.sop-sig.sop-chromatic-windowpane :is(button,input,a):focus-visible{outline:2px solid var(--sop-focus,#b8dacb);outline-offset:4px}
 
-.sop-sig.sop-chromatic-windowpane[data-sop-paused] *,.sop-sig.sop-chromatic-windowpane[data-paused=true] *,.sop-sig.sop-chromatic-windowpane[data-wb-paused=true] *{animation-play-state:paused!important;transition:none!important}
-.sop-sig.sop-chromatic-windowpane *{animation-play-state:var(--sg-play,running)!important}
-
-
-/* Visual review: composition and state separation. */
-.sop-sig.sop-chromatic-windowpane .sg-color-panel{background:transparent;border:0;border-left:2px solid var(--sg-line);border-right:2px solid var(--sg-line);padding:21px 16px}.sop-sig.sop-chromatic-windowpane .sg-color-workspace{height:170px;background-blend-mode:normal;box-shadow:inset 0 0 0 6px #7594aa88;border:0;border-radius:50% 50% 0 0}.sop-sig.sop-chromatic-windowpane .sg-color-controls{padding:17px 0;border:0;border-top:5px double var(--sg-line);margin-top:15px}.sop-sig.sop-chromatic-windowpane .sg-color-palette{border-top:1px solid var(--sg-line);padding-top:15px}.sop-sig.sop-chromatic-windowpane .sg-color-palette button{width:27px;height:27px;border-radius:50%}
-
-.sop-sig.sop-chromatic-windowpane .sg-color-workspace .sg-color-sv{height:100%;min-height:0}
-
-/* Density and legibility review; preserve the original visual structure. */
-.sop-sig.sop-chromatic-windowpane.sop-chromatic-windowpane.sop-chromatic-windowpane .sg-color-sv-grid{display:none}
-.sop-sig.sop-chromatic-windowpane.sop-chromatic-windowpane.sop-chromatic-windowpane .sg-color-controls{border-top:1px solid #7a9caa77;margin-top:8px;padding:8px 0}
-.sop-sig.sop-chromatic-windowpane.sop-chromatic-windowpane.sop-chromatic-windowpane .sg-color-workspace{box-shadow:inset 0 0 0 3px #7594aa66}
-.sop-sig.sop-chromatic-windowpane.sop-chromatic-windowpane.sop-chromatic-windowpane .sg-color-palette{padding-top:9px}
-.sop-sig.sop-chromatic-windowpane.sop-chromatic-windowpane.sop-chromatic-windowpane .sg-color-palette button{min-width:36px;min-height:36px}
+/* Interaction detail */
+.sop-sig.sop-chromatic-windowpane[data-sg-kind] {--sg-bg:#17142b;--sg-ink:#faf5ff;--sg-muted:#c5bade;--sg-line:color-mix(in srgb,var(--sg-ink) 20%,var(--sg-bg));--sg-a:var(--sg-ink);--sg-soft:var(--sg-line);container-type:inline-size;max-width:var(--width,404px);--panel:180px;--edge:32px;--curve:18px;}
+.sop-sig.sop-chromatic-windowpane[data-sg-kind] .sg-color-panel {padding:var(--inset,18px);border-radius:var(--edge,16px);display:grid;gap:var(--space,14px);grid-template-columns:minmax(0,1fr);}
+.sop-sig.sop-chromatic-windowpane[data-sg-kind] .sg-color-panel>* {margin:0;min-width:0;}
+.sop-sig.sop-chromatic-windowpane[data-sg-kind] .sg-color-heading .sg-label {font-size:15px;letter-spacing:0;}
+.sop-sig.sop-chromatic-windowpane[data-sg-kind] .sg-color-swatch {width:var(--proof,42px);height:var(--proof,42px);border-radius:var(--cut,50%);box-shadow:none;border:1px solid #8886;}
+.sop-sig.sop-chromatic-windowpane[data-sg-kind] .sg-color-swatch i, .sop-sig.sop-chromatic-windowpane[data-sg-kind] .sg-color-palette button span {display:none;}
+.sop-sig.sop-chromatic-windowpane[data-sg-kind] .sg-color-workspace {min-height:0;}
+.sop-sig.sop-chromatic-windowpane[data-sg-kind] .sg-color-sv {height:var(--field,120px);border-radius:var(--curve,6px);box-shadow:none;}
+.sop-sig.sop-chromatic-windowpane[data-sg-kind] .sg-color-palette {gap:var(--gap,6px);}
+.sop-sig.sop-chromatic-windowpane[data-sg-kind] .sg-color-palette button {flex:1 0 28px;min-height:var(--tile,40px);border-radius:var(--key,7px);border:1px solid #8884;}
+.sop-sig.sop-chromatic-windowpane[data-sg-kind] .sg-color-palette button:enabled:hover {box-shadow:inset 0 0 0 2px #fff9;}
+.sop-sig.sop-chromatic-windowpane[data-sg-kind] .sg-color-palette button[aria-pressed=true] {outline:2px solid var(--sg-ink);outline-offset:2px;}
+.sop-sig.sop-chromatic-windowpane[data-sg-kind] .sg-color-entry {padding-top:10px;}
+.sop-sig.sop-chromatic-windowpane[data-sg-kind] .sg-color-entry label {font:12px monospace;}
+.sop-sig.sop-chromatic-windowpane[data-sg-kind] .sg-color-entry [data-native] {width:38px;height:36px;}
+.sop-sig.sop-chromatic-windowpane[data-sg-kind] :is(.sg-rgb-channel,.sg-color-axis) {margin:0;grid-template-columns:40px minmax(0,1fr) 28px;min-height:34px;font:12px monospace;gap:6px;}
+.sop-sig.sop-chromatic-windowpane[data-sg-kind] :is(.sg-rgb-channel,.sg-color-axis) output {text-align:end;color:var(--sg-ink);}
+.sop-sig.sop-chromatic-windowpane[data-sg-kind] :is(.sg-rgb-channel,.sg-color-axis) input {height:12px;cursor:pointer;}
+.sop-sig.sop-chromatic-windowpane[data-sg-kind] .sg-rgb-channel input {background:linear-gradient(to right,#000,var(--rgb));}
+.sop-sig.sop-chromatic-windowpane[data-sg-kind] .sg-rgb-channel {--rgb:#f43;}
+.sop-sig.sop-chromatic-windowpane[data-sg-kind] .sg-rgb-channel:nth-child(2) {--rgb:#3c7;}
+.sop-sig.sop-chromatic-windowpane[data-sg-kind] .sg-rgb-channel:nth-child(3) {--rgb:#46f;}
+.sop-sig.sop-chromatic-windowpane[data-sg-kind] .sg-color-workspace {display:none;}
+.sop-sig.sop-chromatic-windowpane[data-sg-kind] .sg-color-heading {flex-direction:column;align-items:stretch;gap:12px;}
+.sop-sig.sop-chromatic-windowpane[data-sg-kind] .sg-color-swatch {width:100%;height:var(--panel,106px);border-radius:var(--curve,6px);overflow:hidden;background:var(--sg-sample,var(--sg-color));color:var(--sg-proof-ink);}
+.sop-sig.sop-chromatic-windowpane[data-sg-kind] .sg-color-swatch {border-radius:140px 140px 6px 6px;}
+.sop-sig.sop-chromatic-windowpane[data-sg-kind] .sg-color-swatch i:first-child {display:block;inset:0;background:linear-gradient(90deg,transparent 49%,var(--sg-bg) 49% 51%,#0003 51%),linear-gradient(transparent 49%,var(--sg-bg) 49% 52%,#fff5 52%);border:0;}
+.sop-sig.sop-chromatic-windowpane[data-sg-kind] .sg-color-palette button {border-radius:40px 40px 4px 4px;}
+@media (prefers-reduced-motion:reduce) {
+.sop-sig.sop-chromatic-windowpane[data-sg-kind] * {transition:none!important;animation:none!important;}
+}
+@media (forced-colors:active) {
+.sop-sig.sop-chromatic-windowpane[data-sg-kind] :is([data-exact=true],[aria-pressed=true],[data-selected=true]) {outline:2px solid Highlight;outline-offset:-2px;}
+}

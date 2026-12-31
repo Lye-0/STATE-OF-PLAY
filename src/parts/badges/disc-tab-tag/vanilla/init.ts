@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "disc-tab-tag",
   "kind": "badges",
   "variant": "essential",
-  "label": "小さな情報に、個性を。",
+  "label": "プレイリスト",
   "description": "",
   "defaultValue": [
     "ready"
@@ -14,25 +14,27 @@ const config: FoundationConfig = {
   "items": [
     {
       "value": "design",
-      "label": "Design",
-      "badge": "8",
-      "icon": "spark"
+      "label": "Jazz",
+      "icon": "spark",
+      "badge": "8"
     },
     {
       "value": "motion",
-      "label": "Motion",
-      "badge": "4",
-      "icon": "clock"
+      "label": "Pop",
+      "icon": "clock",
+      "badge": "23"
     },
     {
       "value": "ready",
-      "label": "Ready",
-      "icon": "check"
+      "label": "Dub",
+      "icon": "check",
+      "badge": "6"
     },
     {
       "value": "review",
-      "label": "Review",
-      "icon": "info"
+      "label": "Soul",
+      "icon": "info",
+      "badge": "18"
     }
   ]
 };

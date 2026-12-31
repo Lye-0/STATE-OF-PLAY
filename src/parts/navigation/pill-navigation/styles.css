@@ -14,3 +14,8 @@
 /* A selected group uses the same dark ink as a selected destination on the mint pill. */
 .sop-wb.sop-pill-navigation .wb-nav-desktop .wb-nav-disclosure[data-current]{color:#16291f}
 @media(forced-colors:active){.sop-wb.sop-pill-navigation .wb-nav-desktop .wb-nav-disclosure[data-current]{color:HighlightText;background:Highlight}}
+/* 現在地と経路の応答 */
+.sop-wb.sop-pill-navigation.sop-pill-navigation[data-wb-kind=navigation] .wb-nav-desktop>.wb-nav-list>li>:is(.wb-nav-link,.wb-nav-disclosure) .wb-nav-link-icon svg{transition:rotate .32s,scale .25s,translate .35s cubic-bezier(.15,.87,.28,1.4)}
+ .sop-wb.sop-pill-navigation.sop-pill-navigation[data-wb-kind=navigation] .wb-nav-desktop>.wb-nav-list>li>:is(.wb-nav-link,.wb-nav-disclosure):is(:hover,:focus-visible) .wb-nav-link-icon svg{translate:0 -2px;rotate:6deg}
+ .sop-wb.sop-pill-navigation.sop-pill-navigation[data-wb-kind=navigation] .wb-nav-desktop>.wb-nav-list>li>:is(.wb-nav-link,.wb-nav-disclosure):is([aria-current=page],[data-current]) .wb-nav-link-icon svg{scale:1.12;rotate:0deg;stroke-width:2}
+ .sop-wb.sop-pill-navigation.sop-pill-navigation[data-wb-kind=navigation] .wb-nav-desktop>.wb-nav-list>li>:is(.wb-nav-link,.wb-nav-disclosure):active .wb-nav-link-icon svg{scale:.9;translate:0 0}

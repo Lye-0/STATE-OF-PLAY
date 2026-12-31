@@ -8,11 +8,11 @@ const config: FoundationConfig = {
   "id": "raised-caption-popover",
   "kind": "hints",
   "variant": "essential",
-  "label": "詳しく見る",
+  "label": "浮き出し加工",
   "description": "",
   "defaultValue": null,
   "interactive": true,
-  "content": "必要な情報を、必要な場所に。選択の前に、意図と使い方を確認できます。"
+  "content": "紙の裏から圧力をかけ、文字の輪郭を立体的に仕上げます。"
 };
 export type RaisedCaptionPopoverProps = FoundationProps;
 /** Raised Caption Popover: Aタイプ。元の外観と、ネイティブ操作を保つ独立したDOM領域。 */

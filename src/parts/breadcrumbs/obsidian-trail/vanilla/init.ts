@@ -4,33 +4,33 @@ const config: FoundationConfig = {
   "id": "obsidian-trail",
   "kind": "breadcrumbs",
   "variant": "obsidian",
-  "label": "あなたが、いまいる場所。",
+  "label": "断層",
   "description": "",
   "defaultValue": null,
   "items": [
     {
       "value": "home",
-      "label": "Home",
+      "label": "地層",
       "href": "#home"
     },
     {
       "value": "library",
-      "label": "Library",
+      "label": "火山",
       "href": "#library"
     },
     {
       "value": "objects",
-      "label": "Objects",
+      "label": "岩石",
       "href": "#objects"
     },
     {
       "value": "materials",
-      "label": "Materials",
+      "label": "石材",
       "href": "#materials"
     },
     {
       "value": "paper",
-      "label": "Paper"
+      "label": "黒曜石"
     }
   ]
 };

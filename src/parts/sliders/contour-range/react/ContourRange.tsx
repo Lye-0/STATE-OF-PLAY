@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "contour-range",
   "kind": "sliders",
   "variant": "contour",
-  "label": "値を、ちょうどよく。",
+  "label": "対象範囲",
   "description": "",
   "defaultValue": [
     24,

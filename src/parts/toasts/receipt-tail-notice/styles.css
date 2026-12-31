@@ -1,41 +1,10 @@
 @import "../../../shared/foundation/base.css";
-/* ゆとりのある紙端と、発行見出しの階層を持つレシート通知。元の下の紙端を保持し、抜きは24px間隔の3pxへ抑える。上の発行口の二重線、固定した見出しと補足、操作前の14pxの空間を揃え、細かいギザギザと窮屈さを整理する。 */
-
-.sop-foundation.sop-receipt-tail-notice.sop-receipt-tail-notice{--paper:#faf0da;--ink:#70543c;--muted:#866c54;--accent:#a98352;--ff-ink:var(--ink);--ff-muted:var(--muted);--ff-panel:var(--paper);--ff-line:#c2a580;--ff-accent:var(--accent);--ff-radius:0;color:var(--ink);color-scheme:light;max-width:100%;min-width:0;background:transparent;overflow-wrap:anywhere}
-.sop-foundation.sop-receipt-tail-notice.sop-receipt-tail-notice,.sop-foundation.sop-receipt-tail-notice.sop-receipt-tail-notice *,.sop-foundation.sop-receipt-tail-notice.sop-receipt-tail-notice *::before,.sop-foundation.sop-receipt-tail-notice.sop-receipt-tail-notice *::after{box-sizing:border-box}
-.sop-foundation.sop-receipt-tail-notice.sop-receipt-tail-notice .ff-toast-stack{width:min(410px,calc(100vw - 32px));max-height:calc(100vh - 40px);background:transparent;padding:8px;border:0;inset:auto 16px 16px auto;overflow-x:hidden;overflow-y:auto}
-.sop-foundation.sop-receipt-tail-notice.sop-receipt-tail-notice .ff-notice{position:relative;isolation:isolate;display:flex;align-items:flex-start;gap:12px;padding:28px 16px 30px 16px;margin:0;border:0;border-radius:0;background:transparent;box-shadow:none;min-height:120px;overflow:visible;transform:none;animation:none}
-.sop-foundation.sop-receipt-tail-notice.sop-receipt-tail-notice .ff-notice::before,.sop-foundation.sop-receipt-tail-notice.sop-receipt-tail-notice .ff-notice::after{content:"";position:absolute;pointer-events:none;box-sizing:border-box}
-.sop-foundation.sop-receipt-tail-notice.sop-receipt-tail-notice .ff-notice::before{inset:8px 0 8px 35px;background:var(--paper);border-block:3px solid #d8bf95;clip-path:polygon(0 0,100% 0,calc(100% - 7px) 14px,100% 28px,calc(100% - 7px) 42px,100% 56px,100% 100%,0 100%);z-index:-1}
-.sop-foundation.sop-receipt-tail-notice.sop-receipt-tail-notice .ff-notice::after{inset-block:0;inset-inline-start:0;width:60px;border-radius:50% / 12px;background:linear-gradient(90deg,#b5966c 0 8px,#e0c49b 16px,#cfaf80 40px,#937047 60px);border-block:9px solid #ae8b5d;z-index:-2}
-.sop-foundation.sop-receipt-tail-notice.sop-receipt-tail-notice .ff-notice-icon{width:38px;height:38px;display:grid;place-items:center;flex:none;border:3px double #ac8857;border-radius:50%;background:#ead2ab;color:#8d693b;padding:0}
-.sop-foundation.sop-receipt-tail-notice.sop-receipt-tail-notice .ff-notice strong{font:600 14px/1.5 Arial,"Yu Gothic",sans-serif;color:var(--ink);overflow-wrap:anywhere}
-.sop-foundation.sop-receipt-tail-notice.sop-receipt-tail-notice .ff-notice p{font:11px/1.7 Arial,"Yu Gothic",sans-serif;color:var(--muted);overflow-wrap:anywhere}
-.sop-foundation.sop-receipt-tail-notice.sop-receipt-tail-notice .ff-notice-copy{flex:1;min-width:0;text-align:start}
-.sop-foundation.sop-receipt-tail-notice.sop-receipt-tail-notice .ff-inline-action{font:12px/1.6 Arial,"Yu Gothic",sans-serif;color:#876438;padding:5px 0;border:0;border-bottom:1px solid #a98352;min-height:34px;background:transparent;max-width:100%;overflow-wrap:anywhere}
-.sop-foundation.sop-receipt-tail-notice.sop-receipt-tail-notice [data-notice-close]{width:34px;height:34px;flex:none;min-width:0;color:var(--ink)}
-.sop-foundation.sop-receipt-tail-notice.sop-receipt-tail-notice :is(button,a):focus-visible{outline:2px solid #2878c7;outline-offset:3px}
-.sop-foundation.sop-receipt-tail-notice.sop-receipt-tail-notice .ff-notice[data-tone=error]{--paper:#fbede0;--ink:#8b4c3e}
-.sop-foundation.sop-receipt-tail-notice.sop-receipt-tail-notice .ff-notice[data-tone=warning]{--paper:#fff1ce;--ink:#806238}
-.sop-foundation.sop-receipt-tail-notice.sop-receipt-tail-notice .ff-notice[data-tone=success]{--paper:#edf2db;--ink:#647542}
-
-
-.sop-foundation.sop-receipt-tail-notice.sop-receipt-tail-notice [hidden]{display:none!important}
-@media(prefers-reduced-motion:reduce){.sop-foundation.sop-receipt-tail-notice.sop-receipt-tail-notice,.sop-foundation.sop-receipt-tail-notice.sop-receipt-tail-notice *,.sop-foundation.sop-receipt-tail-notice.sop-receipt-tail-notice *::before,.sop-foundation.sop-receipt-tail-notice.sop-receipt-tail-notice *::after{animation:none!important;transition:none!important}}
-@media(forced-colors:active){.sop-foundation.sop-receipt-tail-notice.sop-receipt-tail-notice{--ink:CanvasText;--muted:CanvasText;--paper:Canvas;--accent:Highlight;color:CanvasText}.sop-foundation.sop-receipt-tail-notice.sop-receipt-tail-notice .ff-notice,.sop-foundation.sop-receipt-tail-notice.sop-receipt-tail-notice .ff-notice[data-tone]{--ink:CanvasText;--muted:CanvasText;color:CanvasText;background:Canvas;border:1px solid ButtonText;padding:18px;clip-path:none}.sop-foundation.sop-receipt-tail-notice.sop-receipt-tail-notice .ff-notice::before,.sop-foundation.sop-receipt-tail-notice.sop-receipt-tail-notice .ff-notice::after{display:none!important}.sop-foundation.sop-receipt-tail-notice.sop-receipt-tail-notice .ff-notice-icon,.sop-foundation.sop-receipt-tail-notice.sop-receipt-tail-notice .ff-inline-action,.sop-foundation.sop-receipt-tail-notice.sop-receipt-tail-notice [data-notice-close]{color:ButtonText;background:Canvas;border-color:ButtonText}}
-
-.sop-foundation.sop-receipt-tail-notice.sop-receipt-tail-notice .ff-notice{padding:26px 20px;min-height:112px}
-.sop-foundation.sop-receipt-tail-notice.sop-receipt-tail-notice .ff-notice::before{inset:0;background:var(--paper);border:0;clip-path:none;border-radius:0;box-shadow:none}
-.sop-foundation.sop-receipt-tail-notice.sop-receipt-tail-notice .ff-notice::after{display:none;inset:0;width:auto;height:auto;border:0;border-radius:0;background:none;clip-path:none;box-shadow:none;z-index:-2}
-.sop-foundation.sop-receipt-tail-notice.sop-receipt-tail-notice .ff-notice-icon{position:relative;width:32px;height:32px;border:0;background:none;box-shadow:none;border-radius:0;z-index:1;color:var(--accent)}
-.sop-foundation.sop-receipt-tail-notice.sop-receipt-tail-notice [data-notice-close]{position:relative;z-index:2}
-.sop-foundation.sop-receipt-tail-notice.sop-receipt-tail-notice:dir(rtl) .ff-notice::before{left:0;right:0;transform:none}
-@media(forced-colors:active){.sop-foundation.sop-receipt-tail-notice.sop-receipt-tail-notice .ff-notice,.sop-foundation.sop-receipt-tail-notice.sop-receipt-tail-notice .ff-notice[data-tone]{padding:18px!important;color:CanvasText!important;background:Canvas!important;border:1px solid ButtonText!important;box-shadow:none!important;clip-path:none!important}.sop-foundation.sop-receipt-tail-notice.sop-receipt-tail-notice .ff-notice-icon{position:relative!important;inset:auto!important;transform:none!important;border:0!important;color:CanvasText!important}.sop-foundation.sop-receipt-tail-notice.sop-receipt-tail-notice .ff-notice-icon::before,.sop-foundation.sop-receipt-tail-notice.sop-receipt-tail-notice .ff-notice-icon::after{display:none!important}.sop-foundation.sop-receipt-tail-notice.sop-receipt-tail-notice .ff-notice-copy{color:CanvasText}.sop-foundation.sop-receipt-tail-notice.sop-receipt-tail-notice [data-notice-close]{position:relative!important;inset:auto!important}}
-
-.sop-foundation.sop-receipt-tail-notice.sop-receipt-tail-notice{--paper:#fcf3dd;--ink:#6f573a;--muted:#846c4c;--accent:#a5824f}
-.sop-foundation.sop-receipt-tail-notice.sop-receipt-tail-notice .ff-notice{padding:28px 22px 36px;min-height:128px}
-.sop-foundation.sop-receipt-tail-notice.sop-receipt-tail-notice .ff-notice::before{inset:0;border-top:5px double #d0b587;mask:radial-gradient(circle at 50% 100%,transparent 3px,#000 3.5px) 0 0/24px 100%}
-.sop-foundation.sop-receipt-tail-notice.sop-receipt-tail-notice .ff-notice-icon{width:34px;height:34px;border:2px solid #c5ab7e;border-radius:0}
-.sop-foundation.sop-receipt-tail-notice.sop-receipt-tail-notice .ff-notice strong{padding-bottom:8px;border-bottom:1px solid #d8c298}
-.sop-foundation.sop-receipt-tail-notice.sop-receipt-tail-notice .ff-notice p{line-height:1.85}
-.sop-foundation.sop-receipt-tail-notice.sop-receipt-tail-notice .ff-inline-action{margin-top:14px;color:#87663c;border-color:#b99a67}
+@import "../../../shared/foundation/dispatch.css";
+/* 切り取り線の下にアクションを印字するレシート */
+.sop-foundation[data-foundation=toasts].sop-receipt-tail-notice{color-scheme:light;--error:#ae1624;--warning:#864600;--ff-panel:#f7f3e9;--ff-ink:#22241f;--ff-muted:#545949;--ff-accent:#b74524;--ff-line:color-mix(in srgb,var(--ff-ink) 18%,var(--ff-panel));--ff-radius:0px}
+.sop-foundation[data-foundation=toasts].sop-receipt-tail-notice{--arrival:translateY(-20px)}
+.sop-foundation[data-foundation=toasts].sop-receipt-tail-notice .ff-notice{padding-bottom:27px;background:radial-gradient(circle at 6px 100%,#252320 4px,transparent 4.5px) 0 100%/12px 9px repeat-x,var(--ff-panel)}
+.sop-foundation[data-foundation=toasts].sop-receipt-tail-notice .ff-notice-icon{border-radius:0;width:24px;height:24px}
+.sop-foundation[data-foundation=toasts].sop-receipt-tail-notice .ff-inline-action{width:100%;border-top:1px dashed;border-radius:0;text-align:right;background:none}
+@media(prefers-reduced-motion:reduce){.sop-foundation[data-foundation=toasts].sop-receipt-tail-notice *{transition:none;animation:none}}
+@media(forced-colors:active){.sop-foundation[data-foundation=toasts].sop-receipt-tail-notice button{border:1px solid ButtonText}}

@@ -1,35 +1,33 @@
 import React, {useState} from 'react';
 import PetalContext, {type PetalContextProps} from './PetalContext';
 const initial: PetalContextProps = {
-  "label": "ドキュメントの操作",
-  "targetLabel": "Project notes",
-  "targetDescription": "右クリック、Shift F10、または …",
+  "label": "日誌の操作",
+  "targetLabel": "Flora",
+  "targetDescription": "花の観察日誌",
   "items": [
     {
       "id": "open",
-      "label": "開く",
-      "icon": "file",
-      "shortcut": "Enter"
+      "label": "日誌を読む",
+      "icon": "pencil"
     },
     {
       "id": "copy",
-      "label": "複製",
-      "icon": "copy",
-      "shortcut": "Ctrl D"
+      "label": "写しを作る",
+      "icon": "copy"
     },
     {
       "id": "move",
-      "label": "移動先を選ぶ",
-      "icon": "folder",
+      "label": "分類",
+      "icon": "grid",
       "children": [
         {
           "id": "folder-work",
-          "label": "作業フォルダー",
+          "label": "春の花",
           "icon": "folder"
         },
         {
           "id": "folder-archive",
-          "label": "アーカイブ",
+          "label": "夏の花",
           "icon": "folder"
         }
       ]
@@ -41,13 +39,13 @@ const initial: PetalContextProps = {
     },
     {
       "id": "pin",
-      "label": "ピン留め",
+      "label": "標本を固定",
       "kind": "checkbox",
       "checked": true
     },
     {
       "id": "notify",
-      "label": "更新を通知",
+      "label": "開花を通知",
       "kind": "checkbox"
     },
     {
@@ -63,8 +61,7 @@ const initial: PetalContextProps = {
     },
     {
       "id": "share",
-      "label": "共有リンクを作成",
-      "description": "管理者のみ",
+      "label": "一般公開",
       "disabled": true,
       "icon": "arrow"
     }

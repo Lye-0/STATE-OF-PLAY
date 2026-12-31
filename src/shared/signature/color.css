@@ -29,3 +29,19 @@
 .sop-sig .sg-color-palette button span{position:absolute;inset:3px;border-radius:inherit;border-top:1px solid #fffa;pointer-events:none}
 /* Keep native selection targets fixed while their material accents change. */
 .sop-sig[data-sg-kind=colors]:not([class*="sop-lgc-"]) .sg-color-palette button{transform:var(--sg-swatch-rest-transform,none)!important}
+
+.sop-sig[data-sg-kind=colors] {
+  .sg-color-heading .sg-label {min-width:0;overflow-wrap:anywhere}
+  .sg-color-swatch {flex:none}
+  .sg-color-swatch[data-sampling] {background-color:var(--sg-sample)}
+  .sg-color-swatch[data-sampling]::after {content:"";position:absolute;inset:0;border-radius:inherit;background:var(--sg-color);clip-path:inset(0 50% 0 0)}
+  .sg-color-palette button:focus-visible {outline:2px solid var(--sg-ink);outline-offset:2px}
+  .sg-color-entry [data-hex] {font:500 15px/1.4 monospace;min-height:36px}
+  .sg-color-entry [data-hex][aria-invalid=true] {outline:2px solid currentColor}
+  [data-sg-error] {color:var(--sg-ink);font-size:13px;overflow-wrap:anywhere}
+  [data-sg-error]:not(:empty) {border-inline-start:3px solid currentColor;padding-inline-start:9px}
+  .sg-color-sv:active .sg-color-sv-handle {scale:1.18;transform-origin:0 0}
+  .sg-color-sv,.sg-hue-disc {direction:ltr}
+  .sg-color-axis input,.sg-rgb-channel input {position:relative;direction:ltr}
+  .sg-color-axis input::-webkit-slider-thumb,.sg-rgb-channel input::-webkit-slider-thumb {box-shadow:0 0 0 1px #0006,0 0 0 2px #fff9}
+}

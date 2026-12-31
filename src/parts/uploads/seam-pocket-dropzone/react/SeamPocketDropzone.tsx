@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "seam-pocket-dropzone",
   "kind": "uploads",
   "variant": "essential",
-  "label": "アイデアの素材を、ここに。",
+  "label": "ポケットに追加",
   "description": "",
   "defaultValue": [],
   "multiple": true,

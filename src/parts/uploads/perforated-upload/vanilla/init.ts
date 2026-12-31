@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "perforated-upload",
   "kind": "uploads",
   "variant": "essential",
-  "label": "アイデアの素材を、ここに。",
+  "label": "入稿データ",
   "description": "",
   "defaultValue": [],
   "multiple": true,

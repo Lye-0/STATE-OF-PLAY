@@ -188,56 +188,56 @@
 
 | ID | 分類 | 判断 | 着眼点 |
 | --- | --- | --- | --- |
-| `aperture-dropzone` | A | 部分再設計 | 絞りと選択案内を横に並べ、中央の開閉が文字にかからない構図に |
-| `apron-dropzone` | A | 全面再設計 | 縫い目の奥からカードが傾いて起きる布のポケット |
-| `archive-bin-dropzone` | A | 全面再設計 | 積層した書類がミント色の箱から持ち上がる受け取り口 |
-| `archive-pocket-upload` | A | 構図維持 | 多層の紙の奥行きと手前の取り出し口を残す |
-| `aurora-dropzone` | A | 部分再設計 | アーチの下に光の膜を広くとり、ドラッグの変化を見せる |
-| `blueprint-dropzone` | A | 部分再設計 | 図面の上で左の基準線に沿って操作と補足を読む |
-| `bordered-receive-dropzone` | B | 微調整 | 細枠の中で形式と容量を読み分ける |
-| `botanical-dropzone` | A | 構図維持 | 植物の揺れを残し、選択済みの合計容量を明示 |
-| `canvas-bin-upload` | A | 全面再設計 | 縦格子の向こうで二枚の資料が扇状に開く |
-| `cargo-bay-upload` | A | 全面再設計 | 回転して収まる荷と橙の誘導線を組み合わせた搬入口 |
-| `ceramic-dropzone` | A | 部分再設計 | 磁器の絞りを右へ寄せ、先に選択文を読む |
-| `ceramic-tray-upload` | A | 構図維持 | 浅い受け皿を残して長い名称を行内で折り返す |
-| `clip-frame-dropzone` | A | 全面再設計 | 四隅の照準の内側で同心円が拡大する |
-| `compact-attachment-upload` | B | 微調整 | 小さな添付枠でも削除の押せる面積を確保 |
-| `copper-dropzone` | A | 部分再設計 | 銅板を下に置き、左上の案内から受け皿へ視線を導く |
-| `document-slot-upload` | A | 全面再設計 | 一枚の用紙が細いスリットに滑り込む |
-| `essential-dropzone` | B | 微調整 | 標準の選択欄に追加と変更の別を示す |
-| `file-berth-dropzone` | A | 全面再設計 | 紫色のドームが浮き、半月の受け皿が残る |
-| `file-list-dropzone` | B | 微調整 | ファイル行を主役にして、件数と合計容量を添える |
-| `folded-envelope-upload` | A | 全面再設計 | 封筒の折り目から便箋が顔を出す |
-| `folio-band-upload` | A | 構図維持 | 綴じ具を残し一覧の圧迫を抑える |
-| `folio-dropzone` | A | 構図維持 | 重なる紙の動きを維持し、受領後はプレビューだけを動かす |
-| `horizontal-file-dropzone` | B | 微調整 | 横長の帯に対して選択済みの容量を別段に置く |
-| `inspection-pad-upload` | A | 全面再設計 | 検査線が書類の罫線を下から上へたどる |
-| `landing-mat-dropzone` | A | 全面再設計 | 点の下で着地の輪が水平に広がる |
-| `letter-rack-upload` | A | 構図維持 | ラックの三桟を残し選択後の文字を読みやすくする |
-| `lgc-uploads-lens` | A | 構図維持 | ガラスの反射を保って選択と追加を区別 |
-| `lgc-uploads-mist` | B | 微調整 | 薄いガラス越しの条件を読みやすくする |
-| `mail-slot-dropzone` | A | 全面再設計 | 封書が投函口から斜めに起き上がる |
-| `mercury-dropzone` | A | 部分再設計 | 液体の反射を丸い天井の下に集める |
-| `nixie-dropzone` | A | 構図維持 | 細線の立ち上がりを維持し、削除ボタンを静止 |
-| `obsidian-dropzone` | A | 部分再設計 | 黒い面の右端に案内と縦罫を寄せる |
-| `offset-crate-dropzone` | A | 全面再設計 | ずれた箱の角を重ね、操作で内箱を移動 |
-| `open-corner-upload` | A | 構図維持 | 角だけの軽いフレームを残して選択条件を明示 |
-| `outline-document-upload` | B | 微調整 | 小さい書類記号の隣で長い資料名を確認 |
-| `outline-dropzone` | B | 微調整 | 輪郭中心の静かな配色を維持 |
-| `perforated-upload` | A | 全面再設計 | 切り取り線とバーコードのある半券を傾ける |
-| `plain-file-upload` | B | 微調整 | 一覧の選択済み情報を短くまとめる |
-| `prism-dropzone` | A | 部分再設計 | 結晶の回転と説明を二列に分離 |
-| `rail-platform-upload` | A | 全面再設計 | 二本のレールに沿って搬送台が横移動 |
-| `seam-pocket-dropzone` | A | 全面再設計 | 弧状の縫い目から中身がせり上がる革のケース |
-| `soft-dropzone` | B | 微調整 | 薄い面の中でキーボードの焦点を明示 |
-| `soft-media-upload` | B | 部分再設計 | 画像を一覧の幅でプレビューし切り抜かずに確認 |
-| `specimen-dropzone` | A | 全面再設計 | 円枠の中で葉が回転する標本台 |
-| `stepped-dock-upload` | A | 全面再設計 | 階段状の影を引きながら用紙を持ち上げる |
-| `stitched-pouch-upload` | A | 構図維持 | 縫い目と袋の口を維持し、選択後の説明を整理 |
-| `stone-recess-upload` | A | 構図維持 | 斜めの石枠を保ち、長い名前の収まりを改善 |
-| `tide-dropzone` | A | 構図維持 | 波の高さによる応答を保ち、合計容量を付加 |
-| `velvet-dropzone` | A | 構図維持 | 繊維の連動を維持し、削除領域の出現を安定 |
-| `warm-material-upload` | B | 微調整 | 資料追加という用途に合わせて選択総量を表示 |
+| `aperture-dropzone` | A | 微調整 | 撮影データは絞りの開閉を左に残し、操作文を横へ分離 |
+| `apron-dropzone` | A | 全面再設計 | 綾織りのサンプルが留め具を軸に開き、選んだ画像が一番上の生地になる |
+| `archive-bin-dropzone` | A | 全面再設計 | 見出し付きの索引カードをスライドして奥の資料を確認する |
+| `archive-pocket-upload` | A | 全面再設計 | 半透明の青いポケットを手前に開き、選んだ画像や書類を中に収める |
+| `aurora-dropzone` | A | 微調整 | 受け取り面の波を残し、形式の背景を確保 |
+| `blueprint-dropzone` | A | 微調整 | 方眼上の左の基準線に案内を合わせ、図面を選ぶ用途を明示 |
+| `bordered-receive-dropzone` | B | 部分再設計 | 点線の内側を受け取り領域にし、選択条件を一行下にまとめる |
+| `botanical-dropzone` | A | 微調整 | 葉の揺れを残して、浮いていたラベルを面の中へ統合 |
+| `canvas-bin-upload` | A | 全面再設計 | 夕暮れの山並みを描いた横長の画面が開き、そのまま作品の額縁になる |
+| `cargo-bay-upload` | A | 全面再設計 | 左右の防護扉が開くと、中央の搬入口に選択内容が現れる |
+| `ceramic-dropzone` | A | 微調整 | 白磁の絞りを右に保ち、左側の操作文を簡潔に |
+| `ceramic-tray-upload` | A | 全面再設計 | 乳白色の皿を傾け、中央に置いた小さなプリントを持ち上げる |
+| `clip-frame-dropzone` | A | 全面再設計 | 手前の写真に合わせ、奥の二枚が扇状に開くコンタクトプリント |
+| `compact-attachment-upload` | B | 部分再設計 | 小さな添付操作を一列に収め、件数と残りの枠を確認する |
+| `copper-dropzone` | A | 微調整 | 銅板の奥行きを維持し、ドラッグ時に操作文を更新 |
+| `document-slot-upload` | A | 全面再設計 | スリットに差した紙を引き出して、画像と形式を確認する |
+| `essential-dropzone` | B | 部分再設計 | ひとつの操作ボタンに追加と変更を集約する |
+| `file-berth-dropzone` | A | 全面再設計 | 月の満ち欠けのように光が移り、受け取った画像が円窓に浮かぶ |
+| `file-list-dropzone` | B | 部分再設計 | 一覧の直上でファイルを追加できる低いツールバー |
+| `folded-envelope-upload` | A | 全面再設計 | 封を開くと便箋が立ち上がり、添付内容が封筒からのぞく |
+| `folio-band-upload` | A | 全面再設計 | 手帳の表紙を左へ開くと、選択した資料が右ページに現れる |
+| `folio-dropzone` | A | 微調整 | 紙が重なる表現を維持し、別々だった見出しと紙面を統合 |
+| `horizontal-file-dropzone` | B | 部分再設計 | 青い帯にファイル選択とドロップ先を左右に配置する |
+| `inspection-pad-upload` | A | 全面再設計 | 青い走査線が方眼を横切り、原稿の表示位置を示す |
+| `landing-mat-dropzone` | A | 全面再設計 | 等高線の輪が着地地点へ波打ちながら集まる |
+| `letter-rack-upload` | A | 全面再設計 | 封書が一列に並び、中央の一通が手前に抜ける |
+| `lgc-uploads-lens` | A | 微調整 | 透過と反射を維持し、選択条件をアイコンと分離 |
+| `lgc-uploads-mist` | B | 微調整 | 透過と反射を維持し、選択条件をアイコンと分離 |
+| `mail-slot-dropzone` | A | 全面再設計 | 横長の投函口に近づくと手紙が折り畳まれる |
+| `mercury-dropzone` | A | 微調整 | 液面越しに形式と容量が読めるように背景を確保 |
+| `nixie-dropzone` | A | 微調整 | 橙の管の反応を生かし、未選択時の余分な状態表示を削除 |
+| `obsidian-dropzone` | A | 微調整 | 黒い板の反射を残して右側の案内を簡潔に |
+| `offset-crate-dropzone` | A | 全面再設計 | 等角投影の層を縦にほどき、最上段に実ファイルを載せる |
+| `open-corner-upload` | A | 全面再設計 | 余白の四隅が画像の中心に合わせてフォーカスする |
+| `outline-document-upload` | B | 部分再設計 | 書類の輪郭を小さなファイルプレビューとして再利用する |
+| `outline-dropzone` | B | 部分再設計 | 暗い画面でも輪郭とフォーカスを見分けやすい添付欄 |
+| `perforated-upload` | A | 全面再設計 | 控えの切り取り線と、ファイルに差し替わるバーコードを配した入稿券 |
+| `plain-file-upload` | B | 部分再設計 | 控えめな文字リンクと区切り線でフォームに収める |
+| `prism-dropzone` | A | 微調整 | 結晶を左に配し、選択済みの追加操作を右で案内 |
+| `rail-platform-upload` | A | 全面再設計 | フィルムの送り穴に沿ってコマが横に流れ、選んだ素材が中央に残る |
+| `seam-pocket-dropzone` | A | 全面再設計 | ステッチを残して、革のケースから中のカードだけを引き上げる |
+| `soft-dropzone` | B | 部分再設計 | 追加ボタンをやわらかな背景の中で浮かせる |
+| `soft-media-upload` | B | 部分再設計 | 選択した画像を切り取らず、一覧からプレビューを切り替える |
+| `specimen-dropzone` | A | 全面再設計 | 押し葉が開いて標本写真に切り替わる記録帳 |
+| `stepped-dock-upload` | A | 全面再設計 | 奥へ連なる階段状の原稿が一枚ずつ持ち上がる |
+| `stitched-pouch-upload` | A | 全面再設計 | 開口部が広がると、内側のメディアが顔を出す |
+| `stone-recess-upload` | A | 全面再設計 | 石のくぼみに埋め込んだタイルがせり上がり、画像を映す |
+| `tide-dropzone` | A | 微調整 | 波の動きを維持し、重なる容量表記に背景を追加 |
+| `velvet-dropzone` | A | 微調整 | 繊維の受け取り動作を保ち、追加と変更を区別 |
+| `warm-material-upload` | B | 部分再設計 | 温かい紙面で入力条件と操作を分けた提出欄 |
 
 ## 数値入力
 
@@ -245,61 +245,64 @@
 
 | ID | 分類 | 判断 | 着眼点 |
 | --- | --- | --- | --- |
-| `aperture-stepper` | A | 構図維持 | 絞りと数値の同心構造を維持 |
-| `aurora-stepper` | A | 構図維持 | 光の円と左右の小さい調整器を維持 |
-| `balance-stepper` | A | 全面再設計 | 傾斜する目盛りをなぞると選択位置の周囲がせり上がる |
-| `blueprint-stepper` | A | 構図維持 | 図面上の座標と値の対応を保つ |
-| `bookend-counter` | A | 全面再設計 | 本の背をなぞり、選んだ位置の数冊が起き上がる |
-| `botanical-stepper` | A | 構図維持 | 葉の弧と余白を残す |
-| `bridge-control-number` | A | 構図維持 | 傾く橋を維持し、キーで大きく移動できるようにする |
-| `ceramic-count-number` | A | 構図維持 | 白磁の皿に視線を集める構図を保つ |
-| `ceramic-stepper` | A | 構図維持 | 柔らかい楕円の中で数値を固定 |
-| `column-stepper` | A | 全面再設計 | 縦の目盛りを上下に動かし、隣の上下ボタンで微調整 |
-| `compact-step-number` | B | 微調整 | 小型でもゼロから負方向へ入力可能に |
-| `console-counter-number` | A | 部分再設計 | 分割した信号の高さを読みながら数値を変更 |
-| `copper-stepper` | A | 構図維持 | 金属の機構を残して誤入力からの復帰を改善 |
-| `counter-drum-number` | A | 構図維持 | ドラムの数字を固定し確定時の動きを維持 |
-| `essential-stepper` | B | 微調整 | 基本操作に十段階のキーボード移動を追加 |
-| `folded-tally-number` | A | 部分再設計 | 蛇腹の山を指の位置へ集める |
-| `folio-stepper` | A | 構図維持 | 左揃えの数字と片側の操作を維持 |
-| `inline-quantity` | B | 微調整 | 一覧になじむ低い行を保つ |
-| `knurled-stepper` | A | 全面再設計 | 左右の刻みの密度を読み、任意の位置へ直接移動 |
-| `labeled-quantity` | B | 微調整 | ラベルと数値の階層を維持 |
-| `ledger-quantity-number` | A | 構図維持 | 帳簿の縦罫と数値の対応を残す |
-| `lgc-numbers-lens` | A | 部分再設計 | 光の粒の列をなぞってレンズの焦点を移す |
-| `lgc-numbers-mist` | B | 微調整 | 静かなガラスの配色を残す |
-| `mercury-stepper` | A | 構図維持 | 液面が値を追う質感を維持 |
-| `meter-box-stepper` | A | 全面再設計 | 小さい値から大きい値へ高さの増す棒をなぞる |
-| `nixie-stepper` | A | 構図維持 | 放電管の光と数字を保つ |
-| `obsidian-stepper` | A | 構図維持 | 中央の割れ目による明暗を維持 |
-| `open-jaw-number` | A | 全面再設計 | 水平の線上で二つの端点の距離を調整 |
-| `outline-step-number` | B | 微調整 | 控えめな輪郭と小数のキー調整を両立 |
-| `outline-stepper` | B | 微調整 | 輪郭と入力位置を維持 |
-| `perforated-counter` | A | 構図維持 | 両側の歯車と確定値の連動を残す |
-| `plain-quantity-number` | B | 微調整 | 直接入力と無効状態の読み分けを維持 |
-| `pressed-number` | A | 全面再設計 | 粒の列が指の前後でくぼむ押し込み式の目盛り |
-| `prism-stepper` | A | 構図維持 | 結晶を挟む三角の操作面を保つ |
-| `rail-stop-number` | A | 構図維持 | 下端のレールで現在の割合を示す |
-| `recessed-dial-number` | A | 構図維持 | 円周上の印と数値の対応を維持 |
-| `ribbon-count-number` | A | 部分再設計 | 折り返す帯の山を左右へ送る |
-| `roller-counter` | A | 全面再設計 | 丸いローラーの列で選択位置を膨らませる |
-| `slate-stepper` | B | 微調整 | 狭い横長の面で入力を安定 |
-| `soft-amount-number` | B | 微調整 | 単位と値の余白を維持 |
-| `soft-stepper` | B | 微調整 | 静かな背景にキーボード操作を追加 |
-| `split-digit-stepper` | A | 全面再設計 | 上下に割れた表示片が数値とともに伸びる |
-| `spool-count-number` | A | 部分再設計 | 巻糸の角度を変えながら任意の値へ移動 |
-| `stitched-count-number` | A | 部分再設計 | 縫い目の長さと傾きで現在位置を示す |
-| `stone-block-number` | A | 部分再設計 | 石の列を直接なぞり近くのブロックを持ち上げる |
-| `tally-stepper` | A | 全面再設計 | 五本ごとに斜線を入れた集計線で量を指定 |
-| `tide-stepper` | A | 構図維持 | 水位計と縦に並ぶ操作を保つ |
-| `velvet-stepper` | A | 構図維持 | 下段の二分割を維持 |
-| `warm-unit-number` | B | 微調整 | 分量とグラム表記を保って大きな増減にも対応 |
-| `wedged-stepper` | A | 全面再設計 | 楔形の連なりが選んだ位置で開く |
+| `aperture-stepper` | A | 微調整 | 絞りと数値の同心構造を維持（撮影枚数・枚） |
+| `aurora-stepper` | A | 微調整 | 光の円と左右の小さい調整器を維持（光の強さ・Lv） |
+| `balance-stepper` | A | 全面再設計 | 円弧をなぞり、針の角度と目盛りで現在のバランスを読む |
+| `blueprint-stepper` | A | 微調整 | 図面上の座標と値の対応を保つ（余白・rem） |
+| `bookend-counter` | A | 微調整 | 本の背をなぞり、選んだ位置の数冊が起き上がる（冊数・冊） |
+| `botanical-stepper` | A | 微調整 | 葉の弧と余白を残す（苗の数・株） |
+| `bridge-control-number` | A | 微調整 | 傾く橋を維持し、キーで大きく移動できるようにする（高さ・cm） |
+| `ceramic-count-number` | A | 微調整 | 白磁の皿に視線を集める構図を保つ（人数・名） |
+| `ceramic-stepper` | A | 微調整 | 柔らかい楕円の中で数値を固定（注文数・個） |
+| `column-stepper` | A | 微調整 | 縦の目盛りを上下に動かし、隣の上下ボタンで微調整（水位・cm） |
+| `compact-step-number` | B | 微調整 | 小型でもゼロから負方向へ入力可能に（部数・部） |
+| `console-counter-number` | A | 微調整 | 分割した信号の高さを読みながら数値を変更（出力レベル・dB） |
+| `copper-stepper` | A | 微調整 | 金属の機構を残して誤入力からの復帰を改善（加熱時間・分） |
+| `counter-drum-number` | A | 微調整 | ドラムの数字を固定し確定時の動きを維持（印刷部数・部） |
+| `essential-stepper` | B | 微調整 | 基本操作に十段階のキーボード移動を追加（数量・個） |
+| `folded-tally-number` | A | 微調整 | 蛇腹の山を指の位置へ集める（折り数・回） |
+| `folio-stepper` | A | 微調整 | 左揃えの数字と片側の操作を維持（ページ数・頁） |
+| `inline-quantity` | B | 微調整 | 一覧になじむ低い行を保つ（数量・点） |
+| `knurled-stepper` | A | 微調整 | 左右の刻みの密度を読み、任意の位置へ直接移動（送り幅・mm） |
+| `labeled-quantity` | B | 微調整 | ラベルと数値の階層を維持（参加人数・名） |
+| `ledger-quantity-number` | A | 微調整 | 帳簿の縦罫と数値の対応を残す（発行部数・部） |
+| `lgc-numbers-lens` | A | 微調整 | 光の粒の列をなぞってレンズの焦点を移す（ぼかし・px） |
+| `lgc-numbers-mist` | B | 微調整 | 静かなガラスの配色を残す（行間・rem） |
+| `mercury-stepper` | A | 微調整 | 液面が値を追う質感を維持（温度・°C） |
+| `meter-box-stepper` | A | 微調整 | 小さい値から大きい値へ高さの増す棒をなぞる（音量・Lv） |
+| `nixie-stepper` | A | 微調整 | 放電管の光と数字を保つ（通電時間・時間） |
+| `obsidian-stepper` | A | 微調整 | 中央の割れ目による明暗を維持（字下げ・rem） |
+| `open-jaw-number` | A | 微調整 | 水平の線上で二つの端点の距離を調整（開き幅・mm） |
+| `outline-step-number` | B | 微調整 | 控えめな輪郭と小数のキー調整を両立（発注数・個） |
+| `outline-stepper` | B | 微調整 | 輪郭と入力位置を維持（余白・px） |
+| `perforated-counter` | A | 微調整 | 両側の歯車と確定値の連動を残す（チケット・枚） |
+| `plain-quantity-number` | B | 微調整 | 直接入力と無効状態の読み分けを維持（セット数・組） |
+| `pressed-number` | A | 全面再設計 | マス目をなぞると選択位置までの丸いキーが順に沈み込む |
+| `prism-stepper` | A | 微調整 | 結晶を挟む三角の操作面を保つ（分割数・面） |
+| `rail-stop-number` | A | 微調整 | 下端のレールで現在の割合を示す（移動距離・cm） |
+| `recessed-dial-number` | A | 微調整 | 円周上の印と数値の対応を維持（タイマー・分） |
+| `ribbon-count-number` | A | 微調整 | 折り返す帯の山を左右へ送る（リボンの長さ・m） |
+| `roller-counter` | A | 全面再設計 | 金色のつまみを回し、点刻の円周で巻き取り量を指定する |
+| `slate-stepper` | B | 微調整 | 狭い横長の面で入力を安定（余白・rem） |
+| `soft-amount-number` | B | 構図維持 | 単位と値の余白を維持（必要な量を、ちょうどよく。・UNITS） |
+| `soft-stepper` | B | 微調整 | 静かな背景にキーボード操作を追加（行間・rem） |
+| `split-digit-stepper` | A | 全面再設計 | 数値を並べた反転式のパネルで目的の時間を直接選ぶ |
+| `spool-count-number` | A | 微調整 | 巻糸の角度を変えながら任意の値へ移動（糸の長さ・m） |
+| `stitched-count-number` | A | 微調整 | 縫い目の長さと傾きで現在位置を示す（縫い幅・mm） |
+| `stone-block-number` | A | 微調整 | 石の列を直接なぞり近くのブロックを持ち上げる（段数・段） |
+| `tally-stepper` | A | 微調整 | 五本ごとに斜線を入れた集計線で量を指定（カウント・件） |
+| `tide-stepper` | A | 微調整 | 水位計と縦に並ぶ操作を保つ（水量・L） |
+| `velvet-stepper` | A | 微調整 | 下段の二分割を維持（席数・席） |
+| `warm-unit-number` | B | 構図維持 | 分量とグラム表記を保って大きな増減にも対応（必要な量を、ちょうどよく。・UNITS） |
+| `wedged-stepper` | A | 微調整 | 楔形の連なりが選んだ位置で開く（傾斜・°） |
 
-### ファイル選択・数値入力の確認範囲
+### ファイル選択・数値入力の再検査
 
-[画像選択後と数値変更後の代表15点](input-selected.webp)
+[選択後の代表例](input-selected.webp)
 
-- Chromium で初期表示を同じ幅で前後比較。全100点を幅280・320・386pxで検査。ファイルは長い日本語名、ドラッグの中断、種類違いの差し替え、削除位置を確認。数値は負の小数、0からの矢印、PageUp、無効な入力の取り消し、連続増減を確認。
-- タッチのエミュレーションで全件の選択・削除または増加を確認。ホバーの出入り後に進行中のブラウザアニメーションを0.25倍速に設定。追加した18点の目盛りは中央のタップも確認した。全フレームを目視した検査や実機での検査、負荷の定量比較は未実施。
-- ギャラリーの各50点と、Column Stepper、Folded Envelope Upload の詳細を確認。配布コードは全100点の TS・JS・TSX・JSX と portable・original の800通りで読み込みと操作を確認。最後に未送信の表記と Archive Pocket の件数位置を修正し、代表15点の表示を再確認した。
+- ファイル選択の24点は受け取り面を再構成。プレビュー付きの26点では、実際の画像かファイル形式を示す。一覧へのホバーやフォーカスで内容を見比べ、サムネイルを押すと表示を固定できる。サーバーへの送信は行わない。
+- 数値入力は円弧をなぞる2点と、5×5の位置を直接選択する2点を中心に変更。マス目は設定した範囲の25か所に対応し、任意のステップには直接入力と増減ボタンで合わせられる。残りは既存の操作を維持し、使用例のラベルや単位を見直した。
+- 参照した公開ページは [MicroKit](https://microkit.co/)、[Bencho](https://bencho.dev/)、[Rare UI](https://rareui.com/)、[React Bits](https://reactbits.dev/components/folder)、[Saurabh Bhayana](https://saurabhbhayana.com/ui-library)、[Uiverse](https://uiverse.io/inputs)、[affectUI](https://www.affectui.com/)、[Inspora](https://inspora.design/)。操作中の文言、対象への直接操作、写真と文字の面積配分を検討した。参考先の全作品を手動操作した調査ではない。
+- Chromium の幅280・320・386pxで両カテゴリの操作を検査。追加の比較では、横幅が限られるときに案内とボタンが競合する7点を修正し、幅280・320・360・386pxで再検査。プレビュー26点のドラッグ中の案内、ファイル切り替え、固定を確認した。ダイヤルとマス目は実際の座標を押して入力値を照合した。
+- タッチはChromiumのエミュレーションで全100点のホバー出入り後、進行中のアニメーションを低速に設定して選択・削除または増加を確認。実機のタッチ、全フレームの目視、端末別の描画負荷測定は未実施。
+- 出力検査は100点 × 4形式（JS・TS・JSX・TSX）× 2配置（portable・original）を実行。最後の固定操作追加と旧目盛りCSS削除の後、各カテゴリ4点ずつの64通りで追加検査を実行した。全800通りを最終変更後に再実行したものではない。

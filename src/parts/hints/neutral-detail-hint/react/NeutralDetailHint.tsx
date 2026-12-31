@@ -8,11 +8,11 @@ const config: FoundationConfig = {
   "id": "neutral-detail-hint",
   "kind": "hints",
   "variant": "essential",
-  "label": "詳しく見る",
+  "label": "通知のまとめ",
   "description": "",
   "defaultValue": null,
   "interactive": true,
-  "content": "必要な情報を、必要な場所に。選択の前に、意図と使い方を確認できます。"
+  "content": "同じ会話の更新は一件にまとめて表示します。"
 };
 export type NeutralDetailHintProps = FoundationProps;
 /** Neutral Detail Hint: Bタイプ。元の外観と、ネイティブ操作を保つ独立したDOM領域。 */

@@ -1,35 +1,33 @@
 import React, {useState} from 'react';
 import SwitchContext, {type SwitchContextProps} from './SwitchContext';
 const initial: SwitchContextProps = {
-  "label": "ドキュメントの操作",
-  "targetLabel": "Project notes",
-  "targetDescription": "右クリック、Shift F10、または …",
+  "label": "ログの操作",
+  "targetLabel": "更新ログ",
+  "targetDescription": "公開ページの変更履歴",
   "items": [
     {
       "id": "open",
-      "label": "開く",
-      "icon": "file",
-      "shortcut": "Enter"
+      "label": "ログを表示",
+      "icon": "clock"
     },
     {
       "id": "copy",
-      "label": "複製",
-      "icon": "copy",
-      "shortcut": "Ctrl D"
+      "label": "複写",
+      "icon": "copy"
     },
     {
       "id": "move",
-      "label": "移動先を選ぶ",
-      "icon": "folder",
+      "label": "期間",
+      "icon": "grid",
       "children": [
         {
           "id": "folder-work",
-          "label": "作業フォルダー",
+          "label": "今週",
           "icon": "folder"
         },
         {
           "id": "folder-archive",
-          "label": "アーカイブ",
+          "label": "今月",
           "icon": "folder"
         }
       ]
@@ -47,7 +45,7 @@ const initial: SwitchContextProps = {
     },
     {
       "id": "notify",
-      "label": "更新を通知",
+      "label": "変更を通知",
       "kind": "checkbox"
     },
     {
@@ -60,13 +58,6 @@ const initial: SwitchContextProps = {
       "label": "削除",
       "icon": "trash",
       "danger": true
-    },
-    {
-      "id": "share",
-      "label": "共有リンクを作成",
-      "description": "管理者のみ",
-      "disabled": true,
-      "icon": "arrow"
     }
   ]
 };

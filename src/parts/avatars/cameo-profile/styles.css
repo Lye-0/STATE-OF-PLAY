@@ -1,38 +1,16 @@
 @import "../../../shared/signature/avatar.css";
-/* 卵形のカメオと薄い横罫で人物を読むプロフィール。元の二重の輪郭とカメオの比率を保持し、顔と名前の距離を8pxへ、人物名を16px/所属を12pxへ揃える。狭幅は60×68pxの肖像と名前を同じ行へ置き、小さい文字を三列へ押し込まない。選択でも画像/文字/native押面を拡大しない。 */
+@import "../../../shared/signature/portrait-set.css";
 
-.sop-sig.sop-cameo-profile.sop-cameo-profile{--paper:#f5eee5;--ink:#65513c;--muted:#8b7861;--accent:#8d6943;--edge:#d1bb9e;--sg-bg:var(--paper);--sg-panel:var(--paper);--sg-ink:var(--ink);--sg-muted:var(--muted);--sg-a:var(--accent);--sg-line:var(--edge);color:var(--ink);color-scheme:light;background:var(--paper);width:100%;max-width:min(100%,400px);min-width:0;padding:18px;container-type:inline-size;overflow-wrap:anywhere}
-.sop-sig.sop-cameo-profile.sop-cameo-profile,.sop-sig.sop-cameo-profile.sop-cameo-profile *,.sop-sig.sop-cameo-profile.sop-cameo-profile *::before,.sop-sig.sop-cameo-profile.sop-cameo-profile *::after{box-sizing:border-box}
-.sop-sig.sop-cameo-profile.sop-cameo-profile .sg-avatar-stage{padding:0;min-height:0;background:none;border:0;border-radius:0;overflow:visible}
-.sop-sig.sop-cameo-profile.sop-cameo-profile .sg-avatar-orbits,.sop-sig.sop-cameo-profile.sop-cameo-profile .sg-avatar-baseline,.sop-sig.sop-cameo-profile.sop-cameo-profile .sg-portrait-blades{display:none}
-.sop-sig.sop-cameo-profile.sop-cameo-profile .sg-avatar-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:18px;min-width:0;align-items:stretch;justify-content:stretch}
-.sop-sig.sop-cameo-profile.sop-cameo-profile .sg-person{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:10px;width:100%;max-width:100%;min-width:0;min-height:100px;padding:16px 14px 20px;border:0;border-radius:0;background:none;color:var(--ink);text-align:start;box-shadow:none;transform:none}
-.sop-sig.sop-cameo-profile.sop-cameo-profile .sg-person::before,.sop-sig.sop-cameo-profile.sop-cameo-profile .sg-person::after{content:"";display:none;position:absolute;z-index:-1;pointer-events:none}
-.sop-sig.sop-cameo-profile.sop-cameo-profile .sg-person:disabled{opacity:.5}
-.sop-sig.sop-cameo-profile.sop-cameo-profile .sg-portrait{position:relative;isolation:isolate;display:block;flex:none;width:76px;height:76px;margin:0;transform:none!important;filter:none!important;transition:none;overflow:visible}
-.sop-sig.sop-cameo-profile.sop-cameo-profile .sg-portrait-picture{inset:0;display:grid;place-items:center;background:#fdf8ee;border:0;border-radius:50%;box-shadow:none;transform:none!important;overflow:hidden}
-.sop-sig.sop-cameo-profile.sop-cameo-profile .sg-portrait-picture img{width:100%;height:100%;object-fit:cover;transform:none!important;filter:none!important}
-.sop-sig.sop-cameo-profile.sop-cameo-profile .sg-initials{font:24px/1 Georgia,"Yu Mincho",serif;letter-spacing:0;color:var(--ink);text-shadow:none}
-.sop-sig.sop-cameo-profile.sop-cameo-profile .sg-portrait-ring{inset:-4px;border:1px solid var(--edge);border-radius:50%;transform:none;scale:1;box-shadow:none;transition:none}
-.sop-sig.sop-cameo-profile.sop-cameo-profile .sg-person[data-selected=true] .sg-portrait-ring{border-color:var(--accent)}
-.sop-sig.sop-cameo-profile.sop-cameo-profile .sg-person-copy{position:relative;min-width:0;width:100%;max-width:100%;display:flex;flex-direction:column;align-items:stretch;gap:4px;text-align:start}
-.sop-sig.sop-cameo-profile.sop-cameo-profile .sg-person-name{font:600 16px/1.55 Arial,"Yu Gothic",sans-serif;letter-spacing:0;white-space:normal;overflow-wrap:anywhere;color:var(--ink)}
-.sop-sig.sop-cameo-profile.sop-cameo-profile .sg-person-sub{font:12px/1.7 Arial,"Yu Gothic",sans-serif;letter-spacing:0;white-space:normal;overflow-wrap:anywhere;color:var(--muted)}
-.sop-sig.sop-cameo-profile.sop-cameo-profile .sg-presence{z-index:4;right:0;bottom:0;width:12px;height:12px;border:2px solid var(--paper);box-shadow:none;border-radius:50%;background:#65707a}
-.sop-sig.sop-cameo-profile.sop-cameo-profile .sg-presence[data-status=online]{background:#387962}.sop-sig.sop-cameo-profile.sop-cameo-profile .sg-presence[data-status=away]{background:#a06b25}.sop-sig.sop-cameo-profile.sop-cameo-profile .sg-presence[data-status=busy]{background:#ae5c58}
-.sop-sig.sop-cameo-profile.sop-cameo-profile .sg-person:focus-visible{outline:2px solid #2878c7;outline-offset:4px}
-.sop-sig.sop-cameo-profile.sop-cameo-profile [hidden]{display:none!important}
-@media(prefers-reduced-motion:reduce){.sop-sig.sop-cameo-profile.sop-cameo-profile,.sop-sig.sop-cameo-profile.sop-cameo-profile *,.sop-sig.sop-cameo-profile.sop-cameo-profile *::before,.sop-sig.sop-cameo-profile.sop-cameo-profile *::after{animation:none!important;transition:none!important}}
-@media(forced-colors:active){.sop-sig.sop-cameo-profile.sop-cameo-profile{--paper:Canvas;--ink:CanvasText;--muted:CanvasText;--accent:Highlight;--sg-bg:Canvas;--sg-panel:Canvas;--sg-ink:CanvasText;--sg-muted:CanvasText;background:Canvas!important;color:CanvasText!important}.sop-sig.sop-cameo-profile.sop-cameo-profile .sg-person{background:Canvas!important;color:CanvasText!important;border:1px solid ButtonText!important;box-shadow:none!important}.sop-sig.sop-cameo-profile.sop-cameo-profile .sg-person[data-selected=true]{background:Highlight!important;color:HighlightText!important;forced-color-adjust:none}.sop-sig.sop-cameo-profile.sop-cameo-profile .sg-person-copy,.sop-sig.sop-cameo-profile.sop-cameo-profile .sg-person-name,.sop-sig.sop-cameo-profile.sop-cameo-profile .sg-person-sub{background:none!important;color:inherit!important}.sop-sig.sop-cameo-profile.sop-cameo-profile .sg-portrait-picture{background:Canvas!important;border:1px solid ButtonText!important;box-shadow:none!important}.sop-sig.sop-cameo-profile.sop-cameo-profile .sg-initials{color:CanvasText!important}.sop-sig.sop-cameo-profile.sop-cameo-profile .sg-presence{background:Canvas!important;border-color:ButtonText!important}.sop-sig.sop-cameo-profile.sop-cameo-profile .sg-person::before,.sop-sig.sop-cameo-profile.sop-cameo-profile .sg-person::after,.sop-sig.sop-cameo-profile.sop-cameo-profile .sg-portrait-ring{display:none!important}.sop-sig.sop-cameo-profile.sop-cameo-profile .sg-person:focus-visible{outline-color:Highlight}}
-
-.sop-sig.sop-cameo-profile.sop-cameo-profile{--paper:#f5eddf;--ink:#725637;--muted:#927b5c;--accent:#957446;--edge:#cdb790}
-.sop-sig.sop-cameo-profile.sop-cameo-profile .sg-person{padding:10px 12px 14px;gap:8px}
-.sop-sig.sop-cameo-profile.sop-cameo-profile .sg-portrait{width:72px;height:82px}
-.sop-sig.sop-cameo-profile.sop-cameo-profile .sg-portrait-picture,.sop-sig.sop-cameo-profile.sop-cameo-profile .sg-portrait-ring{border-radius:48% 48% 42% 42%}
-.sop-sig.sop-cameo-profile.sop-cameo-profile .sg-portrait-picture{background:#ead7b5;border:1px solid #d4bd93}
-.sop-sig.sop-cameo-profile.sop-cameo-profile .sg-portrait-ring{inset:-4px;border:1px solid #bba075}
-.sop-sig.sop-cameo-profile.sop-cameo-profile .sg-person-copy{padding-top:8px;border-top:1px solid #d1bb93}
-.sop-sig.sop-cameo-profile.sop-cameo-profile .sg-person[data-selected=true] .sg-portrait-ring{border-width:2px}
-@container(max-width:300px){.sop-sig.sop-cameo-profile.sop-cameo-profile .sg-avatar-list{grid-template-columns:1fr}.sop-sig.sop-cameo-profile.sop-cameo-profile .sg-person{flex-direction:row;align-items:center;gap:14px;padding:12px}.sop-sig.sop-cameo-profile.sop-cameo-profile .sg-portrait{width:60px;height:68px}.sop-sig.sop-cameo-profile.sop-cameo-profile .sg-person-copy{flex:1;width:auto;padding-top:0;border-top:0}}
-
-@media(forced-colors:none){.sop-sig.sop-cameo-profile.sop-cameo-profile{--ink:#725637;--muted:#725637}}
+/* 楕円のカメオを細い二重の輪で留める。選ぶと傾きが戻る。 */
+.sop-sig.sop-cameo-profile.sop-cameo-profile[data-sg-kind] {
+  --paper:#291425; --ink:#fff4f9; --muted:#d9afcb; --accent:#f9a7ac;
+  --edge:color-mix(in srgb,var(--ink) 20%,var(--paper)); --shade:color-mix(in srgb,var(--ink) 6%,var(--paper)); --wash:color-mix(in srgb,var(--accent) 16%,var(--paper));
+  --sg-bg:var(--paper); --sg-ink:var(--ink); --sg-muted:var(--muted); --sg-a:var(--accent); --sg-line:var(--edge);
+  width:100%;max-width:var(--width,420px);container-type:inline-size;color:var(--ink);background:var(--paper);border-radius:var(--radius,16px);padding:var(--pad,18px);overflow-wrap:anywhere;
+  --height:86px;--shape:50%;--hover:rotate(0);
+  .sg-portrait-ring {rotate:-9deg;border:3px double;transition:rotate .4s}
+  .sg-person[data-selected=true] .sg-portrait-ring,.sg-person:hover .sg-portrait-ring {rotate:0deg}
+  .sg-person-name {font:italic 16px Georgia}
+  @media(prefers-reduced-motion:reduce){*::before,*::after,* {transition:none!important;animation:none!important}}
+  @media(forced-colors:active){:is([aria-current],[data-selected=true]) {outline:2px solid Highlight;outline-offset:-2px}}
+}

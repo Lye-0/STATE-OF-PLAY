@@ -1,28 +1,24 @@
 @import "../../../shared/scrollbar-base.css";
-/* 銀のつまみの小さな読取り窓と、長短を分けた目盛りで位置を示す。主な読取線を一本に絞り、線の密度を抑えて計測器の精度を出す。 */
-.sop-scroll-area.sop-sightline-scroll.sop-sightline-scroll.sop-sightline-scroll{--sop-scroll-gutter:32px;--sop-scroll-width:4px;--sop-handle-width:9px;--sop-scroll-radius:3px;--sop-scroll-ink:#e3e9ed;--sop-scroll-muted:#b0bec7;--sop-scroll-track:#4c6677;--sop-scroll-thumb:#c5d2d9;--sop-scroll-accent:#a8c3d1;background:transparent;max-width:100%;min-width:0}
-.sop-scroll-area.sop-sightline-scroll.sop-sightline-scroll.sop-sightline-scroll,.sop-scroll-area.sop-sightline-scroll.sop-sightline-scroll.sop-sightline-scroll *,.sop-scroll-area.sop-sightline-scroll.sop-sightline-scroll.sop-sightline-scroll *::before,.sop-scroll-area.sop-sightline-scroll.sop-sightline-scroll.sop-sightline-scroll *::after{box-sizing:border-box}
-.sop-scroll-area.sop-sightline-scroll.sop-sightline-scroll.sop-sightline-scroll .sop-scroll-viewport{border:0;background:transparent;border-radius:0}
-.sop-scroll-area.sop-sightline-scroll.sop-sightline-scroll.sop-sightline-scroll .sop-scroll-content{padding:12px 14px 12px 0;overflow-wrap:anywhere}
-.sop-scroll-area.sop-sightline-scroll.sop-sightline-scroll.sop-sightline-scroll .sop-scroll-track,.sop-scroll-area.sop-sightline-scroll.sop-sightline-scroll.sop-sightline-scroll .sop-scroll-handle{box-shadow:none}
-.sop-scroll-area.sop-sightline-scroll.sop-sightline-scroll.sop-sightline-scroll .sop-scroll-grip::before,.sop-scroll-area.sop-sightline-scroll.sop-sightline-scroll.sop-sightline-scroll .sop-scroll-grip::after,.sop-scroll-area.sop-sightline-scroll.sop-sightline-scroll.sop-sightline-scroll .sop-scroll-track::before,.sop-scroll-area.sop-sightline-scroll.sop-sightline-scroll.sop-sightline-scroll .sop-scroll-track::after,.sop-scroll-area.sop-sightline-scroll.sop-sightline-scroll.sop-sightline-scroll .sop-scroll-handle::before,.sop-scroll-area.sop-sightline-scroll.sop-sightline-scroll.sop-sightline-scroll .sop-scroll-handle::after,.sop-scroll-area.sop-sightline-scroll.sop-sightline-scroll.sop-sightline-scroll .sop-scroll-ticks::before,.sop-scroll-area.sop-sightline-scroll.sop-sightline-scroll.sop-sightline-scroll .sop-scroll-ticks::after{content:"";position:absolute;pointer-events:none}
-.sop-scroll-area.sop-sightline-scroll.sop-sightline-scroll.sop-sightline-scroll .sop-scroll-ticks{opacity:1}
-.sop-scroll-area.sop-sightline-scroll.sop-sightline-scroll.sop-sightline-scroll .sop-scroll-rail:focus-visible,.sop-scroll-area.sop-sightline-scroll.sop-sightline-scroll.sop-sightline-scroll .sop-scroll-viewport:focus-visible{outline:2px solid var(--sop-focus,#94b9df);outline-offset:1px}
-.sop-scroll-area.sop-sightline-scroll.sop-sightline-scroll.sop-sightline-scroll [hidden]{display:none!important}
+@import "../../../shared/scroll-jewel.css";
+.sop-scroll-area.sop-sightline-scroll{--sop-scroll-width:10px;--sop-handle-width:16px;--sop-scroll-accent:#a5c4ff;--rail-cross:90deg;--rail-along:180deg}
+.sop-scroll-area.sop-sightline-scroll[data-orientation=horizontal]{--rail-cross:0deg;--rail-along:90deg}
 
-.sop-scroll-area.sop-sightline-scroll.sop-sightline-scroll.sop-sightline-scroll{--sop-scroll-width:2px;--sop-handle-width:10px;--sop-scroll-track:#6e8a9a;--sop-scroll-thumb:#d1dce2;--sop-scroll-accent:#a8c6d5}
-.sop-scroll-area.sop-sightline-scroll.sop-sightline-scroll.sop-sightline-scroll .sop-scroll-ticks{left:calc(50% + 5px);right:auto;width:9px}
-.sop-scroll-area.sop-sightline-scroll.sop-sightline-scroll.sop-sightline-scroll .sop-scroll-ticks::before{inset:0 auto 0 0;width:4px;background:repeating-linear-gradient(0deg,#829ca9 0 1px,transparent 1px 10px)}
-.sop-scroll-area.sop-sightline-scroll.sop-sightline-scroll.sop-sightline-scroll .sop-scroll-ticks::after{inset:0;background:repeating-linear-gradient(0deg,#b8cad4 0 1px,transparent 1px 50px)}
-.sop-scroll-area.sop-sightline-scroll.sop-sightline-scroll.sop-sightline-scroll .sop-scroll-handle{border:1px solid #8ba5b6;border-radius:2px;background:#d1dce2}
-.sop-scroll-area.sop-sightline-scroll.sop-sightline-scroll.sop-sightline-scroll .sop-scroll-grip::before{left:2px;right:2px;top:calc(50% - 6px);height:12px;border:1px solid #8ba5b6;background:#294b61;border-radius:1px}
-.sop-scroll-area.sop-sightline-scroll.sop-sightline-scroll.sop-sightline-scroll .sop-scroll-grip::after{left:-2px;right:-2px;top:calc(50% - .5px);height:1px;background:#eff3f5}
-.sop-scroll-area.sop-sightline-scroll.sop-sightline-scroll.sop-sightline-scroll[data-orientation=horizontal] .sop-scroll-ticks{inset:calc(50% + 5px) 0 auto;height:9px;width:auto}
-.sop-scroll-area.sop-sightline-scroll.sop-sightline-scroll.sop-sightline-scroll[data-orientation=horizontal] .sop-scroll-ticks::before{inset:0 0 auto;height:4px;width:auto;background:repeating-linear-gradient(90deg,#829ca9 0 1px,transparent 1px 10px)}
-.sop-scroll-area.sop-sightline-scroll.sop-sightline-scroll.sop-sightline-scroll[data-orientation=horizontal] .sop-scroll-ticks::after{background:repeating-linear-gradient(90deg,#b8cad4 0 1px,transparent 1px 50px)}
-.sop-scroll-area.sop-sightline-scroll.sop-sightline-scroll.sop-sightline-scroll[data-orientation=horizontal] .sop-scroll-grip::before{left:calc(50% - 6px);right:auto;width:12px;top:2px;bottom:2px;height:auto}
-.sop-scroll-area.sop-sightline-scroll.sop-sightline-scroll.sop-sightline-scroll[data-orientation=horizontal] .sop-scroll-grip::after{left:calc(50% - .5px);right:auto;width:1px;top:-2px;bottom:-2px;height:auto}
+/* 細い照準線の交点から左右に目印が開く */
+.sop-scroll-area.sop-sightline-scroll > .sop-scroll-rail > .sop-scroll-track { background:repeating-linear-gradient(var(--rail-along),#a5c4ff 0 1px,transparent 1px 15px);border-radius:0 }
+.sop-scroll-area.sop-sightline-scroll > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle { background:linear-gradient(var(--rail-cross),transparent calc(50% - 1.0px),#abc6ff 0 calc(50% + 1.0px),transparent 0) }
+.sop-scroll-area.sop-sightline-scroll > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip { width:32px;height:1px;background:#a5c4ff; }
+.sop-scroll-area.sop-sightline-scroll > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip::before { width:15px;height:15px;background:#151e36;border:1px solid #a5c4ff;border-radius:50% }
+.sop-scroll-area.sop-sightline-scroll > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip::after { width:5px;height:5px;background:#cdfbff;border-radius:50% }
 
-@media(pointer:coarse){.sop-scroll-area.sop-sightline-scroll.sop-sightline-scroll.sop-sightline-scroll{--sop-scroll-gutter:44px}}
-@media(prefers-reduced-motion:reduce){.sop-scroll-area.sop-sightline-scroll.sop-sightline-scroll.sop-sightline-scroll,.sop-scroll-area.sop-sightline-scroll.sop-sightline-scroll.sop-sightline-scroll *,.sop-scroll-area.sop-sightline-scroll.sop-sightline-scroll.sop-sightline-scroll *::before,.sop-scroll-area.sop-sightline-scroll.sop-sightline-scroll.sop-sightline-scroll *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-@media(forced-colors:active){.sop-scroll-area.sop-sightline-scroll.sop-sightline-scroll.sop-sightline-scroll{padding:0;color:CanvasText}.sop-scroll-area.sop-sightline-scroll.sop-sightline-scroll.sop-sightline-scroll .sop-scroll-content{color:CanvasText}.sop-scroll-area.sop-sightline-scroll.sop-sightline-scroll.sop-sightline-scroll .sop-scroll-viewport{border:1px solid ButtonText}.sop-scroll-area.sop-sightline-scroll.sop-sightline-scroll.sop-sightline-scroll .sop-scroll-rail{display:none}}
+/* Reveal minor divisions around the real thumb centre, also in RTL. */
+.sop-scroll-area.sop-sightline-scroll > .sop-scroll-rail > .sop-scroll-ticks {
+  --cursor:calc(var(--sop-thumb-offset,0px) + var(--sop-thumb-size,48px)/2);
+  background:repeating-linear-gradient(var(--rail-along),#cdd6e2aa 0 1px,transparent 1px 5px);
+  mask:radial-gradient(ellipse 14px 68px at 50% var(--cursor),black 30%,transparent 100%);
+  opacity:.22;transition:opacity .3s;
+}
+.sop-scroll-area.sop-sightline-scroll[data-orientation=horizontal] > .sop-scroll-rail > .sop-scroll-ticks { mask:radial-gradient(ellipse 68px 14px at var(--cursor) 50%,black 30%,transparent 100%) }
+.sop-scroll-area.sop-sightline-scroll > .sop-scroll-rail:is(:hover,:focus-visible) > .sop-scroll-ticks { opacity:1 }
+.sop-scroll-area.sop-sightline-scroll[data-orientation=horizontal] > .sop-scroll-rail .sop-scroll-grip { rotate:-90deg }
+
+.sop-scroll-area.sop-sightline-scroll > .sop-scroll-rail > .sop-scroll-track > .sop-scroll-fill { background:linear-gradient(var(--rail-cross),transparent 40%,var(--sop-scroll-accent) 40% 60%,transparent 60%);opacity:.55 }

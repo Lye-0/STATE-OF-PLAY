@@ -4,27 +4,27 @@ import WarmFormSelect from './WarmFormSelect';
 const items=[
   {
     "value": "draft",
-    "label": "下書き",
-    "description": "編集を続けられます",
-    "icon": "D",
+    "label": "本人",
+    "description": "登録メール",
+    "icon": "自",
     "badge": ""
   },
   {
     "value": "review",
-    "label": "レビュー待ち",
-    "description": "内容を確認しています",
-    "icon": "R",
+    "label": "代理人",
+    "description": "担当者のメール",
+    "icon": "代",
     "badge": ""
   },
   {
     "value": "published",
-    "label": "公開済み",
-    "description": "閲覧できる状態です",
-    "icon": "P",
+    "label": "窓口",
+    "description": "共通アドレス",
+    "icon": "窓",
     "badge": ""
   }
 ];
 export default function Example(){
  const [value,setValue]=useState(items[0].value);
- return <WarmFormSelect label="STATUS / ステータス" name="choice" items={items} value={value} onValueChange={setValue}/>;
+ return <WarmFormSelect label="返信先" name="choice" items={items} value={value} onValueChange={setValue}/>;
 }

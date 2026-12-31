@@ -1,6 +1,6 @@
 # Outline Popover — 再現仕様
 
-落ち着いた、汎用性のあるBタイプです。輪郭だけで、伝える。
+輪郭線で権限の説明をまとめる。
 
 interactive=falseは説明用tooltip、trueは操作できるpopoverです。表示内容はcontentで変更します。
 

@@ -1,8 +1,10 @@
 @import "../../../shared/action-button-base.css";
-/* Arrowhead Button — 広いラベル面と矢尻形の先端が、実行の向きを明確にする。 */
-.sop-action.sop-arrowhead-button{--sop-action-ink:#edf3de;--sop-action-accent:#d4e7ae;background:#32473d;border:0;border-left:4px solid #a3bf85;border-radius:0;padding:17px 30px 17px 21px;clip-path:polygon(0 0,calc(100% - 17px) 0,100% 50%,calc(100% - 17px) 100%,0 100%)}.sop-action.sop-arrowhead-button .sop-action-art{display:none}.sop-action.sop-arrowhead-button .sop-action-icon{transition:transform .45s}.sop-action.sop-arrowhead-button:hover .sop-action-icon{transform:translateX(6px)}.sop-action.sop-arrowhead-button[aria-busy=true]{background:#475d4d}
-@media(prefers-reduced-motion:reduce){.sop-action.sop-arrowhead-button,.sop-action.sop-arrowhead-button *,.sop-action.sop-arrowhead-button::before,.sop-action.sop-arrowhead-button::after{animation:none!important;transition:none!important}}
-@media(forced-colors:active){.sop-action.sop-arrowhead-button{color:CanvasText;background:Canvas;border:1px solid CanvasText;box-shadow:none}.sop-action.sop-arrowhead-button :is(button,input,a):focus-visible{outline:2px solid Highlight}}
-.sop-action.sop-arrowhead-button:focus-visible,.sop-action.sop-arrowhead-button :is(button,input,a):focus-visible{outline:2px solid var(--sop-focus,#b8dacb);outline-offset:4px}
-
-.sop-action.sop-arrowhead-button[data-sop-paused] *,.sop-action.sop-arrowhead-button[data-paused=true] *,.sop-action.sop-arrowhead-button[data-wb-paused=true] *{animation-play-state:paused!important;transition:none!important}
+/* 硫黄色の矢印の後ろで二つの山形が前に送り出される */
+.sop-action.sop-arrowhead-button { border:0;background:#d3fb4e;color:#16200c;border-radius:42px;padding:9px 10px 9px 26px;gap:38px;font-weight:700 }
+.sop-action.sop-arrowhead-button .sop-action-icon { border-radius:50%;background:#19220f;color:#d3fb4e;width:40px;height:40px }
+.sop-action.sop-arrowhead-button .sop-action-art i:nth-child(-n+2) { right:59px;top:calc(50% - 5px);width:10px;height:10px;rotate:45deg;border:solid #18210c;border-width:1.5px 1.5px 0 0;opacity:.4;transition:translate .38s,opacity .38s }
+.sop-action.sop-arrowhead-button .sop-action-art i:first-child { right:67px;opacity:.19;transition-delay:50ms }
+.sop-action.sop-arrowhead-button:enabled:not([aria-disabled=true]):is(:hover,:focus-visible) .sop-action-art i:nth-child(-n+2) { translate:12px;opacity:0 }
+.sop-action.sop-arrowhead-button:enabled:not([aria-disabled=true]):is(:hover,:focus-visible) .sop-action-icon { transform:translateX(2px) rotate(-35deg) }
+.sop-action.sop-arrowhead-button .sop-action-icon svg { width:22px;height:22px }
+.sop-action.sop-arrowhead-button .sop-action-spinner { right:22px }

@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "lgc-progress-lens",
   "kind": "progress",
   "variant": "essential",
-  "label": "ここまでの歩みを。",
+  "label": "写真の取込",
   "description": "",
   "defaultValue": 72,
   "min": 0,

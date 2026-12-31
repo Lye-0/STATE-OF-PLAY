@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "essential-trail",
   "kind": "breadcrumbs",
   "variant": "essential",
-  "label": "あなたが、いまいる場所。",
+  "label": "パンくず",
   "description": "",
   "defaultValue": null,
   "items": [
@@ -15,22 +15,22 @@ const config: FoundationConfig = {
     },
     {
       "value": "library",
-      "label": "Library",
+      "label": "開発",
       "href": "#library"
     },
     {
       "value": "objects",
-      "label": "Objects",
+      "label": "構成",
       "href": "#objects"
     },
     {
       "value": "materials",
-      "label": "Materials",
+      "label": "API",
       "href": "#materials"
     },
     {
       "value": "paper",
-      "label": "Paper"
+      "label": "認証"
     }
   ]
 };

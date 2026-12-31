@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "blueprint-dropzone",
   "kind": "uploads",
   "variant": "blueprint",
-  "label": "アイデアの素材を、ここに。",
+  "label": "図面・仕様書",
   "description": "",
   "defaultValue": [],
   "multiple": true,

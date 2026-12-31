@@ -2,7 +2,7 @@ import {createCore,heading,syncHeading,q,escape,svg,uniqueId,type FoundationConf
 import {accepted,fileSize} from '../upload.ts';
 import {continuumArt} from './art.ts';
 export function renderUpload(o:FoundationOptions):string {
-  return heading(o)+`<div class="ff-dropzone ct-intake" data-drop><input type="file" data-upload aria-label="${escape(o.label??'ファイル選択')}"><div class="ct-intake-scene" aria-hidden="true"></div><div class="ct-intake-copy"><strong data-intake-label>${escape(o.placeholder??'ファイルを迎え入れる')}</strong><span>ドロップ、またはクリックして選択</span></div><small data-upload-limits></small><span class="ct-intake-corners" aria-hidden="true"></span></div><div class="ct-file-summary"><span data-file-summary>ファイル未選択</span><span>LOCAL ONLY</span></div><ul class="ff-upload-files" data-upload-files aria-label="選択したファイル"></ul><p class="ff-upload-errors" data-upload-error role="status"></p>`;
+  return heading(o)+`<div class="ff-dropzone ct-intake" data-drop><input type="file" data-upload aria-label="${escape(o.label??'ファイル選択')}"><div class="ct-intake-scene" aria-hidden="true"></div><div class="ct-intake-copy"><strong data-intake-label>${escape(o.placeholder??'ファイルを選択')}</strong><span>ここにドロップ</span></div><small data-upload-limits></small><span class="ct-intake-corners" aria-hidden="true"></span></div><div class="ct-file-summary"><span data-file-summary>ファイル未選択</span><span>LOCAL ONLY</span></div><ul class="ff-upload-files" data-upload-files aria-label="選択したファイル"></ul><p class="ff-upload-errors" data-upload-error role="status"></p>`;
 }
 /** Selection is local only. No fabricated upload percentage, request or automatic success. */
 export function mountUpload(root:HTMLElement,config:FoundationConfig,options:FoundationOptions={}):FoundationController {
@@ -15,7 +15,7 @@ export function mountUpload(root:HTMLElement,config:FoundationConfig,options:Fou
   const urls=new Map<File,string>(),rows=new Map<File,HTMLElement>();
   let dragDepth=0,hover=false,focused=false,previousCount=0;
   const selected=()=>c.data as File[];
-  function mood(){const active=!c.options.disabled&&!c.options.readOnly;root.dataset.dragging=String(active&&dragDepth>0);art.pause(!!c.options.paused);art.move(active?(dragDepth>0?1:focused?.75:hover?.55:selected().length?.4:0):0);}
+  function mood(){const active=!c.options.disabled&&!c.options.readOnly;root.dataset.dragging=String(active&&dragDepth>0);q(root,'.ct-intake-copy span').textContent=active&&dragDepth?'離して選択':'ここにドロップ';art.pause(!!c.options.paused);art.move(active?(dragDepth>0?1:focused?.75:hover?.55:selected().length?.4:0):0);}
   function add(files:File[]){
     if(c.dead||c.options.disabled||c.options.readOnly)return;
     const o=c.options,errors:string[]=[],next=o.multiple?[...selected()]:[];
@@ -43,8 +43,8 @@ export function mountUpload(root:HTMLElement,config:FoundationConfig,options:Fou
     input.disabled=!!o.disabled||!!o.readOnly;input.multiple=!!o.multiple;input.accept=o.accept??'';input.required=!!o.required;
     if(o.name)input.name=o.name;else input.removeAttribute('name');
     input.setAttribute('aria-label',o.label??'ファイル選択');
-    q(root,'[data-intake-label]').textContent=o.placeholder??'ファイルを迎え入れる';
-    q(root,'[data-upload-limits]').textContent=`${o.accept||'すべての形式'} · 最大 ${fileSize(o.maxBytes??10*1024*1024)} / FILE`;
+    q(root,'[data-intake-label]').textContent=o.placeholder??(files.length?(o.multiple?'ファイルを追加':'ファイルを変更'):'ファイルを選択');
+    q(root,'[data-upload-limits]').textContent=`${o.accept?.replaceAll('.','').replaceAll(',', ' ').toUpperCase()||'すべての形式'} · 各 ${fileSize(o.maxBytes??10*1024*1024)} まで`;
     for(const [file,row]of rows)if(!files.includes(file)){row.remove();rows.delete(file);const url=urls.get(file);if(url){URL.revokeObjectURL(url);urls.delete(file);}}
     files.forEach((file,i)=>{
       let row=rows.get(file);if(!row){row=newRow(file);rows.set(file,row);}

@@ -4,33 +4,33 @@ const config: FoundationConfig = {
   "id": "stone-path-trail",
   "kind": "breadcrumbs",
   "variant": "essential",
-  "label": "あなたが、いまいる場所。",
+  "label": "石畳",
   "description": "",
   "defaultValue": null,
   "items": [
     {
       "value": "home",
-      "label": "Home",
+      "label": "街道",
       "href": "#home"
     },
     {
       "value": "library",
-      "label": "Library",
+      "label": "旧道",
       "href": "#library"
     },
     {
       "value": "objects",
-      "label": "Objects",
+      "label": "林道",
       "href": "#objects"
     },
     {
       "value": "materials",
-      "label": "Materials",
+      "label": "坂",
       "href": "#materials"
     },
     {
       "value": "paper",
-      "label": "Paper"
+      "label": "町"
     }
   ]
 };

@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "copper-progress",
   "kind": "progress",
   "variant": "copper",
-  "label": "ここまでの歩みを。",
+  "label": "銅管の研磨",
   "description": "",
   "defaultValue": 72,
   "min": 0,

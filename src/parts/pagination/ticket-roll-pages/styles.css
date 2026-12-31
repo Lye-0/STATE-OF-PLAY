@@ -1,14 +1,20 @@
 @import "../../../shared/foundation/base.css";
-/* Ticket Roll Pages — 半券の丸い切れ目と番号を連続させ、現在の頁でロールを止める。 */
-.sop-foundation.sop-ticket-roll-pages{--ff-accent:#d8b3bd;--ff-panel:#513442;--ff-base:#332332;--ff-line:#a67893}.sop-foundation.sop-ticket-roll-pages .ff-pages{background:none;border:0;border-top:1px dashed #b0879a;border-bottom:1px dashed #b0879a;border-radius:0;padding:8px 2px;gap:2px;flex-wrap:wrap}.sop-foundation.sop-ticket-roll-pages .ff-pages button,.sop-foundation.sop-ticket-roll-pages .ff-pages a{border:0;border-left:2px dotted #aa8595;border-radius:0;background:#6c4359;min-height:44px;padding:10px}.sop-foundation.sop-ticket-roll-pages .ff-pages [aria-current]{background:#c791a4;color:#342331;box-shadow:inset 0 -4px #a27086}
-@media(prefers-reduced-motion:reduce){.sop-foundation.sop-ticket-roll-pages,.sop-foundation.sop-ticket-roll-pages *,.sop-foundation.sop-ticket-roll-pages::before,.sop-foundation.sop-ticket-roll-pages::after{animation:none!important;transition:none!important}}
-@media(forced-colors:active){.sop-foundation.sop-ticket-roll-pages{color:CanvasText;background:Canvas;border:1px solid CanvasText;box-shadow:none}.sop-foundation.sop-ticket-roll-pages :is(button,input,a):focus-visible{outline:2px solid Highlight}}
-.sop-foundation.sop-ticket-roll-pages:focus-visible,.sop-foundation.sop-ticket-roll-pages :is(button,input,a):focus-visible{outline:2px solid var(--sop-focus,#b8dacb);outline-offset:4px}
+@import "../../../shared/foundation/page-strip.css";
 
-.sop-foundation.sop-ticket-roll-pages[data-sop-paused] *,.sop-foundation.sop-ticket-roll-pages[data-paused=true] *,.sop-foundation.sop-ticket-roll-pages[data-wb-paused=true] *{animation-play-state:paused!important;transition:none!important}
-
-/* Design review: readable page keys and a material-specific committed state. */
-.sop-foundation.sop-ticket-roll-pages.sop-ticket-roll-pages .ff-pages :is(button,a){position:relative;font-size:13px;min-height:44px;min-width:34px;padding:8px;border-left:1px dashed #aa859566}
-.sop-foundation.sop-ticket-roll-pages.sop-ticket-roll-pages .ff-pages{border-block-color:#b0879a66;padding-block:10px}
-.sop-foundation.sop-ticket-roll-pages.sop-ticket-roll-pages .ff-pages [aria-current=page]{background:#deb1c2;color:#342331;border-top:3px solid #f5dce6;box-shadow:inset 0 -4px #a27086}
-.sop-foundation.sop-ticket-roll-pages.sop-ticket-roll-pages .ff-pages [aria-current=page]::after{content:"";position:absolute;right:0;top:calc(50% - 5px);width:5px;height:10px;border-radius:6px 0 0 6px;background:#332332;pointer-events:none}
+/* 連番の券をスライドし、太い数字で送り先を確認する。 */
+.sop-foundation.sop-ticket-roll-pages.sop-ticket-roll-pages[data-foundation] {
+  --paper:#f54323; --ink:#180d08; --muted:#321609; --accent:#160a09;
+  --edge:color-mix(in srgb,var(--ink) 20%,var(--paper)); --shade:color-mix(in srgb,var(--ink) 6%,var(--paper)); --wash:color-mix(in srgb,var(--accent) 16%,var(--paper));
+  --ff-base:var(--paper); --ff-ink:var(--ink); --ff-muted:var(--muted); --ff-accent:var(--accent); --ff-line:var(--edge);
+  .ff-heading {font:600 14px/1.4 Arial,sans-serif;letter-spacing:0;margin:0 0 15px}
+  .ff-eyebrow {display:none}
+  width:100%;max-width:var(--width,420px);container-type:inline-size;color:var(--ink);background:var(--paper);border-radius:var(--radius,16px);padding:var(--pad,18px);overflow-wrap:anywhere;
+  --radius:4px;--type:monospace;--key:0;--cap:0;--handle:12px;
+  .ff-page-info {--folio:50px;border-top:2px dashed;padding-top:6px}
+  .ff-page-seek {order:-1}
+  .ff-page-info {justify-content:space-between}
+  .ff-page-info .ff-page-seek {order:1;flex-basis:100%}
+  .ff-page-info span {font-size:16px}
+  @media(prefers-reduced-motion:reduce){*::before,*::after,* {transition:none!important;animation:none!important}}
+  @media(forced-colors:active){:is([aria-current],[data-selected=true]) {outline:2px solid Highlight;outline-offset:-2px}}
+}

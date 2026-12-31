@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "ledger-page-tabs",
   "kind": "pagination",
   "variant": "essential",
-  "label": "コレクションをめくる",
+  "label": "月別台帳",
   "description": "",
   "defaultValue": 4,
   "totalPages": 12,

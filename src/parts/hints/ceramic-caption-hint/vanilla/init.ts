@@ -4,10 +4,10 @@ const config: FoundationConfig = {
   "id": "ceramic-caption-hint",
   "kind": "hints",
   "variant": "essential",
-  "label": "詳しく見る",
+  "label": "釉薬の色",
   "description": "",
   "defaultValue": null,
   "interactive": true,
-  "content": "必要な情報を、必要な場所に。選択の前に、意図と使い方を確認できます。"
+  "content": "焼成温度の違いで、器ごとに色の濃淡が生まれます。"
 };
 export function init(element: HTMLElement, options: FoundationOptions = {}) { return mountHint(element, config, options); }

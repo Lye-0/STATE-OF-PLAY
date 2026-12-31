@@ -1,3 +1,18 @@
-/* Presence Chip — 氏名と提供された在席状態を、ひとつの行へ。 */
 @import "../../../shared/signature/avatar.css";
-.sop-sig.sop-presence-profile > [data-sg-owned] .sg-avatar-list{display:grid;gap:10px}.sop-sig.sop-presence-profile > [data-sg-owned] .sg-person{max-width:none;width:100%;flex-direction:row;gap:13px;text-align:left}.sop-sig.sop-presence-profile > [data-sg-owned] .sg-portrait{width:44px;height:44px}.sop-sig.sop-presence-profile > [data-sg-owned] .sg-person-copy{align-items:flex-start}.sop-sig.sop-presence-profile > [data-sg-owned] .sg-avatar-stage{padding:10px 15px}.sop-sig.sop-presence-profile > [data-sg-owned] .sg-person[data-selected=true]{color:var(--sg-a)}
+@import "../../../shared/signature/portrait-set.css";
+
+/* 在席表示を顔の右下に揃え、アイコンと文章を分ける。 */
+.sop-sig.sop-presence-profile.sop-presence-profile[data-sg-kind] {
+  --paper:#f7f9fc; --ink:#151921; --muted:#4d586b; --accent:#18385a;
+  --edge:color-mix(in srgb,var(--ink) 20%,var(--paper)); --shade:color-mix(in srgb,var(--ink) 6%,var(--paper)); --wash:color-mix(in srgb,var(--accent) 16%,var(--paper));
+  --sg-bg:var(--paper); --sg-ink:var(--ink); --sg-muted:var(--muted); --sg-a:var(--accent); --sg-line:var(--edge);
+  width:100%;max-width:var(--width,420px);container-type:inline-size;color:var(--ink);background:var(--paper);border-radius:var(--radius,16px);padding:var(--pad,18px);overflow-wrap:anywhere;
+  --size:42px;--letter:600 14px Arial;--width:300px;--gap:2px;
+  .sg-avatar-list {grid-template-columns:1fr}
+  .sg-person {flex-direction:row;text-align:start;padding:8px 12px}
+  .sg-person-copy {align-items:start}
+  .sg-presence {right:-1px;bottom:-1px}
+  .sg-person[data-selected=true] {background:var(--shade)}
+  @media(prefers-reduced-motion:reduce){*::before,*::after,* {transition:none!important;animation:none!important}}
+  @media(forced-colors:active){:is([aria-current],[data-selected=true]) {outline:2px solid Highlight;outline-offset:-2px}}
+}

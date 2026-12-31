@@ -1,8 +1,18 @@
 @import "../../../shared/action-button-base.css";
-/* Bellows Button — 折り畳んだ金属の側面が、押下に合わせて縮む。 */
-.sop-action.sop-bellows-button{--sop-action-ink:#f4edd9;--sop-action-accent:#c9b78f;background:#534a45;border:1px solid #a6957e;border-radius:3px;padding:16px 27px;box-shadow:0 5px 0 #362c29,0 7px 0 #78645a,0 11px 0 #292223;transform:translateY(-4px);transition:transform .35s,box-shadow .35s}.sop-action.sop-bellows-button .sop-action-art{display:none}.sop-action.sop-bellows-button:hover{transform:translateY(-2px);box-shadow:0 4px 0 #362c29,0 6px 0 #78645a,0 8px 0 #292223}.sop-action.sop-bellows-button:active{transform:translateY(3px);box-shadow:0 1px 0 #362c29}
-@media(prefers-reduced-motion:reduce){.sop-action.sop-bellows-button,.sop-action.sop-bellows-button *,.sop-action.sop-bellows-button::before,.sop-action.sop-bellows-button::after{animation:none!important;transition:none!important}}
-@media(forced-colors:active){.sop-action.sop-bellows-button{color:CanvasText;background:Canvas;border:1px solid CanvasText;box-shadow:none}.sop-action.sop-bellows-button :is(button,input,a):focus-visible{outline:2px solid Highlight}}
-.sop-action.sop-bellows-button:focus-visible,.sop-action.sop-bellows-button :is(button,input,a):focus-visible{outline:2px solid var(--sop-focus,#b8dacb);outline-offset:4px}
-
-.sop-action.sop-bellows-button[data-sop-paused] *,.sop-action.sop-bellows-button[data-paused=true] *,.sop-action.sop-bellows-button[data-wb-paused=true] *{animation-play-state:paused!important;transition:none!important}
+/* 休符のような六本の線が音量に合わせて波形を作る */
+.sop-action.sop-bellows-button { background:#201c27;color:#fff0e6;border-radius:16px;border:1px solid #504456;padding-left:68px }
+.sop-action.sop-bellows-button .sop-action-icon { color:#ffb490 }
+.sop-action.sop-bellows-button .sop-action-art i { top:50%;width:3px;translate:0 -50%;background:#ff9c74;border-radius:4px;transition:height .42s,scale .18s }
+.sop-action.sop-bellows-button .sop-action-art i:nth-child(1) { left:19px;height:6px;transition-delay:0ms }
+.sop-action.sop-bellows-button .sop-action-art i:nth-child(2) { left:25px;height:14px;transition-delay:30ms }
+.sop-action.sop-bellows-button .sop-action-art i:nth-child(3) { left:31px;height:28px;transition-delay:60ms }
+.sop-action.sop-bellows-button .sop-action-art i:nth-child(4) { left:37px;height:18px;transition-delay:90ms }
+.sop-action.sop-bellows-button .sop-action-art i:nth-child(5) { left:43px;height:8px;transition-delay:120ms }
+.sop-action.sop-bellows-button .sop-action-art i:nth-child(6) { left:49px;height:12px;transition-delay:150ms }
+.sop-action.sop-bellows-button:enabled:not([aria-disabled=true]):is(:hover,:focus-visible) .sop-action-art i:nth-child(1) { height:17px }
+.sop-action.sop-bellows-button:enabled:not([aria-disabled=true]):is(:hover,:focus-visible) .sop-action-art i:nth-child(2) { height:31px }
+.sop-action.sop-bellows-button:enabled:not([aria-disabled=true]):is(:hover,:focus-visible) .sop-action-art i:nth-child(3) { height:12px }
+.sop-action.sop-bellows-button:enabled:not([aria-disabled=true]):is(:hover,:focus-visible) .sop-action-art i:nth-child(4) { height:22px }
+.sop-action.sop-bellows-button:enabled:not([aria-disabled=true]):is(:hover,:focus-visible) .sop-action-art i:nth-child(5) { height:24px }
+.sop-action.sop-bellows-button:enabled:not([aria-disabled=true]):is(:hover,:focus-visible) .sop-action-art i:nth-child(6) { height:6px }
+.sop-action.sop-bellows-button:active .sop-action-art i { scale:1 .6 }

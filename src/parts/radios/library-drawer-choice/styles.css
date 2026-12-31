@@ -1,36 +1,9 @@
 @import "../../../shared/foundation/base.css";
-/* 前板の下の実持ち手と、両側の箱の小口を持つ引出しの単一選択。標準の枠付き行をやめ、前板を一つのキャビネットの三段へ収める。選択すると前板の下だけへ引出しの底を出し、文字とnative radioのヒット領域は固定する。 */
-
-.sop-foundation.sop-library-drawer-choice.sop-library-drawer-choice{--ff-base:#e5d9c1;--ff-panel:#f5ead0;--ff-ink:#62513e;--ff-muted:#645748;--ff-accent:#936e48;--ff-accent2:#936e48;--ff-line:#bfaa86;--ff-radius:0;color:#62513e;background:#e5d9c1;padding:22px;max-width:min(100%,380px);min-width:0;box-sizing:border-box;overflow-wrap:anywhere;color-scheme:light}
-.sop-foundation.sop-library-drawer-choice.sop-library-drawer-choice,.sop-foundation.sop-library-drawer-choice.sop-library-drawer-choice *,.sop-foundation.sop-library-drawer-choice.sop-library-drawer-choice *::before,.sop-foundation.sop-library-drawer-choice.sop-library-drawer-choice *::after{box-sizing:border-box}
-.sop-foundation.sop-library-drawer-choice.sop-library-drawer-choice .ff-choice-set{padding:0;margin:0;border:0;min-width:0}
-.sop-foundation.sop-library-drawer-choice.sop-library-drawer-choice legend{font:14px/1.5 Arial,"Yu Gothic",sans-serif}
-.sop-foundation.sop-library-drawer-choice.sop-library-drawer-choice .ff-choices{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;padding:16px 11px 22px;background:#cfba94;border-inline:5px solid #a18b64}
-.sop-foundation.sop-library-drawer-choice.sop-library-drawer-choice .ff-choice{padding:18px 18px 42px;gap:12px;border:0;border-top:4px solid #d2ba8a;border-bottom:6px solid #bca274;border-radius:0;background:#f3e6c8;color:#62513e;min-width:0;min-height:104px;isolation:isolate;overflow:visible;transform:none;box-shadow:none;align-items:center;transition:none}
-.sop-foundation.sop-library-drawer-choice.sop-library-drawer-choice .ff-choice::before{content:"";position:absolute;top:5px;left:-6px;right:-6px;bottom:-9px;background:linear-gradient(90deg,#92774d 0 6px,transparent 6px calc(100% - 6px),#92774d calc(100% - 6px)),linear-gradient(#b59869,#b59869) bottom/100% 10px no-repeat;clip-path:polygon(6px 0,calc(100% - 6px) 0,100% 6px,100% 100%,0 100%,0 6px);z-index:-1;pointer-events:none;transition:bottom .2s}
-.sop-foundation.sop-library-drawer-choice.sop-library-drawer-choice .ff-choice::after{content:"";position:absolute;bottom:12px;left:calc(50% - 19px);width:38px;height:14px;border:3px solid #987c50;border-top-width:4px;border-radius:1px 1px 7px 7px;background:none;pointer-events:none}
-.sop-foundation.sop-library-drawer-choice.sop-library-drawer-choice .ff-choice[data-selected=true]{background:#fff4d8;border-top-color:#c6ad7d;border-bottom-color:#a08353;box-shadow:none}
-.sop-foundation.sop-library-drawer-choice.sop-library-drawer-choice .ff-choice[data-selected=true]::before{bottom:-17px}
-.sop-foundation.sop-library-drawer-choice.sop-library-drawer-choice .ff-choice-icon{background:none;border:0;color:#936e48;width:28px;height:28px;flex:none}
-.sop-foundation.sop-library-drawer-choice.sop-library-drawer-choice .ff-choice-copy{min-width:0;flex:1}
-.sop-foundation.sop-library-drawer-choice.sop-library-drawer-choice .ff-choice-copy strong{font:600 14px/1.5 Arial,"Yu Gothic",sans-serif;overflow-wrap:anywhere}
-.sop-foundation.sop-library-drawer-choice.sop-library-drawer-choice .ff-choice-copy small{font:11px/1.6 Arial,"Yu Gothic",sans-serif;overflow-wrap:anywhere}
-.sop-foundation.sop-library-drawer-choice.sop-library-drawer-choice .ff-choice-badge{font:11px/1.5 Consolas,monospace;letter-spacing:0;flex:none}
-.sop-foundation.sop-library-drawer-choice.sop-library-drawer-choice .ff-choice-check{order:-1;flex:none;width:24px;height:24px;border:2px solid #987f59;border-radius:50%;background:#f5eacf;position:relative}
-.sop-foundation.sop-library-drawer-choice.sop-library-drawer-choice .ff-choice-check svg{display:none}
-.sop-foundation.sop-library-drawer-choice.sop-library-drawer-choice .ff-choice-check::after{content:"";position:absolute;inset:5px;background:#987343;border-radius:50%;scale:0}
-.sop-foundation.sop-library-drawer-choice.sop-library-drawer-choice .ff-choice[data-selected=true] .ff-choice-check{background:#fff4d8;border-color:#987343}
-.sop-foundation.sop-library-drawer-choice.sop-library-drawer-choice .ff-choice[data-selected=true] .ff-choice-check::after{scale:1}
-.sop-foundation.sop-library-drawer-choice.sop-library-drawer-choice .ff-choice input{position:absolute;inset:-4px 0 -6px;width:100%;height:calc(100% + 10px);margin:0;opacity:0;z-index:3;cursor:pointer}
-.sop-foundation.sop-library-drawer-choice.sop-library-drawer-choice .ff-choice:has(input:disabled){opacity:.55;cursor:not-allowed}
-.sop-foundation.sop-library-drawer-choice.sop-library-drawer-choice .ff-choice:has(input:focus-visible){outline:2px solid #2878c7;outline-offset:4px}
-@container(max-width:300px){.sop-foundation.sop-library-drawer-choice.sop-library-drawer-choice .ff-choice{padding-inline:12px;gap:8px}.sop-foundation.sop-library-drawer-choice.sop-library-drawer-choice .ff-choice-icon{display:none}.sop-foundation.sop-library-drawer-choice.sop-library-drawer-choice .ff-choice-badge{display:none}}
-.sop-foundation.sop-library-drawer-choice.sop-library-drawer-choice [hidden]{display:none!important}
-@media(prefers-reduced-motion:reduce){.sop-foundation.sop-library-drawer-choice.sop-library-drawer-choice,.sop-foundation.sop-library-drawer-choice.sop-library-drawer-choice *{animation:none!important;transition:none!important}}
-@media(forced-colors:active){.sop-foundation.sop-library-drawer-choice.sop-library-drawer-choice{background:Canvas;color:CanvasText;--ff-ink:CanvasText;--ff-muted:CanvasText;--ff-base:Canvas;--ff-panel:Canvas}.sop-foundation.sop-library-drawer-choice.sop-library-drawer-choice .ff-choices,.sop-foundation.sop-library-drawer-choice.sop-library-drawer-choice .ff-choice,.sop-foundation.sop-library-drawer-choice.sop-library-drawer-choice .ff-choice[data-selected=true]{background:Canvas;color:CanvasText;border-color:ButtonText}.sop-foundation.sop-library-drawer-choice.sop-library-drawer-choice .ff-choice::before,.sop-foundation.sop-library-drawer-choice.sop-library-drawer-choice .ff-choice::after,.sop-foundation.sop-library-drawer-choice.sop-library-drawer-choice .ff-choice-check{display:none}.sop-foundation.sop-library-drawer-choice.sop-library-drawer-choice .ff-choice input{opacity:1;appearance:auto;inset:auto;width:24px;height:24px;position:relative;flex:none;order:-1}.sop-foundation.sop-library-drawer-choice.sop-library-drawer-choice .ff-choice-icon{color:CanvasText}}
-
-.sop-foundation.sop-library-drawer-choice.sop-library-drawer-choice{container-type:inline-size}
-.sop-foundation.sop-library-drawer-choice.sop-library-drawer-choice .ff-choice{transform:none!important}
-@container(max-width:300px){.sop-foundation.sop-library-drawer-choice.sop-library-drawer-choice .ff-choice{padding-inline:12px;gap:8px}.sop-foundation.sop-library-drawer-choice.sop-library-drawer-choice .ff-choice-icon,.sop-foundation.sop-library-drawer-choice.sop-library-drawer-choice .ff-choice-badge{display:none}}
-
-.sop-foundation.sop-library-drawer-choice.sop-library-drawer-choice{contain-intrinsic-inline-size:336px}
+@import "../../../shared/foundation/choice-sheet.css";
+/* 引き出しの金具が浮き上がる */
+.sop-foundation.sop-library-drawer-choice{--ff-ink:#fff0dc;--ff-muted:#e2bfac;--ff-accent:#ffab65;--ff-line:color-mix(in srgb,#fff0dc 23%,#372220);--ff-radius:5px;--ff-base:#372220;--ff-panel:#372220}
+.sop-foundation.sop-library-drawer-choice .ff-choice-badge{order:-1;border:3px double;padding:5px 9px}
+.sop-foundation.sop-library-drawer-choice .ff-choice[data-selected=true] .ff-choice-badge{background:var(--ff-accent);color:var(--ff-base);transform:translateY(-3px)}
+.sop-foundation.sop-library-drawer-choice .ff-choice{box-shadow:inset 0 -3px #0002}
+@media(prefers-reduced-motion:reduce){.sop-foundation.sop-library-drawer-choice *,.sop-foundation.sop-library-drawer-choice *::before,.sop-foundation.sop-library-drawer-choice *::after{transition:none!important;animation:none!important}}
+@media(forced-colors:active){.sop-foundation.sop-library-drawer-choice :focus-visible{outline:2px solid Highlight}}

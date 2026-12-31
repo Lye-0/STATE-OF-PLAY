@@ -1,17 +1,23 @@
 @import "../../../shared/foundation/base.css";
-.sop-foundation.sop-essential-progress{--ff-accent:#bfd3c6;--ff-accent2:#bfd3c6;--ff-base:#1c2022;--ff-panel:#24292b;--ff-line:color-mix(in srgb,#bfd3c6 30%,#1c2022);--ff-ink:#eeeede;--ff-muted:#939e9a;--ff-radius:13px;}
-.sop-foundation.sop-essential-progress .ff-choice,.sop-foundation.sop-essential-progress .ff-combo-shell,.sop-foundation.sop-essential-progress .ff-stepper,.sop-foundation.sop-essential-progress .ff-progress-visual,.sop-foundation.sop-essential-progress .ff-notice,.sop-foundation.sop-essential-progress .ff-pages,.sop-foundation.sop-essential-progress .ff-dropzone{box-shadow:none;}
-.sop-foundation.sop-essential-progress .ff-eyebrow{display:none;}
-.sop-foundation.sop-essential-progress .ff-choice-icon{display:none;}
-.sop-foundation.sop-essential-progress .ff-choice{min-height:53px;}
-.sop-foundation.sop-essential-progress .ff-choice-copy small{font-size:10px;}
-.sop-foundation.sop-essential-progress .ff-ticks{display:none;}
-.sop-foundation.sop-essential-progress .ff-rail{height:5px;top:18px;border:0;box-shadow:none;}
-.sop-foundation.sop-essential-progress [data-range]::-webkit-slider-thumb{width:21px;height:21px;margin-top:-3px;background:var(--ff-accent);border:3px solid var(--ff-panel);box-shadow:0 0 0 1px var(--ff-accent),0 2px 5px #0003;}
-.sop-foundation.sop-essential-progress .ff-reading{font-size:28px;}
-.sop-foundation.sop-essential-progress .ff-stepper{min-height:53px;}
-.sop-foundation.sop-essential-progress [data-number]{font-size:23px;}
-.sop-foundation.sop-essential-progress .ff-choice:hover{transform:none;}
-.sop-foundation.sop-essential-progress .ff-progress-track{height:7px;border:0;border-radius:8px;}
-.sop-foundation.sop-essential-progress .ff-progress-visual{padding:15px;}
-.sop-foundation.sop-essential-progress .ff-progress-fill{box-shadow:none;}
+
+/* Interaction detail */
+.sop-foundation.sop-essential-progress[data-foundation][data-variant] {--ff-base:#171c20;--ff-panel:var(--ff-base);--ff-ink:#f6f5ef;--ff-accent:#b1e4be;--ff-accent2:var(--ff-accent);--ff-line:color-mix(in srgb,var(--ff-ink) 18%,transparent);--ff-muted:color-mix(in srgb,var(--ff-ink) 76%,var(--ff-base));color:var(--ff-ink);background:var(--ff-base);padding:18px;container-type:inline-size;border-radius:12px;}
+.sop-foundation.sop-essential-progress[data-foundation][data-variant] .ff-heading {font-size:13px;margin:0 0 12px;}
+.sop-foundation.sop-essential-progress[data-foundation][data-variant] .ff-eyebrow {display:none;}
+.sop-foundation.sop-essential-progress[data-foundation][data-variant] .ff-process-steps {display:none;font-size:10px;}
+.sop-foundation.sop-essential-progress[data-foundation][data-variant] .ff-progress-visual {padding:0;border:0;background:none;border-radius:0;}
+.sop-foundation.sop-essential-progress[data-foundation][data-variant] .ff-progress-track {border:0;margin:0;background:var(--ff-line);border-radius:0;}
+.sop-foundation.sop-essential-progress[data-foundation][data-variant] .ff-progress-fill {box-shadow:none;background:var(--ff-accent);}
+.sop-foundation.sop-essential-progress[data-foundation][data-variant] .ff-reading {font:500 26px/1.15 var(--ff-mono);color:var(--ff-ink);}
+.sop-foundation.sop-essential-progress[data-foundation][data-variant] .ff-reading small {font:12px var(--ff-mono);letter-spacing:0;margin-inline-start:3px;}
+.sop-foundation.sop-essential-progress[data-foundation][data-variant] .ff-progress-visual {display:grid;grid-template-columns:1fr 52px 22px;align-items:center;gap:10px;}
+.sop-foundation.sop-essential-progress[data-foundation][data-variant] .ff-progress-track {height:6px;border-radius:5px;}
+.sop-foundation.sop-essential-progress[data-foundation][data-variant] .ff-reading {font-size:15px;text-align:right;}
+.sop-foundation.sop-essential-progress[data-foundation][data-variant] .ff-progress-visual:before {content:"✓";grid-column:3;grid-row:1;width:22px;height:22px;color:transparent;border:1px solid var(--ff-line);border-radius:50%;text-align:center;transition:background .2s;}
+@media (prefers-reduced-motion:reduce) {
+.sop-foundation.sop-essential-progress[data-foundation][data-variant] * {transition:none!important;animation:none!important;}
+}
+@media (forced-colors:active) {
+.sop-foundation.sop-essential-progress[data-foundation][data-variant] .ff-progress-fill {outline:2px solid Highlight;outline-offset:-2px;}
+}
+.sop-foundation.sop-essential-progress[data-complete=true] .ff-progress-visual:before{background:var(--ff-accent);color:var(--ff-base)}

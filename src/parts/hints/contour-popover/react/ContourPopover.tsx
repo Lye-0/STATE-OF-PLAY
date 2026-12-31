@@ -8,11 +8,11 @@ const config: FoundationConfig = {
   "id": "contour-popover",
   "kind": "hints",
   "variant": "contour",
-  "label": "詳しく見る",
+  "label": "等高線の間隔",
   "description": "",
   "defaultValue": null,
   "interactive": false,
-  "content": "必要な情報を、必要な場所に。選択の前に、意図と使い方を確認できます。"
+  "content": "線が密な場所ほど、標高が急に変化します。"
 };
 export type ContourPopoverProps = FoundationProps;
 /** RESONANCE: presentation stays below real, editable input and live content. */

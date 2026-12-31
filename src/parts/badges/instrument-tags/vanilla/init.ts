@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "instrument-tags",
   "kind": "badges",
   "variant": "essential",
-  "label": "小さな情報に、個性を。",
+  "label": "出力チャンネル",
   "description": "",
   "defaultValue": [
     "ready"
@@ -14,25 +14,27 @@ const config: FoundationConfig = {
   "items": [
     {
       "value": "design",
-      "label": "Design",
-      "badge": "8",
-      "icon": "spark"
+      "label": "AUX",
+      "icon": "spark",
+      "badge": "−6dB"
     },
     {
       "value": "motion",
-      "label": "Motion",
-      "badge": "4",
-      "icon": "clock"
+      "label": "Mic",
+      "icon": "clock",
+      "badge": "−3dB"
     },
     {
       "value": "ready",
-      "label": "Ready",
-      "icon": "check"
+      "label": "L",
+      "icon": "check",
+      "badge": "0dB"
     },
     {
       "value": "review",
-      "label": "Review",
-      "icon": "info"
+      "label": "R",
+      "icon": "info",
+      "badge": "0dB"
     }
   ]
 };

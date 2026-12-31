@@ -4,10 +4,10 @@ const config: FoundationConfig = {
   "id": "blueprint-popover",
   "kind": "hints",
   "variant": "blueprint",
-  "label": "詳しく見る",
+  "label": "補助線",
   "description": "",
   "defaultValue": null,
   "interactive": true,
-  "content": "必要な情報を、必要な場所に。選択の前に、意図と使い方を確認できます。"
+  "content": "斜めの線も、端点を近づけると交点に吸着します。"
 };
 export function init(element: HTMLElement, options: FoundationOptions = {}) { return mountHint(element, config, options); }

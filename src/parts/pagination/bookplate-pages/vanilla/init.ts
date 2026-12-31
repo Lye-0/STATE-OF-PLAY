@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "bookplate-pages",
   "kind": "pagination",
   "variant": "essential",
-  "label": "コレクションをめくる",
+  "label": "蔵書目録",
   "description": "",
   "defaultValue": 4,
   "totalPages": 12,

@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "plain-filter-tags",
   "kind": "badges",
   "variant": "essential",
-  "label": "小さな情報に、個性を。",
+  "label": "商品区分",
   "description": "",
   "defaultValue": [
     "ready"
@@ -18,30 +18,28 @@ const config: FoundationConfig = {
   "items": [
     {
       "value": "design",
-      "label": "Design",
-      "badge": "8",
+      "label": "新着",
       "icon": "spark"
     },
     {
       "value": "motion",
-      "label": "Motion",
-      "badge": "4",
+      "label": "限定",
       "icon": "clock"
     },
     {
       "value": "ready",
-      "label": "Ready",
+      "label": "予約",
       "icon": "check"
     },
     {
       "value": "review",
-      "label": "Review",
+      "label": "定番",
       "icon": "info"
     }
   ]
 };
 export type PlainFilterTagsProps = FoundationProps;
-/** Plain Filter Tags: Bタイプ。元の外観と、ネイティブ操作を保つ独立したDOM領域。 */
+/** 余分な枠を省き、選択を太い下線で示す。 */
 export default forwardRef<HTMLDivElement, PlainFilterTagsProps>(function PlainFilterTags(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBadges} mountContent={mountBadges}/>;
 });

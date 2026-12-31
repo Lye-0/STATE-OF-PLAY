@@ -1,6 +1,6 @@
 # Inset Lens Check
 
-四角い計器の座に円形の光学レンズを収めたチェック。曲面の縁と弧状の反射で凹凸を示し、選択と混在状態の印は中央で明瞭に読む。
+絞りが中心へ寄って焦点を合わせる。
 
 本物のinput[type=checkbox]です。label全体をクリックでき、Space・Tab・FormData・required・fieldsetのdisabledはネイティブのままです。複数の独立したチェックで複数選択を作れます。独自のキーイベントでSpaceを二重処理しません。
 

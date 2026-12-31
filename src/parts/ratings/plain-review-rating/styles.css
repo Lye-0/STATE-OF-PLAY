@@ -6,3 +6,10 @@
 @media(prefers-reduced-motion:reduce){.sop-sig.sop-plain-review-rating,.sop-sig.sop-plain-review-rating *,.sop-sig.sop-plain-review-rating::before,.sop-sig.sop-plain-review-rating::after,.sop-sig.sop-plain-review-rating *::before,.sop-sig.sop-plain-review-rating *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 .sop-sig.sop-plain-review-rating[data-sop-paused] *,.sop-sig.sop-plain-review-rating[data-paused=true] *,.sop-sig.sop-plain-review-rating[data-motion-running=false] *,.sop-sig.sop-plain-review-rating[data-wb-paused=true] *{animation-play-state:paused!important}
 @media(forced-colors:active){.sop-sig.sop-plain-review-rating{color:CanvasText;background:Canvas;border:1px solid CanvasText;box-shadow:none}.sop-sig.sop-plain-review-rating :is(button,input,textarea,select,a){color:ButtonText;border-color:ButtonText;box-shadow:none}}
+
+/* Scale spacing */
+.sop-sig.sop-plain-review-rating[data-sg-kind] {
+  container-type:inline-size;
+  .sg-rating-info {font-size:13px}
+  @container(width < 360px){.sg-rating-scale {column-gap:5px}.sg-rating-unit {max-width:calc(20% - 5px)}}
+}

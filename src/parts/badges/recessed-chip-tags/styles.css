@@ -1,50 +1,16 @@
 @import "../../../shared/foundation/base.css";
-/* 外の浅いくぼみと内側のチップを分け、小さな抜きで保持構造を見せるタグ。 */
+@import "../../../shared/foundation/chip-set.css";
 
-.sop-foundation.sop-recessed-chip-tags.sop-recessed-chip-tags{--paper:#f4ede5;--ink:#645548;--muted:#8b7e70;--accent:#89674a;--edge:#d2bda7;--ff-base:var(--paper);--ff-panel:var(--paper);--ff-ink:var(--ink);--ff-muted:var(--muted);--ff-accent:var(--accent);--ff-line:var(--edge);color:var(--ink);color-scheme:light;width:100%;min-width:0;max-width:min(100%,400px);padding:18px;background:var(--paper);overflow-wrap:anywhere;container-type:inline-size}
-.sop-foundation.sop-recessed-chip-tags.sop-recessed-chip-tags,.sop-foundation.sop-recessed-chip-tags.sop-recessed-chip-tags *,.sop-foundation.sop-recessed-chip-tags.sop-recessed-chip-tags *::before,.sop-foundation.sop-recessed-chip-tags.sop-recessed-chip-tags *::after{box-sizing:border-box}
-.sop-foundation.sop-recessed-chip-tags.sop-recessed-chip-tags .ff-eyebrow{display:none}
-.sop-foundation.sop-recessed-chip-tags.sop-recessed-chip-tags .ff-heading{font:600 13px/1.6 Arial,"Yu Gothic",sans-serif;min-width:0}
-.sop-foundation.sop-recessed-chip-tags.sop-recessed-chip-tags .ff-description,.sop-foundation.sop-recessed-chip-tags.sop-recessed-chip-tags .ff-footnote{font:12px/1.8 Arial,"Yu Gothic",sans-serif;color:var(--muted)}
-.sop-foundation.sop-recessed-chip-tags.sop-recessed-chip-tags .ff-tags{position:relative;isolation:isolate;display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:center;gap:14px;padding:24px 0;min-width:0}
-.sop-foundation.sop-recessed-chip-tags.sop-recessed-chip-tags .ff-tag{position:relative;isolation:isolate;display:flex;align-items:center;gap:10px;min-width:0;max-width:100%;min-height:54px;padding:10px 14px;background:none;border:0;border-radius:0;color:var(--ink);box-shadow:none;transition:none;transform:none}
-.sop-foundation.sop-recessed-chip-tags.sop-recessed-chip-tags .ff-tag::before,.sop-foundation.sop-recessed-chip-tags.sop-recessed-chip-tags .ff-tag::after,.sop-foundation.sop-recessed-chip-tags.sop-recessed-chip-tags .ff-tags::before,.sop-foundation.sop-recessed-chip-tags.sop-recessed-chip-tags .ff-tags::after{content:"";display:none;position:absolute;pointer-events:none;z-index:-1}
-.sop-foundation.sop-recessed-chip-tags.sop-recessed-chip-tags .ff-tag label{display:flex;align-items:center;flex:1;min-width:0;min-height:34px;max-width:100%;cursor:pointer}
-.sop-foundation.sop-recessed-chip-tags.sop-recessed-chip-tags .ff-tag label>span,.sop-foundation.sop-recessed-chip-tags.sop-recessed-chip-tags .ff-tag>span{display:flex;align-items:center;gap:8px;min-width:0;font:13px/1.6 Arial,"Yu Gothic",sans-serif;overflow-wrap:anywhere}
-.sop-foundation.sop-recessed-chip-tags.sop-recessed-chip-tags .ff-tag svg{width:15px;height:15px;flex:none}
-.sop-foundation.sop-recessed-chip-tags.sop-recessed-chip-tags .ff-tag small{font:12px/1.5 Arial,sans-serif;color:inherit;opacity:1;flex:none;max-width:40%;overflow-wrap:anywhere;min-width:0;padding:0;border:0}
-.sop-foundation.sop-recessed-chip-tags.sop-recessed-chip-tags .ff-tag button{position:relative;flex:none;width:28px;height:28px;min-width:28px;min-height:28px;border:0;background:none;color:inherit;opacity:1;margin:0;padding:4px;transform:none;box-shadow:none}
-.sop-foundation.sop-recessed-chip-tags.sop-recessed-chip-tags .ff-tag:has(input:disabled){opacity:.55}
-.sop-foundation.sop-recessed-chip-tags.sop-recessed-chip-tags .ff-tag:has(input:focus-visible),.sop-foundation.sop-recessed-chip-tags.sop-recessed-chip-tags .ff-tag:has(button:focus-visible){outline:2px solid #2878c7;outline-offset:4px}
-.sop-foundation.sop-recessed-chip-tags.sop-recessed-chip-tags .ff-tag input:focus-visible{outline:0}
-.sop-foundation.sop-recessed-chip-tags.sop-recessed-chip-tags .ff-tag[data-selected=true]{background:none;color:#5f6048;box-shadow:none}
-.sop-foundation.sop-recessed-chip-tags.sop-recessed-chip-tags [hidden]{display:none!important}
-@media(prefers-reduced-motion:reduce){.sop-foundation.sop-recessed-chip-tags.sop-recessed-chip-tags,.sop-foundation.sop-recessed-chip-tags.sop-recessed-chip-tags *,.sop-foundation.sop-recessed-chip-tags.sop-recessed-chip-tags *::before,.sop-foundation.sop-recessed-chip-tags.sop-recessed-chip-tags *::after{animation:none!important;transition:none!important}}
-@media(forced-colors:active){.sop-foundation.sop-recessed-chip-tags.sop-recessed-chip-tags{--paper:Canvas;--ink:CanvasText;--muted:CanvasText;--accent:Highlight;--ff-base:Canvas;--ff-panel:Canvas;--ff-ink:CanvasText;--ff-muted:CanvasText;color:CanvasText!important;background:Canvas!important}.sop-foundation.sop-recessed-chip-tags.sop-recessed-chip-tags .ff-tag{color:CanvasText!important;background:Canvas!important;border:1px solid ButtonText!important;box-shadow:none!important}.sop-foundation.sop-recessed-chip-tags.sop-recessed-chip-tags .ff-tag[data-selected=true]{color:HighlightText!important;background:Highlight!important;forced-color-adjust:none}.sop-foundation.sop-recessed-chip-tags.sop-recessed-chip-tags .ff-tag button{color:inherit!important}.sop-foundation.sop-recessed-chip-tags.sop-recessed-chip-tags .ff-tag::before,.sop-foundation.sop-recessed-chip-tags.sop-recessed-chip-tags .ff-tag::after,.sop-foundation.sop-recessed-chip-tags.sop-recessed-chip-tags .ff-tags::before,.sop-foundation.sop-recessed-chip-tags.sop-recessed-chip-tags .ff-tags::after{display:none!important}.sop-foundation.sop-recessed-chip-tags.sop-recessed-chip-tags .ff-tag:has(input:focus-visible),.sop-foundation.sop-recessed-chip-tags.sop-recessed-chip-tags .ff-tag:has(button:focus-visible){outline-color:Highlight}}
-.sop-foundation.sop-recessed-chip-tags.sop-recessed-chip-tags{--paper:#f1f1ed;--ink:#666650;--muted:#90917b;--accent:#727457;--edge:#cbceba;padding:16px;max-width:100%;}
-.sop-foundation.sop-recessed-chip-tags.sop-recessed-chip-tags .ff-tags{gap:10px 9px;padding:6px 0;align-items:center}
-.sop-foundation.sop-recessed-chip-tags.sop-recessed-chip-tags .ff-tag{min-height:40px;max-width:100%;padding:2px 9px;gap:6px}
-.sop-foundation.sop-recessed-chip-tags.sop-recessed-chip-tags .ff-tag label{min-height:36px;flex:0 1 auto;gap:3px}
-.sop-foundation.sop-recessed-chip-tags.sop-recessed-chip-tags .ff-tag label>span,.sop-foundation.sop-recessed-chip-tags.sop-recessed-chip-tags .ff-tag>span{gap:5px;font-size:13px}
-.sop-foundation.sop-recessed-chip-tags.sop-recessed-chip-tags .ff-tag svg{width:13px;height:13px}
-.sop-foundation.sop-recessed-chip-tags.sop-recessed-chip-tags .ff-tag small{font-size:11px;border-inline-start:1px solid var(--edge);padding-inline-start:6px;max-width:45%}
-.sop-foundation.sop-recessed-chip-tags.sop-recessed-chip-tags .ff-tag[data-selected=true]{font-weight:600}
-.sop-foundation.sop-recessed-chip-tags.sop-recessed-chip-tags .ff-tag button{width:32px;height:32px;min-width:32px;min-height:32px}
-.sop-foundation.sop-recessed-chip-tags.sop-recessed-chip-tags .ff-footnote{margin-top:12px;font-size:11px}
-.sop-foundation.sop-recessed-chip-tags.sop-recessed-chip-tags .ff-tag{background:#edf0e0;border:1px solid #ccd2ba;border-radius:5px 15px 15px 5px;box-shadow:inset 1px 1px 2px #77855c28;padding-inline:10px}
-.sop-foundation.sop-recessed-chip-tags.sop-recessed-chip-tags .ff-tag small{border-inline-start-color:#c0c9a8}
-.sop-foundation.sop-recessed-chip-tags.sop-recessed-chip-tags .ff-tag[data-selected=true]{background:#dfe6c5;border-color:#9faa84;box-shadow:inset 1px 1px 2px #77855c38}
-.sop-foundation.sop-recessed-chip-tags.sop-recessed-chip-tags .ff-tag[data-selected=true] label>span{font-weight:600}
-
-/* Selected text remains readable */
-.sop-foundation.sop-recessed-chip-tags.sop-recessed-chip-tags .ff-tag[data-selected=true]{color:var(--ink)}
-.sop-foundation.sop-recessed-chip-tags.sop-recessed-chip-tags .ff-footnote{color:var(--ink)}
-
-/* Material supports the label */
-.sop-foundation.sop-recessed-chip-tags.sop-recessed-chip-tags{--ink:#4d583e}
-.sop-foundation.sop-recessed-chip-tags.sop-recessed-chip-tags .ff-tag{padding:4px 12px;background:none;border:0;box-shadow:none}
-.sop-foundation.sop-recessed-chip-tags.sop-recessed-chip-tags .ff-tag::before{display:block;inset:0;background:#c4ccb1;border:1px solid #b1ba9b;border-radius:3px 15px 15px 3px;box-shadow:inset 1px 2px 3px #65704730;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 calc(50% + 5px),5px 50%,0 calc(50% - 5px))}
-.sop-foundation.sop-recessed-chip-tags.sop-recessed-chip-tags .ff-tag::after{display:block;inset:4px 6px;background:#f4f6e8;border-radius:2px 10px 10px 2px;box-shadow:0 1px 1px #65704740,inset 0 1px 0 #fff9}
-.sop-foundation.sop-recessed-chip-tags.sop-recessed-chip-tags .ff-tag[data-selected=true]{background:none;border:0;box-shadow:none}
-.sop-foundation.sop-recessed-chip-tags.sop-recessed-chip-tags .ff-tag[data-selected=true]::after{background:#e0e8c8;box-shadow:inset 0 1px 2px #7889542e,0 1px 0 #fff9}
-@media(forced-colors:active){.sop-foundation.sop-recessed-chip-tags.sop-recessed-chip-tags .ff-tag{border:1px solid ButtonText!important}}
+/* 奥に沈む目盛り付きの小さな角形キー。 */
+.sop-foundation.sop-recessed-chip-tags.sop-recessed-chip-tags[data-foundation] {--paper:#222831;--ink:#f9f8f4;--muted:#bec4cd;--accent:#ffc45d;--edge:color-mix(in srgb,var(--ink) 20%,var(--paper));--shade:color-mix(in srgb,var(--ink) 6%,var(--paper));--wash:color-mix(in srgb,var(--accent) 16%,var(--paper));--ff-base:var(--paper);--ff-ink:var(--ink);--ff-muted:var(--muted);--ff-accent:var(--accent);--ff-line:var(--edge);width:100%;max-width:var(--width,420px);container-type:inline-size;color:var(--ink);background:var(--paper);border-radius:var(--radius,16px);padding:var(--pad,18px);overflow-wrap:anywhere;--key:4px;--tile:#101418;--type:monospace;}
+.sop-foundation.sop-recessed-chip-tags.sop-recessed-chip-tags[data-foundation] .ff-heading {font:600 14px/1.4 Arial,sans-serif;letter-spacing:0;margin:0 0 15px;}
+.sop-foundation.sop-recessed-chip-tags.sop-recessed-chip-tags[data-foundation] .ff-eyebrow {display:none;}
+.sop-foundation.sop-recessed-chip-tags.sop-recessed-chip-tags[data-foundation] .ff-tag {box-shadow:inset 0 2px 4px #0005;}
+.sop-foundation.sop-recessed-chip-tags.sop-recessed-chip-tags[data-foundation] .ff-tag label>span:before {width:3px;border-radius:0;height:14px;border:0;background:var(--muted);}
+.sop-foundation.sop-recessed-chip-tags.sop-recessed-chip-tags[data-foundation] .ff-tag[data-selected=true] label>span:before {background:currentColor;}
+@media (prefers-reduced-motion:reduce) {
+.sop-foundation.sop-recessed-chip-tags.sop-recessed-chip-tags[data-foundation] *::before, .sop-foundation.sop-recessed-chip-tags.sop-recessed-chip-tags[data-foundation] *::after, .sop-foundation.sop-recessed-chip-tags.sop-recessed-chip-tags[data-foundation] * {transition:none!important;animation:none!important;}
+}
+@media (forced-colors:active) {
+.sop-foundation.sop-recessed-chip-tags.sop-recessed-chip-tags[data-foundation] :is([aria-current],[data-selected=true]) {outline:2px solid Highlight;outline-offset:-2px;}
+}

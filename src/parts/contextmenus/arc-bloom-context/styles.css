@@ -1,0 +1,72 @@
+@import "../../../shared/workbench/base.css";
+.sop-wb.sop-arc-bloom-context {
+ --wb-bg:#192623;--wb-ink:#f5faf6;--wb-muted:#b7c9c3;--wb-accent:#a9e1c9;
+ --wb-line:#a3cbb934;max-width:440px;
+}
+.sop-arc-bloom-context .wb-context-target {
+ min-height:108px;padding:clamp(12px,5cqi,22px);gap:14px;border-radius:22px;
+ background:linear-gradient(125deg,#ffffff09,transparent),var(--wb-bg);
+}
+.sop-arc-bloom-context .wb-context-object {
+ background:repeating-linear-gradient(#384843 0 2px,transparent 2px 8px) center 15px/24px 26px no-repeat,#e8eee2;
+ border-radius:3px;transform:rotate(-6deg);box-shadow:3px 5px 8px #0003;
+}
+.sop-arc-bloom-context .wb-context-object>*,
+.sop-arc-bloom-context .wb-art {display:none}
+.sop-arc-bloom-context .wb-context-target-copy strong {font-size:16px}
+.sop-arc-bloom-context .wb-context-target-copy small {font-size:12px;overflow-wrap:anywhere}
+.sop-arc-bloom-context .wb-context-open,.sop-arc-bloom-context .arc-close {
+ width:44px;height:44px;flex:none;border-radius:50%;border:0;background:var(--wb-accent);color:#13251d;
+ display:grid;place-items:center;padding:0;transition:box-shadow .2s,opacity .2s;
+}
+.sop-arc-bloom-context :is(.wb-context-open,.arc-close):hover {background:var(--wb-accent);box-shadow:0 0 0 5px #a9e1c922}
+.sop-arc-bloom-context .wb-context-open svg,.sop-arc-bloom-context .arc-close svg {width:23px;height:23px}
+.sop-arc-bloom-context .wb-context-panel:not([data-arc]) .arc-close {display:none}
+.sop-arc-bloom-context .wb-context-panel[data-arc] {
+ width:100%;height:100%;max-width:none;max-height:none;overflow:hidden;
+ padding:0;border:0;border-radius:0;box-shadow:none;background:transparent;
+ animation:none;transition:background-color .2s;
+}
+.sop-arc-bloom-context [data-arc] :is(.wb-context-heading,.wb-context-subject),
+.sop-arc-bloom-context [data-arc] .wb-context-status:empty {display:none}
+.sop-arc-bloom-context [data-arc] .wb-context-status:not(:empty) {
+ position:absolute;bottom:12px;left:50%;transform:translateX(-50%);background:var(--wb-bg);padding:6px 12px;border-radius:14px;pointer-events:none
+}
+.sop-arc-bloom-context [data-arc] :is(.wb-context-items,.wb-context-batch) {display:contents}
+.sop-arc-bloom-context [data-arc] .arc-close,
+.sop-arc-bloom-context [data-arc] .wb-context-items button {
+ position:absolute;left:var(--ax);top:var(--ay);translate:-50% -50%;
+ box-shadow:0 6px 22px #05191133;opacity:0;
+}
+.sop-arc-bloom-context [data-arc] .wb-context-items button {
+ width:64px;height:64px;min-height:0;border-radius:50%;padding:0;flex-direction:column;justify-content:center;gap:3px;
+ background:var(--wb-bg);border:1px solid var(--wb-line);transform:translate(0,0) scale(.9);
+ transition:transform .24s cubic-bezier(.34,1.56,.64,1),opacity .2s,border-color .16s;
+}
+.sop-arc-bloom-context [data-arc] .wb-menu-copy {flex:none;line-height:1}
+.sop-arc-bloom-context [data-arc] .wb-menu-copy strong {display:block;font:600 12px/1.25 var(--wb-font)}
+.sop-arc-bloom-context [data-arc] .wb-menu-glyph,.sop-arc-bloom-context [data-arc] .wb-menu-glyph svg {width:21px;height:21px}
+.sop-arc-bloom-context [data-arc] [data-danger] :is(strong,.wb-menu-glyph) {color:#ffaca6}
+.sop-arc-bloom-context [data-arc] .wb-context-items button:is(:hover,:focus-visible) {border-color:currentColor}
+.sop-arc-bloom-context[data-wb-open=true] .wb-context-panel[data-arc] {background-color:rgb(0 0 0 / 15%)}
+.sop-arc-bloom-context[data-wb-open=true] [data-arc] .arc-close {opacity:1}
+.sop-arc-bloom-context[data-wb-open=true] [data-arc] .wb-context-items button {
+ transform:translate(var(--dx),var(--dy)) scale(1);opacity:1;
+}
+.sop-arc-bloom-context[data-wb-open=true] [data-arc] .wb-context-items button[aria-disabled=true] {opacity:.55}
+/* Restore the fan's fade alongside the shared context-menu transform. */
+.sop-wb.sop-arc-bloom-context [data-arc] .wb-context-items button[role] {
+ transition-property:transform,opacity,border-color!important;
+}
+.sop-arc-bloom-context[data-wb-open=true]:has([data-arc]) .wb-context-open {opacity:0}
+@media(forced-colors:active) {
+ .sop-arc-bloom-context [data-arc] button,.sop-arc-bloom-context .wb-context-open {border:1px solid ButtonText}
+}
+@starting-style {
+ .sop-arc-bloom-context[data-wb-open=true] .wb-context-panel[data-arc] {background-color:transparent}
+ .sop-arc-bloom-context[data-wb-open=true] [data-arc] .arc-close {opacity:0}
+ .sop-arc-bloom-context[data-wb-open=true] [data-arc] .wb-context-items button {transform:translate(0,0) scale(.9);opacity:0}
+}
+@media(prefers-reduced-motion:reduce){
+ .sop-arc-bloom-context *,.sop-arc-bloom-context *::before {transition:none!important;animation:none!important}
+}

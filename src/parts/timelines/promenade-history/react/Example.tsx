@@ -1,37 +1,37 @@
 import React, {useState} from 'react';
 import PromenadeHistory, {type PromenadeHistoryProps} from './PromenadeHistory';
 const initial: PromenadeHistoryProps = {
-  "label": "PROJECT HISTORY / サンプル",
+  "label": "海辺の散策",
   "defaultExpanded": [
     "review"
   ],
   "items": [
     {
       "id": "idea",
-      "title": "構想をまとめる",
-      "description": "目的と使う場面を整理。小さく試せる形にする。",
-      "date": "09.12",
-      "dateTime": "2026-09-12",
+      "title": "灯台",
+      "description": "展望台の脇から海へ下る。",
+      "date": "09:05",
+      "dateTime": "09:05",
       "status": "done",
-      "meta": "NOTES / 01"
+      "meta": "南ルート・記録"
     },
     {
       "id": "review",
-      "title": "デザインを確かめる",
-      "description": "画面と操作の両方を確認する。\n見た目だけでなく、使った後の感覚まで。",
-      "date": "09.18",
-      "dateTime": "2026-09-18",
+      "title": "防波堤",
+      "description": "遊歩道に沿って港の先端まで。",
+      "date": "09:32",
+      "dateTime": "09:32",
       "status": "active",
-      "meta": "REVIEW / 02"
+      "meta": "南ルート"
     },
     {
       "id": "release",
-      "title": "次の人へ届ける",
-      "description": "利用例と必要なファイルを揃えて、公開の準備をする。",
-      "date": "09.24",
-      "dateTime": "2026-09-24",
+      "title": "砂浜",
+      "description": "足元の岩場を抜けて白砂の入り江へ。",
+      "date": "10:18",
+      "dateTime": "10:18",
       "status": "pending",
-      "meta": "RELEASE / 03"
+      "meta": "南ルート・予定"
     }
   ]
 };

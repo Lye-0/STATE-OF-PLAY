@@ -1,9 +1,10 @@
-@import '../../../shared/selection-base.css';
-@import '../../../shared/selection-content.css';
-/* Paper Tabs: 明るい背景と小さな影。文章と情報を静かに整理する。 */
-.sop-paper-tabs{--tab-scroll-thumb:#617f52;--choice-base:#f3f2ec;--choice-line:#d9dcd0;--choice-ink:#303931;--choice-muted:#677168;--choice-marker:#fff;--choice-on:#293f31;--choice-accent:#617f52;--choice-radius:9px;}
-.sop-paper-tabs > .sop-choice-list{background:#e8ebe3;padding:4px}.sop-paper-tabs > .sop-choice-list > .sop-choice-item{min-height:44px}.sop-paper-tabs > .sop-choice-list > .sop-choice-marker{box-shadow:0 1px 4px #26372128}.sop-paper-tabs > .sop-choice-list > .sop-choice-item .sop-choice-icon, .sop-paper-tabs > .sop-choice-list > .sop-choice-item .sop-choice-dot{display:none}.sop-paper-tabs > .sop-choice-panels > .sop-choice-panel{background:#f8f8f2}
-
-/* UI review: preserve readable content and stable interaction geometry. */
-.sop-choice.sop-paper-tabs{--choice-base:#f3f2ec;--choice-line:#b0b9ab;--choice-ink:#303931;--choice-muted:#536052;--choice-marker:#fff;--choice-on:#293f31;--choice-accent:#506b3e;--choice-radius:9px}
-.sop-choice.sop-paper-tabs>.sop-choice-list{background:#e8ebe3}
+@import "../../../shared/selection-base.css";
+@import "../../../shared/selection-press.css";
+@import "../../../shared/selection-content.css";
+/* 穏やかな紙面と小さな章番号を揃える */
+.sop-choice.sop-paper-tabs[data-edition][data-orientation]{--choice-base:#eef5dc;--choice-ink:#1a332a;--choice-muted:#456050;--choice-accent:#245d48;--choice-on:#1a332a;--choice-line:color-mix(in srgb,var(--choice-ink) 24%,var(--choice-base));--choice-radius:14px;}
+.sop-choice.sop-paper-tabs[data-edition][data-orientation]{--seat:18px 4px;--key:52px}
+.sop-choice.sop-paper-tabs[data-edition][data-orientation] .sop-choice-index{display:block}
+.sop-choice.sop-paper-tabs[data-edition][data-orientation] .sop-choice-marker::after{height:1px;inset:auto 18% 8px}
+@media(prefers-reduced-motion:reduce){.sop-choice.sop-paper-tabs[data-edition][data-orientation] .sop-choice-marker{transition:none}}
+@media(forced-colors:active){.sop-choice.sop-paper-tabs[data-edition][data-orientation] [data-selected=true]{outline:2px solid Highlight;outline-offset:-2px}}

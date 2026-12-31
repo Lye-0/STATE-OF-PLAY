@@ -1,3 +1,26 @@
-/* Bar Rating — 細いバーがつながる、軽量な評価。 */
 @import "../../../shared/signature/rating.css";
-.sop-sig.sop-bar-rating > [data-sg-owned] .sg-rating-star{display:none}.sop-sig.sop-bar-rating > [data-sg-owned] .sg-rating-form{inset:15px 0 23px;border-radius:2px;background:var(--sg-line)}.sop-sig.sop-bar-rating > [data-sg-owned] .sg-rating-unit[data-filled=true] .sg-rating-form{background:var(--sg-a)}.sop-sig.sop-bar-rating > [data-sg-owned] .sg-rating-unit{width:40px;height:50px}.sop-sig.sop-bar-rating > [data-sg-owned] .sg-rating-scale{gap:6px}.sop-sig.sop-bar-rating > [data-sg-owned] .sg-rating-field{padding:16px 10px}
+
+/* Interaction detail */
+.sop-sig.sop-bar-rating[data-sg-kind] {
+  --sg-bg:#142622;--sg-ink:#f4fff8;--sg-muted:#b4cbc3;--sg-a:#68ebc2;--rule:color-mix(in srgb,var(--sg-ink) 17%,var(--sg-bg));--quiet:color-mix(in srgb,var(--sg-ink) 7%,var(--sg-bg));
+  max-width:var(--width,384px);container-type:inline-size;
+  .sg-rating-field {padding:var(--pad,18px);background:var(--sg-bg);border-radius:var(--corner,16px)}
+  .sg-rating-field legend {font:600 15px/1.45 Arial,sans-serif;margin-bottom:18px}
+  .sg-rating-scale {gap:var(--gap,5px);align-items:end;display:grid;grid-template-columns:repeat(var(--sg-count),minmax(0,1fr))}
+  .sg-rating-unit {width:100%;height:var(--height,62px);min-width:0;--tone:var(--rule);--text:var(--sg-ink)}
+  .sg-rating-unit[data-filled=true] {--tone:var(--sg-a);--text:var(--sg-bg)}
+  .sg-rating-unit .sg-rating-form {inset:0 0 10px;color:var(--text);transition:transform .32s cubic-bezier(.2,.86,.27,1),background-color .22s,color .2s,border-radius .35s;animation:none}
+  .sg-rating-unit:hover .sg-rating-form {transform:none}
+  .sg-rating-star {display:none}
+  .sg-rating-number {font:600 14px/1 monospace;color:inherit;opacity:var(--digits,0)}
+  .sg-rating-tick {position:absolute;width:14px;height:3px;bottom:0;left:50%;margin-left:-7px;transform:none;border:0;background:none}
+  .sg-rating-unit[data-exact=true] .sg-rating-tick {background:var(--sg-a);transform:none}
+  .sg-rating-info {border:0;margin-top:10px;padding:0;color:var(--sg-ink)}
+  .sg-rating-clear {border-radius:20px;color:var(--sg-muted)}
+  @container(width < 400px){.sg-rating-scale:has([data-rank="7"]) {grid-template-columns:repeat(5,minmax(0,1fr))}}
+  --height:84px; .sg-rating-form {background:var(--quiet);border-radius:6px;overflow:hidden}
+  .sg-rating-form:before {content:"";position:absolute;inset:0;background:var(--tone);transform-origin:bottom;scale:1 calc((var(--rank) + 1)/var(--sg-count));transition:background .25s,scale .32s}
+  .sg-rating-unit:not([data-filled=true]) .sg-rating-form:before {scale:1 .08}
+  @media(prefers-reduced-motion:reduce){* {transition:none!important;animation:none!important}}
+  @media(forced-colors:active){:is([data-exact=true],[aria-pressed=true],[data-selected=true]) {outline:2px solid Highlight;outline-offset:-2px}}
+}

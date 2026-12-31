@@ -4,10 +4,10 @@ const config: FoundationConfig = {
   "id": "braced-note-popover",
   "kind": "hints",
   "variant": "essential",
-  "label": "詳しく見る",
+  "label": "範囲の指定",
   "description": "",
   "defaultValue": null,
   "interactive": true,
-  "content": "必要な情報を、必要な場所に。選択の前に、意図と使い方を確認できます。"
+  "content": "開始点と終了点の両方を選択範囲に含みます。"
 };
 export function init(element: HTMLElement, options: FoundationOptions = {}) { return mountHint(element, config, options); }

@@ -9,7 +9,7 @@ const config = {
   "stiffness": 270,
   "damping": 23,
   "tone": 631,
-  "travel": 44
+  "travel": 38
 };
 /** 細い溝と大きなつまみで状態が分かる、コンパクトな切替。 */
 export default function SingleGrooveToggle(props: SimpleToggleProps) {

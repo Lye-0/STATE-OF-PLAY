@@ -4,33 +4,33 @@ const config: FoundationConfig = {
   "id": "warm-reading-trail",
   "kind": "breadcrumbs",
   "variant": "essential",
-  "label": "あなたが、いまいる場所。",
+  "label": "読書履歴",
   "description": "",
   "defaultValue": null,
   "items": [
     {
       "value": "home",
-      "label": "Home",
+      "label": "蔵書",
       "href": "#home"
     },
     {
       "value": "library",
-      "label": "Library",
+      "label": "英語",
       "href": "#library"
     },
     {
       "value": "objects",
-      "label": "Objects",
+      "label": "小説",
       "href": "#objects"
     },
     {
       "value": "materials",
-      "label": "Materials",
+      "label": "Vol.2",
       "href": "#materials"
     },
     {
       "value": "paper",
-      "label": "Paper"
+      "label": "Part III"
     }
   ]
 };

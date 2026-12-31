@@ -4,10 +4,10 @@ const config: FoundationConfig = {
   "id": "relay-popover",
   "kind": "hints",
   "variant": "relay",
-  "label": "詳しく見る",
+  "label": "中継地点",
   "description": "",
   "defaultValue": null,
   "interactive": true,
-  "content": "必要な情報を、必要な場所に。選択の前に、意図と使い方を確認できます。"
+  "content": "接続が切れた場合は、最後に受信した位置から再開します。"
 };
 export function init(element: HTMLElement, options: FoundationOptions = {}) { return mountHint(element, config, options); }

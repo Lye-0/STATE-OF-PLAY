@@ -1,0 +1,19 @@
+/* Selection previews are decorative. Labels, focus and values stay in the native controls. */
+.sop-popup:has(.pp-study) .sop-popup-top{margin-bottom:14px}
+.sop-popup:has(.pp-study) .sop-popup-intro h2{font-size:clamp(23px,5vw,32px);line-height:1.35;letter-spacing:.015em;text-wrap:balance;margin-bottom:7px}
+.sop-popup:has(.pp-study) .sop-popup-intro p{font-size:13px;text-wrap:pretty}
+.sop-popup:has(.pp-study) .sop-popup-footer{border-top:0;padding-top:0;margin-top:22px;gap:9px}
+.sop-popup:has(.pp-study) .sop-popup-primary{gap:10px;font-weight:600;flex:1}
+.sop-popup .pp-study{position:relative;isolation:isolate}
+.sop-popup .pp-study i{display:block;font-style:normal}
+.sop-popup:where(:has(.pp-study)) .pp-options label{position:relative;min-width:0;transition:color .2s,background-color .2s,border-color .2s}
+.sop-popup:where(:has(.pp-study)) .pp-options input[type=radio]{position:absolute;opacity:0}
+.sop-popup:where(:has(.pp-study)) .pp-options label:has(input[type=radio]:checked){background:var(--pp-accent);color:var(--pp-on-accent)}
+.sop-popup:where(:has(.pp-study)) .pp-options label:has(:focus-visible){outline:2px solid currentColor;outline-offset:-5px}
+@media(prefers-reduced-motion:no-preference){
+ .sop-popup .pp-study,.sop-popup .pp-study :is(i,b,span),.sop-popup .pp-study i::before,.sop-popup .pp-study i::after{
+  transition-property:color,transform,translate,rotate,scale,width,height,opacity,background-color,box-shadow,border-radius,clip-path,background-position;
+  transition-duration:.46s;transition-timing-function:cubic-bezier(.2,.74,.22,1)
+ }
+}
+@media(forced-colors:active){.sop-popup:where(:has(.pp-study)) .pp-options input[type=radio]{position:static;opacity:1}}

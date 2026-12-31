@@ -1,56 +1,10 @@
 @import "../../../shared/foundation/base.css";
-/* 二つの大きい対角の折面へ、読む面を渡す折り紙通知。小さい右下の三角片を廃止し、右上と左下の22pxの切口と、後ろの28pxの折面を全体の実外形へつなぐ。読面は折面の内側へ固定し、文字やヒットを斜めにしない。 */
-
-.sop-foundation.sop-folded-message-notice.sop-folded-message-notice{--paper:#faf0da;--ink:#70543c;--muted:#866c54;--accent:#a98352;--ff-ink:var(--ink);--ff-muted:var(--muted);--ff-panel:var(--paper);--ff-line:#c2a580;--ff-accent:var(--accent);--ff-radius:0;color:var(--ink);color-scheme:light;max-width:100%;min-width:0;background:transparent;overflow-wrap:anywhere}
-.sop-foundation.sop-folded-message-notice.sop-folded-message-notice,.sop-foundation.sop-folded-message-notice.sop-folded-message-notice *,.sop-foundation.sop-folded-message-notice.sop-folded-message-notice *::before,.sop-foundation.sop-folded-message-notice.sop-folded-message-notice *::after{box-sizing:border-box}
-.sop-foundation.sop-folded-message-notice.sop-folded-message-notice .ff-toast-stack{width:min(410px,calc(100vw - 32px));max-height:calc(100vh - 40px);background:transparent;padding:8px;border:0;inset:auto 16px 16px auto;overflow-x:hidden;overflow-y:auto}
-.sop-foundation.sop-folded-message-notice.sop-folded-message-notice .ff-notice{position:relative;isolation:isolate;display:flex;align-items:flex-start;gap:12px;padding:28px 16px 30px 16px;margin:0;border:0;border-radius:0;background:transparent;box-shadow:none;min-height:120px;overflow:visible;transform:none;animation:none}
-.sop-foundation.sop-folded-message-notice.sop-folded-message-notice .ff-notice::before,.sop-foundation.sop-folded-message-notice.sop-folded-message-notice .ff-notice::after{content:"";position:absolute;pointer-events:none;box-sizing:border-box}
-.sop-foundation.sop-folded-message-notice.sop-folded-message-notice .ff-notice::before{inset:8px 0 8px 35px;background:var(--paper);border-block:3px solid #d8bf95;clip-path:polygon(0 0,100% 0,calc(100% - 7px) 14px,100% 28px,calc(100% - 7px) 42px,100% 56px,100% 100%,0 100%);z-index:-1}
-.sop-foundation.sop-folded-message-notice.sop-folded-message-notice .ff-notice::after{inset-block:0;inset-inline-start:0;width:60px;border-radius:50% / 12px;background:linear-gradient(90deg,#b5966c 0 8px,#e0c49b 16px,#cfaf80 40px,#937047 60px);border-block:9px solid #ae8b5d;z-index:-2}
-.sop-foundation.sop-folded-message-notice.sop-folded-message-notice .ff-notice-icon{width:38px;height:38px;display:grid;place-items:center;flex:none;border:3px double #ac8857;border-radius:50%;background:#ead2ab;color:#8d693b;padding:0}
-.sop-foundation.sop-folded-message-notice.sop-folded-message-notice .ff-notice strong{font:600 14px/1.5 Arial,"Yu Gothic",sans-serif;color:var(--ink);overflow-wrap:anywhere}
-.sop-foundation.sop-folded-message-notice.sop-folded-message-notice .ff-notice p{font:11px/1.7 Arial,"Yu Gothic",sans-serif;color:var(--muted);overflow-wrap:anywhere}
-.sop-foundation.sop-folded-message-notice.sop-folded-message-notice .ff-notice-copy{flex:1;min-width:0;text-align:start}
-.sop-foundation.sop-folded-message-notice.sop-folded-message-notice .ff-inline-action{font:12px/1.6 Arial,"Yu Gothic",sans-serif;color:#876438;padding:5px 0;border:0;border-bottom:1px solid #a98352;min-height:34px;background:transparent;max-width:100%;overflow-wrap:anywhere}
-.sop-foundation.sop-folded-message-notice.sop-folded-message-notice [data-notice-close]{width:34px;height:34px;flex:none;min-width:0;color:var(--ink)}
-.sop-foundation.sop-folded-message-notice.sop-folded-message-notice :is(button,a):focus-visible{outline:2px solid #2878c7;outline-offset:3px}
-.sop-foundation.sop-folded-message-notice.sop-folded-message-notice .ff-notice[data-tone=error]{--paper:#fbede0;--ink:#8b4c3e}
-.sop-foundation.sop-folded-message-notice.sop-folded-message-notice .ff-notice[data-tone=warning]{--paper:#fff1ce;--ink:#806238}
-.sop-foundation.sop-folded-message-notice.sop-folded-message-notice .ff-notice[data-tone=success]{--paper:#edf2db;--ink:#647542}
-.sop-foundation.sop-folded-message-notice.sop-folded-message-notice [hidden]{display:none!important}
-@media(prefers-reduced-motion:reduce){.sop-foundation.sop-folded-message-notice.sop-folded-message-notice,.sop-foundation.sop-folded-message-notice.sop-folded-message-notice *,.sop-foundation.sop-folded-message-notice.sop-folded-message-notice *::before,.sop-foundation.sop-folded-message-notice.sop-folded-message-notice *::after{animation:none!important;transition:none!important}}
-@media(forced-colors:active){.sop-foundation.sop-folded-message-notice.sop-folded-message-notice{--ink:CanvasText;--muted:CanvasText;--paper:Canvas;--accent:Highlight;color:CanvasText}.sop-foundation.sop-folded-message-notice.sop-folded-message-notice .ff-notice,.sop-foundation.sop-folded-message-notice.sop-folded-message-notice .ff-notice[data-tone]{--ink:CanvasText;--muted:CanvasText;color:CanvasText;background:Canvas;border:1px solid ButtonText;padding:18px;clip-path:none}.sop-foundation.sop-folded-message-notice.sop-folded-message-notice .ff-notice::before,.sop-foundation.sop-folded-message-notice.sop-folded-message-notice .ff-notice::after{display:none!important}.sop-foundation.sop-folded-message-notice.sop-folded-message-notice .ff-notice-icon,.sop-foundation.sop-folded-message-notice.sop-folded-message-notice .ff-inline-action,.sop-foundation.sop-folded-message-notice.sop-folded-message-notice [data-notice-close]{color:ButtonText;background:Canvas;border-color:ButtonText}}
-
-.sop-foundation.sop-folded-message-notice.sop-folded-message-notice .ff-notice{padding:26px 20px;min-height:112px}
-.sop-foundation.sop-folded-message-notice.sop-folded-message-notice .ff-notice::before{inset:0;background:var(--paper);border:0;clip-path:none;border-radius:0;box-shadow:none}
-.sop-foundation.sop-folded-message-notice.sop-folded-message-notice .ff-notice::after{display:none;inset:0;width:auto;height:auto;border:0;border-radius:0;background:none;clip-path:none;box-shadow:none;z-index:-2}
-.sop-foundation.sop-folded-message-notice.sop-folded-message-notice .ff-notice-icon{position:relative;width:32px;height:32px;border:0;background:none;box-shadow:none;border-radius:0;z-index:1;color:var(--accent)}
-.sop-foundation.sop-folded-message-notice.sop-folded-message-notice [data-notice-close]{position:relative;z-index:2}
-@media(forced-colors:active){.sop-foundation.sop-folded-message-notice.sop-folded-message-notice .ff-notice,.sop-foundation.sop-folded-message-notice.sop-folded-message-notice .ff-notice[data-tone]{padding:18px!important;color:CanvasText!important;background:Canvas!important;border:1px solid ButtonText!important;box-shadow:none!important;clip-path:none!important}.sop-foundation.sop-folded-message-notice.sop-folded-message-notice .ff-notice-icon{position:relative!important;inset:auto!important;transform:none!important;border:0!important;color:CanvasText!important}.sop-foundation.sop-folded-message-notice.sop-folded-message-notice .ff-notice-icon::before,.sop-foundation.sop-folded-message-notice.sop-folded-message-notice .ff-notice-icon::after{display:none!important}.sop-foundation.sop-folded-message-notice.sop-folded-message-notice .ff-notice-copy{color:CanvasText}.sop-foundation.sop-folded-message-notice.sop-folded-message-notice [data-notice-close]{position:relative!important;inset:auto!important}}
-
-.sop-foundation.sop-folded-message-notice.sop-folded-message-notice{--paper:#f8edf4;--ink:#785570;--muted:#8c6e83;--accent:#a87598}
-.sop-foundation.sop-folded-message-notice.sop-folded-message-notice .ff-notice{padding:34px 30px 40px;min-height:136px}
-.sop-foundation.sop-folded-message-notice.sop-folded-message-notice .ff-notice::before{inset:12px 10px 14px;background:var(--paper);clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,22px 100%,0 calc(100% - 22px));border-block:4px solid #dac0d3}
-.sop-foundation.sop-folded-message-notice.sop-folded-message-notice .ff-notice::after{display:block;inset:0;background:linear-gradient(135deg,#9d7894 0 12px,#d4b1ca 12px 25px,#b993ad 25px calc(100% - 25px),#e9cfe0 calc(100% - 25px));clip-path:polygon(0 0,calc(100% - 28px) 0,100% 28px,100% 100%,28px 100%,0 calc(100% - 28px));z-index:-2}
-.sop-foundation.sop-folded-message-notice.sop-folded-message-notice .ff-notice-icon{border-inline-start:3px solid #c69dbd}
-@media(max-width:380px){.sop-foundation.sop-folded-message-notice.sop-folded-message-notice .ff-notice{padding-inline:24px}}
-
-.sop-foundation.sop-folded-message-notice.sop-folded-message-notice .ff-notice{padding:32px 12px 34px;min-height:150px;gap:12px}
-.sop-foundation.sop-folded-message-notice.sop-folded-message-notice .ff-notice::before{inset:0 50px;background:var(--paper);clip-path:none;border:0;box-shadow:none}
-.sop-foundation.sop-folded-message-notice.sop-folded-message-notice .ff-notice::after{display:block;inset:0;background:linear-gradient(90deg,#bf9eb6 0 34px,#e5c7da 34px 50px,transparent 50px calc(100% - 50px),#9c7594 calc(100% - 50px) calc(100% - 34px),#c6a4bc calc(100% - 34px));clip-path:polygon(0 18px,34px 18px,50px 0,calc(100% - 50px) 0,calc(100% - 34px) 18px,100% 18px,100% calc(100% - 18px),calc(100% - 34px) calc(100% - 18px),calc(100% - 50px) 100%,50px 100%,34px calc(100% - 18px),0 calc(100% - 18px));z-index:-2;border:0;box-shadow:none}
-.sop-foundation.sop-folded-message-notice.sop-folded-message-notice .ff-notice-icon{border:0;background:none;width:32px;height:32px}
-.sop-foundation.sop-folded-message-notice.sop-folded-message-notice [data-notice-close]{background:none}
-@media(max-width:380px){.sop-foundation.sop-folded-message-notice.sop-folded-message-notice .ff-notice{padding-inline:12px}}
-
-@media(forced-colors:none){
-
-.sop-foundation.sop-folded-message-notice.sop-folded-message-notice{--paper:#faf1f5;--ink:#553e50;--muted:#6d5766;--accent:#80506b}
-.sop-foundation.sop-folded-message-notice.sop-folded-message-notice .ff-notice{padding:26px 24px;gap:9px;min-height:140px}
-.sop-foundation.sop-folded-message-notice.sop-folded-message-notice .ff-notice::before{inset:0 12px;background:var(--paper);border:0;clip-path:none}
-.sop-foundation.sop-folded-message-notice.sop-folded-message-notice .ff-notice::after{background:linear-gradient(90deg,#a18096 0 6px,#d4b7c8 6px 12px,transparent 12px calc(100% - 12px),#b891a9 calc(100% - 12px) calc(100% - 6px),#88687e calc(100% - 6px));clip-path:polygon(0 14px,6px 14px,12px 0,calc(100% - 12px) 0,calc(100% - 6px) 14px,100% 14px,100% calc(100% - 14px),calc(100% - 6px) calc(100% - 14px),calc(100% - 12px) 100%,12px 100%,6px calc(100% - 14px),0 calc(100% - 14px))}
-.sop-foundation.sop-folded-message-notice.sop-folded-message-notice .ff-notice-icon{width:25px;height:30px;flex:none;color:var(--accent)}.sop-foundation.sop-folded-message-notice.sop-folded-message-notice .ff-notice p{font-size:12px}.sop-foundation.sop-folded-message-notice.sop-folded-message-notice .ff-inline-action{color:#70455f}
-
-}
-
-@media(forced-colors:none){.sop-foundation.sop-folded-message-notice.sop-folded-message-notice .ff-notice[data-tone]{--paper:#faf1f5;--ink:#553e50;--muted:#6d5766}.sop-foundation.sop-folded-message-notice.sop-folded-message-notice .ff-notice[data-tone=success] .ff-notice-icon{color:#38654d}.sop-foundation.sop-folded-message-notice.sop-folded-message-notice .ff-notice[data-tone=warning] .ff-notice-icon{color:#80601f}.sop-foundation.sop-folded-message-notice.sop-folded-message-notice .ff-notice[data-tone=error] .ff-notice-icon{color:#8c3f37}}
+@import "../../../shared/foundation/dispatch.css";
+/* 折り目から短い手紙が開く */
+.sop-foundation[data-foundation=toasts].sop-folded-message-notice{color-scheme:light;--error:#ae1624;--warning:#864600;--ff-panel:#fce2ed;--ff-ink:#392539;--ff-muted:#724366;--ff-accent:#9a245c;--ff-line:color-mix(in srgb,var(--ff-ink) 18%,var(--ff-panel));--ff-radius:22px}
+.sop-foundation[data-foundation=toasts].sop-folded-message-notice{--arrival:perspective(480px) rotateY(18deg)}
+.sop-foundation[data-foundation=toasts].sop-folded-message-notice .ff-notice{flex-direction:column;align-items:center;text-align:center;background:linear-gradient(155deg,var(--ff-line) 27%,transparent 27.5%),var(--ff-panel)}
+.sop-foundation[data-foundation=toasts].sop-folded-message-notice .ff-notice [data-notice-close]{position:absolute;top:10px;right:10px}
+.sop-foundation[data-foundation=toasts].sop-folded-message-notice .ff-notice-copy{width:100%}
+@media(prefers-reduced-motion:reduce){.sop-foundation[data-foundation=toasts].sop-folded-message-notice *{transition:none;animation:none}}
+@media(forced-colors:active){.sop-foundation[data-foundation=toasts].sop-folded-message-notice button{border:1px solid ButtonText}}

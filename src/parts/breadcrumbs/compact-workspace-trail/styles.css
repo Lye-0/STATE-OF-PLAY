@@ -1,8 +1,17 @@
 @import "../../../shared/foundation/base.css";
-/* Compact Workspace Trail — 管理画面の狭い場所に収まる経路。 */
-.sop-foundation.sop-compact-workspace-trail {--ff-base:#dce5ec;--ff-panel:#f3f7fa;--ff-ink:#293c50;--ff-muted:#40576b;--ff-accent:#355a7c;--ff-accent2:#355a7c;--ff-line:#a7bacb;--ff-radius:5px;color-scheme:light;background:#dce5ec;padding:18px;border-radius:4px}.sop-foundation.sop-compact-workspace-trail .ff-eyebrow{display:none}.sop-foundation.sop-compact-workspace-trail .ff-heading{line-height:1.6;font-size:12px}.sop-foundation.sop-compact-workspace-trail .ff-floating{color:var(--ff-ink);background:var(--ff-panel)}.sop-foundation.sop-compact-workspace-trail .ff-breadcrumb{padding:11px;border-radius:4px}.sop-foundation.sop-compact-workspace-trail .ff-breadcrumb ol{gap:6px}.sop-foundation.sop-compact-workspace-trail .ff-breadcrumb li{gap:5px}
-.sop-foundation.sop-compact-workspace-trail{max-width:100%}.sop-foundation.sop-compact-workspace-trail,.sop-foundation.sop-compact-workspace-trail *{box-sizing:border-box}.sop-foundation.sop-compact-workspace-trail :is(button,input,textarea,a){min-width:0}
-.sop-foundation.sop-compact-workspace-trail:focus-visible,.sop-foundation.sop-compact-workspace-trail :is(button,input,textarea,a,[tabindex]):focus-visible{outline:2px solid var(--sop-focus,#719ad4);outline-offset:3px}
-@media(prefers-reduced-motion:reduce){.sop-foundation.sop-compact-workspace-trail,.sop-foundation.sop-compact-workspace-trail *,.sop-foundation.sop-compact-workspace-trail::before,.sop-foundation.sop-compact-workspace-trail::after,.sop-foundation.sop-compact-workspace-trail *::before,.sop-foundation.sop-compact-workspace-trail *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-.sop-foundation.sop-compact-workspace-trail[data-sop-paused] *,.sop-foundation.sop-compact-workspace-trail[data-paused=true] *,.sop-foundation.sop-compact-workspace-trail[data-motion-running=false] *,.sop-foundation.sop-compact-workspace-trail[data-wb-paused=true] *{animation-play-state:paused!important}
-@media(forced-colors:active){.sop-foundation.sop-compact-workspace-trail{color:CanvasText;background:Canvas;border:1px solid CanvasText;box-shadow:none}.sop-foundation.sop-compact-workspace-trail :is(button,input,textarea,select,a){color:ButtonText;border-color:ButtonText;box-shadow:none}}
+@import "../../../shared/foundation/path-index.css";
+
+/* ワークスペース名と階層を分け、共有中の場所を強調。 */
+.sop-foundation.sop-compact-workspace-trail.sop-compact-workspace-trail[data-foundation] {
+  --paper:#eaf0f6; --ink:#162338; --muted:#4c6079; --accent:#164be0;
+  --edge:color-mix(in srgb,var(--ink) 20%,var(--paper)); --shade:color-mix(in srgb,var(--ink) 6%,var(--paper)); --wash:color-mix(in srgb,var(--accent) 16%,var(--paper));
+  --ff-base:var(--paper); --ff-ink:var(--ink); --ff-muted:var(--muted); --ff-accent:var(--accent); --ff-line:var(--edge);
+  .ff-heading {font:600 14px/1.4 Arial,sans-serif;letter-spacing:0;margin:0 0 15px}
+  .ff-eyebrow {display:none}
+  width:100%;max-width:var(--width,420px);container-type:inline-size;color:var(--ink);background:var(--paper);border-radius:var(--radius,16px);padding:var(--pad,18px);overflow-wrap:anywhere;
+  --key:5px;
+  .ff-heading {border-bottom:1px solid var(--edge);padding-bottom:8px}
+  ol {gap:2px}
+  @media(prefers-reduced-motion:reduce){*::before,*::after,* {transition:none!important;animation:none!important}}
+  @media(forced-colors:active){:is([aria-current],[data-selected=true]) {outline:2px solid Highlight;outline-offset:-2px}}
+}

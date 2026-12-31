@@ -1,11 +1,37 @@
-/* 同じ色を受ける折り返し面と、影のある紙のサンプル。 */
 @import "../../../shared/signature/color.css";
-.sop-sig.sop-folded-swatch{--sg-bg:#ddd7cb;--sg-ink:#39454c;--sg-muted:#6b7777;--sg-line:#a1aaa5;--sg-a:#526e82;color-scheme:light}.sop-sig.sop-folded-swatch > [data-sg-owned] .sg-color-panel{background:linear-gradient(135deg,#f0e9d9,#d6d8cf);border-radius:2px;box-shadow:0 8px 15px #0003}.sop-sig.sop-folded-swatch > [data-sg-owned] .sg-color-heading{position:relative;min-height:100px;align-items:flex-start}.sop-sig.sop-folded-swatch > [data-sg-owned] .sg-color-heading .sg-label{font:italic 23px Georgia;max-width:50%;margin-top:15px}.sop-sig.sop-folded-swatch > [data-sg-owned] .sg-color-swatch{position:absolute;right:6px;top:5px;width:87px;height:88px;border-radius:1px;border:0;transform:perspective(300px) rotateY(-15deg) rotateZ(5deg);box-shadow:8px 9px 6px #5b5f5533;transition:transform .8s,background .15s}.sop-sig.sop-folded-swatch > [data-sg-owned] .sg-color-swatch:after{content:'';position:absolute;width:27px;right:-1px;top:0;bottom:0;background:linear-gradient(90deg,#fff3,#0003);transform:skewY(-8deg);border-left:1px solid #fff8}.sop-sig.sop-folded-swatch:focus-within .sg-color-swatch{transform:perspective(300px) rotateY(10deg) rotateZ(-3deg)}.sop-sig.sop-folded-swatch > [data-sg-owned] .sg-color-sv{height:91px;border-radius:1px}.sop-sig.sop-folded-swatch > [data-sg-owned] .sg-color-workspace{min-height:91px}.sop-sig.sop-folded-swatch > [data-sg-owned] .sg-color-palette button{border-radius:1px}
 
-/* Density and legibility review; preserve the original visual structure. */
-.sop-sig.sop-folded-swatch.sop-folded-swatch.sop-folded-swatch .sg-color-heading{min-height:62px;align-items:center}
-.sop-sig.sop-folded-swatch.sop-folded-swatch.sop-folded-swatch .sg-color-heading .sg-label{font-size:19px;margin-top:0}
-.sop-sig.sop-folded-swatch.sop-folded-swatch.sop-folded-swatch .sg-color-swatch{width:49px;height:50px;top:0;right:5px}
-.sop-sig.sop-folded-swatch.sop-folded-swatch.sop-folded-swatch .sg-color-swatch::after{width:13px}
-.sop-sig.sop-folded-swatch.sop-folded-swatch.sop-folded-swatch .sg-color-sv{height:110px}
-.sop-sig.sop-folded-swatch.sop-folded-swatch.sop-folded-swatch .sg-color-workspace{min-height:110px}
+/* Interaction detail */
+.sop-sig.sop-folded-swatch[data-sg-kind] {--sg-bg:#f8f4e9;--sg-ink:#26221f;--sg-muted:#655e53;--sg-line:color-mix(in srgb,var(--sg-ink) 20%,var(--sg-bg));--sg-a:var(--sg-ink);--sg-soft:var(--sg-line);container-type:inline-size;max-width:var(--width,404px);--edge:1px;--curve:1px;--key:0;--panel:144px;}
+.sop-sig.sop-folded-swatch[data-sg-kind] .sg-color-panel {padding:var(--inset,18px);border-radius:var(--edge,16px);display:grid;gap:var(--space,14px);grid-template-columns:minmax(0,1fr);}
+.sop-sig.sop-folded-swatch[data-sg-kind] .sg-color-panel>* {margin:0;min-width:0;}
+.sop-sig.sop-folded-swatch[data-sg-kind] .sg-color-heading .sg-label {font-size:15px;letter-spacing:0;}
+.sop-sig.sop-folded-swatch[data-sg-kind] .sg-color-swatch {width:var(--proof,42px);height:var(--proof,42px);border-radius:var(--cut,50%);box-shadow:none;border:1px solid #8886;}
+.sop-sig.sop-folded-swatch[data-sg-kind] .sg-color-swatch i, .sop-sig.sop-folded-swatch[data-sg-kind] .sg-color-palette button span {display:none;}
+.sop-sig.sop-folded-swatch[data-sg-kind] .sg-color-workspace {min-height:0;}
+.sop-sig.sop-folded-swatch[data-sg-kind] .sg-color-sv {height:var(--field,120px);border-radius:var(--curve,6px);box-shadow:none;}
+.sop-sig.sop-folded-swatch[data-sg-kind] .sg-color-palette {gap:var(--gap,6px);}
+.sop-sig.sop-folded-swatch[data-sg-kind] .sg-color-palette button {flex:1 0 28px;min-height:var(--tile,40px);border-radius:var(--key,7px);border:1px solid #8884;}
+.sop-sig.sop-folded-swatch[data-sg-kind] .sg-color-palette button:enabled:hover {box-shadow:inset 0 0 0 2px #fff9;}
+.sop-sig.sop-folded-swatch[data-sg-kind] .sg-color-palette button[aria-pressed=true] {outline:2px solid var(--sg-ink);outline-offset:2px;}
+.sop-sig.sop-folded-swatch[data-sg-kind] .sg-color-entry {padding-top:10px;}
+.sop-sig.sop-folded-swatch[data-sg-kind] .sg-color-entry label {font:12px monospace;}
+.sop-sig.sop-folded-swatch[data-sg-kind] .sg-color-entry [data-native] {width:38px;height:36px;}
+.sop-sig.sop-folded-swatch[data-sg-kind] :is(.sg-rgb-channel,.sg-color-axis) {margin:0;grid-template-columns:40px minmax(0,1fr) 28px;min-height:34px;font:12px monospace;gap:6px;}
+.sop-sig.sop-folded-swatch[data-sg-kind] :is(.sg-rgb-channel,.sg-color-axis) output {text-align:end;color:var(--sg-ink);}
+.sop-sig.sop-folded-swatch[data-sg-kind] :is(.sg-rgb-channel,.sg-color-axis) input {height:12px;cursor:pointer;}
+.sop-sig.sop-folded-swatch[data-sg-kind] .sg-rgb-channel input {background:linear-gradient(to right,#000,var(--rgb));}
+.sop-sig.sop-folded-swatch[data-sg-kind] .sg-rgb-channel {--rgb:#f43;}
+.sop-sig.sop-folded-swatch[data-sg-kind] .sg-rgb-channel:nth-child(2) {--rgb:#3c7;}
+.sop-sig.sop-folded-swatch[data-sg-kind] .sg-rgb-channel:nth-child(3) {--rgb:#46f;}
+.sop-sig.sop-folded-swatch[data-sg-kind] .sg-color-workspace, .sop-sig.sop-folded-swatch[data-sg-kind] .sg-color-controls {display:none;}
+.sop-sig.sop-folded-swatch[data-sg-kind] .sg-color-heading {flex-direction:column;align-items:stretch;gap:12px;}
+.sop-sig.sop-folded-swatch[data-sg-kind] .sg-color-swatch {width:100%;height:var(--panel,106px);border-radius:var(--curve,6px);overflow:hidden;background:var(--sg-sample,var(--sg-color));color:var(--sg-proof-ink);}
+.sop-sig.sop-folded-swatch[data-sg-kind] .sg-color-swatch {clip-path:polygon(0 0,100% 0,100% 62%,calc(100% - 55px) 100%,0 100%);}
+.sop-sig.sop-folded-swatch[data-sg-kind] .sg-color-swatch:before {content:"";position:absolute;right:0;bottom:0;width:55px;height:55px;background:#fff7;box-shadow:-2px -2px 9px #0002;}
+.sop-sig.sop-folded-swatch[data-sg-kind] .sg-color-palette {gap:10px;}
+@media (prefers-reduced-motion:reduce) {
+.sop-sig.sop-folded-swatch[data-sg-kind] * {transition:none!important;animation:none!important;}
+}
+@media (forced-colors:active) {
+.sop-sig.sop-folded-swatch[data-sg-kind] :is([data-exact=true],[aria-pressed=true],[data-selected=true]) {outline:2px solid Highlight;outline-offset:-2px;}
+}

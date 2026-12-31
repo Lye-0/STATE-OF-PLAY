@@ -8,13 +8,13 @@ const config: FoundationConfig = {
   "id": "blueprint-stepper",
   "kind": "numbers",
   "variant": "blueprint",
-  "label": "必要な量を、ちょうどよく。",
+  "label": "余白",
   "description": "",
   "defaultValue": 3,
   "min": 0,
   "max": 10,
   "step": 0.25,
-  "unit": "REM"
+  "unit": "rem"
 };
 export type BlueprintStepperProps = FoundationProps;
 /** Blueprint Stepper: Aタイプ。元の外観と、ネイティブ操作を保つ独立したDOM領域。 */

@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "prism-range",
   "kind": "sliders",
   "variant": "prism",
-  "label": "値を、ちょうどよく。",
+  "label": "分光量",
   "description": "",
   "defaultValue": 62,
   "min": 0,

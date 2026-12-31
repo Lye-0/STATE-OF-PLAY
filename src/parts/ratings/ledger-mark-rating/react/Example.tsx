@@ -1,7 +1,7 @@
 import React, {useState} from 'react';
 import LedgerMarkRating from './LedgerMarkRating';
 const initial = {
-  "label": "この体験を評価する",
+  "label": "書評",
   "defaultValue": 3,
   "max": 5,
   "clearable": true

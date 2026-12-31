@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "paper-tags",
   "kind": "badges",
   "variant": "paper",
-  "label": "小さな情報に、個性を。",
+  "label": "選んだ資料",
   "description": "",
   "defaultValue": [
     "ready"
@@ -14,25 +14,27 @@ const config: FoundationConfig = {
   "items": [
     {
       "value": "design",
-      "label": "Design",
-      "badge": "8",
-      "icon": "spark"
+      "label": "仕様",
+      "icon": "spark",
+      "badge": "8p"
     },
     {
       "value": "motion",
-      "label": "Motion",
-      "badge": "4",
-      "icon": "clock"
+      "label": "記録",
+      "icon": "clock",
+      "badge": "3p"
     },
     {
       "value": "ready",
-      "label": "Ready",
-      "icon": "check"
+      "label": "日報",
+      "icon": "check",
+      "badge": "1p"
     },
     {
       "value": "review",
-      "label": "Review",
-      "icon": "info"
+      "label": "月報",
+      "icon": "info",
+      "badge": "6p"
     }
   ]
 };

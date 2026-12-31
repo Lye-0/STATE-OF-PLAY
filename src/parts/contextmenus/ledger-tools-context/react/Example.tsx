@@ -1,35 +1,33 @@
 import React, {useState} from 'react';
 import LedgerToolsContext, {type LedgerToolsContextProps} from './LedgerToolsContext';
 const initial: LedgerToolsContextProps = {
-  "label": "ドキュメントの操作",
-  "targetLabel": "Project notes",
-  "targetDescription": "右クリック、Shift F10、または …",
+  "label": "台帳の操作",
+  "targetLabel": "棚卸台帳",
+  "targetDescription": "工房の備品リスト",
   "items": [
     {
       "id": "open",
-      "label": "開く",
-      "icon": "file",
-      "shortcut": "Enter"
+      "label": "台帳を編集",
+      "icon": "pencil"
     },
     {
       "id": "copy",
-      "label": "複製",
-      "icon": "copy",
-      "shortcut": "Ctrl D"
+      "label": "前月を複製",
+      "icon": "copy"
     },
     {
       "id": "move",
-      "label": "移動先を選ぶ",
-      "icon": "folder",
+      "label": "保管場所",
+      "icon": "grid",
       "children": [
         {
           "id": "folder-work",
-          "label": "作業フォルダー",
+          "label": "倉庫",
           "icon": "folder"
         },
         {
           "id": "folder-archive",
-          "label": "アーカイブ",
+          "label": "工房",
           "icon": "folder"
         }
       ]
@@ -41,13 +39,13 @@ const initial: LedgerToolsContextProps = {
     },
     {
       "id": "pin",
-      "label": "ピン留め",
+      "label": "棚卸済み",
       "kind": "checkbox",
       "checked": true
     },
     {
       "id": "notify",
-      "label": "更新を通知",
+      "label": "不足を通知",
       "kind": "checkbox"
     },
     {
@@ -57,16 +55,9 @@ const initial: LedgerToolsContextProps = {
     },
     {
       "id": "delete",
-      "label": "削除",
+      "label": "台帳を削除",
       "icon": "trash",
       "danger": true
-    },
-    {
-      "id": "share",
-      "label": "共有リンクを作成",
-      "description": "管理者のみ",
-      "disabled": true,
-      "icon": "arrow"
     }
   ]
 };

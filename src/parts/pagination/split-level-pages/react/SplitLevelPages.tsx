@@ -8,13 +8,15 @@ const config: FoundationConfig = {
   "id": "split-level-pages",
   "kind": "pagination",
   "variant": "essential",
-  "label": "コレクションをめくる",
+  "label": "断面図",
   "description": "",
   "defaultValue": 4,
-  "totalPages": 12
+  "totalPages": 12,
+  "paginationLayout": "anchored",
+  "pageScrubber": true
 };
 export type SplitLevelPagesProps = FoundationProps;
-/** Split Level Pages: Aタイプ。元の外観と、ネイティブ操作を保つ独立したDOM領域。 */
+/** 高低差のある番号列と下の水平スケールを往復できる。 */
 export default forwardRef<HTMLDivElement, SplitLevelPagesProps>(function SplitLevelPages(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderPagination} mountContent={mountPagination}/>;
 });

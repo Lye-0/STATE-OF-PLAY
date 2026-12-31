@@ -8,13 +8,14 @@ const config: FoundationConfig = {
   "id": "spaced-serif-pages",
   "kind": "pagination",
   "variant": "essential",
-  "label": "コレクションをめくる",
+  "label": "章を選ぶ",
   "description": "",
   "defaultValue": 4,
-  "totalPages": 12
+  "totalPages": 12,
+  "paginationLayout": "anchored"
 };
 export type SpacedSerifPagesProps = FoundationProps;
-/** Spaced Serif Pages: Aタイプ。元の外観と、ネイティブ操作を保つ独立したDOM領域。 */
+/** 文字の大小で現在の頁を際立たせる。 */
 export default forwardRef<HTMLDivElement, SpacedSerifPagesProps>(function SpacedSerifPages(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderPagination} mountContent={mountPagination}/>;
 });

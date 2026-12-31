@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "bridge-saddle-range",
   "kind": "sliders",
   "variant": "essential",
-  "label": "値を、ちょうどよく。",
+  "label": "橋のたわみ",
   "description": "",
   "defaultValue": 62,
   "min": 0,

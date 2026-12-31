@@ -1,14 +1,14 @@
 import React, {useState} from 'react';
 import CrosshairActionContext, {type CrosshairActionContextProps} from './CrosshairActionContext';
 const initial: CrosshairActionContextProps = {
-  "label": "ドキュメントの操作",
-  "targetLabel": "Project notes",
-  "targetDescription": "右クリック、Shift F10、または …",
+  "label": "組版見本の操作",
+  "targetLabel": "Type test",
+  "targetDescription": "見出し書体の比較",
   "items": [
     {
       "id": "open",
-      "label": "開く",
-      "icon": "file",
+      "label": "試し組み",
+      "icon": "pencil",
       "shortcut": "Enter"
     },
     {
@@ -19,17 +19,17 @@ const initial: CrosshairActionContextProps = {
     },
     {
       "id": "move",
-      "label": "移動先を選ぶ",
-      "icon": "folder",
+      "label": "書体を比較",
+      "icon": "grid",
       "children": [
         {
           "id": "folder-work",
-          "label": "作業フォルダー",
+          "label": "明朝体",
           "icon": "folder"
         },
         {
           "id": "folder-archive",
-          "label": "アーカイブ",
+          "label": "ゴシック体",
           "icon": "folder"
         }
       ]
@@ -41,13 +41,13 @@ const initial: CrosshairActionContextProps = {
     },
     {
       "id": "pin",
-      "label": "ピン留め",
+      "label": "字間を固定",
       "kind": "checkbox",
       "checked": true
     },
     {
       "id": "notify",
-      "label": "更新を通知",
+      "label": "基準線",
       "kind": "checkbox"
     },
     {
@@ -63,8 +63,7 @@ const initial: CrosshairActionContextProps = {
     },
     {
       "id": "share",
-      "label": "共有リンクを作成",
-      "description": "管理者のみ",
+      "label": "公開",
       "disabled": true,
       "icon": "arrow"
     }

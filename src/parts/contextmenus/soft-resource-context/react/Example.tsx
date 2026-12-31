@@ -1,35 +1,33 @@
 import React, {useState} from 'react';
 import SoftResourceContext, {type SoftResourceContextProps} from './SoftResourceContext';
 const initial: SoftResourceContextProps = {
-  "label": "ドキュメントの操作",
-  "targetLabel": "Project notes",
-  "targetDescription": "右クリック、Shift F10、または …",
+  "label": "素材集の操作",
+  "targetLabel": "素材集",
+  "targetDescription": "チームライブラリ",
   "items": [
     {
       "id": "open",
-      "label": "開く",
-      "icon": "file",
-      "shortcut": "Enter"
+      "label": "閲覧",
+      "icon": "file"
     },
     {
       "id": "copy",
       "label": "複製",
-      "icon": "copy",
-      "shortcut": "Ctrl D"
+      "icon": "copy"
     },
     {
       "id": "move",
-      "label": "移動先を選ぶ",
-      "icon": "folder",
+      "label": "分類",
+      "icon": "grid",
       "children": [
         {
           "id": "folder-work",
-          "label": "作業フォルダー",
+          "label": "写真",
           "icon": "folder"
         },
         {
           "id": "folder-archive",
-          "label": "アーカイブ",
+          "label": "イラスト",
           "icon": "folder"
         }
       ]
@@ -41,13 +39,13 @@ const initial: SoftResourceContextProps = {
     },
     {
       "id": "pin",
-      "label": "ピン留め",
+      "label": "お気に入りに追加",
       "kind": "checkbox",
       "checked": true
     },
     {
       "id": "notify",
-      "label": "更新を通知",
+      "label": "新着を通知",
       "kind": "checkbox"
     },
     {
@@ -63,8 +61,7 @@ const initial: SoftResourceContextProps = {
     },
     {
       "id": "share",
-      "label": "共有リンクを作成",
-      "description": "管理者のみ",
+      "label": "配布",
       "disabled": true,
       "icon": "arrow"
     }

@@ -8,13 +8,14 @@ const config: FoundationConfig = {
   "id": "cog-register-pages",
   "kind": "pagination",
   "variant": "essential",
-  "label": "コレクションをめくる",
+  "label": "機構図",
   "description": "",
   "defaultValue": 4,
-  "totalPages": 12
+  "totalPages": 12,
+  "paginationLayout": "anchored"
 };
 export type CogRegisterPagesProps = FoundationProps;
-/** Cog Register Pages: Aタイプ。元の外観と、ネイティブ操作を保つ独立したDOM領域。 */
+/** 個別の歯の短い目盛りが、選んだ場所で長く噛み合う。 */
 export default forwardRef<HTMLDivElement, CogRegisterPagesProps>(function CogRegisterPages(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderPagination} mountContent={mountPagination}/>;
 });

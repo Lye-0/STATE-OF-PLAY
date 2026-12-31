@@ -1,35 +1,9 @@
 @import "../../../shared/selection-base.css";
-/* 上下に二つの実際の切欠きを持つ象牙色のキーを、青灰の座へ合わせるセグメント。切欠きは元の輪郭を残し、選択面を暖かい明色、未選択を濃い青灰へ分ける。文字の位置と大きさを保ち、任意の選択肢でも状態を読みやすくする。 */
-
-.sop-choice.sop-ivory-notch-segments.sop-ivory-notch-segments{--choice-base:#edf0e9;--choice-ink:#3b4b55;--choice-muted:#6c7e83;--choice-accent:#577d90;--choice-line:#a4b6ba;--choice-on:#3b4b55;--choice-radius:0px;max-width:380px;width:100%;min-width:0;background:transparent;color:var(--choice-ink);font:14px/1.5 Arial,"Yu Gothic",sans-serif;border:0;box-shadow:none;isolation:isolate}
-.sop-choice.sop-ivory-notch-segments.sop-ivory-notch-segments>.sop-choice-list{background:transparent;border:0;border-radius:0;padding:9px 4px;gap:10px;overflow:visible;display:flex;flex-wrap:wrap;isolation:isolate}
-.sop-choice.sop-ivory-notch-segments.sop-ivory-notch-segments>.sop-choice-list>.sop-choice-item{flex:1 1 100px;min-width:min(100%,100px);max-width:100%;min-height:77px;display:flex;align-items:center;justify-content:center;gap:7px;padding:20px 10px;border:0;border-radius:0;background:transparent;color:var(--choice-ink);font:500 14px/1.5 Arial,"Yu Gothic",sans-serif;transform:none;box-shadow:none;isolation:isolate;transition:none}
-.sop-choice.sop-ivory-notch-segments.sop-ivory-notch-segments>.sop-choice-list>.sop-choice-item:hover,.sop-choice.sop-ivory-notch-segments.sop-ivory-notch-segments>.sop-choice-list>.sop-choice-item[data-selected=true]{background:transparent;font-weight:500;transform:none;box-shadow:none}
-.sop-choice.sop-ivory-notch-segments.sop-ivory-notch-segments .sop-choice-label,.sop-choice.sop-ivory-notch-segments.sop-ivory-notch-segments .sop-choice-copy{min-width:0;overflow-wrap:anywhere;position:relative;z-index:2;line-height:1.5}
-.sop-choice.sop-ivory-notch-segments.sop-ivory-notch-segments .sop-choice-label{white-space:normal}
-.sop-choice.sop-ivory-notch-segments.sop-ivory-notch-segments .sop-choice-description{font-size:11px;line-height:1.6;opacity:1;color:inherit;overflow-wrap:anywhere}
-.sop-choice.sop-ivory-notch-segments.sop-ivory-notch-segments .sop-choice-index{display:block;opacity:1;font:9px/1.5 Consolas,monospace;position:relative;z-index:2}
-.sop-choice.sop-ivory-notch-segments.sop-ivory-notch-segments .sop-choice-dot{display:none}
-.sop-choice.sop-ivory-notch-segments.sop-ivory-notch-segments .sop-choice-marker{display:block;background:none;border:0;box-shadow:none;transition:none;z-index:2;border-radius:0}
-.sop-choice.sop-ivory-notch-segments.sop-ivory-notch-segments>.sop-choice-list>.sop-choice-item::before,.sop-choice.sop-ivory-notch-segments.sop-ivory-notch-segments>.sop-choice-list>.sop-choice-item::after{content:"";position:absolute;box-sizing:border-box;pointer-events:none;z-index:-1;transition:transform .3s,background .2s,border-color .2s}
-.sop-choice.sop-ivory-notch-segments.sop-ivory-notch-segments .sop-segment-material{display:contents}
-.sop-choice.sop-ivory-notch-segments.sop-ivory-notch-segments .sop-segment-material i{position:absolute;display:none;box-sizing:border-box;pointer-events:none}
-.sop-choice.sop-ivory-notch-segments.sop-ivory-notch-segments>.sop-choice-list>.sop-choice-item:has(input:focus-visible){outline:2px solid var(--choice-accent);outline-offset:2px}
-.sop-choice.sop-ivory-notch-segments.sop-ivory-notch-segments>.sop-choice-list>.sop-choice-item>input[type=radio]{position:absolute;inset:0;margin:0;width:100%;height:100%;opacity:0;z-index:3;cursor:inherit}
-.sop-choice.sop-ivory-notch-segments.sop-ivory-notch-segments[data-orientation=vertical]>.sop-choice-list{flex-direction:column}
-.sop-choice.sop-ivory-notch-segments.sop-ivory-notch-segments[data-orientation=vertical]>.sop-choice-list>.sop-choice-item{flex:0 1 auto}
-@container sop-choice (max-width:360px){.sop-choice.sop-ivory-notch-segments.sop-ivory-notch-segments>.sop-choice-list>.sop-choice-item{padding:20px 8px;gap:5px}.sop-choice.sop-ivory-notch-segments.sop-ivory-notch-segments>.sop-choice-list>.sop-choice-item .sop-choice-label{font-size:14px}}
-@media(prefers-reduced-motion:reduce){.sop-choice.sop-ivory-notch-segments.sop-ivory-notch-segments,.sop-choice.sop-ivory-notch-segments.sop-ivory-notch-segments *,.sop-choice.sop-ivory-notch-segments.sop-ivory-notch-segments *::before,.sop-choice.sop-ivory-notch-segments.sop-ivory-notch-segments *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-@media(forced-colors:active){.sop-choice.sop-ivory-notch-segments.sop-ivory-notch-segments{--choice-base:Canvas;--choice-ink:CanvasText;--choice-muted:CanvasText;--choice-line:ButtonText;--choice-accent:Highlight;--choice-on:HighlightText;color:CanvasText!important;background:Canvas!important;border:0!important;box-shadow:none!important}.sop-choice.sop-ivory-notch-segments.sop-ivory-notch-segments::before,.sop-choice.sop-ivory-notch-segments.sop-ivory-notch-segments::after,.sop-choice.sop-ivory-notch-segments.sop-ivory-notch-segments>.sop-choice-list::before,.sop-choice.sop-ivory-notch-segments.sop-ivory-notch-segments>.sop-choice-list::after,.sop-choice.sop-ivory-notch-segments.sop-ivory-notch-segments .sop-choice-marker,.sop-choice.sop-ivory-notch-segments.sop-ivory-notch-segments>.sop-choice-list>.sop-choice-item::before,.sop-choice.sop-ivory-notch-segments.sop-ivory-notch-segments>.sop-choice-list>.sop-choice-item::after{display:none!important}.sop-choice.sop-ivory-notch-segments.sop-ivory-notch-segments>.sop-choice-list{background:Canvas!important;border:0!important;box-shadow:none!important}.sop-choice.sop-ivory-notch-segments.sop-ivory-notch-segments>.sop-choice-list>.sop-choice-item{background:Canvas!important;color:ButtonText!important;border:1px solid ButtonText!important;box-shadow:none!important}.sop-choice.sop-ivory-notch-segments.sop-ivory-notch-segments>.sop-choice-list>.sop-choice-item[data-selected=true]{background:Highlight!important;color:HighlightText!important;border:2px solid Highlight!important;forced-color-adjust:none}.sop-choice.sop-ivory-notch-segments.sop-ivory-notch-segments :focus-visible{outline-color:Highlight!important}}
-
-.sop-choice.sop-ivory-notch-segments.sop-ivory-notch-segments{--choice-ink:#354a53;--choice-accent:#5b7a87}
-.sop-choice.sop-ivory-notch-segments.sop-ivory-notch-segments>.sop-choice-list{gap:5px;padding:6px;background:#6b8087;border-radius:2px}
-.sop-choice.sop-ivory-notch-segments.sop-ivory-notch-segments>.sop-choice-list>.sop-choice-item{min-height:82px;padding:23px 12px;color:#eff2ee}
-.sop-choice.sop-ivory-notch-segments.sop-ivory-notch-segments>.sop-choice-list>.sop-choice-item::before{inset:0;background:#526870;clip-path:polygon(0 0,37% 0,37% 6px,63% 6px,63% 0,100% 0,100% 100%,63% 100%,63% calc(100% - 6px),37% calc(100% - 6px),37% 100%,0 100%);border-block:3px solid #92a7aa}
-.sop-choice.sop-ivory-notch-segments.sop-ivory-notch-segments>.sop-choice-list>.sop-choice-item[data-selected=true]{color:#354a53}
-.sop-choice.sop-ivory-notch-segments.sop-ivory-notch-segments>.sop-choice-list>.sop-choice-item[data-selected=true]::before{background:#fff4d5;border-block-color:#c7b997}
-
-/* Equal tracks keep every option the same weight at narrow widths. */
-.sop-choice.sop-ivory-notch-segments.sop-ivory-notch-segments>.sop-choice-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,75px),1fr))}
-.sop-choice.sop-ivory-notch-segments.sop-ivory-notch-segments>.sop-choice-list>.sop-choice-item{min-width:0;padding-inline:8px}
-.sop-choice.sop-ivory-notch-segments.sop-ivory-notch-segments[data-orientation=vertical]>.sop-choice-list{display:flex}
+@import "../../../shared/selection-press.css";
+/* 象牙色の鍵盤に切り欠きと赤い印を合わせる */
+.sop-choice.sop-ivory-notch-segments[data-edition][data-orientation]{--choice-base:#f7f3e9;--choice-ink:#22241f;--choice-muted:#545949;--choice-accent:#b74524;--choice-on:#22241f;--choice-line:color-mix(in srgb,var(--choice-ink) 24%,var(--choice-base));--choice-radius:9px;}
+.sop-choice.sop-ivory-notch-segments[data-edition][data-orientation]{--seat:0 0 6px 6px;--key:62px;--gap:3px}
+.sop-choice.sop-ivory-notch-segments[data-edition][data-orientation]>.sop-choice-list>.sop-choice-item{box-shadow:inset 0 -3px var(--choice-line);background:linear-gradient(90deg,var(--choice-line),var(--choice-line)) right top/5px 16px no-repeat}
+.sop-choice.sop-ivory-notch-segments[data-edition][data-orientation] .sop-choice-marker::after{inset:0 30% auto;height:5px}
+@media(prefers-reduced-motion:reduce){.sop-choice.sop-ivory-notch-segments[data-edition][data-orientation] .sop-choice-marker{transition:none}}
+@media(forced-colors:active){.sop-choice.sop-ivory-notch-segments[data-edition][data-orientation] [data-selected=true]{outline:2px solid Highlight;outline-offset:-2px}}

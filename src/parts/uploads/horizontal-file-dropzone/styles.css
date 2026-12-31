@@ -1,8 +1,12 @@
 @import "../../../shared/foundation/base.css";
-/* Horizontal File Dropzone — ファイル選択の説明とアイコンを左右に分けた、横長の受取欄。 */
-.sop-foundation.sop-horizontal-file-dropzone{--ff-accent:#bacddb;--ff-panel:#31465f;--ff-base:#22374c;--ff-line:#768fa9}.sop-foundation.sop-horizontal-file-dropzone .ff-dropzone{min-height:117px;padding:20px 74px 18px 18px;border:1px dashed #8ba5b8;border-radius:6px;background:#2b435c}.sop-foundation.sop-horizontal-file-dropzone .ff-upload-symbol{right:17px;top:31px;border:0;border-radius:4px;background:#435e78;padding:9px;box-shadow:none}.sop-foundation.sop-horizontal-file-dropzone .ff-dropzone small{margin-top:6px;font-size:8px}.sop-foundation.sop-horizontal-file-dropzone .ff-upload-files li{border-radius:4px;border:1px solid #708ba3;background:#304a63}
-@media(prefers-reduced-motion:reduce){.sop-foundation.sop-horizontal-file-dropzone,.sop-foundation.sop-horizontal-file-dropzone *,.sop-foundation.sop-horizontal-file-dropzone::before,.sop-foundation.sop-horizontal-file-dropzone::after{animation:none!important;transition:none!important}}
-@media(forced-colors:active){.sop-foundation.sop-horizontal-file-dropzone{color:CanvasText;background:Canvas;border:1px solid CanvasText;box-shadow:none}.sop-foundation.sop-horizontal-file-dropzone :is(button,input,a):focus-visible{outline:2px solid Highlight}}
-.sop-foundation.sop-horizontal-file-dropzone:focus-visible,.sop-foundation.sop-horizontal-file-dropzone :is(button,input,a):focus-visible{outline:2px solid var(--sop-focus,#b8dacb);outline-offset:4px}
-
-.sop-foundation.sop-horizontal-file-dropzone[data-sop-paused] *,.sop-foundation.sop-horizontal-file-dropzone[data-paused=true] *,.sop-foundation.sop-horizontal-file-dropzone[data-wb-paused=true] *{animation-play-state:paused!important;transition:none!important}
+@import "../../../shared/foundation/intake.css";
+.sop-foundation.sop-horizontal-file-dropzone{--paper:#e9f1ff;--ink:#12315a;--tone:#1456b6}
+.sop-foundation.sop-horizontal-file-dropzone .intake-scene{display:none}
+.sop-foundation.sop-horizontal-file-dropzone{--corners:12px;--pad:16px;--pill:7px}
+.sop-foundation.sop-horizontal-file-dropzone .ff-dropzone.intake{grid-template-columns:minmax(0,1fr) auto;align-items:center;text-align:left;justify-items:start;gap:10px 6px}
+.sop-foundation.sop-horizontal-file-dropzone .intake-action{padding:10px 12px;gap:6px}
+.sop-foundation.sop-horizontal-file-dropzone [data-upload-limits]{grid-column:1/-1}
+.sop-foundation.sop-horizontal-file-dropzone{--button:var(--tone);--text:white;--pill:24px;--corners:20px}
+.sop-foundation.sop-horizontal-file-dropzone [data-upload-limits]{padding-top:5px}
+@media(prefers-reduced-motion:reduce){.sop-foundation.sop-horizontal-file-dropzone .intake *{transition:none!important}}
+@media(forced-colors:active){.sop-foundation.sop-horizontal-file-dropzone .intake-action{outline:1px solid ButtonText}}

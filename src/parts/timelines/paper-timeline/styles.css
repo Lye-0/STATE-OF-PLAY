@@ -1,3 +1,22 @@
-/* Paper Timeline — 明るい画面に置ける、シンプルな履歴。 */
 @import "../../../shared/signature/timeline.css";
-.sop-sig.sop-paper-timeline{--sg-bg:#f0f2ec;--sg-ink:#364b52;--sg-muted:#718187;--sg-line:#bac8c7;--sg-a:#638779;color-scheme:light}.sop-sig.sop-paper-timeline > [data-sg-owned] .sg-timeline{padding:18px;background:#f0f2ec;border:1px solid #c0ccca;border-radius:9px}
+
+/* Interaction detail */
+.sop-sig.sop-paper-timeline[data-sg-kind] {--sg-bg:#eeeae1;--sg-ink:#383c39;--sg-a:#275d54;--sg-muted:#51605c;--sg-line:color-mix(in srgb,var(--sg-ink) 20%,transparent);--sg-soft:color-mix(in srgb,var(--sg-a) 10%,transparent);background:var(--sg-bg);color:var(--sg-ink);container-type:inline-size;}
+.sop-sig.sop-paper-timeline[data-sg-kind] .sg-timeline {padding:18px;}
+.sop-sig.sop-paper-timeline[data-sg-kind] .sg-event {grid-template-columns:50px minmax(0,1fr);padding-bottom:12px;gap:10px;}
+.sop-sig.sop-paper-timeline[data-sg-kind] .sg-event-route {top:22px;bottom:-22px;}
+.sop-sig.sop-paper-timeline[data-sg-kind] .sg-event .sg-event-time {padding-top:13px;font:12px/1.5 ui-monospace,monospace;}
+.sop-sig.sop-paper-timeline[data-sg-kind] .sg-event-heading {font-size:14px;font-weight:600;}
+.sop-sig.sop-paper-timeline[data-sg-kind] .sg-kicker {font-size:12px;letter-spacing:.08em;}
+.sop-sig.sop-paper-timeline[data-sg-kind] .sg-event-meta {color:var(--sg-a);}
+.sop-sig.sop-paper-timeline[data-sg-kind] .sg-event {padding:10px 14px;background:#fffdf6;margin-bottom:6px;grid-template-columns:1fr;gap:0;box-shadow:0 2px 4px #4839200c;}
+.sop-sig.sop-paper-timeline[data-sg-kind] .sg-event .sg-event-time {padding:0;}
+.sop-sig.sop-paper-timeline[data-sg-kind] .sg-event-route {display:none;}
+.sop-sig.sop-paper-timeline[data-sg-kind] .sg-event-status {padding:2px 7px;border:1px solid currentColor;border-radius:3px;}
+.sop-sig.sop-paper-timeline[data-sg-kind] .sg-event-body {border-top:1px dashed var(--sg-line);padding:12px 0;}
+@media (prefers-reduced-motion:reduce) {
+.sop-sig.sop-paper-timeline[data-sg-kind] * {transition:none!important;animation:none!important;}
+}
+@media (forced-colors:active) {
+.sop-sig.sop-paper-timeline[data-sg-kind] summary:focus-visible {outline:2px solid Highlight;outline-offset:-2px;}
+}

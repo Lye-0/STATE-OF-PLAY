@@ -4,9 +4,10 @@ const config: FoundationConfig = {
   "id": "cog-register-pages",
   "kind": "pagination",
   "variant": "essential",
-  "label": "コレクションをめくる",
+  "label": "機構図",
   "description": "",
   "defaultValue": 4,
-  "totalPages": 12
+  "totalPages": 12,
+  "paginationLayout": "anchored"
 };
 export function init(element: HTMLElement, options: FoundationOptions = {}) { return mountPagination(element, config, options); }

@@ -3,7 +3,7 @@ import React from 'react';
 import { useScrollArea, type ScrollAreaProps } from '../../../../shared/use-scroll-area';
 import '../styles.css';
 export type { ScrollAreaProps } from '../../../../shared/use-scroll-area';
-/** 現在位置までを控えめに塗り、閲覧の進み具合も把握できる。 Native scroll content with a skinned, proportional rail. */
+/** 読み進めた細線からつまみへ明るさを一段上げる。 Native scroll content with a skinned, proportional rail. */
 export default function FineProgressScroll(props: ScrollAreaProps) {
   const { children, orientation = 'vertical', viewportLabel = 'スクロールする内容', scrollbarLabel = 'コンテンツのスクロール位置', onProgressChange: _onProgressChange, className = '', ...attributes } = props;
   const {root, viewportId} = useScrollArea(props);

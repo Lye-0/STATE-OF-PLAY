@@ -1,8 +1,6 @@
 # Perforated Check
 
-切り取り線の内側にチェックを置き、選んだ項目を半券として示す。
-
-切り取り線の内側にチェックを置き、選んだ項目を半券として示す。
+ミシン目の入った控えを切り分ける。
 
 本物のinput[type=checkbox]です。label全体をクリックでき、Space・Tab・FormData・required・fieldsetのdisabledはネイティブのままです。複数の独立したチェックで複数選択を作れます。独自のキーイベントでSpaceを二重処理しません。
 

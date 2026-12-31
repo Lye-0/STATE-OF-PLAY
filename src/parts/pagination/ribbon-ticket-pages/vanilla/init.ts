@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "ribbon-ticket-pages",
   "kind": "pagination",
   "variant": "essential",
-  "label": "コレクションをめくる",
+  "label": "座席番号",
   "description": "",
   "defaultValue": 4,
   "totalPages": 12,

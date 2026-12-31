@@ -8,13 +8,13 @@ const config: FoundationConfig = {
   "id": "mercury-stepper",
   "kind": "numbers",
   "variant": "mercury",
-  "label": "必要な量を、ちょうどよく。",
+  "label": "温度",
   "description": "",
   "defaultValue": 3,
   "min": 0,
   "max": 24,
   "step": 1,
-  "unit": "UNITS"
+  "unit": "°C"
 };
 export type MercuryStepperProps = FoundationProps;
 /** Mercury Stepper: Aタイプ。元の外観と、ネイティブ操作を保つ独立したDOM領域。 */

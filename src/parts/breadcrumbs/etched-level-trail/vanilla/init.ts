@@ -4,33 +4,33 @@ const config: FoundationConfig = {
   "id": "etched-level-trail",
   "kind": "breadcrumbs",
   "variant": "essential",
-  "label": "あなたが、いまいる場所。",
+  "label": "加工手順",
   "description": "",
   "defaultValue": null,
   "items": [
     {
       "value": "home",
-      "label": "Home",
+      "label": "Metal",
       "href": "#home"
     },
     {
       "value": "library",
-      "label": "Library",
+      "label": "管理",
       "href": "#library"
     },
     {
       "value": "objects",
-      "label": "Objects",
+      "label": "棚番",
       "href": "#objects"
     },
     {
       "value": "materials",
-      "label": "Materials",
+      "label": "Plate",
       "href": "#materials"
     },
     {
       "value": "paper",
-      "label": "Paper"
+      "label": "03"
     }
   ]
 };

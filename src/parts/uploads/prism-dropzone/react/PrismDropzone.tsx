@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "prism-dropzone",
   "kind": "uploads",
   "variant": "prism",
-  "label": "アイデアの素材を、ここに。",
+  "label": "画像と素材",
   "description": "",
   "defaultValue": [],
   "multiple": true,

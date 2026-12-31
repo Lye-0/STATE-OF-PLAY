@@ -112,3 +112,22 @@
 /* Stable reading geometry; feedback follows the actual surface. */
 .sop-wb.sop-ledger-index-navigation.sop-ledger-index-navigation .wb-nav-dialog .wb-nav-link,.sop-wb.sop-ledger-index-navigation.sop-ledger-index-navigation .wb-nav-dialog .wb-nav-link[aria-current]{padding:12px 10px}
 .sop-wb.sop-ledger-index-navigation.sop-ledger-index-navigation .wb-nav-dialog .wb-nav-link strong,.sop-wb.sop-ledger-index-navigation.sop-ledger-index-navigation .wb-nav-dialog .wb-nav-link[aria-current] strong{font-size:16px;line-height:1.5}
+/* 現在地と経路の応答 */
+.sop-wb.sop-ledger-index-navigation.sop-ledger-index-navigation[data-wb-kind=navigation] .wb-nav-desktop>.wb-nav-list>li>:is(.wb-nav-link,.wb-nav-disclosure) strong{background:linear-gradient(currentColor,currentColor) left bottom / 0% 1px no-repeat;transition:background-size .38s cubic-bezier(.2,.75,.22,1)}
+ .sop-wb.sop-ledger-index-navigation.sop-ledger-index-navigation[data-wb-kind=navigation] .wb-nav-desktop>.wb-nav-list>li>:is(.wb-nav-link,.wb-nav-disclosure):is(:hover,:focus-visible) strong{background-size:35% 1px}
+ .sop-wb.sop-ledger-index-navigation.sop-ledger-index-navigation[data-wb-kind=navigation] .wb-nav-desktop>.wb-nav-list>li>:is(.wb-nav-link,.wb-nav-disclosure):is([aria-current=page],[data-current]) strong{background-size:100% 1px}
+/* 狭い列では見出しの幅を先に確保する。 */
+@container (width < 460px){
+.sop-wb.sop-ledger-index-navigation.sop-ledger-index-navigation[data-wb-kind=navigation] .wb-nav-desktop>.wb-nav-list>li>.wb-nav-link[data-nav] strong{font-size:14px;line-height:1.45;letter-spacing:0}
+.sop-wb.sop-ledger-index-navigation.sop-ledger-index-navigation[data-wb-kind=navigation] .wb-nav-desktop>.wb-nav-list>li>.wb-nav-link[data-nav]{padding-inline:8px}
+.sop-wb.sop-ledger-index-navigation.sop-ledger-index-navigation[data-wb-kind=navigation] .wb-nav-dialog>nav>.wb-nav-list>li>.wb-nav-link[data-nav] strong{font-size:14px;line-height:1.45;letter-spacing:0}
+.sop-wb.sop-ledger-index-navigation.sop-ledger-index-navigation[data-wb-kind=navigation] .wb-nav-dialog>nav>.wb-nav-list>li>.wb-nav-link[data-nav]{padding-inline:8px}
+}
+@container (width < 365px){
+.sop-wb.sop-ledger-index-navigation.sop-ledger-index-navigation[data-wb-kind=navigation] .wb-nav-desktop>.wb-nav-list{grid-template-columns:minmax(0,1fr);gap:6px}
+.sop-wb.sop-ledger-index-navigation.sop-ledger-index-navigation[data-wb-kind=navigation] .wb-nav-desktop>.wb-nav-list>li{grid-column:1/-1;grid-row:auto;min-width:0}
+.sop-wb.sop-ledger-index-navigation.sop-ledger-index-navigation[data-wb-kind=navigation] .wb-nav-desktop>.wb-nav-list>li>.wb-nav-link[data-nav]{width:100%;min-height:48px}
+.sop-wb.sop-ledger-index-navigation.sop-ledger-index-navigation[data-wb-kind=navigation] .wb-nav-dialog>nav>.wb-nav-list{grid-template-columns:minmax(0,1fr);gap:6px}
+.sop-wb.sop-ledger-index-navigation.sop-ledger-index-navigation[data-wb-kind=navigation] .wb-nav-dialog>nav>.wb-nav-list>li{grid-column:1/-1;grid-row:auto;min-width:0}
+.sop-wb.sop-ledger-index-navigation.sop-ledger-index-navigation[data-wb-kind=navigation] .wb-nav-dialog>nav>.wb-nav-list>li>.wb-nav-link[data-nav]{width:100%;min-height:48px}
+}

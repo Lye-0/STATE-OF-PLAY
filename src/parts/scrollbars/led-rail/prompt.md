@@ -1,10 +1,10 @@
 # LED Rail — 面・比率・動きの仕様（STATE OF PLAY v4.3.0）
 
-10pxのレールの微細な目盛りが進行に応じて点灯する。つまみは落ち着いた明るい金属面。
+信号の目盛りが一段ずつ点き、黒い液晶に位置を表示する。
 
 ## 面と比率
-10pxのレールの微細な目盛りが進行に応じて点灯する。つまみは落ち着いた明るい金属面。
-レールは9〜12px、つまみは15〜18pxを中心とする。触れる領域は通常34px、タッチ用44pxを確保する。見た目の太さとヒット領域は分離する。正確な寸法・反射・色・境界・短い変化は下記の固有CSSを正本とし、共有のscrollbar-sculpted.cssも保持する。
+信号の目盛りが一段ずつ点き、黒い液晶に位置を表示する。
+レールとつまみの線幅は固有CSSに合わせる。中央の印はscroll-jewel.cssの配置とsop-reading-railクラスを保持する。触れる領域は通常34px、タッチ用44pxを確保する。見た目の太さとヒット領域は分離する。正確な寸法・反射・色・境界・短い変化は下記の固有CSSを正本とし、共有のscrollbar-sculpted.cssも保持する。
 
 ## 動きと意味
 スクロール位置とつまみ位置はブラウザーのネイティブスクロールから即時に決まる。表面の変化はスクロール・ドラッグ中に限り、停止すると短く落ち着く。`--sop-scroll-progress`は現在のスクロール位置を0〜1で表す。進捗面を持つスキンだけ`--rail-wake`が正の値となり、前後のレールの色・質感を分ける。これは実際に読んだ内容の履歴や既読確認を表すものではない。
@@ -24,11 +24,14 @@ contentを利用先の内容へ差し替え、制約された高さを持つコ�
 
 ```css
 @import "../../../shared/scrollbar-sculpted.css";
-/* led-rail — proportion, surface, response. v4.3.0 */
-.sop-scroll-area.sop-scroll-sculpted.sop-led-rail{--sop-scroll-width:10px;--sop-handle-width:16px;--rail-radius:4px;--sop-scroll-accent:#e0cba8;--rail-edge:#b4a99133;--rail-surface:#262420;--rail-wake:.9;}
-.sop-scroll-area.sop-scroll-sculpted.sop-led-rail > .sop-scroll-rail > .sop-scroll-track{background:repeating-linear-gradient(var(--rail-along),#cbbf9533 0 2px,transparent 2px 7px),#202522;box-shadow:inset 1px 0 #0008;}
-.sop-scroll-area.sop-scroll-sculpted.sop-led-rail > .sop-scroll-rail > .sop-scroll-track > .sop-scroll-fill{background:repeating-linear-gradient(var(--rail-along),#ead7abbe 0 2px,transparent 2px 7px);}
-.sop-scroll-area.sop-scroll-sculpted.sop-led-rail > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle{background:linear-gradient(var(--rail-cross),#8b8b79,#d4d2ba 25%,#b5b3a4 65%,#d2c7ab);border:1px solid #e7dfc07a;box-shadow:inset 1px 0 #fff9dc75,0 2px 3px #0004;}
-.sop-scroll-area.sop-scroll-sculpted.sop-led-rail > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle::before{inset:3px;background:linear-gradient(var(--rail-along),#ffffff20,transparent);border-inline-start:1px solid #ffffff20;}
-.sop-scroll-area.sop-scroll-sculpted.sop-led-rail > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle::after{inset:0;background:linear-gradient(var(--rail-along),transparent,#ffefcb77,transparent);}
+@import "../../../shared/scroll-jewel.css";
+.sop-scroll-area.sop-scroll-sculpted.sop-led-rail{--sop-scroll-width:10px;--sop-handle-width:16px;--rail-radius:4px;--sop-scroll-accent:#cdff56;--rail-edge:#b4a99133;--rail-surface:#262420;--rail-wake:.9;}
+
+/* 信号の目盛りが一段ずつ点き、黒い液晶に位置を表示する */
+.sop-scroll-area.sop-scroll-sculpted.sop-led-rail > .sop-scroll-rail > .sop-scroll-track { background:linear-gradient(#2d3832,#1a2623);border-radius:0;mask:repeating-linear-gradient(var(--rail-along),black 0 4px,transparent 4px 7px) }
+.sop-scroll-area.sop-scroll-sculpted.sop-led-rail > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle { background:linear-gradient(var(--rail-cross),transparent calc(50% - 2.5px),#cdff56 0 calc(50% + 2.5px),transparent 0) }
+.sop-scroll-area.sop-scroll-sculpted.sop-led-rail > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip { width:30px;height:24px;background:#171d0e;border:1px solid #d7ff65;color:#d7ff65;border-radius:4px }
+.sop-scroll-area.sop-scroll-sculpted.sop-led-rail > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip::before { counter-reset:position round(nearest,calc(var(--sop-scroll-progress)*100),1);content:counter(position,decimal-leading-zero);font:600 12px/1 monospace;letter-spacing:-.06em }
+.sop-scroll-area.sop-scroll-sculpted.sop-led-rail > .sop-scroll-rail > .sop-scroll-track > .sop-scroll-fill { opacity:1;background:#b7ed45 }
+.sop-scroll-area.sop-scroll-sculpted.sop-led-rail > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip { box-shadow:0 2px 5px #06091466 }
 ```

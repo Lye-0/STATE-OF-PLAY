@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "botanical-dropzone",
   "kind": "uploads",
   "variant": "botanical",
-  "label": "アイデアの素材を、ここに。",
+  "label": "観察記録",
   "description": "",
   "defaultValue": [],
   "multiple": true,

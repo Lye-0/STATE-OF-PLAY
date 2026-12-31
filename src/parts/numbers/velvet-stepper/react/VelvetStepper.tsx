@@ -8,13 +8,13 @@ const config: FoundationConfig = {
   "id": "velvet-stepper",
   "kind": "numbers",
   "variant": "velvet",
-  "label": "必要な量を、ちょうどよく。",
+  "label": "席数",
   "description": "",
   "defaultValue": 3,
   "min": 0,
   "max": 24,
   "step": 1,
-  "unit": "UNITS"
+  "unit": "席"
 };
 export type VelvetStepperProps = FoundationProps;
 /** Velvet Stepper: Aタイプ。元の外観と、ネイティブ操作を保つ独立したDOM領域。 */

@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "botanical-progress",
   "kind": "progress",
   "variant": "botanical",
-  "label": "ここまでの歩みを。",
+  "label": "苗の育成",
   "description": "",
   "defaultValue": 72,
   "min": 0,

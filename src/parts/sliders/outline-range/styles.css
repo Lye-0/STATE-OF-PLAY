@@ -1,18 +1,8 @@
 @import "../../../shared/foundation/base.css";
-.sop-foundation.sop-outline-range{--ff-accent:#c5cece;--ff-accent2:#c5cece;--ff-base:#171b1e;--ff-panel:#171b1e;--ff-line:color-mix(in srgb,#c5cece 30%,#171b1e);--ff-ink:#eeeede;--ff-muted:#909b9f;--ff-radius:5px;}
-.sop-foundation.sop-outline-range .ff-choice,.sop-foundation.sop-outline-range .ff-combo-shell,.sop-foundation.sop-outline-range .ff-stepper,.sop-foundation.sop-outline-range .ff-progress-visual,.sop-foundation.sop-outline-range .ff-notice,.sop-foundation.sop-outline-range .ff-pages,.sop-foundation.sop-outline-range .ff-dropzone{box-shadow:none;}
-.sop-foundation.sop-outline-range .ff-eyebrow{display:none;}
-.sop-foundation.sop-outline-range .ff-choice-icon{display:none;}
-.sop-foundation.sop-outline-range .ff-choice{min-height:53px;}
-.sop-foundation.sop-outline-range .ff-choice-copy small{font-size:10px;}
-.sop-foundation.sop-outline-range .ff-ticks{display:none;}
-.sop-foundation.sop-outline-range .ff-rail{height:5px;top:18px;border:0;box-shadow:none;}
-.sop-foundation.sop-outline-range [data-range]::-webkit-slider-thumb{width:21px;height:21px;margin-top:-3px;background:var(--ff-accent);border:3px solid var(--ff-panel);box-shadow:0 0 0 1px var(--ff-accent),0 2px 5px #0003;}
-.sop-foundation.sop-outline-range .ff-reading{font-size:28px;}
-.sop-foundation.sop-outline-range .ff-stepper{min-height:53px;}
-.sop-foundation.sop-outline-range [data-number]{font-size:23px;}
-.sop-foundation.sop-outline-range .ff-choice:hover{transform:none;}
-.sop-foundation.sop-outline-range .ff-progress-track{height:7px;border:0;border-radius:8px;}
-.sop-foundation.sop-outline-range .ff-progress-visual{padding:15px;}
-.sop-foundation.sop-outline-range .ff-progress-fill{box-shadow:none;}
-.sop-foundation.sop-outline-range .ff-tag,.sop-foundation.sop-outline-range .ff-choice,.sop-foundation.sop-outline-range .ff-combo-shell,.sop-foundation.sop-outline-range .ff-stepper,.sop-foundation.sop-outline-range .ff-pages{background:transparent;}
+@import "../../../shared/foundation/instrument.css";
+/* 二つの境界を輪郭のついた白いハンドルで示す */
+.sop-foundation[data-foundation=sliders].sop-outline-range{color-scheme:light;--error:#ae1624;--warning:#864600;--ff-panel:#f4f6fa;--ff-ink:#151926;--ff-muted:#535c73;--ff-accent:#394760;--ff-line:color-mix(in srgb,var(--ff-ink) 18%,var(--ff-panel));--ff-radius:12px}
+.sop-foundation[data-foundation=sliders].sop-outline-range{--knob:white;--track:8px}
+.sop-foundation[data-foundation=sliders].sop-outline-range .ff-reading{font:24px monospace}
+@media(prefers-reduced-motion:reduce){.sop-foundation[data-foundation=sliders].sop-outline-range *{transition:none;animation:none}}
+@media(forced-colors:active){.sop-foundation[data-foundation=sliders].sop-outline-range button{border:1px solid ButtonText}}

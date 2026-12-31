@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "ceramic-progress",
   "kind": "progress",
   "variant": "ceramic",
-  "label": "ここまでの歩みを。",
+  "label": "窯の予熱",
   "description": "",
   "defaultValue": 72,
   "min": 0,

@@ -8,27 +8,27 @@ const config: FoundationConfig = {
   "id": "folio-choice",
   "kind": "radios",
   "variant": "folio",
-  "label": "あなたの制作モード",
+  "label": "用紙の種類",
   "description": "",
   "defaultValue": "cloud",
   "required": true,
   "items": [
     {
       "value": "local",
-      "label": "Local",
-      "description": "手元の環境で、静かに。",
+      "label": "画用紙",
+      "description": "鉛筆と木炭",
       "badge": "01"
     },
     {
       "value": "cloud",
-      "label": "Cloud",
-      "description": "どこからでも、つながる。",
+      "label": "水彩紙",
+      "description": "水彩絵の具",
       "badge": "02"
     },
     {
       "value": "hybrid",
-      "label": "Hybrid",
-      "description": "両方のよさを、ひとつに。",
+      "label": "和紙",
+      "description": "墨と筆",
       "badge": "03"
     }
   ]

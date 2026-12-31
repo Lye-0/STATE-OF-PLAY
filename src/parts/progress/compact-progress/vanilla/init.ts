@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "compact-progress",
   "kind": "progress",
   "variant": "compact",
-  "label": "ここまでの歩みを。",
+  "label": "同期",
   "description": "",
   "defaultValue": 72,
   "min": 0,

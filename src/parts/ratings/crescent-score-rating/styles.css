@@ -7,3 +7,10 @@
 
 .sop-sig.sop-crescent-score-rating[data-sop-paused] *,.sop-sig.sop-crescent-score-rating[data-paused=true] *,.sop-sig.sop-crescent-score-rating[data-wb-paused=true] *{animation-play-state:paused!important;transition:none!important}
 .sop-sig.sop-crescent-score-rating *{animation-play-state:var(--sg-play,running)!important}
+
+/* Scale spacing */
+.sop-sig.sop-crescent-score-rating[data-sg-kind] {
+  container-type:inline-size;
+  .sg-rating-info {font-size:13px}
+  @container(width < 360px){.sg-rating-scale {column-gap:5px}.sg-rating-unit {max-width:calc(20% - 5px)}}
+}

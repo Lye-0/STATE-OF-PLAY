@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "recessed-chip-tags",
   "kind": "badges",
   "variant": "essential",
-  "label": "小さな情報に、個性を。",
+  "label": "ミキサー",
   "description": "",
   "defaultValue": [
     "ready"
@@ -18,30 +18,28 @@ const config: FoundationConfig = {
   "items": [
     {
       "value": "design",
-      "label": "Design",
-      "badge": "8",
+      "label": "In",
       "icon": "spark"
     },
     {
       "value": "motion",
-      "label": "Motion",
-      "badge": "4",
+      "label": "Out",
       "icon": "clock"
     },
     {
       "value": "ready",
-      "label": "Ready",
+      "label": "Fx",
       "icon": "check"
     },
     {
       "value": "review",
-      "label": "Review",
+      "label": "Mix",
       "icon": "info"
     }
   ]
 };
 export type RecessedChipTagsProps = FoundationProps;
-/** 外の浅いくぼみと内側のチップを分け、小さな抜きで保持構造を見せるタグ。 */
+/** 奥に沈む目盛り付きの小さな角形キー。 */
 export default forwardRef<HTMLDivElement, RecessedChipTagsProps>(function RecessedChipTags(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBadges} mountContent={mountBadges}/>;
 });

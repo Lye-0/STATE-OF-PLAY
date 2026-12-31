@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "tide-progress",
   "kind": "progress",
   "variant": "tide",
-  "label": "ここまでの歩みを。",
+  "label": "潮位の回復",
   "description": "",
   "defaultValue": 72,
   "min": 0,

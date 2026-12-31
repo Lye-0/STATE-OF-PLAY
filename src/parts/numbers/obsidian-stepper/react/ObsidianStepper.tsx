@@ -8,13 +8,13 @@ const config: FoundationConfig = {
   "id": "obsidian-stepper",
   "kind": "numbers",
   "variant": "obsidian",
-  "label": "必要な量を、ちょうどよく。",
+  "label": "字下げ",
   "description": "",
   "defaultValue": 3,
   "min": 0,
   "max": 10,
   "step": 0.25,
-  "unit": "REM"
+  "unit": "rem"
 };
 export type ObsidianStepperProps = FoundationProps;
 /** Obsidian Stepper: Aタイプ。元の外観と、ネイティブ操作を保つ独立したDOM領域。 */

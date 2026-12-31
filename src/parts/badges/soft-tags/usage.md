@@ -1,6 +1,6 @@
 # Soft Tags
 
-表示タグ・複数選択・削除操作に対応。onAction(value)で削除を通知します。controlledではitemsを親から更新してください。
+言語コードと翻訳状況を一組にし、公開中・レビュー中・下書きを文字でも区別。onAction(value)で削除を通知します。controlledではitemsを親から更新してください。
 
 ## 組み込み
 

@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "rail-platform-upload",
   "kind": "uploads",
   "variant": "essential",
-  "label": "アイデアの素材を、ここに。",
+  "label": "素材を並べる",
   "description": "",
   "defaultValue": [],
   "multiple": true,

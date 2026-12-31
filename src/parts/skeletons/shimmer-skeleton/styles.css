@@ -1,3 +1,19 @@
-/* Shimmer Skeleton — 汎用的なカードの読み込み表示。 */
 @import "../../../shared/signature/skeleton.css";
-.sop-sig.sop-shimmer-skeleton > [data-sg-owned] .sg-skeleton-frame{--sk-tone:#7b899926;border-radius:9px;background:#1d252d}.sop-sig.sop-shimmer-skeleton > [data-sg-owned] .sg-sk-hero i{display:none}
+
+/* Interaction detail */
+.sop-sig.sop-shimmer-skeleton[data-sg-kind] {--sg-bg:#162430;--sg-ink:#e8ecee;--sg-a:#aedee8;--sg-line:color-mix(in srgb,var(--sg-a) 36%,var(--sg-bg));--sg-soft:color-mix(in srgb,var(--sg-a) 10%,transparent);}
+.sop-sig.sop-shimmer-skeleton[data-sg-kind] .sg-skeleton-frame {--sk-tone:color-mix(in srgb,var(--sg-a) 25%,var(--sg-bg));min-height:0;}
+.sop-sig.sop-shimmer-skeleton[data-sg-kind] .sg-sk-profile {display:none;}
+.sop-sig.sop-shimmer-skeleton[data-sg-kind] .sg-sk-tiles {display:none;}
+.sop-sig.sop-shimmer-skeleton[data-sg-kind] .sg-skeleton-frame {padding:0 0 18px;border-radius:12px;}
+.sop-sig.sop-shimmer-skeleton[data-sg-kind] .sg-sk-hero {height:96px;background:repeating-linear-gradient(178deg,var(--sk-tone) 0 4px,var(--sg-soft) 5px 10px);border-radius:0;transform:scale(1.04);}
+.sop-sig.sop-shimmer-skeleton[data-sg-kind] .sg-sk-lines {margin:0 18px;}
+.sop-sig.sop-shimmer-skeleton[data-sg-kind] .sg-sk-lines i:first-child {height:11px;width:58%;}
+.sop-sig.sop-shimmer-skeleton[data-sg-kind] .sg-sk-beam {height:96px;}
+.sop-sig.sop-shimmer-skeleton[data-sg-kind] .sg-sample-art {background:repeating-linear-gradient(176deg,#456f80 0 4px,#749a9d 5px 10px);}
+@media (prefers-reduced-motion:reduce) {
+.sop-sig.sop-shimmer-skeleton[data-sg-kind] * {transition:none!important;animation:none!important;}
+}
+@media (forced-colors:active) {
+.sop-sig.sop-shimmer-skeleton[data-sg-kind] .sg-sk-lines>i {outline:2px solid Highlight;outline-offset:-2px;}
+}

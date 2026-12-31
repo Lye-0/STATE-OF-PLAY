@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "soft-progress",
   "kind": "progress",
   "variant": "soft",
-  "label": "ここまでの歩みを。",
+  "label": "バックアップ",
   "description": "",
   "defaultValue": 72,
   "min": 0,

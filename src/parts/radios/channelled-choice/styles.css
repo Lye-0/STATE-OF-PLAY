@@ -1,39 +1,10 @@
 @import "../../../shared/foundation/base.css";
-/* 上下の二本の長い溝へ読む板を収める単一選択。短い左右線を廃し、上下10pxのガイド面・両端8pxの止め・内側の4pxの段を持つ全幅のチャンネルを作る。下の二つの切口を同じ外形へつなぎ、板と溝の方向を明快にする。文字とnativeヒットを固定する。 */
-
-.sop-foundation.sop-channelled-choice.sop-channelled-choice{--ff-base:var(--paper);--ff-panel:var(--paper);--ff-ink:var(--ink);--ff-muted:var(--muted);--ff-accent:var(--accent);--ff-accent2:var(--accent);--ff-line:var(--edge);color:var(--ink);color-scheme:light;background:var(--surface);padding:18px;max-width:min(100%,400px);min-width:0;box-sizing:border-box;overflow-wrap:anywhere;text-align:start;container-type:inline-size;contain-intrinsic-inline-size:364px}
-.sop-foundation.sop-channelled-choice.sop-channelled-choice,.sop-foundation.sop-channelled-choice.sop-channelled-choice *,.sop-foundation.sop-channelled-choice.sop-channelled-choice *::before,.sop-foundation.sop-channelled-choice.sop-channelled-choice *::after{box-sizing:border-box}
-.sop-foundation.sop-channelled-choice.sop-channelled-choice .ff-choice-set{border:0;padding:0;margin:0;min-width:0}
-.sop-foundation.sop-channelled-choice.sop-channelled-choice legend{font:14px/1.5 Arial,"Yu Gothic",sans-serif}
-.sop-foundation.sop-channelled-choice.sop-channelled-choice .ff-choices{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:16px;padding:8px 6px}
-.sop-foundation.sop-channelled-choice.sop-channelled-choice .ff-choice{position:relative;isolation:isolate;display:flex;align-items:center;gap:10px;min-height:90px;min-width:0;padding:24px 20px;background:transparent;border:0;border-radius:0;box-shadow:none;overflow:visible;transform:none!important;transition:none}
-.sop-foundation.sop-channelled-choice.sop-channelled-choice .ff-choice[data-selected=true]{background:transparent;border:0;box-shadow:none}
-.sop-foundation.sop-channelled-choice.sop-channelled-choice .ff-choice::before,.sop-foundation.sop-channelled-choice.sop-channelled-choice .ff-choice::after{content:"";position:absolute;pointer-events:none;box-sizing:border-box}
-.sop-foundation.sop-channelled-choice.sop-channelled-choice .ff-choice::before{inset:0;background:var(--paper);z-index:-1}
-.sop-foundation.sop-channelled-choice.sop-channelled-choice .ff-choice::after{display:none;z-index:-2}
-.sop-foundation.sop-channelled-choice.sop-channelled-choice .ff-choice-copy{flex:1;min-width:0}
-.sop-foundation.sop-channelled-choice.sop-channelled-choice .ff-choice-copy strong{font:600 14px/1.5 Arial,"Yu Gothic",sans-serif;overflow-wrap:anywhere}
-.sop-foundation.sop-channelled-choice.sop-channelled-choice .ff-choice-copy small{font:11px/1.6 Arial,"Yu Gothic",sans-serif;overflow-wrap:anywhere;color:var(--muted)}
-.sop-foundation.sop-channelled-choice.sop-channelled-choice .ff-choice-icon{border:0;background:none;color:var(--accent);width:28px;height:28px;flex:none}
-.sop-foundation.sop-channelled-choice.sop-channelled-choice .ff-choice-badge{font:11px/1.5 Consolas,monospace;letter-spacing:0;color:var(--muted);flex:none}
-.sop-foundation.sop-channelled-choice.sop-channelled-choice .ff-choice-check{position:relative;width:24px;height:24px;flex:none;order:-1;border:2px solid var(--accent);border-radius:50%;background:var(--paper)}
-.sop-foundation.sop-channelled-choice.sop-channelled-choice .ff-choice-check svg{display:none}
-.sop-foundation.sop-channelled-choice.sop-channelled-choice .ff-choice-check::after{content:"";position:absolute;inset:5px;background:var(--accent);border-radius:50%;scale:0}
-.sop-foundation.sop-channelled-choice.sop-channelled-choice .ff-choice[data-selected=true] .ff-choice-check{background:var(--paper);border-color:var(--accent)}
-.sop-foundation.sop-channelled-choice.sop-channelled-choice .ff-choice[data-selected=true] .ff-choice-check::after{scale:1}
-.sop-foundation.sop-channelled-choice.sop-channelled-choice .ff-choice[data-selected=true]::before{background:var(--selected)}
-.sop-foundation.sop-channelled-choice.sop-channelled-choice .ff-choice input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;z-index:3;cursor:pointer}
-.sop-foundation.sop-channelled-choice.sop-channelled-choice .ff-choice:has(input:focus-visible){outline:2px solid #2878c7;outline-offset:4px}
-.sop-foundation.sop-channelled-choice.sop-channelled-choice .ff-choice:has(input:disabled){opacity:.55;cursor:not-allowed}
-@container(max-width:300px){.sop-foundation.sop-channelled-choice.sop-channelled-choice .ff-choice{gap:8px}.sop-foundation.sop-channelled-choice.sop-channelled-choice .ff-choice-icon,.sop-foundation.sop-channelled-choice.sop-channelled-choice .ff-choice-badge{display:none}}
-.sop-foundation.sop-channelled-choice.sop-channelled-choice [hidden]{display:none!important}
-@media(prefers-reduced-motion:reduce){.sop-foundation.sop-channelled-choice.sop-channelled-choice,.sop-foundation.sop-channelled-choice.sop-channelled-choice *,.sop-foundation.sop-channelled-choice.sop-channelled-choice *::before,.sop-foundation.sop-channelled-choice.sop-channelled-choice *::after{animation:none!important;transition:none!important}}
-@media(forced-colors:active){.sop-foundation.sop-channelled-choice.sop-channelled-choice{--paper:Canvas;--selected:Canvas;--ink:CanvasText;--muted:CanvasText;--accent:Highlight;--ff-ink:CanvasText;--ff-muted:CanvasText;--ff-base:Canvas;--ff-panel:Canvas;color:CanvasText;background:Canvas}.sop-foundation.sop-channelled-choice.sop-channelled-choice .ff-choice::before,.sop-foundation.sop-channelled-choice.sop-channelled-choice .ff-choice::after,.sop-foundation.sop-channelled-choice.sop-channelled-choice .ff-choices::before,.sop-foundation.sop-channelled-choice.sop-channelled-choice .ff-choices::after,.sop-foundation.sop-channelled-choice.sop-channelled-choice .ff-choice-check{display:none!important}.sop-foundation.sop-channelled-choice.sop-channelled-choice .ff-choice,.sop-foundation.sop-channelled-choice.sop-channelled-choice .ff-choice[data-selected=true]{background:Canvas!important;color:CanvasText;border:1px solid ButtonText!important;padding:22px!important;margin-inline:0!important}.sop-foundation.sop-channelled-choice.sop-channelled-choice .ff-choice input{position:relative;inset:auto;width:24px;height:24px;opacity:1;appearance:auto;order:-1;flex:none}.sop-foundation.sop-channelled-choice.sop-channelled-choice .ff-choice-badge{position:static!important;color:CanvasText}.sop-foundation.sop-channelled-choice.sop-channelled-choice .ff-choice-icon{color:CanvasText}}
-
-.sop-foundation.sop-channelled-choice.sop-channelled-choice{--surface:#dbe4e6;--paper:#eff4ed;--selected:#f7faf1;--ink:#44626f;--muted:#4b616b;--accent:#558596;--edge:#a1b8bf}
-.sop-foundation.sop-channelled-choice.sop-channelled-choice .ff-choices{gap:22px;padding:8px 6px}
-.sop-foundation.sop-channelled-choice.sop-channelled-choice .ff-choice{padding:34px 26px;min-height:120px}
-.sop-foundation.sop-channelled-choice.sop-channelled-choice .ff-choice::before{inset:12px 6px;background:var(--paper);border:0;box-shadow:none;clip-path:none}
-.sop-foundation.sop-channelled-choice.sop-channelled-choice .ff-choice::after{display:block;inset:0;background:linear-gradient(#789aa8 0 4px,#bbd0d4 4px 11px,#4e7586 11px 15px,transparent 15px) right top/calc(100% - 28px) 18px no-repeat,linear-gradient(transparent 0 3px,#648b9d 3px 7px,#b1c9d0 7px 14px,#819fab 14px) left bottom/calc(100% - 28px) 18px no-repeat;border:0;z-index:0}
-.sop-foundation.sop-channelled-choice.sop-channelled-choice .ff-choice-check{border-radius:50%;background:var(--paper)}
-@container(max-width:300px){.sop-foundation.sop-channelled-choice.sop-channelled-choice .ff-choice{padding-inline:26px}}
+@import "../../../shared/foundation/choice-sheet.css";
+/* 入力端子に光の経路がつながる */
+.sop-foundation.sop-channelled-choice{--ff-ink:#fff7ef;--ff-muted:#b3c7e9;--ff-accent:#7fe7ff;--ff-line:color-mix(in srgb,#fff7ef 23%,#12233f);--ff-radius:4px;--ff-base:#12233f;--ff-panel:#12233f}
+.sop-foundation.sop-channelled-choice .ff-choice-badge{order:-1}
+.sop-foundation.sop-channelled-choice .ff-choice::before{inset:calc(50% - 1px) auto auto 0;width:16px;height:2px}
+.sop-foundation.sop-channelled-choice .ff-choice{padding-left:22px}
+.sop-foundation.sop-channelled-choice .ff-choice-check{box-shadow:0 0 0 4px var(--ff-line)}
+@media(prefers-reduced-motion:reduce){.sop-foundation.sop-channelled-choice *,.sop-foundation.sop-channelled-choice *::before,.sop-foundation.sop-channelled-choice *::after{transition:none!important;animation:none!important}}
+@media(forced-colors:active){.sop-foundation.sop-channelled-choice :focus-visible{outline:2px solid Highlight}}

@@ -1,19 +1,19 @@
 @import "../../../shared/signature/avatar.css";
-/* 横書きの人名と肖像窓を切り取り線で結び、読める人物チケットにする。 */
+@import "../../../shared/signature/portrait-set.css";
 
-.sop-sig.sop-aperture-ticket-profile{--sg-a:#d2c4da;--sg-line:#9486a0;--sg-muted:#c2b7ca}
-.sop-sig.sop-aperture-ticket-profile .sg-avatar-list{flex-direction:column;gap:12px;align-items:stretch}
-.sop-sig.sop-aperture-ticket-profile .sg-person{width:100%;max-width:none;flex-direction:row;gap:18px;padding:10px 18px 10px 10px;align-items:center;text-align:left;background:#312c3b;border:1px solid #7f718c55;border-radius:4px;isolation:isolate}
-.sop-sig.sop-aperture-ticket-profile .sg-person::before,.sop-sig.sop-aperture-ticket-profile .sg-person::after{content:"";position:absolute;left:78px;width:8px;height:8px;border-radius:50%;background:var(--sg-bg,#171c22);pointer-events:none}
-.sop-sig.sop-aperture-ticket-profile .sg-person::before{top:-5px}.sop-sig.sop-aperture-ticket-profile .sg-person::after{bottom:-5px}
-.sop-sig.sop-aperture-ticket-profile .sg-portrait{width:58px;height:64px}
-.sop-sig.sop-aperture-ticket-profile .sg-portrait-picture{inset:2px;border-radius:2px;background:linear-gradient(135deg,#897793,#493c5d);box-shadow:none}
-.sop-sig.sop-aperture-ticket-profile .sg-portrait-ring{border:1px solid #a293b066;border-radius:3px}
-.sop-sig.sop-aperture-ticket-profile .sg-person-copy{writing-mode:horizontal-tb;border:0;border-left:1px dashed #9c8aab66;padding:5px 0 5px 18px;align-items:flex-start;flex:1;gap:3px}
-.sop-sig.sop-aperture-ticket-profile .sg-person-sub{display:block}
-.sop-sig.sop-aperture-ticket-profile .sg-person[data-selected=true]{background:#484052;border-color:#c6b6cf}
-
-.sop-sig.sop-aperture-ticket-profile:focus-visible,.sop-sig.sop-aperture-ticket-profile :is(button,a,input,textarea,select):focus-visible{outline:2px solid var(--sop-focus,#b8dacb);outline-offset:3px}
-@media(prefers-reduced-motion:reduce){.sop-sig.sop-aperture-ticket-profile,.sop-sig.sop-aperture-ticket-profile *,.sop-sig.sop-aperture-ticket-profile::before,.sop-sig.sop-aperture-ticket-profile::after,.sop-sig.sop-aperture-ticket-profile *::before,.sop-sig.sop-aperture-ticket-profile *::after{transition:none!important;animation:none!important}}
-.sop-sig.sop-aperture-ticket-profile[data-sop-paused] *,.sop-sig.sop-aperture-ticket-profile[data-paused=true] *,.sop-sig.sop-aperture-ticket-profile[data-wb-paused=true] *{animation-play-state:paused!important;transition:none!important}
-@media(forced-colors:active){.sop-sig.sop-aperture-ticket-profile{color:CanvasText;background:Canvas;border:1px solid CanvasText;box-shadow:none}.sop-sig.sop-aperture-ticket-profile :is(button,input,a):focus-visible{outline:2px solid Highlight}.sop-sig.sop-aperture-ticket-profile::before,.sop-sig.sop-aperture-ticket-profile::after{forced-color-adjust:auto}}
+/* チケットの切り離し線の左に顔を置き、選んだ券にだけ光の帯が通る。 */
+.sop-sig.sop-aperture-ticket-profile.sop-aperture-ticket-profile[data-sg-kind] {
+  --paper:#211936; --ink:#f6eeff; --muted:#c6b8e0; --accent:#c4a4ff;
+  --edge:color-mix(in srgb,var(--ink) 20%,var(--paper)); --shade:color-mix(in srgb,var(--ink) 6%,var(--paper)); --wash:color-mix(in srgb,var(--accent) 16%,var(--paper));
+  --sg-bg:var(--paper); --sg-ink:var(--ink); --sg-muted:var(--muted); --sg-a:var(--accent); --sg-line:var(--edge);
+  width:100%;max-width:var(--width,420px);container-type:inline-size;color:var(--ink);background:var(--paper);border-radius:var(--radius,16px);padding:var(--pad,18px);overflow-wrap:anywhere;
+  --card:7px;--size:52px;--shape:6px;
+  .sg-avatar-list {grid-template-columns:1fr}
+  .sg-person {flex-direction:row;text-align:start;padding:8px 12px}
+  .sg-person-copy {align-items:start}
+  .sg-person {background:var(--shade);border-left:4px solid transparent}
+  .sg-person-copy {border-left:1px dashed var(--muted);padding-left:14px}
+  .sg-person[data-selected=true] {border-color:var(--accent)}
+  @media(prefers-reduced-motion:reduce){*::before,*::after,* {transition:none!important;animation:none!important}}
+  @media(forced-colors:active){:is([aria-current],[data-selected=true]) {outline:2px solid Highlight;outline-offset:-2px}}
+}

@@ -8,38 +8,38 @@ const config: FoundationConfig = {
   "id": "label-stack-trail",
   "kind": "breadcrumbs",
   "variant": "essential",
-  "label": "あなたが、いまいる場所。",
+  "label": "ラベル台帳",
   "description": "",
   "defaultValue": null,
   "items": [
     {
       "value": "home",
-      "label": "Home",
+      "label": "Stock",
       "href": "#home"
     },
     {
       "value": "library",
-      "label": "Library",
+      "label": "A1",
       "href": "#library"
     },
     {
       "value": "objects",
-      "label": "Objects",
+      "label": "棚",
       "href": "#objects"
     },
     {
       "value": "materials",
-      "label": "Materials",
+      "label": "04",
       "href": "#materials"
     },
     {
       "value": "paper",
-      "label": "Paper"
+      "label": "Parts"
     }
   ]
 };
 export type LabelStackTrailProps = FoundationProps;
-/** 重なる小さな索引札を横に接続し、最後の一枚を現在地として引き出すパンくず。 */
+/** 黒いラベルの束に案内を印字。横から重なる値札の輪郭を保つ。 */
 export default forwardRef<HTMLDivElement, LabelStackTrailProps>(function LabelStackTrail(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBreadcrumbs} mountContent={mountBreadcrumbs}/>;
 });

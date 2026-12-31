@@ -19,3 +19,10 @@
 
 @media(prefers-reduced-motion:reduce){.sop-toggle.sop-rocker,.sop-toggle.sop-rocker *,.sop-toggle.sop-rocker:before,.sop-toggle.sop-rocker:after{animation:none!important;transition:none!important}}
 @media(forced-colors:active){.sop-toggle.sop-rocker{outline:1px solid ButtonText;outline-offset:2px}.sop-toggle.sop-rocker:after{content:"OFF";position:absolute;right:0;bottom:-19px;font:11px system-ui;color:ButtonText;background:Canvas;padding:1px 3px}.sop-toggle.sop-rocker[aria-checked=true]:after{content:"ON"}.sop-toggle.sop-rocker:disabled{opacity:1;color:GrayText}}
+
+/* State detail */
+.sop-toggle.sop-rocker .ro-plate{background:linear-gradient(90deg,#263846,#6b7d8a 45%,#405563);box-shadow:inset 2px 0 3px #0006,3px 2px 4px #0006;transition:transform .24s cubic-bezier(.22,.82,.29,1.14),box-shadow .24s}
+.sop-toggle.sop-rocker .ro-plate i{width:11px;height:4px;left:11px;top:27px;border-radius:3px;background:#efddbb;transform:translateX(calc(var(--p)*56px));transition:transform .25s ease,background .2s}
+.sop-toggle.sop-rocker[aria-checked=true] .ro-plate i{background:#a9ffcd;box-shadow:0 0 7px #78eeac88}
+.sop-toggle.sop-rocker[aria-checked=true] .ro-plate{box-shadow:inset -3px 0 4px #0006,-3px 2px 4px #0006}
+.sop-toggle.sop-rocker .ro-state{font-size:10px;bottom:0}

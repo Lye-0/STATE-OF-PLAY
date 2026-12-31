@@ -1,37 +1,37 @@
 import React, {useState} from 'react';
 import MarkerBlockHistory, {type MarkerBlockHistoryProps} from './MarkerBlockHistory';
 const initial: MarkerBlockHistoryProps = {
-  "label": "PROJECT HISTORY / サンプル",
+  "label": "公開準備",
   "defaultExpanded": [
     "review"
   ],
   "items": [
     {
       "id": "idea",
-      "title": "構想をまとめる",
-      "description": "目的と使う場面を整理。小さく試せる形にする。",
+      "title": "構成確定",
+      "description": "目次の順序と各章の担当を確定。",
       "date": "09.12",
       "dateTime": "2026-09-12",
       "status": "done",
-      "meta": "NOTES / 01"
+      "meta": "広報・記録"
     },
     {
       "id": "review",
-      "title": "デザインを確かめる",
-      "description": "画面と操作の両方を確認する。\n見た目だけでなく、使った後の感覚まで。",
+      "title": "見出しを調整",
+      "description": "画面幅ごとに改行位置を確認しています。",
       "date": "09.18",
       "dateTime": "2026-09-18",
       "status": "active",
-      "meta": "REVIEW / 02"
+      "meta": "広報"
     },
     {
       "id": "release",
-      "title": "次の人へ届ける",
-      "description": "利用例と必要なファイルを揃えて、公開の準備をする。",
+      "title": "公開",
+      "description": "告知ページと同時に本編を公開します。",
       "date": "09.24",
       "dateTime": "2026-09-24",
       "status": "pending",
-      "meta": "RELEASE / 03"
+      "meta": "広報・予定"
     }
   ]
 };

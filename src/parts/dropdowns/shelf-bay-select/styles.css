@@ -1,48 +1,9 @@
 @import "../../../shared/select-base.css";
-/* 大きな索引符号を本文から分け、右へ折った青灰の紙耳を一列に揃えたカード索引。選択した紙耳を明るくし、読む列と探す列の役割を分離する。 */
-
-.sop-select.sop-shelf-bay-select.sop-shelf-bay-select{--sel-bg:#f3f1e9;--sel-panel:#ece9e0;--sel-ink:#29343c;--sel-muted:#53606a;--sel-accent:#8e4d38;--sel-line:#acaea9;--sel-hover:#dce4e8;--sel-radius:0px;--sel-shadow:none;max-width:380px;color-scheme:light}
-.sop-select.sop-shelf-bay-select.sop-shelf-bay-select .sop-select-caption{color:#dbe1e4;mix-blend-mode:normal;flex-wrap:wrap}
-.sop-select.sop-shelf-bay-select.sop-shelf-bay-select .sop-select-trigger{min-height:82px;padding:20px;box-shadow:none;border-radius:0;transform:none;transition:border-color .2s;background:var(--sel-bg)}
-.sop-select.sop-shelf-bay-select.sop-shelf-bay-select .sop-select-value{gap:12px;position:relative;z-index:1}
-.sop-select.sop-shelf-bay-select.sop-shelf-bay-select .sop-select-chevron{position:relative;z-index:1}
-.sop-select.sop-shelf-bay-select.sop-shelf-bay-select .sop-select-icon{width:30px;height:30px;background:transparent;border:0;border-radius:0;color:var(--sel-accent);font:11px/1 Consolas,monospace}
-.sop-select.sop-shelf-bay-select.sop-shelf-bay-select .sop-select-popup{border:0;border-radius:0;padding:14px;background:var(--sel-panel);box-shadow:0 10px 24px #0003;animation:none;transform:none;overflow-x:hidden}
-.sop-select.sop-shelf-bay-select.sop-shelf-bay-select .sop-select-menu-heading{padding:10px 6px 14px;font-size:10px;letter-spacing:.4px;border-color:var(--sel-line)}
-.sop-select.sop-shelf-bay-select.sop-shelf-bay-select .sop-select-menu-footer{padding:12px 6px 4px;gap:12px;flex-wrap:wrap;color:var(--sel-muted);border-color:var(--sel-line)}
-.sop-select.sop-shelf-bay-select.sop-shelf-bay-select .sop-select-option{min-height:72px;padding:15px 12px;gap:10px;margin:0;border-radius:0;isolation:isolate;transform:none;border:1px solid transparent;background:transparent;transition:background .2s,border-color .2s}
-.sop-select.sop-shelf-bay-select.sop-shelf-bay-select .sop-select-option>*{position:relative;z-index:1;min-width:0}
-.sop-select.sop-shelf-bay-select.sop-shelf-bay-select .sop-select-option-copy b{font-size:14px;font-weight:500;line-height:1.5;color:var(--sel-ink)}
-.sop-select.sop-shelf-bay-select.sop-shelf-bay-select .sop-select-option-copy small{font-size:11px;color:var(--sel-muted);opacity:1;line-height:1.6}
-.sop-select.sop-shelf-bay-select.sop-shelf-bay-select .sop-select-option[data-active=true]{outline:2px solid var(--sel-accent);outline-offset:-2px}
-.sop-select.sop-shelf-bay-select.sop-shelf-bay-select .sop-select-badge{max-width:25%;white-space:normal;overflow-wrap:anywhere;flex:none}
-.sop-select.sop-shelf-bay-select.sop-shelf-bay-select .sop-select-check{width:14px;flex:none;color:var(--sel-accent)}
-.sop-select.sop-shelf-bay-select.sop-shelf-bay-select .sop-select-trigger::before,.sop-select.sop-shelf-bay-select.sop-shelf-bay-select .sop-select-trigger::after,.sop-select.sop-shelf-bay-select.sop-shelf-bay-select .sop-select-popup::before,.sop-select.sop-shelf-bay-select.sop-shelf-bay-select .sop-select-popup::after,.sop-select.sop-shelf-bay-select.sop-shelf-bay-select .sop-select-option::before,.sop-select.sop-shelf-bay-select.sop-shelf-bay-select .sop-select-option::after{content:"";position:absolute;pointer-events:none;box-sizing:border-box}
-.sop-select.sop-shelf-bay-select.sop-shelf-bay-select [hidden]{display:none!important}
-
-.sop-select.sop-shelf-bay-select.sop-shelf-bay-select{--sel-bg:#f2eee4;--sel-panel:#26384c;--sel-ink:#2b3e51;--sel-muted:#536573;--sel-accent:#456783;--sel-line:#bac7ce}
-.sop-select.sop-shelf-bay-select.sop-shelf-bay-select .sop-select-trigger{padding:18px 24px 18px 12px;border:0;border-bottom:2px solid #adbcc6;background:#f2eee4;box-shadow:inset -13px 0 #6b8ea5}
-.sop-select.sop-shelf-bay-select.sop-shelf-bay-select .sop-select-trigger::after{right:0;top:9px;bottom:9px;width:13px;background:#94aebd;clip-path:polygon(0 0,100% 7px,100% calc(100% - 7px),0 100%)}
-.sop-select.sop-shelf-bay-select.sop-shelf-bay-select .sop-select-popup{padding:12px 22px 14px 8px;background:#26384c}
-.sop-select.sop-shelf-bay-select.sop-shelf-bay-select .sop-select-menu-heading,.sop-select.sop-shelf-bay-select.sop-shelf-bay-select .sop-select-menu-footer{color:#d5dee5}.sop-select.sop-shelf-bay-select.sop-shelf-bay-select .sop-select-menu-heading small{color:#c3d8e8}
-.sop-select.sop-shelf-bay-select.sop-shelf-bay-select .sop-select-option{margin:7px 0;min-height:76px;padding:13px 12px 13px 8px;background:#f3eee3;border:0;border-bottom:2px solid #94aabd}
-.sop-select.sop-shelf-bay-select.sop-shelf-bay-select .sop-select-option::after{right:-14px;top:8px;bottom:8px;width:14px;background:#6e8da5;clip-path:polygon(0 0,100% 7px,100% calc(100% - 7px),0 100%);transition:background .2s}
-.sop-select.sop-shelf-bay-select.sop-shelf-bay-select .sop-select-icon{width:38px;min-height:46px;height:auto;font:24px/1 Georgia,serif;border-right:1px solid #a6b8c4;color:#456783}
-.sop-select.sop-shelf-bay-select.sop-shelf-bay-select .sop-select-option[aria-selected=true]::after{background:#c8dce9}
-.sop-select.sop-shelf-bay-select.sop-shelf-bay-select .sop-select-option[aria-selected=true] .sop-select-icon{color:#243f59}
-.sop-select.sop-shelf-bay-select.sop-shelf-bay-select .sop-select-option[data-active=true]{outline-color:#456783}
-
-
-
-@media(prefers-reduced-motion:reduce){.sop-select.sop-shelf-bay-select.sop-shelf-bay-select,.sop-select.sop-shelf-bay-select.sop-shelf-bay-select *,.sop-select.sop-shelf-bay-select.sop-shelf-bay-select *::before,.sop-select.sop-shelf-bay-select.sop-shelf-bay-select *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-@media(forced-colors:active){.sop-select.sop-shelf-bay-select.sop-shelf-bay-select{--sel-bg:Canvas;--sel-panel:Canvas;--sel-ink:CanvasText;--sel-muted:CanvasText;--sel-accent:Highlight;--sel-line:ButtonText;--sel-hover:Canvas;color:CanvasText}
-.sop-select.sop-shelf-bay-select.sop-shelf-bay-select .sop-select-caption{color:CanvasText}.sop-select.sop-shelf-bay-select.sop-shelf-bay-select .sop-select-trigger,.sop-select.sop-shelf-bay-select.sop-shelf-bay-select .sop-select-popup{background:Canvas;border:1px solid ButtonText;box-shadow:none}
-.sop-select.sop-shelf-bay-select.sop-shelf-bay-select .sop-select-trigger::before,.sop-select.sop-shelf-bay-select.sop-shelf-bay-select .sop-select-trigger::after,.sop-select.sop-shelf-bay-select.sop-shelf-bay-select .sop-select-popup::before,.sop-select.sop-shelf-bay-select.sop-shelf-bay-select .sop-select-popup::after,.sop-select.sop-shelf-bay-select.sop-shelf-bay-select .sop-select-option::before,.sop-select.sop-shelf-bay-select.sop-shelf-bay-select .sop-select-option::after{display:none!important}
-.sop-select.sop-shelf-bay-select.sop-shelf-bay-select .sop-select-option{background:Canvas;border-color:ButtonText;box-shadow:none}
-.sop-select.sop-shelf-bay-select.sop-shelf-bay-select .sop-select-option[aria-selected=true]{background:Canvas;color:CanvasText;outline:3px double Highlight;outline-offset:-4px}
-.sop-select.sop-shelf-bay-select.sop-shelf-bay-select .sop-select-option[aria-selected=true] :is(.sop-select-option-copy b,.sop-select-option-copy small,.sop-select-icon,.sop-select-check,.sop-select-badge){background:transparent;color:CanvasText}
-.sop-select.sop-shelf-bay-select.sop-shelf-bay-select .sop-select-option[data-active=true]{outline:2px dashed Highlight;outline-offset:-2px}
-.sop-select.sop-shelf-bay-select.sop-shelf-bay-select .sop-select-option-copy,.sop-select.sop-shelf-bay-select.sop-shelf-bay-select .sop-select-check,.sop-select.sop-shelf-bay-select.sop-shelf-bay-select .sop-select-icon{box-shadow:none;background:transparent;border-color:ButtonText}
-.sop-select.sop-shelf-bay-select.sop-shelf-bay-select .sop-select-option[aria-selected=true][data-active=true]{outline:3px double Highlight;outline-offset:-4px}
-.sop-select.sop-shelf-bay-select.sop-shelf-bay-select .sop-select-option-copy::before,.sop-select.sop-shelf-bay-select.sop-shelf-bay-select .sop-select-option-copy::after,.sop-select.sop-shelf-bay-select.sop-shelf-bay-select .sop-select-value::before,.sop-select.sop-shelf-bay-select.sop-shelf-bay-select .sop-select-value::after{display:none!important}
-.sop-select.sop-shelf-bay-select.sop-shelf-bay-select :focus-visible{outline:2px solid Highlight;outline-offset:3px}}
+@import "../../../shared/select-print.css";
+/* 背表紙が手前へ起きる書架の行き先 */
+.sop-select.sop-shelf-bay-select{--print-time:320ms;--sel-bg:#eef5dc;--sel-panel:#eef5dc;--sel-accent:#245d48;--sel-muted:#456050;--sel-ink:#1a332a;--sel-radius:6px;--sel-line:color-mix(in srgb,var(--sel-ink) 22%,transparent);--sel-hover:color-mix(in srgb,var(--sel-accent) 8%,var(--sel-bg))}
+.sop-select.sop-shelf-bay-select .sop-select-icon{font:16px Georgia;background:var(--sel-accent);color:var(--sel-bg);width:26px;border-radius:2px;box-shadow:inset 4px 0 #0003;transform:rotate(9deg);transform-origin:bottom}
+.sop-select.sop-shelf-bay-select .sop-select-option[data-active=true] .sop-select-icon{transform:rotate(0)}
+.sop-select.sop-shelf-bay-select .sop-select-option{border-bottom:3px double var(--sel-line)}
+@media(prefers-reduced-motion:reduce){.sop-select.sop-shelf-bay-select .sop-select-icon{transition:none}}
+@media(forced-colors:active){.sop-select.sop-shelf-bay-select .sop-select-option[data-active=true]{outline:2px solid Highlight}}

@@ -1,5 +1,5 @@
 @import "../../../shared/workbench/base.css";
-/* Warm Project Context — 書類のまとまりと分類見出しで操作を読むメニュー。名称を大きな明朝体にし、メニュー内も分類の帯と短い行へ整理する。 */
+/* Warm Project Context — プロジェクト名を見出しに据え、状態の変更を二枚のカードにまとめた。 */
 .sop-wb.sop-warm-project-context {--wb-bg:#f6efdf;--wb-surface:#e6dfd2;--wb-ink:#453d32;--wb-muted:#5b4c36;--wb-accent:#745933;--wb-line:#c2b399;--wb-radius:6px;color-scheme:light}.sop-wb.sop-warm-project-context .wb-art{pointer-events:none}.sop-wb.sop-warm-project-context :is(.wb-search-results,.wb-command-dialog,.wb-context-panel,.wb-nav-flyout,.wb-nav-dialog){color:var(--wb-ink);background:var(--wb-bg)}.sop-wb.sop-warm-project-context .wb-context-target{border-radius:5px;border-color:#c6ad80}.sop-wb.sop-warm-project-context .wb-context-panel{border-radius:5px}.sop-wb.sop-warm-project-context .wb-context-heading{border-bottom:1px solid #d1ba90}
 .sop-wb.sop-warm-project-context{max-width:100%}.sop-wb.sop-warm-project-context,.sop-wb.sop-warm-project-context *{box-sizing:border-box}.sop-wb.sop-warm-project-context :is(button,input,textarea,a){min-width:0}
 .sop-wb.sop-warm-project-context:focus-visible,.sop-wb.sop-warm-project-context :is(button,input,textarea,a,[tabindex]):focus-visible{outline:2px solid var(--sop-focus,#719ad4);outline-offset:3px}
@@ -40,3 +40,56 @@
 .sop-wb.sop-warm-project-context.sop-warm-project-context .wb-context-status{font-size:12px;line-height:1.6;overflow-wrap:anywhere}
 
 .sop-wb.sop-warm-project-context.sop-warm-project-context .wb-context-target-copy small{font-size:12px;line-height:1.7;overflow-wrap:anywhere;white-space:normal;min-width:0}
+/* 対象と操作の選択 */
+.sop-wb.sop-warm-project-context.sop-warm-project-context[data-wb-kind] .wb-context-open{min-width:44px;min-height:44px;transition:background-color .2s,box-shadow .25s}
+.sop-wb.sop-warm-project-context.sop-warm-project-context[data-wb-kind] .wb-context-open svg{transition:rotate .34s cubic-bezier(.17,.84,.26,1.14)}
+.sop-wb.sop-warm-project-context.sop-warm-project-context[data-wb-kind] .wb-context-open:is(:hover,:focus-visible,[aria-expanded=true]) svg{rotate:90deg}
+.sop-wb.sop-warm-project-context.sop-warm-project-context[data-wb-kind] .wb-context-panel{scrollbar-width:thin;scrollbar-color:var(--wb-accent) transparent;overscroll-behavior:contain}
+.sop-wb.sop-warm-project-context.sop-warm-project-context[data-wb-kind] .wb-context-target:has([aria-expanded=true]){opacity:.24}
+.sop-wb.sop-warm-project-context.sop-warm-project-context[data-wb-kind] .wb-context-target{min-height:0;padding:16px;gap:12px}
+.sop-wb.sop-warm-project-context.sop-warm-project-context[data-wb-kind] .wb-context-target-copy{min-width:0}
+.sop-wb.sop-warm-project-context.sop-warm-project-context[data-wb-kind] .wb-context-target-copy strong{font-size:17px;font-weight:550;line-height:1.45;letter-spacing:-.02em;margin-block:2px}
+.sop-wb.sop-warm-project-context.sop-warm-project-context[data-wb-kind] .wb-context-target-copy .wb-eyebrow{display:none}
+.sop-wb.sop-warm-project-context.sop-warm-project-context[data-wb-kind] .wb-context-target-copy small{font-size:12px;line-height:1.5;text-wrap:pretty;margin-top:3px}
+.sop-wb.sop-warm-project-context.sop-warm-project-context[data-wb-kind] [data-menu-action]:is(:focus,:hover):not([data-danger=true],[aria-disabled=true]){box-shadow:inset 3px 0 var(--wb-accent);background-color:color-mix(in srgb,var(--wb-accent) 11%,var(--wb-bg))}
+.sop-wb.sop-warm-project-context.sop-warm-project-context[data-wb-kind] .wb-context-panel{padding:6px;width:min(296px,calc(100vw - 20px))}
+.sop-wb.sop-warm-project-context.sop-warm-project-context[data-wb-kind] .wb-context-subject{margin:0;padding:6px 9px 0;font-size:13px;line-height:1.4;font-weight:600}
+.sop-wb.sop-warm-project-context.sop-warm-project-context[data-wb-kind] .wb-context-heading{min-height:0;padding:4px 9px 8px;margin:0 0 4px;font:11px/1.4 Arial,sans-serif;letter-spacing:.02em}
+.sop-wb.sop-warm-project-context.sop-warm-project-context[data-wb-kind] .wb-context-separator{margin:4px 8px}
+.sop-wb.sop-warm-project-context.sop-warm-project-context[data-wb-kind] .wb-context-items button[role]{min-height:36px;gap:8px;padding:5px 9px}
+.sop-wb.sop-warm-project-context.sop-warm-project-context[data-wb-kind] .wb-menu-copy strong{font-size:13px;line-height:1.45}
+@media(pointer:coarse){.sop-wb.sop-warm-project-context.sop-warm-project-context[data-wb-kind] .wb-context-items button[role]{min-height:44px}
+}
+
+/* プロジェクト名を見出しに据え、状態の変更を二枚のカードにまとめた。 */
+.sop-wb.sop-warm-project-context[data-wb-kind] {
+  .wb-context-panel { width:min(310px, calc(100vw - 20px));border-radius:18px;padding:14px }
+  @media (min-width:360px) {
+    .wb-context-items[data-wb-item-count="7"][data-wb-compact=true]:not(:has(.wb-menu-group)) {
+      display:grid; gap:5px; grid-template-columns:repeat(2,minmax(0,1fr));
+      grid-template-areas:
+        "a a"
+        "b b"
+        "c c"
+        "d e"
+        "f g";
+      .wb-context-batch {display:contents}
+      .wb-context-separator {display:none}
+      button[role] {height:auto; min-width:0; min-height:44px; gap:5px; padding:6px; grid-template-columns:19px minmax(0,1fr) auto; text-align:start}
+      .wb-menu-copy strong {font-size:12px;line-height:1.45;text-wrap:balance}
+      .wb-menu-copy small {margin:0;line-height:1.4}
+      button[data-wb-index="0"] {grid-area:a;}
+      button[data-wb-index="1"] {grid-area:b;}
+      button[data-wb-index="2"] {grid-area:c;}
+      button[data-wb-index="3"] {grid-area:d; display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:5px;padding:8px 3px}
+      button[data-wb-index="4"] {grid-area:e; display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:5px;padding:8px 3px}
+      button[data-wb-index="5"] {grid-area:f;}
+      button[data-wb-index="6"] {grid-area:g;}
+    }
+  }
+
+  .wb-context-subject {font:italic 21px/1.3 Georgia,serif}
+  .wb-context-items button[role][aria-checked] {border-radius:14px;background:var(--wb-surface)}
+  .wb-context-items button[role][data-danger=true] {border-left:2px solid currentColor}
+
+}

@@ -1,42 +1,10 @@
 @import "../../../shared/foundation/base.css";
-/* 二つの実穴を通る一本の索引リボンへ、三つの札を連ねる単一選択。左一本の紫線を廃し、46px幅の布の縦帯と、札の上下に二つずつの通し穴、下の割れた尾を作る。番号は布上に固定し、選択した札の通し口だけを留める。native文字と丸点は動かさない。 */
-
-.sop-foundation.sop-index-ribbon-choice.sop-index-ribbon-choice{--ff-base:var(--paper);--ff-panel:var(--paper);--ff-ink:var(--ink);--ff-muted:var(--muted);--ff-accent:var(--accent);--ff-accent2:var(--accent);--ff-line:var(--edge);color:var(--ink);color-scheme:light;background:var(--surface);padding:18px;max-width:min(100%,400px);min-width:0;box-sizing:border-box;overflow-wrap:anywhere;text-align:start;container-type:inline-size;contain-intrinsic-inline-size:364px}
-.sop-foundation.sop-index-ribbon-choice.sop-index-ribbon-choice,.sop-foundation.sop-index-ribbon-choice.sop-index-ribbon-choice *,.sop-foundation.sop-index-ribbon-choice.sop-index-ribbon-choice *::before,.sop-foundation.sop-index-ribbon-choice.sop-index-ribbon-choice *::after{box-sizing:border-box}
-.sop-foundation.sop-index-ribbon-choice.sop-index-ribbon-choice .ff-choice-set{border:0;padding:0;margin:0;min-width:0}
-.sop-foundation.sop-index-ribbon-choice.sop-index-ribbon-choice legend{font:14px/1.5 Arial,"Yu Gothic",sans-serif}
-.sop-foundation.sop-index-ribbon-choice.sop-index-ribbon-choice .ff-choices{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:16px;padding:8px 6px}
-.sop-foundation.sop-index-ribbon-choice.sop-index-ribbon-choice .ff-choice{position:relative;isolation:isolate;display:flex;align-items:center;gap:10px;min-height:90px;min-width:0;padding:24px 20px;background:transparent;border:0;border-radius:0;box-shadow:none;overflow:visible;transform:none!important;transition:none}
-.sop-foundation.sop-index-ribbon-choice.sop-index-ribbon-choice .ff-choice[data-selected=true]{background:transparent;border:0;box-shadow:none}
-.sop-foundation.sop-index-ribbon-choice.sop-index-ribbon-choice .ff-choice::before,.sop-foundation.sop-index-ribbon-choice.sop-index-ribbon-choice .ff-choice::after{content:"";position:absolute;pointer-events:none;box-sizing:border-box}
-.sop-foundation.sop-index-ribbon-choice.sop-index-ribbon-choice .ff-choice::before{inset:0;background:var(--paper);z-index:-1}
-.sop-foundation.sop-index-ribbon-choice.sop-index-ribbon-choice .ff-choice::after{display:none;z-index:-2}
-.sop-foundation.sop-index-ribbon-choice.sop-index-ribbon-choice .ff-choice-copy{flex:1;min-width:0}
-.sop-foundation.sop-index-ribbon-choice.sop-index-ribbon-choice .ff-choice-copy strong{font:600 14px/1.5 Arial,"Yu Gothic",sans-serif;overflow-wrap:anywhere}
-.sop-foundation.sop-index-ribbon-choice.sop-index-ribbon-choice .ff-choice-copy small{font:11px/1.6 Arial,"Yu Gothic",sans-serif;overflow-wrap:anywhere;color:var(--muted)}
-.sop-foundation.sop-index-ribbon-choice.sop-index-ribbon-choice .ff-choice-icon{border:0;background:none;color:var(--accent);width:28px;height:28px;flex:none}
-.sop-foundation.sop-index-ribbon-choice.sop-index-ribbon-choice .ff-choice-badge{font:11px/1.5 Consolas,monospace;letter-spacing:0;color:var(--muted);flex:none}
-.sop-foundation.sop-index-ribbon-choice.sop-index-ribbon-choice .ff-choice-check{position:relative;width:24px;height:24px;flex:none;order:-1;border:2px solid var(--accent);border-radius:50%;background:var(--paper)}
-.sop-foundation.sop-index-ribbon-choice.sop-index-ribbon-choice .ff-choice-check svg{display:none}
-.sop-foundation.sop-index-ribbon-choice.sop-index-ribbon-choice .ff-choice-check::after{content:"";position:absolute;inset:5px;background:var(--accent);border-radius:50%;scale:0}
-.sop-foundation.sop-index-ribbon-choice.sop-index-ribbon-choice .ff-choice[data-selected=true] .ff-choice-check{background:var(--paper);border-color:var(--accent)}
-.sop-foundation.sop-index-ribbon-choice.sop-index-ribbon-choice .ff-choice[data-selected=true] .ff-choice-check::after{scale:1}
-.sop-foundation.sop-index-ribbon-choice.sop-index-ribbon-choice .ff-choice[data-selected=true]::before{background:var(--selected)}
-.sop-foundation.sop-index-ribbon-choice.sop-index-ribbon-choice .ff-choice input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;z-index:3;cursor:pointer}
-.sop-foundation.sop-index-ribbon-choice.sop-index-ribbon-choice .ff-choice:has(input:focus-visible){outline:2px solid #2878c7;outline-offset:4px}
-.sop-foundation.sop-index-ribbon-choice.sop-index-ribbon-choice .ff-choice:has(input:disabled){opacity:.55;cursor:not-allowed}
-@container(max-width:300px){.sop-foundation.sop-index-ribbon-choice.sop-index-ribbon-choice .ff-choice{gap:8px}.sop-foundation.sop-index-ribbon-choice.sop-index-ribbon-choice .ff-choice-icon,.sop-foundation.sop-index-ribbon-choice.sop-index-ribbon-choice .ff-choice-badge{display:none}}
-.sop-foundation.sop-index-ribbon-choice.sop-index-ribbon-choice [hidden]{display:none!important}
-@media(prefers-reduced-motion:reduce){.sop-foundation.sop-index-ribbon-choice.sop-index-ribbon-choice,.sop-foundation.sop-index-ribbon-choice.sop-index-ribbon-choice *,.sop-foundation.sop-index-ribbon-choice.sop-index-ribbon-choice *::before,.sop-foundation.sop-index-ribbon-choice.sop-index-ribbon-choice *::after{animation:none!important;transition:none!important}}
-@media(forced-colors:active){.sop-foundation.sop-index-ribbon-choice.sop-index-ribbon-choice{--paper:Canvas;--selected:Canvas;--ink:CanvasText;--muted:CanvasText;--accent:Highlight;--ff-ink:CanvasText;--ff-muted:CanvasText;--ff-base:Canvas;--ff-panel:Canvas;color:CanvasText;background:Canvas}.sop-foundation.sop-index-ribbon-choice.sop-index-ribbon-choice .ff-choice::before,.sop-foundation.sop-index-ribbon-choice.sop-index-ribbon-choice .ff-choice::after,.sop-foundation.sop-index-ribbon-choice.sop-index-ribbon-choice .ff-choices::before,.sop-foundation.sop-index-ribbon-choice.sop-index-ribbon-choice .ff-choices::after,.sop-foundation.sop-index-ribbon-choice.sop-index-ribbon-choice .ff-choice-check{display:none!important}.sop-foundation.sop-index-ribbon-choice.sop-index-ribbon-choice .ff-choice,.sop-foundation.sop-index-ribbon-choice.sop-index-ribbon-choice .ff-choice[data-selected=true]{background:Canvas!important;color:CanvasText;border:1px solid ButtonText!important;padding:22px!important;margin-inline:0!important}.sop-foundation.sop-index-ribbon-choice.sop-index-ribbon-choice .ff-choice input{position:relative;inset:auto;width:24px;height:24px;opacity:1;appearance:auto;order:-1;flex:none}.sop-foundation.sop-index-ribbon-choice.sop-index-ribbon-choice .ff-choice-badge{position:static!important;color:CanvasText}.sop-foundation.sop-index-ribbon-choice.sop-index-ribbon-choice .ff-choice-icon{color:CanvasText}}
-
-.sop-foundation.sop-index-ribbon-choice.sop-index-ribbon-choice{--surface:#e7dfeb;--paper:#f7f0f6;--selected:#fff3fc;--ink:#705474;--muted:#6c576e;--accent:#a271a3;--edge:#c8adc8}
-.sop-foundation.sop-index-ribbon-choice.sop-index-ribbon-choice .ff-choices{gap:0;padding:8px 12px 22px 2px;isolation:isolate}
-.sop-foundation.sop-index-ribbon-choice.sop-index-ribbon-choice .ff-choices::after{content:"";position:absolute;inset-inline-end:14px;top:0;bottom:0;width:42px;background:repeating-linear-gradient(90deg,#b99abe 0 2px,#bd9fc2 2px 4px);clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 14px),0 100%);z-index:-2;pointer-events:none}
-.sop-foundation.sop-index-ribbon-choice.sop-index-ribbon-choice .ff-choice{padding-block:28px;padding-inline:18px 72px;min-height:104px}
-.sop-foundation.sop-index-ribbon-choice.sop-index-ribbon-choice .ff-choice::before{inset:6px 0;border-block:2px solid #ddc8dd;mask:linear-gradient(#000 0 0),linear-gradient(#000 0 0) calc(100% - 2px) 10px/42px calc(100% - 20px) no-repeat;mask-composite:exclude}
-.sop-foundation.sop-index-ribbon-choice.sop-index-ribbon-choice .ff-choice::after{display:block;inset-inline-end:2px;inset-block:16px;width:42px;background:repeating-linear-gradient(90deg,#b99abe 0 2px,#bd9fc2 2px 4px);z-index:0;clip-path:polygon(0 0,100% 0,100% 100%,0 100%);border-block:4px solid #d5bdd6}
-.sop-foundation.sop-index-ribbon-choice.sop-index-ribbon-choice .ff-choice-badge{display:block;position:absolute;inset-inline-end:18px;top:calc(50% - 8px);font-size:12px;color:#412c45;z-index:2}
-.sop-foundation.sop-index-ribbon-choice.sop-index-ribbon-choice .ff-choice[data-selected=true]::after{border-color:#946b9b}
-.sop-foundation.sop-index-ribbon-choice.sop-index-ribbon-choice:dir(rtl) .ff-choice::before{transform:scaleX(-1)}
-@container(max-width:300px){.sop-foundation.sop-index-ribbon-choice.sop-index-ribbon-choice .ff-choice{padding-inline:16px 64px}.sop-foundation.sop-index-ribbon-choice.sop-index-ribbon-choice .ff-choice-badge{display:block;inset-inline-end:16px}}
+@import "../../../shared/foundation/choice-sheet.css";
+/* 章番号を印刷した栞が降りる */
+.sop-foundation.sop-index-ribbon-choice{--ff-ink:#fff2ff;--ff-muted:#e1bedf;--ff-accent:#ffadcf;--ff-line:color-mix(in srgb,#fff2ff 23%,#271e2e);--ff-radius:8px;--ff-base:#271e2e;--ff-panel:#271e2e}
+.sop-foundation.sop-index-ribbon-choice .ff-choice-badge{font:16px Georgia;order:-1;z-index:1}
+.sop-foundation.sop-index-ribbon-choice .ff-choice{padding-left:18px;gap:24px}
+.sop-foundation.sop-index-ribbon-choice .ff-choice::before{inset:0 auto 4px 7px;width:41px;transform:translateY(-80%);clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%)}
+.sop-foundation.sop-index-ribbon-choice .ff-choice[data-selected=true] .ff-choice-badge{color:var(--ff-base)}
+@media(prefers-reduced-motion:reduce){.sop-foundation.sop-index-ribbon-choice *,.sop-foundation.sop-index-ribbon-choice *::before,.sop-foundation.sop-index-ribbon-choice *::after{transition:none!important;animation:none!important}}
+@media(forced-colors:active){.sop-foundation.sop-index-ribbon-choice :focus-visible{outline:2px solid Highlight}}

@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "mercury-dropzone",
   "kind": "uploads",
   "variant": "mercury",
-  "label": "アイデアの素材を、ここに。",
+  "label": "メディアを追加",
   "description": "",
   "defaultValue": [],
   "multiple": true,

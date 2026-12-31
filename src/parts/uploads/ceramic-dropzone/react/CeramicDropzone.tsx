@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "ceramic-dropzone",
   "kind": "uploads",
   "variant": "ceramic",
-  "label": "アイデアの素材を、ここに。",
+  "label": "作品ファイル",
   "description": "",
   "defaultValue": [],
   "multiple": true,

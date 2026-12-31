@@ -1,19 +1,9 @@
-@import '../../../shared/selection-base.css';
-/* 低い織目の面と織り込まれた帯の張力で選択を表し、歯状の縁を除く。 */
-
-.sop-choice.sop-weft-segments{--choice-base:#322c31;--choice-accent:#d7bfba;--choice-muted:#c8b5b6;--choice-radius:0}
-.sop-choice.sop-weft-segments>.sop-choice-list{background:linear-gradient(#18191a 0 1px,transparent 1px calc(100% - 1px),#18191a calc(100% - 1px)),#342c31;border:0;padding:8px 5px;gap:8px}
-.sop-choice.sop-weft-segments .sop-choice-marker,.sop-choice.sop-weft-segments .sop-choice-dot{display:none}
-.sop-choice.sop-weft-segments .sop-choice-item{isolation:isolate;min-height:54px;background:#4c3e45;border:0;border-radius:2px;box-shadow:inset 0 1px #d6b9b533,inset 0 -2px #211c22;color:#d8c8c7}
-.sop-choice.sop-weft-segments .sop-choice-item::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;background:repeating-linear-gradient(0deg,#e4d4cb08 0 1px,transparent 1px 4px),repeating-linear-gradient(90deg,#17131918 0 1px,transparent 1px 5px);box-shadow:inset 0 5px 7px #0003,inset 0 -5px 7px #0003;transition:box-shadow .4s;pointer-events:none}
-.sop-choice.sop-weft-segments .sop-choice-item[data-selected=true]{background:#cbb5af;color:#32272c;box-shadow:0 2px 7px #0004}
-.sop-choice.sop-weft-segments .sop-choice-item[data-selected=true]::before{box-shadow:inset 0 2px 3px #fff3,inset 0 -2px 3px #44343c44}
-
-.sop-choice.sop-weft-segments:focus-visible,.sop-choice.sop-weft-segments :is(button,a,input,textarea,select):focus-visible{outline:2px solid var(--sop-focus,#b8dacb);outline-offset:3px}
-@media(prefers-reduced-motion:reduce){.sop-choice.sop-weft-segments,.sop-choice.sop-weft-segments *,.sop-choice.sop-weft-segments::before,.sop-choice.sop-weft-segments::after,.sop-choice.sop-weft-segments *::before,.sop-choice.sop-weft-segments *::after{transition:none!important;animation:none!important}}
-.sop-choice.sop-weft-segments[data-sop-paused] *,.sop-choice.sop-weft-segments[data-paused=true] *,.sop-choice.sop-weft-segments[data-wb-paused=true] *{animation-play-state:paused!important;transition:none!important}
-@media(forced-colors:active){.sop-choice.sop-weft-segments{color:CanvasText;background:Canvas;border:1px solid CanvasText;box-shadow:none}.sop-choice.sop-weft-segments :is(button,input,a):focus-visible{outline:2px solid Highlight}.sop-choice.sop-weft-segments::before,.sop-choice.sop-weft-segments::after{forced-color-adjust:auto}}
-
-/* Allow short choices to share one rail even in a narrow host. */
-.sop-choice.sop-weft-segments>.sop-choice-list>.sop-choice-item{flex:1 1 0;min-width:0;padding-inline:clamp(6px,2vw,14px)}
-.sop-choice.sop-weft-segments .sop-choice-label{overflow-wrap:anywhere}
+@import "../../../shared/selection-base.css";
+@import "../../../shared/selection-press.css";
+/* 交差する織り目が選択に合わせて動く */
+.sop-choice.sop-weft-segments[data-edition][data-orientation]{--choice-base:#112d30;--choice-ink:#f2fff9;--choice-muted:#b2d6d3;--choice-accent:#7be5bb;--choice-on:#f2fff9;--choice-line:color-mix(in srgb,var(--choice-ink) 24%,var(--choice-base));--choice-radius:4px;}
+.sop-choice.sop-weft-segments[data-edition][data-orientation]{--key:60px;--seat:0px}
+.sop-choice.sop-weft-segments[data-edition][data-orientation] .sop-choice-marker{background:repeating-linear-gradient(45deg,#99ffdd17 0 3px,transparent 3px 6px),repeating-linear-gradient(-45deg,#99ffdd17 0 3px,transparent 3px 6px)}
+.sop-choice.sop-weft-segments[data-edition][data-orientation] .sop-choice-marker::after{inset:auto 0 0;height:3px}
+@media(prefers-reduced-motion:reduce){.sop-choice.sop-weft-segments[data-edition][data-orientation] .sop-choice-marker{transition:none}}
+@media(forced-colors:active){.sop-choice.sop-weft-segments[data-edition][data-orientation] [data-selected=true]{outline:2px solid Highlight;outline-offset:-2px}}

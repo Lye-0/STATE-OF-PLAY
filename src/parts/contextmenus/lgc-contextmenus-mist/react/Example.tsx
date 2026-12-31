@@ -1,9 +1,9 @@
 import React, {useState} from 'react';
 import LgcContextmenusMist, {type LgcContextmenusMistProps} from './LgcContextmenusMist';
 const initial: LgcContextmenusMistProps = {
-  "label": "ドキュメントの操作",
-  "targetLabel": "Project notes",
-  "targetDescription": "右クリック、Shift F10、または …",
+  "label": "撮影メモの操作",
+  "targetLabel": "撮影メモ",
+  "targetDescription": "湖畔の撮影計画",
   "items": [
     {
       "id": "open",

@@ -8,11 +8,11 @@ const config: FoundationConfig = {
   "id": "lgc-hints-mist",
   "kind": "hints",
   "variant": "soft",
-  "label": "詳しく見る",
+  "label": "かすみの調整",
   "description": "",
   "defaultValue": null,
   "interactive": true,
-  "content": "必要な情報を、必要な場所に。選択の前に、意図と使い方を確認できます。"
+  "content": "遠景のコントラストを抑えると、奥行きが際立ちます。"
 };
 export type LgcHintsMistProps = FoundationProps;
 /** Mist Hint: Bタイプ。元の外観と、ネイティブ操作を保つ独立したDOM領域。 */

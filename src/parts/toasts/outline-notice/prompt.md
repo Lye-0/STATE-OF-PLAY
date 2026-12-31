@@ -1,6 +1,6 @@
 # Outline Notice — 再現仕様
 
-落ち着いた、汎用性のあるBタイプです。輪郭だけで、伝える。
+枠付きのアクションを主役にする。
 
 notify({title, description, tone, duration, actionLabel, onAction})から実際の結果を通知します。架空の保存処理はありません。
 

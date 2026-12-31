@@ -1,22 +1,22 @@
 @import "../../../shared/foundation/base.css";
-.sop-foundation.sop-outline-progress{--ff-accent:#c5cece;--ff-accent2:#c5cece;--ff-base:#171b1e;--ff-panel:#171b1e;--ff-line:color-mix(in srgb,#c5cece 30%,#171b1e);--ff-ink:#eeeede;--ff-muted:#909b9f;--ff-radius:5px;}
-.sop-foundation.sop-outline-progress .ff-choice,.sop-foundation.sop-outline-progress .ff-combo-shell,.sop-foundation.sop-outline-progress .ff-stepper,.sop-foundation.sop-outline-progress .ff-progress-visual,.sop-foundation.sop-outline-progress .ff-notice,.sop-foundation.sop-outline-progress .ff-pages,.sop-foundation.sop-outline-progress .ff-dropzone{box-shadow:none;}
-.sop-foundation.sop-outline-progress .ff-eyebrow{display:none;}
-.sop-foundation.sop-outline-progress .ff-choice-icon{display:none;}
-.sop-foundation.sop-outline-progress .ff-choice{min-height:53px;}
-.sop-foundation.sop-outline-progress .ff-choice-copy small{font-size:10px;}
-.sop-foundation.sop-outline-progress .ff-ticks{display:none;}
-.sop-foundation.sop-outline-progress .ff-rail{height:5px;top:18px;border:0;box-shadow:none;}
-.sop-foundation.sop-outline-progress [data-range]::-webkit-slider-thumb{width:21px;height:21px;margin-top:-3px;background:var(--ff-accent);border:3px solid var(--ff-panel);box-shadow:0 0 0 1px var(--ff-accent),0 2px 5px #0003;}
-.sop-foundation.sop-outline-progress .ff-reading{font-size:28px;}
-.sop-foundation.sop-outline-progress .ff-stepper{min-height:53px;}
-.sop-foundation.sop-outline-progress [data-number]{font-size:23px;}
-.sop-foundation.sop-outline-progress .ff-choice:hover{transform:none;}
-.sop-foundation.sop-outline-progress .ff-progress-track{height:7px;border:0;border-radius:8px;}
-.sop-foundation.sop-outline-progress .ff-progress-visual{padding:15px;}
-.sop-foundation.sop-outline-progress .ff-progress-fill{box-shadow:none;}
-.sop-foundation.sop-outline-progress .ff-tag,.sop-foundation.sop-outline-progress .ff-choice,.sop-foundation.sop-outline-progress .ff-combo-shell,.sop-foundation.sop-outline-progress .ff-stepper,.sop-foundation.sop-outline-progress .ff-pages{background:transparent;}
-.sop-foundation.sop-outline-progress .ff-progress-visual{display:flex;align-items:center;justify-content:center;min-height:153px;background:transparent;border:0;}
-.sop-foundation.sop-outline-progress .ff-progress-ring{display:block;}
-.sop-foundation.sop-outline-progress .ff-progress-track{display:none;}
-.sop-foundation.sop-outline-progress .ff-progress-visual .ff-reading{position:absolute;left:0;right:0;justify-content:center;font-size:25px;}
+
+/* Interaction detail */
+.sop-foundation.sop-outline-progress[data-foundation][data-variant] {--ff-base:#f6f3e8;--ff-panel:var(--ff-base);--ff-ink:#272d26;--ff-accent:#27584c;--ff-accent2:var(--ff-accent);--ff-line:color-mix(in srgb,var(--ff-ink) 18%,transparent);--ff-muted:color-mix(in srgb,var(--ff-ink) 76%,var(--ff-base));color:var(--ff-ink);background:var(--ff-base);padding:18px;container-type:inline-size;}
+.sop-foundation.sop-outline-progress[data-foundation][data-variant] .ff-heading {font-size:13px;margin:0 0 12px;}
+.sop-foundation.sop-outline-progress[data-foundation][data-variant] .ff-eyebrow {display:none;}
+.sop-foundation.sop-outline-progress[data-foundation][data-variant] .ff-process-steps {display:none;font-size:10px;}
+.sop-foundation.sop-outline-progress[data-foundation][data-variant] .ff-progress-visual {padding:0;border:0;background:none;border-radius:0;}
+.sop-foundation.sop-outline-progress[data-foundation][data-variant] .ff-progress-track {border:0;margin:0;background:var(--ff-line);border-radius:0;}
+.sop-foundation.sop-outline-progress[data-foundation][data-variant] .ff-progress-fill {box-shadow:none;background:var(--ff-accent);}
+.sop-foundation.sop-outline-progress[data-foundation][data-variant] .ff-reading {font:500 26px/1.15 var(--ff-mono);color:var(--ff-ink);}
+.sop-foundation.sop-outline-progress[data-foundation][data-variant] .ff-reading small {font:12px var(--ff-mono);letter-spacing:0;margin-inline-start:3px;}
+.sop-foundation.sop-outline-progress[data-foundation][data-variant] .ff-progress-visual {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end;}
+.sop-foundation.sop-outline-progress[data-foundation][data-variant] .ff-progress-track {height:73px;mask:repeating-linear-gradient(#000 0 3px,transparent 3px 10px);clip-path:polygon(0 0,60% 0,60% 12%,100% 12%,100% 81%,71% 81%,71% 100%,0 100%);}
+.sop-foundation.sop-outline-progress[data-foundation][data-variant] .ff-progress-fill {width:100%;height:calc(var(--ff-progress)*1%);transition:height .4s;}
+.sop-foundation.sop-outline-progress[data-foundation][data-variant] .ff-reading {text-align:right;font:italic clamp(23px,14cqi,48px)/1 Georgia;}
+@media (prefers-reduced-motion:reduce) {
+.sop-foundation.sop-outline-progress[data-foundation][data-variant] * {transition:none!important;animation:none!important;}
+}
+@media (forced-colors:active) {
+.sop-foundation.sop-outline-progress[data-foundation][data-variant] .ff-progress-fill {outline:2px solid Highlight;outline-offset:-2px;}
+}

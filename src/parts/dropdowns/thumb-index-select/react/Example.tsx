@@ -4,27 +4,27 @@ import ThumbIndexSelect from './ThumbIndexSelect';
 const items=[
   {
     "value": "draft",
-    "label": "下書き",
-    "description": "編集を続けられます",
-    "icon": "D",
+    "label": "素材",
+    "description": "紙とインク",
+    "icon": "A",
     "badge": ""
   },
   {
     "value": "review",
-    "label": "レビュー待ち",
-    "description": "内容を確認しています",
-    "icon": "R",
+    "label": "制作",
+    "description": "版と刷り",
+    "icon": "B",
     "badge": ""
   },
   {
     "value": "published",
-    "label": "公開済み",
-    "description": "閲覧できる状態です",
-    "icon": "P",
+    "label": "仕上げ",
+    "description": "製本と加工",
+    "icon": "C",
     "badge": ""
   }
 ];
 export default function Example(){
  const [value,setValue]=useState(items[0].value);
- return <ThumbIndexSelect label="STATUS / ステータス" name="choice" items={items} value={value} onValueChange={setValue}/>;
+ return <ThumbIndexSelect label="見出し索引" name="choice" items={items} value={value} onValueChange={setValue}/>;
 }

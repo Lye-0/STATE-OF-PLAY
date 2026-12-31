@@ -1,6 +1,6 @@
 # Recess Stack Accordion
 
-淡い磁器の一枚の縁と、少し凹んだ読む面を重ねる。右と下の切断端に厚みを集め、反射と多重枠を抑える。
+盤面がスリーブから現れる。
 
 ## 内容の差し替え
 Reactではitemsのcontentへ文章・図・フォーム等のReactNodeを渡します。Vanillaでは各.sop-accordion-content内を置き換えます。data-valueは同一個体内で一意にしてください。

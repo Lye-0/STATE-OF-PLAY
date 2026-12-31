@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "lgc-progress-mist",
   "kind": "progress",
   "variant": "soft",
-  "label": "ここまでの歩みを。",
+  "label": "クラウド同期",
   "description": "",
   "defaultValue": 72,
   "min": 0,

@@ -5,3 +5,9 @@
 .sop-foundation.sop-mercury-loader [data-range]::-webkit-slider-thumb{background:repeating-conic-gradient(#ecf3e6 0deg,#50605a 3deg,#a6b4a9 6deg);box-shadow:inset 0 0 0 4px #7c938560,0 5px 10px #0009;}
 .sop-foundation.sop-mercury-loader .ff-loader-bars{display:flex;}
 .sop-foundation.sop-mercury-loader .ff-orbit,.sop-foundation.sop-mercury-loader .ff-loader-core{display:none;}
+
+/* State detail */
+.sop-foundation.sop-mercury-loader .ff-loader-art{width:148px;height:90px}
+.sop-foundation.sop-mercury-loader .ff-loader-bars{inset:0;gap:0}
+.sop-foundation.sop-mercury-loader .ff-loader-bars i{width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 34% 22%,white 5%,#adc1c3 22%,#213138 59%,#cff5f2 90%);box-shadow:0 12px 6px -3px #92eee733;translate:0 calc((mod(var(--i),4) - 1.5)*3px);animation:sop-mercury-crests 2.4s cubic-bezier(.45,0,.55,1) infinite;animation-delay:calc(var(--i)*-.12s)}
+@keyframes sop-mercury-crests{0%,70%,100%{translate:0 7px;scale:1 .88}35%{translate:0 -16px;scale:.93 1.35}}

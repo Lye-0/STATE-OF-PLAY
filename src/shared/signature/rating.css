@@ -22,3 +22,16 @@
 .sop-sig[data-sg-motion=rate] .sg-rating-unit[data-filled=true] .sg-rating-form{animation:sg-once-rating .6s both;animation-delay:calc(var(--rank)*35ms)}
 @keyframes sg-once-rating{0%{transform:translateY(0) scale(.88)}45%{transform:translateY(-5px) scale(1.08)}100%{transform:translateY(0) scale(1)}}
 @media(forced-colors:active){.sop-sig .sg-rating-unit[data-filled=true] .sg-rating-form{outline:2px solid Highlight}.sop-sig .sg-rating-star{stroke:CanvasText;fill:none}}
+
+/* Keep the committed tick visible while auditioning another score. */
+.sop-sig[data-sg-kind=ratings] {
+  .sg-rating-unit input {inset:0}
+  .sg-rating-unit input:focus-visible {outline-offset:-2px}
+  .sg-rating-info {font:500 13px/1.4 monospace}
+  .sg-rating-clear {min-height:36px;padding-inline:10px;font:12px/1.4 Arial,sans-serif;color:inherit;transition:background-color .2s}
+  .sg-rating-clear:enabled:hover {background:color-mix(in srgb,currentColor 10%,transparent)}
+  .sg-rating-output {display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+  .sg-rating-output[data-preview]::after {content:attr(data-preview);font:12px monospace;color:var(--sg-ink)}
+  .sg-rating-unit[data-preview=true] .sg-rating-form {filter:brightness(1.09)}
+}
+.sop-sig[data-sg-scrub] .sg-rating-unit {touch-action:pan-y;user-select:none;cursor:ew-resize}

@@ -1,15 +1,15 @@
 import React, {useState} from 'react';
 import PigmentCabinet from './PigmentCabinet';
 const initial = {
-  "label": "Color study",
-  "defaultValue": "#A5BCE0",
+  "label": "画材の棚",
+  "defaultValue": "#944722",
   "palette": [
-    "#A5BCE0",
-    "#BCACCF",
-    "#E0B494",
-    "#B8CCAE",
-    "#E5DBBF",
-    "#26394B"
+    "#944722",
+    "#54442C",
+    "#171713",
+    "#F6D547",
+    "#F2B43B",
+    "#D8833B"
   ]
 };
-export default function Example() {const [value,setValue]=useState('#A5BCE0');return <PigmentCabinet {...initial} value={value} onValueChange={setValue} />;}
+export default function Example() {const [value,setValue]=useState('#944722');return <PigmentCabinet {...initial} value={value} onValueChange={setValue} />;}

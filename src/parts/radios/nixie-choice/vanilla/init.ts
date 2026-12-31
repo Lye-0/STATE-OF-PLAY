@@ -4,27 +4,27 @@ const config: FoundationConfig = {
   "id": "nixie-choice",
   "kind": "radios",
   "variant": "nixie",
-  "label": "あなたの制作モード",
+  "label": "点灯時間",
   "description": "",
   "defaultValue": "cloud",
   "required": true,
   "items": [
     {
       "value": "local",
-      "label": "Local",
-      "description": "手元の環境で、静かに。",
+      "label": "15分",
+      "description": "短時間",
       "badge": "01"
     },
     {
       "value": "cloud",
-      "label": "Cloud",
-      "description": "どこからでも、つながる。",
+      "label": "30分",
+      "description": "標準",
       "badge": "02"
     },
     {
       "value": "hybrid",
-      "label": "Hybrid",
-      "description": "両方のよさを、ひとつに。",
+      "label": "60分",
+      "description": "長時間",
       "badge": "03"
     }
   ]

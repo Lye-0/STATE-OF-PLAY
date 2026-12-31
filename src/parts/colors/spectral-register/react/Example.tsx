@@ -1,15 +1,15 @@
 import React, {useState} from 'react';
 import SpectralRegister from './SpectralRegister';
 const initial = {
-  "label": "Color study",
-  "defaultValue": "#A5BCE0",
+  "label": "色票台帳",
+  "defaultValue": "#84808B",
   "palette": [
-    "#A5BCE0",
-    "#BCACCF",
-    "#E0B494",
-    "#B8CCAE",
-    "#E5DBBF",
-    "#26394B"
+    "#84808B",
+    "#C9BFBA",
+    "#D8CCC7",
+    "#FCF9F1",
+    "#292D3C",
+    "#555461"
   ]
 };
-export default function Example() {const [value,setValue]=useState('#A5BCE0');return <SpectralRegister {...initial} value={value} onValueChange={setValue} />;}
+export default function Example() {const [value,setValue]=useState('#84808B');return <SpectralRegister {...initial} value={value} onValueChange={setValue} />;}

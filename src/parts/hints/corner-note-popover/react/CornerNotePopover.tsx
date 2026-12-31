@@ -8,11 +8,11 @@ const config: FoundationConfig = {
   "id": "corner-note-popover",
   "kind": "hints",
   "variant": "essential",
-  "label": "詳しく見る",
+  "label": "ページの角",
   "description": "",
   "defaultValue": null,
   "interactive": true,
-  "content": "必要な情報を、必要な場所に。選択の前に、意図と使い方を確認できます。"
+  "content": "角を折ったページは、しおり一覧からすぐに開けます。"
 };
 export type CornerNotePopoverProps = FoundationProps;
 /** Corner Note Popover: Aタイプ。元の外観と、ネイティブ操作を保つ独立したDOM領域。 */

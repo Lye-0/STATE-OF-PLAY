@@ -8,38 +8,38 @@ const config: FoundationConfig = {
   "id": "letterpress-trail",
   "kind": "breadcrumbs",
   "variant": "essential",
-  "label": "あなたが、いまいる場所。",
+  "label": "活版印刷",
   "description": "",
   "defaultValue": null,
   "items": [
     {
       "value": "home",
-      "label": "Home",
+      "label": "Type",
       "href": "#home"
     },
     {
       "value": "library",
-      "label": "Library",
+      "label": "Latin",
       "href": "#library"
     },
     {
       "value": "objects",
-      "label": "Objects",
+      "label": "Family",
       "href": "#objects"
     },
     {
       "value": "materials",
-      "label": "Materials",
+      "label": "Serif",
       "href": "#materials"
     },
     {
       "value": "paper",
-      "label": "Paper"
+      "label": "Roman"
     }
   ]
 };
 export type LetterpressTrailProps = FoundationProps;
-/** 細い組版台へ活字の小片を連ね、現在地の字面を少し立ち上げたパンくず。 */
+/** 活字の並びを一字ずつの木枠で支える。 */
 export default forwardRef<HTMLDivElement, LetterpressTrailProps>(function LetterpressTrail(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBreadcrumbs} mountContent={mountBreadcrumbs}/>;
 });

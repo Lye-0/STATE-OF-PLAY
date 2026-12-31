@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "spool-dial-progress",
   "kind": "progress",
   "variant": "essential",
-  "label": "ここまでの歩みを。",
+  "label": "糸巻き",
   "description": "",
   "defaultValue": 72,
   "min": 0,

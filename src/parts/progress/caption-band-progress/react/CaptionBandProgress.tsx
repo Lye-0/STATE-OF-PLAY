@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "caption-band-progress",
   "kind": "progress",
   "variant": "essential",
-  "label": "ここまでの歩みを。",
+  "label": "字幕の同期",
   "description": "",
   "defaultValue": 72,
   "min": 0,

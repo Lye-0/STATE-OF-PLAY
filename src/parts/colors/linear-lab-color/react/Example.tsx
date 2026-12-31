@@ -1,15 +1,15 @@
 import React, {useState} from 'react';
 import LinearLabColor from './LinearLabColor';
 const initial = {
-  "label": "Color study",
-  "defaultValue": "#A5BCE0",
+  "label": "線の色",
+  "defaultValue": "#C6FE47",
   "palette": [
-    "#A5BCE0",
-    "#BCACCF",
-    "#E0B494",
-    "#B8CCAE",
-    "#E5DBBF",
-    "#26394B"
+    "#C6FE47",
+    "#7CEBC5",
+    "#64A3FF",
+    "#AF82F2",
+    "#FF628B",
+    "#242830"
   ]
 };
-export default function Example() {const [value,setValue]=useState('#A5BCE0');return <LinearLabColor {...initial} value={value} onValueChange={setValue} />;}
+export default function Example() {const [value,setValue]=useState('#C6FE47');return <LinearLabColor {...initial} value={value} onValueChange={setValue} />;}

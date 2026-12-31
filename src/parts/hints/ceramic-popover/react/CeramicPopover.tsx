@@ -8,11 +8,11 @@ const config: FoundationConfig = {
   "id": "ceramic-popover",
   "kind": "hints",
   "variant": "ceramic",
-  "label": "詳しく見る",
+  "label": "器の取り扱い",
   "description": "",
   "defaultValue": null,
   "interactive": true,
-  "content": "必要な情報を、必要な場所に。選択の前に、意図と使い方を確認できます。"
+  "content": "急な温度変化を避け、室温に戻してから洗ってください。"
 };
 export type CeramicPopoverProps = FoundationProps;
 /** RESONANCE: presentation stays below real, editable input and live content. */

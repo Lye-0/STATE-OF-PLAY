@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "stitched-label-tags",
   "kind": "badges",
   "variant": "essential",
-  "label": "小さな情報に、個性を。",
+  "label": "刺繍見本",
   "description": "",
   "defaultValue": [
     "ready"
@@ -14,24 +14,22 @@ const config: FoundationConfig = {
   "items": [
     {
       "value": "design",
-      "label": "Design",
-      "badge": "8",
+      "label": "綿",
       "icon": "spark"
     },
     {
       "value": "motion",
-      "label": "Motion",
-      "badge": "4",
+      "label": "麻",
       "icon": "clock"
     },
     {
       "value": "ready",
-      "label": "Ready",
+      "label": "絹",
       "icon": "check"
     },
     {
       "value": "review",
-      "label": "Review",
+      "label": "毛",
       "icon": "info"
     }
   ]

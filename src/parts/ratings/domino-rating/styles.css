@@ -12,3 +12,10 @@
 .sop-sig.sop-domino-rating{--sg-bg:#29272b;--sg-ink:#f5eee4;--sg-muted:#c8bac4;--sg-line:#847783;--sg-a:#e6dac6;--sg-soft:#454047;color:#f5eee4;color-scheme:dark;}
 .sop-sig.sop-domino-rating .sg-rating-field{background:radial-gradient(ellipse at 50% 30%,#474049,#29272b);padding:26px 20px;border:1px solid #685c68;border-radius:4px} .sop-sig.sop-domino-rating .sg-rating-core{background:radial-gradient(circle at 50% 28%,#c1b4a2 0 2px,transparent 3px),radial-gradient(circle at 50% 70%,#c1b4a2 0 2px,transparent 3px),#514b52;border:1px solid #8c7e88;box-shadow:0 3px 0 #181619} .sop-sig.sop-domino-rating .sg-rating-unit[data-filled=true] .sg-rating-core{background:radial-gradient(circle at 50% 28%,#423638 0 2px,transparent 3px),radial-gradient(circle at 50% 70%,#423638 0 2px,transparent 3px),linear-gradient(#faf1df,#d5c3a6);border-color:#f4e6d0;box-shadow:0 3px 0 #8b765d,0 7px 9px #0004}
 @media(forced-colors:active){.sop-sig.sop-domino-rating{color:CanvasText;--sg-ink:CanvasText;--sg-muted:CanvasText;--sg-line:CanvasText;--sg-bg:Canvas;--sg-base:Canvas;--sg-panel:Canvas;--sg-surface:Canvas;--sg-a:Highlight;background:Canvas}.sop-sig.sop-domino-rating :is(button,input,a):focus-visible{outline:2px solid Highlight}}
+
+/* Scale spacing */
+.sop-sig.sop-domino-rating[data-sg-kind] {
+  container-type:inline-size;
+  .sg-rating-info {font-size:13px}
+  @container(width < 360px){.sg-rating-scale {column-gap:5px}.sg-rating-unit {max-width:calc(20% - 5px)}}
+}

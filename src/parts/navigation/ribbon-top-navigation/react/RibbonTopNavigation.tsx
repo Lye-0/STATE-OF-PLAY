@@ -3,7 +3,7 @@ import React from 'react';
 import {NavigationView,type NavigationProps} from '../../../../shared/workbench/navigation-view';
 import '../styles.css';
 export type { NavigationProps as RibbonTopNavigationProps };
-/** 実現在地の位置が一本の連続帯の沈みを決め、隣の行先へ張りが伝わる。 */
+/** 旗のように切れ込んだ帯で現在地を示す。行き先の下に伸びる線と帯の端が同じ側を向く。 */
 export default function RibbonTopNavigation(props:NavigationProps) {
  return <NavigationView {...props} currentPresentation={props.currentPresentation ?? 'footer'} skin="ribbon-top-navigation" layout={props.layout ?? 'header'} />;
 }

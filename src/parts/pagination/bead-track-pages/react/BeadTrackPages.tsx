@@ -8,13 +8,15 @@ const config: FoundationConfig = {
   "id": "bead-track-pages",
   "kind": "pagination",
   "variant": "essential",
-  "label": "コレクションをめくる",
+  "label": "波の標本",
   "description": "",
   "defaultValue": 4,
-  "totalPages": 12
+  "totalPages": 12,
+  "paginationLayout": "anchored",
+  "pageScrubber": true
 };
 export type BeadTrackPagesProps = FoundationProps;
-/** Bead Track Pages: Aタイプ。元の外観と、ネイティブ操作を保つ独立したDOM領域。 */
+/** 一本のワイヤ上を玉が進む。下のつまみでも遠くの番号へ移れる。 */
 export default forwardRef<HTMLDivElement, BeadTrackPagesProps>(function BeadTrackPages(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderPagination} mountContent={mountPagination}/>;
 });

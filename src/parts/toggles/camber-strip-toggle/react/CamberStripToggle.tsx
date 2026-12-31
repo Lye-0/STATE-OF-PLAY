@@ -9,9 +9,9 @@ const config = {
   "stiffness": 270,
   "damping": 23,
   "tone": 631,
-  "travel": 44
+  "travel": 102
 };
-/** 造形を保ち、部品本体に固定位置のON/OFF目盛りを追加。 */
+/** 弓なりの板ばねが傾くと、下の金色の接点も反対側へ滑る。 */
 export default function CamberStripToggle(props: SimpleToggleProps) {
   const {element, checked} = useSimpleToggle(config, props);
   const {checked: _checked, defaultChecked: _initial, onCheckedChange: _change, className = '', ...buttonProps} = props;

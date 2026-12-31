@@ -1,37 +1,37 @@
 import React, {useState} from 'react';
 import OrbitalHistory, {type OrbitalHistoryProps} from './OrbitalHistory';
 const initial: OrbitalHistoryProps = {
-  "label": "PROJECT HISTORY / サンプル",
+  "label": "衛星通信",
   "defaultExpanded": [
     "review"
   ],
   "items": [
     {
       "id": "idea",
-      "title": "構想をまとめる",
-      "description": "目的と使う場面を整理。小さく試せる形にする。",
-      "date": "09.12",
-      "dateTime": "2026-09-12",
+      "title": "捕捉",
+      "description": "衛星からのビーコンを検出。",
+      "date": "09:05",
+      "dateTime": "09:05",
       "status": "done",
-      "meta": "NOTES / 01"
+      "meta": "第3局・記録"
     },
     {
       "id": "review",
-      "title": "デザインを確かめる",
-      "description": "画面と操作の両方を確認する。\n見た目だけでなく、使った後の感覚まで。",
-      "date": "09.18",
-      "dateTime": "2026-09-18",
+      "title": "信号を受信",
+      "description": "地上局と観測機の間で画像を転送。",
+      "date": "09:32",
+      "dateTime": "09:32",
       "status": "active",
-      "meta": "REVIEW / 02"
+      "meta": "第3局"
     },
     {
       "id": "release",
-      "title": "次の人へ届ける",
-      "description": "利用例と必要なファイルを揃えて、公開の準備をする。",
-      "date": "09.24",
-      "dateTime": "2026-09-24",
+      "title": "伝送終了",
+      "description": "通信可能範囲を離れる前に整合性を確認。",
+      "date": "10:18",
+      "dateTime": "10:18",
       "status": "pending",
-      "meta": "RELEASE / 03"
+      "meta": "第3局・予定"
     }
   ]
 };

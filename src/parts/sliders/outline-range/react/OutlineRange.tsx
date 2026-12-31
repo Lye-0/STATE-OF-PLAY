@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "outline-range",
   "kind": "sliders",
   "variant": "outline",
-  "label": "値を、ちょうどよく。",
+  "label": "適用範囲",
   "description": "",
   "defaultValue": [
     24,

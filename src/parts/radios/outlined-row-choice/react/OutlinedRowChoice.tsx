@@ -8,36 +8,36 @@ const config: FoundationConfig = {
   "id": "outlined-row-choice",
   "kind": "radios",
   "variant": "soft",
-  "label": "あなたの制作モード",
+  "label": "印刷面",
   "description": "",
   "defaultValue": "cloud",
   "required": true,
   "items": [
     {
       "value": "local",
-      "label": "Local",
-      "description": "手元の環境で、静かに。",
+      "label": "片面",
+      "description": "表のみ",
       "badge": "01",
       "icon": "file"
     },
     {
       "value": "cloud",
-      "label": "Cloud",
-      "description": "どこからでも、つながる。",
+      "label": "両面",
+      "description": "長辺とじ",
       "badge": "02",
       "icon": "spark"
     },
     {
       "value": "hybrid",
-      "label": "Hybrid",
-      "description": "両方のよさを、ひとつに。",
+      "label": "両面",
+      "description": "短辺とじ",
       "badge": "03",
       "icon": "home"
     }
   ]
 };
 export type OutlinedRowChoiceProps = FoundationProps;
-/** Outlined Row Choice: Bタイプ。元の外観と、ネイティブ操作を保つ独立したDOM領域。 */
+/** 印刷面と綴じ方向を同じ行で照合。 */
 export default forwardRef<HTMLDivElement, OutlinedRowChoiceProps>(function OutlinedRowChoice(props, ref) {
-  return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderRadio} mountContent={mountRadio}/>;
+  return <FoundationWidget {...props} data-sheet="" ref={ref} config={config} renderContent={renderRadio} mountContent={mountRadio}/>;
 });

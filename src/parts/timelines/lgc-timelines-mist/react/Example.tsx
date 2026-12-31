@@ -1,37 +1,37 @@
 import React, {useState} from 'react';
 import LgcTimelinesMist, {type LgcTimelinesMistProps} from './LgcTimelinesMist';
 const initial: LgcTimelinesMistProps = {
-  "label": "PROJECT HISTORY / サンプル",
+  "label": "予約状況",
   "defaultExpanded": [
     "review"
   ],
   "items": [
     {
       "id": "idea",
-      "title": "構想をまとめる",
-      "description": "目的と使う場面を整理。小さく試せる形にする。",
+      "title": "申込み",
+      "description": "希望の公演日を受け付けました。",
       "date": "09.12",
       "dateTime": "2026-09-12",
       "status": "done",
-      "meta": "NOTES / 01"
+      "meta": "二階席・記録"
     },
     {
       "id": "review",
-      "title": "デザインを確かめる",
-      "description": "画面と操作の両方を確認する。\n見た目だけでなく、使った後の感覚まで。",
+      "title": "座席の確保",
+      "description": "連番で二席ご用意しています。",
       "date": "09.18",
       "dateTime": "2026-09-18",
       "status": "active",
-      "meta": "REVIEW / 02"
+      "meta": "二階席"
     },
     {
       "id": "release",
-      "title": "次の人へ届ける",
-      "description": "利用例と必要なファイルを揃えて、公開の準備をする。",
+      "title": "発券",
+      "description": "予約番号を使って窓口でお受け取りください。",
       "date": "09.24",
       "dateTime": "2026-09-24",
       "status": "pending",
-      "meta": "RELEASE / 03"
+      "meta": "二階席・予定"
     }
   ]
 };

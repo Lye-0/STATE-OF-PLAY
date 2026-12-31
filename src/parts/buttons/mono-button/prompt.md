@@ -1,5 +1,5 @@
 # Mono Button — 再現と組み込みの仕様
-等幅文字と細い境界の、開発ツール向けボタン。
+等幅のコマンドにキーキャップの浅い縁を残す。
 意図はタイプB（実用重視。寸法・可読性・低い演出量を維持。）です。ギャラリーのカードではなく、このパーツ単体を実装してください。
 
 ## 正本の構造と外観
@@ -14,7 +14,13 @@ markup.htmlおよびReact実装の.sop-action内の順序を保ちます。固�
 
 ## 固有スキンの数値（参照CSS）
 ```css
+@import "../../../shared/action-button-base.css";
+/* Mono Button — B. 等幅文字と細い境界の、開発ツール向けボタン。 */
+
 .sop-action.sop-mono-button{min-width:147px;min-height:44px;padding:12px 18px;background:#23272c;border-color:#4b535d;color:#dce1e5;border-radius:3px;font:500 12px/1.5 Consolas,monospace;letter-spacing:.06em;}
 .sop-action.sop-mono-button:hover{background:#2d333a;border-color:#85909d;}
 .sop-action.sop-mono-button .sop-action-icon{width:16px;height:16px;}
+
+/* 等幅のコマンドにキーキャップの浅い縁を残す */
+.sop-action.sop-mono-button { letter-spacing:.11em;box-shadow:0 3px #080a0c,inset 0 1px #ffffff1c }
 ```

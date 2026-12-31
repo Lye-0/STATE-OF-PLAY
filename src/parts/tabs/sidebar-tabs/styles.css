@@ -1,6 +1,10 @@
-@import '../../../shared/selection-base.css';
-@import '../../../shared/selection-content.css';
-/* Sidebar Tabs: 横に並べるだけではない、縦型ナビゲーションのタブ。 */
-.sop-sidebar-tabs{--tab-scroll-thumb:#bad8c4;--choice-base:#1c2925;--choice-line:#3d574c;--choice-marker:#284d3c;--choice-on:#ddf0df;--choice-accent:#bad8c4;--choice-radius:7px;}
-.sop-sidebar-tabs > .sop-choice-list{background:transparent;border:0;padding:0;gap:5px}.sop-sidebar-tabs > .sop-choice-list > .sop-choice-item{justify-content:flex-start;min-height:46px;text-align:start}.sop-sidebar-tabs > .sop-choice-list > .sop-choice-marker{box-shadow:inset 3px 0 var(--choice-accent)}.sop-sidebar-tabs > .sop-choice-panels > .sop-choice-panel{background:#1a2520}.sop-sidebar-tabs > .sop-choice-list > .sop-choice-item .sop-choice-dot{margin-left:auto}
-
+@import "../../../shared/selection-base.css";
+@import "../../../shared/selection-press.css";
+@import "../../../shared/selection-content.css";
+/* 左側の選択位置と右側の内容の起点を合わせる */
+.sop-choice.sop-sidebar-tabs[data-edition][data-orientation]{--choice-base:#112d30;--choice-ink:#f2fff9;--choice-muted:#b2d6d3;--choice-accent:#7be5bb;--choice-on:#f2fff9;--choice-line:color-mix(in srgb,var(--choice-ink) 24%,var(--choice-base));--choice-radius:12px;}
+.sop-choice.sop-sidebar-tabs[data-edition][data-orientation]{--seat:9px;--key:55px}
+.sop-choice.sop-sidebar-tabs[data-edition][data-orientation] .sop-choice-marker::after{inset:12px 0 12px auto;width:3px;height:auto}
+.sop-choice.sop-sidebar-tabs[data-edition][data-orientation] .sop-choice-panel{padding-inline:14px}
+@media(prefers-reduced-motion:reduce){.sop-choice.sop-sidebar-tabs[data-edition][data-orientation] .sop-choice-marker{transition:none}}
+@media(forced-colors:active){.sop-choice.sop-sidebar-tabs[data-edition][data-orientation] [data-selected=true]{outline:2px solid Highlight;outline-offset:-2px}}

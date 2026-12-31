@@ -8,13 +8,13 @@ const config: FoundationConfig = {
   "id": "split-digit-stepper",
   "kind": "numbers",
   "variant": "essential",
-  "label": "必要な量を、ちょうどよく。",
+  "label": "時間",
   "description": "",
   "defaultValue": 3,
   "min": 0,
   "max": 24,
   "step": 1,
-  "unit": "UNITS"
+  "unit": "時間"
 };
 export type SplitDigitStepperProps = FoundationProps;
 /** Split Digit Stepper: Aタイプ。元の外観と、ネイティブ操作を保つ独立したDOM領域。 */

@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "outline-filter-tags",
   "kind": "badges",
   "variant": "essential",
-  "label": "小さな情報に、個性を。",
+  "label": "絞り込み",
   "description": "",
   "defaultValue": [
     "ready"
@@ -18,30 +18,32 @@ const config: FoundationConfig = {
   "items": [
     {
       "value": "design",
-      "label": "Design",
-      "badge": "8",
+      "label": "未読",
+      "badge": "9",
       "icon": "spark"
     },
     {
       "value": "motion",
-      "label": "Motion",
-      "badge": "4",
+      "label": "既読",
+      "badge": "28",
       "icon": "clock"
     },
     {
       "value": "ready",
-      "label": "Ready",
-      "icon": "check"
+      "label": "保存",
+      "icon": "check",
+      "badge": "6"
     },
     {
       "value": "review",
-      "label": "Review",
-      "icon": "info"
+      "label": "共有",
+      "icon": "info",
+      "badge": "3"
     }
   ]
 };
 export type OutlineFilterTagsProps = FoundationProps;
-/** 選択をnativeチェックと明るい青の面で一目で確認できる実用タグ。薄い緑枠と淡い状態差を、同じ寸法の灰青の輪郭、選択時の青い読む面、実checkboxの確定状態へ揃える。装飾を増やさず、名称・実件数・削除の操作が導入先でも使えるBに整える。狭い表示では名称を全幅上段、件数と削除を下段へ分ける。 */
+/** 受信箱の未読数を先頭に据え、既読・保存・共有と比較する。 */
 export default forwardRef<HTMLDivElement, OutlineFilterTagsProps>(function OutlineFilterTags(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBadges} mountContent={mountBadges}/>;
 });

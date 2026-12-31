@@ -1,6 +1,6 @@
 # Paper Popover — 再現仕様
 
-落ち着いた、汎用性のあるBタイプです。どんな画面にも、なじむ。
+印刷の補足を用紙のような明朝で組む。
 
 interactive=falseは説明用tooltip、trueは操作できるpopoverです。表示内容はcontentで変更します。
 

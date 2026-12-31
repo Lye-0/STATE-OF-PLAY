@@ -1,13 +1,13 @@
 import React, {useState} from 'react';
 import IndexPocketContext, {type IndexPocketContextProps} from './IndexPocketContext';
 const initial: IndexPocketContextProps = {
-  "label": "ドキュメントの操作",
-  "targetLabel": "Project notes",
-  "targetDescription": "右クリック、Shift F10、または …",
+  "label": "地図の操作",
+  "targetLabel": "Pocket guide",
+  "targetDescription": "散策マップの校正刷り",
   "items": [
     {
       "id": "open",
-      "label": "開く",
+      "label": "地図を開く",
       "icon": "file",
       "shortcut": "Enter"
     },
@@ -19,17 +19,17 @@ const initial: IndexPocketContextProps = {
     },
     {
       "id": "move",
-      "label": "移動先を選ぶ",
-      "icon": "folder",
+      "label": "経路を選択",
+      "icon": "grid",
       "children": [
         {
           "id": "folder-work",
-          "label": "作業フォルダー",
+          "label": "川沿い",
           "icon": "folder"
         },
         {
           "id": "folder-archive",
-          "label": "アーカイブ",
+          "label": "丘の上",
           "icon": "folder"
         }
       ]
@@ -41,14 +41,9 @@ const initial: IndexPocketContextProps = {
     },
     {
       "id": "pin",
-      "label": "ピン留め",
+      "label": "現在地を表示",
       "kind": "checkbox",
       "checked": true
-    },
-    {
-      "id": "notify",
-      "label": "更新を通知",
-      "kind": "checkbox"
     },
     {
       "id": "sep-b",
@@ -60,13 +55,6 @@ const initial: IndexPocketContextProps = {
       "label": "削除",
       "icon": "trash",
       "danger": true
-    },
-    {
-      "id": "share",
-      "label": "共有リンクを作成",
-      "description": "管理者のみ",
-      "disabled": true,
-      "icon": "arrow"
     }
   ]
 };

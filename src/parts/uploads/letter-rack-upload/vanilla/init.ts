@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "letter-rack-upload",
   "kind": "uploads",
   "variant": "essential",
-  "label": "アイデアの素材を、ここに。",
+  "label": "郵便受け",
   "description": "",
   "defaultValue": [],
   "multiple": true,

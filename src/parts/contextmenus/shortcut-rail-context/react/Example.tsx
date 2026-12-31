@@ -1,35 +1,35 @@
 import React, {useState} from 'react';
 import ShortcutRailContext, {type ShortcutRailContextProps} from './ShortcutRailContext';
 const initial: ShortcutRailContextProps = {
-  "label": "ドキュメントの操作",
-  "targetLabel": "Project notes",
-  "targetDescription": "右クリック、Shift F10、または …",
+  "label": "見積書の操作",
+  "targetLabel": "見積書",
+  "targetDescription": "営業管理",
   "items": [
     {
       "id": "open",
-      "label": "開く",
+      "label": "確認",
       "icon": "file",
       "shortcut": "Enter"
     },
     {
       "id": "copy",
-      "label": "複製",
+      "label": "控えを作成",
       "icon": "copy",
       "shortcut": "Ctrl D"
     },
     {
       "id": "move",
-      "label": "移動先を選ぶ",
-      "icon": "folder",
+      "label": "送付先",
+      "icon": "grid",
       "children": [
         {
           "id": "folder-work",
-          "label": "作業フォルダー",
+          "label": "取引先",
           "icon": "folder"
         },
         {
           "id": "folder-archive",
-          "label": "アーカイブ",
+          "label": "社内",
           "icon": "folder"
         }
       ]
@@ -41,13 +41,13 @@ const initial: ShortcutRailContextProps = {
     },
     {
       "id": "pin",
-      "label": "ピン留め",
+      "label": "送付済み",
       "kind": "checkbox",
       "checked": true
     },
     {
       "id": "notify",
-      "label": "更新を通知",
+      "label": "期限を通知",
       "kind": "checkbox"
     },
     {
@@ -63,8 +63,7 @@ const initial: ShortcutRailContextProps = {
     },
     {
       "id": "share",
-      "label": "共有リンクを作成",
-      "description": "管理者のみ",
+      "label": "発注",
       "disabled": true,
       "icon": "arrow"
     }

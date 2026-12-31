@@ -1,12 +1,20 @@
 @import "../../../shared/workbench/base.css";
-/* Explained Action Context — 操作名の下に説明を読み、対象と結果を確認しながら選べるメニュー。 */
-.sop-wb.sop-explained-action-context{--wb-bg:#2b4432;--wb-accent:#bfd5bf;--wb-line:#8ba785;--wb-muted:#b3c6aa}.sop-wb.sop-explained-action-context .wb-context-target{background:#314e36;border:1px solid #90ae88;border-radius:7px;padding:24px}.sop-wb.sop-explained-action-context .wb-context-object{background:#5a7e4e;border:1px solid #a7c293;border-radius:4px;box-shadow:none}.sop-wb.sop-explained-action-context .wb-context-panel{background:#2d492f;border:1px solid #95b08b;border-radius:7px;padding:9px}.sop-wb.sop-explained-action-context .wb-context-items button{border:1px solid #83a27b77;border-radius:4px;padding:14px 10px;margin-bottom:5px;align-items:flex-start;gap:12px}.sop-wb.sop-explained-action-context .wb-menu-copy small{font-size:10px;line-height:1.7;margin-top:5px;white-space:normal}.sop-wb.sop-explained-action-context .wb-menu-glyph{background:none;border:1px solid #a1ba94;border-radius:3px;padding:4px;width:25px;height:25px}
-@media(prefers-reduced-motion:reduce){.sop-wb.sop-explained-action-context,.sop-wb.sop-explained-action-context *,.sop-wb.sop-explained-action-context::before,.sop-wb.sop-explained-action-context::after{animation:none!important;transition:none!important}}
-@media(forced-colors:active){.sop-wb.sop-explained-action-context{color:CanvasText;background:Canvas;border:1px solid CanvasText;box-shadow:none}.sop-wb.sop-explained-action-context :is(button,input,a):focus-visible{outline:2px solid Highlight}}
-.sop-wb.sop-explained-action-context:focus-visible,.sop-wb.sop-explained-action-context :is(button,input,a):focus-visible{outline:2px solid var(--sop-focus,#b8dacb);outline-offset:4px}
+@import "../../../shared/workbench/action-edition.css";
 
-.sop-wb.sop-explained-action-context[data-sop-paused] *,.sop-wb.sop-explained-action-context[data-paused=true] *,.sop-wb.sop-explained-action-context[data-wb-paused=true] *{animation-play-state:paused!important;transition:none!important}
+/* 公開ガイドの編集メニュー。上部の帯で選んだ操作を読み直せる。公開に影響する項目だけ補足を添える。 */
+.sop-wb.sop-explained-action-context.wb-edition {
+  --paper:#0c2425; --ink:#effef7; --muted:#a1c6bd; --accent:#67ffcf; --edge:#295052; --danger:#ff998c;
+  --mark:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Cpath d=%22M14 6H86V94H14ZM29 26H71M29 43H60M29 60H66M29 77H47%22 fill=%22none%22 stroke=%22black%22 stroke-width=%225%22/%3E%3C/svg%3E");
+  --width:294px; --radius:16px; --key:8px; --wb-preview:1; --title:600 18px Arial; --stamp:20px;
 
-
-/* Visual review: composition and state separation. */
-.sop-wb.sop-explained-action-context .wb-context-target{min-height:94px;padding:14px 4px;background:transparent;border:0;border-bottom:1px solid var(--wb-line)}.sop-wb.sop-explained-action-context .wb-context-object{width:28px;height:35px;box-shadow:none;border:0}.sop-wb.sop-explained-action-context .wb-context-panel{padding:10px;border-radius:8px}.sop-wb.sop-explained-action-context .wb-context-items button{padding:13px 8px;min-height:47px;border-bottom:1px solid var(--wb-line);border-radius:0}.sop-wb.sop-explained-action-context .wb-menu-copy small{font-size:11px;line-height:1.6}.sop-wb.sop-explained-action-context .wb-menu-glyph{border:0;width:21px}
+  .wb-context-target {border-left:5px solid var(--accent)}
+  .wb-context-subject {font-size:13px;border:0;color:var(--muted);margin:0}
+  .wb-action-preview {padding:9px 12px;background:var(--accent);color:var(--paper);border-radius:8px;margin-bottom:6px;font-size:15px;font-weight:600}
+  .wb-context-items button[role][aria-checked] {background:var(--shade)}
+  .wb-context-items button[role][aria-checked] .wb-menu-glyph {order:1}
+  @media (prefers-reduced-motion:reduce) {
+    --turn:none; --pose:none;
+    .wb-context-open:is(:hover,:focus-visible,[aria-expanded=true]) svg {rotate:none}
+    .wb-context-open:active {scale:none}
+  }
+}

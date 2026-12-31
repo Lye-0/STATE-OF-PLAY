@@ -1,10 +1,10 @@
 # Capillary — 面・比率・動きの仕様（STATE OF PLAY v4.3.0）
 
-幅11pxのガラス管と16pxの透明なつまみ。スクロール済みの領域には淡い水色が満ち、掴んだ縁にだけ光が集まる。
+ペトロール色の管にミント色の水位が追いつき、水面に一筋の光が残る。
 
 ## 面と比率
-幅11pxのガラス管と16pxの透明なつまみ。スクロール済みの領域には淡い水色が満ち、掴んだ縁にだけ光が集まる。
-レールは9〜12px、つまみは15〜18pxを中心とする。触れる領域は通常34px、タッチ用44pxを確保する。見た目の太さとヒット領域は分離する。正確な寸法・反射・色・境界・短い変化は下記の固有CSSを正本とし、共有のscrollbar-sculpted.cssも保持する。
+ペトロール色の管にミント色の水位が追いつき、水面に一筋の光が残る。
+レールとつまみの線幅は固有CSSに合わせる。中央の印はscroll-jewel.cssの配置とsop-reading-railクラスを保持する。触れる領域は通常34px、タッチ用44pxを確保する。見た目の太さとヒット領域は分離する。正確な寸法・反射・色・境界・短い変化は下記の固有CSSを正本とし、共有のscrollbar-sculpted.cssも保持する。
 
 ## 動きと意味
 スクロール位置とつまみ位置はブラウザーのネイティブスクロールから即時に決まる。表面の変化はスクロール・ドラッグ中に限り、停止すると短く落ち着く。`--sop-scroll-progress`は現在のスクロール位置を0〜1で表す。進捗面を持つスキンだけ`--rail-wake`が正の値となり、前後のレールの色・質感を分ける。これは実際に読んだ内容の履歴や既読確認を表すものではない。
@@ -24,13 +24,14 @@ contentを利用先の内容へ差し替え、制約された高さを持つコ�
 
 ```css
 @import "../../../shared/scrollbar-sculpted.css";
-/* capillary — proportion, surface, response. v4.3.0 */
-.sop-scroll-area.sop-scroll-sculpted.sop-capillary{--sop-scroll-width:11px;--sop-handle-width:16px;--sop-scroll-accent:#a6d5d4;--rail-wake:.5;--rail-surface:linear-gradient(var(--rail-cross),#ffffff10,#b8dbdc12 25%,#18262d60 70%,#c4eeee22);--rail-edge:#adcccc36;}
-.sop-scroll-area.sop-scroll-sculpted.sop-capillary > .sop-scroll-rail > .sop-scroll-track{box-shadow:inset 1px 0 #ffffff18,inset -1px 0 #d9f4f310,0 1px 3px #0002;}
-.sop-scroll-area.sop-scroll-sculpted.sop-capillary > .sop-scroll-rail > .sop-scroll-track::before{inset:2px;border-inline-start:1px solid #e8ffff22;}
-.sop-scroll-area.sop-scroll-sculpted.sop-capillary > .sop-scroll-rail > .sop-scroll-track > .sop-scroll-fill{background:linear-gradient(var(--rail-cross),#93c3c458,#c0e9e1bd 45%,#769dce60);}
-.sop-scroll-area.sop-scroll-sculpted.sop-capillary > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle{border:1px solid #c5e5e575;background:radial-gradient(ellipse at 20% 13%,#f2ffff90,transparent 35%),linear-gradient(var(--rail-cross),#cee9ea70,#587d8740 36%,#a2c6cd65 70%,#e2f4f299);box-shadow:inset 1px 1px 2px #f2ffff85,inset -1px -2px 3px #d9e9f475,0 2px 5px #0004;backdrop-filter:blur(2px);}
-.sop-scroll-area.sop-scroll-sculpted.sop-capillary > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle::before{inset:2px;border:1px solid #ddf8f339;background:linear-gradient(var(--rail-along),#fcffff45,transparent 40%);}
-.sop-scroll-area.sop-scroll-sculpted.sop-capillary > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle::after{inset-block:8%;inset-inline:2px auto;inline-size:2px;background:linear-gradient(var(--rail-along),transparent,#ffffffb0,transparent);opacity:.55;}
-.sop-scroll-area.sop-scroll-sculpted.sop-capillary[data-dragging=true] > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle::after{opacity:1;}
+@import "../../../shared/scroll-jewel.css";
+.sop-scroll-area.sop-scroll-sculpted.sop-capillary{--sop-scroll-width:11px;--sop-handle-width:16px;--sop-scroll-accent:#9cf5e7;--rail-wake:.5;--rail-surface:linear-gradient(var(--rail-cross),#ffffff10,#b8dbdc12 25%,#18262d60 70%,#c4eeee22);--rail-edge:#adcccc36;}
+
+/* ペトロール色の管にミント色の水位が追いつき、水面に一筋の光が残る */
+.sop-scroll-area.sop-scroll-sculpted.sop-capillary > .sop-scroll-rail > .sop-scroll-track { background:#1f393e;box-shadow:inset 0 0 0 1px #477171 }
+.sop-scroll-area.sop-scroll-sculpted.sop-capillary > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle { background:linear-gradient(var(--rail-along),#adfff2,#29bdb1 60%,#126768);border-radius:20px;box-shadow:inset 1px 0 1px #ffffff80 }
+.sop-scroll-area.sop-scroll-sculpted.sop-capillary > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip { width:24px;height:3px;background:#ecfffd;border-radius:4px;box-shadow:0 0 10px #77ffee }
+.sop-scroll-area.sop-scroll-sculpted.sop-capillary > .sop-scroll-rail > .sop-scroll-track > .sop-scroll-fill { background:linear-gradient(var(--rail-cross),#199991,#97f3de);opacity:1 }
+.sop-scroll-area.sop-scroll-sculpted.sop-capillary > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip::before { width:42%;height:1px;background:#fff9 }
+.sop-scroll-area.sop-capillary[data-orientation=horizontal] > .sop-scroll-rail .sop-scroll-grip { rotate:-90deg }
 ```

@@ -1,5 +1,5 @@
 @import "../../../shared/workbench/base.css";
-/* Product Dock: 行き先が分かる、整理されたナビゲーション。リンクの標準操作を維持。 */
+/* Product Dock: 中央にブランドを据え、行き先のアイコンを円い台座に置く。選んだ台座だけが高く浮く。 */
 .sop-wb.sop-product-dock {--wb-bg:#f3f6f3;--wb-surface:#e3e9e4;--wb-ink:#2e413b;--wb-muted:#5e756b;--wb-accent:#537967;--wb-line:#8aa09366;color-scheme:light;}
 .sop-wb.sop-product-dock .wb-navigation-frame {border-radius:18px;background:#f2f4f1;box-shadow:0 5px 18px #0001}
 .sop-wb.sop-product-dock .wb-nav-marker {border-radius:9px;background:#dce6df;border:0}
@@ -7,3 +7,25 @@
 @media(prefers-reduced-motion:reduce){.sop-wb.sop-product-dock *,.sop-wb.sop-product-dock *::before,.sop-wb.sop-product-dock *::after{animation:none!important;transition:none!important;}}
 /* Dense caller-provided routes remain reachable within the dock viewport. */
 .sop-wb.sop-product-dock .wb-nav-desktop{max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:thin;scrollbar-color:var(--wb-accent) var(--wb-bg)}
+/* 現在地と経路の応答 */
+.sop-wb.sop-product-dock.sop-product-dock[data-wb-kind=navigation] .wb-nav-desktop>.wb-nav-list>li>:is(.wb-nav-link,.wb-nav-disclosure) .wb-nav-link-icon svg{transition:rotate .32s,scale .25s,translate .35s cubic-bezier(.15,.87,.28,1.4)}
+ .sop-wb.sop-product-dock.sop-product-dock[data-wb-kind=navigation] .wb-nav-desktop>.wb-nav-list>li>:is(.wb-nav-link,.wb-nav-disclosure):is(:hover,:focus-visible) .wb-nav-link-icon svg{translate:0 -2px;rotate:-9deg}
+ .sop-wb.sop-product-dock.sop-product-dock[data-wb-kind=navigation] .wb-nav-desktop>.wb-nav-list>li>:is(.wb-nav-link,.wb-nav-disclosure):is([aria-current=page],[data-current]) .wb-nav-link-icon svg{scale:1.12;rotate:0deg;stroke-width:2}
+ .sop-wb.sop-product-dock.sop-product-dock[data-wb-kind=navigation] .wb-nav-desktop>.wb-nav-list>li>:is(.wb-nav-link,.wb-nav-disclosure):active .wb-nav-link-icon svg{scale:.9;translate:0 0}
+
+/* 中央にブランドを据え、行き先のアイコンを円い台座に置く。選んだ台座だけが高く浮く。 */
+.sop-wb.sop-product-dock[data-wb-kind]:not([data-wb-layout=mobile]) {
+  @container (min-width:425px) {
+
+    .wb-navigation-frame {border-radius:42px;border:0;padding:14px}
+    .wb-nav-brand {padding:0 0 14px}
+    .wb-nav-desktop > .wb-nav-list {display:grid;grid-template-columns:repeat(auto-fit,minmax(91px,1fr))}
+    .wb-nav-desktop {margin:0;padding:0}
+    .wb-nav-desktop > .wb-nav-list > li > :is(a,button) {width:100%;display:flex;flex-direction:column;align-items:center;gap:5px;padding:6px 2px}
+    .wb-nav-desktop > .wb-nav-list > li > :is(a,button) .wb-nav-link-icon,.wb-nav-desktop > .wb-nav-list > li > :is(a,button) > svg:first-child {display:grid;place-items:center;width:42px;height:42px;background:var(--wb-surface);border-radius:50%;transition:translate .32s,box-shadow .32s}
+    .wb-nav-desktop > .wb-nav-list > li > :is(a,button) > svg:first-child {padding:12px}
+    .wb-nav-desktop > .wb-nav-list > li > :is(a,button):is([aria-current=page],[data-current]) .wb-nav-link-icon,.wb-nav-desktop > .wb-nav-list > li > :is(a,button):is(:hover,:focus-visible) .wb-nav-link-icon {background:var(--wb-ink);color:var(--wb-bg);translate:0 -4px;box-shadow:0 6px 9px #0002}
+    .wb-nav-desktop > .wb-nav-list > li > :is(a,button) .wb-nav-badge,.wb-nav-desktop > .wb-nav-list > li > :is(a,button) > svg:last-child,.wb-nav-foot {display:none}
+    .wb-nav-desktop > .wb-nav-marker {border:0;background:none}
+  }
+}

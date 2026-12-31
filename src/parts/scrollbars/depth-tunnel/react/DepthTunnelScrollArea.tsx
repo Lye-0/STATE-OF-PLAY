@@ -3,7 +3,7 @@ import React from 'react';
 import { useKineticScroll, type ScrollAreaProps } from '../../../../shared/use-kinetic-scroll';
 import '../styles.css';
 export type { ScrollAreaProps } from '../../../../shared/use-kinetic-scroll';
-/** つまみを焦点にした階段状の溝。奥へ続くフレームの幅がスクロールに合わせて変わる。 */
+/** トンネルの奥行きに合わせて小さな窓を二重の紫の枠で囲う。 */
 export default function DepthTunnelScrollArea(props: ScrollAreaProps) {
   const { children, orientation = 'vertical', viewportLabel = 'スクロールする内容', scrollbarLabel = 'コンテンツのスクロール位置', onProgressChange: _onProgressChange, className = '', ...attributes } = props;
   const {root, viewportId} = useKineticScroll('tunnel',props);

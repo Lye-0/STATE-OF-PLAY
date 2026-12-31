@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "tension-progress",
   "kind": "progress",
   "variant": "essential",
-  "label": "ここまでの歩みを。",
+  "label": "弦の調整",
   "description": "",
   "defaultValue": 72,
   "min": 0,

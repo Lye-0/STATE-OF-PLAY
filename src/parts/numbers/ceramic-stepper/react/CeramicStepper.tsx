@@ -8,13 +8,13 @@ const config: FoundationConfig = {
   "id": "ceramic-stepper",
   "kind": "numbers",
   "variant": "ceramic",
-  "label": "必要な量を、ちょうどよく。",
+  "label": "注文数",
   "description": "",
   "defaultValue": 3,
   "min": 0,
   "max": 24,
   "step": 1,
-  "unit": "UNITS"
+  "unit": "個"
 };
 export type CeramicStepperProps = FoundationProps;
 /** Ceramic Stepper: Aタイプ。元の外観と、ネイティブ操作を保つ独立したDOM領域。 */

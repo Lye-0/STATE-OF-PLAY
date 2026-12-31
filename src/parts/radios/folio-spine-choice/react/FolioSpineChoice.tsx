@@ -8,36 +8,36 @@ const config: FoundationConfig = {
   "id": "folio-spine-choice",
   "kind": "radios",
   "variant": "soft",
-  "label": "あなたの制作モード",
+  "label": "版の選択",
   "description": "",
   "defaultValue": "cloud",
   "required": true,
   "items": [
     {
       "value": "local",
-      "label": "Local",
-      "description": "手元の環境で、静かに。",
+      "label": "初版",
+      "description": "原文",
       "badge": "01",
       "icon": "file"
     },
     {
       "value": "cloud",
-      "label": "Cloud",
-      "description": "どこからでも、つながる。",
+      "label": "新版",
+      "description": "新訳",
       "badge": "02",
       "icon": "spark"
     },
     {
       "value": "hybrid",
-      "label": "Hybrid",
-      "description": "両方のよさを、ひとつに。",
+      "label": "文庫",
+      "description": "解説付",
       "badge": "03",
       "icon": "home"
     }
   ]
 };
 export type FolioSpineChoiceProps = FoundationProps;
-/** 一つの厚い背へ、紙束の三項を二つの綴じ輪で収める単一選択。左一本の線をやめ、22pxの共通の背と各項の上下の4pxの綴じ腕を実接続する。読む紙には上/下/小口の三つの厚みを作り、文字とnative丸印を綴じ腕の内側へ固定する。 */
+/** 選んだ本の背にだけ金の帯が入る。 */
 export default forwardRef<HTMLDivElement, FolioSpineChoiceProps>(function FolioSpineChoice(props, ref) {
-  return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderRadio} mountContent={mountRadio}/>;
+  return <FoundationWidget {...props} data-sheet="" ref={ref} config={config} renderContent={renderRadio} mountContent={mountRadio}/>;
 });

@@ -8,13 +8,14 @@ const config: FoundationConfig = {
   "id": "soft-pages",
   "kind": "pagination",
   "variant": "soft",
-  "label": "コレクションをめくる",
+  "label": "ページ",
   "description": "",
   "defaultValue": 4,
-  "totalPages": 12
+  "totalPages": 12,
+  "paginationLayout": "anchored"
 };
 export type SoftPagesProps = FoundationProps;
-/** Soft Pages: Bタイプ。元の外観と、ネイティブ操作を保つ独立したDOM領域。 */
+/** 柔らかな円形の選択面と控えめな左右キー。 */
 export default forwardRef<HTMLDivElement, SoftPagesProps>(function SoftPages(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderPagination} mountContent={mountPagination}/>;
 });

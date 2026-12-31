@@ -4,23 +4,23 @@ import TypographicMenu from './TypographicMenu';
 const items=[
   {
     "value": "recent",
-    "label": "最近更新した順",
-    "description": "いま動いているものから"
+    "label": "最近使用",
+    "description": "編集を続ける"
   },
   {
     "value": "name",
-    "label": "名前の昇順",
-    "description": "A–Z、五十音順で整える"
+    "label": "書体名",
+    "description": "アルファベット順"
   },
   {
     "value": "created",
-    "label": "作成日の新しい順",
-    "description": "新しく加わったものから"
+    "label": "追加日",
+    "description": "新しい書体から"
   },
   {
     "value": "priority",
-    "label": "優先度の高い順",
-    "description": "大切なものを先頭に"
+    "label": "お気に入り",
+    "description": "選んだ書体を優先"
   }
 ];
-export default function Example(){const [value,setValue]=useState('recent');return <TypographicMenu label="並び順" name="sort" items={items} value={value} onValueChange={setValue}/>;}
+export default function Example(){const [value,setValue]=useState('recent');return <TypographicMenu label="書体見本の並び順" name="sort" items={items} value={value} onValueChange={setValue}/>;}

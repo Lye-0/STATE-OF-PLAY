@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "velvet-progress",
   "kind": "progress",
   "variant": "velvet",
-  "label": "ここまでの歩みを。",
+  "label": "織り上がり",
   "description": "",
   "defaultValue": 72,
   "min": 0,

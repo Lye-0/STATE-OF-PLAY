@@ -1,35 +1,35 @@
 import React, {useState} from 'react';
 import CompactContext, {type CompactContextProps} from './CompactContext';
 const initial: CompactContextProps = {
-  "label": "ドキュメントの操作",
-  "targetLabel": "Project notes",
-  "targetDescription": "右クリック、Shift F10、または …",
+  "label": "Sprint 12の操作",
+  "targetLabel": "Sprint 12",
+  "targetDescription": "開発タスク",
   "items": [
     {
       "id": "open",
-      "label": "開く",
+      "label": "詳細を開く",
       "icon": "file",
       "shortcut": "Enter"
     },
     {
       "id": "copy",
-      "label": "複製",
+      "label": "タスクを複製",
       "icon": "copy",
       "shortcut": "Ctrl D"
     },
     {
       "id": "move",
-      "label": "移動先を選ぶ",
-      "icon": "folder",
+      "label": "担当者",
+      "icon": "grid",
       "children": [
         {
           "id": "folder-work",
-          "label": "作業フォルダー",
+          "label": "自分",
           "icon": "folder"
         },
         {
           "id": "folder-archive",
-          "label": "アーカイブ",
+          "label": "チーム",
           "icon": "folder"
         }
       ]
@@ -41,13 +41,13 @@ const initial: CompactContextProps = {
     },
     {
       "id": "pin",
-      "label": "ピン留め",
+      "label": "優先表示",
       "kind": "checkbox",
       "checked": true
     },
     {
       "id": "notify",
-      "label": "更新を通知",
+      "label": "変更を通知",
       "kind": "checkbox"
     },
     {
@@ -63,8 +63,7 @@ const initial: CompactContextProps = {
     },
     {
       "id": "share",
-      "label": "共有リンクを作成",
-      "description": "管理者のみ",
+      "label": "公開",
       "disabled": true,
       "icon": "arrow"
     }

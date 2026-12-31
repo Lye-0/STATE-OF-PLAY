@@ -8,36 +8,36 @@ const config: FoundationConfig = {
   "id": "signpost-choice",
   "kind": "radios",
   "variant": "soft",
-  "label": "あなたの制作モード",
+  "label": "歩くルート",
   "description": "",
   "defaultValue": "cloud",
   "required": true,
   "items": [
     {
       "value": "local",
-      "label": "Local",
-      "description": "手元の環境で、静かに。",
+      "label": "海岸",
+      "description": "2km",
       "badge": "01",
       "icon": "file"
     },
     {
       "value": "cloud",
-      "label": "Cloud",
-      "description": "どこからでも、つながる。",
+      "label": "森林",
+      "description": "4km",
       "badge": "02",
       "icon": "spark"
     },
     {
       "value": "hybrid",
-      "label": "Hybrid",
-      "description": "両方のよさを、ひとつに。",
+      "label": "尾根",
+      "description": "6km",
       "badge": "03",
       "icon": "home"
     }
   ]
 };
 export type SignpostChoiceProps = FoundationProps;
-/** 札の遠い端を一本の支柱へ留め、手前へ実矢先を出す道標の単一選択。選択点を縦レールへつなぐ構成とは分け、12pxの柱を終端側へ置き、各札の背を12px高の留め面へ接続する。nativeの丸印と本文は柱のない側へ、22pxの矢先から離して固定する。 */
+/** 道標の先端に向かって線が伸びる。 */
 export default forwardRef<HTMLDivElement, SignpostChoiceProps>(function SignpostChoice(props, ref) {
-  return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderRadio} mountContent={mountRadio}/>;
+  return <FoundationWidget {...props} data-sheet="" ref={ref} config={config} renderContent={renderRadio} mountContent={mountRadio}/>;
 });

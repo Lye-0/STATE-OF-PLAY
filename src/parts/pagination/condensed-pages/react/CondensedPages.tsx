@@ -8,13 +8,14 @@ const config: FoundationConfig = {
   "id": "condensed-pages",
   "kind": "pagination",
   "variant": "essential",
-  "label": "コレクションをめくる",
+  "label": "詳細",
   "description": "",
   "defaultValue": 4,
-  "totalPages": 12
+  "totalPages": 12,
+  "paginationLayout": "anchored"
 };
 export type CondensedPagesProps = FoundationProps;
-/** Condensed Pages: Bタイプ。元の外観と、ネイティブ操作を保つ独立したDOM領域。 */
+/** 前後の大きなキーと現在番号に絞った一行のページ送り。 */
 export default forwardRef<HTMLDivElement, CondensedPagesProps>(function CondensedPages(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderPagination} mountContent={mountPagination}/>;
 });

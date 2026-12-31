@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "tide-dropzone",
   "kind": "uploads",
   "variant": "tide",
-  "label": "アイデアの素材を、ここに。",
+  "label": "写真を追加",
   "description": "",
   "defaultValue": [],
   "multiple": true,

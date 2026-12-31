@@ -1,0 +1,25 @@
+@import "../../../shared/foundation/base.css";
+
+.sop-four-in-flight-loader {
+  --ball1: #8be5ca;
+  --ball2: #ff956e;
+  --ball3: #ffda7a;
+  --ball4: #b9a7ff;
+  --ff-ink: #f4f1e9;
+  background: #101217;
+  border-radius: 18px;
+  text-align: center;
+}
+.sop-four-in-flight-loader[data-foundation] svg {
+  width: min(100%, 320px);
+  height: auto;
+  margin: auto;
+}
+.sop-four-in-flight-loader .ff-loader-label {
+  display: block;
+  margin: -4% auto 4%;
+}
+@media (forced-colors: active) {
+  .sop-four-in-flight-loader circle { fill: Highlight; }
+  .sop-four-in-flight-loader .eyes { fill: HighlightText; }
+}

@@ -4,29 +4,29 @@ const config: FoundationConfig = {
   "id": "outline-choice",
   "kind": "radios",
   "variant": "outline",
-  "label": "あなたの制作モード",
+  "label": "共有範囲",
   "description": "",
   "defaultValue": "cloud",
   "required": true,
   "items": [
     {
       "value": "local",
-      "label": "Local",
-      "description": "手元の環境で、静かに。",
+      "label": "非公開",
+      "description": "自分だけ",
       "badge": "01",
       "icon": "file"
     },
     {
       "value": "cloud",
-      "label": "Cloud",
-      "description": "どこからでも、つながる。",
+      "label": "限定",
+      "description": "チーム",
       "badge": "02",
       "icon": "spark"
     },
     {
       "value": "hybrid",
-      "label": "Hybrid",
-      "description": "両方のよさを、ひとつに。",
+      "label": "公開",
+      "description": "すべての人",
       "badge": "03",
       "icon": "home"
     }

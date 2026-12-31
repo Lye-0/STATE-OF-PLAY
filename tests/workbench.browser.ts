@@ -53,6 +53,21 @@ try{
   await p.evaluate(()=>(window as any).api.destroy());const dead=await state();await p.evaluate(()=>{(window as any).api.reset();(window as any).api.update({query:'changed'});(window as any).api.close();(window as any).api.open();});assert.deepEqual(await state(),dead);
  });
  await run('Command palette drill-down, query, keyboard execute, Escape and focus return',async()=>{await mount('aperture-command');const launch=p.locator('.wb-command-launch');await launch.click();for(let i=0;i<3;i++)await p.locator('.wb-command-input').press('ArrowDown');await p.locator('.wb-command-input').press('Enter');assert.deepEqual((await state()).path,['view']);await p.locator('.wb-command-input').press('Backspace');assert.deepEqual((await state()).path,[]);await p.locator('.wb-command-input').fill('新しい');await p.locator('.wb-command-input').press('Enter');assert.equal((await state()).open,false);assert.equal((await state()).lastCommand,'create');assert.equal(await launch.evaluate(e=>e===document.activeElement),true);await launch.click();await p.keyboard.press('Escape');assert.equal((await state()).open,false);assert.equal(await p.evaluate(()=>document.documentElement.style.overflow),'');});
+ await run('Command launcher reflects actionable items, shortcut changes and a completed selection',async()=>{
+  await mount('essential-command',{hotkey:false,items:[
+   {id:'off',label:'無効',disabled:true},{id:'a',label:'作成'},{id:'b',label:'資料を開く'}
+  ]});
+  const key=p.locator('.wb-command-launch kbd'),preview=p.locator('.wb-launch-copy p');
+  assert.equal(await key.textContent(),'↵');
+  assert.equal(await preview.textContent(),'作成　·　資料を開く');
+  await p.locator('.wb-command-launch').press('Enter');
+  await p.locator('.wb-command-input').press('Enter');
+  await p.waitForFunction(()=>!(window as any).api.getState().open);
+  assert.equal(await preview.textContent(),'✓　作成');
+  await p.evaluate(()=>(window as any).api.update({hotkey:true,items:[{id:'next',label:'次のページ'}]}));
+  assert.match((await key.textContent())!,/^(Ctrl|⌘) K$/);
+  assert.equal(await preview.textContent(),'次のページ');
+ });
  await run('Command async execution blocks duplicates, surfaces failures and cancels stale work',async()=>{await mount('deck-command');await p.evaluate(()=>{(window as any).calls=0;(window as any).api.update({onExecute:(_i:any,signal:AbortSignal)=>new Promise((resolve,reject)=>{(window as any).calls++;(window as any).execution={resolve,reject,signal};})});(window as any).api.open();});await p.locator('[data-command=create]').click();assert.equal((await state()).busy,true);assert.equal(await p.locator('.wb-command-input').getAttribute('readonly'),'');await p.locator('.wb-command-input').press('Enter');assert.equal(await p.evaluate(()=>(window as any).calls),1);await p.evaluate(()=>(window as any).execution.reject(Error('接続できません')));await p.waitForTimeout(30);assert.match((await state()).error,/接続/);await p.locator('[data-command=create]').click();await p.keyboard.press('Escape');assert.ok(await p.evaluate(()=>(window as any).execution.signal.aborted));await p.evaluate(()=>(window as any).execution.resolve());assert.equal((await state()).open,false);});
  await run('Ctrl+K is opt-in globally; multiple palettes dispatch only one, controlled open may decline',async()=>{await mount(['essential-command','light-command']);await p.locator('#outside').focus();await p.keyboard.press('Control+k');assert.equal(await p.locator('dialog[open]').count(),0);await p.evaluate(()=>(window as any).apis[1].update({hotkey:true}));await p.keyboard.press('Control+k');assert.equal(await p.locator('dialog[open]').count(),1);await p.keyboard.press('Escape');await mount('compact-command',{open:false});await p.locator('.wb-command-launch').click();assert.equal((await state()).open,false);});
  await run('Command schema updates preserve semantic selection, live labels, native editing and compatible drill paths',async()=>{

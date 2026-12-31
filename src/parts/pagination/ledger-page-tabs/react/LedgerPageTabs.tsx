@@ -8,14 +8,14 @@ const config: FoundationConfig = {
   "id": "ledger-page-tabs",
   "kind": "pagination",
   "variant": "essential",
-  "label": "コレクションをめくる",
+  "label": "月別台帳",
   "description": "",
   "defaultValue": 4,
   "totalPages": 12,
   "paginationLayout": "anchored"
 };
 export type LedgerPageTabsProps = FoundationProps;
-/** 帳簿の背を一つの棚へ並べるページ送り。狭幅で背を二段に積まず、横に続く棚の中から番号を選ぶ。 */
+/** 頁ごとの見出しを揃え、現在月を上の段へ引き出す。 */
 export default forwardRef<HTMLDivElement, LedgerPageTabsProps>(function LedgerPageTabs(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderPagination} mountContent={mountPagination}/>;
 });

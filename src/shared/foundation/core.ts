@@ -10,7 +10,7 @@ export interface FoundationOptions {
   min?: number; max?: number; step?: number; unit?: string; range?: boolean;
   items?: readonly Choice[]; multiple?: boolean; placeholder?: string; loading?: boolean; error?: string;
   interactive?: boolean; content?: string; placement?: 'top' | 'bottom';
-  indeterminate?: boolean; paused?: boolean; totalPages?: number; paginationLayout?: 'inline' | 'anchored'; hrefForPage?: (page: number) => string;
+  indeterminate?: boolean; paused?: boolean; totalPages?: number; pageScrubber?: boolean; paginationLayout?: 'inline' | 'anchored'; hrefForPage?: (page: number) => string;
   accept?: string; maxFiles?: number; maxBytes?: number;
   mode?: 'date' | 'range' | 'datetime' | 'time'; minDate?: string; maxDate?: string; isDateDisabled?: (date: string) => boolean;
   duration?: number; maxNotices?: number; removable?: boolean; selectable?: boolean;
@@ -106,9 +106,18 @@ export function makeOverlay(c:Core, panel:HTMLElement, trigger:HTMLElement, plac
       const room = Math.max(r.top-offsetY-12,spaceBelow)-8;
       if (room >= 300) panel.style.maxHeight = Math.min(vh-32,room)+'px';
     }
+    const hint=panel.hasAttribute('data-hint-panel');
+    if(hint){
+      const room=Math.max(spaceBelow,r.top-offsetY-12)-8;
+      panel.style.width=Math.min(294,vw-24)+'px';
+      panel.style.maxHeight=Math.max(72,room)+'px';
+      panel.style.setProperty('--ff-overlay-max-height',panel.style.maxHeight);
+    }
     const h=panel.offsetHeight;
-    const above=placement==='top'?r.top-offsetY>=h+10:spaceBelow<h&&r.top-offsetY>spaceBelow;
-    const left=Math.max(offsetX+12,Math.min(r.left,offsetX+vw-panel.offsetWidth-12));
+    const preferred=hint?c.options.placement??'top':placement;
+    const above=preferred==='top'?r.top-offsetY>=h+(hint?20:10):spaceBelow<h+(hint?8:0)&&r.top-offsetY>spaceBelow;
+    const left=Math.max(offsetX+12,Math.min(hint?r.left+(r.width-panel.offsetWidth)/2:r.left,offsetX+vw-panel.offsetWidth-12));
+    if(hint)panel.style.setProperty('--anchor',Math.min(panel.offsetWidth-16,Math.max(16,r.left+r.width/2-left))+'px');
     panel.style.left=left+'px';panel.style.top=(above?Math.max(offsetY+12,r.top-h-8):Math.max(offsetY+12,Math.min(bottom+8,offsetY+vh-h-12)))+'px';panel.dataset.side=above?'top':'bottom';
   }
   const show=()=>{if(c.dead||c.options.disabled||!overlayAnchorVisible(anchor))return;panel.hidden=false;opened=true;const a=anchor.getBoundingClientRect();openingAnchor={left:a.left,top:a.top};try{panel.showPopover();}catch{/* Older browsers render the same positioned panel. */}position();trigger.setAttribute('aria-expanded',String(opened));};
@@ -138,4 +147,50 @@ export function comboIndex(root: HTMLElement, items: number, total: number, mess
   const foot = q(root,'[data-result-count]');
   foot.textContent = message || (items ? items + ' 件　 ↑ ↓ 選択　 Enter 決定' : '検索語を変更してください');
   root.style.setProperty('--matches', String(total && !message ? items / total : 0));
+}
+
+/** Move between the real links without intercepting Tab, Enter or browser shortcuts. */
+export function breadcrumbKeys(c:Core,panel:HTMLElement):void {
+  c.on(panel,'keydown',event=>{
+    const e=event as KeyboardEvent;
+    if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+    const links=Array.from(panel.querySelectorAll<HTMLAnchorElement>('a[href]'));
+    const index=links.findIndex(link=>link===document.activeElement);
+    if(index<0)return;
+    const last=links.length-1;
+    switch(e.key){
+      case 'Home': links[0].focus();break;
+      case 'End': links[last].focus();break;
+      case 'ArrowDown': links[index===last?0:index+1].focus();break;
+      case 'ArrowUp': links[index===0?last:index-1].focus();break;
+      default:return;
+    }
+    e.preventDefault();
+  });
+}
+
+/** Scale counts against the largest sibling. Status strings keep their original text. */
+export function badgeScale(items:readonly Choice[]){
+  const count=(text:string)=>/^\d+$/.test(text)&&Number.isSafeInteger(Number(text))?Number(text):null;
+  const peak=items.reduce((max,item)=>Math.max(max,count(item.badge??'')??0),1);
+  return (badge:HTMLElement,item:Choice,input?:HTMLInputElement|null)=>{
+    const text=item.badge??'';
+    const value=count(text);
+    badge.hidden=!text;
+    badge.dataset.badge=text;
+    if(value===null)badge.style.removeProperty('--badge-size');
+    else badge.style.setProperty('--badge-size',value/peak*100+'%');
+    if(input){
+      if(text){
+        if(!badge.id)badge.id=uniqueId('badge');
+        input.setAttribute('aria-describedby',badge.id);
+      }else input.removeAttribute('aria-describedby');
+    }
+    if(badge.textContent===text)return;
+    const changed=!!badge.textContent&&!!text;
+    badge.textContent=text;
+    if(changed&&!badge.closest('[data-paused=true]')&&!matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active)').matches){
+      badge.animate([{opacity:.45},{opacity:1}],{duration:190,easing:'ease-out'});
+    }
+  };
 }

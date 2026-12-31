@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "transit-tags",
   "kind": "badges",
   "variant": "transit",
-  "label": "小さな情報に、個性を。",
+  "label": "乗車券",
   "description": "",
   "defaultValue": [
     "ready"
@@ -14,21 +14,23 @@ const config: FoundationConfig = {
   "items": [
     {
       "value": "design",
-      "label": "Design",
-      "badge": "8"
+      "label": "北口",
+      "badge": "9:20"
     },
     {
       "value": "motion",
-      "label": "Motion",
-      "badge": "4"
+      "label": "南口",
+      "badge": "9:38"
     },
     {
       "value": "ready",
-      "label": "Ready"
+      "label": "東口",
+      "badge": "9:50"
     },
     {
       "value": "review",
-      "label": "Review"
+      "label": "西口",
+      "badge": "10:12"
     }
   ]
 };

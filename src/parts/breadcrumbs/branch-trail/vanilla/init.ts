@@ -4,33 +4,33 @@ const config: FoundationConfig = {
   "id": "branch-trail",
   "kind": "breadcrumbs",
   "variant": "essential",
-  "label": "あなたが、いまいる場所。",
+  "label": "ソース管理",
   "description": "",
   "defaultValue": null,
   "items": [
     {
       "value": "home",
-      "label": "Home",
+      "label": "main",
       "href": "#home"
     },
     {
       "value": "library",
-      "label": "Library",
+      "label": "public",
       "href": "#library"
     },
     {
       "value": "objects",
-      "label": "Objects",
+      "label": "app",
       "href": "#objects"
     },
     {
       "value": "materials",
-      "label": "Materials",
+      "label": "src",
       "href": "#materials"
     },
     {
       "value": "paper",
-      "label": "Paper"
+      "label": "index.ts"
     }
   ]
 };

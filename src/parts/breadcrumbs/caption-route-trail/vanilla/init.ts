@@ -4,33 +4,33 @@ const config: FoundationConfig = {
   "id": "caption-route-trail",
   "kind": "breadcrumbs",
   "variant": "essential",
-  "label": "あなたが、いまいる場所。",
+  "label": "写真集",
   "description": "",
   "defaultValue": null,
   "items": [
     {
       "value": "home",
-      "label": "Home",
+      "label": "Atlas",
       "href": "#home"
     },
     {
       "value": "library",
-      "label": "Library",
+      "label": "Europe",
       "href": "#library"
     },
     {
       "value": "objects",
-      "label": "Objects",
+      "label": "Italy",
       "href": "#objects"
     },
     {
       "value": "materials",
-      "label": "Materials",
+      "label": "Liguria",
       "href": "#materials"
     },
     {
       "value": "paper",
-      "label": "Paper"
+      "label": "Genova"
     }
   ]
 };

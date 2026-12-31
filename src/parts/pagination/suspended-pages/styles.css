@@ -1,15 +1,19 @@
 @import "../../../shared/foundation/base.css";
-/* Suspended Pages — 頁の札を一本の線から吊り、現在値の揺れを止めて読む。 */
-.sop-foundation.sop-suspended-pages{--ff-accent:#bfd4d3;--ff-panel:#35575b;--ff-base:#213b43;--ff-line:#7a9da2}.sop-foundation.sop-suspended-pages .ff-pages{background:none;border:0;border-top:1px solid #96b5b3;border-radius:0;padding:13px 0;gap:9px;flex-wrap:wrap}.sop-foundation.sop-suspended-pages .ff-pages button,.sop-foundation.sop-suspended-pages .ff-pages a{position:relative;background:#446b6d;border:1px solid #a3beba;border-radius:1px;min-height:36px;padding:7px;transform:rotate(3deg);transform-origin:50% 0}.sop-foundation.sop-suspended-pages .ff-pages button:before,.sop-foundation.sop-suspended-pages .ff-pages a:before{content:"";position:absolute;left:50%;top:-14px;height:13px;width:1px;background:#96b5b3}.sop-foundation.sop-suspended-pages .ff-pages [aria-current]{transform:rotate(0);background:#a5c0b6;color:#1d3d3d;box-shadow:0 3px 5px #031f2c77}
-@media(prefers-reduced-motion:reduce){.sop-foundation.sop-suspended-pages,.sop-foundation.sop-suspended-pages *,.sop-foundation.sop-suspended-pages::before,.sop-foundation.sop-suspended-pages::after{animation:none!important;transition:none!important}}
-@media(forced-colors:active){.sop-foundation.sop-suspended-pages{color:CanvasText;background:Canvas;border:1px solid CanvasText;box-shadow:none}.sop-foundation.sop-suspended-pages :is(button,input,a):focus-visible{outline:2px solid Highlight}}
-.sop-foundation.sop-suspended-pages:focus-visible,.sop-foundation.sop-suspended-pages :is(button,input,a):focus-visible{outline:2px solid var(--sop-focus,#b8dacb);outline-offset:4px}
+@import "../../../shared/foundation/page-strip.css";
 
-.sop-foundation.sop-suspended-pages[data-sop-paused] *,.sop-foundation.sop-suspended-pages[data-paused=true] *,.sop-foundation.sop-suspended-pages[data-wb-paused=true] *{animation-play-state:paused!important;transition:none!important}
-
-/* Per-part density and material state; real labels and targets remain stable. */
-.sop-foundation.sop-suspended-pages.sop-suspended-pages .ff-pages{gap:6px}
-.sop-foundation.sop-suspended-pages.sop-suspended-pages .ff-pages :is(button,a){position:relative;isolation:isolate;transform:none;background:none;border:0;font-size:13px;min-width:36px;min-height:42px;color:#e3f0eb}
-.sop-foundation.sop-suspended-pages.sop-suspended-pages .ff-pages :is(button,a)::after{content:"";position:absolute;inset:0;background:#446b6d;border:1px solid #a3beba;border-radius:1px;transform:rotate(3deg);transform-origin:50% 0;z-index:-1;pointer-events:none;transition:transform .25s}
-.sop-foundation.sop-suspended-pages.sop-suspended-pages .ff-pages [aria-current=page]{transform:none;background:none;color:#1d3d3d;box-shadow:none;font-weight:700}
-.sop-foundation.sop-suspended-pages.sop-suspended-pages .ff-pages [aria-current=page]::after{transform:rotate(0);background:#bed8cb;border-bottom:4px solid #6c948a}
+/* 吊り下げた札。触れた場所の吊り線が光る。 */
+.sop-foundation.sop-suspended-pages.sop-suspended-pages[data-foundation] {
+  --paper:#12223f; --ink:#ecf4ff; --muted:#b2c8e4; --accent:#8ddaff;
+  --edge:color-mix(in srgb,var(--ink) 20%,var(--paper)); --shade:color-mix(in srgb,var(--ink) 6%,var(--paper)); --wash:color-mix(in srgb,var(--accent) 16%,var(--paper));
+  --ff-base:var(--paper); --ff-ink:var(--ink); --ff-muted:var(--muted); --ff-accent:var(--accent); --ff-line:var(--edge);
+  .ff-heading {font:600 14px/1.4 Arial,sans-serif;letter-spacing:0;margin:0 0 15px}
+  .ff-eyebrow {display:none}
+  width:100%;max-width:var(--width,420px);container-type:inline-size;color:var(--ink);background:var(--paper);border-radius:var(--radius,16px);padding:var(--pad,18px);overflow-wrap:anywhere;
+  --radius:0;--key:2px;--tile:var(--shade);
+  .ff-page-window {border-top:1px solid var(--muted);padding-top:14px}
+  .ff-page-window [data-page]:before {content:"";position:absolute;bottom:100%;height:14px;width:1px;background:var(--edge)}
+  .ff-page-window [data-page]:hover:before,.ff-page-window [aria-current=page]:before {background:var(--accent)}
+  .ff-page-info {display:none}
+  @media(prefers-reduced-motion:reduce){*::before,*::after,* {transition:none!important;animation:none!important}}
+  @media(forced-colors:active){:is([aria-current],[data-selected=true]) {outline:2px solid Highlight;outline-offset:-2px}}
+}

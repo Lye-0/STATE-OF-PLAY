@@ -8,33 +8,33 @@ const config: FoundationConfig = {
   "id": "nixie-trail",
   "kind": "breadcrumbs",
   "variant": "nixie",
-  "label": "あなたが、いまいる場所。",
+  "label": "信号ログ",
   "description": "",
   "defaultValue": null,
   "items": [
     {
       "value": "home",
-      "label": "Home",
+      "label": "NET",
       "href": "#home"
     },
     {
       "value": "library",
-      "label": "Library",
+      "label": "local",
       "href": "#library"
     },
     {
       "value": "objects",
-      "label": "Objects",
+      "label": "host",
       "href": "#objects"
     },
     {
       "value": "materials",
-      "label": "Materials",
+      "label": "RX",
       "href": "#materials"
     },
     {
       "value": "paper",
-      "label": "Paper"
+      "label": "041"
     }
   ]
 };

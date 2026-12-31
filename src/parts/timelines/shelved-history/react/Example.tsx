@@ -1,37 +1,37 @@
 import React, {useState} from 'react';
 import ShelvedHistory, {type ShelvedHistoryProps} from './ShelvedHistory';
 const initial: ShelvedHistoryProps = {
-  "label": "PROJECT HISTORY / サンプル",
+  "label": "図書の移動",
   "defaultExpanded": [
     "review"
   ],
   "items": [
     {
       "id": "idea",
-      "title": "構想をまとめる",
-      "description": "目的と使う場面を整理。小さく試せる形にする。",
+      "title": "返却受付",
+      "description": "返却ポストの本を回収しました。",
       "date": "09.12",
       "dateTime": "2026-09-12",
       "status": "done",
-      "meta": "NOTES / 01"
+      "meta": "棚B4・記録"
     },
     {
       "id": "review",
-      "title": "デザインを確かめる",
-      "description": "画面と操作の両方を確認する。\n見た目だけでなく、使った後の感覚まで。",
+      "title": "書架に配架",
+      "description": "新刊コーナーから一般書架へ移動中。",
       "date": "09.18",
       "dateTime": "2026-09-18",
       "status": "active",
-      "meta": "REVIEW / 02"
+      "meta": "棚B4"
     },
     {
       "id": "release",
-      "title": "次の人へ届ける",
-      "description": "利用例と必要なファイルを揃えて、公開の準備をする。",
+      "title": "貸出再開",
+      "description": "予約順に受取案内をお送りします。",
       "date": "09.24",
       "dateTime": "2026-09-24",
       "status": "pending",
-      "meta": "RELEASE / 03"
+      "meta": "棚B4・予定"
     }
   ]
 };

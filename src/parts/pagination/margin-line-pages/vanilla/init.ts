@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "margin-line-pages",
   "kind": "pagination",
   "variant": "essential",
-  "label": "コレクションをめくる",
+  "label": "図版",
   "description": "",
   "defaultValue": 4,
   "totalPages": 12,

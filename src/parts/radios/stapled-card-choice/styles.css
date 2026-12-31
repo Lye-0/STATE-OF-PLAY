@@ -1,53 +1,9 @@
 @import "../../../shared/foundation/base.css";
-/* 薄い紙の束を、折った綴じ代と連続した金具で挟む単一選択。選択すると綴じ代が濃くなり、本文は静かな紙面に固定する。 */
-
-.sop-foundation.sop-stapled-card-choice.sop-stapled-card-choice{--ff-base:var(--paper);--ff-panel:var(--paper);--ff-ink:var(--ink);--ff-muted:var(--muted);--ff-accent:var(--accent);--ff-accent2:var(--accent);--ff-line:var(--edge);color:var(--ink);color-scheme:light;background:var(--surface);padding:18px;max-width:min(100%,400px);min-width:0;box-sizing:border-box;overflow-wrap:anywhere;text-align:start;container-type:inline-size;contain-intrinsic-inline-size:364px}
-.sop-foundation.sop-stapled-card-choice.sop-stapled-card-choice,.sop-foundation.sop-stapled-card-choice.sop-stapled-card-choice *,.sop-foundation.sop-stapled-card-choice.sop-stapled-card-choice *::before,.sop-foundation.sop-stapled-card-choice.sop-stapled-card-choice *::after{box-sizing:border-box}
-.sop-foundation.sop-stapled-card-choice.sop-stapled-card-choice .ff-choice-set{border:0;padding:0;margin:0;min-width:0}
-.sop-foundation.sop-stapled-card-choice.sop-stapled-card-choice legend{font:14px/1.5 Arial,"Yu Gothic",sans-serif}
-.sop-foundation.sop-stapled-card-choice.sop-stapled-card-choice .ff-choices{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:16px;padding:8px 6px}
-.sop-foundation.sop-stapled-card-choice.sop-stapled-card-choice .ff-choice{position:relative;isolation:isolate;display:flex;align-items:center;gap:10px;min-height:90px;min-width:0;padding:24px 20px;background:transparent;border:0;border-radius:0;box-shadow:none;overflow:visible;transform:none!important;transition:none}
-.sop-foundation.sop-stapled-card-choice.sop-stapled-card-choice .ff-choice[data-selected=true]{background:transparent;border:0;box-shadow:none}
-.sop-foundation.sop-stapled-card-choice.sop-stapled-card-choice .ff-choice::before,.sop-foundation.sop-stapled-card-choice.sop-stapled-card-choice .ff-choice::after{content:"";position:absolute;pointer-events:none;box-sizing:border-box}
-.sop-foundation.sop-stapled-card-choice.sop-stapled-card-choice .ff-choice::before{inset:0;background:var(--paper);z-index:-1}
-.sop-foundation.sop-stapled-card-choice.sop-stapled-card-choice .ff-choice::after{display:none;z-index:-2}
-.sop-foundation.sop-stapled-card-choice.sop-stapled-card-choice .ff-choice-copy{flex:1;min-width:0}
-.sop-foundation.sop-stapled-card-choice.sop-stapled-card-choice .ff-choice-copy strong{font:600 14px/1.5 Arial,"Yu Gothic",sans-serif;overflow-wrap:anywhere}
-.sop-foundation.sop-stapled-card-choice.sop-stapled-card-choice .ff-choice-copy small{font:11px/1.6 Arial,"Yu Gothic",sans-serif;overflow-wrap:anywhere;color:var(--muted)}
-.sop-foundation.sop-stapled-card-choice.sop-stapled-card-choice .ff-choice-icon{border:0;background:none;color:var(--accent);width:28px;height:28px;flex:none}
-.sop-foundation.sop-stapled-card-choice.sop-stapled-card-choice .ff-choice-badge{font:11px/1.5 Consolas,monospace;letter-spacing:0;color:var(--muted);flex:none}
-.sop-foundation.sop-stapled-card-choice.sop-stapled-card-choice .ff-choice-check{position:relative;width:24px;height:24px;flex:none;order:-1;border:2px solid var(--accent);border-radius:50%;background:var(--paper)}
-.sop-foundation.sop-stapled-card-choice.sop-stapled-card-choice .ff-choice-check svg{display:none}
-.sop-foundation.sop-stapled-card-choice.sop-stapled-card-choice .ff-choice-check::after{content:"";position:absolute;inset:5px;background:var(--accent);border-radius:50%;scale:0}
-.sop-foundation.sop-stapled-card-choice.sop-stapled-card-choice .ff-choice[data-selected=true] .ff-choice-check{background:var(--paper);border-color:var(--accent)}
-.sop-foundation.sop-stapled-card-choice.sop-stapled-card-choice .ff-choice[data-selected=true] .ff-choice-check::after{scale:1}
-.sop-foundation.sop-stapled-card-choice.sop-stapled-card-choice .ff-choice[data-selected=true]::before{background:var(--selected)}
-.sop-foundation.sop-stapled-card-choice.sop-stapled-card-choice .ff-choice input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;z-index:3;cursor:pointer}
-.sop-foundation.sop-stapled-card-choice.sop-stapled-card-choice .ff-choice:has(input:focus-visible){outline:2px solid #2878c7;outline-offset:4px}
-.sop-foundation.sop-stapled-card-choice.sop-stapled-card-choice .ff-choice:has(input:disabled){opacity:.55;cursor:not-allowed}
-@container(max-width:300px){.sop-foundation.sop-stapled-card-choice.sop-stapled-card-choice .ff-choice{gap:8px}.sop-foundation.sop-stapled-card-choice.sop-stapled-card-choice .ff-choice-icon,.sop-foundation.sop-stapled-card-choice.sop-stapled-card-choice .ff-choice-badge{display:none}}
-.sop-foundation.sop-stapled-card-choice.sop-stapled-card-choice [hidden]{display:none!important}
-@media(prefers-reduced-motion:reduce){.sop-foundation.sop-stapled-card-choice.sop-stapled-card-choice,.sop-foundation.sop-stapled-card-choice.sop-stapled-card-choice *,.sop-foundation.sop-stapled-card-choice.sop-stapled-card-choice *::before,.sop-foundation.sop-stapled-card-choice.sop-stapled-card-choice *::after{animation:none!important;transition:none!important}}
-@media(forced-colors:active){.sop-foundation.sop-stapled-card-choice.sop-stapled-card-choice{--paper:Canvas;--selected:Canvas;--ink:CanvasText;--muted:CanvasText;--accent:Highlight;--ff-ink:CanvasText;--ff-muted:CanvasText;--ff-base:Canvas;--ff-panel:Canvas;color:CanvasText;background:Canvas}.sop-foundation.sop-stapled-card-choice.sop-stapled-card-choice .ff-choice::before,.sop-foundation.sop-stapled-card-choice.sop-stapled-card-choice .ff-choice::after,.sop-foundation.sop-stapled-card-choice.sop-stapled-card-choice .ff-choices::before,.sop-foundation.sop-stapled-card-choice.sop-stapled-card-choice .ff-choices::after,.sop-foundation.sop-stapled-card-choice.sop-stapled-card-choice .ff-choice-check{display:none!important}.sop-foundation.sop-stapled-card-choice.sop-stapled-card-choice .ff-choice,.sop-foundation.sop-stapled-card-choice.sop-stapled-card-choice .ff-choice[data-selected=true]{background:Canvas!important;color:CanvasText;border:1px solid ButtonText!important;padding:22px!important;margin-inline:0!important}.sop-foundation.sop-stapled-card-choice.sop-stapled-card-choice .ff-choice input{position:relative;inset:auto;width:24px;height:24px;opacity:1;appearance:auto;order:-1;flex:none}.sop-foundation.sop-stapled-card-choice.sop-stapled-card-choice .ff-choice-badge{position:static!important;color:CanvasText}.sop-foundation.sop-stapled-card-choice.sop-stapled-card-choice .ff-choice-icon{color:CanvasText}}
-
-.sop-foundation.sop-stapled-card-choice.sop-stapled-card-choice{--surface:#ece2d6;--paper:#f9f0df;--selected:#fff4dd;--ink:#73584b;--muted:#6c5c4d;--accent:#af795f;--edge:#c9b199}
-.sop-foundation.sop-stapled-card-choice.sop-stapled-card-choice .ff-choices{gap:22px;padding-block:10px}
-.sop-foundation.sop-stapled-card-choice.sop-stapled-card-choice .ff-choice{padding:32px 24px 26px}
-.sop-foundation.sop-stapled-card-choice.sop-stapled-card-choice .ff-choice::before{inset:12px 0 0 10px;border-block:1px solid #d9c2a1;box-shadow:-5px -5px #d8c6af,-10px -10px #efe2ca}
-.sop-foundation.sop-stapled-card-choice.sop-stapled-card-choice .ff-choice::after{display:block;inset-inline-start:18px;top:0;width:26px;height:24px;border-top:4px solid #a59b86;border-inline:3px solid #a59b86;border-radius:4px 4px 0 0;background:none;z-index:0}
-.sop-foundation.sop-stapled-card-choice.sop-stapled-card-choice .ff-choice[data-selected=true]::after{border-color:#9c7c64}
-.sop-foundation.sop-stapled-card-choice.sop-stapled-card-choice:dir(rtl) .ff-choice::before{left:0;right:10px;box-shadow:5px -5px #d8c6af,10px -10px #efe2ca}
-@container(max-width:300px){.sop-foundation.sop-stapled-card-choice.sop-stapled-card-choice .ff-choice{padding-inline:20px}}
-
-/* A folded binding margin clamps a thin stack, rather than a staple on a flat card. */
-.sop-foundation.sop-stapled-card-choice.sop-stapled-card-choice{--surface:#e4e8eb;--paper:#f5f4ec;--selected:#fffef5;--ink:#3e4c57;--muted:#596873;--accent:#566f82;--edge:#a6b5be}
-.sop-foundation.sop-stapled-card-choice.sop-stapled-card-choice .ff-choices{gap:20px;padding:9px 3px 5px 9px}
-.sop-foundation.sop-stapled-card-choice.sop-stapled-card-choice .ff-choice{padding:22px 18px 22px 40px}
-.sop-foundation.sop-stapled-card-choice.sop-stapled-card-choice .ff-choice::before{inset:0;background:linear-gradient(90deg,#9aadb9 0 20px,#cbd5d8 20px 24px,var(--paper) 24px);border:0;box-shadow:-3px -3px #d5dfe1,-6px -6px #b6c5cc}
-.sop-foundation.sop-stapled-card-choice.sop-stapled-card-choice .ff-choice[data-selected=true]::before{background:linear-gradient(90deg,#627f92 0 20px,#aebfc6 20px 24px,var(--selected) 24px)}
-.sop-foundation.sop-stapled-card-choice.sop-stapled-card-choice .ff-choice::after{inset:20px auto 20px 11px;width:19px;height:auto;border:0;border-block:4px solid #e1e5df;border-inline-start:3px solid #718995;border-radius:2px 0 0 2px;background:none}
-.sop-foundation.sop-stapled-card-choice.sop-stapled-card-choice .ff-choice[data-selected=true]::after{border-color:#eef1e9;border-inline-start-color:#526f81}
-.sop-foundation.sop-stapled-card-choice.sop-stapled-card-choice:dir(rtl) .ff-choice::before{inset:0;transform:scaleX(-1);box-shadow:-3px -3px #d5dfe1,-6px -6px #b6c5cc}
-.sop-foundation.sop-stapled-card-choice.sop-stapled-card-choice:dir(rtl) .ff-choice::after{left:auto;right:11px;transform:scaleX(-1)}
-@container(max-width:300px){.sop-foundation.sop-stapled-card-choice.sop-stapled-card-choice .ff-choice{padding-inline:36px 14px}}
-
+@import "../../../shared/foundation/choice-sheet.css";
+/* 紙束を留める銀の針が傾く */
+.sop-foundation.sop-stapled-card-choice{--ff-ink:#1e2327;--ff-muted:#55595b;--ff-accent:#263233;--ff-line:color-mix(in srgb,#1e2327 23%,#eeeeea);--ff-radius:1px;--ff-base:#eeeeea;--ff-panel:#eeeeea}
+.sop-foundation.sop-stapled-card-choice .ff-choice{padding-left:42px}
+.sop-foundation.sop-stapled-card-choice .ff-choice::before{inset:16px auto auto 12px;width:18px;height:4px;background:linear-gradient(#555,#ddd,#555);opacity:.6;transform:rotate(-40deg)}
+.sop-foundation.sop-stapled-card-choice .ff-choice-copy strong{font:18px serif}
+@media(prefers-reduced-motion:reduce){.sop-foundation.sop-stapled-card-choice *,.sop-foundation.sop-stapled-card-choice *::before,.sop-foundation.sop-stapled-card-choice *::after{transition:none!important;animation:none!important}}
+@media(forced-colors:active){.sop-foundation.sop-stapled-card-choice :focus-visible{outline:2px solid Highlight}}

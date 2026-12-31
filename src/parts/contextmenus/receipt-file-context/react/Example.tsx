@@ -1,35 +1,33 @@
 import React, {useState} from 'react';
 import ReceiptFileContext, {type ReceiptFileContextProps} from './ReceiptFileContext';
 const initial: ReceiptFileContextProps = {
-  "label": "ドキュメントの操作",
-  "targetLabel": "Project notes",
-  "targetDescription": "右クリック、Shift F10、または …",
+  "label": "領収書の操作",
+  "targetLabel": "Order 042",
+  "targetDescription": "印刷費の領収書",
   "items": [
     {
       "id": "open",
-      "label": "開く",
-      "icon": "file",
-      "shortcut": "Enter"
+      "label": "領収書を開く",
+      "icon": "file"
     },
     {
       "id": "copy",
-      "label": "複製",
-      "icon": "copy",
-      "shortcut": "Ctrl D"
+      "label": "控えを複製",
+      "icon": "copy"
     },
     {
       "id": "move",
-      "label": "移動先を選ぶ",
-      "icon": "folder",
+      "label": "仕分け",
+      "icon": "grid",
       "children": [
         {
           "id": "folder-work",
-          "label": "作業フォルダー",
+          "label": "印刷費",
           "icon": "folder"
         },
         {
           "id": "folder-archive",
-          "label": "アーカイブ",
+          "label": "消耗品費",
           "icon": "folder"
         }
       ]
@@ -41,14 +39,9 @@ const initial: ReceiptFileContextProps = {
     },
     {
       "id": "pin",
-      "label": "ピン留め",
+      "label": "精算済み",
       "kind": "checkbox",
       "checked": true
-    },
-    {
-      "id": "notify",
-      "label": "更新を通知",
-      "kind": "checkbox"
     },
     {
       "id": "sep-b",
@@ -60,13 +53,6 @@ const initial: ReceiptFileContextProps = {
       "label": "削除",
       "icon": "trash",
       "danger": true
-    },
-    {
-      "id": "share",
-      "label": "共有リンクを作成",
-      "description": "管理者のみ",
-      "disabled": true,
-      "icon": "arrow"
     }
   ]
 };

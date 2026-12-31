@@ -1,15 +1,15 @@
 import React, {useState} from 'react';
 import WarmStudioColor from './WarmStudioColor';
 const initial = {
-  "label": "Color study",
-  "defaultValue": "#A5BCE0",
+  "label": "室内照明",
+  "defaultValue": "#FFBD3C",
   "palette": [
-    "#A5BCE0",
-    "#BCACCF",
-    "#E0B494",
-    "#B8CCAE",
-    "#E5DBBF",
-    "#26394B"
+    "#FFBD3C",
+    "#FFE8AC",
+    "#8EAB6C",
+    "#327A66",
+    "#112722",
+    "#FF5227"
   ]
 };
-export default function Example() {const [value,setValue]=useState('#A5BCE0');return <WarmStudioColor {...initial} value={value} onValueChange={setValue} />;}
+export default function Example() {const [value,setValue]=useState('#FFBD3C');return <WarmStudioColor {...initial} value={value} onValueChange={setValue} />;}

@@ -1,6 +1,6 @@
 # Soft Notice
 
-notify({title, description, tone, duration, actionLabel, onAction})から実際の結果を通知します。架空の保存処理はありません。
+横長の丸い操作面で返信を促す。
 
 ## 組み込み
 

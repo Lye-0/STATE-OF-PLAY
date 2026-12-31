@@ -8,38 +8,38 @@ const config: FoundationConfig = {
   "id": "console-route-trail",
   "kind": "breadcrumbs",
   "variant": "essential",
-  "label": "あなたが、いまいる場所。",
+  "label": "作業ディレクトリ",
   "description": "",
   "defaultValue": null,
   "items": [
     {
       "value": "home",
-      "label": "Home",
+      "label": "root",
       "href": "#home"
     },
     {
       "value": "library",
-      "label": "Library",
+      "label": "etc",
       "href": "#library"
     },
     {
       "value": "objects",
-      "label": "Objects",
+      "label": "lib",
       "href": "#objects"
     },
     {
       "value": "materials",
-      "label": "Materials",
+      "label": "bin",
       "href": "#materials"
     },
     {
       "value": "paper",
-      "label": "Paper"
+      "label": "tools"
     }
   ]
 };
 export type ConsoleRouteTrailProps = FoundationProps;
-/** 短い経路キーを細いコンソール溝へ収め、現在地を一つの表示窓として示すパンくず。 */
+/** プロンプトに続く等幅の経路。現在位置の末尾にカーソルが立つ。 */
 export default forwardRef<HTMLDivElement, ConsoleRouteTrailProps>(function ConsoleRouteTrail(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBreadcrumbs} mountContent={mountBreadcrumbs}/>;
 });

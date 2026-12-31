@@ -1,37 +1,37 @@
 import React, {useState} from 'react';
 import WarmJournalTimeline, {type WarmJournalTimelineProps} from './WarmJournalTimeline';
 const initial: WarmJournalTimelineProps = {
-  "label": "PROJECT HISTORY / サンプル",
+  "label": "焙煎日誌",
   "defaultExpanded": [
     "review"
   ],
   "items": [
     {
       "id": "idea",
-      "title": "構想をまとめる",
-      "description": "目的と使う場面を整理。小さく試せる形にする。",
-      "date": "09.12",
-      "dateTime": "2026-09-12",
+      "title": "生豆を選別",
+      "description": "粒の大きさをそろえて釜に投入。",
+      "date": "09:05",
+      "dateTime": "09:05",
       "status": "done",
-      "meta": "NOTES / 01"
+      "meta": "ブラジル・記録"
     },
     {
       "id": "review",
-      "title": "デザインを確かめる",
-      "description": "画面と操作の両方を確認する。\n見た目だけでなく、使った後の感覚まで。",
-      "date": "09.18",
-      "dateTime": "2026-09-18",
+      "title": "中煎り",
+      "description": "ナッツのような香りが立ち始める。",
+      "date": "09:32",
+      "dateTime": "09:32",
       "status": "active",
-      "meta": "REVIEW / 02"
+      "meta": "ブラジル"
     },
     {
       "id": "release",
-      "title": "次の人へ届ける",
-      "description": "利用例と必要なファイルを揃えて、公開の準備をする。",
-      "date": "09.24",
-      "dateTime": "2026-09-24",
+      "title": "試飲",
+      "description": "冷却後に少量を挽いて香りを確かめる。",
+      "date": "10:18",
+      "dateTime": "10:18",
       "status": "pending",
-      "meta": "RELEASE / 03"
+      "meta": "ブラジル・予定"
     }
   ]
 };

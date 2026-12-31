@@ -1,5 +1,5 @@
 # Underline Link — 再現と組み込みの仕様
-ホバーで文字の下に線が伸びる、静かなテキスト。
+下線と次の行先の距離を短くする。
 意図はタイプB（実用重視。寸法・可読性・低い演出量を維持。）です。ギャラリーのカードではなく、このパーツ単体を実装してください。
 
 ## 正本の構造と外観
@@ -14,8 +14,14 @@ markup.htmlおよびReact実装の.sop-link内の順序を保ちます。固有�
 
 ## 固有スキンの数値（参照CSS）
 ```css
+@import "../../../shared/navigation-link-base.css";
+/* Underline Link — B. ホバーで文字の下に線が伸びる、静かなテキスト。 */
+
 .sop-link.sop-underline-link{color:#d3dfce;font-size:14px;gap:12px;}
 .sop-link.sop-underline-link .sop-link-label{background:linear-gradient(currentColor,currentColor) left bottom/25% 1px no-repeat;padding-bottom:5px;transition:background-size .3s;}
 .sop-link.sop-underline-link:hover .sop-link-label,.sop-link.sop-underline-link:focus-visible .sop-link-label{background-size:100% 1px;}
 .sop-link.sop-underline-link .sop-link-icon{width:18px;height:18px;}
+
+/* 下線と次の行先の距離を短くする */
+.sop-link.sop-underline-link { gap:12px;min-height:44px;color:#dee6e0 }
 ```

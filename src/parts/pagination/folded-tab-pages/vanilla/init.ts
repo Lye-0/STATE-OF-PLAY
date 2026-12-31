@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "folded-tab-pages",
   "kind": "pagination",
   "variant": "essential",
-  "label": "コレクションをめくる",
+  "label": "製本見本",
   "description": "",
   "defaultValue": 4,
   "totalPages": 12,

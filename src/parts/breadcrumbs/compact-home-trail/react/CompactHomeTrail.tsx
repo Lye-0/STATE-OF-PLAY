@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "compact-home-trail",
   "kind": "breadcrumbs",
   "variant": "essential",
-  "label": "あなたが、いまいる場所。",
+  "label": "ファイル",
   "description": "",
   "defaultValue": null,
   "items": [
@@ -19,27 +19,27 @@ const config: FoundationConfig = {
     },
     {
       "value": "library",
-      "label": "Library",
+      "label": "user",
       "href": "#library"
     },
     {
       "value": "objects",
-      "label": "Objects",
+      "label": "work",
       "href": "#objects"
     },
     {
       "value": "materials",
-      "label": "Materials",
+      "label": "仕事",
       "href": "#materials"
     },
     {
       "value": "paper",
-      "label": "Paper"
+      "label": "契約"
     }
   ]
 };
 export type CompactHomeTrailProps = FoundationProps;
-/** Compact Home Trail: Bタイプ。元の外観と、ネイティブ操作を保つ独立したDOM領域。 */
+/** ホームを起点に短い階層を一行でたどる。 */
 export default forwardRef<HTMLDivElement, CompactHomeTrailProps>(function CompactHomeTrail(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBreadcrumbs} mountContent={mountBreadcrumbs}/>;
 });

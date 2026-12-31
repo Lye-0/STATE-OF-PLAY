@@ -1,5 +1,9 @@
-@import '../../../shared/selection-base.css';
-/* Underline Segments: 細い線が現在値を示す、装飾の少ないスイッチ。 */
-.sop-underline-segments{--choice-base:transparent;--choice-line:#3f4944;--choice-marker:transparent;--choice-on:#d4e9db;--choice-accent:#c0dbb5;--choice-radius:0px;}
-.sop-underline-segments > .sop-choice-list{border-width:0 0 1px;gap:4px;padding:0;overflow-x:auto}.sop-underline-segments > .sop-choice-list > .sop-choice-marker{box-shadow:inset 0 -2px var(--choice-accent);border-radius:0}.sop-underline-segments > .sop-choice-list > .sop-choice-item{min-height:47px;border-radius:0}.sop-underline-segments > .sop-choice-list > .sop-choice-item .sop-choice-icon, .sop-underline-segments > .sop-choice-list > .sop-choice-item .sop-choice-dot{display:none}.sop-underline-segments > .sop-choice-panels > .sop-choice-panel{border:0;border-radius:0;background:transparent;padding-inline:4px}
-
+@import "../../../shared/selection-base.css";
+@import "../../../shared/selection-press.css";
+/* 極細の目盛りを拡大率に合わせる */
+.sop-choice.sop-underline-segments[data-edition][data-orientation]{--choice-base:#19191c;--choice-ink:#f8f8fa;--choice-muted:#bfbfc5;--choice-accent:#e1d7ff;--choice-on:#f8f8fa;--choice-line:color-mix(in srgb,var(--choice-ink) 24%,var(--choice-base));--choice-radius:2px;}
+.sop-choice.sop-underline-segments[data-edition][data-orientation]{--seat-fill:transparent;--key:46px}
+.sop-choice.sop-underline-segments[data-edition][data-orientation] .sop-choice-marker::after{height:2px;inset:auto 18% 1px}
+.sop-choice.sop-underline-segments[data-edition][data-orientation]>.sop-choice-list{border:none}
+@media(prefers-reduced-motion:reduce){.sop-choice.sop-underline-segments[data-edition][data-orientation] .sop-choice-marker{transition:none}}
+@media(forced-colors:active){.sop-choice.sop-underline-segments[data-edition][data-orientation] [data-selected=true]{outline:2px solid Highlight;outline-offset:-2px}}

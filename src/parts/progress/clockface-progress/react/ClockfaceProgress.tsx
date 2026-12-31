@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "clockface-progress",
   "kind": "progress",
   "variant": "essential",
-  "label": "ここまでの歩みを。",
+  "label": "集中タイマー",
   "description": "",
   "defaultValue": 72,
   "min": 0,

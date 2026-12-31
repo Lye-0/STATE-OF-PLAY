@@ -8,36 +8,36 @@ const config: FoundationConfig = {
   "id": "inset-choice",
   "kind": "radios",
   "variant": "inset",
-  "label": "あなたの制作モード",
+  "label": "画像の表示",
   "description": "",
   "defaultValue": "cloud",
   "required": true,
   "items": [
     {
       "value": "local",
-      "label": "Local",
-      "description": "手元の環境で、静かに。",
+      "label": "Fit",
+      "description": "全体を表示",
       "badge": "01",
       "icon": "file"
     },
     {
       "value": "cloud",
-      "label": "Cloud",
-      "description": "どこからでも、つながる。",
+      "label": "Fill",
+      "description": "枠を埋める",
       "badge": "02",
       "icon": "spark"
     },
     {
       "value": "hybrid",
-      "label": "Hybrid",
-      "description": "両方のよさを、ひとつに。",
+      "label": "Actual",
+      "description": "原寸大",
       "badge": "03",
       "icon": "home"
     }
   ]
 };
 export type InsetChoiceProps = FoundationProps;
-/** Inset Choice: Bタイプ。元の外観と、ネイティブ操作を保つ独立したDOM領域。 */
+/** 画面への収まり方を三つの枠で比較。 */
 export default forwardRef<HTMLDivElement, InsetChoiceProps>(function InsetChoice(props, ref) {
-  return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderRadio} mountContent={mountRadio}/>;
+  return <FoundationWidget {...props} data-sheet="" ref={ref} config={config} renderContent={renderRadio} mountContent={mountRadio}/>;
 });

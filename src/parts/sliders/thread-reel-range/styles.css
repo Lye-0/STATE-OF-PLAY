@@ -1,37 +1,10 @@
 @import "../../../shared/foundation/base.css";
-/* 二つの厚いフランジと、間に巻かれた糸の胴を持つリールのスライダー。二重円の普通のつまみをやめ、52px高の巻き胴の輪郭を実際に絞り、一本の張った糸が巻き端と右の小さい糸口へ接する。nativeの値と固定の読む面を保つ。 */
-
-.sop-foundation.sop-thread-reel-range.sop-thread-reel-range{--ff-base:var(--surface);--ff-panel:var(--paper);--ff-ink:var(--ink);--ff-muted:var(--muted);--ff-accent:var(--accent);--ff-accent2:var(--accent);--ff-line:var(--edge);--ff-radius:0px;color:var(--ink);color-scheme:light;max-width:min(100%,380px);min-width:0;padding:22px;background:var(--surface);border:0;box-shadow:none;box-sizing:border-box;overflow-wrap:anywhere}
-.sop-foundation.sop-thread-reel-range.sop-thread-reel-range,.sop-foundation.sop-thread-reel-range.sop-thread-reel-range *,.sop-foundation.sop-thread-reel-range.sop-thread-reel-range *::before,.sop-foundation.sop-thread-reel-range.sop-thread-reel-range *::after{box-sizing:border-box}
-.sop-foundation.sop-thread-reel-range.sop-thread-reel-range .ff-heading{font:14px/1.5 Arial,"Yu Gothic",sans-serif}
-.sop-foundation.sop-thread-reel-range.sop-thread-reel-range .ff-eyebrow{display:none}
-.sop-foundation.sop-thread-reel-range.sop-thread-reel-range .ff-reading{font:46px/1.3 ui-monospace,monospace;margin:18px 0;color:var(--ink)}
-.sop-foundation.sop-thread-reel-range.sop-thread-reel-range .ff-reading small{font-size:12px}
-.sop-foundation.sop-thread-reel-range.sop-thread-reel-range .ff-slider{height:72px;margin:5px 0 12px}
-.sop-foundation.sop-thread-reel-range.sop-thread-reel-range .ff-rail{left:calc(var(--renewal-thumb-width)/2);right:calc(var(--renewal-thumb-width)/2);top:33px;height:6px;background:var(--edge);border:0;border-radius:0;box-shadow:none;overflow:visible}
-.sop-foundation.sop-thread-reel-range.sop-thread-reel-range .ff-fill{background:var(--accent);border-radius:0;box-shadow:none}
-.sop-foundation.sop-thread-reel-range.sop-thread-reel-range .ff-ticks{display:none}
-.sop-foundation.sop-thread-reel-range.sop-thread-reel-range .ff-rail::before,.sop-foundation.sop-thread-reel-range.sop-thread-reel-range .ff-rail::after{position:absolute;pointer-events:none;content:"";display:none}
-.sop-foundation.sop-thread-reel-range.sop-thread-reel-range [data-range]{height:72px;background:transparent;border:0}
-.sop-foundation.sop-thread-reel-range.sop-thread-reel-range [data-range]::-webkit-slider-thumb{width:var(--renewal-thumb-width);height:44px;margin-top:-14px;border:0;box-shadow:none;background:var(--paper);border-radius:0;transition:none}
-.sop-foundation.sop-thread-reel-range.sop-thread-reel-range [data-range]:active::-webkit-slider-thumb{box-shadow:none}
-.sop-foundation.sop-thread-reel-range.sop-thread-reel-range [data-range]::-moz-range-thumb{width:var(--renewal-thumb-width);height:44px;border:0;box-shadow:none;background:var(--paper);border-radius:0;transition:none}
-.sop-foundation.sop-thread-reel-range.sop-thread-reel-range .ff-scale{font:11px/1.5 Consolas,monospace;color:var(--muted);gap:8px;letter-spacing:0;flex-wrap:wrap}
-.sop-foundation.sop-thread-reel-range.sop-thread-reel-range .ff-scale [data-step]{opacity:1}
-.sop-foundation.sop-thread-reel-range.sop-thread-reel-range:dir(rtl) .ff-fill{left:calc(100% - var(--ff-end,62%));right:var(--ff-start,0%)}
-.sop-foundation.sop-thread-reel-range.sop-thread-reel-range [hidden]{display:none!important}
-.sop-foundation.sop-thread-reel-range.sop-thread-reel-range [data-range]:focus-visible{outline:2px solid #2878c7;outline-offset:4px}
-@media(prefers-reduced-motion:reduce){.sop-foundation.sop-thread-reel-range.sop-thread-reel-range,.sop-foundation.sop-thread-reel-range.sop-thread-reel-range *{transition:none!important;animation:none!important}}
-@media(forced-colors:active){.sop-foundation.sop-thread-reel-range.sop-thread-reel-range{--surface:Canvas;--paper:Canvas;--ink:CanvasText;--muted:CanvasText;--accent:Highlight;--edge:ButtonText;background:Canvas;color:CanvasText}.sop-foundation.sop-thread-reel-range.sop-thread-reel-range .ff-reading,.sop-foundation.sop-thread-reel-range.sop-thread-reel-range .ff-heading,.sop-foundation.sop-thread-reel-range.sop-thread-reel-range .ff-scale{color:CanvasText}.sop-foundation.sop-thread-reel-range.sop-thread-reel-range .ff-rail{background:ButtonText}.sop-foundation.sop-thread-reel-range.sop-thread-reel-range .ff-fill{background:Highlight}.sop-foundation.sop-thread-reel-range.sop-thread-reel-range .ff-rail::before,.sop-foundation.sop-thread-reel-range.sop-thread-reel-range .ff-rail::after{display:none!important}.sop-foundation.sop-thread-reel-range.sop-thread-reel-range [data-range]{appearance:auto;background:transparent}.sop-foundation.sop-thread-reel-range.sop-thread-reel-range [data-range]::-webkit-slider-thumb{clip-path:none}.sop-foundation.sop-thread-reel-range.sop-thread-reel-range [data-range]::-moz-range-thumb{clip-path:none}}
-
-.sop-foundation.sop-thread-reel-range.sop-thread-reel-range{--surface:#f1dfd7;--paper:#edc9bd;--ink:#60434d;--muted:#92737b;--accent:#a05a65;--edge:#d2adb0;--renewal-thumb-width:40px}
-.sop-foundation.sop-thread-reel-range.sop-thread-reel-range .ff-rail{height:2px;top:35px;background:#c19a9f}
-.sop-foundation.sop-thread-reel-range.sop-thread-reel-range .ff-fill{background:#9b5864}
-.sop-foundation.sop-thread-reel-range.sop-thread-reel-range .ff-rail::after{display:block;right:-10px;top:-5px;width:10px;height:12px;border:2px solid #b48b92;border-radius:50%;background:var(--surface)}
-
-.sop-foundation.sop-thread-reel-range.sop-thread-reel-range [data-range]::-webkit-slider-thumb{height:52px;margin-top:-18px;border-radius:7px;clip-path:polygon(0 0,100% 0,100% 10px,calc(100% - 7px) 13px,calc(100% - 7px) 39px,100% 42px,100% 100%,0 100%,0 42px,7px 39px,7px 13px,0 10px);background:radial-gradient(ellipse 20px 5px at 50% 5px,#ead7c9 90%,transparent 95%),radial-gradient(ellipse 20px 5px at 50% 47px,#ad7480 90%,transparent 95%),linear-gradient(#97606f 0 10px,transparent 10px 42px,#97606f 42px),repeating-linear-gradient(#d8aa9f 0 3px,#bd817d 3px 4px);}
-.sop-foundation.sop-thread-reel-range.sop-thread-reel-range [data-range]::-moz-range-thumb{height:52px;border-radius:7px;clip-path:polygon(0 0,100% 0,100% 10px,calc(100% - 7px) 13px,calc(100% - 7px) 39px,100% 42px,100% 100%,0 100%,0 42px,7px 39px,7px 13px,0 10px);background:radial-gradient(ellipse 20px 5px at 50% 5px,#ead7c9 90%,transparent 95%),radial-gradient(ellipse 20px 5px at 50% 47px,#ad7480 90%,transparent 95%),linear-gradient(#97606f 0 10px,transparent 10px 42px,#97606f 42px),repeating-linear-gradient(#d8aa9f 0 3px,#bd817d 3px 4px);}
-
-@media(forced-colors:active){.sop-foundation.sop-thread-reel-range.sop-thread-reel-range [data-range]::-webkit-slider-thumb{clip-path:none;background:ButtonFace;border-color:ButtonText}.sop-foundation.sop-thread-reel-range.sop-thread-reel-range [data-range]::-moz-range-thumb{clip-path:none;background:ButtonFace;border-color:ButtonText}}
-
-@media(forced-colors:active){.sop-foundation.sop-thread-reel-range.sop-thread-reel-range [data-range]::-webkit-slider-thumb{all:revert;margin-top:0}.sop-foundation.sop-thread-reel-range.sop-thread-reel-range [data-range]::-moz-range-thumb{all:revert;margin:0}}
+@import "../../../shared/foundation/instrument.css";
+/* 巻き取られた糸だけが密な束を作る */
+.sop-foundation[data-foundation=sliders].sop-thread-reel-range{color-scheme:light;--error:#ae1624;--warning:#864600;--ff-panel:#f7f3e9;--ff-ink:#22241f;--ff-muted:#545949;--ff-accent:#b74524;--ff-line:color-mix(in srgb,var(--ff-ink) 18%,var(--ff-panel));--ff-radius:14px}
+.sop-foundation[data-foundation=sliders].sop-thread-reel-range{--score:reel;--depth:94px;--track:2px;--length:46px;--stroke:4px;--round:2px}
+.sop-foundation[data-foundation=sliders].sop-thread-reel-range .ff-score i{transform:scaleY(calc(.15 + .28*var(--near)))}
+.sop-foundation[data-foundation=sliders].sop-thread-reel-range .ff-score i.on{transform:scaleY(calc(1 + .15*var(--wave))) rotate(6deg)}
+.sop-foundation[data-foundation=sliders].sop-thread-reel-range .ff-heading{font-family:serif}
+@media(prefers-reduced-motion:reduce){.sop-foundation[data-foundation=sliders].sop-thread-reel-range *{transition:none;animation:none}}
+@media(forced-colors:active){.sop-foundation[data-foundation=sliders].sop-thread-reel-range button{border:1px solid ButtonText}}

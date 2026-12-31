@@ -4,33 +4,33 @@ const config: FoundationConfig = {
   "id": "aurora-trail",
   "kind": "breadcrumbs",
   "variant": "aurora",
-  "label": "あなたが、いまいる場所。",
+  "label": "水面のルート",
   "description": "",
   "defaultValue": null,
   "items": [
     {
       "value": "home",
-      "label": "Home",
+      "label": "Tide",
       "href": "#home"
     },
     {
       "value": "library",
-      "label": "Library",
+      "label": "海域",
       "href": "#library"
     },
     {
       "value": "objects",
-      "label": "Objects",
+      "label": "日本",
       "href": "#objects"
     },
     {
       "value": "materials",
-      "label": "Materials",
+      "label": "海岸",
       "href": "#materials"
     },
     {
       "value": "paper",
-      "label": "Paper"
+      "label": "凪"
     }
   ]
 };

@@ -1,7 +1,7 @@
 import React, {useState} from 'react';
 import KeycapRating from './KeycapRating';
 const initial = {
-  "label": "この体験を評価する",
+  "label": "押し心地",
   "defaultValue": 3,
   "max": 5,
   "clearable": true

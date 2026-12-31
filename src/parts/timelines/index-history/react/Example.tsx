@@ -1,37 +1,37 @@
 import React, {useState} from 'react';
 import IndexHistory, {type IndexHistoryProps} from './IndexHistory';
 const initial: IndexHistoryProps = {
-  "label": "PROJECT HISTORY / サンプル",
+  "label": "研究索引",
   "defaultExpanded": [
     "review"
   ],
   "items": [
     {
       "id": "idea",
-      "title": "構想をまとめる",
-      "description": "目的と使う場面を整理。小さく試せる形にする。",
+      "title": "文献収集",
+      "description": "同じ調査区の過去十年分を収集。",
       "date": "09.12",
       "dateTime": "2026-09-12",
       "status": "done",
-      "meta": "NOTES / 01"
+      "meta": "植物学・記録"
     },
     {
       "id": "review",
-      "title": "デザインを確かめる",
-      "description": "画面と操作の両方を確認する。\n見た目だけでなく、使った後の感覚まで。",
+      "title": "標本を分類",
+      "description": "海岸で採集した種子を産地ごとに整理。",
       "date": "09.18",
       "dateTime": "2026-09-18",
       "status": "active",
-      "meta": "REVIEW / 02"
+      "meta": "植物学"
     },
     {
       "id": "release",
-      "title": "次の人へ届ける",
-      "description": "利用例と必要なファイルを揃えて、公開の準備をする。",
+      "title": "図版を添付",
+      "description": "縮尺をそろえて断面写真を掲載します。",
       "date": "09.24",
       "dateTime": "2026-09-24",
       "status": "pending",
-      "meta": "RELEASE / 03"
+      "meta": "植物学・予定"
     }
   ]
 };

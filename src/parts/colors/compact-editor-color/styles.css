@@ -1,13 +1,34 @@
 @import "../../../shared/signature/color.css";
-/* Compact Editor Color — 編集画面向けの小さな色選択。 */
-.sop-sig.sop-compact-editor-color {--sg-bg:#f3f7fa;--sg-ink:#293c50;--sg-muted:#40576b;--sg-a:#355a7c;--sg-line:#a7bacb;--sg-soft:#dce5ec;--sg-radius:6px;background:#f3f7fa;color-scheme:light;border-radius:5px}.sop-sig.sop-compact-editor-color .sg-art{pointer-events:none}.sop-sig.sop-compact-editor-color .sg-color-panel{padding:12px;border-radius:4px}.sop-sig.sop-compact-editor-color .sg-color-sv{height:100px;border-radius:3px}.sop-sig.sop-compact-editor-color .sg-color-workspace{min-height:100px;margin-bottom:10px}.sop-sig.sop-compact-editor-color .sg-color-heading{margin-bottom:10px}
-.sop-sig.sop-compact-editor-color{max-width:100%}.sop-sig.sop-compact-editor-color,.sop-sig.sop-compact-editor-color *{box-sizing:border-box}.sop-sig.sop-compact-editor-color :is(button,input,textarea,a){min-width:0}
-.sop-sig.sop-compact-editor-color:focus-visible,.sop-sig.sop-compact-editor-color :is(button,input,textarea,a,[tabindex]):focus-visible{outline:2px solid var(--sop-focus,#719ad4);outline-offset:3px}
-@media(prefers-reduced-motion:reduce){.sop-sig.sop-compact-editor-color,.sop-sig.sop-compact-editor-color *,.sop-sig.sop-compact-editor-color::before,.sop-sig.sop-compact-editor-color::after,.sop-sig.sop-compact-editor-color *::before,.sop-sig.sop-compact-editor-color *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-.sop-sig.sop-compact-editor-color[data-sop-paused] *,.sop-sig.sop-compact-editor-color[data-paused=true] *,.sop-sig.sop-compact-editor-color[data-motion-running=false] *,.sop-sig.sop-compact-editor-color[data-wb-paused=true] *{animation-play-state:paused!important}
-@media(forced-colors:active){.sop-sig.sop-compact-editor-color{color:CanvasText;background:Canvas;border:1px solid CanvasText;box-shadow:none}.sop-sig.sop-compact-editor-color :is(button,input,textarea,select,a){color:ButtonText;border-color:ButtonText;box-shadow:none}}
-/* Style review refinement */
-/* 色見本の強い光沢とぼかし影をなくし、実際の選択色を薄い輪郭で見せる。 */
-.sop-sig.sop-compact-editor-color.sop-compact-editor-color .sg-color-swatch{box-shadow:none;border:1px solid var(--sg-line)}.sop-sig.sop-compact-editor-color.sop-compact-editor-color .sg-color-swatch i{display:none}
 
-@media(forced-colors:active){.sop-sig.sop-compact-editor-color.sop-compact-editor-color{--paper:Canvas;--ink:CanvasText;--muted:CanvasText;--accent:Highlight;--edge:ButtonText;--ff-ink:CanvasText;--ff-muted:CanvasText;--sg-bg:Canvas;--sg-ink:CanvasText;--sg-muted:CanvasText;--sg-a:Highlight;--wb-bg:Canvas;--wb-ink:CanvasText;--wb-muted:CanvasText;--wb-accent:Highlight;color:CanvasText;background:Canvas;border-color:ButtonText;box-shadow:none}.sop-sig.sop-compact-editor-color.sop-compact-editor-color :is(button,input,textarea,select,a){color:ButtonText;border-color:ButtonText;box-shadow:none}.sop-sig.sop-compact-editor-color.sop-compact-editor-color :is(button,input,textarea,select,a):focus-visible{outline-color:Highlight}.sop-sig.sop-compact-editor-color.sop-compact-editor-color :is([aria-current=page],[aria-selected=true],[data-selected=true]){color:HighlightText;background:Highlight;border-color:Highlight}}
+/* Interaction detail */
+.sop-sig.sop-compact-editor-color[data-sg-kind] {--sg-bg:#ffffff;--sg-ink:#192235;--sg-muted:#4b5972;--sg-line:color-mix(in srgb,var(--sg-ink) 20%,var(--sg-bg));--sg-a:var(--sg-ink);--sg-soft:var(--sg-line);container-type:inline-size;max-width:var(--width,404px);--width:278px;--inset:12px;--field:84px;--proof:28px;--space:9px;--key:4px;--tile:28px;}
+.sop-sig.sop-compact-editor-color[data-sg-kind] .sg-color-panel {padding:var(--inset,18px);border-radius:var(--edge,16px);display:grid;gap:var(--space,14px);grid-template-columns:minmax(0,1fr);}
+.sop-sig.sop-compact-editor-color[data-sg-kind] .sg-color-panel>* {margin:0;min-width:0;}
+.sop-sig.sop-compact-editor-color[data-sg-kind] .sg-color-heading .sg-label {font-size:15px;letter-spacing:0;}
+.sop-sig.sop-compact-editor-color[data-sg-kind] .sg-color-swatch {width:var(--proof,42px);height:var(--proof,42px);border-radius:var(--cut,50%);box-shadow:none;border:1px solid #8886;}
+.sop-sig.sop-compact-editor-color[data-sg-kind] .sg-color-swatch i, .sop-sig.sop-compact-editor-color[data-sg-kind] .sg-color-palette button span {display:none;}
+.sop-sig.sop-compact-editor-color[data-sg-kind] .sg-color-workspace {min-height:0;}
+.sop-sig.sop-compact-editor-color[data-sg-kind] .sg-color-sv {height:var(--field,120px);border-radius:var(--curve,6px);box-shadow:none;}
+.sop-sig.sop-compact-editor-color[data-sg-kind] .sg-color-palette {gap:var(--gap,6px);}
+.sop-sig.sop-compact-editor-color[data-sg-kind] .sg-color-palette button {flex:1 0 28px;min-height:var(--tile,40px);border-radius:var(--key,7px);border:1px solid #8884;}
+.sop-sig.sop-compact-editor-color[data-sg-kind] .sg-color-palette button:enabled:hover {box-shadow:inset 0 0 0 2px #fff9;}
+.sop-sig.sop-compact-editor-color[data-sg-kind] .sg-color-palette button[aria-pressed=true] {outline:2px solid var(--sg-ink);outline-offset:2px;}
+.sop-sig.sop-compact-editor-color[data-sg-kind] .sg-color-entry {padding-top:10px;}
+.sop-sig.sop-compact-editor-color[data-sg-kind] .sg-color-entry label {font:12px monospace;}
+.sop-sig.sop-compact-editor-color[data-sg-kind] .sg-color-entry [data-native] {width:38px;height:36px;}
+.sop-sig.sop-compact-editor-color[data-sg-kind] :is(.sg-rgb-channel,.sg-color-axis) {margin:0;grid-template-columns:40px minmax(0,1fr) 28px;min-height:34px;font:12px monospace;gap:6px;}
+.sop-sig.sop-compact-editor-color[data-sg-kind] :is(.sg-rgb-channel,.sg-color-axis) output {text-align:end;color:var(--sg-ink);}
+.sop-sig.sop-compact-editor-color[data-sg-kind] :is(.sg-rgb-channel,.sg-color-axis) input {height:12px;cursor:pointer;}
+.sop-sig.sop-compact-editor-color[data-sg-kind] .sg-rgb-channel input {background:linear-gradient(to right,#000,var(--rgb));}
+.sop-sig.sop-compact-editor-color[data-sg-kind] .sg-rgb-channel {--rgb:#f43;}
+.sop-sig.sop-compact-editor-color[data-sg-kind] .sg-rgb-channel:nth-child(2) {--rgb:#3c7;}
+.sop-sig.sop-compact-editor-color[data-sg-kind] .sg-rgb-channel:nth-child(3) {--rgb:#46f;}
+.sop-sig.sop-compact-editor-color[data-sg-kind] .sg-color-axis:not(:first-child) {display:none;}
+.sop-sig.sop-compact-editor-color[data-sg-kind] .sg-color-palette {order:-1;}
+.sop-sig.sop-compact-editor-color[data-sg-kind] .sg-color-entry {padding:0;border:0;background:#f3f6f9;padding-inline:8px;}
+@media (prefers-reduced-motion:reduce) {
+.sop-sig.sop-compact-editor-color[data-sg-kind] * {transition:none!important;animation:none!important;}
+}
+@media (forced-colors:active) {
+.sop-sig.sop-compact-editor-color[data-sg-kind] :is([data-exact=true],[aria-pressed=true],[data-selected=true]) {outline:2px solid Highlight;outline-offset:-2px;}
+}

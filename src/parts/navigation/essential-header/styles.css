@@ -1,5 +1,22 @@
 @import "../../../shared/workbench/base.css";
-/* Essential Header: 行き先が分かる、整理されたナビゲーション。リンクの標準操作を維持。 */
+/* Essential Header: 左にワークスペース名をまとめ、右に二段の行き先を置く。現在地は名前の下で読める。 */
 .sop-wb.sop-essential-header {--wb-bg:#172128;--wb-surface:#26353e;--wb-ink:#e9eee8;--wb-muted:#aab9bb;--wb-accent:#c0d8c9;--wb-line:#718c8c66;}
 
 @media(prefers-reduced-motion:reduce){.sop-wb.sop-essential-header *,.sop-wb.sop-essential-header *::before,.sop-wb.sop-essential-header *::after{animation:none!important;transition:none!important;}}
+/* 現在地と経路の応答 */
+.sop-wb.sop-essential-header.sop-essential-header[data-wb-kind=navigation] .wb-nav-desktop>.wb-nav-list>li>:is(.wb-nav-link,.wb-nav-disclosure):is([aria-current=page],[data-current]){box-shadow:inset 0 -2px var(--wb-accent)}
+ .sop-wb.sop-essential-header.sop-essential-header[data-wb-kind=navigation] .wb-nav-desktop>.wb-nav-list>li>:is(.wb-nav-link,.wb-nav-disclosure):is(:hover,:focus-visible) .wb-nav-link-copy strong{text-decoration:underline;text-underline-offset:.24em;text-decoration-thickness:1px}
+
+/* 左にワークスペース名をまとめ、右に二段の行き先を置く。現在地は名前の下で読める。 */
+.sop-wb.sop-essential-header[data-wb-kind]:not([data-wb-layout=mobile]) {
+  @container (min-width:425px) {
+
+    .wb-navigation-frame {display:grid;grid-template-columns:32% minmax(0,1fr);padding:16px;border-radius:12px}
+    .wb-nav-brand {padding:4px}
+    .wb-nav-desktop {grid-area:1/2/3/3;margin:0;border-left:1px solid var(--wb-line);padding:0 0 0 10px}
+    .wb-nav-desktop > .wb-nav-list {display:grid;grid-template-columns:1fr 1fr}
+    .wb-nav-desktop > .wb-nav-list > li > :is(a,button) {width:100%;min-height:46px;gap:5px;padding:6px}
+    .wb-nav-foot {padding:4px;border:none;font-size:12px}
+    .wb-nav-desktop > .wb-nav-list > li > :is(a,button) .wb-nav-badge {display:none}
+  }
+}

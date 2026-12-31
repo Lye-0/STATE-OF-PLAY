@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "plain-task-progress",
   "kind": "progress",
   "variant": "essential",
-  "label": "ここまでの歩みを。",
+  "label": "原稿の確認",
   "description": "",
   "defaultValue": 72,
   "min": 0,

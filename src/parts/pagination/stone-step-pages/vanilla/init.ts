@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "stone-step-pages",
   "kind": "pagination",
   "variant": "essential",
-  "label": "コレクションをめくる",
+  "label": "石の小径",
   "description": "",
   "defaultValue": 4,
   "totalPages": 12,

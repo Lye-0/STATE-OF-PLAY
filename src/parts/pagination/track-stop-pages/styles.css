@@ -1,64 +1,18 @@
 @import "../../../shared/foundation/base.css";
-/* 一本のレールに番号を並べるページ送り。狭幅でも列を折り返さず、選択番号が見える位置へ窓内だけを移動する。 */
+@import "../../../shared/foundation/page-strip.css";
 
-.sop-foundation.sop-track-stop-pages.sop-track-stop-pages{--paper:#f7f1e6;--ink:#554b3e;--muted:#796c59;--accent:#805e3b;--edge:#d5c4a6;--ff-base:var(--paper);--ff-panel:var(--paper);--ff-ink:var(--ink);--ff-muted:var(--muted);--ff-accent:var(--accent);--ff-accent2:var(--accent);--ff-line:var(--edge);color:var(--ink);color-scheme:light;max-width:min(100%,380px);width:100%;min-width:0;background:var(--paper);padding:18px;container-type:inline-size;overflow-wrap:anywhere}
-.sop-foundation.sop-track-stop-pages.sop-track-stop-pages,.sop-foundation.sop-track-stop-pages.sop-track-stop-pages *,.sop-foundation.sop-track-stop-pages.sop-track-stop-pages *::before,.sop-foundation.sop-track-stop-pages.sop-track-stop-pages *::after{box-sizing:border-box}
-.sop-foundation.sop-track-stop-pages.sop-track-stop-pages .ff-eyebrow{display:none}
-.sop-foundation.sop-track-stop-pages.sop-track-stop-pages .ff-heading{font:600 13px/1.6 Arial,"Yu Gothic",sans-serif;min-width:0}
-.sop-foundation.sop-track-stop-pages.sop-track-stop-pages .ff-description{font:12px/1.8 Arial,"Yu Gothic",sans-serif;color:var(--muted);margin-block:9px 14px}
-.sop-foundation.sop-track-stop-pages.sop-track-stop-pages .ff-pages[data-layout=anchored]{position:relative;isolation:isolate;display:grid;grid-template-columns:40px minmax(0,1fr) 40px;gap:12px 8px;padding:14px 0 0;align-items:start;background:none;border:0;border-radius:0;overflow:visible}
-.sop-foundation.sop-track-stop-pages.sop-track-stop-pages .ff-pages[data-layout=anchored]>.ff-page-window{position:relative;isolation:isolate;grid-column:1/-1;grid-row:1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-auto-rows:48px;min-height:48px;gap:4px;align-content:start;padding:0;overflow:visible}
-.sop-foundation.sop-track-stop-pages.sop-track-stop-pages .ff-pages[data-layout=anchored]>:is(button,a){grid-row:2;width:40px;min-width:0;height:36px;padding:0;margin:0;display:grid;place-items:center;font:20px/1 Arial,sans-serif;border:1px solid var(--edge);border-radius:0;background:var(--paper);color:var(--ink);box-shadow:none;transform:none}
-.sop-foundation.sop-track-stop-pages.sop-track-stop-pages .ff-pages[data-layout=anchored]>:first-child{grid-column:1}
-.sop-foundation.sop-track-stop-pages.sop-track-stop-pages .ff-pages[data-layout=anchored]>:last-child{grid-column:3}
-.sop-foundation.sop-track-stop-pages.sop-track-stop-pages .ff-page-window :is(button,a){position:relative;isolation:isolate;display:grid;place-items:center;width:100%;min-width:0;height:48px;padding:0;margin:0;font:13px/1.4 "Courier New",monospace;font-variant-numeric:tabular-nums;color:var(--ink);border:1px solid var(--edge);border-radius:0;background:#fffbf2;box-shadow:none;transform:none;text-decoration:none}
-.sop-foundation.sop-track-stop-pages.sop-track-stop-pages .ff-page-window [aria-current=page]{color:#fff;background:var(--accent);border-color:var(--accent);font-weight:700}
-.sop-foundation.sop-track-stop-pages.sop-track-stop-pages .ff-ellipsis{display:grid;place-items:center;min-width:0;height:48px;font:13px/1.4 Arial,sans-serif;color:var(--muted)}
-.sop-foundation.sop-track-stop-pages.sop-track-stop-pages .ff-pages :is(button,a)::before,.sop-foundation.sop-track-stop-pages.sop-track-stop-pages .ff-pages :is(button,a)::after{content:"";position:absolute;pointer-events:none;display:none;z-index:-1}
-.sop-foundation.sop-track-stop-pages.sop-track-stop-pages .ff-page-info{display:flex;gap:8px;align-items:baseline;justify-content:center;min-height:30px;margin:12px 0 0;color:var(--ink)}
-.sop-foundation.sop-track-stop-pages.sop-track-stop-pages .ff-page-info strong{font:24px/1.2 "Courier New",monospace;font-variant-numeric:tabular-nums;min-width:0}
-.sop-foundation.sop-track-stop-pages.sop-track-stop-pages .ff-page-info span{font:10px/1.5 Arial,sans-serif;color:var(--muted)}
-.sop-foundation.sop-track-stop-pages.sop-track-stop-pages .ff-pages :is(button,a):disabled,.sop-foundation.sop-track-stop-pages.sop-track-stop-pages .ff-pages [aria-disabled=true]{opacity:.4;cursor:default}
-.sop-foundation.sop-track-stop-pages.sop-track-stop-pages .ff-pages :is(button,a):hover:not(:disabled):not([aria-disabled=true]):not([aria-current=page]){border-color:var(--accent)}
-.sop-foundation.sop-track-stop-pages.sop-track-stop-pages .ff-pages :is(button,a):focus-visible{outline:2px solid #2878c7;outline-offset:3px}
-@container(max-width:300px){.sop-foundation.sop-track-stop-pages.sop-track-stop-pages .ff-pages[data-layout=anchored]>.ff-page-window{grid-template-columns:repeat(4,minmax(0,1fr));min-height:100px}}
-.sop-foundation.sop-track-stop-pages.sop-track-stop-pages [hidden]{display:none!important}
-@media(prefers-reduced-motion:reduce){.sop-foundation.sop-track-stop-pages.sop-track-stop-pages,.sop-foundation.sop-track-stop-pages.sop-track-stop-pages *,.sop-foundation.sop-track-stop-pages.sop-track-stop-pages *::before,.sop-foundation.sop-track-stop-pages.sop-track-stop-pages *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-@media(forced-colors:active){.sop-foundation.sop-track-stop-pages.sop-track-stop-pages{--paper:Canvas;--ink:CanvasText;--muted:CanvasText;--accent:Highlight;--edge:ButtonText;--ff-base:Canvas;--ff-panel:Canvas;--ff-ink:CanvasText;--ff-muted:CanvasText;color:CanvasText!important;background:Canvas!important}.sop-foundation.sop-track-stop-pages.sop-track-stop-pages .ff-pages :is(button,a){color:ButtonText!important;background:Canvas!important;border:1px solid ButtonText!important;box-shadow:none!important;clip-path:none!important}.sop-foundation.sop-track-stop-pages.sop-track-stop-pages .ff-page-window [aria-current=page]{color:HighlightText!important;background:Highlight!important;forced-color-adjust:none}.sop-foundation.sop-track-stop-pages.sop-track-stop-pages .ff-pages::before,.sop-foundation.sop-track-stop-pages.sop-track-stop-pages .ff-pages::after,.sop-foundation.sop-track-stop-pages.sop-track-stop-pages .ff-page-window::before,.sop-foundation.sop-track-stop-pages.sop-track-stop-pages .ff-page-window::after,.sop-foundation.sop-track-stop-pages.sop-track-stop-pages .ff-pages :is(button,a)::before,.sop-foundation.sop-track-stop-pages.sop-track-stop-pages .ff-pages :is(button,a)::after{display:none!important}}
-
-
-.sop-foundation.sop-track-stop-pages.sop-track-stop-pages .ff-pages[data-layout=anchored]>:is(button,a){position:relative;isolation:isolate}
-.sop-foundation.sop-track-stop-pages.sop-track-stop-pages .ff-pages::before,.sop-foundation.sop-track-stop-pages.sop-track-stop-pages .ff-pages::after,.sop-foundation.sop-track-stop-pages.sop-track-stop-pages .ff-page-window::before,.sop-foundation.sop-track-stop-pages.sop-track-stop-pages .ff-page-window::after{content:"";position:absolute;inset:auto;display:none;z-index:-1;pointer-events:none;background:none;border:0;border-radius:0;box-shadow:none;clip-path:none;mask:none;transform:none}
-
-.sop-foundation.sop-track-stop-pages.sop-track-stop-pages{--paper:#edf5f6;--ink:#40616e;--muted:#556870;--accent:#416a7a;--edge:#b6cfd8}
-.sop-foundation.sop-track-stop-pages.sop-track-stop-pages .ff-pages[data-layout=anchored]>.ff-page-window{grid-auto-rows:72px;min-height:72px;gap:8px 4px;background:repeating-linear-gradient(180deg,transparent 0 54px,#b2cdd7 54px 58px,transparent 58px 62px,#85adbe 62px 66px,transparent 66px 80px)}
-.sop-foundation.sop-track-stop-pages.sop-track-stop-pages .ff-page-window :is(button,a){height:48px;margin-top:16px;border:0;background:none}
-.sop-foundation.sop-track-stop-pages.sop-track-stop-pages .ff-page-window :is(button,a)::before{display:block;inset-inline:3px;bottom:0;height:10px;background:#a2c3ce;border-bottom:4px solid #749eaf}
-.sop-foundation.sop-track-stop-pages.sop-track-stop-pages .ff-page-window [aria-current=page]{color:#fff;background:none}
-.sop-foundation.sop-track-stop-pages.sop-track-stop-pages .ff-page-window [aria-current=page]::before{top:-16px;bottom:auto;height:64px;border:6px solid #abcad4;border-top-width:9px;border-bottom-width:5px;border-radius:50% 50% 0 0;background:#416a7a}
-.sop-foundation.sop-track-stop-pages.sop-track-stop-pages .ff-ellipsis{height:48px;margin-top:16px}
-.sop-foundation.sop-track-stop-pages.sop-track-stop-pages .ff-pages[data-layout=anchored]>:is(button,a){background:#d5e7ec;border:0;border-bottom:5px solid #86aabb;border-inline:4px solid #b0ccd7}
-@container(max-width:300px){.sop-foundation.sop-track-stop-pages.sop-track-stop-pages .ff-pages[data-layout=anchored]>.ff-page-window{min-height:152px}}
-.sop-foundation.sop-track-stop-pages.sop-track-stop-pages .ff-page-window :is(button,a){white-space:nowrap;font-size:12px}
-.sop-foundation.sop-track-stop-pages.sop-track-stop-pages .ff-page-window [aria-current=page]::before{inset-inline:0;border-inline-width:2px}
-
-.sop-foundation.sop-track-stop-pages.sop-track-stop-pages .ff-pages[data-layout=anchored]>.ff-page-window{display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;gap:6px;min-height:0;padding:8px 3px 18px;scrollbar-width:thin;scrollbar-color:var(--accent) transparent;overscroll-behavior-x:contain}
-.sop-foundation.sop-track-stop-pages.sop-track-stop-pages .ff-page-window :is(button,a){flex:0 0 38px;min-width:38px;width:auto;max-width:none;white-space:nowrap}
-.sop-foundation.sop-track-stop-pages.sop-track-stop-pages .ff-page-window .ff-ellipsis{flex:0 0 24px;min-width:24px}
-
-@media(forced-colors:none){
-
-.sop-foundation.sop-track-stop-pages.sop-track-stop-pages{--ink:#385565;--muted:#566c76;--accent:#426f85}
-.sop-foundation.sop-track-stop-pages.sop-track-stop-pages .ff-pages[data-layout=anchored]>.ff-page-window{background:linear-gradient(transparent 0 calc(100% - 23px),#9bbbc8 calc(100% - 23px) calc(100% - 20px),transparent calc(100% - 20px) calc(100% - 15px),#6d96a8 calc(100% - 15px) calc(100% - 12px),transparent calc(100% - 12px))}
-
+/* 停車駅の印をたどるように、線をドラッグして駅を選ぶ。 */
+.sop-foundation.sop-track-stop-pages.sop-track-stop-pages[data-foundation] {
+  --paper:#f7f9fc; --ink:#151921; --muted:#4d586b; --accent:#18385a;
+  --edge:color-mix(in srgb,var(--ink) 20%,var(--paper)); --shade:color-mix(in srgb,var(--ink) 6%,var(--paper)); --wash:color-mix(in srgb,var(--accent) 16%,var(--paper));
+  --ff-base:var(--paper); --ff-ink:var(--ink); --ff-muted:var(--muted); --ff-accent:var(--accent); --ff-line:var(--edge);
+  .ff-heading {font:600 14px/1.4 Arial,sans-serif;letter-spacing:0;margin:0 0 15px}
+  .ff-eyebrow {display:none}
+  width:100%;max-width:var(--width,420px);container-type:inline-size;color:var(--ink);background:var(--paper);border-radius:var(--radius,16px);padding:var(--pad,18px);overflow-wrap:anywhere;
+  --tile:var(--paper);--key:50%;
+  .ff-page-window {background:linear-gradient(var(--accent) 0 0) center/100% 2px no-repeat}
+  .ff-page-window [data-page] {border:2px solid var(--accent);height:36px}
+  .ff-page-seek {order:-1}
+  @media(prefers-reduced-motion:reduce){*::before,*::after,* {transition:none!important;animation:none!important}}
+  @media(forced-colors:active){:is([aria-current],[data-selected=true]) {outline:2px solid Highlight;outline-offset:-2px}}
 }
-
-/* Per-part density and material state; real labels and targets remain stable. */
-.sop-foundation.sop-track-stop-pages.sop-track-stop-pages .ff-pages[data-layout=anchored]{grid-template-columns:36px minmax(0,1fr) 36px;align-items:center;gap:6px}
-.sop-foundation.sop-track-stop-pages.sop-track-stop-pages .ff-pages[data-layout=anchored]>.ff-page-window{grid-column:2;grid-row:1;padding-block:6px}
-.sop-foundation.sop-track-stop-pages.sop-track-stop-pages .ff-pages[data-layout=anchored]>:is(button,a){grid-row:1;width:36px;height:44px}
-.sop-foundation.sop-track-stop-pages.sop-track-stop-pages .ff-pages[data-layout=anchored]>:first-child{grid-column:1}
-.sop-foundation.sop-track-stop-pages.sop-track-stop-pages .ff-pages[data-layout=anchored]>:last-child{grid-column:3}
-.sop-foundation.sop-track-stop-pages.sop-track-stop-pages .ff-page-window :is(button,a){font-size:13px}
-.sop-foundation.sop-track-stop-pages.sop-track-stop-pages .ff-page-info{margin-top:6px}
-.sop-foundation.sop-track-stop-pages.sop-track-stop-pages .ff-page-info strong{font-size:18px}

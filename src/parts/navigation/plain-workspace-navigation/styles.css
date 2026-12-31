@@ -1,8 +1,25 @@
 @import "../../../shared/workbench/base.css";
-/* Plain Workspace Navigation — 汎用的な作業画面の案内。 */
+/* Plain Workspace Navigation — 文書タブのように作業先を並べ、現在のタブだけを下の作業面と一続きにする。 */
 .sop-wb.sop-plain-workspace-navigation {--wb-bg:#f7f2e8;--wb-surface:#e9e4d9;--wb-ink:#353d45;--wb-muted:#46515d;--wb-accent:#3d5b7c;--wb-line:#bbb5a9;--wb-radius:6px;color-scheme:light}.sop-wb.sop-plain-workspace-navigation .wb-art{pointer-events:none}.sop-wb.sop-plain-workspace-navigation :is(.wb-search-results,.wb-command-dialog,.wb-context-panel,.wb-nav-flyout,.wb-nav-dialog){color:var(--wb-ink);background:var(--wb-bg)}.sop-wb.sop-plain-workspace-navigation .wb-navigation-frame{border-radius:6px}.sop-wb.sop-plain-workspace-navigation .wb-nav-link{border-radius:4px}.sop-wb.sop-plain-workspace-navigation .wb-nav-flyout{border-radius:6px}
 .sop-wb.sop-plain-workspace-navigation{max-width:100%}.sop-wb.sop-plain-workspace-navigation,.sop-wb.sop-plain-workspace-navigation *{box-sizing:border-box}.sop-wb.sop-plain-workspace-navigation :is(button,input,textarea,a){min-width:0}
 .sop-wb.sop-plain-workspace-navigation:focus-visible,.sop-wb.sop-plain-workspace-navigation :is(button,input,textarea,a,[tabindex]):focus-visible{outline:2px solid var(--sop-focus,#719ad4);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.sop-wb.sop-plain-workspace-navigation,.sop-wb.sop-plain-workspace-navigation *,.sop-wb.sop-plain-workspace-navigation::before,.sop-wb.sop-plain-workspace-navigation::after,.sop-wb.sop-plain-workspace-navigation *::before,.sop-wb.sop-plain-workspace-navigation *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 .sop-wb.sop-plain-workspace-navigation[data-sop-paused] *,.sop-wb.sop-plain-workspace-navigation[data-paused=true] *,.sop-wb.sop-plain-workspace-navigation[data-motion-running=false] *,.sop-wb.sop-plain-workspace-navigation[data-wb-paused=true] *{animation-play-state:paused!important}
 @media(forced-colors:active){.sop-wb.sop-plain-workspace-navigation{color:CanvasText;background:Canvas;border:1px solid CanvasText;box-shadow:none}.sop-wb.sop-plain-workspace-navigation :is(button,input,textarea,select,a){color:ButtonText;border-color:ButtonText;box-shadow:none}}
+/* 現在地と経路の応答 */
+.sop-wb.sop-plain-workspace-navigation.sop-plain-workspace-navigation[data-wb-kind=navigation] .wb-nav-desktop>.wb-nav-list>li>:is(.wb-nav-link,.wb-nav-disclosure):is([aria-current=page],[data-current]){box-shadow:inset 3px 0 var(--wb-accent)}
+ .sop-wb.sop-plain-workspace-navigation.sop-plain-workspace-navigation[data-wb-kind=navigation] .wb-nav-desktop>.wb-nav-list>li>:is(.wb-nav-link,.wb-nav-disclosure):is(:hover,:focus-visible) .wb-nav-link-copy strong{text-decoration:underline;text-underline-offset:.24em;text-decoration-thickness:1px}
+
+/* 文書タブのように作業先を並べ、現在のタブだけを下の作業面と一続きにする。 */
+.sop-wb.sop-plain-workspace-navigation[data-wb-kind]:not([data-wb-layout=mobile]) {
+  @container (min-width:425px) {
+
+    .wb-navigation-frame {border-radius:12px 12px 0 0;background:var(--wb-surface)}
+    .wb-nav-desktop {margin:0;padding:0 8px}
+    .wb-nav-desktop > .wb-nav-list {display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}
+    .wb-nav-desktop > .wb-nav-list > li > :is(a,button) {width:100%;min-height:44px;padding:6px;justify-content:center;border-radius:9px 9px 0 0}
+    .wb-nav-desktop > .wb-nav-list > li > :is(a,button) > svg,.wb-nav-desktop > .wb-nav-list > li > :is(a,button) .wb-nav-badge,.wb-nav-desktop > .wb-nav-list > li > :is(a,button) .wb-nav-link-icon {display:none}
+    .wb-nav-desktop > .wb-nav-list > li > :is(a,button):is([aria-current=page],[data-current]),.wb-nav-foot {background:var(--wb-bg);border:none}
+    .wb-nav-desktop > .wb-nav-marker {background:none;border:none}
+  }
+}

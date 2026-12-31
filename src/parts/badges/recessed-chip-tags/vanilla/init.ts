@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "recessed-chip-tags",
   "kind": "badges",
   "variant": "essential",
-  "label": "小さな情報に、個性を。",
+  "label": "ミキサー",
   "description": "",
   "defaultValue": [
     "ready"
@@ -14,24 +14,22 @@ const config: FoundationConfig = {
   "items": [
     {
       "value": "design",
-      "label": "Design",
-      "badge": "8",
+      "label": "In",
       "icon": "spark"
     },
     {
       "value": "motion",
-      "label": "Motion",
-      "badge": "4",
+      "label": "Out",
       "icon": "clock"
     },
     {
       "value": "ready",
-      "label": "Ready",
+      "label": "Fx",
       "icon": "check"
     },
     {
       "value": "review",
-      "label": "Review",
+      "label": "Mix",
       "icon": "info"
     }
   ]

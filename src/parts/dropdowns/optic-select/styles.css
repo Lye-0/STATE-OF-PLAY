@@ -6,3 +6,22 @@
 .sop-select.sop-select-sculpted.sop-optic-select .sop-select-popup::before{box-shadow:0 2px 5px #23474412,inset 0 1px #fffffff0;}
 .sop-select.sop-select-sculpted.sop-optic-select .sop-select-popup::after{content:'';position:absolute;z-index:0;pointer-events:none;left:calc(var(--sel-plane-x) + 2px);top:calc(var(--sel-plane-y) + 12px);width:2px;height:calc(var(--sel-plane-h) - 24px);border-radius:4px;background:#61847b70;transition:top .24s,height .24s;}
 .sop-select.sop-select-sculpted.sop-optic-select .sop-select-menu-heading{font-size:9px;letter-spacing:1.1px;}
+
+.sop-select.sop-select-sculpted.sop-optic-select .sop-select-option:is([data-value="wide"],[data-value="normal"],[data-value="portrait"],[data-value="tele"])::before,
+.sop-select.sop-select-sculpted.sop-optic-select:is([data-value="wide"],[data-value="normal"],[data-value="portrait"],[data-value="tele"]) .sop-select-value::before{
+ content:"";flex:none;box-sizing:border-box;width:28px;height:28px;pointer-events:none;
+ color:var(--sel-accent);transition:transform .36s cubic-bezier(.2,.8,.23,1);border-radius:50%;background:repeating-radial-gradient(circle,currentColor 0 1px,transparent 2px 4px);border:2px solid
+}
+.sop-select.sop-select-sculpted.sop-optic-select .sop-select-option[data-active=true]::before{transform:scale(.81)}
+.sop-select.sop-select-sculpted.sop-optic-select .sop-select-caption{color:var(--sel-ink);background:var(--sel-bg);padding:4px 9px;margin:0 0 7px;width:fit-content;border-radius:5px}
+.sop-select.sop-select-sculpted.sop-optic-select :is(.sop-select-caption>span,.sop-select-menu-heading){display:none}
+.sop-select.sop-select-sculpted.sop-optic-select .sop-select-option-copy small{color:color-mix(in srgb,var(--sel-ink) 74%,var(--sel-muted))}
+@media(prefers-reduced-motion:reduce){.sop-select.sop-select-sculpted.sop-optic-select .sop-select-option::before{transition:none}}
+.sop-select.sop-select-sculpted.sop-optic-select .sop-select-option[data-value="wide"]::before,
+.sop-select.sop-select-sculpted.sop-optic-select[data-value="wide"] .sop-select-value::before{scale:.84}
+.sop-select.sop-select-sculpted.sop-optic-select .sop-select-option[data-value="normal"]::before,
+.sop-select.sop-select-sculpted.sop-optic-select[data-value="normal"] .sop-select-value::before{scale:.96}
+.sop-select.sop-select-sculpted.sop-optic-select .sop-select-option[data-value="portrait"]::before,
+.sop-select.sop-select-sculpted.sop-optic-select[data-value="portrait"] .sop-select-value::before{scale:1.09}
+.sop-select.sop-select-sculpted.sop-optic-select .sop-select-option[data-value="tele"]::before,
+.sop-select.sop-select-sculpted.sop-optic-select[data-value="tele"] .sop-select-value::before{scale:1.16}

@@ -1,4 +1,4 @@
-import {createCore, heading, syncHeading, q, escape, uniqueId, makeOverlay, type FoundationConfig, type FoundationOptions, type FoundationController} from '../core.ts';
+import {createCore, heading, syncHeading, q, escape, uniqueId, breadcrumbKeys, makeOverlay, type FoundationConfig, type FoundationOptions, type FoundationController} from '../core.ts';
 
 /** Readable links remain native; the route below them is decorative only. */
 export function renderBreadcrumbs(o: FoundationOptions): string {
@@ -65,6 +65,7 @@ export function mountBreadcrumbs(root: HTMLElement, config: FoundationConfig, op
     request();
   };
   const point = (event: Event) => { const li = (event.target as Element).closest<HTMLElement>('li'); if (li?.parentElement === list) { active = Array.from(list.children).indexOf(li); request(); } };
+  breadcrumbKeys(c,panel);
   c.on(list,'pointerover',point); c.on(list,'focusin',point);
   c.on(nav,'pointerleave',()=>{active=-1;request();});
   c.on(list,'click',e=>{ const b = (e.target as Element).closest<HTMLElement>('[data-crumb-more]');

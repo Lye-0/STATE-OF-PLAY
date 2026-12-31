@@ -1,15 +1,14 @@
 @import "../../../shared/popup-base.css";
-@import "../../../shared/popup-content.css";
-/* Oculus Dialog — 円形の採光面に内容を集め、丸い操作面から次の確認へ進む。 */
-.sop-popup.sop-oculus-dialog{--pp-bg:#182e39;--pp-ink:#e0f0ec;--pp-accent:#8fbfca;--pp-line:#78a5ad66;--pp-radius:38px 5px 5px 5px}.sop-popup.sop-oculus-dialog .sop-popup-window{border:1px solid #7da8b4;border-radius:38px 5px 5px 5px;background:radial-gradient(at 10% 8%,#82b7c64d,transparent 30%),#182e39}.sop-popup.sop-oculus-dialog .sop-popup-top{padding-left:23px}.sop-popup.sop-oculus-dialog .sop-popup-intro{border-left:1px solid #779da8;padding-left:18px}.sop-popup.sop-oculus-dialog .sop-popup-close{border-radius:50%;border:1px solid #a4c5ce}.sop-popup.sop-oculus-dialog .sop-popup-trigger{border-radius:28px 4px 4px 4px;border-left:5px solid #95bdc7}
-@media(prefers-reduced-motion:reduce){.sop-popup.sop-oculus-dialog,.sop-popup.sop-oculus-dialog *,.sop-popup.sop-oculus-dialog::before,.sop-popup.sop-oculus-dialog::after{animation:none!important;transition:none!important}}
-@media(forced-colors:active){.sop-popup.sop-oculus-dialog{color:CanvasText;background:Canvas;border:1px solid CanvasText;box-shadow:none}.sop-popup.sop-oculus-dialog :is(button,input,a):focus-visible{outline:2px solid Highlight}}
-.sop-popup.sop-oculus-dialog:focus-visible,.sop-popup.sop-oculus-dialog :is(button,input,a):focus-visible{outline:2px solid var(--sop-focus,#b8dacb);outline-offset:4px}
-
-.sop-popup.sop-oculus-dialog[data-sop-paused] *,.sop-popup.sop-oculus-dialog[data-paused=true] *,.sop-popup.sop-oculus-dialog[data-wb-paused=true] *{animation-play-state:paused!important;transition:none!important}
-
-/* Open-state review: category-specific anatomy. */
-.sop-popup.sop-oculus-dialog .sop-popup-window{width:min(460px,calc(100vw - 36px));border-radius:48% 48% 14px 14px;border:3px double #9fc7ce}.sop-popup.sop-oculus-dialog .sop-popup-shell{padding:50px 30px 25px;background:radial-gradient(ellipse at 50% 0,#7db8c533,transparent 70%),#182e39;border-radius:inherit;text-align:center}.sop-popup.sop-oculus-dialog .sop-popup-top{justify-content:center;margin-bottom:20px;padding:0}.sop-popup.sop-oculus-dialog .sop-popup-close{position:absolute;right:0;top:0;width:31px;height:31px}.sop-popup.sop-oculus-dialog .sop-popup-intro{padding:0;border:0;margin-bottom:25px}.sop-popup.sop-oculus-dialog .sop-popup-intro h2{font:33px/1.25 Georgia;letter-spacing:0;max-width:300px;margin:0 auto 17px}.sop-popup.sop-oculus-dialog .sop-popup-intro p{font-size:11px}.sop-popup.sop-oculus-dialog .pp-callout{padding:23px 19px;background:#7197a333;border:0;border-top:1px solid #9fc7ce88;border-bottom:1px solid #9fc7ce88;border-radius:40% 40% 0 0;text-align:center}.sop-popup.sop-oculus-dialog .sop-popup-footer{justify-content:center;border:0;gap:14px;margin-top:23px;padding-top:0}.sop-popup.sop-oculus-dialog .sop-popup-primary,.sop-popup.sop-oculus-dialog .sop-popup-secondary{border-radius:30px;padding:13px 20px;min-height:48px}@media(max-width:560px){.sop-popup.sop-oculus-dialog .sop-popup-shell{padding:48px 22px 23px}.sop-popup.sop-oculus-dialog .sop-popup-intro h2{font-size:28px}}
-
-/* Keep the close control inside the curved top edge at every viewport. */
-.sop-popup.sop-oculus-dialog .sop-popup-top{justify-content:center;gap:16px}.sop-popup.sop-oculus-dialog .sop-popup-close{position:static;flex:none}
+@import "../../../shared/popup-study.css";
+@import "../../../shared/popup-editions.css";
+/* 影が弧を描いて退き、星空に浮かぶ月が満ちる */
+.sop-popup.sop-oculus-dialog{--pp-width:402px;--pp-bg:#111526;--pp-ink:#f2f3fe;--pp-accent:#e6dbff;--pp-on-accent:#181329;--pp-radius:32px;--pp-line:color-mix(in srgb,var(--pp-ink) 17%,var(--pp-bg));--pp-muted:color-mix(in srgb,var(--pp-ink) 74%,var(--pp-bg));--pp-wash:color-mix(in srgb,var(--pp-accent) 10%,var(--pp-bg))}
+.sop-popup.sop-oculus-dialog .pp-options label{border-radius:40px}
+.sop-popup.sop-oculus-dialog .sop-popup-primary,.sop-popup.sop-oculus-dialog .sop-popup-footer .sop-popup-secondary{border-radius:30px}
+.sop-popup.sop-oculus-dialog .sop-popup-shell{text-align:center;background:radial-gradient(ellipse at 50% 40%,#443766,transparent 60%),#111526}
+.sop-popup.sop-oculus-dialog .pp-study{height:183px;background:radial-gradient(1px 1px at 16% 37%,#fff,transparent),radial-gradient(1px 1px at 72% 57%,#ffeec4,transparent);background-size:67px 52px,89px 74px}
+.sop-popup.sop-oculus-dialog .pp-study i{height:70%;aspect-ratio:1;border-radius:50%;box-shadow:inset 22px -6px #ffeac0;filter:drop-shadow(0 0 15px #ffeab74a);outline:1px solid #fff2}
+.sop-popup.sop-oculus-dialog .sop-popup-body:has(.pp-options label:nth-of-type(2) input:checked) .pp-study i{box-shadow:inset 61px -1px #ffeac0}
+.sop-popup.sop-oculus-dialog .sop-popup-body:has(.pp-options label:nth-of-type(3) input:checked) .pp-study i{box-shadow:inset 138px 0 #ffeac0}
+.sop-popup.sop-oculus-dialog .pp-options label{background:#ffffff08}
+.sop-popup.sop-oculus-dialog .sop-popup-footer{justify-content:center}

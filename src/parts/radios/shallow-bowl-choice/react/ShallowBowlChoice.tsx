@@ -8,36 +8,36 @@ const config: FoundationConfig = {
   "id": "shallow-bowl-choice",
   "kind": "radios",
   "variant": "soft",
-  "label": "あなたの制作モード",
+  "label": "器の深さ",
   "description": "",
   "defaultValue": "cloud",
   "required": true,
   "items": [
     {
       "value": "local",
-      "label": "Local",
-      "description": "手元の環境で、静かに。",
+      "label": "浅皿",
+      "description": "前菜",
       "badge": "01",
       "icon": "file"
     },
     {
       "value": "cloud",
-      "label": "Cloud",
-      "description": "どこからでも、つながる。",
+      "label": "鉢",
+      "description": "煮物",
       "badge": "02",
       "icon": "spark"
     },
     {
       "value": "hybrid",
-      "label": "Hybrid",
-      "description": "両方のよさを、ひとつに。",
+      "label": "深鉢",
+      "description": "汁物",
       "badge": "03",
       "icon": "home"
     }
   ]
 };
 export type ShallowBowlChoiceProps = FoundationProps;
-/** 一つの細い縁と下側の断面だけで深さを示す浅い器の選択欄。多重の光沢を減らし、ラベルを広い無地面へ置く。 */
+/** 器の底に沿う弧が深さを伝える。 */
 export default forwardRef<HTMLDivElement, ShallowBowlChoiceProps>(function ShallowBowlChoice(props, ref) {
-  return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderRadio} mountContent={mountRadio}/>;
+  return <FoundationWidget {...props} data-sheet="" ref={ref} config={config} renderContent={renderRadio} mountContent={mountRadio}/>;
 });

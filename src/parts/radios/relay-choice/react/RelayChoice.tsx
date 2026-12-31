@@ -8,27 +8,27 @@ const config: FoundationConfig = {
   "id": "relay-choice",
   "kind": "radios",
   "variant": "relay",
-  "label": "あなたの制作モード",
+  "label": "出力先",
   "description": "",
   "defaultValue": "cloud",
   "required": true,
   "items": [
     {
       "value": "local",
-      "label": "Local",
-      "description": "手元の環境で、静かに。",
+      "label": "Monitor",
+      "description": "手元の画面",
       "badge": "01"
     },
     {
       "value": "cloud",
-      "label": "Cloud",
-      "description": "どこからでも、つながる。",
+      "label": "Projector",
+      "description": "大画面",
       "badge": "02"
     },
     {
       "value": "hybrid",
-      "label": "Hybrid",
-      "description": "両方のよさを、ひとつに。",
+      "label": "Both",
+      "description": "同時出力",
       "badge": "03"
     }
   ]

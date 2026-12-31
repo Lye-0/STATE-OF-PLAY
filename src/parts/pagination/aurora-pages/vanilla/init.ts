@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "aurora-pages",
   "kind": "pagination",
   "variant": "aurora",
-  "label": "コレクションをめくる",
+  "label": "光の断片",
   "description": "",
   "defaultValue": 4,
   "totalPages": 12

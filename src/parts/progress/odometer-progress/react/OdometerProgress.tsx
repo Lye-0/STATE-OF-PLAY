@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "odometer-progress",
   "kind": "progress",
   "variant": "essential",
-  "label": "ここまでの歩みを。",
+  "label": "走行距離",
   "description": "",
   "defaultValue": 72,
   "min": 0,

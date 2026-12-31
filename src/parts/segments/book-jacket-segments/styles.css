@@ -1,41 +1,9 @@
 @import "../../../shared/selection-base.css";
-/* 背と上下の大きな折返しが紙束を包む、開いたブックジャケットのセグメント。紙の右上を12px切り、9pxの背と上下の口へ連続させる。選択した表紙と紙束の密度だけを変え、文章は折返しの内側で読む。 */
-
-.sop-choice.sop-book-jacket-segments.sop-book-jacket-segments{--choice-base:#edf0e9;--choice-ink:#3b4b55;--choice-muted:#6c7e83;--choice-accent:#577d90;--choice-line:#a4b6ba;--choice-on:#3b4b55;--choice-radius:0px;max-width:380px;width:100%;min-width:0;background:transparent;color:var(--choice-ink);font:14px/1.5 Arial,"Yu Gothic",sans-serif;border:0;box-shadow:none;isolation:isolate}
-.sop-choice.sop-book-jacket-segments.sop-book-jacket-segments>.sop-choice-list{background:transparent;border:0;border-radius:0;padding:9px 4px;gap:10px;overflow:visible;display:flex;flex-wrap:wrap;isolation:isolate}
-.sop-choice.sop-book-jacket-segments.sop-book-jacket-segments>.sop-choice-list>.sop-choice-item{flex:1 1 100px;min-width:min(100%,100px);max-width:100%;min-height:77px;display:flex;align-items:center;justify-content:center;gap:7px;padding:20px 10px;border:0;border-radius:0;background:transparent;color:var(--choice-ink);font:500 14px/1.5 Arial,"Yu Gothic",sans-serif;transform:none;box-shadow:none;isolation:isolate;transition:none}
-.sop-choice.sop-book-jacket-segments.sop-book-jacket-segments>.sop-choice-list>.sop-choice-item:hover,.sop-choice.sop-book-jacket-segments.sop-book-jacket-segments>.sop-choice-list>.sop-choice-item[data-selected=true]{background:transparent;color:var(--choice-ink);font-weight:500;transform:none;box-shadow:none}
-.sop-choice.sop-book-jacket-segments.sop-book-jacket-segments .sop-choice-label,.sop-choice.sop-book-jacket-segments.sop-book-jacket-segments .sop-choice-copy{min-width:0;overflow-wrap:anywhere;position:relative;z-index:2;line-height:1.5}
-.sop-choice.sop-book-jacket-segments.sop-book-jacket-segments .sop-choice-label{white-space:normal}
-.sop-choice.sop-book-jacket-segments.sop-book-jacket-segments .sop-choice-description{font-size:11px;line-height:1.6;opacity:1;color:inherit;overflow-wrap:anywhere}
-.sop-choice.sop-book-jacket-segments.sop-book-jacket-segments .sop-choice-index{display:block;opacity:1;font:9px/1.5 Consolas,monospace;position:relative;z-index:2}
-.sop-choice.sop-book-jacket-segments.sop-book-jacket-segments .sop-choice-dot{display:none}
-.sop-choice.sop-book-jacket-segments.sop-book-jacket-segments .sop-choice-marker{display:block;background:none;border:0;box-shadow:none;transition:none;z-index:2;border-radius:0}
-.sop-choice.sop-book-jacket-segments.sop-book-jacket-segments>.sop-choice-list>.sop-choice-item::before,.sop-choice.sop-book-jacket-segments.sop-book-jacket-segments>.sop-choice-list>.sop-choice-item::after{content:"";position:absolute;box-sizing:border-box;pointer-events:none;z-index:-1;transition:transform .3s,background .2s,border-color .2s}
-.sop-choice.sop-book-jacket-segments.sop-book-jacket-segments .sop-segment-material{display:contents}
-.sop-choice.sop-book-jacket-segments.sop-book-jacket-segments .sop-segment-material i{position:absolute;display:none;box-sizing:border-box;pointer-events:none}
-.sop-choice.sop-book-jacket-segments.sop-book-jacket-segments>.sop-choice-list>.sop-choice-item:has(input:focus-visible){outline:2px solid var(--choice-accent);outline-offset:2px}
-.sop-choice.sop-book-jacket-segments.sop-book-jacket-segments>.sop-choice-list>.sop-choice-item>input[type=radio]{position:absolute;inset:0;margin:0;width:100%;height:100%;opacity:0;z-index:3;cursor:inherit}
-.sop-choice.sop-book-jacket-segments.sop-book-jacket-segments[data-orientation=vertical]>.sop-choice-list{flex-direction:column}
-.sop-choice.sop-book-jacket-segments.sop-book-jacket-segments[data-orientation=vertical]>.sop-choice-list>.sop-choice-item{flex:0 1 auto}
-@container sop-choice (max-width:360px){.sop-choice.sop-book-jacket-segments.sop-book-jacket-segments>.sop-choice-list>.sop-choice-item{padding:20px 8px;gap:5px}.sop-choice.sop-book-jacket-segments.sop-book-jacket-segments>.sop-choice-list>.sop-choice-item .sop-choice-label{font-size:14px}}
-@media(prefers-reduced-motion:reduce){.sop-choice.sop-book-jacket-segments.sop-book-jacket-segments,.sop-choice.sop-book-jacket-segments.sop-book-jacket-segments *,.sop-choice.sop-book-jacket-segments.sop-book-jacket-segments *::before,.sop-choice.sop-book-jacket-segments.sop-book-jacket-segments *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-@media(forced-colors:active){.sop-choice.sop-book-jacket-segments.sop-book-jacket-segments{--choice-base:Canvas;--choice-ink:CanvasText;--choice-muted:CanvasText;--choice-line:ButtonText;--choice-accent:Highlight;--choice-on:HighlightText;color:CanvasText!important;background:Canvas!important;border:0!important;box-shadow:none!important}.sop-choice.sop-book-jacket-segments.sop-book-jacket-segments::before,.sop-choice.sop-book-jacket-segments.sop-book-jacket-segments::after,.sop-choice.sop-book-jacket-segments.sop-book-jacket-segments>.sop-choice-list::before,.sop-choice.sop-book-jacket-segments.sop-book-jacket-segments>.sop-choice-list::after,.sop-choice.sop-book-jacket-segments.sop-book-jacket-segments .sop-choice-marker,.sop-choice.sop-book-jacket-segments.sop-book-jacket-segments>.sop-choice-list>.sop-choice-item::before,.sop-choice.sop-book-jacket-segments.sop-book-jacket-segments>.sop-choice-list>.sop-choice-item::after{display:none!important}.sop-choice.sop-book-jacket-segments.sop-book-jacket-segments>.sop-choice-list{background:Canvas!important;border:0!important;box-shadow:none!important}.sop-choice.sop-book-jacket-segments.sop-book-jacket-segments>.sop-choice-list>.sop-choice-item{background:Canvas!important;color:ButtonText!important;border:1px solid ButtonText!important;box-shadow:none!important}.sop-choice.sop-book-jacket-segments.sop-book-jacket-segments>.sop-choice-list>.sop-choice-item[data-selected=true]{background:Highlight!important;color:HighlightText!important;border:2px solid Highlight!important;forced-color-adjust:none}.sop-choice.sop-book-jacket-segments.sop-book-jacket-segments :focus-visible{outline-color:Highlight!important}}
-
-.sop-choice.sop-book-jacket-segments.sop-book-jacket-segments{--choice-ink:#674849;--choice-accent:#a66265}
-.sop-choice.sop-book-jacket-segments.sop-book-jacket-segments>.sop-choice-list{gap:8px;padding:6px 3px}
-.sop-choice.sop-book-jacket-segments.sop-book-jacket-segments>.sop-choice-list>.sop-choice-item{min-height:110px;padding:27px 13px 24px 27px}
-.sop-choice.sop-book-jacket-segments.sop-book-jacket-segments>.sop-choice-list>.sop-choice-item::before{inset:9px 0 9px 16px;background:#f2e8da;border-block:4px solid #d6c6b1;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,0 100%)}
-.sop-choice.sop-book-jacket-segments.sop-book-jacket-segments>.sop-choice-list>.sop-choice-item::after{inset:0 8px 0 0;background:#b88988;border-left:9px solid #885759;clip-path:polygon(0 0,100% 0,100% 22px,22px 12px,22px calc(100% - 12px),100% calc(100% - 22px),100% 100%,0 100%);z-index:1}
-.sop-choice.sop-book-jacket-segments.sop-book-jacket-segments>.sop-choice-list>.sop-choice-item[data-selected=true]::after{background:#c98382;border-left-color:#743f44}
-.sop-choice.sop-book-jacket-segments.sop-book-jacket-segments>.sop-choice-list>.sop-choice-item[data-selected=true]::before{background:#fff6e8;border-block-color:#cfaaa0}
-
-/* Equal option widths also apply to incomplete wrapped rows. */
-.sop-choice.sop-book-jacket-segments.sop-book-jacket-segments>.sop-choice-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,65px),1fr))}
-.sop-choice.sop-book-jacket-segments.sop-book-jacket-segments>.sop-choice-list>.sop-choice-item{min-width:0;padding-inline:6px}
-.sop-choice.sop-book-jacket-segments.sop-book-jacket-segments[data-orientation=vertical]>.sop-choice-list{display:flex}
-
-
-/* Reserve the actual material inset even for long RTL labels. */
-.sop-choice.sop-book-jacket-segments.sop-book-jacket-segments>.sop-choice-list{grid-template-columns:repeat(auto-fit,minmax(min(100%,100px),1fr))}
-.sop-choice.sop-book-jacket-segments.sop-book-jacket-segments>.sop-choice-list>.sop-choice-item{padding:27px 13px 24px 29px}
+@import "../../../shared/selection-press.css";
+/* 折り返した装丁の背が見出しを挟む */
+.sop-choice.sop-book-jacket-segments[data-edition][data-orientation]{--choice-base:#f7f3e9;--choice-ink:#22241f;--choice-muted:#545949;--choice-accent:#b74524;--choice-on:#22241f;--choice-line:color-mix(in srgb,var(--choice-ink) 24%,var(--choice-base));--choice-radius:5px;}
+.sop-choice.sop-book-jacket-segments[data-edition][data-orientation]{--seat:1px 8px 8px 1px;--key:56px}
+.sop-choice.sop-book-jacket-segments[data-edition][data-orientation] .sop-choice-marker{box-shadow:inset 5px 0 var(--choice-accent),inset 7px 0 var(--choice-base)}
+.sop-choice.sop-book-jacket-segments[data-edition][data-orientation] .sop-choice-marker::after{height:7px;inset:5px 7px auto auto;width:7px;clip-path:polygon(0 0,100% 0,100% 100%)}
+@media(prefers-reduced-motion:reduce){.sop-choice.sop-book-jacket-segments[data-edition][data-orientation] .sop-choice-marker{transition:none}}
+@media(forced-colors:active){.sop-choice.sop-book-jacket-segments[data-edition][data-orientation] [data-selected=true]{outline:2px solid Highlight;outline-offset:-2px}}

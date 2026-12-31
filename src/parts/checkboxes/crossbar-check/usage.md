@@ -1,6 +1,6 @@
 # Crossbar Check
 
-上下の横桟と左右の留め具に支えられた確認プレート。左右の留め具が閉じて状態を支え、中央のチェックと文字は動かさない。
+十字の照準が四隅から合う。
 
 本物のinput[type=checkbox]です。label全体をクリックでき、Space・Tab・FormData・required・fieldsetのdisabledはネイティブのままです。複数の独立したチェックで複数選択を作れます。独自のキーイベントでSpaceを二重処理しません。
 

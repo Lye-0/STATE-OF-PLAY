@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "relay-tags",
   "kind": "badges",
   "variant": "relay",
-  "label": "小さな情報に、個性を。",
+  "label": "通信",
   "description": "",
   "defaultValue": [
     "ready"
@@ -14,21 +14,23 @@ const config: FoundationConfig = {
   "items": [
     {
       "value": "design",
-      "label": "Design",
-      "badge": "8"
+      "label": "LAN",
+      "badge": "ON"
     },
     {
       "value": "motion",
-      "label": "Motion",
-      "badge": "4"
+      "label": "WiFi",
+      "badge": "ON"
     },
     {
       "value": "ready",
-      "label": "Ready"
+      "label": "VPN",
+      "badge": "OFF"
     },
     {
       "value": "review",
-      "label": "Review"
+      "label": "USB",
+      "badge": "ON"
     }
   ]
 };

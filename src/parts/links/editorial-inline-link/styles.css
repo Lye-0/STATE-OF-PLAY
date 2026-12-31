@@ -6,3 +6,6 @@
 @media(prefers-reduced-motion:reduce){.sop-link.sop-editorial-inline-link,.sop-link.sop-editorial-inline-link *,.sop-link.sop-editorial-inline-link::before,.sop-link.sop-editorial-inline-link::after,.sop-link.sop-editorial-inline-link *::before,.sop-link.sop-editorial-inline-link *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 .sop-link.sop-editorial-inline-link[data-sop-paused] *,.sop-link.sop-editorial-inline-link[data-paused=true] *,.sop-link.sop-editorial-inline-link[data-motion-running=false] *,.sop-link.sop-editorial-inline-link[data-wb-paused=true] *{animation-play-state:paused!important}
 @media(forced-colors:active){.sop-link.sop-editorial-inline-link{color:CanvasText;background:Canvas;border:1px solid CanvasText;box-shadow:none}.sop-link.sop-editorial-inline-link :is(button,input,textarea,select,a){color:ButtonText;border-color:ButtonText;box-shadow:none}}
+
+/* 文章内で下線が文字に触れないようにする */
+.sop-link.sop-editorial-inline-link { text-underline-offset:.28em;letter-spacing:.035em }

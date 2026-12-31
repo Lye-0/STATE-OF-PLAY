@@ -1,5 +1,5 @@
 @import "../../../shared/workbench/base.css";
-/* Compact Row Context — 削除操作と起動面の文字を明るい背景に適合。 */
+/* Compact Row Context — 操作名を先頭に揃え、キーと状態だけを右に残した短い二列の文書ツール。 */
 .sop-wb.sop-compact-row-context {--wb-bg:#f3f7fa;--wb-surface:#dce5ec;--wb-ink:#293c50;--wb-muted:#40576b;--wb-accent:#355a7c;--wb-line:#a7bacb;--wb-radius:6px;color-scheme:light}.sop-wb.sop-compact-row-context .wb-art{pointer-events:none}.sop-wb.sop-compact-row-context :is(.wb-search-results,.wb-command-dialog,.wb-context-panel,.wb-nav-flyout,.wb-nav-dialog){color:var(--wb-ink);background:var(--wb-bg)}.sop-wb.sop-compact-row-context .wb-context-target{border-radius:4px;padding:16px;gap:12px}.sop-wb.sop-compact-row-context .wb-context-object{width:38px;height:38px}.sop-wb.sop-compact-row-context .wb-context-panel{border-radius:4px;padding:9px}
 .sop-wb.sop-compact-row-context{max-width:100%}.sop-wb.sop-compact-row-context,.sop-wb.sop-compact-row-context *{box-sizing:border-box}.sop-wb.sop-compact-row-context :is(button,input,textarea,a){min-width:0}
 .sop-wb.sop-compact-row-context:focus-visible,.sop-wb.sop-compact-row-context :is(button,input,textarea,a,[tabindex]):focus-visible{outline:2px solid var(--sop-focus,#719ad4);outline-offset:3px}
@@ -14,3 +14,55 @@
 .sop-wb.sop-compact-row-context.sop-compact-row-context .wb-context-object{box-shadow:none;border-width:1px;background:transparent}.sop-wb.sop-compact-row-context.sop-compact-row-context .wb-context-object::before,.sop-wb.sop-compact-row-context.sop-compact-row-context .wb-context-object::after{display:none}.sop-wb.sop-compact-row-context.sop-compact-row-context .wb-context-object i{box-shadow:none}
 
 @media(forced-colors:active){.sop-wb.sop-compact-row-context.sop-compact-row-context{--paper:Canvas;--ink:CanvasText;--muted:CanvasText;--accent:Highlight;--edge:ButtonText;--ff-ink:CanvasText;--ff-muted:CanvasText;--sg-bg:Canvas;--sg-ink:CanvasText;--sg-muted:CanvasText;--sg-a:Highlight;--wb-bg:Canvas;--wb-ink:CanvasText;--wb-muted:CanvasText;--wb-accent:Highlight;color:CanvasText;background:Canvas;border-color:ButtonText;box-shadow:none}.sop-wb.sop-compact-row-context.sop-compact-row-context :is(button,input,textarea,select,a){color:ButtonText;border-color:ButtonText;box-shadow:none}.sop-wb.sop-compact-row-context.sop-compact-row-context :is(button,input,textarea,select,a):focus-visible{outline-color:Highlight}.sop-wb.sop-compact-row-context.sop-compact-row-context :is([aria-current=page],[aria-selected=true],[data-selected=true]){color:HighlightText;background:Highlight;border-color:Highlight}}
+/* 対象と操作の選択 */
+.sop-wb.sop-compact-row-context.sop-compact-row-context[data-wb-kind] .wb-context-open{min-width:44px;min-height:44px;transition:background-color .2s,box-shadow .25s}
+.sop-wb.sop-compact-row-context.sop-compact-row-context[data-wb-kind] .wb-context-open svg{transition:rotate .34s cubic-bezier(.17,.84,.26,1.14)}
+.sop-wb.sop-compact-row-context.sop-compact-row-context[data-wb-kind] .wb-context-open:is(:hover,:focus-visible,[aria-expanded=true]) svg{rotate:90deg}
+.sop-wb.sop-compact-row-context.sop-compact-row-context[data-wb-kind] .wb-context-panel{scrollbar-width:thin;scrollbar-color:var(--wb-accent) transparent;overscroll-behavior:contain}
+.sop-wb.sop-compact-row-context.sop-compact-row-context[data-wb-kind] .wb-context-target:has([aria-expanded=true]){opacity:.24}
+.sop-wb.sop-compact-row-context.sop-compact-row-context[data-wb-kind] .wb-context-target{min-height:0;padding:16px;gap:12px}
+.sop-wb.sop-compact-row-context.sop-compact-row-context[data-wb-kind] .wb-context-target-copy{min-width:0}
+.sop-wb.sop-compact-row-context.sop-compact-row-context[data-wb-kind] .wb-context-target-copy strong{font-size:17px;font-weight:550;line-height:1.45;letter-spacing:-.02em;margin-block:2px}
+.sop-wb.sop-compact-row-context.sop-compact-row-context[data-wb-kind] .wb-context-target-copy .wb-eyebrow{display:none}
+.sop-wb.sop-compact-row-context.sop-compact-row-context[data-wb-kind] .wb-context-target-copy small{font-size:12px;line-height:1.5;text-wrap:pretty;margin-top:3px}
+.sop-wb.sop-compact-row-context.sop-compact-row-context[data-wb-kind] [data-menu-action]:is(:focus,:hover):not([data-danger=true],[aria-disabled=true]){box-shadow:inset 3px 0 var(--wb-accent);background-color:color-mix(in srgb,var(--wb-accent) 11%,var(--wb-bg))}
+.sop-wb.sop-compact-row-context.sop-compact-row-context[data-wb-kind] .wb-context-panel{padding:6px;width:min(258px,calc(100vw - 20px))}
+.sop-wb.sop-compact-row-context.sop-compact-row-context[data-wb-kind] .wb-context-subject{margin:0;padding:6px 9px 0;font-size:13px;line-height:1.4;font-weight:600}
+.sop-wb.sop-compact-row-context.sop-compact-row-context[data-wb-kind] .wb-context-heading{min-height:0;padding:4px 9px 8px;margin:0 0 4px;font:11px/1.4 Arial,sans-serif;letter-spacing:.02em}
+.sop-wb.sop-compact-row-context.sop-compact-row-context[data-wb-kind] .wb-context-separator{margin:4px 8px}
+.sop-wb.sop-compact-row-context.sop-compact-row-context[data-wb-kind] .wb-context-items button[role]{min-height:36px;gap:8px;padding:5px 9px}
+.sop-wb.sop-compact-row-context.sop-compact-row-context[data-wb-kind] .wb-menu-copy strong{font-size:13px;line-height:1.45}
+@media(pointer:coarse){.sop-wb.sop-compact-row-context.sop-compact-row-context[data-wb-kind] .wb-context-items button[role]{min-height:44px}
+}
+
+/* 操作名を先頭に揃え、キーと状態だけを右に残した短い二列の文書ツール。 */
+.sop-wb.sop-compact-row-context[data-wb-kind] {
+  .wb-context-panel { width:min(312px, calc(100vw - 20px));border-radius:10px;padding:8px }
+  @media (min-width:360px) {
+    .wb-context-items[data-wb-item-count="7"][data-wb-compact=true]:not(:has(.wb-menu-group)) {
+      display:grid; gap:5px; grid-template-columns:repeat(2,minmax(0,1fr));
+      grid-template-areas:
+        "a b"
+        "c c"
+        "d e"
+        "f g";
+      .wb-context-batch {display:contents}
+      .wb-context-separator {display:none}
+      button[role] {height:auto; min-width:0; min-height:44px; gap:5px; padding:6px; grid-template-columns:19px minmax(0,1fr) auto; text-align:start}
+      .wb-menu-copy strong {font-size:12px;line-height:1.45;text-wrap:balance}
+      .wb-menu-copy small {margin:0;line-height:1.4}
+      button[data-wb-index="0"] {grid-area:a;}
+      button[data-wb-index="1"] {grid-area:b;}
+      button[data-wb-index="2"] {grid-area:c;}
+      button[data-wb-index="3"] {grid-area:d;}
+      button[data-wb-index="4"] {grid-area:e;}
+      button[data-wb-index="5"] {grid-area:f;}
+      button[data-wb-index="6"] {grid-area:g;}
+    }
+  }
+
+  .wb-context-items button[role]:not([aria-checked]) .wb-menu-glyph {display:none}
+  .wb-context-items button[role] {display:flex;border-bottom:1px solid var(--wb-line);border-radius:0}
+  .wb-context-items button[role][aria-checked] .wb-menu-glyph {order:1}
+
+}

@@ -18,8 +18,11 @@ function globalKey(event:KeyboardEvent){if(event.defaultPrevented||event.isCompo
  const candidate=candidates.find(s=>s.root.contains(document.activeElement))??candidates.find(s=>!top||top.contains(s.root));
  if(candidate){event.preventDefault();candidate.open();}
 }
+function launcherPreview(items:CommandItem[]){
+ return items.filter(item=>!item.disabled).slice(0,2).map(item=>item.label).join('　·　');
+}
 export function commandMarkup(options:CommandOptions={},prefix='wb-command'){
- return `<div class="wb-command-launcher">${art('launcher')}<div class="wb-command-symbol" aria-hidden="true">${icon('command')}<i></i><i></i><i></i></div><div class="wb-launch-copy"><span class="wb-eyebrow">COMMAND CENTER</span><strong>${h(options.label??'コマンドパレット')}</strong><p>探す。選ぶ。すぐに実行。</p></div><button type="button" class="wb-command-launch" ${options.disabled?'disabled':''}>${icon('search')}<span>${h(options.triggerLabel??'コマンドを探す')}</span><kbd>Ctrl K</kbd></button></div><dialog class="wb-command-dialog" aria-labelledby="${prefix}-title" data-demo-root><div class="wb-command-frame">${art('command')}<header class="wb-command-top"><span class="wb-eyebrow" id="${prefix}-title">${h(options.label??'コマンドパレット')}</span><button type="button" class="wb-command-close wb-icon-button" aria-label="閉じる">${icon('close')}</button></header><div class="wb-command-path" hidden></div><div class="wb-command-entry">${icon('search')}<input type="search" class="wb-command-input" role="combobox" aria-label="コマンドを検索" aria-autocomplete="list" aria-expanded="true" aria-controls="${prefix}-list" placeholder="${h(options.placeholder??'何をしますか？')}" autocomplete="off"><kbd>ESC</kbd></div><nav class="wb-command-ancestors" aria-label="コマンドの階層" hidden></nav><nav class="wb-command-groups" aria-label="分類で絞り込む" hidden></nav><div id="${prefix}-list" class="wb-command-list" role="listbox" aria-label="コマンド一覧"></div><p class="wb-command-status" role="status"></p><footer class="wb-command-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 選択</span><span><kbd>↵</kbd> 実行</span><output>0 COMMANDS</output></footer></div></dialog><span class="wb-sr wb-command-announcement" role="status"></span>`;
+ return `<div class="wb-command-launcher">${art('launcher')}<div class="wb-command-symbol" aria-hidden="true">${icon('command')}<i></i><i></i><i></i></div><div class="wb-launch-copy"><span class="wb-eyebrow">COMMAND CENTER</span><strong>${h(options.label??'コマンドパレット')}</strong><p>${h(launcherPreview(options.items??[]))}</p></div><button type="button" class="wb-command-launch" ${options.disabled?'disabled':''}>${icon('search')}<span>${h(options.triggerLabel??'コマンドを探す')}</span><kbd>${options.hotkey?'Ctrl K':'↵'}</kbd></button></div><dialog class="wb-command-dialog" aria-labelledby="${prefix}-title" data-demo-root><div class="wb-command-frame">${art('command')}<header class="wb-command-top"><span class="wb-eyebrow" id="${prefix}-title">${h(options.label??'コマンドパレット')}</span><button type="button" class="wb-command-close wb-icon-button" aria-label="閉じる">${icon('close')}</button></header><div class="wb-command-path" hidden></div><div class="wb-command-entry">${icon('search')}<input type="search" class="wb-command-input" role="combobox" aria-label="コマンドを検索" aria-autocomplete="list" aria-expanded="true" aria-controls="${prefix}-list" placeholder="${h(options.placeholder??'何をしますか？')}" autocomplete="off"><kbd>ESC</kbd></div><nav class="wb-command-ancestors" aria-label="コマンドの階層" hidden></nav><nav class="wb-command-groups" aria-label="分類で絞り込む" hidden></nav><div id="${prefix}-list" class="wb-command-list" role="listbox" aria-label="コマンド一覧"></div><p class="wb-command-status" role="status"></p><footer class="wb-command-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 選択</span><span><kbd>↵</kbd> 実行</span><output>0 COMMANDS</output></footer></div></dialog><span class="wb-sr wb-command-announcement" role="status"></span>`;
 }
 export function createCommand(root:HTMLElement,provided:CommandOptions={}):WorkbenchAPI<CommandOptions,CommandState>{
  let options=seed(root,provided),items=unique(options.items??[]),isOpen=false,query='',active=0,busy=false,error='',lastCommand:string|null=null;
@@ -27,6 +30,15 @@ export function createCommand(root:HTMLElement,provided:CommandOptions={}):Workb
  let trail:CommandItem[]=[],visible:CommandItem[]=[],returnTo:HTMLElement|null=null,release: (()=>void)|undefined,execution:AbortController|undefined,token=0;
  const life=lifecycle(root),host=owned(root),uid=identity('wb-command');host.innerHTML=commandMarkup(options,uid);
  const dialog=host.querySelector<HTMLDialogElement>('dialog')!,input=host.querySelector<HTMLInputElement>('.wb-command-input')!,list=host.querySelector<HTMLElement>('.wb-command-list')!,trigger=host.querySelector<HTMLButtonElement>('.wb-command-launch')!;
+ const preview=host.querySelector<HTMLElement>('.wb-launch-copy p')!;
+ const keycap=trigger.querySelector('kbd')!;
+ function syncLauncher(){
+  preview.textContent=launcherPreview(items);
+  keycap.textContent=options.hotkey?(/Mac|iPhone|iPad/.test(navigator.platform)?'⌘ K':'Ctrl K'):'↵';
+  keycap.setAttribute('aria-hidden','true');
+  trigger.setAttribute('aria-keyshortcuts',options.hotkey?'Control+k Meta+k':'Enter');
+ }
+ syncLauncher();
  const trackSelection=getComputedStyle(root).getPropertyValue('--wb-track-selection').trim()==='1';
  const hoverFocus=getComputedStyle(root).getPropertyValue('--wb-hover-focus').trim()!=='0';
  const scene=createScene(root,list,life,index=>move(index));
@@ -81,7 +93,7 @@ export function createCommand(root:HTMLElement,provided:CommandOptions={}):Workb
  async function execute(index:number){const item=visible[index];if(!item||item.disabled||busy||options.disabled)return;
   if(item.children?.length){unique(item.children);trail.push(item);query='';selectedGroup=null;active=0;paint(true);life.pulse('drill');return;}
   error='';busy=true;const n=++token;execution=new AbortController();paint();
-  try{const result=await options.onExecute?.(item,execution.signal);if(life.dead||n!==token)return;busy=false;lastCommand=item.id;host.querySelector<HTMLElement>('.wb-command-announcement')!.textContent=`${item.label} を選択しました。`;emit(root,{...state(),executed:item.id});if(result!==false)requestOpen(false);paint();}
+  try{const result=await options.onExecute?.(item,execution.signal);if(life.dead||n!==token)return;busy=false;lastCommand=item.id;preview.textContent=`✓　${item.label}`;host.querySelector<HTMLElement>('.wb-command-announcement')!.textContent=`${item.label} を選択しました。`;emit(root,{...state(),executed:item.id});if(result!==false)requestOpen(false);paint();}
   catch(e){if(life.dead||n!==token)return;busy=false;if((e as Error).name!=='AbortError')error=e instanceof Error?e.message:'コマンドの実行に失敗しました。';paint();}
  }
  trigger.addEventListener('click',()=>requestOpen(true),{signal:life.signal});
@@ -99,6 +111,6 @@ export function createCommand(root:HTMLElement,provided:CommandOptions={}):Workb
  life.cleanup(()=>{applyOpen(false);execution?.abort();shortcuts.delete(shortcut);if(!shortcuts.size&&listening){document.removeEventListener('keydown',globalKey);listening=false;}});
  paint();if(options.open??options.defaultOpen)applyOpen(true);
  return {getState:state,open:()=>requestOpen(true),close:()=>requestOpen(false),reset(){if(life.dead)return;query='';trail=[];selectedGroup=null;active=0;error='';paint(true);},setPaused:life.setPaused,destroy:life.destroy,
-  update(next){if(life.dead)return;const changed=next.items!==undefined&&next.items!==options.items;options={...options,...next};if(changed){items=unique(next.items!);let level=items;const retained:CommandItem[]=[];for(const previous of trail){const replacement=level.find(item=>item.id===previous.id&&!item.disabled&&item.children?.length);if(!replacement)break;retained.push(replacement);level=unique(replacement.children!);}trail=retained;}if(next.open!==undefined)applyOpen(next.open);if(options.disabled)applyOpen(false);paint();}
+  update(next){if(life.dead)return;const changed=next.items!==undefined&&next.items!==options.items;options={...options,...next};if(changed){items=unique(next.items!);let level=items;const retained:CommandItem[]=[];for(const previous of trail){const replacement=level.find(item=>item.id===previous.id&&!item.disabled&&item.children?.length);if(!replacement)break;retained.push(replacement);level=unique(replacement.children!);}trail=retained;}if(changed||'hotkey' in next)syncLauncher();if(next.open!==undefined)applyOpen(next.open);if(options.disabled)applyOpen(false);paint();}
  };
 }

@@ -11,7 +11,7 @@ const config = {
   "tone": 631,
   "travel": 44
 };
-/** 造形を保ち、部品本体に固定位置のON/OFF目盛りを追加。 */
+/** 十字溝に沿って二つの滑子が直交移動し、一本の連結棒が倒れ込む。 */
 export default function TrammelToggle(props: SimpleToggleProps) {
   const {element, checked} = useSimpleToggle(config, props);
   const {checked: _checked, defaultChecked: _initial, onCheckedChange: _change, className = '', ...buttonProps} = props;

@@ -1,6 +1,11 @@
-@import '../../../shared/selection-base.css';
-@import '../../../shared/selection-content.css';
-/* Outline Tabs: 塗りを抑えた枠と小さな状態マーク。 */
-.sop-outline-tabs{--tab-scroll-thumb:#b6d9dd;--choice-base:transparent;--choice-line:#526368;--choice-marker:transparent;--choice-on:#dfeced;--choice-accent:#b6d9dd;--choice-radius:7px;}
-.sop-outline-tabs > .sop-choice-list{padding:0;gap:4px;border:0}.sop-outline-tabs > .sop-choice-list > .sop-choice-item{border:1px solid #506065;min-height:44px}.sop-outline-tabs > .sop-choice-list > .sop-choice-marker{border:1px solid #b1d2d7;box-shadow:none}.sop-outline-tabs > .sop-choice-list > .sop-choice-item[data-selected=true]{background:#42646b25}.sop-outline-tabs > .sop-choice-list > .sop-choice-item .sop-choice-icon{display:none}.sop-outline-tabs > .sop-choice-panels > .sop-choice-panel{background:#1b2427}
-
+@import "../../../shared/selection-base.css";
+@import "../../../shared/selection-press.css";
+@import "../../../shared/selection-content.css";
+/* 枠線で現在の仕様を囲む */
+.sop-choice.sop-outline-tabs[data-edition][data-orientation]{--choice-base:#f4f6fa;--choice-ink:#151926;--choice-muted:#535c73;--choice-accent:#394760;--choice-on:#151926;--choice-line:color-mix(in srgb,var(--choice-ink) 24%,var(--choice-base));--choice-radius:8px;}
+.sop-choice.sop-outline-tabs[data-edition][data-orientation]{--seat:6px;--seat-fill:transparent}
+.sop-choice.sop-outline-tabs[data-edition][data-orientation] .sop-choice-marker{border:2px solid var(--choice-accent)}
+.sop-choice.sop-outline-tabs[data-edition][data-orientation] .sop-choice-marker::after{display:none}
+.sop-choice.sop-outline-tabs[data-edition][data-orientation] .sop-choice-panel{margin-top:-6px}
+@media(prefers-reduced-motion:reduce){.sop-choice.sop-outline-tabs[data-edition][data-orientation] .sop-choice-marker{transition:none}}
+@media(forced-colors:active){.sop-choice.sop-outline-tabs[data-edition][data-orientation] [data-selected=true]{outline:2px solid Highlight;outline-offset:-2px}}

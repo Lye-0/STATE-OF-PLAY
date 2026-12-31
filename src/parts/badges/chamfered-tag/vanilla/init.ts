@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "chamfered-tag",
   "kind": "badges",
   "variant": "essential",
-  "label": "小さな情報に、個性を。",
+  "label": "加工条件",
   "description": "",
   "defaultValue": [
     "ready"
@@ -14,24 +14,22 @@ const config: FoundationConfig = {
   "items": [
     {
       "value": "design",
-      "label": "Design",
-      "badge": "8",
+      "label": "Cut",
       "icon": "spark"
     },
     {
       "value": "motion",
-      "label": "Motion",
-      "badge": "4",
+      "label": "Bend",
       "icon": "clock"
     },
     {
       "value": "ready",
-      "label": "Ready",
+      "label": "Mill",
       "icon": "check"
     },
     {
       "value": "review",
-      "label": "Review",
+      "label": "Laser",
       "icon": "info"
     }
   ]

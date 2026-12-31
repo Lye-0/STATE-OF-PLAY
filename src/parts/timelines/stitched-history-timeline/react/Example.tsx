@@ -1,37 +1,37 @@
 import React, {useState} from 'react';
 import StitchedHistoryTimeline, {type StitchedHistoryTimelineProps} from './StitchedHistoryTimeline';
 const initial: StitchedHistoryTimelineProps = {
-  "label": "PROJECT HISTORY / サンプル",
+  "label": "仕立て",
   "defaultExpanded": [
     "review"
   ],
   "items": [
     {
       "id": "idea",
-      "title": "構想をまとめる",
-      "description": "目的と使う場面を整理。小さく試せる形にする。",
+      "title": "採寸",
+      "description": "袖丈と首回りを測りました。",
       "date": "09.12",
       "dateTime": "2026-09-12",
       "status": "done",
-      "meta": "NOTES / 01"
+      "meta": "アトリエ・記録"
     },
     {
       "id": "review",
-      "title": "デザインを確かめる",
-      "description": "画面と操作の両方を確認する。\n見た目だけでなく、使った後の感覚まで。",
+      "title": "仮縫い",
+      "description": "肩のラインに合わせて袖の長さを調整。",
       "date": "09.18",
       "dateTime": "2026-09-18",
       "status": "active",
-      "meta": "REVIEW / 02"
+      "meta": "アトリエ"
     },
     {
       "id": "release",
-      "title": "次の人へ届ける",
-      "description": "利用例と必要なファイルを揃えて、公開の準備をする。",
+      "title": "納品",
+      "description": "最終調整の後に店頭でお渡しします。",
       "date": "09.24",
       "dateTime": "2026-09-24",
       "status": "pending",
-      "meta": "RELEASE / 03"
+      "meta": "アトリエ・予定"
     }
   ]
 };

@@ -1,4 +1,4 @@
-import {createCore,syncHeading,q,escape,svg,asStrings,type Choice,type FoundationOptions,type FoundationConfig,type FoundationController,type FoundationValue} from '../core.ts';
+import {badgeScale,createCore,syncHeading,q,escape,svg,asStrings,type Choice,type FoundationOptions,type FoundationConfig,type FoundationController,type FoundationValue} from '../core.ts';
 import {sequenceHeading} from './pagination.ts';
 import {materialSurface,removalEcho} from './motion.ts';
 
@@ -44,6 +44,7 @@ export function mountBadges(root:HTMLElement,config:FoundationConfig,options:Fou
   const focusKey=focusNode?.dataset.tagKey,focusRemove=active?.hasAttribute('data-tag-remove'),oldOrder=[...records.keys()],focusIndex=focusKey===undefined?-1:oldOrder.indexOf(focusKey);
   const keep=new Set(items.map(item=>item.value));
   for(const [value,record]of records)if(!keep.has(value)){if(reason!=='initial'&&reason!=='reset')removalEcho(root,record.node,echoes);record.art.destroy();record.node.remove();records.delete(value);}
+  const updateBadge=badgeScale(items);
   let cursor=body.firstElementChild;
   for(const item of items){
    let record=records.get(item.value);if(record&&record.mode!==!!o.selectable){record.art.destroy();if(cursor===record.node)cursor=record.node.nextElementSibling;record.node.remove();records.delete(item.value);record=undefined;}
@@ -54,7 +55,7 @@ export function mountBadges(root:HTMLElement,config:FoundationConfig,options:Fou
    const icon=item.icon?svg(item.icon):'';
    const copy=`${icon}<span class="sq-chip-text">${escape(item.label)}</span>${o.selectable?'<span class="sq-check" aria-hidden="true">✓</span>':''}`;
    if(record.copy.innerHTML!==copy)record.copy.innerHTML=copy;
-   record.badge.hidden=item.badge===undefined||item.badge==='';record.badge.textContent=item.badge??'';
+   updateBadge(record.badge,item,record.input);
    if(record.input){record.input.checked=on;record.input.disabled=disabled;record.input.name=o.name??'';record.input.setAttribute('aria-label',item.label);record.input.setAttribute('aria-readonly',String(readonly));}
    if(o.removable){if(!record.remove){record.remove=document.createElement('button');record.remove.type='button';record.remove.className='sq-chip-remove';record.remove.innerHTML=svg('close');record.node.append(record.remove);}record.remove.dataset.tagRemove=item.value;record.remove.disabled=disabled||readonly;record.remove.setAttribute('aria-label',`${item.label} を削除`);}
    else if(record.remove){record.remove.remove();record.remove=undefined;}

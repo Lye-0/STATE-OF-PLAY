@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "ceramic-tags",
   "kind": "badges",
   "variant": "ceramic",
-  "label": "小さな情報に、個性を。",
+  "label": "釉薬",
   "description": "",
   "defaultValue": [
     "ready"
@@ -14,21 +14,19 @@ const config: FoundationConfig = {
   "items": [
     {
       "value": "design",
-      "label": "Design",
-      "badge": "8"
+      "label": "青磁"
     },
     {
       "value": "motion",
-      "label": "Motion",
-      "badge": "4"
+      "label": "白釉"
     },
     {
       "value": "ready",
-      "label": "Ready"
+      "label": "織部"
     },
     {
       "value": "review",
-      "label": "Review"
+      "label": "透明"
     }
   ]
 };

@@ -1,6 +1,6 @@
 # Spool Notes Accordion
 
-上下の二つの巻き枠から一本の糸を引くノート。本文の高さに沿って糸をつなぎ、横の留めで紙を支える。開閉時は巻き枠が回り、見出しと本文は静止する。
+リールの回転と録音波形を連動。
 
 ## 内容の差し替え
 Reactではitemsのcontentへ文章・図・フォーム等のReactNodeを渡します。Vanillaでは各.sop-accordion-content内を置き換えます。data-valueは同一個体内で一意にしてください。

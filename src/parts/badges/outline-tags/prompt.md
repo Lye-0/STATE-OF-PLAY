@@ -2,7 +2,7 @@
 
 落ち着いた、汎用性のあるBタイプです。輪郭だけで、伝える。
 
-表示タグ・複数選択・削除操作に対応。onAction(value)で削除を通知します。controlledではitemsを親から更新してください。
+暗い画面でも境界と状態が分かる細い枠。onAction(value)で削除を通知します。controlledではitemsを親から更新してください。
 
 ## 視覚的な正本
 styles.cssとshared/foundation/base.cssを基準に、Outlineの素材・輪郭・文字・余白を保ってください。色は#c5cece、面は#171b1eを中心に構成します。文字の可読性とフォーカス輪郭を維持し、絵文字で装飾を代替しないでください。見た目の差だけでなく、badgesの役割を維持します。

@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "outline-document-upload",
   "kind": "uploads",
   "variant": "essential",
-  "label": "提出用ファイル",
+  "label": "参照ドキュメント",
   "description": "",
   "defaultValue": [],
   "multiple": true,

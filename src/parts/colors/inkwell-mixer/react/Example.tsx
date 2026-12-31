@@ -1,15 +1,15 @@
 import React, {useState} from 'react';
 import InkwellMixer from './InkwellMixer';
 const initial = {
-  "label": "Color study",
-  "defaultValue": "#A5BCE0",
+  "label": "インクの濃さ",
+  "defaultValue": "#D8833B",
   "palette": [
-    "#A5BCE0",
-    "#BCACCF",
-    "#E0B494",
-    "#B8CCAE",
-    "#E5DBBF",
-    "#26394B"
+    "#D8833B",
+    "#944722",
+    "#54442C",
+    "#171713",
+    "#F6D547",
+    "#F2B43B"
   ]
 };
-export default function Example() {const [value,setValue]=useState('#A5BCE0');return <InkwellMixer {...initial} value={value} onValueChange={setValue} />;}
+export default function Example() {const [value,setValue]=useState('#D8833B');return <InkwellMixer {...initial} value={value} onValueChange={setValue} />;}

@@ -1,0 +1,29 @@
+.sop-foundation[data-foundation=badges]:where(:not(.sop-sequence,[class*="sop-lgc-"])) {
+  .ff-tags {justify-content:start;padding:0;gap:7px;align-items:stretch}
+  .ff-tag {position:relative;min-height:42px;gap:0;padding:0;border-radius:var(--key,8px);background:var(--tile,var(--shade));color:var(--ink);border:1px solid var(--edge);transition:color .22s,background-color .22s,border-color .22s,box-shadow .3s}
+  .ff-tag>span,.ff-tag label>span {font:500 14px/1.4 var(--type,Arial),sans-serif;min-width:0;gap:7px;padding:9px 12px}
+  .ff-tag label {align-self:stretch;display:flex;align-items:center;flex-grow:1;position:static}
+  .ff-tag label::after {content:"";position:absolute;inset:0;z-index:1}
+  .ff-tag button {width:36px;height:38px;position:relative;z-index:2;margin:0;opacity:1;border-radius:inherit;color:inherit;transition:rotate .26s}
+  .ff-tag button:hover {rotate:90deg}
+  .ff-tag small {padding:3px 6px;margin-inline-end:7px;border:0;opacity:1;font:12px monospace;line-height:1.3;border-radius:5px;background:color-mix(in srgb,currentColor 10%,transparent)}
+  .ff-tag svg {display:none}
+  .ff-tag button svg {display:block;width:16px;height:16px}
+  .ff-tag label>span::before {content:"";flex:none;width:8px;height:8px;border:1px solid currentColor;border-radius:50%;transition:transform .27s,background .23s}
+  .ff-tag[data-selected=true] {color:var(--paper);background:var(--accent);border-color:var(--accent)}
+  .ff-tag[data-selected=true] label>span::before {background:currentColor;transform:scale(1.1)}
+  .ff-tag:has(label):hover:not([data-tag-disabled=true]) {box-shadow:0 0 0 2px var(--paper),0 0 0 3px var(--accent)}
+  .ff-tag[data-tag-disabled=true] {opacity:.58}
+  .ff-tag[data-tag-disabled=true] label {cursor:default}
+  .ff-tag:has(:focus-visible) {outline:2px solid var(--accent);outline-offset:3px}
+  [data-tags-hint] {font:12px/1.5 Arial,sans-serif;margin:14px 0 0;color:var(--muted);display:flex;align-items:center;gap:14px}
+  [data-tags-hint]:empty {display:none}
+}
+
+.sop-foundation[data-foundation=badges]:not(.lgc-root):not(.sop-sequence) .ff-tag small {
+  font-variant-numeric:tabular-nums;
+  line-height:1.35;
+  text-align:center;
+  text-wrap:balance;
+  transition:color .22s,background-color .22s;
+}

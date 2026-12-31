@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "ceramic-loader",
   "kind": "loaders",
   "variant": "ceramic",
-  "label": "静かな、制作時間。",
+  "label": "",
   "description": "",
   "defaultValue": null,
   "content": "読み込み中…"

@@ -4,10 +4,10 @@ const config: FoundationConfig = {
   "id": "inspection-window-hint",
   "kind": "hints",
   "variant": "essential",
-  "label": "詳しく見る",
+  "label": "原寸で検査",
   "description": "",
   "defaultValue": null,
   "interactive": true,
-  "content": "必要な情報を、必要な場所に。選択の前に、意図と使い方を確認できます。"
+  "content": "表示倍率を等倍にすると、圧縮による輪郭の乱れを確認できます。"
 };
 export function init(element: HTMLElement, options: FoundationOptions = {}) { return mountHint(element, config, options); }

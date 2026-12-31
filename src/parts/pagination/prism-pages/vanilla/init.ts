@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "prism-pages",
   "kind": "pagination",
   "variant": "prism",
-  "label": "コレクションをめくる",
+  "label": "分光記録",
   "description": "",
   "defaultValue": 4,
   "totalPages": 12

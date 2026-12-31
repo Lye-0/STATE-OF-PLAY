@@ -1,29 +1,9 @@
 @import "../../../shared/action-button-base.css";
-/* 紙の右端をまたぐ布の封緘タブと、小さな銅の留めで押し面を綴じる。ホバーでは外側のタブが浮き、本文の面とラベルは安定したまま。 */
-.sop-action.sop-closure-tab-button{position:relative;isolation:isolate;display:inline-grid;grid-template-columns:minmax(0,1fr) 20px;align-items:center;justify-content:center;gap:18px;min-height:72px;min-width:200px;max-width:100%;padding:23px 30px;border:0;border-radius:3px;background:transparent;color:var(--button-ink,#293b49);font:600 14px/1.4 system-ui;letter-spacing:.025em;box-shadow:none;overflow:visible;transform:none;--sop-action-accent:#90b9df}
-.sop-action.sop-closure-tab-button,.sop-action.sop-closure-tab-button *,.sop-action.sop-closure-tab-button *::before,.sop-action.sop-closure-tab-button *::after{box-sizing:border-box}
-.sop-action.sop-closure-tab-button .sop-action-art{position:absolute;inset:0;z-index:0;overflow:visible;pointer-events:none;opacity:1}
-.sop-action.sop-closure-tab-button .sop-action-art i{position:absolute;display:block;pointer-events:none;transition:transform .5s cubic-bezier(.22,.8,.2,1),background-position .5s,border-radius .5s}
-.sop-action.sop-closure-tab-button .sop-action-art i::before,.sop-action.sop-closure-tab-button .sop-action-art i::after{content:"";position:absolute;pointer-events:none}
-.sop-action.sop-closure-tab-button .sop-action-label{position:relative;grid-column:1;grid-row:1;z-index:2;min-width:0;padding:0;background:none;overflow-wrap:anywhere}
-.sop-action.sop-closure-tab-button .sop-action-icon{position:relative;grid-column:2;grid-row:1;z-index:2;width:20px;height:20px;margin:0;transform:none}
-.sop-action.sop-closure-tab-button .sop-action-spinner{position:relative;right:auto;top:auto;grid-column:2;grid-row:1;justify-self:center;z-index:3}
-.sop-action.sop-closure-tab-button:not(:disabled):not([aria-disabled=true]):is(:hover,:active){transform:none}
-.sop-action.sop-closure-tab-button[aria-busy=true] .sop-action-art{opacity:1}
-.sop-action.sop-closure-tab-button:focus-visible{outline:2px solid var(--sop-focus,#90b9df);outline-offset:4px}
-.sop-action.sop-closure-tab-button:disabled,.sop-action.sop-closure-tab-button[aria-disabled=true]:not([aria-busy=true]){opacity:.48;cursor:not-allowed}
-
-.sop-action.sop-closure-tab-button{padding-right:48px;--button-ink:#46333d}
-.sop-action.sop-closure-tab-button .sop-action-art i:first-child{inset:0 21px 0 0;background:#efe7e2;border:1px solid #b5a4a7;border-radius:3px 0 0 3px}
-.sop-action.sop-closure-tab-button .sop-action-art i:nth-child(2){right:0;top:12px;bottom:12px;width:35px;background:#8e6070;clip-path:polygon(0 0,72% 0,100% 18%,100% 82%,72% 100%,0 100%);transform-origin:left center}
-.sop-action.sop-closure-tab-button .sop-action-art i:nth-child(3){right:25px;top:12px;bottom:12px;width:3px;background:#c6a0aa;transform-origin:left center}
-.sop-action.sop-closure-tab-button .sop-action-art i:nth-child(4){right:9px;top:calc(50% - 6px);width:12px;height:12px;background:#d7b4a2;border:2px solid #bf937e;border-radius:50%;box-shadow:inset 0 0 0 1px #ecd4c4}
-.sop-action.sop-closure-tab-button .sop-action-art i:nth-child(5){right:28px;top:7px;bottom:7px;width:1px;background:#c4b1b2}
-.sop-action.sop-closure-tab-button .sop-action-art i:nth-child(6){display:none}
-.sop-action.sop-closure-tab-button:not(:disabled):not([aria-disabled=true]):is(:hover,:focus-visible) .sop-action-art i:nth-child(2){transform:perspective(200px) rotateY(-23deg)}
-.sop-action.sop-closure-tab-button:not(:disabled):not([aria-disabled=true]):is(:hover,:focus-visible) .sop-action-art i:nth-child(4){transform:translateX(-2px)}
-
-@media(prefers-reduced-motion:reduce){.sop-action.sop-closure-tab-button,.sop-action.sop-closure-tab-button *,.sop-action.sop-closure-tab-button::before,.sop-action.sop-closure-tab-button::after,.sop-action.sop-closure-tab-button *::before,.sop-action.sop-closure-tab-button *::after{transition:none!important;animation:none!important}}
-@media(forced-colors:active){.sop-action.sop-closure-tab-button{color:ButtonText;background:ButtonFace;border:1px solid ButtonText;box-shadow:none}.sop-action.sop-closure-tab-button .sop-action-art,.sop-action.sop-closure-tab-button::before,.sop-action.sop-closure-tab-button::after{display:none}.sop-action.sop-closure-tab-button:focus-visible{outline-color:Highlight}}
-
-@media(forced-colors:active){.sop-action.sop-closure-tab-button .sop-action-spinner{border-right-style:none}}
+/* 封蝋のような円い留め具が回り、封筒の上蓋が開く */
+.sop-action.sop-closure-tab-button { background:#852e41;color:#ffe8dd;border-radius:9px;border:1px solid #b2666f;gap:34px }
+.sop-action.sop-closure-tab-button .sop-action-icon { width:30px;height:30px;background:#f6ccb0;color:#7d2d35;border-radius:50%;box-shadow:0 0 0 3px #f6ccb055 }
+.sop-action.sop-closure-tab-button .sop-action-art::before { content:"";position:absolute;inset:0;background:#ad4354;clip-path:polygon(0 0,100% 0,51% 78%);transition:transform .44s;transform-origin:top }
+.sop-action.sop-closure-tab-button:enabled:not([aria-disabled=true]):is(:hover,:focus-visible) .sop-action-art::before { transform:scaleY(.35) }
+.sop-action.sop-closure-tab-button:enabled:not([aria-disabled=true]):is(:hover,:focus-visible) .sop-action-icon { transform:rotate(20deg) }
+.sop-action.sop-closure-tab-button .sop-action-icon svg { width:17px }
+ .sop-action.sop-closure-tab-button .sop-action-spinner { right:32px }

@@ -1,35 +1,33 @@
 import React, {useState} from 'react';
 import PaperContext, {type PaperContextProps} from './PaperContext';
 const initial: PaperContextProps = {
-  "label": "ドキュメントの操作",
-  "targetLabel": "Project notes",
-  "targetDescription": "右クリック、Shift F10、または …",
+  "label": "原稿 03の操作",
+  "targetLabel": "原稿 03",
+  "targetDescription": "校正中",
   "items": [
     {
       "id": "open",
-      "label": "開く",
-      "icon": "file",
-      "shortcut": "Enter"
+      "label": "読む",
+      "icon": "file"
     },
     {
       "id": "copy",
       "label": "複製",
-      "icon": "copy",
-      "shortcut": "Ctrl D"
+      "icon": "copy"
     },
     {
       "id": "move",
-      "label": "移動先を選ぶ",
-      "icon": "folder",
+      "label": "送付先",
+      "icon": "grid",
       "children": [
         {
           "id": "folder-work",
-          "label": "作業フォルダー",
+          "label": "著者",
           "icon": "folder"
         },
         {
           "id": "folder-archive",
-          "label": "アーカイブ",
+          "label": "編集部",
           "icon": "folder"
         }
       ]
@@ -41,13 +39,13 @@ const initial: PaperContextProps = {
     },
     {
       "id": "pin",
-      "label": "ピン留め",
+      "label": "校了",
       "kind": "checkbox",
       "checked": true
     },
     {
       "id": "notify",
-      "label": "更新を通知",
+      "label": "返信通知",
       "kind": "checkbox"
     },
     {
@@ -57,14 +55,13 @@ const initial: PaperContextProps = {
     },
     {
       "id": "delete",
-      "label": "削除",
+      "label": "破棄",
       "icon": "trash",
       "danger": true
     },
     {
       "id": "share",
-      "label": "共有リンクを作成",
-      "description": "管理者のみ",
+      "label": "入稿",
       "disabled": true,
       "icon": "arrow"
     }

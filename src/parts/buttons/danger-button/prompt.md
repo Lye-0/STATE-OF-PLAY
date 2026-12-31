@@ -1,5 +1,5 @@
 # Danger Button — 再現と組み込みの仕様
-強すぎない赤の面。破壊的操作の意味を伝える。
+危険操作の赤を深くしてゴミ箱の輪郭を際立たせる。
 意図はタイプB（実用重視。寸法・可読性・低い演出量を維持。）です。ギャラリーのカードではなく、このパーツ単体を実装してください。
 
 ## 正本の構造と外観
@@ -14,6 +14,12 @@ markup.htmlおよびReact実装の.sop-action内の順序を保ちます。固�
 
 ## 固有スキンの数値（参照CSS）
 ```css
+@import "../../../shared/action-button-base.css";
+/* Danger Button — B. 強すぎない赤の面。破壊的操作の意味を伝える。 */
+
 .sop-action.sop-danger-button{min-width:142px;min-height:46px;padding:12px 20px;background:#492828;border-color:#98635f;color:#ffd5cf;border-radius:6px;}
 .sop-action.sop-danger-button:hover{background:#603131;border-color:#c28075;}
+
+/* 危険操作の赤を深くしてゴミ箱の輪郭を際立たせる */
+.sop-action.sop-danger-button { background:#511f27;color:#fff0ef;border-color:#c6606b }
 ```

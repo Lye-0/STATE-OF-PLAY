@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "clear-value-range",
   "kind": "sliders",
   "variant": "essential",
-  "label": "値を、ちょうどよく。",
+  "label": "明るさ",
   "description": "",
   "defaultValue": 62,
   "min": 0,

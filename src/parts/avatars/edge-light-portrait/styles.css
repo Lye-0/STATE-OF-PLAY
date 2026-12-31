@@ -1,9 +1,15 @@
 @import "../../../shared/signature/avatar.css";
-/* Edge Light Portrait — 暗い写真窓の一辺を光らせ、名前を光の延長として揃える。 */
-.sop-sig.sop-edge-light-portrait{--sg-a:#bed2dc;--sg-line:#8099aa;--sg-muted:#a6bbc7}.sop-sig.sop-edge-light-portrait .sg-portrait{width:75px;height:85px}.sop-sig.sop-edge-light-portrait .sg-portrait-picture{inset:0 5px 0 3px;border-radius:1px;background:linear-gradient(130deg,#738f9b,#152e49);border-right:4px solid #6e9eac}.sop-sig.sop-edge-light-portrait .sg-portrait-ring{border:0;border-left:1px solid #8bb0bf;border-radius:0;transform:translateX(-4px)}.sop-sig.sop-edge-light-portrait .sg-person-copy{padding-left:11px;border-left:1px solid #7f9bb0;align-items:flex-start;text-align:left}.sop-sig.sop-edge-light-portrait .sg-person[data-selected=true] .sg-portrait-picture{border-right-color:#c3e0dc;box-shadow:5px 0 16px #9ad1d933}.sop-sig.sop-edge-light-portrait .sg-person-name{font-weight:400;letter-spacing:.5px}
-@media(prefers-reduced-motion:reduce){.sop-sig.sop-edge-light-portrait,.sop-sig.sop-edge-light-portrait *,.sop-sig.sop-edge-light-portrait::before,.sop-sig.sop-edge-light-portrait::after{animation:none!important;transition:none!important}}
-@media(forced-colors:active){.sop-sig.sop-edge-light-portrait{color:CanvasText;background:Canvas;border:1px solid CanvasText;box-shadow:none}.sop-sig.sop-edge-light-portrait :is(button,input,a):focus-visible{outline:2px solid Highlight}}
-.sop-sig.sop-edge-light-portrait:focus-visible,.sop-sig.sop-edge-light-portrait :is(button,input,a):focus-visible{outline:2px solid var(--sop-focus,#b8dacb);outline-offset:4px}
+@import "../../../shared/signature/portrait-set.css";
 
-.sop-sig.sop-edge-light-portrait[data-sop-paused] *,.sop-sig.sop-edge-light-portrait[data-paused=true] *,.sop-sig.sop-edge-light-portrait[data-wb-paused=true] *{animation-play-state:paused!important;transition:none!important}
-.sop-sig.sop-edge-light-portrait *{animation-play-state:var(--sg-play,running)!important}
+/* 長方形の縁を細い光が走り、選んだ一枚に光が集まる。 */
+.sop-sig.sop-edge-light-portrait.sop-edge-light-portrait[data-sg-kind] {
+  --paper:#12223f; --ink:#ecf4ff; --muted:#b2c8e4; --accent:#8ddaff;
+  --edge:color-mix(in srgb,var(--ink) 20%,var(--paper)); --shade:color-mix(in srgb,var(--ink) 6%,var(--paper)); --wash:color-mix(in srgb,var(--accent) 16%,var(--paper));
+  --sg-bg:var(--paper); --sg-ink:var(--ink); --sg-muted:var(--muted); --sg-a:var(--accent); --sg-line:var(--edge);
+  width:100%;max-width:var(--width,420px);container-type:inline-size;color:var(--ink);background:var(--paper);border-radius:var(--radius,16px);padding:var(--pad,18px);overflow-wrap:anywhere;
+  --shape:6px;--height:78px;--rim:3px;--hover:scaleY(1.07);
+  .sg-portrait-ring:before {content:"";position:absolute;inset:10% auto 10% -1px;width:2px;background:var(--accent);box-shadow:0 0 9px var(--accent);transform:scaleY(.2);transition:transform .35s}
+  .sg-person[data-selected=true] .sg-portrait-ring:before,.sg-person:hover .sg-portrait-ring:before {transform:none}
+  @media(prefers-reduced-motion:reduce){*::before,*::after,* {transition:none!important;animation:none!important}}
+  @media(forced-colors:active){:is([aria-current],[data-selected=true]) {outline:2px solid Highlight;outline-offset:-2px}}
+}

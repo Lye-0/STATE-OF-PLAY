@@ -1,27 +1,17 @@
 @import "../../../shared/action-button-base.css";
-/* 左の五つの留め金が、押し面の切欠きをまたいで鋲でつながる。留め板と本文の輪郭を噛み合わせ、点を側帯へ足すだけではなく、保持している面と接合を見せる。 */
-.sop-action.sop-braille-edge-button{position:relative;isolation:isolate;display:inline-grid;grid-template-columns:minmax(0,1fr) 20px;align-items:center;justify-content:center;gap:18px;min-height:72px;min-width:200px;max-width:100%;padding:23px 30px;border:0;border-radius:3px;background:transparent;color:var(--button-ink,#293b49);font:600 14px/1.4 system-ui;letter-spacing:.025em;box-shadow:none;overflow:visible;transform:none;--sop-action-accent:#90b9df}
-.sop-action.sop-braille-edge-button,.sop-action.sop-braille-edge-button *,.sop-action.sop-braille-edge-button *::before,.sop-action.sop-braille-edge-button *::after{box-sizing:border-box}
-.sop-action.sop-braille-edge-button .sop-action-art{position:absolute;inset:0;z-index:0;overflow:visible;pointer-events:none;opacity:1}
-.sop-action.sop-braille-edge-button .sop-action-art i{position:absolute;display:block;pointer-events:none;transition:transform .5s cubic-bezier(.22,.8,.2,1),background-position .5s,border-radius .5s}
-.sop-action.sop-braille-edge-button .sop-action-art i::before,.sop-action.sop-braille-edge-button .sop-action-art i::after{content:"";position:absolute;pointer-events:none}
-.sop-action.sop-braille-edge-button .sop-action-label{position:relative;grid-column:1;grid-row:1;z-index:2;min-width:0;padding:0;background:none;overflow-wrap:anywhere}
-.sop-action.sop-braille-edge-button .sop-action-icon{position:relative;grid-column:2;grid-row:1;z-index:2;width:20px;height:20px;margin:0;transform:none}
-.sop-action.sop-braille-edge-button .sop-action-spinner{position:relative;right:auto;top:auto;grid-column:2;grid-row:1;justify-self:center;z-index:3}
-.sop-action.sop-braille-edge-button:not(:disabled):not([aria-disabled=true]):is(:hover,:active){transform:none}
-.sop-action.sop-braille-edge-button[aria-busy=true] .sop-action-art{opacity:1}
-.sop-action.sop-braille-edge-button:focus-visible{outline:2px solid var(--sop-focus,#90b9df);outline-offset:4px}
-.sop-action.sop-braille-edge-button:disabled,.sop-action.sop-braille-edge-button[aria-disabled=true]:not([aria-busy=true]){opacity:.48;cursor:not-allowed}
-
-.sop-action.sop-braille-edge-button{min-height:96px;min-width:min(230px,100%);padding:27px 30px 27px 61px;--button-ink:#3a3b38}
-.sop-action.sop-braille-edge-button .sop-action-art{z-index:auto}
-.sop-action.sop-braille-edge-button::before{content:"";position:absolute;left:0;top:0;bottom:0;width:47px;background:#9f8c6a;border-left:1px solid #bfb08f;z-index:1;pointer-events:none;clip-path:polygon(0 0,18px 0,18px 8%,100% 8%,100% 18%,18px 18%,18px 28%,100% 28%,100% 38%,18px 38%,18px 48%,100% 48%,100% 58%,18px 58%,18px 68%,100% 68%,100% 78%,18px 78%,18px 88%,100% 88%,100% 98%,18px 98%,18px 100%,0 100%);transition:transform .5s cubic-bezier(.22,.8,.2,1)}
-.sop-action.sop-braille-edge-button .sop-action-art i:first-child{inset:0 0 0 24px;background:#e9e7dd;border:1px solid #b3b3a8;z-index:0;clip-path:polygon(12px 0,100% 0,100% 100%,12px 100%,12px 98%,0 98%,0 88%,12px 88%,12px 78%,0 78%,0 68%,12px 68%,12px 58%,0 58%,0 48%,12px 48%,12px 38%,0 38%,0 28%,12px 28%,12px 18%,0 18%,0 8%,12px 8%)}
-.sop-action.sop-braille-edge-button .sop-action-art i:nth-child(n+2){left:35px;width:6px;height:6px;border-radius:50%;border:1px solid #766a55;background:radial-gradient(circle at 35% 30%,#f0e5c9,#c2b391);box-shadow:0 1px #645b4a;z-index:3}
-.sop-action.sop-braille-edge-button .sop-action-art i:nth-child(2){top:calc(13% - 3px)}.sop-action.sop-braille-edge-button .sop-action-art i:nth-child(3){top:calc(33% - 3px)}.sop-action.sop-braille-edge-button .sop-action-art i:nth-child(4){top:calc(53% - 3px)}.sop-action.sop-braille-edge-button .sop-action-art i:nth-child(5){top:calc(73% - 3px)}.sop-action.sop-braille-edge-button .sop-action-art i:nth-child(6){top:calc(93% - 3px)}
-.sop-action.sop-braille-edge-button:not(:disabled):not([aria-disabled=true]):is(:hover,:focus-visible)::before,.sop-action.sop-braille-edge-button:not(:disabled):not([aria-disabled=true]):is(:hover,:focus-visible) .sop-action-art i:nth-child(n+2){transform:translateX(2px)}
-
-@media(prefers-reduced-motion:reduce){.sop-action.sop-braille-edge-button,.sop-action.sop-braille-edge-button *,.sop-action.sop-braille-edge-button::before,.sop-action.sop-braille-edge-button::after,.sop-action.sop-braille-edge-button *::before,.sop-action.sop-braille-edge-button *::after{transition:none!important;animation:none!important}}
-@media(forced-colors:active){.sop-action.sop-braille-edge-button{color:ButtonText;background:ButtonFace;border:1px solid ButtonText;box-shadow:none}.sop-action.sop-braille-edge-button .sop-action-art,.sop-action.sop-braille-edge-button::before,.sop-action.sop-braille-edge-button::after{display:none}.sop-action.sop-braille-edge-button:focus-visible{outline-color:Highlight}}
-
-@media(forced-colors:active){.sop-action.sop-braille-edge-button .sop-action-spinner{border-right-style:none}}
+/* 点字のような小さな光が左から順に浮かび上がる */
+.sop-action.sop-braille-edge-button { background:#17191d;border-radius:40px;border-color:#44474d;padding-left:56px;color:#fff }
+.sop-action.sop-braille-edge-button .sop-action-icon { color:#9fffe2 }
+.sop-action.sop-braille-edge-button .sop-action-art i { width:4px;height:4px;border-radius:50%;transition:background .2s,box-shadow .35s }
+.sop-action.sop-braille-edge-button .sop-action-art i:nth-child(1) { left:19px;top:calc(50% + -6px);background:#90ffda;transition-delay:0ms }
+.sop-action.sop-braille-edge-button .sop-action-art i:nth-child(2) { left:19px;top:calc(50% + 2px);background:#90ffda;transition-delay:35ms }
+.sop-action.sop-braille-edge-button .sop-action-art i:nth-child(3) { left:27px;top:calc(50% + -6px);background:#676b70;transition-delay:70ms }
+.sop-action.sop-braille-edge-button .sop-action-art i:nth-child(4) { left:27px;top:calc(50% + 2px);background:#676b70;transition-delay:105ms }
+.sop-action.sop-braille-edge-button .sop-action-art i:nth-child(5) { left:35px;top:calc(50% + -6px);background:#676b70;transition-delay:140ms }
+.sop-action.sop-braille-edge-button .sop-action-art i:nth-child(6) { left:35px;top:calc(50% + 2px);background:#676b70;transition-delay:175ms }
+.sop-action.sop-braille-edge-button:enabled:not([aria-disabled=true]):is(:hover,:focus-visible) .sop-action-art i:nth-child(1) { box-shadow:0 0 7px #74f8ca;background:#8affcc }
+.sop-action.sop-braille-edge-button:enabled:not([aria-disabled=true]):is(:hover,:focus-visible) .sop-action-art i:nth-child(2) { box-shadow:0 0 7px #74f8ca;background:#8affcc }
+.sop-action.sop-braille-edge-button:enabled:not([aria-disabled=true]):is(:hover,:focus-visible) .sop-action-art i:nth-child(3) { box-shadow:0 0 7px #74f8ca;background:#8affcc }
+.sop-action.sop-braille-edge-button:enabled:not([aria-disabled=true]):is(:hover,:focus-visible) .sop-action-art i:nth-child(4) { box-shadow:0 0 7px #74f8ca;background:#8affcc }
+.sop-action.sop-braille-edge-button:enabled:not([aria-disabled=true]):is(:hover,:focus-visible) .sop-action-art i:nth-child(5) { box-shadow:0 0 7px #74f8ca;background:#8affcc }
+.sop-action.sop-braille-edge-button:enabled:not([aria-disabled=true]):is(:hover,:focus-visible) .sop-action-art i:nth-child(6) { box-shadow:0 0 7px #74f8ca;background:#8affcc }

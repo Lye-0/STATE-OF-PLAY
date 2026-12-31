@@ -8,13 +8,13 @@ const config: FoundationConfig = {
   "id": "outline-stepper",
   "kind": "numbers",
   "variant": "outline",
-  "label": "必要な量を、ちょうどよく。",
+  "label": "余白",
   "description": "",
   "defaultValue": 3,
   "min": 0,
   "max": 24,
   "step": 1,
-  "unit": "UNITS"
+  "unit": "px"
 };
 export type OutlineStepperProps = FoundationProps;
 /** Outline Stepper: Bタイプ。元の外観と、ネイティブ操作を保つ独立したDOM領域。 */

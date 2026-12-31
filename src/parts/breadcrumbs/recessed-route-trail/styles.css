@@ -1,43 +1,16 @@
 @import "../../../shared/foundation/base.css";
-/* 浅い一続きのくぼみに経路を収め、現在地を小さな段差で示すパンくず。 */
+@import "../../../shared/foundation/path-index.css";
 
-.sop-foundation.sop-recessed-route-trail.sop-recessed-route-trail{--paper:#fbf1df;--ink:#735b3c;--muted:#8c7558;--accent:#916e3d;--edge:#d6bd94;--ff-base:var(--paper);--ff-panel:var(--paper);--ff-ink:var(--ink);--ff-muted:var(--muted);--ff-accent:var(--accent);--ff-accent2:var(--accent);--ff-line:var(--edge);color:var(--ink);color-scheme:light;width:100%;min-width:0;max-width:min(100%,380px);padding:16px;background:var(--paper);overflow-wrap:anywhere;container-type:inline-size}
-.sop-foundation.sop-recessed-route-trail.sop-recessed-route-trail,.sop-foundation.sop-recessed-route-trail.sop-recessed-route-trail *,.sop-foundation.sop-recessed-route-trail.sop-recessed-route-trail *::before,.sop-foundation.sop-recessed-route-trail.sop-recessed-route-trail *::after{box-sizing:border-box}
-.sop-foundation.sop-recessed-route-trail.sop-recessed-route-trail .ff-eyebrow{display:none}
-.sop-foundation.sop-recessed-route-trail.sop-recessed-route-trail .ff-heading{font:600 13px/1.6 Arial,"Yu Gothic",sans-serif;min-width:0}
-.sop-foundation.sop-recessed-route-trail.sop-recessed-route-trail .ff-description{font:12px/1.8 Arial,"Yu Gothic",sans-serif;color:var(--muted)}
-.sop-foundation.sop-recessed-route-trail.sop-recessed-route-trail .ff-breadcrumb{position:relative;isolation:isolate;border:0;border-radius:0;background:none;padding:2px 0 0;min-width:0}
-.sop-foundation.sop-recessed-route-trail.sop-recessed-route-trail .ff-breadcrumb ol{position:relative;isolation:isolate;display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0;padding:0;list-style:none;min-width:0}
-.sop-foundation.sop-recessed-route-trail.sop-recessed-route-trail .ff-breadcrumb li{position:relative;isolation:isolate;display:flex;align-items:center;gap:6px;min-width:0;max-width:100%;font:13px/1.7 Arial,"Yu Gothic",sans-serif;padding:0;background:none;border:0}
-.sop-foundation.sop-recessed-route-trail.sop-recessed-route-trail .ff-breadcrumb li::before,.sop-foundation.sop-recessed-route-trail.sop-recessed-route-trail .ff-breadcrumb li::after,.sop-foundation.sop-recessed-route-trail.sop-recessed-route-trail .ff-breadcrumb ol::before,.sop-foundation.sop-recessed-route-trail.sop-recessed-route-trail .ff-breadcrumb ol::after{content:"";position:absolute;display:none;pointer-events:none;z-index:-1}
-.sop-foundation.sop-recessed-route-trail.sop-recessed-route-trail .ff-breadcrumb li>svg{flex:none;width:16px;height:16px;color:var(--muted)}
-.sop-foundation.sop-recessed-route-trail.sop-recessed-route-trail .ff-breadcrumb :is(a,[aria-current=page]){min-width:0;max-width:100%;overflow-wrap:anywhere;font:13px/1.7 Arial,"Yu Gothic",sans-serif;color:var(--ink);border:0;border-radius:0;background:none;min-height:36px;display:flex;align-items:center;text-decoration:none;padding:6px 0;box-shadow:none;transform:none}
-.sop-foundation.sop-recessed-route-trail.sop-recessed-route-trail .ff-breadcrumb [aria-current=page]{font-weight:700;color:var(--accent)}
-.sop-foundation.sop-recessed-route-trail.sop-recessed-route-trail .ff-crumb-more{position:relative;min-width:36px;min-height:36px;border:1px solid var(--edge);border-radius:0;background:var(--paper);color:var(--ink);font:16px/1 Arial,sans-serif;box-shadow:none;transform:none;padding:6px}
-.sop-foundation.sop-recessed-route-trail.sop-recessed-route-trail .ff-crumb-menu{position:fixed;width:min(300px,calc(100vw - 24px));max-width:calc(100vw - 24px);min-width:0;max-height:min(400px,calc(100vh - 24px));background:var(--paper);color:var(--ink);border:1px solid var(--edge);border-radius:0;box-shadow:none;padding:16px;overflow:auto}
-.sop-foundation.sop-recessed-route-trail.sop-recessed-route-trail .ff-crumb-menu a{display:flex;align-items:center;min-height:40px;min-width:0;max-width:100%;font:13px/1.7 Arial,"Yu Gothic",sans-serif;color:var(--ink);padding:10px 0;text-decoration:none;overflow-wrap:anywhere;border-bottom:1px solid var(--edge);border-radius:0;background:none}
-.sop-foundation.sop-recessed-route-trail.sop-recessed-route-trail .ff-crumb-menu a:last-child{border-bottom:0}
-.sop-foundation.sop-recessed-route-trail.sop-recessed-route-trail a[aria-disabled=true]{opacity:.45;cursor:default}
-.sop-foundation.sop-recessed-route-trail.sop-recessed-route-trail :is(a,button):focus-visible{outline:2px solid #2878c7;outline-offset:3px}
-.sop-foundation.sop-recessed-route-trail.sop-recessed-route-trail a:hover:not([aria-disabled=true]){color:var(--accent);text-decoration:underline;text-underline-offset:3px}
-.sop-foundation.sop-recessed-route-trail.sop-recessed-route-trail [hidden]{display:none!important}
-@media(prefers-reduced-motion:reduce){.sop-foundation.sop-recessed-route-trail.sop-recessed-route-trail,.sop-foundation.sop-recessed-route-trail.sop-recessed-route-trail *,.sop-foundation.sop-recessed-route-trail.sop-recessed-route-trail *::before,.sop-foundation.sop-recessed-route-trail.sop-recessed-route-trail *::after{animation:none!important;transition:none!important}}
-@media(forced-colors:active){.sop-foundation.sop-recessed-route-trail.sop-recessed-route-trail{--paper:Canvas;--ink:CanvasText;--muted:CanvasText;--accent:Highlight;--edge:ButtonText;--ff-base:Canvas;--ff-panel:Canvas;--ff-ink:CanvasText;--ff-muted:CanvasText;color:CanvasText!important;background:Canvas!important}.sop-foundation.sop-recessed-route-trail.sop-recessed-route-trail .ff-breadcrumb :is(a,button,[aria-current=page]),.sop-foundation.sop-recessed-route-trail.sop-recessed-route-trail .ff-crumb-menu,.sop-foundation.sop-recessed-route-trail.sop-recessed-route-trail .ff-crumb-menu a{color:CanvasText!important;background:Canvas!important;border-color:ButtonText!important;box-shadow:none!important;clip-path:none!important}.sop-foundation.sop-recessed-route-trail.sop-recessed-route-trail .ff-breadcrumb [aria-current=page]{color:HighlightText!important;background:Highlight!important;forced-color-adjust:none}.sop-foundation.sop-recessed-route-trail.sop-recessed-route-trail .ff-breadcrumb li::before,.sop-foundation.sop-recessed-route-trail.sop-recessed-route-trail .ff-breadcrumb li::after,.sop-foundation.sop-recessed-route-trail.sop-recessed-route-trail .ff-breadcrumb ol::before,.sop-foundation.sop-recessed-route-trail.sop-recessed-route-trail .ff-breadcrumb ol::after{display:none!important}}
-.sop-foundation.sop-recessed-route-trail.sop-recessed-route-trail{--paper:#eeeef5;--ink:#5b5975;--muted:#86849b;--accent:#6c6889;--edge:#c1bed5;max-width:100%;}
-.sop-foundation.sop-recessed-route-trail.sop-recessed-route-trail .ff-breadcrumb ol{gap:2px 8px;align-items:center;}
-.sop-foundation.sop-recessed-route-trail.sop-recessed-route-trail .ff-breadcrumb li{max-width:100%;flex:0 1 auto;}
-.sop-foundation.sop-recessed-route-trail.sop-recessed-route-trail .ff-breadcrumb li:not(:last-child)::after{content:"/";display:block;position:static;z-index:auto;color:var(--muted);font:11px Arial;opacity:.55;}
-.sop-foundation.sop-recessed-route-trail.sop-recessed-route-trail .ff-breadcrumb :is(a,[aria-current=page]){gap:6px;min-height:40px;}
-.sop-foundation.sop-recessed-route-trail.sop-recessed-route-trail .ff-crumb-more{min-height:40px;min-width:40px;}
-.sop-foundation.sop-recessed-route-trail.sop-recessed-route-trail .ff-breadcrumb ol{gap:2px 7px;padding:5px 9px;background:#e9e7ef;border-radius:5px;box-shadow:inset 0 1px 3px #64587928,0 1px 0 #fff9}
-.sop-foundation.sop-recessed-route-trail.sop-recessed-route-trail .ff-breadcrumb li:last-child{padding-inline:8px;background:#f8f7fb;border-radius:3px;box-shadow:0 1px 2px #64587925}
-.sop-foundation.sop-recessed-route-trail.sop-recessed-route-trail .ff-crumb-more{background:none;border:0;border-bottom:1px solid var(--edge)}
-
-/* Small material structure */
-.sop-foundation.sop-recessed-route-trail.sop-recessed-route-trail .ff-breadcrumb ol{gap:3px 5px;padding:7px 10px;background:#e5e2ee;border-radius:2px 11px 11px 2px;border-block:1px solid #d0c9de;box-shadow:inset 0 2px 3px #61577222,0 1px 0 #fffd}
-.sop-foundation.sop-recessed-route-trail.sop-recessed-route-trail .ff-breadcrumb ol::before{display:block;inset-inline-start:0;top:0;bottom:0;width:4px;background:#b9afca;clip-path:polygon(0 0,100% 5px,100% calc(100% - 5px),0 100%)}
-.sop-foundation.sop-recessed-route-trail.sop-recessed-route-trail .ff-breadcrumb li:not(:last-child)::after{content:"›"}
-.sop-foundation.sop-recessed-route-trail.sop-recessed-route-trail .ff-breadcrumb li:last-child{padding-inline:9px;background:#f7f5fb;box-shadow:0 1px 0 #b7acc9;border-radius:2px 6px 6px 2px}
-.sop-foundation.sop-recessed-route-trail.sop-recessed-route-trail .ff-breadcrumb li:last-child::before{display:block;inset-inline:3px;top:0;bottom:0;border-block:2px solid #d6cfe2;border-radius:2px 5px 5px 2px}
-.sop-foundation.sop-recessed-route-trail.sop-recessed-route-trail .ff-breadcrumb :is(a,[aria-current=page]){font-size:12px}
-.sop-foundation.sop-recessed-route-trail.sop-recessed-route-trail .ff-crumb-more{min-width:40px;min-height:40px;border:0;background:none}
+/* 深くくぼんだトレーに印を並べ、選択した面を明るくする。 */
+.sop-foundation.sop-recessed-route-trail.sop-recessed-route-trail[data-foundation] {
+  --paper:#211936; --ink:#f6eeff; --muted:#c6b8e0; --accent:#c4a4ff;
+  --edge:color-mix(in srgb,var(--ink) 20%,var(--paper)); --shade:color-mix(in srgb,var(--ink) 6%,var(--paper)); --wash:color-mix(in srgb,var(--accent) 16%,var(--paper));
+  --ff-base:var(--paper); --ff-ink:var(--ink); --ff-muted:var(--muted); --ff-accent:var(--accent); --ff-line:var(--edge);
+  .ff-heading {font:600 14px/1.4 Arial,sans-serif;letter-spacing:0;margin:0 0 15px}
+  .ff-eyebrow {display:none}
+  width:100%;max-width:var(--width,420px);container-type:inline-size;color:var(--ink);background:var(--paper);border-radius:var(--radius,16px);padding:var(--pad,18px);overflow-wrap:anywhere;
+  --radius:28px;--key:16px;--divide:"";ol {background:#0003;box-shadow:inset 0 3px 10px #0005;border-radius:22px;padding:6px}
+  .ff-heading {display:none}
+  @media(prefers-reduced-motion:reduce){*::before,*::after,* {transition:none!important;animation:none!important}}
+  @media(forced-colors:active){:is([aria-current],[data-selected=true]) {outline:2px solid Highlight;outline-offset:-2px}}
+}

@@ -4,29 +4,29 @@ const config: FoundationConfig = {
   "id": "compact-choice",
   "kind": "radios",
   "variant": "compact",
-  "label": "あなたの制作モード",
+  "label": "行間",
   "description": "",
   "defaultValue": "cloud",
   "required": true,
   "items": [
     {
       "value": "local",
-      "label": "Local",
-      "description": "手元の環境で、静かに。",
+      "label": "狭い",
+      "description": "1.2倍",
       "badge": "01",
       "icon": "file"
     },
     {
       "value": "cloud",
-      "label": "Cloud",
-      "description": "どこからでも、つながる。",
+      "label": "標準",
+      "description": "1.5倍",
       "badge": "02",
       "icon": "spark"
     },
     {
       "value": "hybrid",
-      "label": "Hybrid",
-      "description": "両方のよさを、ひとつに。",
+      "label": "広い",
+      "description": "2倍",
       "badge": "03",
       "icon": "home"
     }

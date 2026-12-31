@@ -8,13 +8,14 @@ const config: FoundationConfig = {
   "id": "essential-pages",
   "kind": "pagination",
   "variant": "essential",
-  "label": "コレクションをめくる",
+  "label": "ページ",
   "description": "",
   "defaultValue": 4,
-  "totalPages": 12
+  "totalPages": 12,
+  "paginationLayout": "anchored"
 };
 export type EssentialPagesProps = FoundationProps;
-/** Essential Pages: Bタイプ。元の外観と、ネイティブ操作を保つ独立したDOM領域。 */
+/** コンパクトな角丸キーで前後移動を優先。 */
 export default forwardRef<HTMLDivElement, EssentialPagesProps>(function EssentialPages(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderPagination} mountContent={mountPagination}/>;
 });

@@ -1,51 +1,9 @@
 @import "../../../shared/foundation/base.css";
-/* 一本の支柱へ三つの実矢印の札を留める、道標の単一選択。はみ出した斜めの棒をやめ、12pxの縦の柱と14px高の横の留め面を、各札の同じ中心へ接続する。矢先を札の実外形へ作り、読む文字とnative選択点は柱と矢先から離して固定する。 */
-
-.sop-foundation.sop-signpost-choice.sop-signpost-choice{--ff-base:var(--paper);--ff-panel:var(--paper);--ff-ink:var(--ink);--ff-muted:var(--muted);--ff-accent:var(--accent);--ff-accent2:var(--accent);--ff-line:var(--edge);color:var(--ink);color-scheme:light;background:var(--surface);padding:18px;max-width:min(100%,400px);min-width:0;box-sizing:border-box;overflow-wrap:anywhere;text-align:start;container-type:inline-size;contain-intrinsic-inline-size:364px}
-.sop-foundation.sop-signpost-choice.sop-signpost-choice,.sop-foundation.sop-signpost-choice.sop-signpost-choice *,.sop-foundation.sop-signpost-choice.sop-signpost-choice *::before,.sop-foundation.sop-signpost-choice.sop-signpost-choice *::after{box-sizing:border-box}
-.sop-foundation.sop-signpost-choice.sop-signpost-choice .ff-choice-set{border:0;padding:0;margin:0;min-width:0}
-.sop-foundation.sop-signpost-choice.sop-signpost-choice legend{font:14px/1.5 Arial,"Yu Gothic",sans-serif}
-.sop-foundation.sop-signpost-choice.sop-signpost-choice .ff-choices{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:16px;padding:8px 6px}
-.sop-foundation.sop-signpost-choice.sop-signpost-choice .ff-choice{position:relative;isolation:isolate;display:flex;align-items:center;gap:10px;min-height:90px;min-width:0;padding:24px 20px;background:transparent;border:0;border-radius:0;box-shadow:none;overflow:visible;transform:none!important;transition:none}
-.sop-foundation.sop-signpost-choice.sop-signpost-choice .ff-choice[data-selected=true]{background:transparent;border:0;box-shadow:none}
-.sop-foundation.sop-signpost-choice.sop-signpost-choice .ff-choice::before,.sop-foundation.sop-signpost-choice.sop-signpost-choice .ff-choice::after{content:"";position:absolute;pointer-events:none;box-sizing:border-box}
-.sop-foundation.sop-signpost-choice.sop-signpost-choice .ff-choice::before{inset:0;background:var(--paper);z-index:-1}
-.sop-foundation.sop-signpost-choice.sop-signpost-choice .ff-choice::after{display:none;z-index:-2}
-.sop-foundation.sop-signpost-choice.sop-signpost-choice .ff-choice-copy{flex:1;min-width:0}
-.sop-foundation.sop-signpost-choice.sop-signpost-choice .ff-choice-copy strong{font:600 14px/1.5 Arial,"Yu Gothic",sans-serif;overflow-wrap:anywhere}
-.sop-foundation.sop-signpost-choice.sop-signpost-choice .ff-choice-copy small{font:11px/1.6 Arial,"Yu Gothic",sans-serif;overflow-wrap:anywhere;color:var(--muted)}
-.sop-foundation.sop-signpost-choice.sop-signpost-choice .ff-choice-icon{border:0;background:none;color:var(--accent);width:28px;height:28px;flex:none}
-.sop-foundation.sop-signpost-choice.sop-signpost-choice .ff-choice-badge{font:11px/1.5 Consolas,monospace;letter-spacing:0;color:var(--muted);flex:none}
-.sop-foundation.sop-signpost-choice.sop-signpost-choice .ff-choice-check{position:relative;width:24px;height:24px;flex:none;order:-1;border:2px solid var(--accent);border-radius:50%;background:var(--paper)}
-.sop-foundation.sop-signpost-choice.sop-signpost-choice .ff-choice-check svg{display:none}
-.sop-foundation.sop-signpost-choice.sop-signpost-choice .ff-choice-check::after{content:"";position:absolute;inset:5px;background:var(--accent);border-radius:50%;scale:0}
-.sop-foundation.sop-signpost-choice.sop-signpost-choice .ff-choice[data-selected=true] .ff-choice-check{background:var(--paper);border-color:var(--accent)}
-.sop-foundation.sop-signpost-choice.sop-signpost-choice .ff-choice[data-selected=true] .ff-choice-check::after{scale:1}
-.sop-foundation.sop-signpost-choice.sop-signpost-choice .ff-choice[data-selected=true]::before{background:var(--selected)}
-.sop-foundation.sop-signpost-choice.sop-signpost-choice .ff-choice input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;z-index:3;cursor:pointer}
-.sop-foundation.sop-signpost-choice.sop-signpost-choice .ff-choice:has(input:focus-visible){outline:2px solid #2878c7;outline-offset:4px}
-.sop-foundation.sop-signpost-choice.sop-signpost-choice .ff-choice:has(input:disabled){opacity:.55;cursor:not-allowed}
-@container(max-width:300px){.sop-foundation.sop-signpost-choice.sop-signpost-choice .ff-choice{gap:8px}.sop-foundation.sop-signpost-choice.sop-signpost-choice .ff-choice-icon,.sop-foundation.sop-signpost-choice.sop-signpost-choice .ff-choice-badge{display:none}}
-.sop-foundation.sop-signpost-choice.sop-signpost-choice [hidden]{display:none!important}
-@media(prefers-reduced-motion:reduce){.sop-foundation.sop-signpost-choice.sop-signpost-choice,.sop-foundation.sop-signpost-choice.sop-signpost-choice *,.sop-foundation.sop-signpost-choice.sop-signpost-choice *::before,.sop-foundation.sop-signpost-choice.sop-signpost-choice *::after{animation:none!important;transition:none!important}}
-@media(forced-colors:active){.sop-foundation.sop-signpost-choice.sop-signpost-choice{--paper:Canvas;--selected:Canvas;--ink:CanvasText;--muted:CanvasText;--accent:Highlight;--ff-ink:CanvasText;--ff-muted:CanvasText;--ff-base:Canvas;--ff-panel:Canvas;color:CanvasText;background:Canvas}.sop-foundation.sop-signpost-choice.sop-signpost-choice .ff-choice::before,.sop-foundation.sop-signpost-choice.sop-signpost-choice .ff-choice::after,.sop-foundation.sop-signpost-choice.sop-signpost-choice .ff-choices::before,.sop-foundation.sop-signpost-choice.sop-signpost-choice .ff-choices::after,.sop-foundation.sop-signpost-choice.sop-signpost-choice .ff-choice-check{display:none!important}.sop-foundation.sop-signpost-choice.sop-signpost-choice .ff-choice,.sop-foundation.sop-signpost-choice.sop-signpost-choice .ff-choice[data-selected=true]{background:Canvas!important;color:CanvasText;border:1px solid ButtonText!important;padding:22px!important;margin-inline:0!important}.sop-foundation.sop-signpost-choice.sop-signpost-choice .ff-choice input{position:relative;inset:auto;width:24px;height:24px;opacity:1;appearance:auto;order:-1;flex:none}.sop-foundation.sop-signpost-choice.sop-signpost-choice .ff-choice-badge{position:static!important;color:CanvasText}.sop-foundation.sop-signpost-choice.sop-signpost-choice .ff-choice-icon{color:CanvasText}}
-
-.sop-foundation.sop-signpost-choice.sop-signpost-choice{--surface:#e0ecec;--paper:#eff7f1;--selected:#f7fff5;--ink:#426672;--muted:#506568;--accent:#558a97;--edge:#abc6cb}
-.sop-foundation.sop-signpost-choice.sop-signpost-choice .ff-choices{padding-inline-start:20px;gap:22px}
-.sop-foundation.sop-signpost-choice.sop-signpost-choice .ff-choices::before{content:"";position:absolute;inset-block:0;inset-inline-start:8px;width:12px;background:linear-gradient(90deg,#6c96a3 0 3px,#a9c5cb 3px 9px,#58818e 9px)}
-.sop-foundation.sop-signpost-choice.sop-signpost-choice .ff-choice{padding-inline:24px 38px}
-.sop-foundation.sop-signpost-choice.sop-signpost-choice .ff-choice::before{clip-path:polygon(0 0,calc(100% - 22px) 0,100% 50%,calc(100% - 22px) 100%,0 100%);border-block:4px solid #b5d0cf}
-.sop-foundation.sop-signpost-choice.sop-signpost-choice .ff-choice::after{display:block;inset-inline-start:-16px;top:calc(50% - 7px);width:34px;height:14px;background:#86aab1;border-inline:3px solid #4f7c8b;z-index:0}
-.sop-foundation.sop-signpost-choice.sop-signpost-choice .ff-choice[data-selected=true]::after{background:#638f9b}
-.sop-foundation.sop-signpost-choice.sop-signpost-choice:dir(rtl) .ff-choice::before{transform:scaleX(-1)}
-@container(max-width:300px){.sop-foundation.sop-signpost-choice.sop-signpost-choice .ff-choices{padding-inline-start:18px;padding-inline-end:0}.sop-foundation.sop-signpost-choice.sop-signpost-choice .ff-choice{padding-inline:20px 30px}}
-
-/* The post holds the far end of the board, separate from Rail Seat's selection pivot. */
-.sop-foundation.sop-signpost-choice.sop-signpost-choice{--surface:#f1e6db;--paper:#fbf2e4;--selected:#fff9e9;--ink:#73594c;--muted:#6e5f50;--accent:#b18061;--edge:#ceb49a}
-.sop-foundation.sop-signpost-choice.sop-signpost-choice .ff-choices{padding-inline-start:0;padding-inline-end:28px}
-.sop-foundation.sop-signpost-choice.sop-signpost-choice .ff-choices::before{inset-inline-start:auto;inset-inline-end:10px;background:linear-gradient(90deg,#ae8b68 0 3px,#d1b792 3px 9px,#977454 9px)}
-.sop-foundation.sop-signpost-choice.sop-signpost-choice .ff-choice{padding-inline:38px 24px}
-.sop-foundation.sop-signpost-choice.sop-signpost-choice .ff-choice::before{clip-path:polygon(22px 0,100% 0,100% 100%,22px 100%,0 50%);border-block-color:#dfc6a4}
-.sop-foundation.sop-signpost-choice.sop-signpost-choice .ff-choice::after{inset-inline-start:auto;inset-inline-end:-18px;width:30px;height:12px;top:calc(50% - 6px);background:#bb9b78;border-inline-color:#886443}
-.sop-foundation.sop-signpost-choice.sop-signpost-choice .ff-choice[data-selected=true]::after{background:#a57e55}
-@container(max-width:300px){.sop-foundation.sop-signpost-choice.sop-signpost-choice .ff-choices{padding-inline-start:0;padding-inline-end:28px}.sop-foundation.sop-signpost-choice.sop-signpost-choice .ff-choice{padding-inline:38px 24px}}
+@import "../../../shared/foundation/choice-sheet.css";
+/* 道標の先端に向かって線が伸びる */
+.sop-foundation.sop-signpost-choice{--ff-ink:#1a332a;--ff-muted:#456050;--ff-accent:#245d48;--ff-line:color-mix(in srgb,#1a332a 23%,#eef5dc);--ff-radius:2px;--ff-base:#eef5dc;--ff-panel:#eef5dc}
+.sop-foundation.sop-signpost-choice .ff-choice{padding-right:42px}
+.sop-foundation.sop-signpost-choice .ff-choice::before{inset:calc(50% - 8px) 10px auto auto;width:22px;height:16px;clip-path:polygon(0 42%,64% 42%,64% 0,100% 50%,64% 100%,64% 58%,0 58%);transform:translateX(-12px)}
+.sop-foundation.sop-signpost-choice .ff-choice-copy strong{font:19px Georgia,serif}
+@media(prefers-reduced-motion:reduce){.sop-foundation.sop-signpost-choice *,.sop-foundation.sop-signpost-choice *::before,.sop-foundation.sop-signpost-choice *::after{transition:none!important;animation:none!important}}
+@media(forced-colors:active){.sop-foundation.sop-signpost-choice :focus-visible{outline:2px solid Highlight}}

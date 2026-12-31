@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "outline-progress",
   "kind": "progress",
   "variant": "outline",
-  "label": "ここまでの歩みを。",
+  "label": "読了率",
   "description": "",
   "defaultValue": 72,
   "min": 0,

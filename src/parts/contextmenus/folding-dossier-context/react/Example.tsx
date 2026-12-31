@@ -1,35 +1,33 @@
 import React, {useState} from 'react';
 import FoldingDossierContext, {type FoldingDossierContextProps} from './FoldingDossierContext';
 const initial: FoldingDossierContextProps = {
-  "label": "ドキュメントの操作",
-  "targetLabel": "Project notes",
-  "targetDescription": "右クリック、Shift F10、または …",
+  "label": "資料の操作",
+  "targetLabel": "Dossier 04",
+  "targetDescription": "調査資料の保管記録",
   "items": [
     {
       "id": "open",
-      "label": "開く",
-      "icon": "file",
-      "shortcut": "Enter"
+      "label": "閲覧",
+      "icon": "file"
     },
     {
       "id": "copy",
-      "label": "複製",
-      "icon": "copy",
-      "shortcut": "Ctrl D"
+      "label": "複写",
+      "icon": "copy"
     },
     {
       "id": "move",
-      "label": "移動先を選ぶ",
-      "icon": "folder",
+      "label": "分類",
+      "icon": "grid",
       "children": [
         {
           "id": "folder-work",
-          "label": "作業フォルダー",
+          "label": "調査中",
           "icon": "folder"
         },
         {
           "id": "folder-archive",
-          "label": "アーカイブ",
+          "label": "保管庫",
           "icon": "folder"
         }
       ]
@@ -41,13 +39,13 @@ const initial: FoldingDossierContextProps = {
     },
     {
       "id": "pin",
-      "label": "ピン留め",
+      "label": "出典を固定",
       "kind": "checkbox",
       "checked": true
     },
     {
       "id": "notify",
-      "label": "更新を通知",
+      "label": "変更を通知",
       "kind": "checkbox"
     },
     {
@@ -57,14 +55,13 @@ const initial: FoldingDossierContextProps = {
     },
     {
       "id": "delete",
-      "label": "削除",
+      "label": "廃棄",
       "icon": "trash",
       "danger": true
     },
     {
       "id": "share",
-      "label": "共有リンクを作成",
-      "description": "管理者のみ",
+      "label": "外部へ送付",
       "disabled": true,
       "icon": "arrow"
     }

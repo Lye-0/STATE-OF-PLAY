@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "botanical-pages",
   "kind": "pagination",
   "variant": "botanical",
-  "label": "コレクションをめくる",
+  "label": "季節の記録",
   "description": "",
   "defaultValue": 4,
   "totalPages": 12

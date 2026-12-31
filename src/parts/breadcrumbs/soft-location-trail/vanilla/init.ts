@@ -4,33 +4,33 @@ const config: FoundationConfig = {
   "id": "soft-location-trail",
   "kind": "breadcrumbs",
   "variant": "essential",
-  "label": "あなたが、いまいる場所。",
+  "label": "プロジェクト",
   "description": "",
   "defaultValue": null,
   "items": [
     {
       "value": "home",
-      "label": "Home",
+      "label": "Team",
       "href": "#home"
     },
     {
       "value": "library",
-      "label": "Library",
+      "label": "企画",
       "href": "#library"
     },
     {
       "value": "objects",
-      "label": "Objects",
+      "label": "進行",
       "href": "#objects"
     },
     {
       "value": "materials",
-      "label": "Materials",
+      "label": "制作",
       "href": "#materials"
     },
     {
       "value": "paper",
-      "label": "Paper"
+      "label": "夏号"
     }
   ]
 };

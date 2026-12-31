@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "lgc-uploads-mist",
   "kind": "uploads",
   "variant": "soft",
-  "label": "アイデアの素材を、ここに。",
+  "label": "添付ファイル",
   "description": "",
   "defaultValue": [],
   "multiple": true,

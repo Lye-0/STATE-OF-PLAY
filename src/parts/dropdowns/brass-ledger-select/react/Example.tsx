@@ -4,27 +4,27 @@ import BrassLedgerSelect from './BrassLedgerSelect';
 const items=[
   {
     "value": "draft",
-    "label": "下書き",
-    "description": "編集を続けられます",
-    "icon": "D",
+    "label": "当日",
+    "description": "閉館まで",
+    "icon": "01",
     "badge": ""
   },
   {
     "value": "review",
-    "label": "レビュー待ち",
-    "description": "内容を確認しています",
-    "icon": "R",
+    "label": "一週間",
+    "description": "短期貸出",
+    "icon": "07",
     "badge": ""
   },
   {
     "value": "published",
-    "label": "公開済み",
-    "description": "閲覧できる状態です",
-    "icon": "P",
+    "label": "一か月",
+    "description": "長期貸出",
+    "icon": "30",
     "badge": ""
   }
 ];
 export default function Example(){
  const [value,setValue]=useState(items[0].value);
- return <BrassLedgerSelect label="STATUS / ステータス" name="choice" items={items} value={value} onValueChange={setValue}/>;
+ return <BrassLedgerSelect label="貸出期間" name="choice" items={items} value={value} onValueChange={setValue}/>;
 }

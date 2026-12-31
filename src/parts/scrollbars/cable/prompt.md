@@ -1,10 +1,10 @@
 # Cable — 面・比率・動きの仕様（STATE OF PLAY v4.3.0）
 
-10pxの柔らかな織り目と、薄い金属のつまみ。通過済みのレールは光を含んだ滑らかな質感に変わる。
+二本の張線をまたぐアルミの滑車が移動量に応じて回転する。
 
 ## 面と比率
-10pxの柔らかな織り目と、薄い金属のつまみ。通過済みのレールは光を含んだ滑らかな質感に変わる。
-レールは9〜12px、つまみは15〜18pxを中心とする。触れる領域は通常34px、タッチ用44pxを確保する。見た目の太さとヒット領域は分離する。正確な寸法・反射・色・境界・短い変化は下記の固有CSSを正本とし、共有のscrollbar-sculpted.cssも保持する。
+二本の張線をまたぐアルミの滑車が移動量に応じて回転する。
+レールとつまみの線幅は固有CSSに合わせる。中央の印はscroll-jewel.cssの配置とsop-reading-railクラスを保持する。触れる領域は通常34px、タッチ用44pxを確保する。見た目の太さとヒット領域は分離する。正確な寸法・反射・色・境界・短い変化は下記の固有CSSを正本とし、共有のscrollbar-sculpted.cssも保持する。
 
 ## 動きと意味
 スクロール位置とつまみ位置はブラウザーのネイティブスクロールから即時に決まる。表面の変化はスクロール・ドラッグ中に限り、停止すると短く落ち着く。`--sop-scroll-progress`は現在のスクロール位置を0〜1で表す。進捗面を持つスキンだけ`--rail-wake`が正の値となり、前後のレールの色・質感を分ける。これは実際に読んだ内容の履歴や既読確認を表すものではない。
@@ -24,11 +24,15 @@ contentを利用先の内容へ差し替え、制約された高さを持つコ�
 
 ```css
 @import "../../../shared/scrollbar-sculpted.css";
-/* cable — proportion, surface, response. v4.3.0 */
-.sop-scroll-area.sop-scroll-sculpted.sop-cable{--sop-scroll-width:10px;--sop-handle-width:15px;--rail-radius:8px;--sop-scroll-accent:#c6c4ba;--rail-surface:#333431;--rail-edge:#959a8724;--rail-wake:.45;}
-.sop-scroll-area.sop-scroll-sculpted.sop-cable > .sop-scroll-rail > .sop-scroll-track{background:repeating-linear-gradient(38deg,#b4b8a335 0 1px,transparent 1px 4px),repeating-linear-gradient(-38deg,#858c7545 0 1px,transparent 1px 4px),#242925;box-shadow:inset 1px 0 2px #0005;}
-.sop-scroll-area.sop-scroll-sculpted.sop-cable > .sop-scroll-rail > .sop-scroll-track > .sop-scroll-fill{background:linear-gradient(var(--rail-cross),#777d67,#c6cbb477,#5e63534f);}
-.sop-scroll-area.sop-scroll-sculpted.sop-cable > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle{border-color:#dcddd073;background:linear-gradient(var(--rail-cross),#888d81,#e1e3d5 25%,#b7beae 65%,#d0d4c4 87%,#7c8475);box-shadow:inset 0 1px #ffffff66,0 2px 3px #0004;}
-.sop-scroll-area.sop-scroll-sculpted.sop-cable > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle::before{inset:4px 3px;border-inline:1px solid #60725b50;background:linear-gradient(var(--rail-along),#ffffff15,transparent);border-radius:4px;}
-.sop-scroll-area.sop-scroll-sculpted.sop-cable > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle::after{inset:3px;opacity:0;background:linear-gradient(var(--rail-along),transparent,#eaffd655,transparent);}
+@import "../../../shared/scroll-jewel.css";
+.sop-scroll-area.sop-scroll-sculpted.sop-cable{--sop-scroll-width:10px;--sop-handle-width:15px;--rail-radius:8px;--sop-scroll-accent:#f0bd91;--rail-surface:#333431;--rail-edge:#959a8724;--rail-wake:.45;}
+
+/* 二本の張線をまたぐアルミの滑車が移動量に応じて回転する */
+.sop-scroll-area.sop-scroll-sculpted.sop-cable > .sop-scroll-rail > .sop-scroll-track { background:linear-gradient(var(--rail-cross),#858681 1px,transparent 1px calc(100% - 1px),#858681 0) }
+.sop-scroll-area.sop-scroll-sculpted.sop-cable > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle { background:linear-gradient(var(--rail-cross),transparent calc(50% - 1.0px),#bebeb4 0 calc(50% + 1.0px),transparent 0) }
+.sop-scroll-area.sop-scroll-sculpted.sop-cable > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip { width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#f7f5e8,#7b8186 45%,#353938 60%,#d0d0cc);box-shadow:0 3px 6px #0008 }
+.sop-scroll-area.sop-scroll-sculpted.sop-cable > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip::before { width:22px;height:22px;background:repeating-conic-gradient(#101315 0 18deg,#9a9b91 18deg 24deg);border-radius:50%;rotate:calc(1turn * var(--sop-scroll-progress)) }
+.sop-scroll-area.sop-scroll-sculpted.sop-cable > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip::after { width:11px;height:11px;background:#ef7034;border-radius:50%;border:3px solid #191d20 }
+
+.sop-scroll-area.sop-scroll-sculpted.sop-cable > .sop-scroll-rail > .sop-scroll-track > .sop-scroll-fill { background:linear-gradient(var(--rail-cross),transparent 40%,var(--sop-scroll-accent) 40% 60%,transparent 60%);opacity:.55 }
 ```

@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "linear-radar-progress",
   "kind": "progress",
   "variant": "essential",
-  "label": "ここまでの歩みを。",
+  "label": "測域の走査",
   "description": "",
   "defaultValue": 72,
   "min": 0,

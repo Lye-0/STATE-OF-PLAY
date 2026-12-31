@@ -1,3 +1,28 @@
-/* Contact History — フィルムの送り穴と小さなフレームが、時間を区切る。 */
 @import "../../../shared/signature/timeline.css";
-.sop-sig.sop-film-history{--sg-bg:#171d22;--sg-a:#c8d0bf;--sg-line:#687779}.sop-sig.sop-film-history > [data-sg-owned] .sg-timeline{padding:18px 22px 16px;background:#192226;border-radius:4px;position:relative;border:1px solid #46565c}.sop-sig.sop-film-history > [data-sg-owned] .sg-timeline:before,.sop-sig.sop-film-history > [data-sg-owned] .sg-timeline:after{content:'';position:absolute;top:18px;bottom:18px;width:5px;left:5px;background:repeating-linear-gradient(#65706866 0 5px,transparent 5px 13px);pointer-events:none}.sop-sig.sop-film-history > [data-sg-owned] .sg-timeline:after{left:auto;right:5px}.sop-sig.sop-film-history > [data-sg-owned] .sg-event{display:block;padding:0 0 15px}.sop-sig.sop-film-history > [data-sg-owned] .sg-event-route{display:none}.sop-sig.sop-film-history > [data-sg-owned] .sg-event-main{border:1px solid #4f636a;padding:11px 12px;border-radius:1px;background:#142026;box-shadow:inset 0 0 0 4px #0002;transition:border-color .4s}.sop-sig.sop-film-history > [data-sg-owned] .sg-event-time{position:absolute;right:9px;top:-2px;z-index:3;padding:0 5px;background:#192226;font:7px Consolas;color:#b4c0b1}.sop-sig.sop-film-history > [data-sg-owned] .sg-event:has(details[open]) .sg-event-main{border-color:#aebfa5}.sop-sig.sop-film-history > [data-sg-owned] .sg-event-heading{font:15px Georgia}.sop-sig.sop-film-history > [data-sg-owned] .sg-event-status{display:none}.sop-sig.sop-film-history > [data-sg-owned] .sg-event-body{margin-top:5px;border-top:1px solid #81969022}
+
+/* Interaction detail */
+.sop-sig.sop-film-history[data-sg-kind] {--sg-bg:#151617;--sg-ink:#faf1de;--sg-a:#ffb572;--sg-muted:#bcc6cc;--sg-line:color-mix(in srgb,var(--sg-ink) 20%,transparent);--sg-soft:color-mix(in srgb,var(--sg-a) 10%,transparent);background:var(--sg-bg);color:var(--sg-ink);container-type:inline-size;}
+.sop-sig.sop-film-history[data-sg-kind] .sg-timeline {padding:18px;}
+.sop-sig.sop-film-history[data-sg-kind] .sg-event {grid-template-columns:50px minmax(0,1fr);padding-bottom:12px;gap:10px;}
+.sop-sig.sop-film-history[data-sg-kind] .sg-event-route {top:22px;bottom:-22px;}
+.sop-sig.sop-film-history[data-sg-kind] .sg-event .sg-event-time {padding-top:13px;font:12px/1.5 ui-monospace,monospace;}
+.sop-sig.sop-film-history[data-sg-kind] .sg-event-heading {font-size:14px;font-weight:600;}
+.sop-sig.sop-film-history[data-sg-kind] .sg-kicker {font-size:12px;letter-spacing:.08em;}
+.sop-sig.sop-film-history[data-sg-kind] .sg-event-meta {color:var(--sg-a);}
+.sop-sig.sop-film-history[data-sg-kind] .sg-timeline {padding-inline:0;}
+.sop-sig.sop-film-history[data-sg-kind] .sg-timeline-head {margin:0 16px 12px;}
+.sop-sig.sop-film-history[data-sg-kind] .sg-timeline-list {display:flex;overflow-x:auto;gap:5px;padding:18px 12px;scroll-snap-type:x proximity;scroll-padding:12px;background:repeating-linear-gradient(90deg,transparent 0 6px,#55585a 6px 14px) top/100% 8px no-repeat,repeating-linear-gradient(90deg,transparent 0 6px,#55585a 6px 14px) bottom/100% 8px no-repeat;}
+.sop-sig.sop-film-history[data-sg-kind] .sg-event {flex:0 0 min(80%,218px);grid-template-columns:1fr;align-content:start;gap:18px;background:#242629;padding:14px;scroll-snap-align:start;}
+.sop-sig.sop-film-history[data-sg-kind] .sg-event:has([open]) {background:#37332e;}
+.sop-sig.sop-film-history[data-sg-kind] .sg-event .sg-event-time {padding:0;color:var(--sg-a);}
+.sop-sig.sop-film-history[data-sg-kind] .sg-event-route {display:none;}
+.sop-sig.sop-film-history[data-sg-kind] .sg-event summary {flex-wrap:wrap;}
+.sop-sig.sop-film-history[data-sg-kind] .sg-event-heading {flex-basis:100%;font-size:18px;}
+.sop-sig.sop-film-history[data-sg-kind] .sg-event-chevron {margin-left:auto;}
+.sop-sig.sop-film-history[data-sg-kind] .sg-event-body {padding-bottom:14px;}
+@media (prefers-reduced-motion:reduce) {
+.sop-sig.sop-film-history[data-sg-kind] * {transition:none!important;animation:none!important;}
+}
+@media (forced-colors:active) {
+.sop-sig.sop-film-history[data-sg-kind] summary:focus-visible {outline:2px solid Highlight;outline-offset:-2px;}
+}

@@ -1,0 +1,63 @@
+{
+  "id": "four-in-flight-loader",
+  "name": "Four in Flight Loader",
+  "category": "loaders",
+  "order": 421,
+  "version": "4.0.1",
+  "tagline": "頭もいっしょに、四つのお手玉",
+  "description": "投げた球が頭と入れ替わるたび、片足でおっとっと。四つの球を目で追って楽しむローダー。",
+  "material": "MOTION / WAIT",
+  "motion": "LOOP",
+  "accent": "139,229,202",
+  "designType": "A",
+  "runtime": "SVG + requestAnimationFrame",
+  "componentName": "FourInFlightLoader",
+  "tags": [
+    "ローダー",
+    "loaders",
+    "Four in Flight",
+    "お手玉",
+    "棒人間",
+    "A",
+    "JUGGLER-LOADER-ADDITION"
+  ],
+  "related": [
+    "mint-orrery-loader"
+  ],
+  "props": [
+    [
+      "label / description",
+      "string",
+      "見出しと補足文を変更。"
+    ],
+    [
+      "content",
+      "string",
+      "読み込み状況を表示。"
+    ],
+    [
+      "paused",
+      "boolean",
+      "お手玉を一時停止し、同じ位置から再開。"
+    ],
+    [
+      "controllerRef",
+      "Ref<FoundationController>",
+      "setPaused、updateFoundation などの操作。"
+    ],
+    [
+      "--ball1 〜 --ball4",
+      "CSS color",
+      "ボールごとに色を指定。頭になっても色を保持。"
+    ]
+  ],
+  "foundation": {
+    "id": "four-in-flight-loader",
+    "kind": "loaders",
+    "variant": "four-in-flight",
+    "label": "",
+    "description": "",
+    "defaultValue": null,
+    "content": "読み込み中…"
+  }
+}

@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "index-flag-tags",
   "kind": "badges",
   "variant": "essential",
-  "label": "小さな情報に、個性を。",
+  "label": "書誌分類",
   "description": "",
   "defaultValue": [
     "ready"
@@ -14,25 +14,27 @@ const config: FoundationConfig = {
   "items": [
     {
       "value": "design",
-      "label": "Design",
-      "badge": "8",
+      "label": "雑誌",
+      "badge": "6",
       "icon": "spark"
     },
     {
       "value": "motion",
-      "label": "Motion",
-      "badge": "4",
+      "label": "文庫",
+      "badge": "14",
       "icon": "clock"
     },
     {
       "value": "ready",
-      "label": "Ready",
-      "icon": "check"
+      "label": "新書",
+      "icon": "check",
+      "badge": "8"
     },
     {
       "value": "review",
-      "label": "Review",
-      "icon": "info"
+      "label": "写真",
+      "icon": "info",
+      "badge": "5"
     }
   ]
 };

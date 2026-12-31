@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "warm-category-tags",
   "kind": "badges",
   "variant": "essential",
-  "label": "小さな情報に、個性を。",
+  "label": "記事分類",
   "description": "",
   "defaultValue": [
     "ready"
@@ -14,25 +14,27 @@ const config: FoundationConfig = {
   "items": [
     {
       "value": "design",
-      "label": "Design",
-      "badge": "8",
-      "icon": "spark"
+      "label": "文化",
+      "icon": "spark",
+      "badge": "36"
     },
     {
       "value": "motion",
-      "label": "Motion",
-      "badge": "4",
-      "icon": "clock"
+      "label": "生活",
+      "icon": "clock",
+      "badge": "17"
     },
     {
       "value": "ready",
-      "label": "Ready",
-      "icon": "check"
+      "label": "科学",
+      "icon": "check",
+      "badge": "6"
     },
     {
       "value": "review",
-      "label": "Review",
-      "icon": "info"
+      "label": "旅",
+      "icon": "info",
+      "badge": "24"
     }
   ]
 };

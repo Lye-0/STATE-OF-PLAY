@@ -1,23 +1,8 @@
 @import "../../../shared/checkbox-base.css";
-/* 二つの外の留め板で、四角い確認面の上下を保持するチェック。24pxの曲がった板は枠の外で重ね、内側へ装飾線を入れない。チェックと混在状態の線を中央の無地へ一つずつ表示し、文字とヒット領域を固定する。 */
-
-.sop-check.sop-locking-plate-check.sop-locking-plate-check{--cb-size:48px;--cb-pad:20px;--cb-bg:#f0ede5;--cb-box:#faf8ef;--cb-ink:#454851;--cb-muted:#666975;--cb-accent:#5d7387;--cb-line:#98a8b3;--cb-radius:0px;max-width:100%;min-width:0;padding:20px;background:var(--cb-bg);border:0;gap:21px;min-height:96px;box-shadow:none;color:var(--cb-ink);font:14px/1.5 Arial,"Yu Gothic",sans-serif;isolation:isolate}
-.sop-check.sop-locking-plate-check.sop-locking-plate-check>.sop-check-box{width:48px;height:48px;border:1px solid var(--cb-line);border-radius:2px;background:var(--cb-box);color:var(--cb-accent);transform:none!important;box-shadow:none!important;isolation:isolate;overflow:visible}
-.sop-check.sop-locking-plate-check.sop-locking-plate-check .sop-check-tick{width:35px;height:35px;z-index:2}
-.sop-check.sop-locking-plate-check.sop-locking-plate-check .sop-check-dash{z-index:2;box-shadow:none}
-.sop-check.sop-locking-plate-check.sop-locking-plate-check .sop-check-aura,.sop-check.sop-locking-plate-check.sop-locking-plate-check .sop-check-detail{position:absolute;inset:auto;display:block;opacity:1;transform:none;pointer-events:none;box-shadow:none!important;border:0;border-radius:0;background:none;z-index:-1;transition:background .25s,border-color .25s}
-.sop-check.sop-locking-plate-check.sop-locking-plate-check .sop-check-label{font:500 14px/1.5 Arial,"Yu Gothic",sans-serif;color:var(--cb-ink);letter-spacing:0}
-.sop-check.sop-locking-plate-check.sop-locking-plate-check .sop-check-description{font:11px/1.7 Arial,"Yu Gothic",sans-serif;color:var(--cb-muted)}
-.sop-check.sop-locking-plate-check.sop-locking-plate-check>input:is(:checked,:indeterminate)+.sop-check-box{background:#e0e9ec;border-color:#6d8798;box-shadow:none;color:var(--cb-accent)}
-.sop-check.sop-locking-plate-check.sop-locking-plate-check>input:is(:checked,:indeterminate)+.sop-check-box .sop-check-aura,.sop-check.sop-locking-plate-check.sop-locking-plate-check>input:is(:checked,:indeterminate)+.sop-check-box .sop-check-detail{opacity:1;transform:none;box-shadow:none}
-.sop-check.sop-locking-plate-check.sop-locking-plate-check .sop-check-badge{overflow-wrap:anywhere;max-width:50px}
-.sop-check.sop-locking-plate-check.sop-locking-plate-check[hidden]{display:none!important}
-@media(prefers-reduced-motion:reduce){.sop-check.sop-locking-plate-check.sop-locking-plate-check,.sop-check.sop-locking-plate-check.sop-locking-plate-check *,.sop-check.sop-locking-plate-check.sop-locking-plate-check::before,.sop-check.sop-locking-plate-check.sop-locking-plate-check::after,.sop-check.sop-locking-plate-check.sop-locking-plate-check *::before,.sop-check.sop-locking-plate-check.sop-locking-plate-check *::after{animation:none!important;transition:none!important}}
-@media(forced-colors:active){.sop-check.sop-locking-plate-check.sop-locking-plate-check{--cb-ink:CanvasText;--cb-muted:CanvasText;--cb-accent:Highlight;background:Canvas!important;color:CanvasText!important;border:1px solid CanvasText!important}.sop-check.sop-locking-plate-check.sop-locking-plate-check::before,.sop-check.sop-locking-plate-check.sop-locking-plate-check::after,.sop-check.sop-locking-plate-check.sop-locking-plate-check .sop-check-aura,.sop-check.sop-locking-plate-check.sop-locking-plate-check .sop-check-detail{display:none!important}.sop-check.sop-locking-plate-check.sop-locking-plate-check>.sop-check-box{visibility:hidden}.sop-check.sop-locking-plate-check.sop-locking-plate-check>input[type=checkbox]{appearance:auto;opacity:1;width:24px;height:24px;forced-color-adjust:auto}}
-
-.sop-check.sop-locking-plate-check.sop-locking-plate-check{--cb-bg:#e4eaec;--cb-box:#f1f5f2;--cb-accent:#506f86;padding:24px;--cb-pad:24px;gap:24px}
-.sop-check.sop-locking-plate-check.sop-locking-plate-check .sop-check-box{border-radius:0;border:2px solid #8aa0ac}
-
-.sop-check.sop-locking-plate-check.sop-locking-plate-check .sop-check-aura,.sop-check.sop-locking-plate-check.sop-locking-plate-check .sop-check-detail{left:11px;right:auto;width:24px;height:13px;background:none;border-inline:4px solid #8196a3;clip-path:none;transform:none}
-.sop-check.sop-locking-plate-check.sop-locking-plate-check .sop-check-aura{top:-8px;bottom:auto;border-top:5px solid #8196a3}
-.sop-check.sop-locking-plate-check.sop-locking-plate-check .sop-check-detail{bottom:-8px;top:auto;border-bottom:5px solid #8196a3}
+/* 施錠時に上部の金具が下がる */
+.sop-check.sop-locking-plate-check{--cb-ink:#f1f5ff;--cb-muted:#b7c4e1;--cb-accent:#95c4ff;--cb-line:color-mix(in srgb,#f1f5ff 23%,#1b2130);--cb-radius:9px;--cb-bg:#1b2130;--cb-box:#1b2130}
+.sop-check.sop-locking-plate-check>input:checked+.sop-check-box .sop-check-aura{opacity:1;transform:none}
+.sop-check.sop-locking-plate-check>.sop-check-box{margin-top:7px}
+.sop-check.sop-locking-plate-check>.sop-check-box .sop-check-aura{inset:-12px 10px auto;height:12px;border:3px solid;border-bottom:0;border-radius:20px 20px 0 0;transform:translate(6px,-4px);opacity:.52}
+@media(prefers-reduced-motion:reduce){.sop-check.sop-locking-plate-check *,.sop-check.sop-locking-plate-check *::before,.sop-check.sop-locking-plate-check *::after{transition:none!important;animation:none!important}}
+@media(forced-colors:active){.sop-check.sop-locking-plate-check :focus-visible{outline:2px solid Highlight}}

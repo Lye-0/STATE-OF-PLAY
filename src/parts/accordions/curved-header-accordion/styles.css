@@ -1,46 +1,11 @@
 @import "../../../shared/accordion-base.css";
-@import "../../../shared/panel-content.css";
-/* 両端の丸い巻き口へつながる湾曲した見出しの庇。淡い藤色の庇の下から本文を下ろし、側面の細い巻き面だけを伸ばす。庇と巻き口の断面で曲率を示し、文字面には光の筋を走らせない。 */
-
-.sop-accordion.sop-curved-header-accordion.sop-curved-header-accordion{--acc-bg:transparent;--acc-ink:#3b3833;--acc-muted:#625d53;--acc-line:#b6ab95;--acc-accent:#8b4b2f;--acc-radius:0px;--acc-surface:transparent;--acc-padding:20px;max-width:410px;color-scheme:light;background:transparent}
-.sop-accordion.sop-curved-header-accordion.sop-curved-header-accordion .sop-accordion-item{--ao:0;background:transparent;border:0;border-radius:0;box-shadow:none;overflow:visible;margin:0 0 12px;isolation:isolate}
-.sop-accordion.sop-curved-header-accordion.sop-curved-header-accordion .sop-accordion-item[data-open=true]{--ao:1;background:transparent;border:0;box-shadow:none}
-.sop-accordion.sop-curved-header-accordion.sop-curved-header-accordion .sop-accordion-heading{position:relative;z-index:1;font:inherit}
-.sop-accordion.sop-curved-header-accordion.sop-curved-header-accordion .sop-accordion-trigger{min-height:82px;gap:12px;padding:20px var(--acc-padding);font:inherit;color:var(--acc-ink);background:transparent;transform:none}
-.sop-accordion.sop-curved-header-accordion.sop-curved-header-accordion .sop-accordion-trigger:hover{background:transparent}
-.sop-accordion.sop-curved-header-accordion.sop-curved-header-accordion .sop-accordion-title{min-width:0}
-.sop-accordion.sop-curved-header-accordion.sop-curved-header-accordion .sop-accordion-title b{font:500 14px/1.5 Arial,"Yu Gothic",sans-serif;color:var(--acc-ink)}
-.sop-accordion.sop-curved-header-accordion.sop-curved-header-accordion .sop-accordion-title small{font:10px/1.6 Arial,"Yu Gothic",sans-serif;color:var(--acc-muted);opacity:1}
-.sop-accordion.sop-curved-header-accordion.sop-curved-header-accordion .sop-accordion-index{opacity:1;font:11px/1.3 Consolas,monospace;color:var(--acc-accent)}
-.sop-accordion.sop-curved-header-accordion.sop-curved-header-accordion .sop-accordion-badge{display:none}
-.sop-accordion.sop-curved-header-accordion.sop-curved-header-accordion .sop-accordion-sign{color:var(--acc-accent)}
-.sop-accordion.sop-curved-header-accordion.sop-curved-header-accordion .sop-accordion-panel{position:relative;z-index:1}
-.sop-accordion.sop-curved-header-accordion.sop-curved-header-accordion .sop-accordion-content{padding:4px var(--acc-padding) 23px;color:var(--acc-ink);font-size:12px;background:transparent;border:0;overflow-wrap:anywhere}
-.sop-accordion.sop-curved-header-accordion.sop-curved-header-accordion .sop-acc-material{position:absolute;inset:0;pointer-events:none}
-.sop-accordion.sop-curved-header-accordion.sop-curved-header-accordion .sop-acc-material i{position:absolute;display:block;box-sizing:border-box;pointer-events:none;transition:transform .4s cubic-bezier(.2,.8,.2,1),background .25s,opacity .25s}
-.sop-accordion.sop-curved-header-accordion.sop-curved-header-accordion .sop-panel-foot,.sop-accordion.sop-curved-header-accordion.sop-curved-header-accordion .sop-panel-list li,.sop-accordion.sop-curved-header-accordion.sop-curved-header-accordion .sop-panel-label{flex-wrap:wrap;overflow-wrap:anywhere}
-.sop-accordion.sop-curved-header-accordion.sop-curved-header-accordion .sop-accordion-content :is(button,input,select,textarea,img,video){max-width:100%;box-sizing:border-box}
-.sop-accordion.sop-curved-header-accordion.sop-curved-header-accordion .sop-accordion-content :is(a,button,input,select,textarea):focus-visible{outline:2px solid var(--acc-accent);outline-offset:2px}
-.sop-accordion.sop-curved-header-accordion.sop-curved-header-accordion .sop-accordion-trigger:focus-visible{outline:2px solid var(--acc-accent);outline-offset:-4px}
-.sop-accordion.sop-curved-header-accordion.sop-curved-header-accordion [hidden]{display:none!important}
-
-.sop-accordion.sop-curved-header-accordion.sop-curved-header-accordion{--acc-ink:#493b40;--acc-muted:#6a5860;--acc-accent:#9a4e61;--acc-line:#c9afb8}
-.sop-accordion.sop-curved-header-accordion.sop-curved-header-accordion .sop-accordion-item{padding:12px 12px 8px;margin-bottom:22px}
-.sop-accordion.sop-curved-header-accordion.sop-curved-header-accordion .sop-accordion-heading{background:#ead9de;border-radius:32px 32px 9px 9px;padding:7px 10px 8px;box-shadow:inset 0 -3px #c5a8b3}
-.sop-accordion.sop-curved-header-accordion.sop-curved-header-accordion .sop-accordion-trigger{min-height:84px;padding-inline:14px}
-.sop-accordion.sop-curved-header-accordion.sop-curved-header-accordion .sop-accordion-content{padding:18px 24px 23px;background:#f4ecee;border-radius:0 0 8px 8px;margin-inline:7px}
-.sop-accordion.sop-curved-header-accordion.sop-curved-header-accordion .sop-acc-material i:first-child{left:12px;right:12px;top:8px;height:27px;border-radius:50% 50% 0 0/27px 27px 0 0;background:#c09caa;border-top:2px solid #f5e8ea}
-.sop-accordion.sop-curved-header-accordion.sop-curved-header-accordion .sop-acc-material i:nth-child(2),.sop-accordion.sop-curved-header-accordion.sop-curved-header-accordion .sop-acc-material i:nth-child(3){top:37px;width:13px;bottom:8px;background:#bb97a6;clip-path:polygon(0 0,100% 0,100% 100%,0 calc(100% - 10px));transform:scaleX(calc(.55 + var(--ao)*.45))}
-.sop-accordion.sop-curved-header-accordion.sop-curved-header-accordion .sop-acc-material i:nth-child(2){left:0;transform-origin:right}.sop-accordion.sop-curved-header-accordion.sop-curved-header-accordion .sop-acc-material i:nth-child(3){right:0;transform-origin:left;clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),0 100%)}
-.sop-accordion.sop-curved-header-accordion.sop-curved-header-accordion .sop-acc-material i:nth-child(4),.sop-accordion.sop-curved-header-accordion.sop-curved-header-accordion .sop-acc-material i:nth-child(5){top:29px;width:13px;height:22px;border-radius:50%;background:radial-gradient(ellipse,#865c71 0 24%,#ceaab9 28% 57%,#e4c9d2 61%);z-index:2}
-.sop-accordion.sop-curved-header-accordion.sop-curved-header-accordion .sop-acc-material i:nth-child(4){left:0}.sop-accordion.sop-curved-header-accordion.sop-curved-header-accordion .sop-acc-material i:nth-child(5){right:0}
-.sop-accordion.sop-curved-header-accordion.sop-curved-header-accordion .sop-acc-material i:nth-child(6){display:none}
-
-
-@media(prefers-reduced-motion:reduce){.sop-accordion.sop-curved-header-accordion.sop-curved-header-accordion,.sop-accordion.sop-curved-header-accordion.sop-curved-header-accordion *,.sop-accordion.sop-curved-header-accordion.sop-curved-header-accordion *::before,.sop-accordion.sop-curved-header-accordion.sop-curved-header-accordion *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-@media(forced-colors:active){.sop-accordion.sop-curved-header-accordion.sop-curved-header-accordion{--acc-ink:CanvasText;--acc-muted:CanvasText;--acc-accent:Highlight;--acc-line:ButtonText;color:CanvasText}
-.sop-accordion.sop-curved-header-accordion.sop-curved-header-accordion .sop-acc-material,.sop-accordion.sop-curved-header-accordion.sop-curved-header-accordion .sop-accordion-item::before,.sop-accordion.sop-curved-header-accordion.sop-curved-header-accordion .sop-accordion-item::after,.sop-accordion.sop-curved-header-accordion.sop-curved-header-accordion .sop-accordion-clip::before,.sop-accordion.sop-curved-header-accordion.sop-curved-header-accordion .sop-accordion-heading::before,.sop-accordion.sop-curved-header-accordion.sop-curved-header-accordion .sop-accordion-heading::after{display:none!important}
-.sop-accordion.sop-curved-header-accordion.sop-curved-header-accordion .sop-accordion-item,.sop-accordion.sop-curved-header-accordion.sop-curved-header-accordion .sop-accordion-item[data-open=true]{background:Canvas;border:1px solid ButtonText;box-shadow:none}
-.sop-accordion.sop-curved-header-accordion.sop-curved-header-accordion .sop-accordion-trigger,.sop-accordion.sop-curved-header-accordion.sop-curved-header-accordion .sop-accordion-content{background:Canvas;color:CanvasText;box-shadow:none}
-.sop-accordion.sop-curved-header-accordion.sop-curved-header-accordion .sop-accordion-trigger::before,.sop-accordion.sop-curved-header-accordion.sop-curved-header-accordion .sop-accordion-trigger::after,.sop-accordion.sop-curved-header-accordion.sop-curved-header-accordion .sop-accordion-content::before,.sop-accordion.sop-curved-header-accordion.sop-curved-header-accordion .sop-accordion-content::after{display:none}
-.sop-accordion.sop-curved-header-accordion.sop-curved-header-accordion .sop-accordion-sign{color:ButtonText}.sop-accordion.sop-curved-header-accordion.sop-curved-header-accordion .sop-accordion-sign::before,.sop-accordion.sop-curved-header-accordion.sop-curved-header-accordion .sop-accordion-sign::after{background:none;border-top:1px solid ButtonText;box-sizing:border-box}.sop-accordion.sop-curved-header-accordion.sop-curved-header-accordion :focus-visible{outline-color:Highlight}}
+/* 丸い見出しが器の輪郭へ変わる */
+.sop-accordion.sop-curved-header-accordion{--acc-ink:#392539;--acc-muted:#724366;--acc-accent:#9a245c;--acc-line:color-mix(in srgb,#392539 23%,#fce2ed);--acc-radius:36px;--acc-bg:#fce2ed}
+.sop-accordion.sop-curved-header-accordion .sop-accordion-title small{font-size:11px}
+.sop-accordion.sop-curved-header-accordion .sop-accordion-content{font-size:13px}
+.sop-accordion.sop-curved-header-accordion .sop-accordion-item{transition:border-radius .45s}
+.sop-accordion.sop-curved-header-accordion .sop-accordion-item[data-open=true]{border-radius:36px 36px 12px 12px}
+.sop-accordion.sop-curved-header-accordion .sop-accordion-index{border:1px solid;border-radius:50%;padding:9px}
+.sop-accordion.sop-curved-header-accordion .sop-accordion-title b{font:18px serif}
+@media(prefers-reduced-motion:reduce){.sop-accordion.sop-curved-header-accordion *,.sop-accordion.sop-curved-header-accordion *::before,.sop-accordion.sop-curved-header-accordion *::after{transition:none!important;animation:none!important}}
+@media(forced-colors:active){.sop-accordion.sop-curved-header-accordion :focus-visible{outline:2px solid Highlight}}

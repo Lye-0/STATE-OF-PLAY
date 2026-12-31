@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "soft-preference-range",
   "kind": "sliders",
   "variant": "essential",
-  "label": "値を、ちょうどよく。",
+  "label": "背景のぼかし",
   "description": "",
   "defaultValue": 62,
   "min": 0,

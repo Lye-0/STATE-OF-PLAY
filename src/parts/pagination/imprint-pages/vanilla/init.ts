@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "imprint-pages",
   "kind": "pagination",
   "variant": "essential",
-  "label": "コレクションをめくる",
+  "label": "印影集",
   "description": "",
   "defaultValue": 4,
   "totalPages": 12,

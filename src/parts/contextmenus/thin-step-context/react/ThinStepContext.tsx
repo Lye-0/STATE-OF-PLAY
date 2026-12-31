@@ -3,7 +3,7 @@ import React from 'react';
 import {ContextView,type ContextProps} from '../../../../shared/workbench/context-view';
 import '../styles.css';
 export type { ContextProps as ThinStepContextProps };
-/** 実分類の薄い面を順にひらく。段の小口と操作名が一続きになり、選択面が読む角度へ静かに向く。 */
+/** 立面図のレイヤーを三層で表現。横幅の違う操作を段状に重ねて輪郭を際立たせる。 */
 export default function ThinStepContext(props:ContextProps) {
- return <ContextView {...props} skin="thin-step-context" />;
+ return <ContextView {...props} className={`wb-edition ${props.className??''}`} skin="thin-step-context" />;
 }

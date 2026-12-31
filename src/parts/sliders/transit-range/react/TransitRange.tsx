@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "transit-range",
   "kind": "sliders",
   "variant": "transit",
-  "label": "値を、ちょうどよく。",
+  "label": "移動速度",
   "description": "",
   "defaultValue": 62,
   "min": 0,

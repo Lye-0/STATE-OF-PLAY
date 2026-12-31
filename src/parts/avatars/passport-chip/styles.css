@@ -1,11 +1,24 @@
-/* Passport Chip — 切り欠きのあるパスが開き、肖像と名前が一枚につながる。 */
 @import "../../../shared/signature/avatar.css";
-.sop-sig.sop-passport-chip{--sg-bg:#d6d9ce;--sg-ink:#303d44;--sg-muted:#5d6a70;--sg-a:#284f57;color-scheme:light}.sop-sig.sop-passport-chip > [data-sg-owned] .sg-avatar-stage{padding:0 8px;min-height:245px}.sop-sig.sop-passport-chip > [data-sg-owned] .sg-avatar-list{display:grid;gap:12px}.sop-sig.sop-passport-chip > [data-sg-owned] .sg-person{max-width:none;width:100%;flex-direction:row;text-align:left;gap:19px;padding:11px 17px;background:#e4e8dc;border-radius:2px;clip-path:polygon(0 0,67% 0,69% 5%,71% 0,100% 0,100% 100%,71% 100%,69% 95%,67% 100%,0 100%);box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 #828a77;transition:transform .4s,background .4s}.sop-sig.sop-passport-chip > [data-sg-owned] .sg-person:after{content:'';position:absolute;right:31%;top:5px;bottom:5px;border-left:1px dashed #63726970}.sop-sig.sop-passport-chip > [data-sg-owned] .sg-person:hover,.sop-sig.sop-passport-chip > [data-sg-owned] .sg-person[data-selected=true]{background:#f0f0da;transform:translateX(5px)}.sop-sig.sop-passport-chip > [data-sg-owned] .sg-portrait{width:45px;height:45px}.sop-sig.sop-passport-chip > [data-sg-owned] .sg-portrait-picture{inset:0;border-radius:4px}.sop-sig.sop-passport-chip > [data-sg-owned] .sg-portrait-ring{display:none}.sop-sig.sop-passport-chip > [data-sg-owned] .sg-person-copy{align-items:flex-start;max-width:calc(100% - 88px)}.sop-sig.sop-passport-chip > [data-sg-owned] .sg-person-name{font:15px Georgia}.sop-sig.sop-passport-chip > [data-sg-owned] .sg-person-sub{font-size:8px}.sop-sig.sop-passport-chip > [data-sg-owned] .sg-initials{font:18px Consolas}.sop-sig.sop-passport-chip > [data-sg-owned] .sg-presence{border-color:#e4e8dc;right:-3px;bottom:-3px}
+@import "../../../shared/signature/portrait-set.css";
 
-/* UI review: preserve readable content and stable interaction geometry. */
-.sop-sig.sop-passport-chip>[data-sg-owned] .sg-person{gap:14px;padding:13px 45px 13px 14px;clip-path:polygon(0 0,calc(100% - 32px) 0,calc(100% - 26px) 6px,calc(100% - 20px) 0,100% 0,100% 100%,calc(100% - 20px) 100%,calc(100% - 26px) calc(100% - 6px),calc(100% - 32px) 100%,0 100%)}
-.sop-sig.sop-passport-chip>[data-sg-owned] .sg-person:after{right:26px}
-.sop-sig.sop-passport-chip>[data-sg-owned] .sg-person-copy{flex:1;max-width:none}
-.sop-sig.sop-passport-chip>[data-sg-owned] .sg-person-name{font-size:16px;line-height:1.4}
-.sop-sig.sop-passport-chip>[data-sg-owned] .sg-person-sub{font-size:10px}
-.sop-sig.sop-passport-chip>[data-sg-owned] .sg-person:hover,.sop-sig.sop-passport-chip>[data-sg-owned] .sg-person[data-selected=true]{transform:none}
+/* 搭乗券型の名札。切り取り線の右に座席順を印字する。 */
+.sop-sig.sop-passport-chip.sop-passport-chip[data-sg-kind] {
+  --paper:#12223f; --ink:#ecf4ff; --muted:#b2c8e4; --accent:#8ddaff;
+  --edge:color-mix(in srgb,var(--ink) 20%,var(--paper)); --shade:color-mix(in srgb,var(--ink) 6%,var(--paper)); --wash:color-mix(in srgb,var(--accent) 16%,var(--paper));
+  --sg-bg:var(--paper); --sg-ink:var(--ink); --sg-muted:var(--muted); --sg-a:var(--accent); --sg-line:var(--edge);
+  width:100%;max-width:var(--width,420px);container-type:inline-size;color:var(--ink);background:var(--paper);border-radius:var(--radius,16px);padding:var(--pad,18px);overflow-wrap:anywhere;
+  --shape:6px;--size:46px;--card:6px;
+  .sg-avatar-list {counter-reset:seat}
+  .sg-avatar-list {grid-template-columns:1fr}
+  .sg-person {flex-direction:row;text-align:start;padding:8px 12px}
+  .sg-person-copy {align-items:start}
+  .sg-person {counter-increment:seat;background:var(--shade)}
+  .sg-person:after {content:counter(seat,decimal-leading-zero);margin-left:auto;padding:8px;border-left:1px dashed var(--muted);font:16px monospace}
+  .sg-person[data-selected=true]:after {color:var(--accent)}
+  --billing:flex;--byline:600 22px monospace;--turn:scaleX(calc(1 + .06 * var(--person)));
+  .sg-avatar-baseline::after {width:76px;height:32px;--seal:repeating-linear-gradient(90deg,var(--accent) 0 2px,transparent 2px 4px,var(--accent) 4px 5px,transparent 5px 7px,var(--accent) 7px 11px,transparent 11px 14px)}
+  .sg-avatar-baseline {border-bottom:1px dashed var(--muted);padding-bottom:14px}
+  .sg-avatar-stage {display:flex;flex-direction:column-reverse}
+  @media(prefers-reduced-motion:reduce){*::before,*::after,* {transition:none!important;animation:none!important}}
+  @media(forced-colors:active){:is([aria-current],[data-selected=true]) {outline:2px solid Highlight;outline-offset:-2px}}
+}

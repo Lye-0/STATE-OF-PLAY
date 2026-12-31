@@ -3,7 +3,7 @@ import React from 'react';
 import {ContextView,type ContextProps} from '../../../../shared/workbench/context-view';
 import '../styles.css';
 export type { ContextProps as BookplateToolsContextProps };
-/** 実対象を囲む活字のローズ。操作名そのものを辿り、選択した語の小さな組上げと保持の下線で読む。 */
+/** 中心から開く蔵書印を朱で押した装丁。扉の形の主操作と、小さな二段の目次を組み合わせる。 */
 export default function BookplateToolsContext(props:ContextProps) {
- return <ContextView {...props} skin="bookplate-tools-context" />;
+ return <ContextView {...props} className={`wb-edition ${props.className??''}`} skin="bookplate-tools-context" />;
 }

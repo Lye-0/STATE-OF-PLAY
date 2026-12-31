@@ -1,35 +1,33 @@
 import React, {useState} from 'react';
 import OpenCornerContext, {type OpenCornerContextProps} from './OpenCornerContext';
 const initial: OpenCornerContextProps = {
-  "label": "ドキュメントの操作",
-  "targetLabel": "Project notes",
-  "targetDescription": "右クリック、Shift F10、または …",
+  "label": "構図案の操作",
+  "targetLabel": "Frame 16",
+  "targetDescription": "画角と構図の検討",
   "items": [
     {
       "id": "open",
-      "label": "開く",
-      "icon": "file",
-      "shortcut": "Enter"
+      "label": "構図を確認",
+      "icon": "search"
     },
     {
       "id": "copy",
       "label": "複製",
-      "icon": "copy",
-      "shortcut": "Ctrl D"
+      "icon": "copy"
     },
     {
       "id": "move",
-      "label": "移動先を選ぶ",
-      "icon": "folder",
+      "label": "画角を変更",
+      "icon": "grid",
       "children": [
         {
           "id": "folder-work",
-          "label": "作業フォルダー",
+          "label": "広角",
           "icon": "folder"
         },
         {
           "id": "folder-archive",
-          "label": "アーカイブ",
+          "label": "標準",
           "icon": "folder"
         }
       ]
@@ -41,14 +39,9 @@ const initial: OpenCornerContextProps = {
     },
     {
       "id": "pin",
-      "label": "ピン留め",
+      "label": "水平線を表示",
       "kind": "checkbox",
       "checked": true
-    },
-    {
-      "id": "notify",
-      "label": "更新を通知",
-      "kind": "checkbox"
     },
     {
       "id": "sep-b",
@@ -60,13 +53,6 @@ const initial: OpenCornerContextProps = {
       "label": "削除",
       "icon": "trash",
       "danger": true
-    },
-    {
-      "id": "share",
-      "label": "共有リンクを作成",
-      "description": "管理者のみ",
-      "disabled": true,
-      "icon": "arrow"
     }
   ]
 };

@@ -1,37 +1,37 @@
 import React, {useState} from 'react';
 import RisingDateHistory, {type RisingDateHistoryProps} from './RisingDateHistory';
 const initial: RisingDateHistoryProps = {
-  "label": "PROJECT HISTORY / サンプル",
+  "label": "登山計画",
   "defaultExpanded": [
     "review"
   ],
   "items": [
     {
       "id": "idea",
-      "title": "構想をまとめる",
-      "description": "目的と使う場面を整理。小さく試せる形にする。",
-      "date": "09.12",
-      "dateTime": "2026-09-12",
+      "title": "登山口",
+      "description": "沢を渡り、最初の標識を通過。",
+      "date": "09:05",
+      "dateTime": "09:05",
       "status": "done",
-      "meta": "NOTES / 01"
+      "meta": "標高2100m・記録"
     },
     {
       "id": "review",
-      "title": "デザインを確かめる",
-      "description": "画面と操作の両方を確認する。\n見た目だけでなく、使った後の感覚まで。",
-      "date": "09.18",
-      "dateTime": "2026-09-18",
+      "title": "森林限界",
+      "description": "この先は尾根に沿って北へ。",
+      "date": "09:32",
+      "dateTime": "09:32",
       "status": "active",
-      "meta": "REVIEW / 02"
+      "meta": "標高2100m"
     },
     {
       "id": "release",
-      "title": "次の人へ届ける",
-      "description": "利用例と必要なファイルを揃えて、公開の準備をする。",
-      "date": "09.24",
-      "dateTime": "2026-09-24",
+      "title": "山頂",
+      "description": "三角点から北側の峰を望めます。",
+      "date": "10:18",
+      "dateTime": "10:18",
       "status": "pending",
-      "meta": "RELEASE / 03"
+      "meta": "標高2100m・予定"
     }
   ]
 };

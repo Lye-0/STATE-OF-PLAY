@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "document-slot-upload",
   "kind": "uploads",
   "variant": "essential",
-  "label": "アイデアの素材を、ここに。",
+  "label": "書類を差し込む",
   "description": "",
   "defaultValue": [],
   "multiple": true,

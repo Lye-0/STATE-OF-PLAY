@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "rail-marker-tags",
   "kind": "badges",
   "variant": "essential",
-  "label": "小さな情報に、個性を。",
+  "label": "路線図",
   "description": "",
   "defaultValue": [
     "ready"
@@ -18,30 +18,28 @@ const config: FoundationConfig = {
   "items": [
     {
       "value": "design",
-      "label": "Design",
-      "badge": "8",
+      "label": "A1",
       "icon": "spark"
     },
     {
       "value": "motion",
-      "label": "Motion",
-      "badge": "4",
+      "label": "B2",
       "icon": "clock"
     },
     {
       "value": "ready",
-      "label": "Ready",
+      "label": "C3",
       "icon": "check"
     },
     {
       "value": "review",
-      "label": "Review",
+      "label": "D4",
       "icon": "info"
     }
   ]
 };
 export type RailMarkerTagsProps = FoundationProps;
-/** 両側のレールと留め具が、間の薄いマーカー面を保持する小さなタグ。 */
+/** 路線の上に並ぶ駅を複数選び、停車位置を示す。 */
 export default forwardRef<HTMLDivElement, RailMarkerTagsProps>(function RailMarkerTags(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBadges} mountContent={mountBadges}/>;
 });

@@ -1,37 +1,37 @@
 import React, {useState} from 'react';
 import BasicTimeline, {type BasicTimelineProps} from './BasicTimeline';
 const initial: BasicTimelineProps = {
-  "label": "PROJECT HISTORY / サンプル",
+  "label": "配送状況",
   "defaultExpanded": [
     "review"
   ],
   "items": [
     {
       "id": "idea",
-      "title": "構想をまとめる",
-      "description": "目的と使う場面を整理。小さく試せる形にする。",
+      "title": "注文受付",
+      "description": "商品を一点確保しました。",
       "date": "09.12",
       "dateTime": "2026-09-12",
       "status": "done",
-      "meta": "NOTES / 01"
+      "meta": "横浜・記録"
     },
     {
       "id": "review",
-      "title": "デザインを確かめる",
-      "description": "画面と操作の両方を確認する。\n見た目だけでなく、使った後の感覚まで。",
+      "title": "発送済み",
+      "description": "出荷元の倉庫を出発しました。",
       "date": "09.18",
       "dateTime": "2026-09-18",
       "status": "active",
-      "meta": "REVIEW / 02"
+      "meta": "横浜"
     },
     {
       "id": "release",
-      "title": "次の人へ届ける",
-      "description": "利用例と必要なファイルを揃えて、公開の準備をする。",
+      "title": "お届け",
+      "description": "ご指定の住所へ午前中にお届けします。",
       "date": "09.24",
       "dateTime": "2026-09-24",
       "status": "pending",
-      "meta": "RELEASE / 03"
+      "meta": "横浜・予定"
     }
   ]
 };

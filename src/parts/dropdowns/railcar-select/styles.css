@@ -1,51 +1,10 @@
 @import "../../../shared/select-base.css";
-/* 二本の線で吊られた切欠き札が、一本ずつ横桟へつながる選択列。穴・吊り線・レールを連続させ、選択札の線を暖かい金属色で示す。札と文字は固定する。 */
-
-.sop-select.sop-railcar-select.sop-railcar-select{--sel-bg:#f3f1e9;--sel-panel:#ece9e0;--sel-ink:#29343c;--sel-muted:#53606a;--sel-accent:#8e4d38;--sel-line:#acaea9;--sel-hover:#dce4e8;--sel-radius:0px;--sel-shadow:none;max-width:380px;color-scheme:light}
-.sop-select.sop-railcar-select.sop-railcar-select .sop-select-caption{color:#dbe1e4;mix-blend-mode:normal;flex-wrap:wrap}
-.sop-select.sop-railcar-select.sop-railcar-select .sop-select-trigger{min-height:82px;padding:20px;box-shadow:none;border-radius:0;transform:none;transition:border-color .2s;background:var(--sel-bg)}
-.sop-select.sop-railcar-select.sop-railcar-select .sop-select-value{gap:12px;position:relative;z-index:1}
-.sop-select.sop-railcar-select.sop-railcar-select .sop-select-chevron{position:relative;z-index:1}
-.sop-select.sop-railcar-select.sop-railcar-select .sop-select-icon{width:30px;height:30px;background:transparent;border:0;border-radius:0;color:var(--sel-accent);font:11px/1 Consolas,monospace}
-.sop-select.sop-railcar-select.sop-railcar-select .sop-select-popup{border:0;border-radius:0;padding:14px;background:var(--sel-panel);box-shadow:0 10px 24px #0003;animation:none;transform:none;overflow-x:hidden}
-.sop-select.sop-railcar-select.sop-railcar-select .sop-select-menu-heading{padding:10px 6px 14px;font-size:10px;letter-spacing:.4px;border-color:var(--sel-line)}
-.sop-select.sop-railcar-select.sop-railcar-select .sop-select-menu-footer{padding:12px 6px 4px;gap:12px;flex-wrap:wrap;color:var(--sel-muted);border-color:var(--sel-line)}
-.sop-select.sop-railcar-select.sop-railcar-select .sop-select-option{min-height:72px;padding:15px 12px;gap:10px;margin:0;border-radius:0;isolation:isolate;transform:none;border:1px solid transparent;background:transparent;transition:background .2s,border-color .2s}
-.sop-select.sop-railcar-select.sop-railcar-select .sop-select-option>*{position:relative;z-index:1;min-width:0}
-.sop-select.sop-railcar-select.sop-railcar-select .sop-select-option-copy b{font-size:14px;font-weight:500;line-height:1.5;color:var(--sel-ink)}
-.sop-select.sop-railcar-select.sop-railcar-select .sop-select-option-copy small{font-size:11px;color:var(--sel-muted);opacity:1;line-height:1.6}
-.sop-select.sop-railcar-select.sop-railcar-select .sop-select-option[data-active=true]{outline:2px solid var(--sel-accent);outline-offset:-2px}
-.sop-select.sop-railcar-select.sop-railcar-select .sop-select-badge{max-width:25%;white-space:normal;overflow-wrap:anywhere;flex:none}
-.sop-select.sop-railcar-select.sop-railcar-select .sop-select-check{width:14px;flex:none;color:var(--sel-accent)}
-.sop-select.sop-railcar-select.sop-railcar-select .sop-select-value::before,.sop-select.sop-railcar-select.sop-railcar-select .sop-select-value::after,.sop-select.sop-railcar-select.sop-railcar-select .sop-select-trigger::before,.sop-select.sop-railcar-select.sop-railcar-select .sop-select-trigger::after,.sop-select.sop-railcar-select.sop-railcar-select .sop-select-popup::before,.sop-select.sop-railcar-select.sop-railcar-select .sop-select-popup::after,.sop-select.sop-railcar-select.sop-railcar-select .sop-select-option::before,.sop-select.sop-railcar-select.sop-railcar-select .sop-select-option::after{content:"";position:absolute;pointer-events:none;box-sizing:border-box}
-.sop-select.sop-railcar-select.sop-railcar-select [hidden]{display:none!important}
-
-.sop-select.sop-railcar-select.sop-railcar-select{--sel-bg:#eeeae3;--sel-panel:#26363f;--sel-ink:#293c46;--sel-accent:#985a3c;--sel-line:#758993}
-.sop-select.sop-railcar-select.sop-railcar-select .sop-select-trigger{margin-top:12px;border:0;min-height:100px;padding-top:30px;background:transparent}
-.sop-select.sop-railcar-select.sop-railcar-select .sop-select-trigger::before{left:0;right:0;top:0;height:2px;background:#a2b4bc;box-shadow:0 3px #334c5c}
-.sop-select.sop-railcar-select.sop-railcar-select .sop-select-trigger::after{inset:20px 5px 0;background:#e9e3d7;clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 12px,100% 100%,0 100%,0 12px);z-index:-1}
-.sop-select.sop-railcar-select.sop-railcar-select .sop-select-value::before,.sop-select.sop-railcar-select.sop-railcar-select .sop-select-value::after{content:"";position:absolute;pointer-events:none;width:2px;height:24px;top:-28px;background:#a4b4b9;border-bottom:5px solid #715a45;border-radius:0 0 3px 3px}
-.sop-select.sop-railcar-select.sop-railcar-select .sop-select-value::before{left:3px}.sop-select.sop-railcar-select.sop-railcar-select .sop-select-value::after{right:9px}
-.sop-select.sop-railcar-select.sop-railcar-select .sop-select-popup{padding:12px;background:#26363f;--sel-line:#657b87}
-.sop-select.sop-railcar-select.sop-railcar-select .sop-select-menu-heading,.sop-select.sop-railcar-select.sop-railcar-select .sop-select-menu-footer{color:#c7d4da}.sop-select.sop-railcar-select.sop-railcar-select .sop-select-menu-heading small{color:#d6b690}
-.sop-select.sop-railcar-select.sop-railcar-select .sop-select-option{margin:0;min-height:100px;padding:32px 15px 15px;background:transparent;border-top:2px solid #92a7b1}
-.sop-select.sop-railcar-select.sop-railcar-select .sop-select-option::before{inset:22px 3px 0;background:#eee6d5;border-bottom:2px solid #a69579;clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%,0 10px);z-index:0}
-.sop-select.sop-railcar-select.sop-railcar-select .sop-select-option::after{left:23px;right:23px;top:0;height:28px;border-inline:2px solid #adbec4;background:radial-gradient(circle at 0 calc(100% - 3px),#755e46 0 3px,transparent 3.5px),radial-gradient(circle at 100% calc(100% - 3px),#755e46 0 3px,transparent 3.5px);transition:border-color .2s}
-.sop-select.sop-railcar-select.sop-railcar-select .sop-select-option[aria-selected=true]::after{border-color:#d3a575}
-.sop-select.sop-railcar-select.sop-railcar-select .sop-select-option[data-active=true]{outline-color:#d3a575}
-.sop-select.sop-railcar-select.sop-railcar-select .sop-select-icon{width:22px}
-
-
-
-@media(prefers-reduced-motion:reduce){.sop-select.sop-railcar-select.sop-railcar-select,.sop-select.sop-railcar-select.sop-railcar-select *,.sop-select.sop-railcar-select.sop-railcar-select *::before,.sop-select.sop-railcar-select.sop-railcar-select *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-@media(forced-colors:active){.sop-select.sop-railcar-select.sop-railcar-select{--sel-bg:Canvas;--sel-panel:Canvas;--sel-ink:CanvasText;--sel-muted:CanvasText;--sel-accent:Highlight;--sel-line:ButtonText;--sel-hover:Canvas;color:CanvasText}
-.sop-select.sop-railcar-select.sop-railcar-select .sop-select-caption{color:CanvasText}.sop-select.sop-railcar-select.sop-railcar-select .sop-select-trigger,.sop-select.sop-railcar-select.sop-railcar-select .sop-select-popup{background:Canvas;border:1px solid ButtonText;box-shadow:none}
-.sop-select.sop-railcar-select.sop-railcar-select .sop-select-trigger::before,.sop-select.sop-railcar-select.sop-railcar-select .sop-select-trigger::after,.sop-select.sop-railcar-select.sop-railcar-select .sop-select-popup::before,.sop-select.sop-railcar-select.sop-railcar-select .sop-select-popup::after,.sop-select.sop-railcar-select.sop-railcar-select .sop-select-option::before,.sop-select.sop-railcar-select.sop-railcar-select .sop-select-option::after{display:none!important}
-.sop-select.sop-railcar-select.sop-railcar-select .sop-select-option{background:Canvas;border-color:ButtonText;box-shadow:none}
-.sop-select.sop-railcar-select.sop-railcar-select .sop-select-option[aria-selected=true]{background:Canvas;color:CanvasText;outline:3px double Highlight;outline-offset:-4px}
-.sop-select.sop-railcar-select.sop-railcar-select .sop-select-option[aria-selected=true] :is(.sop-select-option-copy b,.sop-select-option-copy small,.sop-select-icon,.sop-select-check,.sop-select-badge){background:transparent;color:CanvasText}
-.sop-select.sop-railcar-select.sop-railcar-select .sop-select-option[data-active=true]{outline:2px dashed Highlight;outline-offset:-2px}
-.sop-select.sop-railcar-select.sop-railcar-select .sop-select-option-copy,.sop-select.sop-railcar-select.sop-railcar-select .sop-select-check,.sop-select.sop-railcar-select.sop-railcar-select .sop-select-icon{box-shadow:none;background:transparent;border-color:ButtonText}
-.sop-select.sop-railcar-select.sop-railcar-select .sop-select-option[aria-selected=true][data-active=true]{outline:3px double Highlight;outline-offset:-4px}
-.sop-select.sop-railcar-select.sop-railcar-select .sop-select-option-copy::before,.sop-select.sop-railcar-select.sop-railcar-select .sop-select-option-copy::after,.sop-select.sop-railcar-select.sop-railcar-select .sop-select-value::before,.sop-select.sop-railcar-select.sop-railcar-select .sop-select-value::after{display:none!important}
-.sop-select.sop-railcar-select.sop-railcar-select :focus-visible{outline:2px solid Highlight;outline-offset:3px}}
+@import "../../../shared/select-print.css";
+/* 発車時刻と駅名を路線図に沿って読む乗車券 */
+.sop-select.sop-railcar-select{--print-time:320ms;--sel-bg:#12233f;--sel-panel:#12233f;--sel-accent:#7fe7ff;--sel-muted:#b3c7e9;--sel-ink:#fff7ef;--sel-radius:16px;--sel-line:color-mix(in srgb,var(--sel-ink) 22%,transparent);--sel-hover:color-mix(in srgb,var(--sel-accent) 8%,var(--sel-bg))}
+.sop-select.sop-railcar-select .sop-select-option{background:linear-gradient(var(--sel-line),var(--sel-line)) 30px 50%/2px 100% no-repeat}
+.sop-select.sop-railcar-select .sop-select-icon{border-radius:50%;background:var(--sel-panel);border:2px solid}
+.sop-select.sop-railcar-select .sop-select-option[data-active=true] .sop-select-icon{background:var(--sel-accent);color:var(--sel-panel)}
+.sop-select.sop-railcar-select .sop-select-option-copy{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px;align-items:center}
+@media(prefers-reduced-motion:reduce){.sop-select.sop-railcar-select .sop-select-icon{transition:none}}
+@media(forced-colors:active){.sop-select.sop-railcar-select .sop-select-option[data-active=true]{outline:2px solid Highlight}}

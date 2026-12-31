@@ -1,10 +1,10 @@
 # Vernier — 面・比率・動きの仕様（STATE OF PLAY v4.3.0）
 
-幅10pxの刻みのあるレールと16pxのサテン金属面。目盛りは小さく、掴んだ面の反射だけが変わる。
+細かな副尺を横切る朱色の指標に現在の百分率を刻む。
 
 ## 面と比率
-幅10pxの刻みのあるレールと16pxのサテン金属面。目盛りは小さく、掴んだ面の反射だけが変わる。
-レールは9〜12px、つまみは15〜18pxを中心とする。触れる領域は通常34px、タッチ用44pxを確保する。見た目の太さとヒット領域は分離する。正確な寸法・反射・色・境界・短い変化は下記の固有CSSを正本とし、共有のscrollbar-sculpted.cssも保持する。
+細かな副尺を横切る朱色の指標に現在の百分率を刻む。
+レールとつまみの線幅は固有CSSに合わせる。中央の印はscroll-jewel.cssの配置とsop-reading-railクラスを保持する。触れる領域は通常34px、タッチ用44pxを確保する。見た目の太さとヒット領域は分離する。正確な寸法・反射・色・境界・短い変化は下記の固有CSSを正本とし、共有のscrollbar-sculpted.cssも保持する。
 
 ## 動きと意味
 スクロール位置とつまみ位置はブラウザーのネイティブスクロールから即時に決まる。表面の変化はスクロール・ドラッグ中に限り、停止すると短く落ち着く。`--sop-scroll-progress`は現在のスクロール位置を0〜1で表す。進捗面を持つスキンだけ`--rail-wake`が正の値となり、前後のレールの色・質感を分ける。これは実際に読んだ内容の履歴や既読確認を表すものではない。
@@ -24,13 +24,24 @@ contentを利用先の内容へ差し替え、制約された高さを持つコ�
 
 ```css
 @import "../../../shared/scrollbar-sculpted.css";
-/* vernier — proportion, surface, response. v4.3.0 */
-.sop-scroll-area.sop-scroll-sculpted.sop-vernier{--sop-scroll-width:10px;--sop-handle-width:16px;--rail-radius:6px;--sop-scroll-accent:#c5cecf;--rail-surface:linear-gradient(var(--rail-cross),#15191c,#4f585d 45%,#22282c);--rail-edge:#78878b40;}
-.sop-scroll-area.sop-scroll-sculpted.sop-vernier > .sop-scroll-rail > .sop-scroll-track{box-shadow:inset 1px 0 2px #0006,inset -1px 0 #dae6e315;}
-.sop-scroll-area.sop-scroll-sculpted.sop-vernier > .sop-scroll-rail > .sop-scroll-track::before{inset:0;background:repeating-linear-gradient(var(--rail-along),transparent 0 7px,#eff7f520 7px 8px);}
-.sop-scroll-area.sop-scroll-sculpted.sop-vernier > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle{border:1px solid #d3dada75;background:linear-gradient(var(--rail-cross),#6f7d82,#c9d4d5 18%,#a5b1b5 46%,#c0cacb 82%,#7b888e);box-shadow:inset 0 1px #f4fffd70,inset 0 -1px #35414760,0 2px 4px #0004;}
-.sop-scroll-area.sop-scroll-sculpted.sop-vernier > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle::before{inset:3px;background:repeating-linear-gradient(var(--rail-along),#ffffff0c 0 1px,transparent 1px 3px);border-inline-start:1px solid #f4ffff40;}
-.sop-scroll-area.sop-scroll-sculpted.sop-vernier > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle::after{inset:0;background:linear-gradient(var(--rail-along),transparent 15%,#ffffff60 50%,transparent 85%);}
-.sop-scroll-area.sop-scroll-sculpted.sop-vernier > .sop-scroll-rail > .sop-scroll-ticks{inset-inline:auto 4px;inline-size:3px;background:repeating-linear-gradient(180deg,#b6c4c938 0 1px,transparent 1px 12px);mask-image:linear-gradient(transparent,#000 7% 93%,transparent);}
-.sop-scroll-area.sop-scroll-sculpted.sop-vernier[data-orientation=horizontal] > .sop-scroll-rail > .sop-scroll-ticks{inset-inline:0;inset-block:auto 4px;inline-size:100%;block-size:3px;background:repeating-linear-gradient(90deg,#b6c4c938 0 1px,transparent 1px 12px);}
+@import "../../../shared/scroll-jewel.css";
+.sop-scroll-area.sop-scroll-sculpted.sop-vernier{--sop-scroll-width:10px;--sop-handle-width:16px;--rail-radius:6px;--sop-scroll-accent:#ff936b;--rail-surface:linear-gradient(var(--rail-cross),#15191c,#4f585d 45%,#22282c);--rail-edge:#78878b40;}
+
+/* 細かな副尺を横切る朱色の指標に現在の百分率を刻む */
+.sop-scroll-area.sop-scroll-sculpted.sop-vernier > .sop-scroll-rail > .sop-scroll-track { background:repeating-linear-gradient(var(--rail-along),#cdc4af 0 1px,transparent 1px 25px),repeating-linear-gradient(var(--rail-along),#a19d8b88 0 1px,transparent 1px 5px);inline-size:14px;border-radius:0 }
+.sop-scroll-area.sop-scroll-sculpted.sop-vernier > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle { background:linear-gradient(var(--rail-cross),#ff6439 0 2px,transparent 2px);border-radius:0 }
+.sop-scroll-area.sop-scroll-sculpted.sop-vernier > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip { width:31px;height:23px;background:#ff6439;color:#191716;border-radius:5px }
+.sop-scroll-area.sop-scroll-sculpted.sop-vernier > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip::before { counter-reset:position round(nearest,calc(var(--sop-scroll-progress)*100),1);content:counter(position,decimal-leading-zero);font:600 12px/1 monospace;letter-spacing:-.06em }
+.sop-scroll-area.sop-scroll-sculpted.sop-vernier[data-orientation=horizontal] > .sop-scroll-rail > .sop-scroll-track { inline-size:100%;block-size:14px }
+.sop-scroll-area.sop-scroll-sculpted.sop-vernier > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle > .sop-scroll-grip { box-shadow:0 2px 5px #06091466 }
+
+/* Reveal minor divisions around the real thumb centre, also in RTL. */
+.sop-scroll-area.sop-vernier.sop-scroll-sculpted > .sop-scroll-rail > .sop-scroll-ticks {
+  --cursor:calc(var(--sop-thumb-offset,0px) + var(--sop-thumb-size,48px)/2);
+  background:repeating-linear-gradient(var(--rail-along),#cdd6e2aa 0 1px,transparent 1px 5px);
+  mask:radial-gradient(ellipse 14px 68px at 50% var(--cursor),black 30%,transparent 100%);
+  opacity:.22;transition:opacity .3s;
+}
+.sop-scroll-area.sop-vernier.sop-scroll-sculpted[data-orientation=horizontal] > .sop-scroll-rail > .sop-scroll-ticks { mask:radial-gradient(ellipse 68px 14px at var(--cursor) 50%,black 30%,transparent 100%) }
+.sop-scroll-area.sop-vernier.sop-scroll-sculpted > .sop-scroll-rail:is(:hover,:focus-visible) > .sop-scroll-ticks { opacity:1 }
 ```

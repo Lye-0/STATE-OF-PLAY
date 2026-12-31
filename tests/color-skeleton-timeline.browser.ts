@@ -37,6 +37,8 @@ try {
             let checks: string[] = [];
             if (r.category === 'colors') {
                 const hex = h.locator('[data-hex]');
+                const defaultColor = await el.evaluate(node=>JSON.parse(node.getAttribute('data-sg-config')!).defaultValue);
+                assert.equal((await value()).value,defaultColor,r.id+' initial');
                 await hex.fill('#a1b2c3');
                 await hex.press('Enter');
                 assert.equal((await value()).value, '#A1B2C3', r.id + ' hex');
@@ -58,6 +60,10 @@ try {
                     assert.equal((await value()).value, sw, r.id + ' palette');
                 }
                 const axis = h.locator('input[type=range]:visible').first();
+                // Use a chromatic midtone. One degree of hue can round to the same RGB on a muted sample.
+                await hex.fill('#4080C0');
+                await hex.press('Enter');
+                assert.equal((await value()).value, '#4080C0');
                 const before = (await value()).value;
                 if (await axis.count()) {
                     await axis.focus();
@@ -78,7 +84,7 @@ try {
                 assert.ok(await hex.isDisabled());
                 await update({ disabled: false });
                 await p.evaluate(() => (window as any).api.reset());
-                assert.equal((await value()).value, '#A5BCE0');
+                assert.equal((await value()).value, defaultColor, r.id+' reset');
                 await update({ label: '長いラベルのある色選択 LongLabelWithoutSpaces'.repeat(3) });
                 await el.evaluate(e => e.setAttribute('dir', 'rtl'));
                 checks = ['HEX', 'invalid/Escape', 'palette', 'native range', 'SV', 'readOnly', 'disabled', 'reset', 'long-label/RTL'];

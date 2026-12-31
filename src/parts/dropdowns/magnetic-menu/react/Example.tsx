@@ -4,23 +4,23 @@ import MagneticMenu from './MagneticMenu';
 const items=[
   {
     "value": "recent",
-    "label": "最近更新した順",
-    "description": "いま動いているものから"
+    "label": "更新順",
+    "description": "最近進んだ仕事"
   },
   {
     "value": "name",
-    "label": "名前の昇順",
-    "description": "A–Z、五十音順で整える"
+    "label": "件名",
+    "description": "タイトルで整列"
   },
   {
     "value": "created",
-    "label": "作成日の新しい順",
-    "description": "新しく加わったものから"
+    "label": "登録順",
+    "description": "新規依頼から"
   },
   {
     "value": "priority",
-    "label": "優先度の高い順",
-    "description": "大切なものを先頭に"
+    "label": "優先度",
+    "description": "重要な仕事を先頭に"
   }
 ];
-export default function Example(){const [value,setValue]=useState('recent');return <MagneticMenu label="並び順" name="sort" items={items} value={value} onValueChange={setValue}/>;}
+export default function Example(){const [value,setValue]=useState('recent');return <MagneticMenu label="タスクの並び順" name="sort" items={items} value={value} onValueChange={setValue}/>;}

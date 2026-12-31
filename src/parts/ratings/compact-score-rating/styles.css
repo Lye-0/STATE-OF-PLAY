@@ -1,8 +1,25 @@
 @import "../../../shared/signature/rating.css";
-/* Compact Score Rating — 小さな一覧向けの採点欄。 */
-.sop-sig.sop-compact-score-rating {--sg-bg:#f3f7fa;--sg-ink:#293c50;--sg-muted:#40576b;--sg-a:#355a7c;--sg-line:#a7bacb;--sg-soft:#dce5ec;--sg-radius:6px;background:#f3f7fa;color-scheme:light;border-radius:5px}.sop-sig.sop-compact-score-rating .sg-art{pointer-events:none}.sop-sig.sop-compact-score-rating .sg-rating-unit{width:25px;height:45px}.sop-sig.sop-compact-score-rating .sg-rating-scale{gap:6px}.sop-sig.sop-compact-score-rating .sg-rating-field{padding:14px 10px}.sop-sig.sop-compact-score-rating .sg-rating-info{margin-top:9px}
-.sop-sig.sop-compact-score-rating{max-width:100%}.sop-sig.sop-compact-score-rating,.sop-sig.sop-compact-score-rating *{box-sizing:border-box}.sop-sig.sop-compact-score-rating :is(button,input,textarea,a){min-width:0}
-.sop-sig.sop-compact-score-rating:focus-visible,.sop-sig.sop-compact-score-rating :is(button,input,textarea,a,[tabindex]):focus-visible{outline:2px solid var(--sop-focus,#719ad4);outline-offset:3px}
-@media(prefers-reduced-motion:reduce){.sop-sig.sop-compact-score-rating,.sop-sig.sop-compact-score-rating *,.sop-sig.sop-compact-score-rating::before,.sop-sig.sop-compact-score-rating::after,.sop-sig.sop-compact-score-rating *::before,.sop-sig.sop-compact-score-rating *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-.sop-sig.sop-compact-score-rating[data-sop-paused] *,.sop-sig.sop-compact-score-rating[data-paused=true] *,.sop-sig.sop-compact-score-rating[data-motion-running=false] *,.sop-sig.sop-compact-score-rating[data-wb-paused=true] *{animation-play-state:paused!important}
-@media(forced-colors:active){.sop-sig.sop-compact-score-rating{color:CanvasText;background:Canvas;border:1px solid CanvasText;box-shadow:none}.sop-sig.sop-compact-score-rating :is(button,input,textarea,select,a){color:ButtonText;border-color:ButtonText;box-shadow:none}}
+
+/* Interaction detail */
+.sop-sig.sop-compact-score-rating[data-sg-kind] {
+  --sg-bg:#ffffff;--sg-ink:#202534;--sg-muted:#526075;--sg-a:#234cd9;--rule:color-mix(in srgb,var(--sg-ink) 17%,var(--sg-bg));--quiet:color-mix(in srgb,var(--sg-ink) 7%,var(--sg-bg));
+  max-width:var(--width,384px);container-type:inline-size;
+  .sg-rating-field {padding:var(--pad,18px);background:var(--sg-bg);border-radius:var(--corner,16px)}
+  .sg-rating-field legend {font:600 15px/1.45 Arial,sans-serif;margin-bottom:18px}
+  .sg-rating-scale {gap:var(--gap,5px);align-items:end;display:grid;grid-template-columns:repeat(var(--sg-count),minmax(0,1fr))}
+  .sg-rating-unit {width:100%;height:var(--height,62px);min-width:0;--tone:var(--rule);--text:var(--sg-ink)}
+  .sg-rating-unit[data-filled=true] {--tone:var(--sg-a);--text:var(--sg-bg)}
+  .sg-rating-unit .sg-rating-form {inset:0 0 10px;color:var(--text);transition:transform .32s cubic-bezier(.2,.86,.27,1),background-color .22s,color .2s,border-radius .35s;animation:none}
+  .sg-rating-unit:hover .sg-rating-form {transform:none}
+  .sg-rating-star {display:none}
+  .sg-rating-number {font:600 14px/1 monospace;color:inherit;opacity:var(--digits,0)}
+  .sg-rating-tick {position:absolute;width:14px;height:3px;bottom:0;left:50%;margin-left:-7px;transform:none;border:0;background:none}
+  .sg-rating-unit[data-exact=true] .sg-rating-tick {background:var(--sg-a);transform:none}
+  .sg-rating-info {border:0;margin-top:10px;padding:0;color:var(--sg-ink)}
+  .sg-rating-clear {border-radius:20px;color:var(--sg-muted)}
+  @container(width < 400px){.sg-rating-scale:has([data-rank="7"]) {grid-template-columns:repeat(5,minmax(0,1fr))}}
+  --width:300px;--digits:1;--height:48px;--pad:14px; .sg-rating-unit .sg-rating-form {border-radius:8px;background:var(--quiet);color:var(--sg-ink)}
+  .sg-rating-unit:is([data-exact=true],[data-preview=true]) .sg-rating-form {background:var(--sg-a);color:var(--sg-bg)}
+  @media(prefers-reduced-motion:reduce){* {transition:none!important;animation:none!important}}
+  @media(forced-colors:active){:is([data-exact=true],[aria-pressed=true],[data-selected=true]) {outline:2px solid Highlight;outline-offset:-2px}}
+}

@@ -1,9 +1,6 @@
 # Quiet Pair Pulse Loader
 
-二列の点で処理中を静かに示す。処理中の状態を文字と動きで示す。
-
-
-二列の点で処理中を静かに示す。処理中の状態を文字と動きで示す。
+三対の点が上下から近づき、中央で短い光の線に合流する。
 
 ## 使用
 Reactは`QuietPairPulseLoader`をimportして配置します。通常HTMLはmarkup.htmlとstyles.cssを置き、init(element, options)を呼びます。処理完了時は利用先がローダーを取り外すか非表示にしてください。実際の完了をライブラリが判断することはありません。

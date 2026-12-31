@@ -1,6 +1,6 @@
 # Paper Tags
 
-表示タグ・複数選択・削除操作に対応。onAction(value)で削除を通知します。controlledではitemsを親から更新してください。
+資料を外す前に添付ページ数を確認できる紙片。onAction(value)で削除を通知します。controlledではitemsを親から更新してください。
 
 ## 組み込み
 

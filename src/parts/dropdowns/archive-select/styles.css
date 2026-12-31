@@ -8,3 +8,14 @@
 .sop-select.sop-select-sculpted.sop-archive-select .sop-select-option{border-radius:0;border-bottom:1px solid #828a7120;}
 .sop-select.sop-select-sculpted.sop-archive-select .sop-select-menu-heading{font-size:9px;letter-spacing:.8px;}
 .sop-select.sop-select-sculpted.sop-archive-select .sop-select-badge{font-family:Consolas,monospace;}
+
+.sop-select.sop-select-sculpted.sop-archive-select .sop-select-option:is([data-value="notes"],[data-value="sketch"],[data-value="materials"],[data-value="essays"])::before,
+.sop-select.sop-select-sculpted.sop-archive-select:is([data-value="notes"],[data-value="sketch"],[data-value="materials"],[data-value="essays"]) .sop-select-value::before{
+ content:"";flex:none;box-sizing:border-box;width:28px;height:28px;pointer-events:none;
+ color:var(--sel-accent);transition:transform .36s cubic-bezier(.2,.8,.23,1);width:17px;height:32px;border-left:4px double;background:repeating-linear-gradient(0deg,currentColor 0 1px,transparent 1px 6px)
+}
+.sop-select.sop-select-sculpted.sop-archive-select .sop-select-option[data-active=true]::before{transform:translateX(3px)}
+.sop-select.sop-select-sculpted.sop-archive-select .sop-select-caption{color:var(--sel-ink);background:var(--sel-bg);padding:4px 9px;margin:0 0 7px;width:fit-content;border-radius:5px}
+.sop-select.sop-select-sculpted.sop-archive-select :is(.sop-select-caption>span,.sop-select-menu-heading){display:none}
+.sop-select.sop-select-sculpted.sop-archive-select .sop-select-option-copy small{color:color-mix(in srgb,var(--sel-ink) 74%,var(--sel-muted))}
+@media(prefers-reduced-motion:reduce){.sop-select.sop-select-sculpted.sop-archive-select .sop-select-option::before{transition:none}}

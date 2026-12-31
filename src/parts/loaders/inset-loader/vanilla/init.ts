@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "inset-loader",
   "kind": "loaders",
   "variant": "inset",
-  "label": "静かな、制作時間。",
+  "label": "",
   "description": "",
   "defaultValue": null,
   "content": "読み込み中…"

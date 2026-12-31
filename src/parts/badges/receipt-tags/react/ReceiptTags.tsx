@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "receipt-tags",
   "kind": "badges",
   "variant": "essential",
-  "label": "小さな情報に、個性を。",
+  "label": "購入明細",
   "description": "",
   "defaultValue": [
     "ready"
@@ -18,30 +18,32 @@ const config: FoundationConfig = {
   "items": [
     {
       "value": "design",
-      "label": "Design",
-      "badge": "8",
+      "label": "書籍",
+      "badge": "2",
       "icon": "spark"
     },
     {
       "value": "motion",
-      "label": "Motion",
-      "badge": "4",
+      "label": "画材",
+      "badge": "3",
       "icon": "clock"
     },
     {
       "value": "ready",
-      "label": "Ready",
-      "icon": "check"
+      "label": "用紙",
+      "icon": "check",
+      "badge": "10"
     },
     {
       "value": "review",
-      "label": "Review",
-      "icon": "info"
+      "label": "包装",
+      "icon": "info",
+      "badge": "1"
     }
   ]
 };
 export type ReceiptTagsProps = FoundationProps;
-/** 切り取り端を細く残し、ラベルと件数を同じ行へ収めるチケットタグ。 */
+/** 購入明細の品目と数量を左右に揃え、点線の間隔で読み分ける。 */
 export default forwardRef<HTMLDivElement, ReceiptTagsProps>(function ReceiptTags(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBadges} mountContent={mountBadges}/>;
 });

@@ -1,15 +1,15 @@
 import React, {useState} from 'react';
 import CeramicMixingColor from './CeramicMixingColor';
 const initial = {
-  "label": "Color study",
-  "defaultValue": "#A5BCE0",
+  "label": "釉薬の調合",
+  "defaultValue": "#92DBBA",
   "palette": [
-    "#A5BCE0",
-    "#BCACCF",
-    "#E0B494",
-    "#B8CCAE",
-    "#E5DBBF",
-    "#26394B"
+    "#92DBBA",
+    "#C9F3DF",
+    "#EAEBAF",
+    "#F29D61",
+    "#123438",
+    "#16AC97"
   ]
 };
-export default function Example() {const [value,setValue]=useState('#A5BCE0');return <CeramicMixingColor {...initial} value={value} onValueChange={setValue} />;}
+export default function Example() {const [value,setValue]=useState('#92DBBA');return <CeramicMixingColor {...initial} value={value} onValueChange={setValue} />;}

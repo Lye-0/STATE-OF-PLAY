@@ -4,33 +4,33 @@ const config: FoundationConfig = {
   "id": "slope-trail",
   "kind": "breadcrumbs",
   "variant": "essential",
-  "label": "あなたが、いまいる場所。",
+  "label": "山行記録",
   "description": "",
   "defaultValue": null,
   "items": [
     {
       "value": "home",
-      "label": "Home",
+      "label": "登山",
       "href": "#home"
     },
     {
       "value": "library",
-      "label": "Library",
+      "label": "入口",
       "href": "#library"
     },
     {
       "value": "objects",
-      "label": "Objects",
+      "label": "尾根",
       "href": "#objects"
     },
     {
       "value": "materials",
-      "label": "Materials",
+      "label": "峠",
       "href": "#materials"
     },
     {
       "value": "paper",
-      "label": "Paper"
+      "label": "山頂"
     }
   ]
 };

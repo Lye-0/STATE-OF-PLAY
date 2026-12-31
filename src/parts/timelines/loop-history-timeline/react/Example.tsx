@@ -1,37 +1,37 @@
 import React, {useState} from 'react';
 import LoopHistoryTimeline, {type LoopHistoryTimelineProps} from './LoopHistoryTimeline';
 const initial: LoopHistoryTimelineProps = {
-  "label": "PROJECT HISTORY / サンプル",
+  "label": "周回記録",
   "defaultExpanded": [
     "review"
   ],
   "items": [
     {
       "id": "idea",
-      "title": "構想をまとめる",
-      "description": "目的と使う場面を整理。小さく試せる形にする。",
-      "date": "09.12",
-      "dateTime": "2026-09-12",
+      "title": "第一区間",
+      "description": "川沿いの平坦な区間を通過。",
+      "date": "09:05",
+      "dateTime": "09:05",
       "status": "done",
-      "meta": "NOTES / 01"
+      "meta": "残り9km・記録"
     },
     {
       "id": "review",
-      "title": "デザインを確かめる",
-      "description": "画面と操作の両方を確認する。\n見た目だけでなく、使った後の感覚まで。",
-      "date": "09.18",
-      "dateTime": "2026-09-18",
+      "title": "山岳区間",
+      "description": "標高差320mの登りに入りました。",
+      "date": "09:32",
+      "dateTime": "09:32",
       "status": "active",
-      "meta": "REVIEW / 02"
+      "meta": "残り9km"
     },
     {
       "id": "release",
-      "title": "次の人へ届ける",
-      "description": "利用例と必要なファイルを揃えて、公開の準備をする。",
-      "date": "09.24",
-      "dateTime": "2026-09-24",
+      "title": "ゴール",
+      "description": "最終周回は競技場のトラックへ。",
+      "date": "10:18",
+      "dateTime": "10:18",
       "status": "pending",
-      "meta": "RELEASE / 03"
+      "meta": "残り9km・予定"
     }
   ]
 };

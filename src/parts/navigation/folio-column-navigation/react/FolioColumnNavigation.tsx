@@ -3,7 +3,7 @@ import React from 'react';
 import {NavigationView,type NavigationProps} from '../../../../shared/workbench/navigation-view';
 import '../styles.css';
 export type { NavigationProps as FolioColumnNavigationProps };
-/** 現在の行先語と補足を同じ基準で読み、実子階層が組版の奥へ続く。 */
+/** 新聞の段組みを四列の目次に。選択した見出しを欄外に大きく再掲し、同じ段に細い二重罫を残す。 */
 export default function FolioColumnNavigation(props:NavigationProps) {
  return <NavigationView {...props} currentPresentation={props.currentPresentation ?? 'footer'} skin="folio-column-navigation" layout={props.layout ?? 'header'} />;
 }

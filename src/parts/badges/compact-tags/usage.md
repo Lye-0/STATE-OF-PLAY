@@ -1,6 +1,6 @@
 # Compact Tags
 
-表示タグ・複数選択・削除操作に対応。onAction(value)で削除を通知します。controlledではitemsを親から更新してください。
+宛先名と人数を一体にした配信グループ。一人ずつの削除と混同しないよう、解除ボタンを離す。onAction(value)で削除を通知します。controlledではitemsを親から更新してください。
 
 ## 組み込み
 

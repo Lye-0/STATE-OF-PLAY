@@ -15,15 +15,52 @@ export interface ContextOptions {
 }
 export interface ContextState {query?:string;open:boolean;path:string[];checked:Record<string,boolean>;busy:boolean;lastAction:string|null;error:string;}
 export function contextMarkup(options:ContextOptions={},prefix='wb-context'){
- return `<div class="wb-context-target" tabindex="0" aria-label="${h(options.targetLabel??'操作対象。Shift F10でメニューを開く')}">${art('context-target')}<span class="wb-context-object" aria-hidden="true">${icon('file')}<i></i><i></i></span><div class="wb-context-target-copy"><span class="wb-eyebrow">CONTEXT / ACTIONS</span><strong>${h(options.targetLabel??'選択したアイテム')}</strong><small>${h(options.targetDescription??'右クリック、Shift F10、または右のボタン')}</small></div><button type="button" class="wb-context-open wb-icon-button" aria-haspopup="menu" aria-expanded="false" aria-controls="${prefix}-menu" aria-label="操作メニューを開く" ${options.disabled?'disabled':''}>${icon('more')}</button></div><div class="wb-context-panel" popover="manual" hidden data-demo-root><p class="wb-context-subject">${h(options.targetLabel??'選択したアイテム')}</p><header class="wb-context-heading"><button type="button" data-menu-back hidden aria-label="親のメニューへ戻る">${icon('chevron')}</button><span>${h(options.label??'操作')}</span><small class="wb-context-key">ESC</small></header><div class="wb-context-search" hidden>${icon('search')}<input type="search" aria-label="メニュー内を検索" placeholder="操作を絞り込む" autocomplete="off"><kbd>/</kbd></div><nav class="wb-context-ancestors" aria-label="メニューの階層" hidden></nav><div role="menu" id="${prefix}-menu" class="wb-context-items" tabindex="-1" aria-label="${h(options.label??'操作')}"></div><p class="wb-context-status" role="status"></p></div><output class="wb-context-result" aria-live="polite"></output>`;
+ return `<div class="wb-context-target" tabindex="0" aria-label="${h(options.targetLabel??'操作対象。Shift F10でメニューを開く')}">${art('context-target')}<span class="wb-context-object" aria-hidden="true">${icon('file')}<i></i><i></i></span><div class="wb-context-target-copy"><span class="wb-eyebrow">ACTIONS</span><strong>${h(options.targetLabel??'選択したアイテム')}</strong><small>${h(options.targetDescription??'右クリック、Shift F10、または右のボタン')}</small></div><button type="button" class="wb-context-open wb-icon-button" aria-haspopup="menu" aria-expanded="false" aria-controls="${prefix}-menu" aria-label="操作メニューを開く" ${options.disabled?'disabled':''}>${icon('more')}</button></div><div class="wb-context-panel" popover="manual" hidden data-demo-root><p class="wb-context-subject">${h(options.targetLabel??'選択したアイテム')}</p><header class="wb-context-heading"><button type="button" data-menu-back hidden aria-label="親のメニューへ戻る">${icon('chevron')}</button><span>${h(options.label??'操作')}</span><small class="wb-context-key">ESC</small></header><div class="wb-context-search" hidden>${icon('search')}<input type="search" aria-label="メニュー内を検索" placeholder="操作を絞り込む" autocomplete="off"><kbd>/</kbd></div><nav class="wb-context-ancestors" aria-label="メニューの階層" hidden></nav><div role="menu" id="${prefix}-menu" class="wb-context-items" tabindex="-1" aria-label="${h(options.label??'操作')}"></div><p class="wb-context-status" role="status"></p></div><output class="wb-context-result" aria-live="polite"></output>`;
 }
-export function createContextMenu(root:HTMLElement,provided:ContextOptions={}):WorkbenchAPI<ContextOptions,ContextState>{
+export interface ContextLayout {
+ position:(panel:HTMLElement,trigger:HTMLElement,items:ContextAction[],nested:boolean)=>boolean;
+ dismiss?:(panel:HTMLElement,finish:()=>void)=>void;
+}
+export function createContextMenu(root:HTMLElement,provided:ContextOptions={},layout?:ContextLayout):WorkbenchAPI<ContextOptions,ContextState>{
  let options=seed(root,provided),items=unique(options.items??[]),isOpen=false,trail:ContextAction[]=[],checked:Record<string,boolean>={...options.checked},busy=false,lastAction:string|null=null,error='';
  function seedChecked(entries:ContextAction[]){for(const a of entries){if(!(a.id in checked))checked[a.id]=!!a.checked;if(a.children)seedChecked(unique(a.children));}}
  seedChecked(items);
  const life=lifecycle(root),host=owned(root),uid=identity('wb-context');host.innerHTML=contextMarkup(options,uid);
  const defaultTarget=host.querySelector<HTMLElement>('.wb-context-target')!;let target=options.targetElement??defaultTarget;
  const opener=host.querySelector<HTMLButtonElement>('.wb-context-open')!,panel=host.querySelector<HTMLElement>('.wb-context-panel')!,menu=host.querySelector<HTMLElement>('[role=menu]')!;
+ // Only the source button participates in keyboard navigation and accessibility.
+ const preview = getComputedStyle(root).getPropertyValue('--wb-preview').trim()==='1'
+   ? document.createElement('div') : null;
+ function echo(button:HTMLElement|null){
+  if(!preview)return;
+  preview.replaceChildren();
+  if(!button)return;
+  const glyph=button.querySelector('.wb-menu-glyph svg');
+  const caption=document.createElement('span');
+  caption.textContent=button.querySelector('strong')?.textContent??'';
+  const key=button.querySelector('kbd');
+  if(glyph)preview.append(glyph.cloneNode(true));
+  preview.append(caption);
+  if(key)preview.append(key.cloneNode(true));
+ }
+ function restorePreview(){
+  echo(menu.querySelector('[data-menu-action]:focus')??menu.querySelector('[data-menu-action]'));
+ }
+ if(preview){
+  preview.className='wb-action-preview';
+  preview.setAttribute('aria-hidden','true');
+  menu.before(preview);
+  const follow=(e:Event)=>{
+   if(!(e.target instanceof Element))return;
+   const button=e.target.closest<HTMLElement>('[data-menu-action]');
+   if(!button)return;
+   if(e instanceof MouseEvent && e.relatedTarget instanceof Node && button.contains(e.relatedTarget))return;
+   echo(button);
+  };
+  menu.addEventListener('focusin',follow,{signal:life.signal});
+  menu.addEventListener('pointerover',follow,{signal:life.signal});
+  menu.addEventListener('pointerleave',restorePreview,{signal:life.signal});
+ }
  let anchor:{left:number;top:number}|undefined;
  let origin:HTMLElement|null=null,point={left:0,top:0,bottom:0,width:0},pending:AbortController|undefined,token=0;
  let query='',composing=false;
@@ -52,10 +89,22 @@ export function createContextMenu(root:HTMLElement,provided:ContextOptions={}):W
    if(ratio&&dx)menu.scrollLeft+=dx/ratio;
   }
  }
- function position(){positionPanel(panel,point,true);}
+ function position(){
+  if(layout?.position(panel,target===defaultTarget?opener:target,current(),!!trail.length||!!options.searchable||!!error))return;
+  positionPanel(panel,point,true);
+ }
  const panelObserver=typeof ResizeObserver!=='undefined'&&getComputedStyle(root).getPropertyValue('--wb-scene').trim()==='1'?new ResizeObserver(()=>{if(isOpen&&!life.dead)position();}):undefined;
  panelObserver?.observe(panel);life.cleanup(()=>panelObserver?.disconnect());
  function render(focusID?:string){
+  // Keep launcher indicators bound to root options even while a submenu is mounted.
+  if(root.classList.contains('wb-switch-preview')){
+   const toggles=items.filter(item=>item.kind==='checkbox');
+   defaultTarget.querySelectorAll<HTMLElement>('.wb-context-object i').forEach((mark,index)=>{
+    const item=toggles[index];
+    mark.hidden=!item;
+    mark.toggleAttribute('data-checked',!!item&&!!(options.checked??checked)[item.id]);
+   });
+  }
   const active=document.activeElement,ownedFocus=active instanceof HTMLElement&&menu.contains(active)?active.closest<HTMLButtonElement>('[data-menu-action]')?.dataset.menuAction:undefined;
   // Decorative layouts use actual action positions, excluding separators.
   if(!options.searchable)query='';
@@ -81,6 +130,7 @@ export function createContextMenu(root:HTMLElement,provided:ContextOptions={}):W
    const check=item.kind==='checkbox'||item.kind==='radio',role=check?`menuitem${item.kind}`:'menuitem';
    return `${head}<button type="button" role="${role}" data-menu-action="${h(item.id)}" data-wb-index="${actionIndex}"${scene.name(item.label,item.description)} data-menu-flat-index="${flatIndex}" style="--wb-item-index:${actionIndex++}" tabindex="-1" ${check?`aria-checked="${!!(options.checked??checked)[item.id]}"`:''} ${item.disabled?'aria-disabled="true"':''} ${item.children?.length?'aria-haspopup="menu" aria-expanded="false"':''} ${item.danger?'data-danger="true"':''}><span class="wb-menu-glyph">${check?((options.checked??checked)[item.id]?icon('check'):'<i></i>'):icon(item.icon)}</span><span class="wb-menu-copy"><strong>${scene.text(item.label)}</strong>${item.description?`<small>${h(item.description)}</small>`:''}</span>${item.children?.length?`<span class="wb-menu-chevron">${icon('chevron')}</span>`:item.shortcut?`<kbd>${h(item.shortcut)}</kbd>`:''}</button>`;
   }).join('')+(opened?'</div>':'');updateItemMarkup(menu,menuHTML);restoreMotion();
+  if(preview)restorePreview();
   host.querySelector<HTMLElement>('.wb-context-subject')!.textContent=trail.at(-1)?.label??options.targetLabel??'選択したアイテム';
   root.dataset.wbContextDepth=String(trail.length);
   host.querySelector<HTMLElement>('[data-menu-back]')!.hidden=!trail.length;host.querySelector<HTMLElement>('.wb-context-heading > span')!.textContent=trail.at(-1)?.label??options.label??'操作';
@@ -92,7 +142,15 @@ export function createContextMenu(root:HTMLElement,provided:ContextOptions={}):W
   menu.setAttribute('aria-busy',String(busy));opener.disabled=!!options.disabled;
   if(isOpen){position();if(focusID!==undefined||ownedFocus!==undefined){const choices=controls();focusControl(choices.find(b=>b.dataset.menuAction===(focusID??ownedFocus))??choices[0]??menu);}}scene.arrange(beforeScene,trail.length);
  }
- function close(restore=true){if(!isOpen)return;scene.stop();isOpen=false;pending?.abort();token++;busy=false;hidePanel(panel);opener.setAttribute('aria-expanded','false');root.dataset.wbOpen='false';if(restore&&origin?.isConnected)origin.focus({preventScroll:true});options.onOpenChange?.(false);emit(root,state());}
+ function close(restore=true){
+  if(!isOpen)return;
+  scene.stop();isOpen=false;pending?.abort();token++;busy=false;
+  if(layout?.dismiss&&!life.dead)layout.dismiss(panel,()=>hidePanel(panel));
+  else hidePanel(panel);
+  opener.setAttribute('aria-expanded','false');root.dataset.wbOpen='false';
+  if(restore&&origin?.isConnected)origin.focus({preventScroll:true});
+  options.onOpenChange?.(false);emit(root,state());
+ }
  function openAt(x?:number,y?:number){if(options.disabled||life.dead)return;origin=document.activeElement instanceof HTMLElement?document.activeElement:target;const r=target.getBoundingClientRect();anchor={left:r.left,top:r.top};point={left:x??r.left+12,top:y??r.bottom+6,bottom:y??r.bottom+6,width:r.width};scene.beginEntry();trail=[];query='';error='';isOpen=true;render();showPanel(panel);position();focusControl(controls()[0]??menu);opener.setAttribute('aria-expanded','true');root.dataset.wbOpen='true';scene.readyEntry();options.onOpenChange?.(true);life.pulse('open');scene.enter({x:x??point.left,y:y??point.top});emit(root,state());}
  function back(){if(!trail.length||busy)return;const parent=trail.pop()!;query='';render(parent.id);life.pulse('back');}
  async function activate(id:string){const item=current().find(i=>i.id===id);if(!item||item.disabled||options.disabled||busy)return;

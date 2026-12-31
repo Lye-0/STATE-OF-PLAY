@@ -1,6 +1,6 @@
 # Essential Tags
 
-表示タグ・複数選択・削除操作に対応。onAction(value)で削除を通知します。controlledではitemsを親から更新してください。
+項目名と人数の間に仕切りを置いた、複数選択の分類欄。onAction(value)で削除を通知します。controlledではitemsを親から更新してください。
 
 ## 組み込み
 

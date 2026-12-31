@@ -3,3 +3,15 @@
 .sop-wb.sop-essential-command {--wb-bg:#172128;--wb-surface:#26353e;--wb-ink:#e9eee8;--wb-muted:#aab9bb;--wb-accent:#c0d8c9;--wb-line:#718c8c66;}
 
 @media(prefers-reduced-motion:reduce){.sop-wb.sop-essential-command *,.sop-wb.sop-essential-command *::before,.sop-wb.sop-essential-command *::after{animation:none!important;transition:none!important;}}
+/* 呼び出しと候補の選択 */
+.sop-wb.sop-essential-command.sop-essential-command[data-wb-kind] .wb-command-dialog::backdrop{background:#05070bec;backdrop-filter:none}
+.sop-wb.sop-essential-command.sop-essential-command[data-wb-kind] .wb-launch-copy p{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;max-width:100%;font-size:12px;line-height:1.65}
+.sop-wb.sop-essential-command.sop-essential-command[data-wb-kind] .wb-command-launch span{font-size:13px;min-width:0;text-wrap:balance}
+.sop-wb.sop-essential-command.sop-essential-command[data-wb-kind] .wb-command-launch kbd{font:500 13px/1.4 monospace;padding:3px 7px;flex:none}
+.sop-wb.sop-essential-command.sop-essential-command[data-wb-kind] .wb-command-list{scrollbar-width:thin;scrollbar-color:var(--wb-accent) transparent;overscroll-behavior:contain}
+.sop-wb.sop-essential-command.sop-essential-command[data-wb-kind] .wb-command-launcher{min-height:0;padding:16px;gap:12px}
+.sop-wb.sop-essential-command.sop-essential-command[data-wb-kind] .wb-launch-copy{min-width:0}
+.sop-wb.sop-essential-command.sop-essential-command[data-wb-kind] .wb-launch-copy strong{font-size:17px;font-weight:550;line-height:1.45;letter-spacing:-.02em;margin-block:2px}
+.sop-wb.sop-essential-command.sop-essential-command[data-wb-kind] .wb-launch-copy .wb-eyebrow{display:none}
+.sop-wb.sop-essential-command.sop-essential-command[data-wb-kind] .wb-command-launch{min-height:46px;margin-top:6px}
+.sop-wb.sop-essential-command.sop-essential-command[data-wb-kind] .wb-command-option[aria-selected=true]{box-shadow:inset 3px 0 var(--wb-accent);background-color:color-mix(in srgb,var(--wb-accent) 11%,var(--wb-bg))}

@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "stitched-pouch-upload",
   "kind": "uploads",
   "variant": "essential",
-  "label": "アイデアの素材を、ここに。",
+  "label": "保管するファイル",
   "description": "",
   "defaultValue": [],
   "multiple": true,

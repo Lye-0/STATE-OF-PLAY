@@ -1,6 +1,6 @@
 # Outline Notice
 
-notify({title, description, tone, duration, actionLabel, onAction})から実際の結果を通知します。架空の保存処理はありません。
+枠付きのアクションを主役にする。
 
 ## 組み込み
 

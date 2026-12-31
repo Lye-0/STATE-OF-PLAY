@@ -9,9 +9,10 @@ const config = {
   "stiffness": 270,
   "damping": 23,
   "tone": 631,
-  "travel": 44
+  "vertical": true,
+  "travel": 32
 };
-/** 固定したOFF／ON表示と移動する選択面で、増減ではなく有効状態を明示する。 */
+/** 縦溝に沿って上下に引くスイッチ。ノブの刻みと端のランプが位置を示す。 */
 export default function VerticalSleeveToggle(props: SimpleToggleProps) {
   const {element, checked} = useSimpleToggle(config, props);
   const {checked: _checked, defaultChecked: _initial, onCheckedChange: _change, className = '', ...buttonProps} = props;

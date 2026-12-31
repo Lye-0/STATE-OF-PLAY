@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "cargo-bay-upload",
   "kind": "uploads",
   "variant": "essential",
-  "label": "アイデアの素材を、ここに。",
+  "label": "素材を搬入",
   "description": "",
   "defaultValue": [],
   "multiple": true,

@@ -8,38 +8,38 @@ const config: FoundationConfig = {
   "id": "recessed-route-trail",
   "kind": "breadcrumbs",
   "variant": "essential",
-  "label": "あなたが、いまいる場所。",
+  "label": "作業台",
   "description": "",
   "defaultValue": null,
   "items": [
     {
       "value": "home",
-      "label": "Home",
+      "label": "机",
       "href": "#home"
     },
     {
       "value": "library",
-      "label": "Library",
+      "label": "箱",
       "href": "#library"
     },
     {
       "value": "objects",
-      "label": "Objects",
+      "label": "道具",
       "href": "#objects"
     },
     {
       "value": "materials",
-      "label": "Materials",
+      "label": "ペン",
       "href": "#materials"
     },
     {
       "value": "paper",
-      "label": "Paper"
+      "label": "03"
     }
   ]
 };
 export type RecessedRouteTrailProps = FoundationProps;
-/** 浅い一続きのくぼみに経路を収め、現在地を小さな段差で示すパンくず。 */
+/** 深くくぼんだトレーに印を並べ、選択した面を明るくする。 */
 export default forwardRef<HTMLDivElement, RecessedRouteTrailProps>(function RecessedRouteTrail(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBreadcrumbs} mountContent={mountBreadcrumbs}/>;
 });

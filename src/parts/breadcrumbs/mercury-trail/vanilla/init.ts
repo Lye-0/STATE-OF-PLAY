@@ -4,33 +4,33 @@ const config: FoundationConfig = {
   "id": "mercury-trail",
   "kind": "breadcrumbs",
   "variant": "mercury",
-  "label": "あなたが、いまいる場所。",
+  "label": "液体標本",
   "description": "",
   "defaultValue": null,
   "items": [
     {
       "value": "home",
-      "label": "Home",
+      "label": "Lab",
       "href": "#home"
     },
     {
       "value": "library",
-      "label": "Library",
+      "label": "反応",
       "href": "#library"
     },
     {
       "value": "objects",
-      "label": "Objects",
+      "label": "試料",
       "href": "#objects"
     },
     {
       "value": "materials",
-      "label": "Materials",
+      "label": "滴下",
       "href": "#materials"
     },
     {
       "value": "paper",
-      "label": "Paper"
+      "label": "水銀"
     }
   ]
 };

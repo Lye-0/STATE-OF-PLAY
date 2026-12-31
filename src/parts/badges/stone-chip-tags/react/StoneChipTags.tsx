@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "stone-chip-tags",
   "kind": "badges",
   "variant": "essential",
-  "label": "小さな情報に、個性を。",
+  "label": "河原の石",
   "description": "",
   "defaultValue": [
     "ready"
@@ -18,30 +18,28 @@ const config: FoundationConfig = {
   "items": [
     {
       "value": "design",
-      "label": "Design",
-      "badge": "8",
+      "label": "砂",
       "icon": "spark"
     },
     {
       "value": "motion",
-      "label": "Motion",
-      "badge": "4",
+      "label": "礫",
       "icon": "clock"
     },
     {
       "value": "ready",
-      "label": "Ready",
+      "label": "岩",
       "icon": "check"
     },
     {
       "value": "review",
-      "label": "Review",
+      "label": "泥",
       "icon": "info"
     }
   ]
 };
 export type StoneChipTagsProps = FoundationProps;
-/** 薄い石片の切り角に短いラベルを載せ、選択は沈みと太さで伝えるタグ。 */
+/** 丸みの違う小石を並べ、触れると影が縮む。 */
 export default forwardRef<HTMLDivElement, StoneChipTagsProps>(function StoneChipTags(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBadges} mountContent={mountBadges}/>;
 });

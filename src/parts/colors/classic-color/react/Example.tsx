@@ -1,15 +1,15 @@
 import React, {useState} from 'react';
 import ClassicColor from './ClassicColor';
 const initial = {
-  "label": "Color study",
-  "defaultValue": "#A5BCE0",
+  "label": "基本色",
+  "defaultValue": "#2758FF",
   "palette": [
-    "#A5BCE0",
-    "#BCACCF",
-    "#E0B494",
-    "#B8CCAE",
-    "#E5DBBF",
-    "#26394B"
+    "#2758FF",
+    "#84BBFF",
+    "#BEE7FC",
+    "#F9F7EF",
+    "#BFC1CF",
+    "#1E2138"
   ]
 };
-export default function Example() {const [value,setValue]=useState('#A5BCE0');return <ClassicColor {...initial} value={value} onValueChange={setValue} />;}
+export default function Example() {const [value,setValue]=useState('#2758FF');return <ClassicColor {...initial} value={value} onValueChange={setValue} />;}

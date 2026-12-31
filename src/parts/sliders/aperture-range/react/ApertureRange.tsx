@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "aperture-range",
   "kind": "sliders",
   "variant": "aperture",
-  "label": "値を、ちょうどよく。",
+  "label": "露光量",
   "description": "",
   "defaultValue": 62,
   "min": 0,

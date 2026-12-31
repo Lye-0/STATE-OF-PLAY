@@ -8,38 +8,38 @@ const config: FoundationConfig = {
   "id": "tunnel-trail",
   "kind": "breadcrumbs",
   "variant": "essential",
-  "label": "あなたが、いまいる場所。",
+  "label": "アーチ",
   "description": "",
   "defaultValue": null,
   "items": [
     {
       "value": "home",
-      "label": "Home",
+      "label": "街区",
       "href": "#home"
     },
     {
       "value": "library",
-      "label": "Library",
+      "label": "通路",
       "href": "#library"
     },
     {
       "value": "objects",
-      "label": "Objects",
+      "label": "西門",
       "href": "#objects"
     },
     {
       "value": "materials",
-      "label": "Materials",
+      "label": "回廊",
       "href": "#materials"
     },
     {
       "value": "paper",
-      "label": "Paper"
+      "label": "広場"
     }
   ]
 };
 export type TunnelTrailProps = FoundationProps;
-/** 小さなアーチの開口を横へつなぎ、暗い終端で現在地を示すパンくず。 */
+/** アーチ状の門を連ね、最後だけ扉に色を入れる。 */
 export default forwardRef<HTMLDivElement, TunnelTrailProps>(function TunnelTrail(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBreadcrumbs} mountContent={mountBreadcrumbs}/>;
 });

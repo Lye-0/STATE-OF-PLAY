@@ -1,5 +1,5 @@
 # Tessera Button — 再現と組み込みの仕様
-曇りガラスの面が、フォーカスに応じて別々に光る。
+散らばった四枚のタイルが正方形に揃う。
 意図はタイプA（表現重視。素材、層、輪郭と動きの対応を優先。）です。ギャラリーのカードではなく、このパーツ単体を実装してください。
 
 ## 正本の構造と外観
@@ -14,10 +14,16 @@ markup.htmlおよびReact実装の.sop-action内の順序を保ちます。固�
 
 ## 固有スキンの数値（参照CSS）
 ```css
-.sop-action.sop-tessera-button{background:#282639d9;border-color:#acacc28c;border-radius:3px 20px 3px 20px;box-shadow:0 10px 30px #0005,inset 0 0 14px #9ba3ff23;}
-.sop-action.sop-tessera-button .sop-action-art i{inset:0;transition:transform .6s,opacity .6s;}
-.sop-action.sop-tessera-button .sop-action-art i:nth-child(1){background:linear-gradient(145deg,#ceb1f080,#839aee30);clip-path:polygon(0 0,60% 0,22% 100%,0 100%);}
-.sop-action.sop-tessera-button .sop-action-art i:nth-child(2){background:linear-gradient(135deg,#8cdfc92f,#d4b9df60);clip-path:polygon(55% 0,100% 15%,100% 100%,20% 100%);}
-.sop-action.sop-tessera-button .sop-action-art i:nth-child(3){background:#e3e1fa30;clip-path:polygon(60% 0,62% 0,24% 100%,22% 100%);}
-.sop-action.sop-tessera-button:hover .sop-action-art i:nth-child(2){transform:translateX(10px);opacity:.65;}
+@import "../../../shared/action-button-base.css";
+/* 散らばった四枚のタイルが正方形に揃う */
+.sop-action.sop-tessera-button { background:#212327;color:white;border:1px solid #494a50;border-radius:16px;padding-left:62px }
+.sop-action.sop-tessera-button .sop-action-art i { height:11px;width:11px;border-radius:3px;transition:transform .48s }
+.sop-action.sop-tessera-button .sop-action-art i:nth-child(1) { left:18px;top:calc(50% + -12px);background:#ef945f;transform:translate(-3px,4px) rotate(-35deg) }
+.sop-action.sop-tessera-button .sop-action-art i:nth-child(2) { left:31px;top:calc(50% + -12px);background:#bba8ff;transform:translate(-1px,2px) rotate(-13deg) }
+.sop-action.sop-tessera-button .sop-action-art i:nth-child(3) { left:18px;top:calc(50% + 1px);background:#94c9fa;transform:translate(1px,0px) rotate(9deg) }
+.sop-action.sop-tessera-button .sop-action-art i:nth-child(4) { left:31px;top:calc(50% + 1px);background:#c2ef94;transform:translate(3px,-2px) rotate(31deg) }
+.sop-action.sop-tessera-button:enabled:not([aria-disabled=true]):is(:hover,:focus-visible) .sop-action-art i:nth-child(1) { transform:none }
+.sop-action.sop-tessera-button:enabled:not([aria-disabled=true]):is(:hover,:focus-visible) .sop-action-art i:nth-child(2) { transform:none }
+.sop-action.sop-tessera-button:enabled:not([aria-disabled=true]):is(:hover,:focus-visible) .sop-action-art i:nth-child(3) { transform:none }
+.sop-action.sop-tessera-button:enabled:not([aria-disabled=true]):is(:hover,:focus-visible) .sop-action-art i:nth-child(4) { transform:none }
 ```

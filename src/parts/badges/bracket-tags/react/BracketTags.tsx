@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "bracket-tags",
   "kind": "badges",
   "variant": "essential",
-  "label": "小さな情報に、個性を。",
+  "label": "検索条件",
   "description": "",
   "defaultValue": [
     "ready"
@@ -18,30 +18,32 @@ const config: FoundationConfig = {
   "items": [
     {
       "value": "design",
-      "label": "Design",
-      "badge": "8",
-      "icon": "spark"
+      "label": "TS",
+      "icon": "spark",
+      "badge": "12"
     },
     {
       "value": "motion",
-      "label": "Motion",
-      "badge": "4",
-      "icon": "clock"
+      "label": "JS",
+      "icon": "clock",
+      "badge": "8"
     },
     {
       "value": "ready",
-      "label": "Ready",
-      "icon": "check"
+      "label": "CSS",
+      "icon": "check",
+      "badge": "16"
     },
     {
       "value": "review",
-      "label": "Review",
-      "icon": "info"
+      "label": "SQL",
+      "icon": "info",
+      "badge": "3"
     }
   ]
 };
 export type BracketTagsProps = FoundationProps;
-/** 短いラベルの端だけを開いた保持具で支える、角括弧のタグ。 */
+/** 検索語と一致した件数を括弧内に添える。 */
 export default forwardRef<HTMLDivElement, BracketTagsProps>(function BracketTags(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBadges} mountContent={mountBadges}/>;
 });

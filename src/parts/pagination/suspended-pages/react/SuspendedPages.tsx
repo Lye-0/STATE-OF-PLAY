@@ -8,13 +8,14 @@ const config: FoundationConfig = {
   "id": "suspended-pages",
   "kind": "pagination",
   "variant": "essential",
-  "label": "コレクションをめくる",
+  "label": "懸架作品",
   "description": "",
   "defaultValue": 4,
-  "totalPages": 12
+  "totalPages": 12,
+  "paginationLayout": "anchored"
 };
 export type SuspendedPagesProps = FoundationProps;
-/** Suspended Pages: Aタイプ。元の外観と、ネイティブ操作を保つ独立したDOM領域。 */
+/** 吊り下げた札。触れた場所の吊り線が光る。 */
 export default forwardRef<HTMLDivElement, SuspendedPagesProps>(function SuspendedPages(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderPagination} mountContent={mountPagination}/>;
 });

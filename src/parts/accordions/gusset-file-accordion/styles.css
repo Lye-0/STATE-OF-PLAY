@@ -1,48 +1,10 @@
 @import "../../../shared/accordion-base.css";
-@import "../../../shared/panel-content.css";
-/* 六枚の折り面が書類の左のマチを作るガセット綴じ。本文の展開に合わせて各面が広がり、上端と下端の折山が紙の奥行きを示す。本文と見出しは固定した紙面へ置く。 */
-
-.sop-accordion.sop-gusset-file-accordion.sop-gusset-file-accordion{--acc-bg:transparent;--acc-ink:#3b3833;--acc-muted:#625d53;--acc-line:#b6ab95;--acc-accent:#8b4b2f;--acc-radius:0px;--acc-surface:transparent;--acc-padding:20px;max-width:410px;color-scheme:light;background:transparent}
-.sop-accordion.sop-gusset-file-accordion.sop-gusset-file-accordion .sop-accordion-item{--ao:0;background:transparent;border:0;border-radius:0;box-shadow:none;overflow:visible;margin:0 0 12px;isolation:isolate}
-.sop-accordion.sop-gusset-file-accordion.sop-gusset-file-accordion .sop-accordion-item[data-open=true]{--ao:1;background:transparent;border:0;box-shadow:none}
-.sop-accordion.sop-gusset-file-accordion.sop-gusset-file-accordion .sop-accordion-heading{position:relative;z-index:1;font:inherit}
-.sop-accordion.sop-gusset-file-accordion.sop-gusset-file-accordion .sop-accordion-trigger{min-height:82px;gap:12px;padding:20px var(--acc-padding);font:inherit;color:var(--acc-ink);background:transparent;transform:none}
-.sop-accordion.sop-gusset-file-accordion.sop-gusset-file-accordion .sop-accordion-trigger:hover{background:transparent}
-.sop-accordion.sop-gusset-file-accordion.sop-gusset-file-accordion .sop-accordion-title{min-width:0}
-.sop-accordion.sop-gusset-file-accordion.sop-gusset-file-accordion .sop-accordion-title b{font:500 14px/1.5 Arial,"Yu Gothic",sans-serif;color:var(--acc-ink)}
-.sop-accordion.sop-gusset-file-accordion.sop-gusset-file-accordion .sop-accordion-title small{font:10px/1.6 Arial,"Yu Gothic",sans-serif;color:var(--acc-muted);opacity:1}
-.sop-accordion.sop-gusset-file-accordion.sop-gusset-file-accordion .sop-accordion-index{opacity:1;font:11px/1.3 Consolas,monospace;color:var(--acc-accent)}
-.sop-accordion.sop-gusset-file-accordion.sop-gusset-file-accordion .sop-accordion-badge{display:none}
-.sop-accordion.sop-gusset-file-accordion.sop-gusset-file-accordion .sop-accordion-sign{color:var(--acc-accent)}
-.sop-accordion.sop-gusset-file-accordion.sop-gusset-file-accordion .sop-accordion-panel{position:relative;z-index:1}
-.sop-accordion.sop-gusset-file-accordion.sop-gusset-file-accordion .sop-accordion-content{padding:4px var(--acc-padding) 23px;color:var(--acc-ink);font-size:12px;background:transparent;border:0;overflow-wrap:anywhere}
-.sop-accordion.sop-gusset-file-accordion.sop-gusset-file-accordion .sop-acc-material{position:absolute;inset:0;pointer-events:none}
-.sop-accordion.sop-gusset-file-accordion.sop-gusset-file-accordion .sop-acc-material i{position:absolute;display:block;box-sizing:border-box;pointer-events:none;transition:transform .4s cubic-bezier(.2,.8,.2,1),background .25s,opacity .25s}
-.sop-accordion.sop-gusset-file-accordion.sop-gusset-file-accordion .sop-panel-foot,.sop-accordion.sop-gusset-file-accordion.sop-gusset-file-accordion .sop-panel-list li,.sop-accordion.sop-gusset-file-accordion.sop-gusset-file-accordion .sop-panel-label{flex-wrap:wrap;overflow-wrap:anywhere}
-.sop-accordion.sop-gusset-file-accordion.sop-gusset-file-accordion .sop-accordion-content :is(button,input,select,textarea,img,video){max-width:100%;box-sizing:border-box}
-.sop-accordion.sop-gusset-file-accordion.sop-gusset-file-accordion .sop-accordion-content :is(a,button,input,select,textarea):focus-visible{outline:2px solid var(--acc-accent);outline-offset:2px}
-.sop-accordion.sop-gusset-file-accordion.sop-gusset-file-accordion .sop-accordion-trigger:focus-visible{outline:2px solid var(--acc-accent);outline-offset:-4px}
-.sop-accordion.sop-gusset-file-accordion.sop-gusset-file-accordion [hidden]{display:none!important}
-
-.sop-accordion.sop-gusset-file-accordion.sop-gusset-file-accordion{--acc-ink:#443b2f;--acc-muted:#665e4d;--acc-accent:#965236;--acc-line:#c2b294}
-.sop-accordion.sop-gusset-file-accordion.sop-gusset-file-accordion .sop-accordion-item{background:transparent;margin-bottom:10px;padding-left:30px;border-left:4px solid #776344;box-shadow:0 2px #b9a580}
-.sop-accordion.sop-gusset-file-accordion.sop-gusset-file-accordion .sop-accordion-item[data-open=true]{background:transparent;border-left:4px solid #776344;box-shadow:0 2px #b9a580}
-.sop-accordion.sop-gusset-file-accordion.sop-gusset-file-accordion .sop-acc-material{right:auto;width:30px}
-.sop-accordion.sop-gusset-file-accordion.sop-gusset-file-accordion .sop-acc-material i{top:2px;bottom:2px;width:5px;background:#d7bb87;border-left:1px solid #a4885d;transform:none}
-.sop-accordion.sop-gusset-file-accordion.sop-gusset-file-accordion .sop-acc-material i:nth-child(1){left:0;background:#a88b62}.sop-accordion.sop-gusset-file-accordion.sop-gusset-file-accordion .sop-acc-material i:nth-child(2){left:5px;background:#ead4a8}.sop-accordion.sop-gusset-file-accordion.sop-gusset-file-accordion .sop-acc-material i:nth-child(3){left:10px;background:#b4986f}.sop-accordion.sop-gusset-file-accordion.sop-gusset-file-accordion .sop-acc-material i:nth-child(4){left:15px;background:#f1dfb9}.sop-accordion.sop-gusset-file-accordion.sop-gusset-file-accordion .sop-acc-material i:nth-child(5){left:20px;background:#bb9c6d}.sop-accordion.sop-gusset-file-accordion.sop-gusset-file-accordion .sop-acc-material i:nth-child(6){left:25px;background:#eed9ac}
-.sop-accordion.sop-gusset-file-accordion.sop-gusset-file-accordion .sop-acc-material i:nth-child(odd){clip-path:polygon(0 0,100% 5px,100% calc(100% - 5px),0 100%)}
-.sop-accordion.sop-gusset-file-accordion.sop-gusset-file-accordion .sop-acc-material i:nth-child(even){clip-path:polygon(0 5px,100% 0,100% 100%,0 calc(100% - 5px))}
-.sop-accordion.sop-gusset-file-accordion.sop-gusset-file-accordion .sop-accordion-trigger,.sop-accordion.sop-gusset-file-accordion.sop-gusset-file-accordion .sop-accordion-content{padding-left:16px}
-
-
-
-.sop-accordion.sop-gusset-file-accordion.sop-gusset-file-accordion .sop-accordion-item::before{content:"";position:absolute;inset:0;background:#f4ead4;clip-path:inset(0 0 0 calc(10.5px + var(--ao)*19.5px));transition:clip-path .4s cubic-bezier(.2,.8,.2,1);pointer-events:none}
-.sop-accordion.sop-gusset-file-accordion.sop-gusset-file-accordion .sop-acc-material{transform:scaleX(calc(.35 + var(--ao)*.65));transform-origin:left;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
-@media(prefers-reduced-motion:reduce){.sop-accordion.sop-gusset-file-accordion.sop-gusset-file-accordion,.sop-accordion.sop-gusset-file-accordion.sop-gusset-file-accordion *,.sop-accordion.sop-gusset-file-accordion.sop-gusset-file-accordion *::before,.sop-accordion.sop-gusset-file-accordion.sop-gusset-file-accordion *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-@media(forced-colors:active){.sop-accordion.sop-gusset-file-accordion.sop-gusset-file-accordion{--acc-ink:CanvasText;--acc-muted:CanvasText;--acc-accent:Highlight;--acc-line:ButtonText;color:CanvasText}
-.sop-accordion.sop-gusset-file-accordion.sop-gusset-file-accordion .sop-acc-material,.sop-accordion.sop-gusset-file-accordion.sop-gusset-file-accordion .sop-accordion-item::before,.sop-accordion.sop-gusset-file-accordion.sop-gusset-file-accordion .sop-accordion-item::after,.sop-accordion.sop-gusset-file-accordion.sop-gusset-file-accordion .sop-accordion-heading::before,.sop-accordion.sop-gusset-file-accordion.sop-gusset-file-accordion .sop-accordion-heading::after{display:none!important}
-.sop-accordion.sop-gusset-file-accordion.sop-gusset-file-accordion .sop-accordion-item,.sop-accordion.sop-gusset-file-accordion.sop-gusset-file-accordion .sop-accordion-item[data-open=true]{background:Canvas;border:1px solid ButtonText;box-shadow:none}
-.sop-accordion.sop-gusset-file-accordion.sop-gusset-file-accordion .sop-accordion-trigger,.sop-accordion.sop-gusset-file-accordion.sop-gusset-file-accordion .sop-accordion-content{background:Canvas;color:CanvasText;box-shadow:none}
-.sop-accordion.sop-gusset-file-accordion.sop-gusset-file-accordion .sop-accordion-trigger::before,.sop-accordion.sop-gusset-file-accordion.sop-gusset-file-accordion .sop-accordion-trigger::after,.sop-accordion.sop-gusset-file-accordion.sop-gusset-file-accordion .sop-accordion-content::before,.sop-accordion.sop-gusset-file-accordion.sop-gusset-file-accordion .sop-accordion-content::after{display:none}
-.sop-accordion.sop-gusset-file-accordion.sop-gusset-file-accordion .sop-accordion-sign{color:ButtonText}
-.sop-accordion.sop-gusset-file-accordion.sop-gusset-file-accordion .sop-accordion-sign::before,.sop-accordion.sop-gusset-file-accordion.sop-gusset-file-accordion .sop-accordion-sign::after{background:none;border-top:1px solid ButtonText;box-sizing:border-box}.sop-accordion.sop-gusset-file-accordion.sop-gusset-file-accordion :focus-visible{outline-color:Highlight}}
+/* 書類の見出しがポケットの上に残る */
+.sop-accordion.sop-gusset-file-accordion{--acc-ink:#17294a;--acc-muted:#455574;--acc-accent:#244ee0;--acc-line:color-mix(in srgb,#17294a 23%,#e4ecff);--acc-radius:9px;--acc-bg:#e4ecff}
+.sop-accordion.sop-gusset-file-accordion .sop-accordion-title small{font-size:11px}
+.sop-accordion.sop-gusset-file-accordion .sop-accordion-content{font-size:13px}
+.sop-accordion.sop-gusset-file-accordion .sop-accordion-item{border-radius:4px 22px 4px 4px}
+.sop-accordion.sop-gusset-file-accordion .sop-accordion-index{align-self:flex-start;background:var(--acc-accent);color:var(--acc-bg);padding:6px 10px}
+.sop-accordion.sop-gusset-file-accordion .sop-accordion-content{border-top:1px dashed var(--acc-line);padding-top:14px}
+@media(prefers-reduced-motion:reduce){.sop-accordion.sop-gusset-file-accordion *,.sop-accordion.sop-gusset-file-accordion *::before,.sop-accordion.sop-gusset-file-accordion *::after{transition:none!important;animation:none!important}}
+@media(forced-colors:active){.sop-accordion.sop-gusset-file-accordion :focus-visible{outline:2px solid Highlight}}

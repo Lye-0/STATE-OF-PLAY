@@ -1,6 +1,6 @@
 # Embossed Disc Check
 
-刻みのある円盤の縁と、内側へ押された確認面を持つチェック。紙を押した凹みと放射状の刻印を区別し、チェックを中央の静かな面へ置く。
+刻みの入った圧印が回転して揃う。
 
 本物のinput[type=checkbox]です。label全体をクリックでき、Space・Tab・FormData・required・fieldsetのdisabledはネイティブのままです。複数の独立したチェックで複数選択を作れます。独自のキーイベントでSpaceを二重処理しません。
 

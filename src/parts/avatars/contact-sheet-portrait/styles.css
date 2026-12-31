@@ -1,3 +1,21 @@
-/* Contact Sheet — 重なったプリントが立ち上がり、写真の余白に名前が現れる。 */
 @import "../../../shared/signature/avatar.css";
-.sop-sig.sop-contact-sheet-portrait{--sg-bg:#e3dfd5;--sg-ink:#303a41;--sg-muted:#6c7778;--sg-a:#53697d;--sg-line:#999d99;color-scheme:light}.sop-sig.sop-contact-sheet-portrait > [data-sg-owned] .sg-avatar-stage{padding:20px 16px;background:transparent}.sop-sig.sop-contact-sheet-portrait > [data-sg-owned] .sg-avatar-list{gap:0;flex-wrap:nowrap;justify-content:center;padding-top:9px}.sop-sig.sop-contact-sheet-portrait > [data-sg-owned] .sg-person{padding:9px 9px 15px;background:#f3eee1;box-shadow:0 7px 10px #0005;border:1px solid #b5b3a4;transform:rotate(calc((var(--sg-i) - 1)*8deg));transition:transform .5s;gap:13px;flex:1;max-width:110px}.sop-sig.sop-contact-sheet-portrait > [data-sg-owned] .sg-person+.sg-person{margin-left:-9px}.sop-sig.sop-contact-sheet-portrait > [data-sg-owned] .sg-person:hover,.sop-sig.sop-contact-sheet-portrait > [data-sg-owned] .sg-person[data-selected=true]{transform:translateY(-12px) rotate(-3deg);z-index:5}.sop-sig.sop-contact-sheet-portrait > [data-sg-owned] .sg-portrait{width:78px;height:84px}.sop-sig.sop-contact-sheet-portrait > [data-sg-owned] .sg-portrait-picture{inset:0;border-radius:1px;background:radial-gradient(circle at 35% 25%,#a0b8ad,#526c7b 55%,#152333)}.sop-sig.sop-contact-sheet-portrait > [data-sg-owned] .sg-portrait-ring{display:none}.sop-sig.sop-contact-sheet-portrait > [data-sg-owned] .sg-presence{border-color:#f3eee1;right:-4px;bottom:-4px}.sop-sig.sop-contact-sheet-portrait > [data-sg-owned] .sg-person-name{font:italic 12px Georgia,serif}.sop-sig.sop-contact-sheet-portrait > [data-sg-owned] .sg-person-sub{font-size:7px;color:#637077}
+@import "../../../shared/signature/portrait-set.css";
+
+/* コンタクトシートの縁にコマ番号を焼き込み、採用カットの縁を白くする。 */
+.sop-sig.sop-contact-sheet-portrait.sop-contact-sheet-portrait[data-sg-kind] {
+  --paper:#121213; --ink:#f4f4f2; --muted:#b6b6b6; --accent:#f4f4f2;
+  --edge:color-mix(in srgb,var(--ink) 20%,var(--paper)); --shade:color-mix(in srgb,var(--ink) 6%,var(--paper)); --wash:color-mix(in srgb,var(--accent) 16%,var(--paper));
+  --sg-bg:var(--paper); --sg-ink:var(--ink); --sg-muted:var(--muted); --sg-a:var(--accent); --sg-line:var(--edge);
+  width:100%;max-width:var(--width,420px);container-type:inline-size;color:var(--ink);background:var(--paper);border-radius:var(--radius,16px);padding:var(--pad,18px);overflow-wrap:anywhere;
+  --shape:0;--radius:3px;--size:72px;--height:84px;--card:0;--rim:2px;
+  .sg-avatar-list {counter-reset:film;padding-block:13px;background:repeating-linear-gradient(90deg,var(--edge) 0 8px,transparent 8px 15px) top/100% 5px no-repeat,repeating-linear-gradient(90deg,var(--edge) 0 8px,transparent 8px 15px) bottom/100% 5px no-repeat}
+  .sg-person {counter-increment:film}
+  .sg-person:before {content:counter(film,decimal-leading-zero);font:11px monospace;color:var(--muted)}
+  .sg-person[data-selected=true] {box-shadow:inset 0 0 0 1px}
+  --billing:flex;--seal:repeating-conic-gradient(var(--accent) 0deg 16deg,transparent 16deg 30deg);
+  .sg-avatar-baseline::after {border-radius:50%;mask:radial-gradient(circle,transparent 0 22%,black 24%)}
+  .sg-avatar-baseline::before {text-transform:uppercase}
+  .sg-avatar-stage {display:flex;flex-direction:column-reverse}
+  @media(prefers-reduced-motion:reduce){*::before,*::after,* {transition:none!important;animation:none!important}}
+  @media(forced-colors:active){:is([aria-current],[data-selected=true]) {outline:2px solid Highlight;outline-offset:-2px}}
+}

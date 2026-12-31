@@ -8,13 +8,15 @@ const config: FoundationConfig = {
   "id": "ticket-roll-pages",
   "kind": "pagination",
   "variant": "essential",
-  "label": "コレクションをめくる",
+  "label": "整理券",
   "description": "",
   "defaultValue": 4,
-  "totalPages": 12
+  "totalPages": 12,
+  "paginationLayout": "anchored",
+  "pageScrubber": true
 };
 export type TicketRollPagesProps = FoundationProps;
-/** Ticket Roll Pages: Aタイプ。元の外観と、ネイティブ操作を保つ独立したDOM領域。 */
+/** 連番の券をスライドし、太い数字で送り先を確認する。 */
 export default forwardRef<HTMLDivElement, TicketRollPagesProps>(function TicketRollPages(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderPagination} mountContent={mountPagination}/>;
 });

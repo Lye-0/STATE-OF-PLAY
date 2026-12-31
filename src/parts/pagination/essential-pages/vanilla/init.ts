@@ -4,9 +4,10 @@ const config: FoundationConfig = {
   "id": "essential-pages",
   "kind": "pagination",
   "variant": "essential",
-  "label": "コレクションをめくる",
+  "label": "ページ",
   "description": "",
   "defaultValue": 4,
-  "totalPages": 12
+  "totalPages": 12,
+  "paginationLayout": "anchored"
 };
 export function init(element: HTMLElement, options: FoundationOptions = {}) { return mountPagination(element, config, options); }

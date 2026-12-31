@@ -81,15 +81,17 @@ try {
    const aligned=await root.evaluate(e=>{
     const icon=e.querySelector('.ff-upload-symbol')!.getBoundingClientRect();
     const label=e.querySelector('.ff-dropzone strong')!.getBoundingClientRect();
-    const copy=e.querySelector('.ff-dropzone>span:not(.ff-upload-symbol)')!.getBoundingClientRect();
+    const action=e.querySelector('.intake-action')!.getBoundingClientRect();
+    const input=e.querySelector('[data-upload]')!.getBoundingClientRect();
+    const copy=e.querySelector('[data-invite]')!.getBoundingClientRect();
     const symbol=e.querySelector('.ff-upload-symbol svg')!.getBoundingClientRect();
-    const glyphCentered=Math.abs(symbol.x+symbol.width/2-icon.x-icon.width/2)<=2&&Math.abs(symbol.y+symbol.height/2-icon.y-icon.height/2)<=2;
-    const stacked=Math.abs(icon.x+icon.width/2-label.x-label.width/2)<2&&icon.bottom<=label.top+1;
-    const copyTop=Math.min(label.top,copy.top),copyBottom=Math.max(label.bottom,copy.bottom);
-    const beside=(icon.right<=Math.min(label.left,copy.left)+1||icon.left>=Math.max(label.right,copy.right)-1)&&Math.abs(icon.y+icon.height/2-(copyTop+copyBottom)/2)<2;
-    return stacked||(beside&&glyphCentered);
+    return Math.abs(symbol.x+symbol.width/2-icon.x-icon.width/2)<=2 &&
+      Math.abs(symbol.y+symbol.height/2-label.y-label.height/2)<=2 &&
+      icon.right<=label.left && input.left<=action.left+1 && input.right>=action.right-1 &&
+      input.top<=action.top+1 && input.bottom>=action.bottom-1 &&
+      (action.right<=copy.left+1||copy.right<=action.left+1||action.bottom<=copy.top+1||copy.bottom<=action.top+1);
    });
-   assert.ok(aligned,part.id+' upload icon aligns with the stacked label or centers beside its adjacent copy block');
+   assert.ok(aligned,part.id+' upload glyph aligns with its label, separated from the drop hint within the native hit area');
   }
   if (part.category === 'loaders' && part.designType==='A') {
    const contained=await root.evaluate(e=>{

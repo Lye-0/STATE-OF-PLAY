@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "caption-band-tag",
   "kind": "badges",
   "variant": "essential",
-  "label": "小さな情報に、個性を。",
+  "label": "誌面構成",
   "description": "",
   "defaultValue": [
     "ready"
@@ -18,30 +18,28 @@ const config: FoundationConfig = {
   "items": [
     {
       "value": "design",
-      "label": "Design",
-      "badge": "8",
+      "label": "Text",
       "icon": "spark"
     },
     {
       "value": "motion",
-      "label": "Motion",
-      "badge": "4",
+      "label": "Image",
       "icon": "clock"
     },
     {
       "value": "ready",
-      "label": "Ready",
+      "label": "Art",
       "icon": "check"
     },
     {
       "value": "review",
-      "label": "Review",
+      "label": "Note",
       "icon": "info"
     }
   ]
 };
 export type CaptionBandTagProps = FoundationProps;
-/** 件数をラベルの隣の短い帯に収め、一つの情報として読むタグ。 */
+/** 写真の下に置くキャプションのように線と大きな文字だけで示す。 */
 export default forwardRef<HTMLDivElement, CaptionBandTagProps>(function CaptionBandTag(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBadges} mountContent={mountBadges}/>;
 });

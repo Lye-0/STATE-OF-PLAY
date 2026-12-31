@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "embossed-label-tags",
   "kind": "badges",
   "variant": "essential",
-  "label": "小さな情報に、個性を。",
+  "label": "革の刻印",
   "description": "",
   "defaultValue": [
     "ready"
@@ -18,30 +18,28 @@ const config: FoundationConfig = {
   "items": [
     {
       "value": "design",
-      "label": "Design",
-      "badge": "8",
+      "label": "革",
       "icon": "spark"
     },
     {
       "value": "motion",
-      "label": "Motion",
-      "badge": "4",
+      "label": "紙",
       "icon": "clock"
     },
     {
       "value": "ready",
-      "label": "Ready",
+      "label": "木",
       "icon": "check"
     },
     {
       "value": "review",
-      "label": "Review",
+      "label": "金属",
       "icon": "info"
     }
   ]
 };
 export type EmbossedLabelTagsProps = FoundationProps;
-/** 浅い紙の型と文字の圧で情報を示し、選択時は面が静かに沈む型押しタグ。 */
+/** 刻印の影が押したときに裏返る。 */
 export default forwardRef<HTMLDivElement, EmbossedLabelTagsProps>(function EmbossedLabelTags(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBadges} mountContent={mountBadges}/>;
 });

@@ -49,3 +49,35 @@
  .sop-wb.sop-lgc-contextmenus-mist .wb-context-items button:is(:focus,:hover){background:Canvas;color:CanvasText;outline:2px solid Highlight;}
  .sop-wb.sop-lgc-contextmenus-mist .wb-context-items [data-danger="true"]{color:CanvasText;}
 }
+
+/* 霧ガラスを上下に区切り、よく使う操作を二列に、設定を横長の行にまとめる。 */
+.sop-wb.sop-lgc-contextmenus-mist[data-wb-kind] {
+  .wb-context-panel { width:min(313px, calc(100vw - 20px));border-radius:22px; }
+  @media (min-width:360px) {
+    .wb-context-items[data-wb-item-count="7"][data-wb-compact=true]:not(:has(.wb-menu-group)) {
+      display:grid; gap:5px; grid-template-columns:repeat(2,minmax(0,1fr));
+      grid-template-areas:
+        "a b"
+        "c c"
+        "d d"
+        "e e"
+        "f g";
+      .wb-context-batch {display:contents}
+      .wb-context-separator {display:none}
+      button[role] {height:auto; min-width:0; min-height:44px; gap:5px; padding:6px; grid-template-columns:19px minmax(0,1fr) auto; text-align:start}
+      .wb-menu-copy strong {font-size:12px;line-height:1.45;text-wrap:balance}
+      .wb-menu-copy small {margin:0;line-height:1.4}
+      button[data-wb-index="0"] {grid-area:a; display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:5px;padding:8px 3px}
+      button[data-wb-index="1"] {grid-area:b; display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:5px;padding:8px 3px}
+      button[data-wb-index="2"] {grid-area:c;}
+      button[data-wb-index="3"] {grid-area:d;}
+      button[data-wb-index="4"] {grid-area:e;}
+      button[data-wb-index="5"] {grid-area:f;}
+      button[data-wb-index="6"] {grid-area:g;}
+    }
+  }
+
+  .wb-context-items button[role]:is([data-wb-index="0"],[data-wb-index="1"]) {border:1px solid var(--wb-line);border-radius:16px}
+  .wb-context-items button[role][aria-checked] {border-radius:6px;box-shadow:inset 0 -1px var(--wb-line)}
+
+}

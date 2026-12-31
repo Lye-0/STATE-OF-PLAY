@@ -3,7 +3,7 @@ import React from 'react';
 import {RatingView,type RatingProps} from '../../../../shared/signature/rating-view';
 import '../styles.css';
 export type { RatingProps as InspectionScoreRatingProps };
-/** 五つの検査札を連続した台へ載せる評価入力。台と札の厚みを縮尺に合わせ、狭幅でも同じ五段階として読める。 */
+/** 検査印を順に押し、確定位置の下に青い線を残す。 */
 export default function InspectionScoreRating(props: RatingProps) {
   return <RatingView {...props} skin="inspection-score-rating" />;
 }

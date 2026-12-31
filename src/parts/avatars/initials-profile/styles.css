@@ -1,3 +1,14 @@
-/* Initials Profile — 画像がなくても、名前のイニシャルを美しく。 */
 @import "../../../shared/signature/avatar.css";
-.sop-sig.sop-initials-profile{--sg-bg:#eeeee8;--sg-ink:#37474c;--sg-muted:#637981;--sg-line:#b5c3c3;--sg-a:#496c74;color-scheme:light}.sop-sig.sop-initials-profile > [data-sg-owned] .sg-avatar-stage{background:#eeeeea;min-height:175px}.sop-sig.sop-initials-profile > [data-sg-owned] .sg-portrait-picture{background:#d9e4df;box-shadow:none}.sop-sig.sop-initials-profile > [data-sg-owned] .sg-initials{color:#536e68;text-shadow:none;font:22px Arial}.sop-sig.sop-initials-profile > [data-sg-owned] .sg-portrait{width:55px;height:55px}
+@import "../../../shared/signature/portrait-set.css";
+
+/* 頭文字を大きく読み、本人の名前をすぐ下で確認できる。 */
+.sop-sig.sop-initials-profile.sop-initials-profile[data-sg-kind] {
+  --paper:#faf9f5; --ink:#232427; --muted:#62615e; --accent:#232427;
+  --edge:color-mix(in srgb,var(--ink) 20%,var(--paper)); --shade:color-mix(in srgb,var(--ink) 6%,var(--paper)); --wash:color-mix(in srgb,var(--accent) 16%,var(--paper));
+  --sg-bg:var(--paper); --sg-ink:var(--ink); --sg-muted:var(--muted); --sg-a:var(--accent); --sg-line:var(--edge);
+  width:100%;max-width:var(--width,420px);container-type:inline-size;color:var(--ink);background:var(--paper);border-radius:var(--radius,16px);padding:var(--pad,18px);overflow-wrap:anywhere;
+  --letter:italic 28px Georgia;--size:62px;--rim:2px;
+  .sg-portrait-ring {border-style:dotted}
+  @media(prefers-reduced-motion:reduce){*::before,*::after,* {transition:none!important;animation:none!important}}
+  @media(forced-colors:active){:is([aria-current],[data-selected=true]) {outline:2px solid Highlight;outline-offset:-2px}}
+}

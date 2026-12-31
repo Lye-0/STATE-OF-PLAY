@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "ribbon-end-tags",
   "kind": "badges",
   "variant": "essential",
-  "label": "小さな情報に、個性を。",
+  "label": "表彰",
   "description": "",
   "defaultValue": [
     "ready"
@@ -14,25 +14,27 @@ const config: FoundationConfig = {
   "items": [
     {
       "value": "design",
-      "label": "Design",
-      "badge": "8",
-      "icon": "spark"
+      "label": "金賞",
+      "icon": "spark",
+      "badge": "1"
     },
     {
       "value": "motion",
-      "label": "Motion",
-      "badge": "4",
-      "icon": "clock"
+      "label": "銀賞",
+      "icon": "clock",
+      "badge": "2"
     },
     {
       "value": "ready",
-      "label": "Ready",
-      "icon": "check"
+      "label": "銅賞",
+      "icon": "check",
+      "badge": "3"
     },
     {
       "value": "review",
-      "label": "Review",
-      "icon": "info"
+      "label": "特別",
+      "icon": "info",
+      "badge": "5"
     }
   ]
 };

@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "recessed-handle-range",
   "kind": "sliders",
   "variant": "essential",
-  "label": "値を、ちょうどよく。",
+  "label": "ハンドル位置",
   "description": "",
   "defaultValue": 62,
   "min": 0,

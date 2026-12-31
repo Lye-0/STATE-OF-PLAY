@@ -1,51 +1,18 @@
 @import "../../../shared/foundation/base.css";
-/* 薄い索引紙を蛇腹につなぎ、祖先から現在地までを一枚の帯としてたどるパンくず。 */
+@import "../../../shared/foundation/path-index.css";
 
-.sop-foundation.sop-folded-index-trail.sop-folded-index-trail{--paper:#fbf1df;--ink:#735b3c;--muted:#8c7558;--accent:#916e3d;--edge:#d6bd94;--ff-base:var(--paper);--ff-panel:var(--paper);--ff-ink:var(--ink);--ff-muted:var(--muted);--ff-accent:var(--accent);--ff-accent2:var(--accent);--ff-line:var(--edge);color:var(--ink);color-scheme:light;width:100%;min-width:0;max-width:min(100%,380px);padding:16px;background:var(--paper);overflow-wrap:anywhere;container-type:inline-size}
-.sop-foundation.sop-folded-index-trail.sop-folded-index-trail,.sop-foundation.sop-folded-index-trail.sop-folded-index-trail *,.sop-foundation.sop-folded-index-trail.sop-folded-index-trail *::before,.sop-foundation.sop-folded-index-trail.sop-folded-index-trail *::after{box-sizing:border-box}
-.sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-eyebrow{display:none}
-.sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-heading{font:600 13px/1.6 Arial,"Yu Gothic",sans-serif;min-width:0}
-.sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-description{font:12px/1.8 Arial,"Yu Gothic",sans-serif;color:var(--muted)}
-.sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-breadcrumb{position:relative;isolation:isolate;border:0;border-radius:0;background:none;padding:2px 0 0;min-width:0}
-.sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-breadcrumb ol{position:relative;isolation:isolate;display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0;padding:0;list-style:none;min-width:0}
-.sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-breadcrumb li{position:relative;isolation:isolate;display:flex;align-items:center;gap:6px;min-width:0;max-width:100%;font:13px/1.7 Arial,"Yu Gothic",sans-serif;padding:0;background:none;border:0}
-.sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-breadcrumb li::before,.sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-breadcrumb li::after,.sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-breadcrumb ol::before,.sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-breadcrumb ol::after{content:"";position:absolute;display:none;pointer-events:none;z-index:-1}
-.sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-breadcrumb li>svg{flex:none;width:16px;height:16px;color:var(--muted)}
-.sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-breadcrumb :is(a,[aria-current=page]){min-width:0;max-width:100%;overflow-wrap:anywhere;font:13px/1.7 Arial,"Yu Gothic",sans-serif;color:var(--ink);border:0;border-radius:0;background:none;min-height:36px;display:flex;align-items:center;text-decoration:none;padding:6px 0;box-shadow:none;transform:none}
-.sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-breadcrumb [aria-current=page]{font-weight:700;color:var(--accent)}
-.sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-crumb-more{position:relative;min-width:36px;min-height:36px;border:1px solid var(--edge);border-radius:0;background:var(--paper);color:var(--ink);font:16px/1 Arial,sans-serif;box-shadow:none;transform:none;padding:6px}
-.sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-crumb-menu{position:fixed;width:min(300px,calc(100vw - 24px));max-width:calc(100vw - 24px);min-width:0;max-height:min(400px,calc(100vh - 24px));background:var(--paper);color:var(--ink);border:1px solid var(--edge);border-radius:0;box-shadow:none;padding:16px;overflow:auto}
-.sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-crumb-menu a{display:flex;align-items:center;min-height:40px;min-width:0;max-width:100%;font:13px/1.7 Arial,"Yu Gothic",sans-serif;color:var(--ink);padding:10px 0;text-decoration:none;overflow-wrap:anywhere;border-bottom:1px solid var(--edge);border-radius:0;background:none}
-.sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-crumb-menu a:last-child{border-bottom:0}
-.sop-foundation.sop-folded-index-trail.sop-folded-index-trail a[aria-disabled=true]{opacity:.45;cursor:default}
-.sop-foundation.sop-folded-index-trail.sop-folded-index-trail :is(a,button):focus-visible{outline:2px solid #2878c7;outline-offset:3px}
-.sop-foundation.sop-folded-index-trail.sop-folded-index-trail a:hover:not([aria-disabled=true]){color:var(--accent);text-decoration:underline;text-underline-offset:3px}
-.sop-foundation.sop-folded-index-trail.sop-folded-index-trail [hidden]{display:none!important}
-@media(prefers-reduced-motion:reduce){.sop-foundation.sop-folded-index-trail.sop-folded-index-trail,.sop-foundation.sop-folded-index-trail.sop-folded-index-trail *,.sop-foundation.sop-folded-index-trail.sop-folded-index-trail *::before,.sop-foundation.sop-folded-index-trail.sop-folded-index-trail *::after{animation:none!important;transition:none!important}}
-@media(forced-colors:active){.sop-foundation.sop-folded-index-trail.sop-folded-index-trail{--paper:Canvas;--ink:CanvasText;--muted:CanvasText;--accent:Highlight;--edge:ButtonText;--ff-base:Canvas;--ff-panel:Canvas;--ff-ink:CanvasText;--ff-muted:CanvasText;color:CanvasText!important;background:Canvas!important}.sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-breadcrumb :is(a,button,[aria-current=page]),.sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-crumb-menu,.sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-crumb-menu a{color:CanvasText!important;background:Canvas!important;border-color:ButtonText!important;box-shadow:none!important;clip-path:none!important}.sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-breadcrumb [aria-current=page]{color:HighlightText!important;background:Highlight!important;forced-color-adjust:none}.sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-breadcrumb li::before,.sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-breadcrumb li::after,.sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-breadcrumb ol::before,.sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-breadcrumb ol::after{display:none!important}}
-.sop-foundation.sop-folded-index-trail.sop-folded-index-trail{--paper:#f8edf4;--ink:#76546c;--muted:#93758a;--accent:#865b78;--edge:#d6b9cc;max-width:100%;}
-.sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-breadcrumb ol{gap:2px 8px;align-items:center;}
-.sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-breadcrumb li{max-width:100%;flex:0 1 auto;}
-.sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-breadcrumb li:not(:last-child)::after{content:"/";display:block;position:static;z-index:auto;color:var(--muted);font:11px Arial;opacity:.55;}
-.sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-breadcrumb :is(a,[aria-current=page]){gap:6px;min-height:40px;}
-.sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-crumb-more{min-height:40px;min-width:40px;}
-.sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-breadcrumb ol{padding:3px 9px;background:#fcf3fa;border-bottom:1px solid var(--edge);border-inline-start:3px solid var(--edge);gap:2px 6px}
-.sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-breadcrumb li:last-child{padding-inline:8px 13px;background:#f4e3ef}
-.sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-breadcrumb li:last-child::before{display:block;width:8px;height:8px;inset-inline-end:0;bottom:0;background:var(--edge);clip-path:polygon(0 100%,100% 0,100% 100%)}
-.sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-crumb-more{border:0;background:transparent;border-bottom:1px dotted var(--accent)}
-
-/* Material connection */
-.sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-breadcrumb ol{padding:0;background:none;border:0;gap:0;align-items:stretch}
-.sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-breadcrumb li{padding-inline:10px 15px;background:#fcf1f9;border-block:1px solid #e2cadb;box-shadow:0 2px 0 #dfc9d8}
-.sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-breadcrumb li::after{display:none!important}
-.sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-breadcrumb li:not(:last-child)::before{display:block;top:0;bottom:0;inset-inline-end:0;width:6px;background:linear-gradient(90deg,#cfb0c655,#f8e9f355);clip-path:polygon(0 0,100% 6px,100% calc(100% - 6px),0 100%)}
-.sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-breadcrumb li:last-child{padding-inline:12px 18px;background:#efdeeb;border-inline-end:1px solid #d8b9ce}
-.sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-breadcrumb li:last-child::before{width:12px;height:12px;background:#d8b9ce}
-.sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-crumb-more{min-width:30px;border:0}
-
-.sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-crumb-more{min-width:40px;min-height:40px;}
-.sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-breadcrumb li{padding-inline:5px 7px}
-.sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-breadcrumb li:last-child{padding-inline:7px 11px}
-
-/* Current location uses the reading ink on its light material. */
-.sop-foundation.sop-folded-index-trail.sop-folded-index-trail .ff-breadcrumb [aria-current=page]{color:var(--ink)}
+/* 手前に重なる見出しで現在地だけを浮かせる。 */
+.sop-foundation.sop-folded-index-trail.sop-folded-index-trail[data-foundation] {
+  --paper:#ffece8; --ink:#361923; --muted:#784952; --accent:#922442;
+  --edge:color-mix(in srgb,var(--ink) 20%,var(--paper)); --shade:color-mix(in srgb,var(--ink) 6%,var(--paper)); --wash:color-mix(in srgb,var(--accent) 16%,var(--paper));
+  --ff-base:var(--paper); --ff-ink:var(--ink); --ff-muted:var(--muted); --ff-accent:var(--accent); --ff-line:var(--edge);
+  .ff-heading {font:600 14px/1.4 Arial,sans-serif;letter-spacing:0;margin:0 0 15px}
+  .ff-eyebrow {display:none}
+  width:100%;max-width:var(--width,420px);container-type:inline-size;color:var(--ink);background:var(--paper);border-radius:var(--radius,16px);padding:var(--pad,18px);overflow-wrap:anywhere;
+  --tile:#fff8;--divide:"";--key:14px 2px 0 0;
+  .ff-heading {display:none}
+  ol {border-bottom:3px solid var(--accent);padding-top:6px;gap:2px}
+  [aria-current=page] {box-shadow:0 -6px var(--accent)}
+  @media(prefers-reduced-motion:reduce){*::before,*::after,* {transition:none!important;animation:none!important}}
+  @media(forced-colors:active){:is([aria-current],[data-selected=true]) {outline:2px solid Highlight;outline-offset:-2px}}
+}

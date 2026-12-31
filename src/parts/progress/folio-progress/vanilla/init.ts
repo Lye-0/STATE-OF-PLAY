@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "folio-progress",
   "kind": "progress",
   "variant": "folio",
-  "label": "ここまでの歩みを。",
+  "label": "ページの整理",
   "description": "",
   "defaultValue": 72,
   "min": 0,

@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "lgc-uploads-lens",
   "kind": "uploads",
   "variant": "essential",
-  "label": "アイデアの素材を、ここに。",
+  "label": "メディアを添付",
   "description": "",
   "defaultValue": [],
   "multiple": true,

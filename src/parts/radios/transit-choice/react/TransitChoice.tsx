@@ -8,27 +8,27 @@ const config: FoundationConfig = {
   "id": "transit-choice",
   "kind": "radios",
   "variant": "transit",
-  "label": "あなたの制作モード",
+  "label": "乗車区間",
   "description": "",
   "defaultValue": "cloud",
   "required": true,
   "items": [
     {
       "value": "local",
-      "label": "Local",
-      "description": "手元の環境で、静かに。",
+      "label": "京都",
+      "description": "東海道",
       "badge": "01"
     },
     {
       "value": "cloud",
-      "label": "Cloud",
-      "description": "どこからでも、つながる。",
+      "label": "金沢",
+      "description": "北陸",
       "badge": "02"
     },
     {
       "value": "hybrid",
-      "label": "Hybrid",
-      "description": "両方のよさを、ひとつに。",
+      "label": "松本",
+      "description": "信州",
       "badge": "03"
     }
   ]

@@ -1,6 +1,6 @@
 # Column Charge Loader
 
-六本の蓄積柱が下から満ちて空になる。柱の高さは固定し、内側の充填だけを動かす。
+六本のガラス槽を液面が順に上がり、満ちた槽の上端に光が残る。
 
 ## 使用
 Reactは`ColumnChargeLoader`をimportして配置します。通常HTMLはmarkup.htmlとstyles.cssを置き、init(element, options)を呼びます。処理完了時は利用先がローダーを取り外すか非表示にしてください。実際の完了をライブラリが判断することはありません。

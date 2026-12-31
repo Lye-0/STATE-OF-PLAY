@@ -1,8 +1,6 @@
 # Stitched Square Check
 
-小さな布の四隅を縫い留め、チェックが縫い目の内側に収まる。
-
-小さな布の四隅を縫い留め、チェックが縫い目の内側に収まる。
+型紙の縫い代を内側の実線と外側の破線で示す。
 
 本物のinput[type=checkbox]です。label全体をクリックでき、Space・Tab・FormData・required・fieldsetのdisabledはネイティブのままです。複数の独立したチェックで複数選択を作れます。独自のキーイベントでSpaceを二重処理しません。
 

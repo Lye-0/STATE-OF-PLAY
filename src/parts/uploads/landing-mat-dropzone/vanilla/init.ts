@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "landing-mat-dropzone",
   "kind": "uploads",
   "variant": "essential",
-  "label": "アイデアの素材を、ここに。",
+  "label": "ファイルを置く",
   "description": "",
   "defaultValue": [],
   "multiple": true,

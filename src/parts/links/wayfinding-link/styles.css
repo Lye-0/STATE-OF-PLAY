@@ -1,22 +1,8 @@
 @import "../../../shared/navigation-link-base.css";
-/* 折った金属の案内翼へ、行先を載せる。先端のV字の空隙と返した下端を連続した切断面として示し、手前の読む面を固定する。操作中は下の折面だけが広がり、リンクの矢印は動かさない。 */
-
-.sop-link.sop-wayfinding-link.sop-wayfinding-link{--sop-link-ink:#344753;--sop-link-accent:#4a778d;position:relative;isolation:isolate;display:inline-grid;grid-template-columns:minmax(0,1fr) 32px;align-items:center;gap:18px;width:min(100%,320px);min-width:0;min-height:86px;padding:23px 25px;background:transparent;border:0;box-shadow:none;color:var(--sop-link-ink);font:500 15px/1.5 Arial,"Yu Gothic",sans-serif;text-decoration:none;transform:none}
-.sop-link.sop-wayfinding-link.sop-wayfinding-link:hover,.sop-link.sop-wayfinding-link.sop-wayfinding-link:active{color:var(--sop-link-ink);opacity:1;transform:none}
-.sop-link.sop-wayfinding-link.sop-wayfinding-link .sop-link-copy,.sop-link.sop-wayfinding-link.sop-wayfinding-link .sop-link-label{min-width:0;position:relative;z-index:2;overflow-wrap:anywhere;transform:none}
-.sop-link.sop-wayfinding-link.sop-wayfinding-link .sop-link-eyebrow{color:inherit;opacity:1;font:10px/1.5 Consolas,monospace;letter-spacing:.05em;overflow-wrap:anywhere}
-.sop-link.sop-wayfinding-link.sop-wayfinding-link .sop-link-icon{width:32px;height:32px;background:none;border:0;box-shadow:none;transform:none;translate:none;color:inherit;position:relative;z-index:2}
-.sop-link.sop-wayfinding-link.sop-wayfinding-link .sop-link-icon svg{width:32px;height:32px;transform:none;translate:none;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
-.sop-link.sop-wayfinding-link.sop-wayfinding-link .sop-link-art{overflow:visible;position:absolute;inset:0;z-index:-1;pointer-events:none}
-.sop-link.sop-wayfinding-link.sop-wayfinding-link .sop-link-art i{position:absolute;display:block;box-sizing:border-box;pointer-events:none;transition:transform .4s cubic-bezier(.2,.8,.2,1),background .3s}
-.sop-link.sop-wayfinding-link.sop-wayfinding-link .sop-link-art i::before,.sop-link.sop-wayfinding-link.sop-wayfinding-link .sop-link-art i::after{box-sizing:border-box;pointer-events:none;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
-.sop-link.sop-wayfinding-link.sop-wayfinding-link:focus-visible{outline:2px solid var(--sop-link-accent);outline-offset:4px;border-radius:0}
-@media(prefers-reduced-motion:reduce){.sop-link.sop-wayfinding-link.sop-wayfinding-link,.sop-link.sop-wayfinding-link.sop-wayfinding-link *,.sop-link.sop-wayfinding-link.sop-wayfinding-link *::before,.sop-link.sop-wayfinding-link.sop-wayfinding-link *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-@media(forced-colors:active){.sop-link.sop-wayfinding-link.sop-wayfinding-link{color:LinkText!important;background:Canvas!important;border:1px solid LinkText;box-shadow:none!important}.sop-link.sop-wayfinding-link.sop-wayfinding-link .sop-link-art{display:none!important}.sop-link.sop-wayfinding-link.sop-wayfinding-link .sop-link-label{text-decoration:underline!important}.sop-link.sop-wayfinding-link.sop-wayfinding-link .sop-link-icon{color:LinkText!important;background:Canvas!important}.sop-link.sop-wayfinding-link.sop-wayfinding-link:focus-visible{outline-color:Highlight!important}}
-
-.sop-link.sop-wayfinding-link.sop-wayfinding-link{--sop-link-ink:#2e4956;--sop-link-accent:#4b7b91;padding-left:36px;padding-right:34px;margin-block:8px}
-.sop-link.sop-wayfinding-link.sop-wayfinding-link .sop-link-art i:first-child{inset:0 31px 0 0;background:#abc7cf;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,12px 50%)}
-.sop-link.sop-wayfinding-link.sop-wayfinding-link .sop-link-art i:nth-child(2){left:12px;right:31px;top:8px;bottom:8px;background:#e1ebea;clip-path:polygon(9px 0,100% 0,100% 100%,9px 100%,0 50%)}
-.sop-link.sop-wayfinding-link.sop-wayfinding-link .sop-link-art i:nth-child(3){left:0;right:31px;bottom:-8px;height:8px;background:#6e9aaa;clip-path:polygon(0 0,100% 0,calc(100% - 9px) 100%,9px 100%);transform:scaleY(.6);transform-origin:top}
-.sop-link.sop-wayfinding-link.sop-wayfinding-link .sop-link-art i:nth-child(4){right:0;top:0;bottom:0;width:31px;background:#8cb1bd;clip-path:polygon(0 0,100% 50%,0 100%,0 calc(50% + 5px),18px 50%,0 calc(50% - 5px))}
-.sop-link.sop-wayfinding-link.sop-wayfinding-link:is(:hover,:focus-visible) .sop-link-art i:nth-child(3){transform:scaleY(1)}
+/* 道標の太い矢印だけが右に向き、端から白い道が伸びる */
+.sop-link.sop-wayfinding-link { padding:11px 17px;background:#2540cc;color:white;font-weight:bold;gap:32px;border-radius:3px }
+.sop-link.sop-wayfinding-link .sop-link-icon { color:#e1ff81 }
+.sop-link.sop-wayfinding-link .sop-link-icon svg { stroke-width:2.5 }
+.sop-link.sop-wayfinding-link:is(:hover,:focus-visible) .sop-link-icon { transform:rotate(45deg) }
+.sop-link.sop-wayfinding-link .sop-link-art { inset:auto 0 0;height:3px;background:#e1ff81;scale:.08 1;transform-origin:left;transition:scale .42s }
+.sop-link.sop-wayfinding-link:is(:hover,:focus-visible) .sop-link-art { scale:1 }

@@ -61,6 +61,35 @@ try{
       const geometry=await measure();
       assert.deepEqual(geometry.overlaps,[],`${record.id}: overlapping native targets at ${width}px`);
       assert.deepEqual(geometry.textOverflow,[],`${record.id}: labels, descriptions and shortcuts fit their real controls at ${width}px`);
+      if(record.id==='switch-context'){
+        const marks=page.locator('.wb-context-object i[data-checked]');
+        assert.equal(await marks.count(),1);
+        await page.locator('[data-menu-action=notify]').click();
+        assert.equal(await marks.count(),2);
+        await page.locator('[data-menu-action=move]').click();
+        assert.equal(await marks.count(),2,'opening a branch must preserve both launcher switches');
+      }
+      if(record.id==='crosshair-action-context'){
+        const preview=page.locator('.wb-action-preview');
+        const buttons=page.locator('[data-menu-action]');
+        assert.equal(await preview.getAttribute('aria-hidden'),'true');
+        await buttons.first().focus();
+        await page.keyboard.press('ArrowDown');
+        assert.equal(await preview.locator('span').textContent(),await buttons.nth(1).locator('strong').textContent());
+        await buttons.nth(2).hover();
+        assert.equal(await preview.locator('span').textContent(),await buttons.nth(2).locator('strong').textContent());
+        await buttons.nth(2).click();
+        assert.equal(await preview.locator('span').textContent(),await buttons.first().locator('strong').textContent());
+      }
+      if(record.id==='blueprint-file-context'){
+        const panel=page.locator('.wb-context-panel');
+        const box=await panel.boundingBox();
+        assert.ok(box&&box.width<=330&&box.height<=(width===320?440:300),'Action Schematic should stay close to its trigger');
+        const check=panel.locator('[aria-checked=true] .wb-menu-glyph').first();
+        assert.ok(await check.locator('svg').isVisible());
+        const colors=await check.evaluate(e=>[getComputedStyle(e).color,getComputedStyle(e).backgroundColor]);
+        assert.notEqual(colors[0],colors[1],'the check must not disappear into its active surface');
+      }
       results.push({id:record.id,width,...geometry});
     }
   }

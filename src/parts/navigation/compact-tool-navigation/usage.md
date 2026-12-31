@@ -1,9 +1,6 @@
 # Compact Tool Navigation
 
-ツール画面向けの小さな案内。
-
-
-ツール画面向けの小さな案内。
+一枚のツール板に四つのアイコンを立てる。各アイコンの下に操作名を揃える。
 
 ## 組み込み
 本体フォルダーを既存のコンポーネント置き場へ配置してください。Reactは`CompactToolNavigation`、通常サイトは`init(root, options)`を使用します。CSSとinternalの必要ファイルを一緒に配置してください。デモ文言やデータは変更できます。examplesとpreviewは実行時に不要です。

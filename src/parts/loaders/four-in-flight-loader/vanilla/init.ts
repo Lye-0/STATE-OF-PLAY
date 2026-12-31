@@ -1,0 +1,12 @@
+import {mountLoader} from '../juggle';
+import type {FoundationConfig, FoundationOptions} from '../../../../shared/foundation/core';
+const config: FoundationConfig = {
+  "id": "four-in-flight-loader",
+  "kind": "loaders",
+  "variant": "four-in-flight",
+  "label": "",
+  "description": "",
+  "defaultValue": null,
+  "content": "読み込み中…"
+};
+export function init(element: HTMLElement, options: FoundationOptions = {}) { return mountLoader(element, config, options); }

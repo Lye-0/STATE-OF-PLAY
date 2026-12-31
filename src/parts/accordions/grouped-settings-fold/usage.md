@@ -1,9 +1,6 @@
 # Grouped Settings Fold
 
-同じ枠の中に項目を揃え、関連する設定のまとまりを示す。
-
-
-同じ枠の中に項目を揃え、関連する設定のまとまりを示す。
+権限の要点を短い段落で確認。
 
 ## 内容の差し替え
 Reactではitemsのcontentへ文章・図・フォーム等のReactNodeを渡します。Vanillaでは各.sop-accordion-content内を置き換えます。data-valueは同一個体内で一意にしてください。

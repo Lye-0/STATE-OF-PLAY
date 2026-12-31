@@ -6,3 +6,16 @@
 @media(prefers-reduced-motion:reduce){.sop-scroll-area.sop-fine-progress-scroll,.sop-scroll-area.sop-fine-progress-scroll *,.sop-scroll-area.sop-fine-progress-scroll::before,.sop-scroll-area.sop-fine-progress-scroll::after,.sop-scroll-area.sop-fine-progress-scroll *::before,.sop-scroll-area.sop-fine-progress-scroll *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 .sop-scroll-area.sop-fine-progress-scroll[data-sop-paused] *,.sop-scroll-area.sop-fine-progress-scroll[data-paused=true] *,.sop-scroll-area.sop-fine-progress-scroll[data-motion-running=false] *,.sop-scroll-area.sop-fine-progress-scroll[data-wb-paused=true] *{animation-play-state:paused!important}
 @media(forced-colors:active){.sop-scroll-area.sop-fine-progress-scroll{color:CanvasText;background:Canvas;border:1px solid CanvasText;box-shadow:none}.sop-scroll-area.sop-fine-progress-scroll :is(button,input,textarea,select,a){color:ButtonText;border-color:ButtonText;box-shadow:none}}
+
+/* 読み終えた位置まで一本の線を残す */
+.sop-scroll-area.sop-fine-progress-scroll > .sop-scroll-rail > .sop-scroll-track > .sop-scroll-fill{background:#93ced6;opacity:1}
+.sop-scroll-area.sop-fine-progress-scroll > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle{border-radius:2px}
+
+/* 読み進めた細線からつまみへ明るさを一段上げる */
+.sop-scroll-area.sop-fine-progress-scroll { --sop-handle-width:4px;--sop-scroll-thumb:#c3e8e2 }
+.sop-scroll-area.sop-fine-progress-scroll > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle { transition:scale .26s ease,filter .2s }
+@media(prefers-reduced-motion:no-preference){
+.sop-scroll-area.sop-fine-progress-scroll > .sop-scroll-rail:is(:hover,:focus-visible) > .sop-scroll-thumb > .sop-scroll-handle { scale:1.24 1 }
+.sop-scroll-area.sop-fine-progress-scroll[data-orientation=horizontal] > .sop-scroll-rail:is(:hover,:focus-visible) > .sop-scroll-thumb > .sop-scroll-handle { scale:1 1.24 }
+.sop-scroll-area.sop-fine-progress-scroll[data-orientation][data-dragging=true] > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle { scale:.96 }
+}

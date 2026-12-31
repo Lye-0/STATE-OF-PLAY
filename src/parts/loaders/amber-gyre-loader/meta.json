@@ -1,0 +1,58 @@
+{
+  "id": "amber-gyre-loader",
+  "name": "Amber Gyre Loader",
+  "category": "loaders",
+  "order": 424,
+  "version": "4.0.2",
+  "tagline": "角丸の軌道を巡る琥珀色の光",
+  "description": "琥珀色の小さな四角が角丸の正方形を巡り、内側の軌道が逆向きに回る。",
+  "material": "MOTION / WAIT",
+  "motion": "LOOP",
+  "accent": "239,187,101",
+  "designType": "A",
+  "runtime": "CSS + state",
+  "componentName": "AmberGyreLoader",
+  "tags": [
+    "ローダー",
+    "loaders",
+    "Amber Gyre Loader",
+    "Amber Gyre",
+    "A",
+    "Orbit",
+    "ORBIT-LOADER-ADDITION"
+  ],
+  "related": [
+    "nixie-loader"
+  ],
+  "props": [
+    [
+      "label / description",
+      "string",
+      "見出しと補足文を変更。"
+    ],
+    [
+      "content",
+      "string",
+      "読み込み状況を表示。"
+    ],
+    [
+      "paused",
+      "boolean",
+      "軌道と中央の光の動きを一時停止。"
+    ],
+    [
+      "controllerRef",
+      "Ref<FoundationController>",
+      "setPaused、updateFoundation などの操作。"
+    ]
+  ],
+  "foundation": {
+    "id": "amber-gyre-loader",
+    "kind": "loaders",
+    "variant": "amber-gyre",
+    "label": "静かな、制作時間。",
+    "description": "",
+    "defaultValue": null,
+    "content": "読み込み中…"
+  }
+}

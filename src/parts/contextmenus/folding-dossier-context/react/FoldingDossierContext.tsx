@@ -3,7 +3,7 @@ import React from 'react';
 import {ContextView,type ContextProps} from '../../../../shared/workbench/context-view';
 import '../styles.css';
 export type { ContextProps as FoldingDossierContextProps };
-/** 実分類の三つの面が異なる折りからひらく。選択した面へ読む方向を合わせ、子階層はその保持端から続く。 */
+/** 資料をまとめる綴じ具と背表紙。主操作を左の大きな面に据え、出典と状態を右で読む。 */
 export default function FoldingDossierContext(props:ContextProps) {
- return <ContextView {...props} skin="folding-dossier-context" />;
+ return <ContextView {...props} className={`wb-edition ${props.className??''}`} skin="folding-dossier-context" />;
 }

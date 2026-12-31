@@ -1,48 +1,20 @@
 @import "../../../shared/signature/avatar.css";
-/* 肖像と氏名を細い製図基準線へ揃えるプロフィール。大きな支持脚を除き、人物情報を設計図の主役にする。 */
+@import "../../../shared/signature/portrait-set.css";
 
-.sop-sig.sop-blueprint-id-profile.sop-blueprint-id-profile{--paper:#f5eee5;--ink:#65513c;--muted:#8b7861;--accent:#8d6943;--edge:#d1bb9e;--sg-bg:var(--paper);--sg-panel:var(--paper);--sg-ink:var(--ink);--sg-muted:var(--muted);--sg-a:var(--accent);--sg-line:var(--edge);color:var(--ink);color-scheme:light;background:var(--paper);width:100%;max-width:min(100%,400px);min-width:0;padding:18px;container-type:inline-size;overflow-wrap:anywhere}
-.sop-sig.sop-blueprint-id-profile.sop-blueprint-id-profile,.sop-sig.sop-blueprint-id-profile.sop-blueprint-id-profile *,.sop-sig.sop-blueprint-id-profile.sop-blueprint-id-profile *::before,.sop-sig.sop-blueprint-id-profile.sop-blueprint-id-profile *::after{box-sizing:border-box}
-.sop-sig.sop-blueprint-id-profile.sop-blueprint-id-profile .sg-avatar-stage{padding:0;min-height:0;background:none;border:0;border-radius:0;overflow:visible}
-.sop-sig.sop-blueprint-id-profile.sop-blueprint-id-profile .sg-avatar-orbits,.sop-sig.sop-blueprint-id-profile.sop-blueprint-id-profile .sg-avatar-baseline,.sop-sig.sop-blueprint-id-profile.sop-blueprint-id-profile .sg-portrait-blades{display:none}
-.sop-sig.sop-blueprint-id-profile.sop-blueprint-id-profile .sg-avatar-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:18px;min-width:0;align-items:stretch;justify-content:stretch}
-.sop-sig.sop-blueprint-id-profile.sop-blueprint-id-profile .sg-person{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:10px;width:100%;max-width:100%;min-width:0;min-height:100px;padding:16px 14px 20px;border:0;border-radius:0;background:none;color:var(--ink);text-align:start;box-shadow:none;transform:none}
-.sop-sig.sop-blueprint-id-profile.sop-blueprint-id-profile .sg-person::before,.sop-sig.sop-blueprint-id-profile.sop-blueprint-id-profile .sg-person::after{content:"";display:none;position:absolute;z-index:-1;pointer-events:none}
-.sop-sig.sop-blueprint-id-profile.sop-blueprint-id-profile .sg-person:disabled{opacity:.5}
-.sop-sig.sop-blueprint-id-profile.sop-blueprint-id-profile .sg-portrait{position:relative;isolation:isolate;display:block;flex:none;width:76px;height:76px;margin:0;transform:none!important;filter:none!important;transition:none;overflow:visible}
-.sop-sig.sop-blueprint-id-profile.sop-blueprint-id-profile .sg-portrait-picture{inset:0;display:grid;place-items:center;background:#fdf8ee;border:0;border-radius:50%;box-shadow:none;transform:none!important;overflow:hidden}
-.sop-sig.sop-blueprint-id-profile.sop-blueprint-id-profile .sg-portrait-picture img{width:100%;height:100%;object-fit:cover;transform:none!important;filter:none!important}
-.sop-sig.sop-blueprint-id-profile.sop-blueprint-id-profile .sg-initials{font:24px/1 Georgia,"Yu Mincho",serif;letter-spacing:0;color:var(--ink);text-shadow:none}
-.sop-sig.sop-blueprint-id-profile.sop-blueprint-id-profile .sg-portrait-ring{inset:-4px;border:1px solid var(--edge);border-radius:50%;transform:none;scale:1;box-shadow:none;transition:none}
-.sop-sig.sop-blueprint-id-profile.sop-blueprint-id-profile .sg-person[data-selected=true] .sg-portrait-ring{border-color:var(--accent)}
-.sop-sig.sop-blueprint-id-profile.sop-blueprint-id-profile .sg-person-copy{position:relative;min-width:0;width:100%;max-width:100%;display:flex;flex-direction:column;align-items:stretch;gap:4px;text-align:start}
-.sop-sig.sop-blueprint-id-profile.sop-blueprint-id-profile .sg-person-name{font:600 16px/1.55 Arial,"Yu Gothic",sans-serif;letter-spacing:0;white-space:normal;overflow-wrap:anywhere;color:var(--ink)}
-.sop-sig.sop-blueprint-id-profile.sop-blueprint-id-profile .sg-person-sub{font:12px/1.7 Arial,"Yu Gothic",sans-serif;letter-spacing:0;white-space:normal;overflow-wrap:anywhere;color:var(--muted)}
-.sop-sig.sop-blueprint-id-profile.sop-blueprint-id-profile .sg-presence{z-index:4;right:0;bottom:0;width:12px;height:12px;border:2px solid var(--paper);box-shadow:none;border-radius:50%;background:#65707a}
-.sop-sig.sop-blueprint-id-profile.sop-blueprint-id-profile .sg-presence[data-status=online]{background:#387962}.sop-sig.sop-blueprint-id-profile.sop-blueprint-id-profile .sg-presence[data-status=away]{background:#a06b25}.sop-sig.sop-blueprint-id-profile.sop-blueprint-id-profile .sg-presence[data-status=busy]{background:#ae5c58}
-.sop-sig.sop-blueprint-id-profile.sop-blueprint-id-profile .sg-person:focus-visible{outline:2px solid #2878c7;outline-offset:4px}
-.sop-sig.sop-blueprint-id-profile.sop-blueprint-id-profile [hidden]{display:none!important}
-@media(prefers-reduced-motion:reduce){.sop-sig.sop-blueprint-id-profile.sop-blueprint-id-profile,.sop-sig.sop-blueprint-id-profile.sop-blueprint-id-profile *,.sop-sig.sop-blueprint-id-profile.sop-blueprint-id-profile *::before,.sop-sig.sop-blueprint-id-profile.sop-blueprint-id-profile *::after{animation:none!important;transition:none!important}}
-@media(forced-colors:active){.sop-sig.sop-blueprint-id-profile.sop-blueprint-id-profile{--paper:Canvas;--ink:CanvasText;--muted:CanvasText;--accent:Highlight;--sg-bg:Canvas;--sg-panel:Canvas;--sg-ink:CanvasText;--sg-muted:CanvasText;background:Canvas!important;color:CanvasText!important}.sop-sig.sop-blueprint-id-profile.sop-blueprint-id-profile .sg-person{background:Canvas!important;color:CanvasText!important;border:1px solid ButtonText!important;box-shadow:none!important}.sop-sig.sop-blueprint-id-profile.sop-blueprint-id-profile .sg-person[data-selected=true]{background:Highlight!important;color:HighlightText!important;forced-color-adjust:none}.sop-sig.sop-blueprint-id-profile.sop-blueprint-id-profile .sg-person-copy,.sop-sig.sop-blueprint-id-profile.sop-blueprint-id-profile .sg-person-name,.sop-sig.sop-blueprint-id-profile.sop-blueprint-id-profile .sg-person-sub{background:none!important;color:inherit!important}.sop-sig.sop-blueprint-id-profile.sop-blueprint-id-profile .sg-portrait-picture{background:Canvas!important;border:1px solid ButtonText!important;box-shadow:none!important}.sop-sig.sop-blueprint-id-profile.sop-blueprint-id-profile .sg-initials{color:CanvasText!important}.sop-sig.sop-blueprint-id-profile.sop-blueprint-id-profile .sg-presence{background:Canvas!important;border-color:ButtonText!important}.sop-sig.sop-blueprint-id-profile.sop-blueprint-id-profile .sg-person::before,.sop-sig.sop-blueprint-id-profile.sop-blueprint-id-profile .sg-person::after,.sop-sig.sop-blueprint-id-profile.sop-blueprint-id-profile .sg-portrait-ring{display:none!important}.sop-sig.sop-blueprint-id-profile.sop-blueprint-id-profile .sg-person:focus-visible{outline-color:Highlight}}
-
-.sop-sig.sop-blueprint-id-profile.sop-blueprint-id-profile{--paper:#edf3f7;--ink:#2d526c;--muted:#2d526c;--accent:#49738e;--edge:#a9c5d6}
-.sop-sig.sop-blueprint-id-profile.sop-blueprint-id-profile .sg-person{padding:16px 12px 22px;gap:88px;min-height:248px}
-.sop-sig.sop-blueprint-id-profile.sop-blueprint-id-profile .sg-portrait{width:82px;height:82px}
-.sop-sig.sop-blueprint-id-profile.sop-blueprint-id-profile .sg-portrait-picture{border-radius:0;background:#d4e5f0;border-top:4px solid #f6fcfe;border-bottom:6px solid #88adc4}
-.sop-sig.sop-blueprint-id-profile.sop-blueprint-id-profile .sg-portrait-ring{display:none}
-.sop-sig.sop-blueprint-id-profile.sop-blueprint-id-profile .sg-person::before{display:block;left:calc(50% - 60px);top:94px;width:120px;height:24px;background:#8bafc5;border-top:7px solid #dcebf2;border-bottom:9px solid #547f99;clip-path:polygon(12px 0,108px 0,120px 100%,0 100%)}
-.sop-sig.sop-blueprint-id-profile.sop-blueprint-id-profile .sg-person::after{display:block;left:calc(50% - 48px);top:116px;width:96px;height:58px;background:#789db4;clip-path:polygon(40px 0,56px 0,100% 100%,74% 100%,50% 35%,26% 100%,0 100%);border-bottom:8px solid #3f6c87}
-.sop-sig.sop-blueprint-id-profile.sop-blueprint-id-profile .sg-person-copy{text-align:center;padding:0}
-.sop-sig.sop-blueprint-id-profile.sop-blueprint-id-profile .sg-person[data-selected=true]::before{background:#5a849f;border-bottom-color:#345d77}
-
-@media(forced-colors:none){
-
-.sop-sig.sop-blueprint-id-profile.sop-blueprint-id-profile .sg-person{padding:20px 18px;gap:20px;min-height:190px}
-.sop-sig.sop-blueprint-id-profile.sop-blueprint-id-profile .sg-person::before{left:10px;top:10px;width:1px;height:calc(100% - 20px);border:0;background:#90b0c3;clip-path:none}
-.sop-sig.sop-blueprint-id-profile.sop-blueprint-id-profile .sg-person::after{left:0;right:0;top:12px;width:auto;height:1px;border:0;background:#90b0c3;clip-path:none}
-.sop-sig.sop-blueprint-id-profile.sop-blueprint-id-profile .sg-portrait{width:76px;height:76px}
-.sop-sig.sop-blueprint-id-profile.sop-blueprint-id-profile .sg-portrait-picture{border:1px solid #9bbdce;background:#e0edf2;box-shadow:inset 0 0 0 3px #eff6f7}
-.sop-sig.sop-blueprint-id-profile.sop-blueprint-id-profile .sg-person-copy{border-top:1px solid #bdd0da;padding-top:10px}
-.sop-sig.sop-blueprint-id-profile.sop-blueprint-id-profile .sg-person[data-selected=true]::before{background:#517f99}
-
+/* 設計図の四辺の座標を写真の外に刻み、選択すると交点が揃う。 */
+.sop-sig.sop-blueprint-id-profile.sop-blueprint-id-profile[data-sg-kind] {
+  --paper:#eaf0f6; --ink:#162338; --muted:#4c6079; --accent:#164be0;
+  --edge:color-mix(in srgb,var(--ink) 20%,var(--paper)); --shade:color-mix(in srgb,var(--ink) 6%,var(--paper)); --wash:color-mix(in srgb,var(--accent) 16%,var(--paper));
+  --sg-bg:var(--paper); --sg-ink:var(--ink); --sg-muted:var(--muted); --sg-a:var(--accent); --sg-line:var(--edge);
+  width:100%;max-width:var(--width,420px);container-type:inline-size;color:var(--ink);background:var(--paper);border-radius:var(--radius,16px);padding:var(--pad,18px);overflow-wrap:anywhere;
+  --shape:0;--radius:0;--letter:500 19px monospace;--hover:rotate(8deg);
+  .sg-portrait:before,.sg-portrait:after {content:"";position:absolute;inset:6px -4px;border-block:1px solid var(--edge)}
+  .sg-portrait:after {rotate:90deg}
+  .sg-person[data-selected=true] .sg-portrait:before {border-color:var(--accent)}
+  --billing:flex;--seal:linear-gradient(45deg,transparent 42%,var(--accent) 42% 58%,transparent 58%),linear-gradient(-45deg,transparent 42%,var(--accent) 42% 58%,transparent 58%);--turn:rotate(calc(45deg * var(--person)));--byline:500 26px monospace;
+  .sg-avatar-baseline {border-bottom:1px solid var(--edge);padding-bottom:10px}
+  .sg-avatar-stage {background:repeating-linear-gradient(90deg,#2255990a 0 1px,transparent 1px 18px)}
+  .sg-avatar-stage {display:flex;flex-direction:column-reverse}
+  @media(prefers-reduced-motion:reduce){*::before,*::after,* {transition:none!important;animation:none!important}}
+  @media(forced-colors:active){:is([aria-current],[data-selected=true]) {outline:2px solid Highlight;outline-offset:-2px}}
 }

@@ -3,7 +3,7 @@ import React from 'react';
 import { useScrollArea, type ScrollAreaProps } from '../../../../shared/use-scroll-area';
 import '../styles.css';
 export type { ScrollAreaProps } from '../../../../shared/use-scroll-area';
-/** 穏やかな丸みと、ほんの少しの立体感。 Native scroll content with a skinned, proportional rail. */
+/** 本文に沿う藤色のつまみに柔らかな膨らみをつける。 Native scroll content with a skinned, proportional rail. */
 export default function SoftScrollScrollArea(props: ScrollAreaProps) {
   const { children, orientation = 'vertical', viewportLabel = 'スクロールする内容', scrollbarLabel = 'コンテンツのスクロール位置', onProgressChange: _onProgressChange, className = '', ...attributes } = props;
   const {root, viewportId} = useScrollArea(props);

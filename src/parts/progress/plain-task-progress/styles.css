@@ -1,8 +1,23 @@
 @import "../../../shared/foundation/base.css";
-/* Plain Task Progress — タスクの達成率を簡潔に示す。 */
-.sop-foundation.sop-plain-task-progress {--ff-base:#e9e4d9;--ff-panel:#f7f2e8;--ff-ink:#353d45;--ff-muted:#46515d;--ff-accent:#3d5b7c;--ff-accent2:#3d5b7c;--ff-line:#bbb5a9;--ff-radius:5px;color-scheme:light;background:#e9e4d9;padding:18px;border-radius:4px}.sop-foundation.sop-plain-task-progress .ff-eyebrow{display:none}.sop-foundation.sop-plain-task-progress .ff-heading{line-height:1.6;font-size:12px}.sop-foundation.sop-plain-task-progress .ff-floating{color:var(--ff-ink);background:var(--ff-panel)}.sop-foundation.sop-plain-task-progress .ff-progress-visual{border:0;padding:0;background:transparent}.sop-foundation.sop-plain-task-progress .ff-progress-track{height:6px;border:0;border-radius:4px}.sop-foundation.sop-plain-task-progress .ff-progress-fill{box-shadow:none}.sop-foundation.sop-plain-task-progress .ff-reading{font-size:24px}
-.sop-foundation.sop-plain-task-progress{max-width:100%}.sop-foundation.sop-plain-task-progress,.sop-foundation.sop-plain-task-progress *{box-sizing:border-box}.sop-foundation.sop-plain-task-progress :is(button,input,textarea,a){min-width:0}
-.sop-foundation.sop-plain-task-progress:focus-visible,.sop-foundation.sop-plain-task-progress :is(button,input,textarea,a,[tabindex]):focus-visible{outline:2px solid var(--sop-focus,#719ad4);outline-offset:3px}
-@media(prefers-reduced-motion:reduce){.sop-foundation.sop-plain-task-progress,.sop-foundation.sop-plain-task-progress *,.sop-foundation.sop-plain-task-progress::before,.sop-foundation.sop-plain-task-progress::after,.sop-foundation.sop-plain-task-progress *::before,.sop-foundation.sop-plain-task-progress *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-.sop-foundation.sop-plain-task-progress[data-sop-paused] *,.sop-foundation.sop-plain-task-progress[data-paused=true] *,.sop-foundation.sop-plain-task-progress[data-motion-running=false] *,.sop-foundation.sop-plain-task-progress[data-wb-paused=true] *{animation-play-state:paused!important}
-@media(forced-colors:active){.sop-foundation.sop-plain-task-progress{color:CanvasText;background:Canvas;border:1px solid CanvasText;box-shadow:none}.sop-foundation.sop-plain-task-progress :is(button,input,textarea,select,a){color:ButtonText;border-color:ButtonText;box-shadow:none}}
+
+/* Interaction detail */
+.sop-foundation.sop-plain-task-progress[data-foundation][data-variant] {--ff-base:#f8f8f8;--ff-panel:var(--ff-base);--ff-ink:#19212e;--ff-accent:#284b91;--ff-accent2:var(--ff-accent);--ff-line:color-mix(in srgb,var(--ff-ink) 18%,transparent);--ff-muted:color-mix(in srgb,var(--ff-ink) 76%,var(--ff-base));color:var(--ff-ink);background:var(--ff-base);padding:18px;container-type:inline-size;}
+.sop-foundation.sop-plain-task-progress[data-foundation][data-variant] .ff-heading {font-size:13px;margin:0 0 12px;}
+.sop-foundation.sop-plain-task-progress[data-foundation][data-variant] .ff-eyebrow {display:none;}
+.sop-foundation.sop-plain-task-progress[data-foundation][data-variant] .ff-process-steps {display:flex;font-size:10px;}
+.sop-foundation.sop-plain-task-progress[data-foundation][data-variant] .ff-progress-visual {padding:0;border:0;background:none;border-radius:0;}
+.sop-foundation.sop-plain-task-progress[data-foundation][data-variant] .ff-progress-track {border:0;margin:0;background:var(--ff-line);border-radius:0;}
+.sop-foundation.sop-plain-task-progress[data-foundation][data-variant] .ff-progress-fill {box-shadow:none;background:var(--ff-accent);}
+.sop-foundation.sop-plain-task-progress[data-foundation][data-variant] .ff-reading {font:500 26px/1.15 var(--ff-mono);color:var(--ff-ink);}
+.sop-foundation.sop-plain-task-progress[data-foundation][data-variant] .ff-reading small {font:12px var(--ff-mono);letter-spacing:0;margin-inline-start:3px;}
+.sop-foundation.sop-plain-task-progress[data-foundation][data-variant] .ff-progress-visual {display:flex;flex-direction:column-reverse;gap:10px;}
+.sop-foundation.sop-plain-task-progress[data-foundation][data-variant] .ff-reading {font:500 36px/1.1 Arial;text-align:right;}
+.sop-foundation.sop-plain-task-progress[data-foundation][data-variant] .ff-progress-track {height:3px;}
+.sop-foundation.sop-plain-task-progress[data-foundation][data-variant] .ff-process-steps {margin:8px 0 0;}
+.sop-foundation.sop-plain-task-progress[data-foundation][data-variant] .ff-process-steps [data-active=true] {font-weight:bold;}
+@media (prefers-reduced-motion:reduce) {
+.sop-foundation.sop-plain-task-progress[data-foundation][data-variant] * {transition:none!important;animation:none!important;}
+}
+@media (forced-colors:active) {
+.sop-foundation.sop-plain-task-progress[data-foundation][data-variant] .ff-progress-fill {outline:2px solid Highlight;outline-offset:-2px;}
+}

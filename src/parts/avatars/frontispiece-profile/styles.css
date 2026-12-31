@@ -1,9 +1,16 @@
 @import "../../../shared/signature/avatar.css";
-/* Frontispiece Profile — 大きな上の写真窓と、見出しのような署名を二段に組む。 */
-.sop-sig.sop-frontispiece-profile{--sg-a:#ccbad1;--sg-line:#957f9d;--sg-muted:#b9a7c0}.sop-sig.sop-frontispiece-profile .sg-avatar-list{gap:11px}.sop-sig.sop-frontispiece-profile .sg-person{max-width:91px;border-top:3px solid #9676a0;padding:9px 0 0;gap:11px}.sop-sig.sop-frontispiece-profile .sg-portrait{width:83px;height:106px}.sop-sig.sop-frontispiece-profile .sg-portrait-picture{inset:0;border-radius:1px;background:linear-gradient(145deg,#a393b7,#483d6d);border-bottom:8px solid #6e577c}.sop-sig.sop-frontispiece-profile .sg-portrait-ring{display:none}.sop-sig.sop-frontispiece-profile .sg-person-name{font:15px/1.25 Georgia;letter-spacing:-.3px}.sop-sig.sop-frontispiece-profile .sg-person-sub{font-size:8px;padding-top:4px;border-top:1px solid #9d84aa66}.sop-sig.sop-frontispiece-profile .sg-person[data-selected=true]{border-top-color:#d8bde0}.sop-sig.sop-frontispiece-profile .sg-person[data-selected=true] .sg-portrait-picture{border-bottom-color:#b993c0}
-@media(prefers-reduced-motion:reduce){.sop-sig.sop-frontispiece-profile,.sop-sig.sop-frontispiece-profile *,.sop-sig.sop-frontispiece-profile::before,.sop-sig.sop-frontispiece-profile::after{animation:none!important;transition:none!important}}
-@media(forced-colors:active){.sop-sig.sop-frontispiece-profile{color:CanvasText;background:Canvas;border:1px solid CanvasText;box-shadow:none}.sop-sig.sop-frontispiece-profile :is(button,input,a):focus-visible{outline:2px solid Highlight}}
-.sop-sig.sop-frontispiece-profile:focus-visible,.sop-sig.sop-frontispiece-profile :is(button,input,a):focus-visible{outline:2px solid var(--sop-focus,#b8dacb);outline-offset:4px}
+@import "../../../shared/signature/portrait-set.css";
 
-.sop-sig.sop-frontispiece-profile[data-sop-paused] *,.sop-sig.sop-frontispiece-profile[data-paused=true] *,.sop-sig.sop-frontispiece-profile[data-wb-paused=true] *{animation-play-state:paused!important;transition:none!important}
-.sop-sig.sop-frontispiece-profile *{animation-play-state:var(--sg-play,running)!important}
+/* 扉絵のように名前を上に掲げ、下から肖像が現れる。 */
+.sop-sig.sop-frontispiece-profile.sop-frontispiece-profile[data-sg-kind] {
+  --paper:#103ace; --ink:#ffffff; --muted:#dbedff; --accent:#e5ff65;
+  --edge:color-mix(in srgb,var(--ink) 20%,var(--paper)); --shade:color-mix(in srgb,var(--ink) 6%,var(--paper)); --wash:color-mix(in srgb,var(--accent) 16%,var(--paper));
+  --sg-bg:var(--paper); --sg-ink:var(--ink); --sg-muted:var(--muted); --sg-a:var(--accent); --sg-line:var(--edge);
+  width:100%;max-width:var(--width,420px);container-type:inline-size;color:var(--ink);background:var(--paper);border-radius:var(--radius,16px);padding:var(--pad,18px);overflow-wrap:anywhere;
+  --shape:40px 40px 0 0;--height:80px;--radius:0;
+  .sg-person {flex-direction:column-reverse;border-top:1px solid var(--edge);justify-content:space-between}
+  .sg-person[data-selected=true] {border-top-color:var(--accent)}
+  .sg-person-name {font:italic 17px Georgia}
+  @media(prefers-reduced-motion:reduce){*::before,*::after,* {transition:none!important;animation:none!important}}
+  @media(forced-colors:active){:is([aria-current],[data-selected=true]) {outline:2px solid Highlight;outline-offset:-2px}}
+}

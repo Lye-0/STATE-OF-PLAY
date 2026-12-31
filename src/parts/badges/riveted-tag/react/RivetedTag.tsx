@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "riveted-tag",
   "kind": "badges",
   "variant": "essential",
-  "label": "小さな情報に、個性を。",
+  "label": "工具箱",
   "description": "",
   "defaultValue": [
     "ready"
@@ -18,30 +18,28 @@ const config: FoundationConfig = {
   "items": [
     {
       "value": "design",
-      "label": "Design",
-      "badge": "8",
+      "label": "M2",
       "icon": "spark"
     },
     {
       "value": "motion",
-      "label": "Motion",
-      "badge": "4",
+      "label": "M3",
       "icon": "clock"
     },
     {
       "value": "ready",
-      "label": "Ready",
+      "label": "M4",
       "icon": "check"
     },
     {
       "value": "review",
-      "label": "Review",
+      "label": "M5",
       "icon": "info"
     }
   ]
 };
 export type RivetedTagProps = FoundationProps;
-/** Riveted Tag: Aタイプ。元の外観と、ネイティブ操作を保つ独立したDOM領域。 */
+/** 金具を打ったプレートの左端に留め具を置く。 */
 export default forwardRef<HTMLDivElement, RivetedTagProps>(function RivetedTag(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBadges} mountContent={mountBadges}/>;
 });

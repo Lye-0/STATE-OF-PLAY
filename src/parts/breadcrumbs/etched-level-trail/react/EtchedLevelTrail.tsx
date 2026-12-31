@@ -8,38 +8,38 @@ const config: FoundationConfig = {
   "id": "etched-level-trail",
   "kind": "breadcrumbs",
   "variant": "essential",
-  "label": "あなたが、いまいる場所。",
+  "label": "加工手順",
   "description": "",
   "defaultValue": null,
   "items": [
     {
       "value": "home",
-      "label": "Home",
+      "label": "Metal",
       "href": "#home"
     },
     {
       "value": "library",
-      "label": "Library",
+      "label": "管理",
       "href": "#library"
     },
     {
       "value": "objects",
-      "label": "Objects",
+      "label": "棚番",
       "href": "#objects"
     },
     {
       "value": "materials",
-      "label": "Materials",
+      "label": "Plate",
       "href": "#materials"
     },
     {
       "value": "paper",
-      "label": "Paper"
+      "label": "03"
     }
   ]
 };
 export type EtchedLevelTrailProps = FoundationProps;
-/** 浅い彫りの連続面に階層を置き、操作域を保ちながら現在地まで読み進めるパンくず。 */
+/** 彫り込んだ細長い面に階層の番号を打つ。 */
 export default forwardRef<HTMLDivElement, EtchedLevelTrailProps>(function EtchedLevelTrail(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBreadcrumbs} mountContent={mountBreadcrumbs}/>;
 });

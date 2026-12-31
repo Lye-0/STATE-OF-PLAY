@@ -8,13 +8,13 @@ const config: FoundationConfig = {
   "id": "soft-stepper",
   "kind": "numbers",
   "variant": "soft",
-  "label": "必要な量を、ちょうどよく。",
+  "label": "行間",
   "description": "",
   "defaultValue": 3,
   "min": 0,
   "max": 10,
   "step": 0.25,
-  "unit": "REM"
+  "unit": "rem"
 };
 export type SoftStepperProps = FoundationProps;
 /** Soft Stepper: Bタイプ。元の外観と、ネイティブ操作を保つ独立したDOM領域。 */

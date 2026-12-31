@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "stitched-meter-progress",
   "kind": "progress",
   "variant": "essential",
-  "label": "ここまでの歩みを。",
+  "label": "刺繍の縫い上がり",
   "description": "",
   "defaultValue": 72,
   "min": 0,

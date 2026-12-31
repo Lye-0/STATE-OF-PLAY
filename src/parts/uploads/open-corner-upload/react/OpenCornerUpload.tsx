@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "open-corner-upload",
   "kind": "uploads",
   "variant": "essential",
-  "label": "アイデアの素材を、ここに。",
+  "label": "プレビューに追加",
   "description": "",
   "defaultValue": [],
   "multiple": true,

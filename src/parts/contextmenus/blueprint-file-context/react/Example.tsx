@@ -1,35 +1,33 @@
 import React, {useState} from 'react';
 import BlueprintFileContext, {type BlueprintFileContextProps} from './BlueprintFileContext';
 const initial: BlueprintFileContextProps = {
-  "label": "ドキュメントの操作",
-  "targetLabel": "Project notes",
-  "targetDescription": "右クリック、Shift F10、または …",
+  "label": "製図ツール",
+  "targetLabel": "Axis 04",
+  "targetDescription": "立体図と寸法線",
   "items": [
     {
       "id": "open",
-      "label": "開く",
-      "icon": "file",
-      "shortcut": "Enter"
+      "label": "図面を開く",
+      "icon": "grid"
     },
     {
       "id": "copy",
       "label": "複製",
-      "icon": "copy",
-      "shortcut": "Ctrl D"
+      "icon": "copy"
     },
     {
       "id": "move",
-      "label": "移動先を選ぶ",
-      "icon": "folder",
+      "label": "移動",
+      "icon": "grid",
       "children": [
         {
           "id": "folder-work",
-          "label": "作業フォルダー",
+          "label": "平面図",
           "icon": "folder"
         },
         {
           "id": "folder-archive",
-          "label": "アーカイブ",
+          "label": "立面図",
           "icon": "folder"
         }
       ]
@@ -41,13 +39,13 @@ const initial: BlueprintFileContextProps = {
     },
     {
       "id": "pin",
-      "label": "ピン留め",
+      "label": "寸法",
       "kind": "checkbox",
       "checked": true
     },
     {
       "id": "notify",
-      "label": "更新を通知",
+      "label": "補助線",
       "kind": "checkbox"
     },
     {
@@ -63,8 +61,7 @@ const initial: BlueprintFileContextProps = {
     },
     {
       "id": "share",
-      "label": "共有リンクを作成",
-      "description": "管理者のみ",
+      "label": "原寸で出力",
       "disabled": true,
       "icon": "arrow"
     }

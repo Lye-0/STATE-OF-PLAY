@@ -1,35 +1,33 @@
 import React, {useState} from 'react';
 import RailClampContext, {type RailClampContextProps} from './RailClampContext';
 const initial: RailClampContextProps = {
-  "label": "ドキュメントの操作",
-  "targetLabel": "Project notes",
-  "targetDescription": "右クリック、Shift F10、または …",
+  "label": "設計書の操作",
+  "targetLabel": "Mount 02",
+  "targetDescription": "固定具の設計書",
   "items": [
     {
       "id": "open",
-      "label": "開く",
-      "icon": "file",
-      "shortcut": "Enter"
+      "label": "組立図を確認",
+      "icon": "grid"
     },
     {
       "id": "copy",
       "label": "複製",
-      "icon": "copy",
-      "shortcut": "Ctrl D"
+      "icon": "copy"
     },
     {
       "id": "move",
-      "label": "移動先を選ぶ",
-      "icon": "folder",
+      "label": "固定先",
+      "icon": "grid",
       "children": [
         {
           "id": "folder-work",
-          "label": "作業フォルダー",
+          "label": "上部",
           "icon": "folder"
         },
         {
           "id": "folder-archive",
-          "label": "アーカイブ",
+          "label": "下部",
           "icon": "folder"
         }
       ]
@@ -41,13 +39,13 @@ const initial: RailClampContextProps = {
     },
     {
       "id": "pin",
-      "label": "ピン留め",
+      "label": "寸法を固定",
       "kind": "checkbox",
       "checked": true
     },
     {
       "id": "notify",
-      "label": "更新を通知",
+      "label": "干渉を通知",
       "kind": "checkbox"
     },
     {
@@ -60,13 +58,6 @@ const initial: RailClampContextProps = {
       "label": "削除",
       "icon": "trash",
       "danger": true
-    },
-    {
-      "id": "share",
-      "label": "共有リンクを作成",
-      "description": "管理者のみ",
-      "disabled": true,
-      "icon": "arrow"
     }
   ]
 };

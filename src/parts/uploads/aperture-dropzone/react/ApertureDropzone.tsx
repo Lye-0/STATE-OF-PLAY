@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "aperture-dropzone",
   "kind": "uploads",
   "variant": "aperture",
-  "label": "アイデアの素材を、ここに。",
+  "label": "撮影データ",
   "description": "",
   "defaultValue": [],
   "multiple": true,

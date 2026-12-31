@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "contour-tags",
   "kind": "badges",
   "variant": "contour",
-  "label": "小さな情報に、個性を。",
+  "label": "等高線",
   "description": "",
   "defaultValue": [
     "ready"
@@ -14,21 +14,19 @@ const config: FoundationConfig = {
   "items": [
     {
       "value": "design",
-      "label": "Design",
-      "badge": "8"
+      "label": "峰"
     },
     {
       "value": "motion",
-      "label": "Motion",
-      "badge": "4"
+      "label": "尾根"
     },
     {
       "value": "ready",
-      "label": "Ready"
+      "label": "沢"
     },
     {
       "value": "review",
-      "label": "Review"
+      "label": "谷"
     }
   ]
 };

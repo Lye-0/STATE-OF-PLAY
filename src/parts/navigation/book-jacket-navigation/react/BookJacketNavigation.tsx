@@ -3,7 +3,7 @@ import React from 'react';
 import {NavigationView,type NavigationProps} from '../../../../shared/workbench/navigation-view';
 import '../styles.css';
 export type { NavigationProps as BookJacketNavigationProps };
-/** 現在の実行先が組版を組み替え、実子の名称まで同じ活字の場へ受け渡す。 */
+/** 一枚のブックジャケットを開くように、左の題字と右の章名を並べる。選んだ章の下に朱の線を引く。 */
 export default function BookJacketNavigation(props:NavigationProps) {
  return <NavigationView groupPresentation="popover" {...props} currentPresentation={props.currentPresentation ?? 'footer'} skin="book-jacket-navigation" layout={props.layout ?? 'header'} />;
 }

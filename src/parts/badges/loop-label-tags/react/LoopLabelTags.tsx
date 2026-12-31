@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "loop-label-tags",
   "kind": "badges",
   "variant": "essential",
-  "label": "小さな情報に、個性を。",
+  "label": "連結ラベル",
   "description": "",
   "defaultValue": [
     "ready"
@@ -18,30 +18,28 @@ const config: FoundationConfig = {
   "items": [
     {
       "value": "design",
-      "label": "Design",
-      "badge": "8",
+      "label": "水",
       "icon": "spark"
     },
     {
       "value": "motion",
-      "label": "Motion",
-      "badge": "4",
+      "label": "風",
       "icon": "clock"
     },
     {
       "value": "ready",
-      "label": "Ready",
+      "label": "森",
       "icon": "check"
     },
     {
       "value": "review",
-      "label": "Review",
+      "label": "海",
       "icon": "info"
     }
   ]
 };
 export type LoopLabelTagsProps = FoundationProps;
-/** 札の側面の小さな輪をラベルの留め具にした、軽いループタグ。 */
+/** 横長の輪をつなぎ、選んだ輪を塗る。 */
 export default forwardRef<HTMLDivElement, LoopLabelTagsProps>(function LoopLabelTags(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderBadges} mountContent={mountBadges}/>;
 });

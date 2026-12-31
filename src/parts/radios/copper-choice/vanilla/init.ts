@@ -4,27 +4,27 @@ const config: FoundationConfig = {
   "id": "copper-choice",
   "kind": "radios",
   "variant": "copper",
-  "label": "あなたの制作モード",
+  "label": "焙煎度",
   "description": "",
   "defaultValue": "cloud",
   "required": true,
   "items": [
     {
       "value": "local",
-      "label": "Local",
-      "description": "手元の環境で、静かに。",
+      "label": "Light",
+      "description": "軽い酸味",
       "badge": "01"
     },
     {
       "value": "cloud",
-      "label": "Cloud",
-      "description": "どこからでも、つながる。",
+      "label": "Medium",
+      "description": "穏やかな甘み",
       "badge": "02"
     },
     {
       "value": "hybrid",
-      "label": "Hybrid",
-      "description": "両方のよさを、ひとつに。",
+      "label": "Dark",
+      "description": "香ばしい余韻",
       "badge": "03"
     }
   ]

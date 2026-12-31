@@ -11,8 +11,35 @@ try{
  const click=(locator:import('playwright').Locator)=>nativeClick(p,locator);
  for(const width of [720,320]){await p.setViewportSize({width,height:1000});for(const[i,r]of records.entries()){
   console.log('CHECK pointer',engine,width,r.id);await p.evaluate(i=>(window as any).mount(i),i);const command=r.category==='commands';await click(p.locator(command?'.wb-command-launch':'.wb-context-open'));await settle();assert.equal(await p.evaluate(()=>(window as any).api.getState().open),true);
+  if(r.id==='arc-bloom-context'){
+   const close=p.locator('.arc-close');
+   assert.deepEqual(await p.locator('[data-menu-action] strong').allTextContents(),['編集','変更','追加','削除']);
+   await click(close);
+   await p.locator('.wb-context-panel').waitFor({state:'hidden'});
+   await p.locator('#host').evaluate(el=>el.style.paddingTop='300px');
+   await click(p.locator('.wb-context-open'));
+   await settle();
+   const origin=await close.boundingBox();
+   assert.ok(origin);
+   const positions=await p.locator('[data-menu-action]').evaluateAll(buttons=>buttons.map(el=>{
+    const {x,y,width,height}=el.getBoundingClientRect();
+    if(!el.contains(document.elementFromPoint(x+width/2,y+height/2)))throw Error('Arc action obscured');
+    return {x:x+width/2,y:y+height/2,width,height};
+   }));
+   for(const {x,y,width:w,height:h} of positions){
+    assert.ok(Math.abs(w-64)<.01&&Math.abs(h-64)<.01);
+    assert.ok(Math.abs(Math.hypot(x-origin.x-22,y-origin.y-22)-116)<1);
+    assert.ok(x>=43&&x<=width-43);
+   }
+   await p.mouse.click(4,4);
+   assert.equal(await p.evaluate(()=>(window as any).api.getState().open),false);
+   await p.evaluate(()=>(window as any).api.open());
+   await settle();
+   assert.equal(await close.isVisible(),true);
+  }
   const branch=p.locator(command?'[data-command]:has(.wb-command-next)':'[data-menu-action][aria-haspopup=menu]').first();if(await branch.count()){await click(branch);assert.ok(await p.evaluate(()=>(window as any).api.getState().path.length));await click(p.locator(command?'[data-command-back]:visible,[data-command-root]:visible':'[data-menu-back]:visible').first());assert.equal(await p.evaluate(()=>(window as any).api.getState().path.length),0,r.id+' real pointer return')}
-  const leaf=p.locator(command?'[data-command]:not(:has(.wb-command-next)):not([aria-disabled=true])':'[role=menuitem]:not([aria-haspopup]):not([aria-disabled=true])').first();const id=await leaf.getAttribute(command?'data-command':'data-menu-action');await click(leaf);await p.waitForFunction(({command,id})=>{const s=(window as any).api.getState();return(command?s.lastCommand:s.lastAction)===id},{command,id});await p.keyboard.press('Escape');assert.equal(await p.evaluate(()=>(window as any).api.getState().open),false);cases.push({id:r.id,width,normalMotion:true,pointerOpenBranchReturnAndExecution:true});console.log('PASS pointer',engine,width,r.id);
+  const leaf=p.locator(command?'[data-command]:not(:has(.wb-command-next)):not([aria-disabled=true])':'[role=menuitem]:not([aria-haspopup]):not([aria-disabled=true])').first();const id=await leaf.getAttribute(command?'data-command':'data-menu-action');await click(leaf);await p.waitForFunction(({command,id})=>{const s=(window as any).api.getState();return(command?s.lastCommand:s.lastAction)===id},{command,id});await p.keyboard.press('Escape');assert.equal(await p.evaluate(()=>(window as any).api.getState().open),false);if(r.id==='arc-bloom-context')await p.locator('#host').evaluate(el=>el.style.paddingTop='');
+  cases.push({id:r.id,width,normalMotion:true,pointerOpenBranchReturnAndExecution:true});console.log('PASS pointer',engine,width,r.id);
  }}
  assert.deepEqual(errors,[]);fs.writeFileSync(fixture+'/results.json',JSON.stringify({engine,cases,errors},null,2));console.log('PASS',engine,cases.length,'normal-motion native pointer cases');
 }finally{await browser.close();await server.close()}

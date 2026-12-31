@@ -6,3 +6,18 @@
 @media(prefers-reduced-motion:reduce){.sop-scroll-area.sop-clear-gutter-scroll,.sop-scroll-area.sop-clear-gutter-scroll *,.sop-scroll-area.sop-clear-gutter-scroll::before,.sop-scroll-area.sop-clear-gutter-scroll::after,.sop-scroll-area.sop-clear-gutter-scroll *::before,.sop-scroll-area.sop-clear-gutter-scroll *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 .sop-scroll-area.sop-clear-gutter-scroll[data-sop-paused] *,.sop-scroll-area.sop-clear-gutter-scroll[data-paused=true] *,.sop-scroll-area.sop-clear-gutter-scroll[data-motion-running=false] *,.sop-scroll-area.sop-clear-gutter-scroll[data-wb-paused=true] *{animation-play-state:paused!important}
 @media(forced-colors:active){.sop-scroll-area.sop-clear-gutter-scroll{color:CanvasText;background:Canvas;border:1px solid CanvasText;box-shadow:none}.sop-scroll-area.sop-clear-gutter-scroll :is(button,input,textarea,select,a){color:ButtonText;border-color:ButtonText;box-shadow:none}}
+
+/* 余白に溶ける細い線を接近時に濃くする */
+.sop-scroll-area.sop-clear-gutter-scroll > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle{opacity:.78;transition:opacity .2s}
+.sop-scroll-area.sop-clear-gutter-scroll > .sop-scroll-rail:is(:hover,:focus-visible) .sop-scroll-handle{opacity:1}
+.sop-scroll-area.sop-clear-gutter-scroll[data-scrolling=true] > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle{opacity:1}
+.sop-scroll-area.sop-clear-gutter-scroll .sop-scroll-rail .sop-scroll-thumb .sop-scroll-handle{background:#b4c8d6;border:1px solid #4c6375}
+
+/* 淡い青灰色の細い軸をフォーカス時だけ太くする */
+.sop-scroll-area.sop-clear-gutter-scroll { --sop-handle-width:7px;--sop-scroll-thumb:#bccadc }
+.sop-scroll-area.sop-clear-gutter-scroll > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle { transition:scale .26s ease,filter .2s }
+@media(prefers-reduced-motion:no-preference){
+.sop-scroll-area.sop-clear-gutter-scroll > .sop-scroll-rail:is(:hover,:focus-visible) > .sop-scroll-thumb > .sop-scroll-handle { scale:1.24 1 }
+.sop-scroll-area.sop-clear-gutter-scroll[data-orientation=horizontal] > .sop-scroll-rail:is(:hover,:focus-visible) > .sop-scroll-thumb > .sop-scroll-handle { scale:1 1.24 }
+.sop-scroll-area.sop-clear-gutter-scroll[data-orientation][data-dragging=true] > .sop-scroll-rail > .sop-scroll-thumb > .sop-scroll-handle { scale:.96 }
+}

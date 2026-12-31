@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "lgc-sliders-mist",
   "kind": "sliders",
   "variant": "soft",
-  "label": "値を、ちょうどよく。",
+  "label": "透明度",
   "description": "",
   "defaultValue": 62,
   "min": 0,

@@ -8,14 +8,14 @@ const config: FoundationConfig = {
   "id": "soft-reading-pages",
   "kind": "pagination",
   "variant": "essential",
-  "label": "コレクションをめくる",
+  "label": "読書位置",
   "description": "",
   "defaultValue": 4,
   "totalPages": 12,
   "paginationLayout": "anchored"
 };
 export type SoftReadingPagesProps = FoundationProps;
-/** 大きな前後操作と、補助的な番号列を分けたページ送り。続けて読む操作を優先し、特定ページも選べる。 */
+/** 上段の左右ボタンを広く取り、下段の番号に直接移れる。 */
 export default forwardRef<HTMLDivElement, SoftReadingPagesProps>(function SoftReadingPages(props, ref) {
   return <FoundationWidget {...props} ref={ref} config={config} renderContent={renderPagination} mountContent={mountPagination}/>;
 });

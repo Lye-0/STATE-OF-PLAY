@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "offset-crate-dropzone",
   "kind": "uploads",
   "variant": "essential",
-  "label": "アイデアの素材を、ここに。",
+  "label": "素材セット",
   "description": "",
   "defaultValue": [],
   "multiple": true,

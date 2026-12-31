@@ -1,7 +1,7 @@
 import React, {useState} from 'react';
 import BlueprintScoreRating from './BlueprintScoreRating';
 const initial = {
-  "label": "この体験を評価する",
+  "label": "設計精度",
   "defaultValue": 3,
   "max": 5,
   "clearable": true

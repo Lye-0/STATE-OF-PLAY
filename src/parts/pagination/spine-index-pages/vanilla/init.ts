@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "spine-index-pages",
   "kind": "pagination",
   "variant": "essential",
-  "label": "コレクションをめくる",
+  "label": "書架番号",
   "description": "",
   "defaultValue": 4,
   "totalPages": 12,

@@ -3,7 +3,7 @@ import React from 'react';
 import {ContextView,type ContextProps} from '../../../../shared/workbench/context-view';
 import '../styles.css';
 export type { ContextProps as SteppedDocumentContextProps };
-/** 実操作名と符号の読み段が、選択位置へ向かって連続する。本文を載せる面を最小限にした可動ドキュメント。 */
+/** 文字の級数を一段ずつ下げていく書体見本。選ぶ行にだけ活字の下線を引く。 */
 export default function SteppedDocumentContext(props:ContextProps) {
- return <ContextView {...props} skin="stepped-document-context" />;
+ return <ContextView {...props} className={`wb-edition ${props.className??''}`} skin="stepped-document-context" />;
 }

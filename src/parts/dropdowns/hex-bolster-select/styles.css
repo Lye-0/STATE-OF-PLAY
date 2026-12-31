@@ -1,56 +1,9 @@
 @import "../../../shared/select-base.css";
-/* 対角の二点で候補の板を保持する選択治具。左上の六角の支点は固定し、右下の楔だけがガイドから斜めに進んで切欠きへ係合する。読む面と行のヒット領域は固定する。 */
-
-.sop-select.sop-hex-bolster-select.sop-hex-bolster-select{--sel-bg:#f3f1e9;--sel-panel:#ece9e0;--sel-ink:#29343c;--sel-muted:#53606a;--sel-accent:#8e4d38;--sel-line:#acaea9;--sel-hover:#dce4e8;--sel-radius:0px;--sel-shadow:none;max-width:380px;color-scheme:light}
-.sop-select.sop-hex-bolster-select.sop-hex-bolster-select .sop-select-caption{color:#dbe1e4;mix-blend-mode:normal;flex-wrap:wrap}
-.sop-select.sop-hex-bolster-select.sop-hex-bolster-select .sop-select-trigger{min-height:82px;padding:20px;box-shadow:none;border-radius:0;transform:none;transition:border-color .2s;background:var(--sel-bg)}
-.sop-select.sop-hex-bolster-select.sop-hex-bolster-select .sop-select-value{gap:12px;position:relative;z-index:1}
-.sop-select.sop-hex-bolster-select.sop-hex-bolster-select .sop-select-chevron{position:relative;z-index:1}
-.sop-select.sop-hex-bolster-select.sop-hex-bolster-select .sop-select-icon{width:30px;height:30px;background:transparent;border:0;border-radius:0;color:var(--sel-accent);font:11px/1 Consolas,monospace}
-.sop-select.sop-hex-bolster-select.sop-hex-bolster-select .sop-select-popup{border:0;border-radius:0;padding:14px;background:var(--sel-panel);box-shadow:0 10px 24px #0003;animation:none;transform:none;overflow-x:hidden}
-.sop-select.sop-hex-bolster-select.sop-hex-bolster-select .sop-select-menu-heading{padding:10px 6px 14px;font-size:10px;letter-spacing:.4px;border-color:var(--sel-line)}
-.sop-select.sop-hex-bolster-select.sop-hex-bolster-select .sop-select-menu-footer{padding:12px 6px 4px;gap:12px;flex-wrap:wrap;color:var(--sel-muted);border-color:var(--sel-line)}
-.sop-select.sop-hex-bolster-select.sop-hex-bolster-select .sop-select-option{min-height:72px;padding:15px 12px;gap:10px;margin:0;border-radius:0;isolation:isolate;transform:none;border:1px solid transparent;background:transparent;transition:background .2s,border-color .2s}
-.sop-select.sop-hex-bolster-select.sop-hex-bolster-select .sop-select-option>*{position:relative;z-index:1;min-width:0}
-.sop-select.sop-hex-bolster-select.sop-hex-bolster-select .sop-select-option-copy b{font-size:14px;font-weight:500;line-height:1.5;color:var(--sel-ink)}
-.sop-select.sop-hex-bolster-select.sop-hex-bolster-select .sop-select-option-copy small{font-size:11px;color:var(--sel-muted);opacity:1;line-height:1.6}
-.sop-select.sop-hex-bolster-select.sop-hex-bolster-select .sop-select-option[data-active=true]{outline:2px solid var(--sel-accent);outline-offset:-2px}
-.sop-select.sop-hex-bolster-select.sop-hex-bolster-select .sop-select-badge{max-width:25%;white-space:normal;overflow-wrap:anywhere;flex:none}
-.sop-select.sop-hex-bolster-select.sop-hex-bolster-select .sop-select-check{width:14px;flex:none;color:var(--sel-accent)}
-.sop-select.sop-hex-bolster-select.sop-hex-bolster-select .sop-select-trigger::before,.sop-select.sop-hex-bolster-select.sop-hex-bolster-select .sop-select-trigger::after,.sop-select.sop-hex-bolster-select.sop-hex-bolster-select .sop-select-popup::before,.sop-select.sop-hex-bolster-select.sop-hex-bolster-select .sop-select-popup::after,.sop-select.sop-hex-bolster-select.sop-hex-bolster-select .sop-select-option::before,.sop-select.sop-hex-bolster-select.sop-hex-bolster-select .sop-select-option::after{content:"";position:absolute;pointer-events:none;box-sizing:border-box}
-.sop-select.sop-hex-bolster-select.sop-hex-bolster-select [hidden]{display:none!important}
-
-.sop-select.sop-hex-bolster-select.sop-hex-bolster-select{--sel-bg:#dee7eb;--sel-panel:#364753;--sel-ink:#2d3f4b;--sel-muted:#4c5e6c;--sel-accent:#466d86;--sel-line:#869cab}
-.sop-select.sop-hex-bolster-select.sop-hex-bolster-select .sop-select-trigger{padding:27px 28px;border:0;background:transparent}
-.sop-select.sop-hex-bolster-select.sop-hex-bolster-select .sop-select-trigger::before{inset:0;background:#dee7eb;clip-path:polygon(20px 0,100% 0,100% calc(100% - 20px),calc(100% - 20px) 100%,0 100%,0 20px);z-index:-1}
-.sop-select.sop-hex-bolster-select.sop-hex-bolster-select .sop-select-trigger::after{left:1px;top:1px;width:26px;height:26px;background:radial-gradient(circle,transparent 0 3px,#718e9e 3px 4px,#c3d3dc 4px 9px,#829cac 9px);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
-.sop-select.sop-hex-bolster-select.sop-hex-bolster-select .sop-select-value::before,.sop-select.sop-hex-bolster-select.sop-hex-bolster-select .sop-select-value::after{content:"";position:absolute;pointer-events:none}
-.sop-select.sop-hex-bolster-select.sop-hex-bolster-select .sop-select-value{position:static}
-.sop-select.sop-hex-bolster-select.sop-hex-bolster-select .sop-select-value::before{right:0;bottom:0;width:35px;height:21px;border-right:2px solid #738f9f;border-bottom:2px solid #738f9f}
-.sop-select.sop-hex-bolster-select.sop-hex-bolster-select .sop-select-value::after{right:0;bottom:0;width:34px;height:20px;background:linear-gradient(135deg,#a3bac8,#d5e0e7 45%,#849fb0);clip-path:polygon(0 0,100% 0,100% 100%,18px 100%);border-top:2px solid #819bad;transition:transform .25s;transform:translate(2px,2px)}
-.sop-select.sop-hex-bolster-select.sop-hex-bolster-select[data-open=true] .sop-select-value::after{transform:translate(-1px,-1px)}
-.sop-select.sop-hex-bolster-select.sop-hex-bolster-select .sop-select-popup{padding:14px;background:#364753}
-.sop-select.sop-hex-bolster-select.sop-hex-bolster-select .sop-select-menu-heading,.sop-select.sop-hex-bolster-select.sop-hex-bolster-select .sop-select-menu-footer{color:#dce5eb}.sop-select.sop-hex-bolster-select.sop-hex-bolster-select .sop-select-menu-heading small{color:#c4d9e8}
-.sop-select.sop-hex-bolster-select.sop-hex-bolster-select .sop-select-option{min-height:94px;margin:10px 0;padding:25px 28px;background:transparent;border:0}
-.sop-select.sop-hex-bolster-select.sop-hex-bolster-select .sop-select-option::before{inset:0;background:#dce4e8;clip-path:polygon(20px 0,100% 0,100% calc(100% - 20px),calc(100% - 20px) 100%,0 100%,0 20px);z-index:0}
-.sop-select.sop-hex-bolster-select.sop-hex-bolster-select .sop-select-option::after{left:1px;top:1px;width:26px;height:26px;background:radial-gradient(circle,transparent 0 3px,#718e9e 3px 4px,#c3d3dc 4px 9px,#829cac 9px);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
-.sop-select.sop-hex-bolster-select.sop-hex-bolster-select .sop-select-option-copy{position:static}
-.sop-select.sop-hex-bolster-select.sop-hex-bolster-select .sop-select-option-copy::before,.sop-select.sop-hex-bolster-select.sop-hex-bolster-select .sop-select-option-copy::after{content:"";position:absolute;pointer-events:none}
-.sop-select.sop-hex-bolster-select.sop-hex-bolster-select .sop-select-option-copy::before{right:0;bottom:0;width:35px;height:21px;border-right:2px solid #738f9f;border-bottom:2px solid #738f9f}
-.sop-select.sop-hex-bolster-select.sop-hex-bolster-select .sop-select-option-copy::after{right:0;bottom:0;width:34px;height:20px;background:linear-gradient(135deg,#aa956f,#e2d3b2 45%,#ae9872);border-top:2px solid #8d7959;clip-path:polygon(0 0,100% 0,100% 100%,18px 100%);transition:transform .25s;transform:translate(2px,2px);z-index:2}
-.sop-select.sop-hex-bolster-select.sop-hex-bolster-select .sop-select-option[aria-selected=true] .sop-select-option-copy::after{transform:translate(-1px,-1px)}
-.sop-select.sop-hex-bolster-select.sop-hex-bolster-select .sop-select-option[data-active=true]{outline-color:#b5cbd9}
-
-
-@media(prefers-reduced-motion:reduce){.sop-select.sop-hex-bolster-select.sop-hex-bolster-select,.sop-select.sop-hex-bolster-select.sop-hex-bolster-select *,.sop-select.sop-hex-bolster-select.sop-hex-bolster-select *::before,.sop-select.sop-hex-bolster-select.sop-hex-bolster-select *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-@media(forced-colors:active){.sop-select.sop-hex-bolster-select.sop-hex-bolster-select{--sel-bg:Canvas;--sel-panel:Canvas;--sel-ink:CanvasText;--sel-muted:CanvasText;--sel-accent:Highlight;--sel-line:ButtonText;--sel-hover:Canvas;color:CanvasText}
-.sop-select.sop-hex-bolster-select.sop-hex-bolster-select .sop-select-caption{color:CanvasText}.sop-select.sop-hex-bolster-select.sop-hex-bolster-select .sop-select-trigger,.sop-select.sop-hex-bolster-select.sop-hex-bolster-select .sop-select-popup{background:Canvas;border:1px solid ButtonText;box-shadow:none}
-.sop-select.sop-hex-bolster-select.sop-hex-bolster-select .sop-select-trigger::before,.sop-select.sop-hex-bolster-select.sop-hex-bolster-select .sop-select-trigger::after,.sop-select.sop-hex-bolster-select.sop-hex-bolster-select .sop-select-popup::before,.sop-select.sop-hex-bolster-select.sop-hex-bolster-select .sop-select-popup::after,.sop-select.sop-hex-bolster-select.sop-hex-bolster-select .sop-select-option::before,.sop-select.sop-hex-bolster-select.sop-hex-bolster-select .sop-select-option::after{display:none!important}
-.sop-select.sop-hex-bolster-select.sop-hex-bolster-select .sop-select-option{background:Canvas;border-color:ButtonText;box-shadow:none}
-.sop-select.sop-hex-bolster-select.sop-hex-bolster-select .sop-select-option[aria-selected=true]{background:Canvas;color:CanvasText;outline:3px double Highlight;outline-offset:-4px}
-.sop-select.sop-hex-bolster-select.sop-hex-bolster-select .sop-select-option[aria-selected=true] :is(.sop-select-option-copy b,.sop-select-option-copy small,.sop-select-icon,.sop-select-check,.sop-select-badge){background:transparent;color:CanvasText}
-.sop-select.sop-hex-bolster-select.sop-hex-bolster-select .sop-select-option[data-active=true]{outline:2px dashed Highlight;outline-offset:-2px}
-.sop-select.sop-hex-bolster-select.sop-hex-bolster-select .sop-select-option-copy,.sop-select.sop-hex-bolster-select.sop-hex-bolster-select .sop-select-check,.sop-select.sop-hex-bolster-select.sop-hex-bolster-select .sop-select-icon{box-shadow:none;background:transparent;border-color:ButtonText}
-.sop-select.sop-hex-bolster-select.sop-hex-bolster-select .sop-select-option[aria-selected=true][data-active=true]{outline:3px double Highlight;outline-offset:-4px}
-.sop-select.sop-hex-bolster-select.sop-hex-bolster-select .sop-select-option-copy::before,.sop-select.sop-hex-bolster-select.sop-hex-bolster-select .sop-select-option-copy::after,.sop-select.sop-hex-bolster-select.sop-hex-bolster-select .sop-select-value::before,.sop-select.sop-hex-bolster-select.sop-hex-bolster-select .sop-select-value::after{display:none!important}
-.sop-select.sop-hex-bolster-select.sop-hex-bolster-select :focus-visible{outline:2px solid Highlight;outline-offset:3px}}
+@import "../../../shared/select-print.css";
+/* 六角形の倍率表示が回転して正面を向く描画設定 */
+.sop-select.sop-hex-bolster-select{--print-time:320ms;--sel-bg:#17191d;--sel-panel:#17191d;--sel-accent:#d4ff61;--sel-muted:#b6b8c4;--sel-ink:#f7f5eb;--sel-radius:14px;--sel-line:color-mix(in srgb,var(--sel-ink) 22%,transparent);--sel-hover:color-mix(in srgb,var(--sel-accent) 8%,var(--sel-bg))}
+.sop-select.sop-hex-bolster-select .sop-select-icon{clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);border:0;background:var(--sel-ink);color:var(--sel-bg);transform:rotate(-12deg);font:bold 14px monospace}
+.sop-select.sop-hex-bolster-select .sop-select-option[data-active=true] .sop-select-icon{transform:rotate(0);background:var(--sel-accent)}
+.sop-select.sop-hex-bolster-select .sop-select-option{border-bottom:1px solid var(--sel-line)}
+@media(prefers-reduced-motion:reduce){.sop-select.sop-hex-bolster-select .sop-select-icon{transition:none}}
+@media(forced-colors:active){.sop-select.sop-hex-bolster-select .sop-select-option[data-active=true]{outline:2px solid Highlight}}

@@ -1,15 +1,15 @@
 import React, {useState} from 'react';
 import FoldedSwatchColor from './FoldedSwatchColor';
 const initial = {
-  "label": "Color study",
-  "defaultValue": "#A5BCE0",
+  "label": "折り返しの色",
+  "defaultValue": "#9948EB",
   "palette": [
-    "#A5BCE0",
-    "#BCACCF",
-    "#E0B494",
-    "#B8CCAE",
-    "#E5DBBF",
-    "#26394B"
+    "#9948EB",
+    "#F571CB",
+    "#F18B89",
+    "#FFBD6B",
+    "#FBF2DF",
+    "#53295B"
   ]
 };
-export default function Example() {const [value,setValue]=useState('#A5BCE0');return <FoldedSwatchColor {...initial} value={value} onValueChange={setValue} />;}
+export default function Example() {const [value,setValue]=useState('#9948EB');return <FoldedSwatchColor {...initial} value={value} onValueChange={setValue} />;}

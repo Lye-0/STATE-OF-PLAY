@@ -1,6 +1,6 @@
 # Ledger Gate Accordion
 
-縦の連続した蝶番から片側だけを開く台帳のゲート。上下の軸受が小さい表紙を保持し、紙の切断面を右へ露出する。濃紺の読む面は静止し、蝶番の扉だけが開いて本文を解放する。
+左の帳簿罫に沿って金額を開示。
 
 ## 内容の差し替え
 Reactではitemsのcontentへ文章・図・フォーム等のReactNodeを渡します。Vanillaでは各.sop-accordion-content内を置き換えます。data-valueは同一個体内で一意にしてください。

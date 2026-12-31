@@ -8,7 +8,7 @@ const config: FoundationConfig = {
   "id": "soft-media-upload",
   "kind": "uploads",
   "variant": "essential",
-  "label": "アイデアの素材を、ここに。",
+  "label": "画像プレビュー",
   "description": "",
   "defaultValue": [],
   "multiple": true,
