@@ -83,35 +83,49 @@ function oval(x,y,w,h,color) {
 }
 // Planted feet stay fixed in world space. The opposite foot mirrors at +2.
 const steps = [
-  [.62,.35,40,17], [1.15,.17,19,7],
-  [1.67,.31,-12,6], [2.25,.29,-22,10], [2.98,.16,-25,12],
+  [.46,.22,23,10], [1.20,.21,33,10],
+  [1.69,.27,-10,6], [2.20,.24,-19,8],
 ];
+
+function leg(t,side,[x,y]) {
+  const u = mod(t+(side === 1 ? 0 : 2),4);
+  let foot = -7, lift = 0;
+  for (const [start, duration, distance, height] of steps) {
+    const f = ease((u-start)/duration);
+    foot += distance*f;
+    lift += height*4*f*(1-f);
+  }
+  // The leading foot is already planted when the trailing heel comes up.
+  // Reach back at the peak of the lean, then tuck in before touching down.
+  const rise = ease((u-2.69)/.22);
+  const fall = ease((u-2.97)/.21);
+  const balance = rise-fall;
+  const tuck = ease((u-2.88)/.18);
+  foot -= 27*fall;
+  const dx = 160+side*foot-x, dy = 251-lift-y;
+  const length = Math.hypot(dx,dy);
+  const slack = 29**2 - length**2/4;
+  const bend = side*Math.sqrt((slack + Math.hypot(slack,32))/2);
+  const axis = Math.atan2(dx,dy);
+  const flex = Math.atan2(bend,length/2);
+  // Blend joint angles so the shin follows the thigh without a knee flip.
+  const thigh = mix(axis+flex,side*(.73-.4*tuck),balance);
+  const shin = mix(axis-flex,side*(1.81+.22*tuck),balance);
+  const bone = mix(Math.hypot(length/2,bend),29,balance);
+  const knee = [x+bone*Math.sin(thigh),y+bone*Math.cos(thigh)];
+  const ankle = [knee[0]+bone*Math.sin(shin),knee[1]+bone*Math.cos(shin)];
+  const pitch = Math.min(balance*1.09+lift*.025, Math.asin(Math.min(1, (251-ankle[1])/8)));
+  const toe = [ankle[0]+side*8*Math.cos(pitch),ankle[1]+8*Math.sin(pitch)];
+  return [knee,ankle,toe];
+}
 function draw(t) {
   ctx.setTransform(3,0,0,3,0,0);
   ctx.fillStyle='#101217';
   ctx.fillRect(0,0,320,320);
   ctx.lineCap=ctx.lineJoin='round';
   const {hip,shoulder,head:[hx,hy],left,right,tip} = pose(t);
-  const [x,y] = hip;
   oval(160,256,89,4,'#1c2028');
-  for (const side of [-1,1]) {
-    // Reach out, plant, then bring the trailing foot in with a quick hop.
-    const u = mod(t+(side===1 ? 0 : 2),4);
-    let foot = -8, lift = 0;
-    for (const [start, duration, distance, height] of steps) {
-      const f = ease((u-start)/duration);
-      foot += distance*f;
-      lift += height*4*f*(1-f);
-    }
-    foot = 160 + side*foot;
-    // Solve the knee from the planted ankle, rather than stretching the shin.
-    const dx = foot-x, dy = 251-lift-y;
-    const length = Math.hypot(dx,dy);
-    const slack = 29**2 - length**2/4;
-    const bend = side*Math.sqrt((slack + Math.hypot(slack,32))/2);
-    const knee = [x+dx/2+bend*dy/length,y+dy/2-bend*dx/length];
-    line([hip,knee,[foot,251-lift],[foot+side*8,251-lift*.78]],6.5);
-  }
+  for (const side of [-1,1]) line([hip,...leg(t,side,hip)],6.5);
   line([hip,shoulder,[hx,hy+9]],7);
   for(const side of [-1,1]) {
     const [bx,by]=side<0?left:right;
