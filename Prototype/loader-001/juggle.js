@@ -26,44 +26,46 @@ function pose(t) {
   const hip = [x,196+sink];
   const shoulder = [x+44*Math.sin(angle),hip[1]-44*Math.cos(angle)];
   const [sx,sy] = shoulder;
-  // A small nod under the incoming ball, independent of the hand positions.
-  const head = [sx+19*Math.sin(angle),sy-26+3*pulse(t,.55,.09)];
+  // The neck moves only with the torso, independent of the toss.
+  const head = [sx+19*Math.sin(angle),sy-26];
   const left = [sx-62+6*pulse(t,.14,.10)+7*tip,
     sy-4-28*tip+9*pulse(t,.71,.095)-16*pulse(t,.19,.10)];
-  const right = [sx+62-5*pulse(t,.28,.12)+7*tip,
-    sy-4+28*tip+9*pulse(t,.88,.09)-21*pulse(t,.32,.105)];
+  const right = [sx+62-5*pulse(t,.25,.12)+7*tip,
+    sy-4+28*tip+9*pulse(t,.88,.09)-21*pulse(t,.29,.105)];
   return {hip,shoulder,head,left,right,tip};
 }
 function arc(a,b,t,lift) {
   return [mix(a[0],b[0],t),mix(a[1],b[1],t)-4*lift*t*(1-t)];
 }
 // Follow one ball for four beats, starting in the screen-left palm.
-const nod = 26-Math.sqrt(26**2-14**2);
+const impact = .30;
+const landing = .45;
+const contactX = Math.sqrt(28**2-6**2);
 function ball(time,id) {
   const t = mod(time-id,4);
   const start = time-t;
   const at = u => pose(start+u);
   const {head,left,right} = pose(time);
-  // At impact the two rims touch directly above the neck. Neither ball
-  // traverses a diameter after contact. The face changes hands at the tap.
   if (t < .15) return left;
-  if (t < .39) {
-    const [x,y] = at(.39).head;
-    return arc(at(.15).left,[x-14,y+nod],(t-.15)/.24,12);
+  // A single curved approach ends exactly on the neck. The outgoing
+  // ball leaves as soon as the incoming one touches its upper left rim.
+  if (t < impact) {
+    const [x,y] = at(impact).head;
+    return arc(at(.15).left,[x-contactX,y-6],(t-.15)/(impact-.15),4);
   }
-  if (t < 1.39) {
-    const settle = ease((t-.39)/.24);
-    const lift = ease((t-1.13)/.26);
-    // Keep the centre on a circular neck pivot as the shoulders catch up.
-    const offset = 14*(settle+lift-1);
-    return [head[0]+offset,head[1]+26-Math.sqrt(26**2-offset**2)];
+  if (t < landing) {
+    const u = (t-impact)/(landing-impact);
+    return [head[0]-contactX*(1-u)*(1-.8*u*u),head[1]-6*(1-u)-15*u*(1-u)];
   }
+  if (t < 1+impact) return head;
   if (t < 1.82) {
-    const [x,y] = at(1.39).head;
-    return arc([x+14,y+nod],at(1.82).right,(t-1.39)/.43,24);
+    const u = (t-1-impact)/(.82-impact);
+    const end = at(1.82);
+    const [,y] = arc(at(1+impact).head,end.right,u,19);
+    return [head[0]+(end.right[0]-end.head[0])*(1-(1-u)**2.32),y];
   }
-  if (t < 2.28) return right;
-  if (t < 3.65) return arc(at(2.28).right,at(3.65).left,(t-2.28)/1.37,100);
+  if (t < 2.25) return right;
+  if (t < 3.65) return arc(at(2.25).right,at(3.65).left,(t-2.25)/1.40,100);
   return left;
 }
 function line(points,width=6,color='#f4f1e9') {
@@ -82,7 +84,7 @@ function oval(x,y,w,h,color) {
 // Planted feet stay fixed in world space. The opposite foot mirrors at +2.
 const steps = [
   [.62,.35,40,17], [1.15,.17,19,7],
-  [1.67,.31,-12,6], [2.28,.29,-22,10], [2.98,.16,-25,12],
+  [1.67,.31,-12,6], [2.25,.29,-22,10], [2.98,.16,-25,12],
 ];
 function draw(t) {
   ctx.setTransform(3,0,0,3,0,0);
@@ -110,11 +112,7 @@ function draw(t) {
     const knee = [x+dx/2+bend*dy/length,y+dy/2-bend*dx/length];
     line([hip,knee,[foot,251-lift],[foot+side*8,251-lift*.78]],6.5);
   }
-  const phase = mod(t-.39+.5)-.5;
-  const reach = 14*(ease((phase+.26)/.26)-ease(phase/.24));
-  // Pivot across the contact point while the old head rolls off.
-  const switchSide = 2*ease((phase+.115)/.23)-1;
-  line([hip,shoulder,[hx-reach*switchSide,hy+nod+6*Math.abs(switchSide)]],7);
+  line([hip,shoulder,[hx,hy+9]],7);
   for(const side of [-1,1]) {
     const [bx,by]=side<0?left:right;
     const palm=by+17;
@@ -127,8 +125,8 @@ function draw(t) {
     oval(bx,by,14,14,colors[id]);
     // Blink at impact and look towards the next catch.
     const age = mod(t-id,4);
-    if(age>.39 && age<1.39) {
-      const blink=ease((age-.39)/.065)*ease((1.39-age)/.065);
+    if(age>landing && age<1+impact) {
+      const blink=ease((age-landing)/.065)*ease((1+impact-age)/.065);
       const gaze=1.7*tip + 1.1*Math.sin(TAU*(age-.55));
       for(const dx of [-4,4]) oval(bx+dx+gaze,by+dx*(bx-shoulder[0])/30,1.5,2.45*blink,'#161821');
     }
