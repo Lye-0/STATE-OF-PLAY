@@ -18,3 +18,13 @@
 .sop-foundation.sop-inset-loader .ff-combo-shell,.sop-foundation.sop-inset-loader .ff-number-face{box-shadow:inset 0 2px 5px #0005;}
 .sop-foundation.sop-inset-loader .ff-orbit{border-style:dashed;border-width:2px;}
 .sop-foundation.sop-inset-loader .ff-orbit:before{display:none;}
+
+/* State detail */
+.sop-foundation.sop-inset-loader[data-foundation]{display:grid;grid-template-columns:32px minmax(0,auto);align-items:center;justify-content:center;gap:8px;background:none;color:inherit;padding:0}
+.sop-foundation.sop-inset-loader .ff-heading,.sop-foundation.sop-inset-loader .ff-description{grid-column:1/-1;margin:0}
+.sop-foundation.sop-inset-loader[data-foundation] .ff-loader-art{width:32px;height:32px;margin:0;color:inherit}
+.sop-foundation.sop-inset-loader[data-foundation] .ff-loader-label{text-align:start}
+.sop-foundation.sop-inset-loader .ff-loader-art .ff-orbit{inset:3px;border:2px solid currentColor;border-right-color:transparent;border-bottom-color:transparent;animation-duration:1.6s}
+.sop-foundation.sop-inset-loader .ff-loader-art .o2{inset:7px;border-left-color:transparent;border-right-color:currentColor;animation-duration:1.1s}
+.sop-foundation.sop-inset-loader .ff-loader-art .o3{display:none}
+.sop-foundation.sop-inset-loader .ff-loader-core{inset:13px;background:currentColor}

@@ -9,9 +9,9 @@ const config = {
   "stiffness": 270,
   "damping": 23,
   "tone": 631,
-  "travel": 44
+  "travel": 39
 };
-/** 二つの円の一方を白い面が選ぶ、短い横幅の切替。 */
+/** 対になった円盤の片側が沈み、反対側の円盤が浮き上がる。 */
 export default function PairedDiscToggle(props: SimpleToggleProps) {
   const {element, checked} = useSimpleToggle(config, props);
   const {checked: _checked, defaultChecked: _initial, onCheckedChange: _change, className = '', ...buttonProps} = props;

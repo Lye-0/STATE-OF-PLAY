@@ -9,9 +9,9 @@ const config = {
   "stiffness": 270,
   "damping": 23,
   "tone": 631,
-  "travel": 44
+  "travel": 39
 };
-/** 固定したOFF／ON表示と移動する選択面で、増減ではなく有効状態を明示する。 */
+/** 切り欠きが移動して、固定した二つの文字のうち選択側を指す。 */
 export default function StatusNotchToggle(props: SimpleToggleProps) {
   const {element, checked} = useSimpleToggle(config, props);
   const {checked: _checked, defaultChecked: _initial, onCheckedChange: _change, className = '', ...buttonProps} = props;

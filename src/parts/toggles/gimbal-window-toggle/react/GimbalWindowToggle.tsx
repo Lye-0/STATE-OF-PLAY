@@ -11,7 +11,7 @@ const config = {
   "tone": 631,
   "travel": 44
 };
-/** 造形を保ち、部品本体に固定位置のON/OFF目盛りを追加。 */
+/** 外環とレンズが異なる軸で開き、細く見えた光が円形に広がる。 */
 export default function GimbalWindowToggle(props: SimpleToggleProps) {
   const {element, checked} = useSimpleToggle(config, props);
   const {checked: _checked, defaultChecked: _initial, onCheckedChange: _change, className = '', ...buttonProps} = props;

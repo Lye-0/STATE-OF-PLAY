@@ -9,9 +9,11 @@ const config = {
   "stiffness": 270,
   "damping": 23,
   "tone": 631,
-  "travel": 44
+  "vertical": true,
+  "reverse": true,
+  "travel": 56
 };
-/** 造形を保ち、部品本体に固定位置のON/OFF目盛りを追加。 */
+/** 覗き窓を上げると水平線と朝日が現れる。真鍮のつまみがシャッターと一緒に移動する。 */
 export default function PeriscopeToggle(props: SimpleToggleProps) {
   const {element, checked} = useSimpleToggle(config, props);
   const {checked: _checked, defaultChecked: _initial, onCheckedChange: _change, className = '', ...buttonProps} = props;

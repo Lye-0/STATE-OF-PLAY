@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "outline-loader",
   "kind": "loaders",
   "variant": "outline",
-  "label": "静かな、制作時間。",
+  "label": "",
   "description": "",
   "defaultValue": null,
   "content": "読み込み中…"

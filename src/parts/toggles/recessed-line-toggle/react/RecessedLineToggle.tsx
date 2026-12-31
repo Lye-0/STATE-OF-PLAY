@@ -9,9 +9,9 @@ const config = {
   "stiffness": 270,
   "damping": 23,
   "tone": 631,
-  "travel": 44
+  "travel": 40
 };
-/** 固定したOFF／ON表示と移動する選択面で、増減ではなく有効状態を明示する。 */
+/** 一本の溝に沿って細い金属のノブが動く。点灯区間と両端の刻印が同じ状態を示す。 */
 export default function RecessedLineToggle(props: SimpleToggleProps) {
   const {element, checked} = useSimpleToggle(config, props);
   const {checked: _checked, defaultChecked: _initial, onCheckedChange: _change, className = '', ...buttonProps} = props;

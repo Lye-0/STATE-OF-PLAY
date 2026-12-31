@@ -1,14 +1,29 @@
-.sop-toggle.sop-paired-disc-toggle{--p:0;position:relative;display:inline-block;flex:none;padding:0;border:0;background:transparent;color:#ebeff4;cursor:pointer;touch-action:pan-y}.sop-toggle.sop-paired-disc-toggle[aria-checked=true]{--p:1}.sop-toggle.sop-paired-disc-toggle .switch-art{position:relative;display:block;width:100%;height:100%;pointer-events:none}.sop-toggle.sop-paired-disc-toggle *{box-sizing:border-box;pointer-events:none}
-/* Paired Disc Toggle — 二つの円の一方を白い面が選ぶ、短い横幅の切替。 */
-.sop-toggle.sop-paired-disc-toggle{width:164px;height:92px;border-radius:18px}.sop-toggle.sop-paired-disc-toggle .x-bed,.sop-toggle.sop-paired-disc-toggle .x-piece,.sop-toggle.sop-paired-disc-toggle .x-sign,.sop-toggle.sop-paired-disc-toggle .x-detail{position:absolute;display:block;transition:transform .6s cubic-bezier(.2,.8,.2,1),background .4s,box-shadow .4s,opacity .4s}.sop-toggle.sop-paired-disc-toggle .x-piece:before,.sop-toggle.sop-paired-disc-toggle .x-piece:after,.sop-toggle.sop-paired-disc-toggle .x-bed:before,.sop-toggle.sop-paired-disc-toggle .x-bed:after{content:"";position:absolute;display:block;pointer-events:none} .sop-toggle.sop-paired-disc-toggle{width:78px;height:38px}.sop-toggle.sop-paired-disc-toggle .x-bed{inset:1px;border:1px solid #8193a9;border-radius:24px;background:radial-gradient(circle at 18px 50%,#43566d 13px,transparent 14px),radial-gradient(circle at 57px 50%,#43566d 13px,transparent 14px)}.sop-toggle.sop-paired-disc-toggle .x-piece{left:5px;top:5px;width:28px;height:28px;background:#e9eff5;border-radius:50%;transform:translateX(calc(var(--p)*39px));box-shadow:0 1px 3px #0005}.sop-toggle.sop-paired-disc-toggle .x-sign{width:2px;height:10px;left:57px;top:14px;background:#e8edf2;opacity:calc(1 - var(--p))}
-.sop-toggle.sop-paired-disc-toggle{max-width:100%}.sop-toggle.sop-paired-disc-toggle,.sop-toggle.sop-paired-disc-toggle *{box-sizing:border-box}.sop-toggle.sop-paired-disc-toggle :is(button,input,textarea,a){min-width:0}
-.sop-toggle.sop-paired-disc-toggle:focus-visible,.sop-toggle.sop-paired-disc-toggle :is(button,input,textarea,a,[tabindex]):focus-visible{outline:2px solid var(--sop-focus,#719ad4);outline-offset:3px}
-@media(prefers-reduced-motion:reduce){.sop-toggle.sop-paired-disc-toggle,.sop-toggle.sop-paired-disc-toggle *,.sop-toggle.sop-paired-disc-toggle::before,.sop-toggle.sop-paired-disc-toggle::after,.sop-toggle.sop-paired-disc-toggle *::before,.sop-toggle.sop-paired-disc-toggle *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-.sop-toggle.sop-paired-disc-toggle[data-sop-paused] *,.sop-toggle.sop-paired-disc-toggle[data-paused=true] *,.sop-toggle.sop-paired-disc-toggle[data-motion-running=false] *,.sop-toggle.sop-paired-disc-toggle[data-wb-paused=true] *{animation-play-state:paused!important}
-@media(forced-colors:active){.sop-toggle.sop-paired-disc-toggle{color:CanvasText;background:Canvas;border:1px solid CanvasText;box-shadow:none}.sop-toggle.sop-paired-disc-toggle :is(button,input,textarea,select,a){color:ButtonText;border-color:ButtonText;box-shadow:none}}
-@media(forced-colors:active){.sop-toggle.sop-paired-disc-toggle::after{content:"OFF";position:absolute;inset:0;display:grid;place-items:center;color:ButtonText;background:Canvas;font:14px system-ui}.sop-toggle.sop-paired-disc-toggle[aria-checked=true]::after{content:"ON"}}
-/* Style review refinement */
-/* 片方の円を白いつまみ、残る位置を細い状態目盛りとして分離。二つの独立ボタンに見える面を撤去。 */
-.sop-toggle.sop-paired-disc-toggle.sop-paired-disc-toggle .x-bed{background:#29394b;border-color:#708297}.sop-toggle.sop-paired-disc-toggle.sop-paired-disc-toggle .x-bed::before{inset:13px 13px auto auto;width:8px;height:8px;border:1px solid #b1beca;border-radius:50%;background:none}.sop-toggle.sop-paired-disc-toggle.sop-paired-disc-toggle .x-bed::after{inset:13px auto auto 15px;width:2px;height:8px;background:#b1beca}.sop-toggle.sop-paired-disc-toggle.sop-paired-disc-toggle .x-sign{display:none}.sop-toggle.sop-paired-disc-toggle.sop-paired-disc-toggle .x-piece{box-shadow:0 1px 2px #0003}
+/* 対になった円盤の片側が沈み、反対側の円盤が浮き上がる。 */
 
-@media(forced-colors:active){.sop-toggle.sop-paired-disc-toggle.sop-paired-disc-toggle{--paper:Canvas;--ink:CanvasText;--muted:CanvasText;--accent:Highlight;--edge:ButtonText;--ff-ink:CanvasText;--ff-muted:CanvasText;--sg-bg:Canvas;--sg-ink:CanvasText;--sg-muted:CanvasText;--sg-a:Highlight;--wb-bg:Canvas;--wb-ink:CanvasText;--wb-muted:CanvasText;--wb-accent:Highlight;color:CanvasText;background:Canvas;border-color:ButtonText;box-shadow:none}.sop-toggle.sop-paired-disc-toggle.sop-paired-disc-toggle :is(button,input,textarea,select,a){color:ButtonText;border-color:ButtonText;box-shadow:none}.sop-toggle.sop-paired-disc-toggle.sop-paired-disc-toggle :is(button,input,textarea,select,a):focus-visible{outline-color:Highlight}.sop-toggle.sop-paired-disc-toggle.sop-paired-disc-toggle :is([aria-current=page],[aria-selected=true],[data-selected=true]){color:HighlightText;background:Highlight;border-color:Highlight}}
+/* State detail */
+.sop-toggle.sop-paired-disc-toggle{--p:0;display:inline-block;position:relative;vertical-align:middle;flex:none;width:82px;height:44px;box-sizing:border-box;border:0;padding:0;background:transparent;color:#ecf2f2;border-radius:10px;cursor:pointer;touch-action:pan-y;user-select:none;-webkit-tap-highlight-color:transparent}
+.sop-toggle.sop-paired-disc-toggle[aria-checked=true]{--p:1}
+.sop-toggle.sop-paired-disc-toggle .switch-art{display:block;position:relative;width:100%;height:100%;pointer-events:none}
+.sop-toggle.sop-paired-disc-toggle .switch-art span,.sop-toggle.sop-paired-disc-toggle .switch-art span::before,.sop-toggle.sop-paired-disc-toggle .switch-art span::after{position:absolute;display:block;box-sizing:border-box;transition:transform .36s cubic-bezier(.22,.78,.2,1),opacity .24s,background-color .25s,box-shadow .28s}
+.sop-toggle.sop-paired-disc-toggle :where(.switch-art span)::before,.sop-toggle.sop-paired-disc-toggle :where(.switch-art span)::after{content:""}
+.sop-toggle.sop-paired-disc-toggle:disabled{cursor:not-allowed;opacity:.5}
+.sop-toggle.sop-paired-disc-toggle:focus-visible{outline:2px solid var(--sop-focus,#98c7f3);outline-offset:4px}
+.sop-toggle.sop-paired-disc-toggle .x-bed{inset:1px 0;border-radius:30px;background:#20282e;box-shadow:inset 0 2px 6px #0007;border:1px solid #586670}
+.sop-toggle.sop-paired-disc-toggle .x-piece,.sop-toggle.sop-paired-disc-toggle .x-detail{left:5px;top:5px;width:34px;height:34px;border-radius:50%;background:#dce6ec;box-shadow:0 3px 5px #0006,inset 0 1px 1px #fff;transform:scale(calc(1 - .3*var(--p)))}
+.sop-toggle.sop-paired-disc-toggle .x-detail{left:43px;transform:scale(calc(.7 + .3*var(--p)));background:#9ed9cb}
+.sop-toggle.sop-paired-disc-toggle .x-piece::before{inset:11px;border:2px solid #233139;border-radius:50%}
+.sop-toggle.sop-paired-disc-toggle .x-detail::before{inset:10px 16px;background:#153e34;border-radius:3px}
+.sop-toggle.sop-paired-disc-toggle[aria-checked=false] .x-detail,.sop-toggle.sop-paired-disc-toggle[aria-checked=true] .x-piece{background:#3b484f;box-shadow:inset 0 2px 4px #0004}
+.sop-toggle.sop-paired-disc-toggle[aria-checked=false] .x-detail::before{background:#c8dadb}
+.sop-toggle.sop-paired-disc-toggle[aria-checked=true] .x-piece::before{border-color:#c8dadb}
+.sop-toggle.sop-paired-disc-toggle:active:not(:disabled) .x-bed{box-shadow:inset 0 0 0 2px #ffffff42}
+.sop-toggle.sop-paired-disc-toggle[data-dragging] *,.sop-toggle.sop-paired-disc-toggle[data-dragging] *::before,.sop-toggle.sop-paired-disc-toggle[data-dragging] *::after{transition:none!important}
+@media(prefers-reduced-motion:reduce){
+.sop-toggle.sop-paired-disc-toggle *,.sop-toggle.sop-paired-disc-toggle *::before,.sop-toggle.sop-paired-disc-toggle *::after{transition:none!important;animation:none!important}
+}
+@media(forced-colors:active){
+.sop-toggle.sop-paired-disc-toggle{border:1px solid ButtonText;background:Canvas;color:ButtonText}
+.sop-toggle.sop-paired-disc-toggle .switch-art{visibility:hidden}
+.sop-toggle.sop-paired-disc-toggle::after{content:"OFF";position:absolute;inset:0;display:grid;place-items:center;color:ButtonText;font:600 12px system-ui}
+.sop-toggle.sop-paired-disc-toggle[aria-checked=true]::after{content:"ON";background:Highlight;color:HighlightText}
+}

@@ -395,3 +395,15 @@
   .sop-foundation[data-foundation=progress] .ff-progress-ring circle{stroke:CanvasText}
   .sop-foundation[data-foundation=progress] .ff-progress-ring .ff-ring-value{stroke:Highlight}
 }
+
+.sop-foundation[data-foundation=loaders][data-motion-running=false] *,
+.sop-foundation[data-foundation=loaders][data-motion-running=false] *::before,
+.sop-foundation[data-foundation=loaders][data-motion-running=false] *::after{animation-play-state:paused!important}
+.sop-foundation[data-foundation=loaders] :is([data-loader-label],[data-ff-label],[data-ff-description]){
+  min-width:0;overflow-wrap:anywhere;text-wrap:pretty;
+}
+.sop-foundation[data-foundation=loaders]:not(.sop-motion-loader){padding:12px;max-width:100%;min-width:0}
+.sop-foundation[data-foundation=loaders] .ff-heading:has([data-ff-label]:empty),
+.sop-foundation[data-foundation=loaders] .ff-eyebrow{display:none}
+.sop-foundation[data-foundation=loaders] .ff-loader-art{margin:6px auto 12px}
+.sop-foundation[data-foundation=loaders] .ff-loader-label{font:12px/1.65 system-ui,sans-serif;letter-spacing:.04em;color:inherit}

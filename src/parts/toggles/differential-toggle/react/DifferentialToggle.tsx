@@ -11,7 +11,7 @@ const config = {
   "tone": 631,
   "travel": 44
 };
-/** 造形を保ち、部品本体に固定位置のON/OFF目盛りを追加。 */
+/** 片方の偏心カムが回ると、もう一方が逆回転して二つの接点が中央で向かい合う。 */
 export default function DifferentialToggle(props: SimpleToggleProps) {
   const {element, checked} = useSimpleToggle(config, props);
   const {checked: _checked, defaultChecked: _initial, onCheckedChange: _change, className = '', ...buttonProps} = props;

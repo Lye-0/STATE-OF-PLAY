@@ -4,7 +4,7 @@ const config: FoundationConfig = {
   "id": "aurora-loader",
   "kind": "loaders",
   "variant": "aurora",
-  "label": "静かな、制作時間。",
+  "label": "",
   "description": "",
   "defaultValue": null,
   "content": "読み込み中…"

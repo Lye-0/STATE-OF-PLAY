@@ -1,3 +1,4 @@
+import {connectLoader} from './loader-motion.ts';
 import {progressRange,progressFraction,progressPercent} from './progress-range.ts';
 import {createCore,heading,syncHeading,q,escape,svg,uniqueId,makeOverlay,prepareHintPanel,type FoundationConfig,type FoundationOptions,type FoundationController} from './core.ts';
 import {createToast} from './notice.ts';
@@ -69,4 +70,4 @@ export function mountProgress(root:HTMLElement,config:FoundationConfig,options:F
  c.sync('initial');return c;
 }
 export function renderLoader(o:FoundationOptions):string {return heading(o)+`<div class="ff-loader-art" aria-hidden="true"><div class="ff-orbit o1"></div><div class="ff-orbit o2"></div><div class="ff-orbit o3"></div><span class="ff-loader-core"></span><div class="ff-loader-bars">${Array.from({length:12},(_,i)=>`<i style="--i:${i}"></i>`).join('')}</div></div><span class="ff-loader-label" role="status" data-loader-label>${escape(o.content??'読み込み中…')}</span>`;}
-export function mountLoader(root:HTMLElement,config:FoundationConfig,options:FoundationOptions={}):FoundationController {const c=createCore(root,config,options);if(!root.querySelector('[data-loader-label]'))root.innerHTML=renderLoader(c.options);c.sync=()=>{syncHeading(c);q(root,'[data-loader-label]').textContent=c.options.content??'読み込み中…';root.setAttribute('aria-busy',String(!c.options.paused));};c.sync('initial');return c;}
+export function mountLoader(root:HTMLElement,config:FoundationConfig,options:FoundationOptions={}):FoundationController {const c=createCore(root,config,options);if(!root.querySelector('[data-loader-label]'))root.innerHTML=renderLoader(c.options);return connectLoader(c);}

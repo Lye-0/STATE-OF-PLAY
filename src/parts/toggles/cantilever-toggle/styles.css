@@ -10,3 +10,12 @@
 @media(forced-colors:active){.sop-toggle.sop-cantilever-toggle::after{content:"OFF";position:absolute;bottom:-20px;left:0;right:0;text-align:center;color:ButtonText;background:Canvas;font:12px system-ui}.sop-toggle.sop-cantilever-toggle[aria-checked=true]::after{content:"ON"}}
 
 .sop-toggle.sop-cantilever-toggle[data-sop-paused] *,.sop-toggle.sop-cantilever-toggle[data-paused=true] *,.sop-toggle.sop-cantilever-toggle[data-wb-paused=true] *{animation-play-state:paused!important;transition:none!important}
+
+/* State detail */
+.sop-toggle.sop-cantilever-toggle .cl-light{right:5px;top:42px;background:#ffb784;opacity:1;transform:translateY(calc(-30px*var(--p)));transition:transform .4s,background-color .28s}
+.sop-toggle.sop-cantilever-toggle[aria-checked=true] .cl-light{background:#b5fcca}
+.sop-toggle.sop-cantilever-toggle .cl-lever b{transition:box-shadow .18s}
+.sop-toggle.sop-cantilever-toggle:hover:not(:disabled) .cl-lever b{box-shadow:inset 0 0 0 1px #defffc99}
+.sop-toggle.sop-cantilever-toggle:active:not(:disabled) .cl-lever b{box-shadow:inset 0 0 7px #0007}
+
+.sop-toggle.sop-cantilever-toggle[data-dragging] *,.sop-toggle.sop-cantilever-toggle[data-dragging] *::before,.sop-toggle.sop-cantilever-toggle[data-dragging] *::after{transition:none!important}

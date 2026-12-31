@@ -9,7 +9,7 @@ const config = {
   "stiffness": 270,
   "damping": 23,
   "tone": 631,
-  "travel": 44
+  "travel": 58
 };
 /** 木の桟をもつ障子が滑り、奥の灯りを開く。 */
 export default function ShojiToggle(props: SimpleToggleProps) {

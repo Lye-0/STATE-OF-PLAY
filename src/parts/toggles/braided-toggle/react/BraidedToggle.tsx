@@ -9,7 +9,7 @@ const config = {
   "stiffness": 270,
   "damping": 23,
   "tone": 631,
-  "travel": 44
+  "travel": 90
 };
 /** 二本の革紐が編み目を変えて、留め具を反対側へ運ぶ。 */
 export default function BraidedToggle(props: SimpleToggleProps) {

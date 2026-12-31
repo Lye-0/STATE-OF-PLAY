@@ -47,7 +47,7 @@ test('calendar motion has no access to grid contents, value ownership or keyboar
 });
 test('new loader artwork has 16 distinct definitions, 8 familiar B designs and paused visibility controls',()=>{
  assert.equal(LOADER_VARIANTS.length,16);assert.equal(new Set(LOADER_VARIANTS.map(v=>loaderArtwork(v))).size,16);
- const code=read('src/shared/foundation/continuum/loader.ts');assert.match(code,/IntersectionObserver/);assert.match(code,/visibilitychange/);assert.match(code,/prefers-reduced-motion/);assert.doesNotMatch(code,/requestAnimationFrame\(|setInterval\(|setTimeout\(/);
+ const code=read('src/shared/foundation/continuum/loader.ts')+read('src/shared/foundation/loader-motion.ts');assert.match(code,/IntersectionObserver/);assert.match(code,/visibilitychange/);assert.match(code,/prefers-reduced-motion/);assert.doesNotMatch(code,/requestAnimationFrame\(|setInterval\(|setTimeout\(/);
  for(const p of added.filter(p=>p.designType==='B'))assert.match(read(p.base+'/styles.css'),/currentColor/);
 });
 test('authored HTML, React runtime and ordinary initialization use the same source renderers',()=>{

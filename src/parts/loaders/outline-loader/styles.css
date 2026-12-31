@@ -20,3 +20,13 @@
 .sop-foundation.sop-outline-loader .ff-orbit.o2{animation-delay:-.2s;opacity:.5;}
 .sop-foundation.sop-outline-loader .ff-orbit.o3{animation-delay:-.4s;opacity:.3;}
 .sop-foundation.sop-outline-loader .ff-orbit:before,.sop-foundation.sop-outline-loader .ff-loader-core{display:none;}
+
+/* State detail */
+.sop-foundation.sop-outline-loader[data-foundation]{display:grid;grid-template-columns:32px minmax(0,auto);align-items:center;justify-content:center;gap:8px;background:none;color:inherit;padding:0}
+.sop-foundation.sop-outline-loader .ff-heading,.sop-foundation.sop-outline-loader .ff-description{grid-column:1/-1;margin:0}
+.sop-foundation.sop-outline-loader[data-foundation] .ff-loader-art{width:32px;height:32px;margin:0;color:inherit}
+.sop-foundation.sop-outline-loader[data-foundation] .ff-loader-label{text-align:start}
+.sop-foundation.sop-outline-loader .ff-loader-art .ff-orbit{inset:5px auto auto 9px;width:15px;height:22px;border:1px solid currentColor;border-radius:1px 4px 4px 1px;background:transparent;transform-origin:left bottom;animation:sop-outline-leaf 2.6s ease-in-out infinite alternate}
+.sop-foundation.sop-outline-loader .ff-loader-art .o2{rotate:-18deg;animation-delay:-.38s}
+.sop-foundation.sop-outline-loader .ff-loader-art .o3{rotate:-36deg;animation-delay:-.76s}
+@keyframes sop-outline-leaf{from{transform:skewY(0)}to{transform:skewY(-20deg) rotate(18deg)}}
