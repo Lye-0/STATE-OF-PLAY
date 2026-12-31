@@ -114,7 +114,11 @@ function leg(t,side,[x,y]) {
   const bone = mix(Math.hypot(length/2,bend),29,balance);
   const knee = [x+bone*Math.sin(thigh),y+bone*Math.cos(thigh)];
   const ankle = [knee[0]+bone*Math.sin(shin),knee[1]+bone*Math.cos(shin)];
-  const pitch = Math.min(balance*1.09+lift*.025, Math.asin(Math.min(1, (251-ankle[1])/8)));
+  // Roll the trailing toe under the shin as the heel clears the floor.
+  // In the air the sole stays nearly perpendicular to the lower leg.
+  const clearance = Math.max(0,251-ankle[1]);
+  const roll = ease(clearance/18);
+  const pitch = mix(lift*.025, side*shin+.15, balance > 0 ? roll : 0);
   const toe = [ankle[0]+side*8*Math.cos(pitch),ankle[1]+8*Math.sin(pitch)];
   return [knee,ankle,toe];
 }
