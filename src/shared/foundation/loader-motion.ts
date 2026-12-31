@@ -1,12 +1,14 @@
 import {q, syncHeading, type Core} from './core.ts';
 
 /** Suspend the existing animations so a returning loader keeps its phase. */
-export function connectLoader(c: Core) {
+export function connectLoader(c: Core, onMotion?: (running:boolean)=>void) {
   const {root}=c;
   const media=matchMedia('(prefers-reduced-motion: reduce)');
   let visible=true;
   const syncMotion=()=>{
-    root.dataset.motionRunning=String(!c.dead && visible && !document.hidden && !c.options.paused && !media.matches);
+    const running=!c.dead && visible && !document.hidden && !c.options.paused && !media.matches;
+    root.dataset.motionRunning=String(running);
+    onMotion?.(running);
   };
   const observer=typeof IntersectionObserver==='undefined' ? null : new IntersectionObserver(entries=>{
     visible=entries[entries.length-1]?.isIntersecting ?? true;

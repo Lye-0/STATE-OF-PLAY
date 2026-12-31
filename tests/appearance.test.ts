@@ -15,14 +15,16 @@ test('hex-looking SVG paint references are preserved while actual paint colors c
  const source:Part={...parts[0],id:'sample',appearance:{fields:[{key:'accent',label:'装飾の色',value:'#ffffff'}],rules:[{selector:'.sop-sample',conditions:[],declarations:[['fill','url(#fff)',false],['color','#fff',false]]}]}};
  const css=appearanceCSS(source,{accent:'#c65eaa'});assert.ok(!css.includes('fill:'));assert.ok(css.includes('color:#c65eaa'));
 });
-test('curation retains 1850 unique parts and all 70 glass designs with valid related links',()=>{
- assert.ok(parts.length>=1850);assert.equal(parts.filter(p=>/^lgc?-/.test(p.id)).length,70);const ids=new Set(parts.map(p=>p.id));assert.equal(ids.size,1850);
+test('curation retains unique parts and all 70 glass designs with valid related links',()=>{
+ assert.ok(parts.length>=1850);assert.equal(parts.filter(p=>/^lgc?-/.test(p.id)).length,70);const ids=new Set(parts.map(p=>p.id));assert.equal(ids.size,parts.length);
  for(const p of parts)for(const id of p.related)assert.ok(ids.has(id),p.id+' -> '+id);
  const dirs=JSON.parse(fs.readFileSync('src/catalog/registry.json','utf8')) as string[];for(const base of dirs)assert.ok(fs.existsSync(base+'/meta.json'));
 });
 test('material-critical A toggles retain their authored palette; every exposed field changes valid instance-scoped CSS',()=>{
  for(const p of parts){if(p.category==='toggles'&&p.designType==='A'&&!/^lg-/.test(p.id))assert.equal(p.appearance,undefined,p.id);
-  if(!p.appearance)continue;assert.ok(p.appearance.fields.length<=2);for(const field of p.appearance.fields){const css=appearanceCSS(p,{[field.key]:'#c65eaa'});assert.ok(css.includes('{'),p.id+' '+field.key);const ast=postcss.parse(css);let count=0;ast.walkRules(rule=>{count++;assert.ok(rule.selector.includes(`.sop-${p.id}`),rule.selector);});assert.ok(count>0,p.id+' '+field.key);}
+  if(!p.appearance)continue;if(p.id==='four-in-flight-loader')assert.deepEqual(p.appearance.fields.map(f=>f.key),['ball1','ball2','ball3','ball4']);
+  else assert.ok(p.appearance.fields.length<=2);
+  for(const field of p.appearance.fields){const css=appearanceCSS(p,{[field.key]:'#c65eaa'});assert.ok(css.includes('{'),p.id+' '+field.key);const ast=postcss.parse(css);let count=0;ast.walkRules(rule=>{count++;assert.ok(rule.selector.includes(`.sop-${p.id}`),rule.selector);});assert.ok(count>0,p.id+' '+field.key);}
  }
 });
 test('adjusted preview, source, prompt and ZIP agree in every format and layout without mutating the catalogue',()=>{

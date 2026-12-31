@@ -4,14 +4,28 @@ import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
 import {createServer} from 'vite';
 import {ROOT,buildCatalog,FORMATS} from '../scripts/catalog.ts';
+import {withAppearance} from '../src/catalog/appearance.ts';
 import {getDelivery,buildPrompt,packageContents} from '../src/catalog/delivery.ts';
 import {readBrowserIndex} from '../scripts/vite-catalog.ts';
 
 const index=readBrowserIndex().index;
 assert.equal(index.length,libraryCount());
 assert.deepEqual(index.filter(p=>p.category==='loaders').map(p=>p.id).sort(),currentParts().filter(p=>p.category==='loaders').map(p=>p.id).sort());
-assert.equal(index.filter(p=>p.category==='loaders').length,52);
+assert.equal(index.filter(p=>p.category==='loaders').length,53);
 assert.ok(!index.some(p=>p.id==='paper-loader'));
+const juggler='four-in-flight-loader';
+const [loader]=buildCatalog(ROOT,[juggler]).parts;
+assert.equal(loader.designType,'A');
+const palette={ball1:'#ff0000',ball2:'#00ff00',ball3:'#0000ff',ball4:'#ffffff'};
+const adjusted=withAppearance(loader,palette);
+for(const format of FORMATS)for(const layout of ['portable','original'] as const){
+ const files=packageContents(adjusted,format,layout);
+ const css=getDelivery(adjusted,format,layout).stylesheet;
+ for(const [key,value] of Object.entries(palette)){
+  for(const name of [css,'preview/styles.css'])assert.ok(files.find(f=>f.name===name)?.code.includes(`--${key}:${value};`));
+  assert.ok(buildPrompt(adjusted,format,layout,false).includes(value));
+ }
+}
 const squareIds=['nixie-loader','amber-gyre-loader','ceramic-loader'];
 const {parts}=buildCatalog(ROOT,[...squareIds,'mint-orrery-loader']);
 assert.equal(parts.length,4);
@@ -46,6 +60,28 @@ try {
  assert.equal(await page.locator('[data-part]').count(),await galleryCount(page));
  assert.equal(await page.locator('[data-part="paper-loader"]').count(),0);
  assert.equal(await page.locator('#library-total').innerText(),String(libraryCount()));
+ assert.equal(await page.locator('[data-part]').first().getAttribute('data-part'),juggler);
+ const fills=(selector:string)=>page.locator(selector+' svg circle').evaluateAll(nodes=>nodes.map(n=>getComputedStyle(n).fill));
+ const original=await fills('.object-card .sop-'+juggler);
+ assert.equal(original.length,4);
+ await page.locator(`[data-open="${juggler}"]`).click();
+ const dialog=page.locator('#part-details');
+ const preview='#part-details .preview-stage .sop-'+juggler;
+ await dialog.locator('[data-demo-loader]').click();
+ const expected=[...original];
+ for(const [i,color] of Object.values(palette).entries()){
+  const field=dialog.locator('.appearance-color').nth(i);
+  await field.locator('.appearance-trigger').click();
+  await field.locator('[data-hex]').fill(color);
+  await field.locator('[data-picker-close]').click();
+  expected[i]=['rgb(255, 0, 0)','rgb(0, 255, 0)','rgb(0, 0, 255)','rgb(255, 255, 255)'][i];
+  assert.deepEqual(await fills(preview),expected);
+ }
+ assert.deepEqual(await fills('.object-card .sop-'+juggler),original);
+ await dialog.locator('.appearance-reset').click();
+ assert.deepEqual(await fills(preview),original);
+ await dialog.locator('.close-detail').click();
+ console.log('PASS Four in Flight: first A, four independent colors, reset, gallery isolation and exports');
  for(const [id,radius] of [['mint-orrery-loader','50%'],['amber-gyre-loader','6px']] as const){
   const root=page.locator('[data-part="'+id+'"] .sop-'+id);
   await root.scrollIntoViewIfNeeded();

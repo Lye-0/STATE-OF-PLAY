@@ -3,6 +3,14 @@ import {parseColor,hexColor,appearanceCSS,type AppearanceProfile,type Appearance
 import type {Part} from '../src/catalog/types.ts';
 const paint=/^(--|color$|background|border|outline|fill$|stroke$|box-shadow$|text-decoration|caret-color|accent-color)/;
 export function appearanceProfile(meta:Pick<Part,'id'|'category'|'designType'|'material'>,css:string,own:string,allIds:Set<string>):AppearanceProfile|undefined {
+ if(meta.id==='four-in-flight-loader'){
+  const fields:AppearanceProfile['fields']=[];
+  postcss.parse(own).walkDecls(/^--ball[1-4]$/,decl=>{
+   const key=decl.prop.slice(2) as 'ball1'|'ball2'|'ball3'|'ball4';
+   fields.push({key,label:'ボール '+key.slice(-1),value:decl.value});
+  });
+  return {fields,rules:[]};
+ }
  const glass=/^lgc?-/.test(meta.id);
  // These curated legacy loaders share their geometry across removed color variants.
  // Their names describe a palette, not a color-dependent mechanism.

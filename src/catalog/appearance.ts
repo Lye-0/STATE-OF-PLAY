@@ -1,5 +1,5 @@
 import type {Part,Format,SourceFile} from './types.ts';
-export type ColorRole='accent'|'surface';
+export type ColorRole='accent'|'surface'|`ball${1|2|3|4}`;
 export interface AppearanceField {key:ColorRole;label:string;value:string;}
 export interface AppearanceRule {selector:string;conditions:string[];declarations:[string,string,boolean][];}
 export interface AppearanceProfile {fields:AppearanceField[];rules:AppearanceRule[];accentIsSurface?:boolean;}
@@ -24,6 +24,12 @@ export function appearanceCSS(source:Part,colors:AppearanceColors,scope=''):stri
  const fields=new Map(profile.fields.map(f=>[f.key,f]));
  const normalized=Object.fromEntries(Object.entries(colors).filter(([key,v])=>fields.has(key as ColorRole)&&/^#[\da-f]{6}$/i.test(v!)).map(([key,v])=>[key,v!.toLowerCase()])) as AppearanceColors;
  const changed=(key:ColorRole)=>normalized[key]&&normalized[key]!==fields.get(key)?.value.toLowerCase();
+ // Direct per-object colors do not participate in palette transformations.
+ const balls=profile.fields.filter(f=>/^ball[1-4]$/.test(f.key)&&changed(f.key));
+ if(balls.length){
+  const declarations=balls.map(f=>`--${f.key}:${normalized[f.key]};`).join('');
+  return `\n/* Detail appearance: ${JSON.stringify(normalized)} */\n@media (forced-colors: none){${scope}.sop-${source.id}{${declarations}}}\n`;
+ }
  if(!changed('accent')&&!changed('surface'))return '';
  const accent=fields.get('accent'),surface=fields.get('surface');
  const a0=accent?hsl(parseColor(accent.value)!.rgb):undefined,a1=changed('accent')?hsl(parseColor(normalized.accent!)!.rgb):undefined;

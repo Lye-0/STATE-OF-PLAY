@@ -29,7 +29,7 @@ try {
     if(file.type==='chunk'&&file.isEntry)await page.addScriptTag({content:file.code});
   }
   assert.equal(parts.filter(p=>p.category==='toggles').length,50);
-  assert.equal(parts.filter(p=>p.category==='loaders').length,52);
+  assert.equal(parts.filter(p=>p.category==='loaders').length,53);
   await page.setViewportSize({width:320,height:620});
   for(const [index,part] of parts.entries()){
     const {id,html,category}=part;
@@ -106,7 +106,16 @@ try {
       check(await running()===0,'pause');
       await root.evaluate(()=> (window as any).api.setPaused(false));
       await page.waitForFunction(()=>document.querySelector('[data-motion-running=true]'));
-      check(await running()>0,'resume');
+      if(id==='four-in-flight-loader'){
+        const position=()=>root.locator('circle').first().getAttribute('transform');
+        const start=await position();
+        await page.waitForFunction(initial=>document.querySelector('main circle')?.getAttribute('transform')!==initial,start);
+        await root.evaluate(()=> (window as any).api.setPaused(true));
+        const paused=await position();
+        await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+        check(await position()===paused,'paused ball');
+        await root.evaluate(()=> (window as any).api.setPaused(false));
+      }else check(await running()>0,'resume');
       check(await root.evaluate(e=>{
         const stage=e.querySelector('.ct-loader-stage')?.getBoundingClientRect();
         if(!stage)return true;
@@ -132,5 +141,5 @@ try {
   }
   console.log(errors);
   assert.deepEqual(errors,[]);
-  console.log('PASS 50 toggles and 52 loaders');
+  console.log('PASS 50 toggles and 53 loaders');
 }finally{await browser.close()}
