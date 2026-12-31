@@ -21,6 +21,7 @@ fs.writeFileSync(input, parts.map((part,i) => {
     }`;
 }).join('\n'));
 const bundle = await build({configFile:false,logLevel:'error',build:{write:false,rollupOptions:{input}}});
+assert.ok('output' in bundle, 'Expected a single fixture bundle');
 const browser = await chromium.launch({executablePath:process.env.CHROMIUM_PATH || undefined});
 try {
   const page = await browser.newPage({reducedMotion:'reduce'});
@@ -28,7 +29,7 @@ try {
   page.on('pageerror', error => errors.push(error.message));
   await page.setContent('<!doctype html><style>body{margin:0}article{padding:12px;display:grid;justify-items:center}article[hidden]{display:none}</style><body>');
   for (const file of bundle.output) {
-    if(file.fileName.endsWith('.css')) await page.addStyleTag({content:String(file.source)});
+    if(file.type==='asset' && file.fileName.endsWith('.css')) await page.addStyleTag({content:String(file.source)});
     if(file.type==='chunk' && file.isEntry) await page.addScriptTag({content:file.code});
   }
   assert.equal(await page.locator('article').count(),parts.length);

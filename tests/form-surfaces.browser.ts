@@ -23,6 +23,7 @@ fs.writeFileSync(input, parts.map((part,i) => {
     }`;
 }).join('\n'));
 const bundle = await build({configFile:false,logLevel:'error',build:{write:false,rollupOptions:{input}}});
+assert.ok('output' in bundle, 'Expected a single fixture bundle');
 const browser = await chromium.launch({executablePath:process.env.CHROMIUM_PATH || undefined});
 try {
   const page = await browser.newPage({reducedMotion:'reduce',hasTouch:true});
@@ -30,7 +31,7 @@ try {
   page.on('pageerror', error => errors.push(error.message));
   await page.setContent('<!doctype html><style>body{margin:0}article{padding:12px;display:grid;justify-items:center}article:has(.sop-scroll-area){grid-template-columns:minmax(0,1fr)}article[hidden]{display:none}</style><body>');
   for (const file of bundle.output) {
-    if(file.fileName.endsWith('.css')) await page.addStyleTag({content:String(file.source)});
+    if(file.type==='asset' && file.fileName.endsWith('.css')) await page.addStyleTag({content:String(file.source)});
     if(file.type==='chunk' && file.isEntry) await page.addScriptTag({content:file.code});
   }
   assert.equal(await page.locator('article').count(),parts.length);
@@ -38,7 +39,7 @@ try {
   await page.evaluate(()=>document.querySelectorAll('article').forEach(e=>e.hidden=true));
   for(const [i,id] of parts.entries()){
     const host=page.locator('article').nth(i);
-    await host.evaluate(e=>e.hidden=false);
+    await host.evaluate(e=>e.removeAttribute('hidden'));
     const overflow=await host.evaluate(e=>e.scrollWidth-e.clientWidth);
     assert.ok(overflow<=1,id+' exceeds its host by '+overflow);
     if(id.startsWith('buttons/') || id.startsWith('links/')){
@@ -58,10 +59,16 @@ try {
         const busy=(value:boolean)=>host.evaluate((node,loading)=>{
           (node as HTMLElement & {api:{setLoading(value:boolean):void}}).api.setLoading(loading);
         },value);
-        const size=()=>action.evaluate(el=>[el.offsetWidth,el.offsetHeight]);
+        const size=()=>action.evaluate(el=>{
+          if(!(el instanceof HTMLButtonElement)) throw new Error('Expected a button');
+          return [el.offsetWidth,el.offsetHeight];
+        });
         const initial=await size();
         await busy(true);
-        await action.evaluate(el=>el.click());
+        await action.evaluate(el=>{
+          if(!(el instanceof HTMLButtonElement)) throw new Error('Expected a button');
+          el.click();
+        });
         assert.equal(await action.getAttribute('data-activations'),'2',id);
         assert.deepEqual(await size(),initial,id+' loading');
         await busy(false);
@@ -153,7 +160,7 @@ try {
       await dialog.waitFor({state:'hidden'});
       assert.ok(await trigger.evaluate(el=>document.activeElement===el),id+' focus');
     }
-    await host.evaluate(e=>e.hidden=true);
+    await host.evaluate(e=>e.setAttribute('hidden',''));
   }
   assert.deepEqual(errors,[]);
   console.log('PASS',parts.length,'action, link, form, dialog and scrollbar demos at 320px');
