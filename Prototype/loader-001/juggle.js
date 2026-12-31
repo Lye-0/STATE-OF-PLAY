@@ -109,13 +109,15 @@ function leg(t,side,[x,y]) {
   const axis = Math.atan2(dx,dy);
   const flex = Math.atan2(bend,length/2);
   // Blend joint angles so the shin follows the thigh without a knee flip.
-  const thigh = mix(axis+flex,side*(1.65-.28*tuck),balance);
-  const shin = mix(axis-flex,-side*(.18+.23*tuck),balance);
+  const thigh = mix(axis+flex,side*(1.28-.24*tuck),balance);
+  const shin = mix(axis-flex,side*(.64-.18*tuck),balance);
   const bone = mix(Math.hypot(length/2,bend),29,balance);
   const knee = [x+bone*Math.sin(thigh),y+bone*Math.cos(thigh)];
-  const ankle = [knee[0]+bone*Math.sin(shin),knee[1]+bone*Math.cos(shin)];
-  // Let the toes hang slightly below the heel, still pointing outwards.
-  const pitch = lift*.025 + balance*(.48-.18*tuck);
+  // The knee turns toward the viewer, foreshortening the shin.
+  const projectedShin = bone*(1-.28*balance);
+  const ankle = [knee[0]+projectedShin*Math.sin(shin),knee[1]+projectedShin*Math.cos(shin)];
+  // Angle the toes down as the leg swings out, still pointing outwards.
+  const pitch = lift*.025 + balance*(.18+.06*tuck);
   const toe = [ankle[0]+side*8*Math.cos(pitch),ankle[1]+8*Math.sin(pitch)];
   return [knee,ankle,toe];
 }
