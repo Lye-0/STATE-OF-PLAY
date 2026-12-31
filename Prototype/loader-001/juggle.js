@@ -96,7 +96,7 @@ function leg(t,side,[x,y]) {
     lift += height*4*f*(1-f);
   }
   // The leading foot is already planted when the trailing heel comes up.
-  // Reach back at the peak of the lean, then tuck in before touching down.
+  // Lift the knee out to counterbalance the lean, then fold it back in.
   const rise = ease((u-2.69)/.22);
   const fall = ease((u-2.97)/.21);
   const balance = rise-fall;
@@ -109,16 +109,13 @@ function leg(t,side,[x,y]) {
   const axis = Math.atan2(dx,dy);
   const flex = Math.atan2(bend,length/2);
   // Blend joint angles so the shin follows the thigh without a knee flip.
-  const thigh = mix(axis+flex,side*(.73-.4*tuck),balance);
-  const shin = mix(axis-flex,side*(1.81+.22*tuck),balance);
+  const thigh = mix(axis+flex,side*(1.65-.28*tuck),balance);
+  const shin = mix(axis-flex,-side*(.18+.23*tuck),balance);
   const bone = mix(Math.hypot(length/2,bend),29,balance);
   const knee = [x+bone*Math.sin(thigh),y+bone*Math.cos(thigh)];
   const ankle = [knee[0]+bone*Math.sin(shin),knee[1]+bone*Math.cos(shin)];
-  // Roll the trailing toe under the shin as the heel clears the floor.
-  // In the air the sole stays nearly perpendicular to the lower leg.
-  const clearance = Math.max(0,251-ankle[1]);
-  const roll = ease(clearance/18);
-  const pitch = mix(lift*.025, side*shin+.15, balance > 0 ? roll : 0);
+  // Let the toes hang slightly below the heel, still pointing outwards.
+  const pitch = lift*.025 + balance*(.48-.18*tuck);
   const toe = [ankle[0]+side*8*Math.cos(pitch),ankle[1]+8*Math.sin(pitch)];
   return [knee,ankle,toe];
 }
