@@ -1,3 +1,4 @@
+import postcss from 'postcss';
 import {historicalBases} from './historical-catalog.ts';
 /** Art-direction regression checks. No test-only dependencies or visual replacements. */
 import assert from 'node:assert/strict';
@@ -29,11 +30,13 @@ test('B skins and loaders do not depend on the expressive construction or materi
 });
 test('comma-separated selectors cannot escape their own foundation instance',()=>{
  for(const p of parts.filter(p=>p.foundation)){
-  const css=read(p.base+'/styles.css').replace(/\/\*[\s\S]*?\*\//g,'').replace(/@import[^;]*;/g,'');
-  for(const match of css.matchAll(/(?:^|[{}])\s*([^{}]+)\{/g)){
-   const selector=match[1].trim();if(selector.startsWith('@')||/^(?:from|to|[\d.%\s,]+)$/.test(selector))continue;
-   for(const branch of splitSelectors(selector))assert.ok(branch.startsWith('.sop-foundation'),`${p.id}: leaked selector ${branch}`);
-  }
+  postcss.parse(read(p.base+'/styles.css')).walkRules(rule=>{
+   // Nested selectors inherit the enclosing skin. Validate its outer branches once.
+   for(let parent:postcss.Node|undefined=rule.parent;parent;parent=parent.parent){
+    if(parent.type==='rule'||(parent.type==='atrule'&&(parent as postcss.AtRule).name.endsWith('keyframes')))return;
+   }
+   for(const branch of splitSelectors(rule.selector))assert.ok(branch.startsWith('.sop-foundation'),`${p.id}: leaked selector ${branch}`);
+  });
  }
 });
 test('all material families specify shape, light, relief and motion reduction, not only colors',()=>{

@@ -194,5 +194,13 @@ export function createContextMenu(root:HTMLElement,provided:ContextOptions={},la
  document.addEventListener('scroll',e=>{if(!isOpen||!anchor||panel.contains(e.target as Node))return;const r=target.getBoundingClientRect();if(Math.abs(r.left-anchor.left)>.5||Math.abs(r.top-anchor.top)>.5)close(false);},{signal:life.signal,capture:true});
  life.cleanup(()=>close(false));render();
  return {getState:state,open:()=>openAt(),close:()=>{if(!life.dead)close();},reset(){if(life.dead)return;close();query='';checked={};seedChecked(items);lastAction=null;error='';render();},setPaused:life.setPaused,destroy:life.destroy,
- update(next){if(life.dead)return;const rebuild=next.items!==undefined&&next.items!==options.items;const targetChanged='targetElement' in next&&next.targetElement!==options.targetElement;options={...options,...next};if(targetChanged){close(false);bindTarget();}if(rebuild){const oldPath=trail.map(item=>item.id);items=unique(next.items!);trail=[];let entries=items;for(const id of oldPath){const parent=entries.find(item=>item.id===id);if(!parent?.children?.length||parent.disabled)break;trail.push(parent);entries=unique(parent.children);}seedChecked(items);}if(next.checked)checked={...next.checked};if(options.disabled)close();render();}};
+ update(next){if(life.dead)return;const rebuild=next.items!==undefined&&next.items!==options.items;const targetChanged='targetElement' in next&&next.targetElement!==options.targetElement;options={...options,...next};if(targetChanged){close(false);bindTarget();}if(rebuild){const oldPath=trail.map(item=>item.id);items=unique(next.items!);trail=[];let entries=items;for(const id of oldPath){const parent=entries.find(item=>item.id===id);if(!parent?.children?.length||parent.disabled)break;trail.push(parent);entries=unique(parent.children);}seedChecked(items);}if(next.checked)checked={...next.checked};if(options.disabled)close();render();
+  // Updating the target label can reflow the page and clamp its scroll offset.
+  if(isOpen&&anchor){
+   const r=target.getBoundingClientRect(),dy=r.top-anchor.top;
+   point={left:point.left+r.left-anchor.left,top:point.top+dy,bottom:point.bottom+dy,width:r.width};
+   anchor={left:r.left,top:r.top};
+   position();
+  }
+ }};
 }

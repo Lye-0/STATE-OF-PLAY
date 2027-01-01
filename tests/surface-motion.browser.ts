@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
 import {createServer} from 'vite';
 import {ROOT} from '../scripts/catalog.ts';
+import {hoverReturn} from './hover-return.ts';
 import {selectCategory} from './gallery-ready.ts';
 import {requireLocalServerUrl} from './vite-url.ts';
 
@@ -45,18 +46,20 @@ try{
   await page.mouse.move(rect.x+rect.width*.82,rect.y+rect.height*.25);
   await page.waitForTimeout(550);
   const hovered=Number.parseFloat(await surface.evaluate(element=>element.style.getPropertyValue('--sop-x')));
-  await page.mouse.move(rect.x-50,rect.y-50);
-  await page.waitForFunction(({part,start})=>{
+  await page.mouse.move(0,0);
+  const returnFrame=await page.waitForFunction(({part,start})=>{
    const element=document.querySelector<HTMLElement>(`[data-part="${part}"] .sop-surface`);
    const value=Number.parseFloat(element?.style.getPropertyValue('--sop-x')??'');
-   return value>55&&value<start-.25;
+   return value>55&&value<start-.25?value:false;
   },{part:id,start:hovered},{timeout:2500});
-  const returning=Number.parseFloat(await surface.evaluate(element=>element.style.getPropertyValue('--sop-x')));
-  await page.waitForTimeout(1500);
-  const resting=Number.parseFloat(await surface.evaluate(element=>element.style.getPropertyValue('--sop-x')));
+  const returning=await returnFrame.jsonValue();
+  await returnFrame.dispose();
   assert.ok(hovered>65,`${id}: pointer light follows hover`);
-  assert.ok(returning>52&&returning<hovered,`${id}: pointer light eases out instead of snapping (${hovered} -> ${returning})`);
-  assert.ok(Math.abs(resting-50)<1,`${id}: pointer light settles at rest`);
+  assert.ok(typeof returning==='number'&&returning>52&&returning<hovered,`${id}: pointer light eases out instead of snapping (${hovered} -> ${returning})`);
+  await page.waitForFunction(part=>{
+   const element=document.querySelector<HTMLElement>(`[data-part="${part}"] .sop-surface`);
+   return Math.abs(Number.parseFloat(element?.style.getPropertyValue('--sop-x')??'')-50)<1;
+  },id,{timeout:5000});
  }
  const frost=page.locator('[data-part="frosted-glass"]');
  assert.equal(await frost.locator('.stage-glow').evaluate(element=>getComputedStyle(element).display),'none');
@@ -71,9 +74,17 @@ try{
  await page.emulateMedia({reducedMotion:'no-preference'});await selectCategory(page,'links');
  for(const id of ['dipped-label-link','scored-edge-link']){
   const link=page.locator(`[data-part="${id}"] .sop-link`);await page.mouse.move(1,1);await link.scrollIntoViewIfNeeded();
-  const read=()=>link.evaluate((element,id)=>{const css=getComputedStyle(element);return id==='dipped-label-link'?Number.parseFloat(css.backgroundPositionX):Number(css.borderBottomColor.match(/[\d.]+/g)?.[0]);},id);
-  const rest=await read(),box=await link.boundingBox();assert.ok(box);await page.mouse.move(box.x+box.width/2,box.y+box.height/2);await page.waitForTimeout(700);const held=await read();assert.ok(held>rest+1,id+' hover changes decoration');
-  await page.mouse.move(box.x-20,box.y-20);await page.waitForTimeout(90);const moving=await read();assert.ok(moving>rest+.1&&moving<held-.1,id+' returns gradually');await page.waitForTimeout(700);assert.ok(Math.abs(await read()-rest)<.1,id+' settles');
+  const art=link.locator('.sop-link-art'),pseudo='::before';
+  const property=id==='dipped-label-link'?'rotate':'scale';
+  const destination=property==='rotate'?'-8deg':'1.75';
+  const rest=await art.evaluate((element,property)=>getComputedStyle(element,'::before').getPropertyValue(property),property);
+  const box=await link.boundingBox();assert.ok(box);
+  await page.mouse.move(box.x+box.width/2,box.y+box.height/2);
+  await page.waitForFunction(({id,property,destination})=>{
+   const art=document.querySelector(`[data-part="${id}"] .sop-link-art`);
+   return art&&getComputedStyle(art,'::before').getPropertyValue(property)===destination;
+  },{id,property,destination});
+  await hoverReturn(page,art,property,rest,destination,{name:id,pseudo});
  }
  assert.deepEqual(errors,[]);
  console.log('Surface motion browser checks: authored entry angles, CSS pattern entry/return, eight gradual pointer returns, two gradual link returns, contained frost light, reduced motion.');

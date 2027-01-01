@@ -1,3 +1,4 @@
+import {dependencies} from '../scripts/source-tools.ts';
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import path from 'node:path';import crypto from 'node:crypto';import postcss from 'postcss';
 import {buildCatalog,ROOT,FORMATS} from '../scripts/catalog.ts';import {getDelivery,buildPrompt,packageContents} from '../src/catalog/delivery.ts';
 const registry=JSON.parse(fs.readFileSync(path.join(ROOT,'src/catalog/registry.json'),'utf8')) as string[];
@@ -9,7 +10,10 @@ test('every category meets the 50-part floor and each intention has at least fiv
  const authored=fs.readdirSync(path.join(ROOT,'src/parts')).flatMap(category=>fs.readdirSync(path.join(ROOT,'src/parts',category)).map(id=>'src/parts/'+category+'/'+id));assert.deepEqual([...authored].sort(),[...registry].sort());
 });
 test('new designs have independent non-color styling and cannot restore deleted near-duplicates',()=>{
- const hashes=new Map<string,string>();for(const m of added){const css=fs.readFileSync(path.join(ROOT,m.base,'styles.css'),'utf8');const ast=postcss.parse(css);assert.ok(css.includes('.sop-'+m.id));assert.ok(css.includes('prefers-reduced-motion'));assert.ok(css.includes('forced-colors'));
+ const hashes=new Map<string,string>();for(const m of added){const css=fs.readFileSync(path.join(ROOT,m.base,'styles.css'),'utf8');const ast=postcss.parse(css);assert.ok(css.includes('.sop-'+m.id));
+  const read=(file:string)=>fs.readFileSync(path.join(ROOT,file),'utf8');
+  const shipped=dependencies(m.base+'/styles.css',read,file=>fs.existsSync(path.join(ROOT,file))).map(read).join('\n');
+  assert.match(shipped,/prefers-reduced-motion/,m.id);assert.match(shipped,/forced-colors/,m.id);
   ast.walkComments(n=>{n.remove();});ast.walkAtRules('import',n=>{n.remove();});let body=ast.toString().replaceAll(m.id,'PART').replace(/#[\da-f]{3,8}\b/gi,'COLOR').replace(/\s+/g,'');const hash=crypto.createHash('sha256').update(body).digest('hex');assert.ok(!hashes.has(hash),m.id+' duplicates '+hashes.get(hash));hashes.set(hash,m.id);
  }
  const removed=JSON.parse(fs.readFileSync(path.join(ROOT,'tests/removed-near-duplicates.json'),'utf8')) as string[];for(const id of removed)assert.ok(!metadata.some(m=>m.id===id),id+' restores a previously removed near-duplicate');

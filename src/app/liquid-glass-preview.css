@@ -79,3 +79,11 @@
 .lg-demo-scene::after{opacity:.55;}
 
 .lg-demo-host[data-lg-scene="paper"] .surface-sample h3 em{color:#31566d}.lg-demo-host[data-lg-scene="paper"] :is(.wb-demo-feedback,.popup-demo-feedback){color:#354f61;}
+
+@media (max-width:380px) {
+  .object-card.glass-series[data-part^="lgc-checkboxes-"] .stage-mount>.sop-check,
+  .part-details .checkbox-preview[data-preview-part^="lgc-checkboxes-"] .preview-stage>.sop-check {
+    --cb-pad:8px;
+    gap:8px;
+  }
+}

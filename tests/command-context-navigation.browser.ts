@@ -174,66 +174,45 @@ try {
     if(pausedPhase!==null)assert.ok(Math.abs(pausedPhase-3750)<1,'paused rerender keeps exact phase');
     cases.push(`loop continuity/pause ${index}`);
   }
-  await mount(8);await page.evaluate(()=>(window as any).api.open());
-  // The continuous material now belongs to the three real ribbon batches.
-  // A root-held inherited phase would invalidate the entire menu on every frame.
-  const ribbons=await page.evaluate(async()=>{
-    await new Promise(requestAnimationFrame);await new Promise(requestAnimationFrame);
-    const nodes=[...document.querySelectorAll('.wb-context-items[data-wb-compact=true]>.wb-context-batch')];
-    if(document.querySelector('.sop-wb')!.getAnimations().some(a=>a.effect?.getTiming().iterations===Infinity))throw Error('The ribbon phase must not tick an inherited root variable');
-    const pick=(node:Element)=>node.getAnimations().find(a=>(a as CSSAnimation).animationName==='c3-ribbon-roll'&&a.effect?.getTiming().iterations===Infinity);
-    const before=nodes.map(node=>({node,a:pick(node)}));
-    if(before.length!==3||before.some(r=>!r.a))throw Error('Expected the three actual ribbon animations');
-    const times=before.map(r=>Number(r.a!.currentTime)),at=performance.now();
-    (window as any).api.update({label:'Retained ribbons'});
-    const after=[...document.querySelectorAll('.wb-context-items[data-wb-compact=true]>.wb-context-batch')];
-    (window as any).ribbonPhases=before;
-    return before.map((r,i)=>({sameNode:r.node===after[i],sameAnimation:r.a===pick(after[i]),delta:Number(r.a!.currentTime)-times[i],elapsed:performance.now()-at,state:r.a!.playState}));
-  });
-  assert.equal(ribbons.length,3);
-  assert.ok(ribbons.some(r=>r.state==='running'),'real ribbons must move before pausing');
-  for(const ribbon of ribbons){
-    assert.ok(ribbon.sameNode&&ribbon.sameAnimation,'content updates retain the real ribbon node and timeline');
-    assert.ok(ribbon.delta>=-1&&ribbon.delta<=ribbon.elapsed+80,'real ribbon phase survives content rerender: '+JSON.stringify(ribbon));
-  }
-  await page.evaluate(()=>(window as any).api.setPaused(true));
-  const held=await page.evaluate(async()=>{
-    const phases=(window as any).ribbonPhases as {node:Element;a:Animation}[];
-    // Flush the CSS pause request before awaiting its actual animation readiness.
-    phases.forEach(r=>r.node.getAnimations());
-    await Promise.all(phases.map(r=>r.a.ready));
-    return phases.map(r=>({time:Number(r.a.currentTime),state:r.a.playState}));
-  });
-  assert.ok(held.every(r=>r.state==='paused'),'all real ribbon timelines pause');
-  await page.waitForTimeout(100);
-  const retained=await page.evaluate(()=>{
-    const phases=(window as any).ribbonPhases as {node:Element;a:Animation}[];
-    (window as any).api.update({label:'Paused ribbon update'});
-    return phases.map(r=>({same:r.node.isConnected&&r.node.getAnimations().includes(r.a),time:Number(r.a.currentTime)}));
-  });
-  retained.forEach((r,i)=>{assert.ok(r.same,'paused update preserves actual ribbon ownership');assert.ok(Math.abs(r.time-held[i].time)<1,'paused update preserves exact phase');});
-  await page.evaluate(()=>(window as any).api.setPaused(false));
-  await page.waitForFunction(held=>((window as any).ribbonPhases as {node:Element;a:Animation}[]).some((r,i)=>r.node.getAnimations().includes(r.a)&&r.a.playState==='running'&&Number(r.a.currentTime)>held[i].time+20),held);
-  await page.emulateMedia({reducedMotion:'reduce'});
-  await page.waitForFunction(()=>[...document.querySelectorAll('.wb-context-batch')].every(node=>node.getAnimations().every(a=>a.effect?.getTiming().iterations!==Infinity)));
-  await page.emulateMedia({reducedMotion:'no-preference'});
-  cases.push('three actual ribbon timelines retain phase, pause, resume and respect reduced motion');
-  await mount(7);
-  await page.locator('.wb-context-open').click();
-  await page.keyboard.press('ArrowDown');
-  const plane=await page.locator('.wb-context-items').evaluate(el=>({height:parseFloat((el as HTMLElement).style.getPropertyValue('--wb-selection-height')),visible:(el as HTMLElement).style.getPropertyValue('--wb-selection-visible')}));
-  assert.ok(plane.height>20);assert.equal(plane.visible,'1');
-  cases.push('real selection plane');
-  for(const index of [7]){
+  // These skins now move the light on the focused action, without a background loop.
+  for(const index of [8,7]){
     await page.setViewportSize({width:720,height:1000});
+    await page.mouse.move(0,0);
     await mount(index);await page.evaluate(()=>(window as any).api.open());
+    const items=page.locator('.wb-context-items');
+    const focused=items.locator('button:focus');
+    const light=()=>items.evaluate((el,ribbon)=>Array.from(el.querySelectorAll('button[role]'),button=>
+      ribbon?parseFloat(getComputedStyle(button).backgroundPositionX):Number(getComputedStyle(button,'::before').opacity)
+    ),index===8);
+    const first=await focused.getAttribute('data-menu-action');
+    const peak=index===8?80:1;
+    await page.waitForFunction(peak=>{
+      const button=document.activeElement!;
+      return peak===80?parseFloat(getComputedStyle(button).backgroundPositionX)===peak:getComputedStyle(button,'::before').opacity==='1';
+    },peak);
+    const before=await light();
+    await page.keyboard.press('ArrowDown');
+    const next=await focused.getAttribute('data-menu-action');
+    assert.ok(next&&first&&next!==first);
+    await items.evaluate(async el=>{await Promise.all(el.getAnimations({subtree:true}).filter(a=>a.effect?.getTiming().iterations!==Infinity).map(a=>a.finished.catch(()=>{})));});
+    const after=await light();
+    assert.equal(after[before.indexOf(peak)],0);
+    assert.equal(after.filter(v=>v===peak).length,1);
+    assert.equal(await page.locator('.sop-wb').evaluate(el=>el.getAnimations({subtree:true}).some(a=>a.effect?.getTiming().iterations===Infinity)),false);
+    await update({label:'Updated actions'});
+    assert.equal(await focused.getAttribute('data-menu-action'),next);
     await page.setViewportSize({width:260,height:1000});
     await page.waitForFunction(()=>{
-      const viewport=document.querySelector<HTMLElement>('.wb-command-list,.wb-context-items')!;
-      const current=viewport.querySelector<HTMLElement>('[aria-selected=true]')??(viewport.contains(document.activeElement)?document.activeElement as HTMLElement:null);
-      return !!current&&Math.abs(parseFloat(viewport.style.getPropertyValue('--wb-selection-width'))-current.getBoundingClientRect().width)<1;
+      const viewport=document.querySelector('.wb-context-items')!;
+      const a=viewport.getBoundingClientRect(),b=document.activeElement!.getBoundingClientRect();
+      return viewport.contains(document.activeElement)&&b.width>20&&b.left>=a.left-1&&b.right<=a.right+1&&b.top>=a.top-1&&b.bottom<=a.bottom+1;
     });
-    cases.push(`resized selection plane ${index}`);
+    await page.emulateMedia({reducedMotion:'reduce'});
+    await page.keyboard.press('ArrowUp');
+    assert.equal(await focused.getAttribute('data-menu-action'),first);
+    assert.equal((await light())[before.indexOf(peak)],peak);
+    await page.emulateMedia({reducedMotion:'no-preference'});
+    cases.push(`action light follows keyboard focus, updates, resize and reduced motion ${index}`);
   }
   assert.deepEqual(errors,[]);
   fs.writeFileSync(path.join(out,'results.json'),JSON.stringify({engine,cases,errors},null,2));

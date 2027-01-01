@@ -21,12 +21,12 @@ try {
   const sample=card.locator('.ff-notice-sample');
   assert.equal(await sample.locator(':scope > .rs-notice-art').count(),1,`${part.id}: static artwork`);
   await card.locator('[data-notify]').click();
-  const live=card.locator('.ff-toast-stack > .ff-notice');
+  const live=card.locator('.ff-toast-stack .ff-notice');
   await live.waitFor({state:'visible'});
   assert.equal(await live.locator(':scope > .rs-notice-art').count(),1,`${part.id}: delivered artwork`);
   assert.equal(await live.locator(':scope > .rs-scene').count(),0,`${part.id}: shared selection artwork`);
   const appearance=await card.evaluate(element=>{
-   const staticNotice=element.querySelector<HTMLElement>('.ff-notice-sample')!,liveNotice=element.querySelector<HTMLElement>('.ff-toast-stack > .ff-notice')!;
+   const staticNotice=element.querySelector<HTMLElement>('.ff-notice-sample')!,liveNotice=element.querySelector<HTMLElement>('.ff-toast-stack .ff-notice')!;
    const a=getComputedStyle(staticNotice),b=getComputedStyle(liveNotice);
    return {staticBackground:a.backgroundImage,liveBackground:b.backgroundImage,staticRadius:a.borderRadius,liveRadius:b.borderRadius};
   });
@@ -38,7 +38,7 @@ try {
  await page.setViewportSize({width:320,height:900});
  for(const id of ['mercury-notice','folio-notice','ceramic-notice','contour-notice']){
   const card=page.locator(`[data-part="${id}"]`);await card.scrollIntoViewIfNeeded();await card.locator('[data-notify]').click();
-  const live=card.locator('.ff-toast-stack > .ff-notice');await live.waitFor({state:'visible'});
+  const live=card.locator('.ff-toast-stack .ff-notice');await live.waitFor({state:'visible'});
   const bounds=await live.boundingBox();assert.ok(bounds&&bounds.x>=-1&&bounds.x+bounds.width<=321,`${id}: mobile bounds`);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),`${id}: horizontal page overflow`);
   await live.locator('[data-notice-close]').click();await live.waitFor({state:'hidden'});

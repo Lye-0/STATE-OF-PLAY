@@ -4,6 +4,7 @@ import {createCore,heading,syncHeading,q,escape,svg,uniqueId,makeOverlay,prepare
 import {createToast} from './notice.ts';
 export {renderToast} from './notice.ts';
 export const mountToast=createToast({
+ clipMotion:true,
  createNoticeArtwork:el=>el.classList.add('ff-live'),
  revealNotice(el,_,reduced){
   if(reduced)return [];

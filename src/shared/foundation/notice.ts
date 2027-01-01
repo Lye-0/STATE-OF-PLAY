@@ -15,11 +15,12 @@ export function renderToast(_o: FoundationOptions): string {
 }
 /** Timing is real notification lifetime, not fake task progress. No polling or permanent RAF. */
 type Artwork = {
+  clipMotion?: boolean;
   createNoticeArtwork: (el: HTMLElement) => void;
   revealNotice: (el: HTMLElement, variant: FoundationConfig['variant'], reduced: boolean) => Animation[];
   retireNotice: (el: HTMLElement, variant: FoundationConfig['variant'], reduced: boolean) => Animation | null;
 };
-export function createToast({ createNoticeArtwork, revealNotice, retireNotice }: Artwork) {
+export function createToast({ clipMotion, createNoticeArtwork, revealNotice, retireNotice }: Artwork) {
   return function mountToast(
     root: HTMLElement,
     config: FoundationConfig,
@@ -31,6 +32,14 @@ export function createToast({ createNoticeArtwork, revealNotice, retireNotice }:
       media = matchMedia('(prefers-reduced-motion: reduce)');
     stack.setAttribute('popover', 'manual');
     stack.hidden = true;
+    // Transformed entries must not enlarge the scroll range of a short stack.
+    // Keep the full intrinsic grid height so a long stack still scrolls.
+    const list = clipMotion ? document.createElement('div') : stack;
+    if (list !== stack) {
+      list.className = 'ff-notice-list';
+      stack.append(list);
+      c.cleanup(() => list.remove());
+    }
     type Entry = {
       id: string;
       el: HTMLElement;
@@ -162,7 +171,7 @@ export function createToast({ createNoticeArtwork, revealNotice, retireNotice }:
         origin: document.activeElement instanceof HTMLElement ? document.activeElement : null,
       };
       entries.push(entry);
-      stack.append(el);
+      list.append(el);
       stack.hidden = false;
       try {
         stack.showPopover();
